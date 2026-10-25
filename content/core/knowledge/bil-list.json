@@ -1,0 +1,974 @@
+{
+ "source": "Bil List!A1:AB60 (alkol derecesi Z20:Z420 hariç)",
+ "rows": [
+  {
+   "row": 1,
+   "cells": {
+    "L": "SÜRÜCÜLERİN",
+    "N": "ARAÇLAR",
+    "P": "YAYALAR",
+    "R": "YOLCULAR",
+    "Y": "Suçun konusu — Seçim listesi",
+    "Z": "ÖĞRENİM DURUMU",
+    "AB": "SÜRÜCÜ KORUYUCU EKİPMANLARI"
+   }
+  },
+  {
+   "row": 2,
+   "cells": {
+    "B": 1,
+    "C": "Murat Rasim SERES",
+    "F": 1,
+    "G": ".1-",
+    "H": "TARİH",
+    "I": "1.1-TARİH",
+    "J": "GÜN DURUMU",
+    "K": "2.1-GÜN DURUMU",
+    "L": "ADI SOYADI",
+    "M": "4.1-ADI SOYADI",
+    "N": "ARAÇ CİNSİ",
+    "O": "5.1-ARAÇ CİNSİ",
+    "P": "ADI SOYADI",
+    "Q": "6.1-ADI SOYADI",
+    "R": "ADI SOYADI",
+    "S": "7.1-ADI SOYADI",
+    "Y": "1. Kişilere karşı suçlar",
+    "Z": "İlk Okul",
+    "AA": "VAR",
+    "AB": "A. Sürücünün kişisel koruyucu donanımları"
+   }
+  },
+  {
+   "row": 3,
+   "cells": {
+    "B": 2,
+    "C": "Mehmet ÖNEL",
+    "F": 2,
+    "G": ".2-",
+    "H": "HAFTA GÜNÜ",
+    "I": "1.2-HAFTA GÜNÜ",
+    "J": "SAAT/DAKİKA",
+    "K": "2.2-SAAT/DAKİKA",
+    "L": "VATANDAŞLIK NUMARASI",
+    "M": "4.2-VATANDAŞLIK NUMARASI",
+    "N": "MOTOR GÜCÜ",
+    "O": "5.2-MOTOR GÜCÜ",
+    "P": "VATANDAŞLIK NUMARASI",
+    "Q": "6.2-VATANDAŞLIK NUMARASI",
+    "R": "VATANDAŞLIK NUMARASI",
+    "S": "7.2-VATANDAŞLIK NUMARASI",
+    "Y": "Kasten öldürme",
+    "Z": "Orta Okul",
+    "AA": "YOK",
+    "AB": "B. Araç içi koruyucu sistemler"
+   }
+  },
+  {
+   "row": 4,
+   "cells": {
+    "B": 3,
+    "C": "Mustafa NAZLIGÜL",
+    "F": 3,
+    "G": ".3-",
+    "H": "SAAT/DAKİKA",
+    "I": "1.3-SAAT/DAKİKA",
+    "J": "HAVA DURUMU",
+    "K": "2.3-HAVA DURUMU",
+    "L": "DOĞUM YILI ( Gün Ay Yıl )",
+    "M": "4.3-DOĞUM YILI ( Gün Ay Yıl )",
+    "N": "ARACIN MARKA – RENK – TİP BİLGİLERİ",
+    "O": "5.3-ARACIN MARKA – RENK – TİP BİLGİLERİ",
+    "P": "DOĞUM YILI ( Gün Ay Yıl )",
+    "Q": "6.3-DOĞUM YILI ( Gün Ay Yıl )",
+    "R": "DOĞUM YILI ( Gün Ay Yıl )",
+    "S": "7.3-DOĞUM YILI ( Gün Ay Yıl )",
+    "Y": "Taksirle öldürme",
+    "Z": "Lise",
+    "AA": "HASTANEYE SEVK",
+    "AB": "C. Sürücünün araç ve trafik tehlikelerine karşı korunması"
+   }
+  },
+  {
+   "row": 5,
+   "cells": {
+    "F": 4,
+    "G": ".4-",
+    "H": "İLİ",
+    "I": "1.4-İLİ",
+    "J": "YOLUN SINIFI",
+    "K": "3.1-YOLUN SINIFI",
+    "L": "CİNSİYETİ",
+    "M": "4.4-CİNSİYETİ",
+    "N": "ARACIN KULLANIM AMACI",
+    "O": "5.4-ARACIN KULLANIM AMACI",
+    "P": "CİNSİYETİ",
+    "Q": "6.4-CİNSİYETİ",
+    "R": "KAZA SONUCU",
+    "S": "7.4-KAZA SONUCU",
+    "Y": "Kasten yaralama",
+    "Z": "Lisans",
+    "AA": "DR RAPOR",
+    "AB": "D. Sürücünün korunmasına yönelik yol ve çevre tedbirleri"
+   }
+  },
+  {
+   "row": 6,
+   "cells": {
+    "F": 5,
+    "G": ".5-",
+    "H": "İLÇESİ",
+    "I": "1.5-İLÇESİ",
+    "J": "YOLUN AKIŞ YÖNÜ",
+    "K": "3.2-YOLUN AKIŞ YÖNÜ",
+    "L": "BOYU",
+    "M": "4.5-BOYU",
+    "N": " ARACIN FENNİ MUAYENESİ",
+    "O": "5.5- ARACIN FENNİ MUAYENESİ",
+    "P": "KAZA SONUCU",
+    "Q": "6.5-KAZA SONUCU",
+    "R": "YOLCU KURALLARI",
+    "S": "7.5-YOLCU KURALLARI",
+    "Y": "Taksirle yaralama",
+    "Z": "Yüksek Okul",
+    "AA": "KONTROL EDİLDİ",
+    "AB": "E. Koruyucu tedbirin inceleme durumu"
+   }
+  },
+  {
+   "row": 7,
+   "cells": {
+    "F": 6,
+    "G": ".6-",
+    "H": "MAHALLESİ",
+    "I": "1.6-MAHALLESİ",
+    "J": "YOLUN TİPİ",
+    "K": "3.3-YOLUN TİPİ",
+    "L": "KİLOSU",
+    "M": "4.6-KİLOSU",
+    "N": "TAŞIT SAHİBİ",
+    "O": "5.6-TAŞIT SAHİBİ",
+    "P": "YAYA KURALLARI",
+    "Q": "6.6-YAYA KURALLARI",
+    "R": "YOLCUNUN ARAÇTA BULUNDUĞU YER",
+    "S": "7.6-YOLCUNUN ARAÇTA BULUNDUĞU YER",
+    "Y": "Birden fazla kişinin ölümü",
+    "Z": "BELİRSİZ"
+   }
+  },
+  {
+   "row": 8,
+   "cells": {
+    "F": 7,
+    "G": ".7-",
+    "H": "ADRESİ",
+    "I": "1.7-ADRESİ",
+    "J": "YOLUN KAPLAMA CİNSİ",
+    "K": "3.4-YOLUN KAPLAMA CİNSİ",
+    "L": "TEN - GÖZ RENGİ",
+    "M": "4.7-TEN - GÖZ RENGİ",
+    "N": "ARACIN EMNİYET KEMERİ",
+    "O": "5.7-ARACIN EMNİYET KEMERİ",
+    "P": "YAYA KAZA ÖNCESİ HAREKETİ",
+    "Q": "6.7-YAYA KAZA ÖNCESİ HAREKETİ",
+    "R": "YOLCUNUN GÜVENLİK EKİPMANI",
+    "S": "7.7-YOLCUNUN GÜVENLİK EKİPMANI",
+    "Y": "Bir kişinin ölümü ve bir veya daha fazla kişinin yaralanması",
+    "AA": "EĞİTİMLİ SÜRÜCÜ",
+    "AB": "1. Sürücü koruyucu tedbirleri — Seçim listesi"
+   }
+  },
+  {
+   "row": 9,
+   "cells": {
+    "F": 8,
+    "G": ".8-",
+    "H": "DAİRE NO",
+    "I": "1.8-DAİRE NO",
+    "J": "YOLUN YÜZEYİ",
+    "K": "3.5-YOLUN YÜZEYİ",
+    "L": "SÜRÜCÜ BELGESİ DURUMU",
+    "M": "4.8-SÜRÜCÜ BELGESİ DURUMU",
+    "N": "YOLCU ADEDİ",
+    "O": "5.8-YOLCU ADEDİ",
+    "P": "YAYA GİYİSİ ÖZELLİĞİ",
+    "Q": "6.8-YAYA GİYİSİ ÖZELLİĞİ",
+    "R": "YOLCUNUN KUSURLARI",
+    "S": "7.8-YOLCUNUN KUSURLARI",
+    "Y": "Birden fazla kişinin yaralanması",
+    "AA": "SÜRÜCÜ",
+    "AB": "İlgili tedbirleri işaretleyin. Birden fazla seçenek seçilebilir. Tedbirin varlığı, çalışması ve kazada koruyucu etkisi ayrı ayrı değerlendirilmelidir."
+   }
+  },
+  {
+   "row": 10,
+   "cells": {
+    "F": 9,
+    "G": ".9-",
+    "H": "İli-İlçesi Sokak Cadde istikametinden",
+    "I": "1.9-İli-İlçesi Sokak Cadde istikametinden",
+    "J": "KAZAYA ETKİ EDEN YOL YÜZEY HATALARI",
+    "K": "3.6-KAZAYA ETKİ EDEN YOL YÜZEY HATALARI",
+    "L": "SÜRÜCÜ BELGESİNİN VERİLDİĞİ İL",
+    "M": "4.9-SÜRÜCÜ BELGESİNİN VERİLDİĞİ İL",
+    "N": "ARACA AİT ÖZEL TERTİBATLAR",
+    "O": "5.9-ARACA AİT ÖZEL TERTİBATLAR",
+    "P": "YAYA ALKOL KONTROLÜ",
+    "Q": "6.9-YAYA ALKOL KONTROLÜ",
+    "R": "YOLCUNUN MESLEĞİ",
+    "S": "7.9-YOLCUNUN MESLEĞİ",
+    "Y": "Kişilerin hayatı, sağlığı veya vücut bütünlüğünün tehlikeye sokulması",
+    "Z": "ASİL",
+    "AA": "SÜRÜCÜ EĞİTİCİSİ",
+    "AB": "A. Sürücünün kişisel koruyucu donanımları"
+   }
+  },
+  {
+   "row": 11,
+   "cells": {
+    "F": 10,
+    "G": ".10-",
+    "H": "İli-İlçesi Sokak Cadde istikametine",
+    "I": "1.10-İli-İlçesi Sokak Cadde istikametine",
+    "J": "KAZANIN MEYDANA GELDİĞİ YERİN KONUMU",
+    "K": "3.7-KAZANIN MEYDANA GELDİĞİ YERİN KONUMU",
+    "L": "SÜRÜCÜ BELGESİNİN VERİLDİĞİ İLÇE",
+    "M": "4.10-SÜRÜCÜ BELGESİNİN VERİLDİĞİ İLÇE",
+    "N": "ARACIN İSTİHAP HADDİ",
+    "O": "5.10-ARACIN İSTİHAP HADDİ",
+    "P": "YAYA KUSURLARI",
+    "Q": "6.10-YAYA KUSURLARI",
+    "S": "7.10-",
+    "Y": "Diğer kişilere karşı suç",
+    "Z": "ADAY",
+    "AA": "ÖZEL EĞİTİMLİ",
+    "AB": "Emniyet kemeri"
+   }
+  },
+  {
+   "row": 12,
+   "cells": {
+    "F": 11,
+    "G": ".11-",
+    "H": "ÖNÜNDE",
+    "I": "1.11-ÖNÜNDE",
+    "J": "YOLUN ÇEVRE ÖZELLİĞİ",
+    "K": "3.8-YOLUN ÇEVRE ÖZELLİĞİ",
+    "L": "SÜRÜCÜ BELGE NO",
+    "M": "4.11-SÜRÜCÜ BELGE NO",
+    "N": "GABARİ VE YÜKLEME",
+    "O": "5.11-GABARİ VE YÜKLEME",
+    "P": "YAYANIN MESLEĞİ",
+    "Q": "6.11-YAYANIN MESLEĞİ",
+    "S": "7.11-",
+    "Y": "2. Kişilere karşı suçlar",
+    "AA": "ASKERİ EĞİTİMLİ",
+    "AB": "Kask (motosiklet ve uygun araç türleri)"
+   }
+  },
+  {
+   "row": 13,
+   "cells": {
+    "F": 12,
+    "G": ".12-",
+    "H": "ADRESİ",
+    "I": "1.12-ADRESİ",
+    "J": "YOLUN ŞERİT SAYISI",
+    "K": "3.9-YOLUN ŞERİT SAYISI",
+    "L": "SÜRÜCÜNÜN ÖĞRENİM DURUMU",
+    "M": "4.12-SÜRÜCÜNÜN ÖĞRENİM DURUMU",
+    "N": " ZORUNLU TRAFİK SİGORTASI",
+    "O": "5.12- ZORUNLU TRAFİK SİGORTASI",
+    "Q": "6.12-",
+    "S": "7.12-",
+    "Y": "Kasten öldürme",
+    "AB": "Koruyucu gözlük veya vizör"
+   }
+  },
+  {
+   "row": 14,
+   "cells": {
+    "F": 13,
+    "G": ".13-",
+    "H": "Olay Saati",
+    "I": "1.13-Olay Saati",
+    "J": "YOLUN ŞERİT ÇİZGİSİ",
+    "K": "3.10-YOLUN ŞERİT ÇİZGİSİ",
+    "L": "SÜRÜCÜ ADAYLIĞI",
+    "M": "4.13-SÜRÜCÜ ADAYLIĞI",
+    "N": "KASKO SİGORTASI",
+    "O": "5.13-KASKO SİGORTASI",
+    "Q": "6.13-",
+    "S": "7.13-",
+    "Y": "Taksirle öldürme",
+    "Z": "SAĞLAM",
+    "AA": "İŞÇİ",
+    "AB": "Koruyucu giysi"
+   }
+  },
+  {
+   "row": 15,
+   "cells": {
+    "F": 14,
+    "G": ".14-",
+    "H": "İnceleme Başlama saati",
+    "I": "1.14-İnceleme Başlama saati",
+    "J": "YOLUN PLATFORMU",
+    "K": "3.11-YOLUN PLATFORMU",
+    "L": "SÜRÜCÜ KAZA SONUCU",
+    "M": "4.14-SÜRÜCÜ KAZA SONUCU",
+    "N": "İHTİYARİ MALİ SORUMLULUK SİGORTASI",
+    "O": "5.14-İHTİYARİ MALİ SORUMLULUK SİGORTASI",
+    "Q": "6.14-",
+    "S": "7.14-",
+    "Y": "Kasten yaralama",
+    "Z": "YARALI",
+    "AA": "ESNAF",
+    "AB": "Görünürlüğü artıran reflektif giysi veya ekipman"
+   }
+  },
+  {
+   "row": 16,
+   "cells": {
+    "F": 15,
+    "G": ".15-",
+    "H": "Ambulans Geliş Saati",
+    "I": "1.15-Ambulans Geliş Saati",
+    "J": "YOL ELEMANLARI",
+    "K": "3.12-YOL ELEMANLARI",
+    "L": "SÜRÜCÜNÜN ALKOL DERECESİ",
+    "M": "4.15-SÜRÜCÜNÜN ALKOL DERECESİ",
+    "N": " ZORUNLU KOLTUK FERDİ KAZA SİGORTASI",
+    "O": "5.15- ZORUNLU KOLTUK FERDİ KAZA SİGORTASI",
+    "Q": "6.15-",
+    "S": "7.15-",
+    "Y": "Taksirle yaralama",
+    "Z": "EXS",
+    "AA": "TİCARİ SÜRÜCÜ",
+    "AB": "Diğer kişisel koruyucu donanım"
+   }
+  },
+  {
+   "row": 17,
+   "cells": {
+    "F": 16,
+    "G": ".16-",
+    "H": "Kaza İhbar Saati",
+    "I": "1.16-Kaza İhbar Saati",
+    "J": "YOLUN YATAY EĞİMİ",
+    "K": "3.13-YOLUN YATAY EĞİMİ",
+    "L": "PRİKO-FİZİKSEL DURUM ŞÜPHESİ",
+    "M": "4.16-PRİKO-FİZİKSEL DURUM ŞÜPHESİ",
+    "N": "TAŞIMACILIK VE YÜK SİGORTALARI",
+    "O": "5.16-TAŞIMACILIK VE YÜK SİGORTALARI",
+    "Q": "6.16-",
+    "S": "7.16-",
+    "Y": "Birden fazla kişinin ölümü",
+    "Z": "HAFİF YARALI",
+    "AA": "KAMU ÇALIŞANI",
+    "AB": "Uygulanamaz"
+   }
+  },
+  {
+   "row": 18,
+   "cells": {
+    "F": 17,
+    "G": ".17-",
+    "I": "1.17-",
+    "J": " YOLUN DİKEY EĞİMİ",
+    "K": "3.14- YOLUN DİKEY EĞİMİ",
+    "L": "SÜRÜCÜ KORUYUCU TERTİBATLAR",
+    "M": "4.17-SÜRÜCÜ KORUYUCU TERTİBATLAR",
+    "N": "TEHLİKELİ MADDE VE ÖZEL YÜK SİGORTALARI",
+    "O": "5.17-TEHLİKELİ MADDE VE ÖZEL YÜK SİGORTALARI",
+    "Q": "6.17-",
+    "S": "7.17-",
+    "Y": "Bir kişinin ölümü ve bir veya daha fazla kişinin yaralanması",
+    "Z": "TEDBİR AMAÇLI",
+    "AB": "B. Araç içi koruyucu sistemler"
+   }
+  },
+  {
+   "row": 19,
+   "cells": {
+    "F": 18,
+    "G": ".18-",
+    "I": "1.18-",
+    "J": " KAZA YERİ İŞARETLEME",
+    "K": "3.15- KAZA YERİ İŞARETLEME",
+    "L": "SÜRÜCÜ ÖZEL TERTİBATLAR",
+    "M": "4.18-SÜRÜCÜ ÖZEL TERTİBATLAR",
+    "N": "YEŞİL KART SİGORTASI",
+    "O": "5.18-YEŞİL KART SİGORTASI",
+    "Q": "6.18-",
+    "S": "7.18-",
+    "Y": "Birden fazla kişinin yaralanması",
+    "AB": "Sürücü hava yastığı"
+   }
+  },
+  {
+   "row": 20,
+   "cells": {
+    "G": ".19-",
+    "I": "1.19-",
+    "J": " IŞIKLI VE SESLİ UYARILAR",
+    "K": "3.16- IŞIKLI VE SESLİ UYARILAR",
+    "L": "SÜRÜCÜ EĞİTİMİ ",
+    "M": "4.19-SÜRÜCÜ EĞİTİMİ ",
+    "N": "SINIR SİGORTASI",
+    "O": "5.19-SINIR SİGORTASI",
+    "Q": "6.19-",
+    "S": "7.19-",
+    "Y": "Kişilerin hayatı, sağlığı veya vücut bütünlüğünün tehlikeye sokulması",
+    "Z": "0.00",
+    "AB": "Yan hava yastığı"
+   }
+  },
+  {
+   "row": 21,
+   "cells": {
+    "G": ".20-",
+    "I": "1.20-",
+    "J": "KÖR NOKTA VE GÖRÜŞ ENGELLERİ",
+    "K": "3.17-KÖR NOKTA VE GÖRÜŞ ENGELLERİ",
+    "L": "SÜRÜCÜNÜN MESLEĞİ",
+    "M": "4.20-SÜRÜCÜNÜN MESLEĞİ",
+    "N": " GÜVENCE HESABI",
+    "O": "5.20- GÜVENCE HESABI",
+    "Q": "6.20-",
+    "S": "7.20-",
+    "Y": "3. Trafik güvenliğiyle ilgili suçlar",
+    "Z": 0.01,
+    "AB": "Perde hava yastığı"
+   }
+  },
+  {
+   "row": 22,
+   "cells": {
+    "G": ".21-",
+    "I": "1.21-",
+    "J": " YOLDA ÇALIŞMA",
+    "K": "3.18- YOLDA ÇALIŞMA",
+    "M": "4.21-",
+    "N": "SİGORTA HASAR VE EKSPERTİZ KAYITLARI",
+    "O": "5.21-SİGORTA HASAR VE EKSPERTİZ KAYITLARI",
+    "Q": "6.21-",
+    "S": "7.21-",
+    "Y": "Mala zarar verme",
+    "Z": 0.02,
+    "AB": "Emniyet kemeri ön gergi sistemi"
+   }
+  },
+  {
+   "row": 23,
+   "cells": {
+    "G": ".22-",
+    "I": "1.22-",
+    "J": "YOLDA ÇALIŞMA İŞARETLEME",
+    "K": "3.19-YOLDA ÇALIŞMA İŞARETLEME",
+    "M": "4.22-",
+    "N": "SİGORTA ONARIM VE PARÇA DEĞİŞİM GEÇMİŞİ",
+    "O": "5.22-SİGORTA ONARIM VE PARÇA DEĞİŞİM GEÇMİŞİ",
+    "Q": "6.22-",
+    "S": "7.22-",
+    "Y": "Kamu malına zarar verme",
+    "Z": 0.03,
+    "AB": "Emniyet kemeri yük sınırlayıcı sistemi"
+   }
+  },
+  {
+   "row": 24,
+   "cells": {
+    "G": ".23-",
+    "I": "1.23-",
+    "J": "GEÇİTLER",
+    "K": "3.20-GEÇİTLER",
+    "M": "4.23-",
+    "N": "SİGORTA KAYNAKLI ARAÇ TEKNİK GEÇMİŞİ VE KRONOLOJİK İZLEME",
+    "O": "5.23-SİGORTA KAYNAKLI ARAÇ TEKNİK GEÇMİŞİ VE KRONOLOJİK İZLEME",
+    "Q": "6.23-",
+    "S": "7.23-",
+    "Y": "Özel mülkiyete ait mala zarar verme",
+    "Z": 0.04,
+    "AB": "Baş desteği"
+   }
+  },
+  {
+   "row": 25,
+   "cells": {
+    "G": ".24-",
+    "I": "1.24-",
+    "J": " YOLDA AYDINLATMA DURUMU",
+    "K": "3.21- YOLDA AYDINLATMA DURUMU",
+    "M": "4.24-",
+    "N": "SİGORTA KAYITLARINDA TEKNİK VERİ ÇELİŞKİLERİ VE DOĞRULAMA",
+    "O": "5.24-SİGORTA KAYITLARINDA TEKNİK VERİ ÇELİŞKİLERİ VE DOĞRULAMA",
+    "Q": "6.24-",
+    "S": "7.24-",
+    "Y": "Taşıt veya yük hasarıyla bağlantılı suç",
+    "Z": 0.05,
+    "AB": "Koltuk ve koltuk bağlantı sistemi"
+   }
+  },
+  {
+   "row": 26,
+   "cells": {
+    "G": ".25-",
+    "I": "1.25-",
+    "J": "ÇEVRE VE DİĞER ÖZELLİKLER",
+    "K": "3.22-ÇEVRE VE DİĞER ÖZELLİKLER",
+    "M": "4.25-",
+    "N": "SİGORTA KAYITLARINDAN ELDE EDİLEN TEKNİK BULGULARIN İLGİLİ İNCELEME ALANLARINA AKTARILMASI",
+    "O": "5.25-SİGORTA KAYITLARINDAN ELDE EDİLEN TEKNİK BULGULARIN İLGİLİ İNCELEME ALANLARINA AKTARILMASI",
+    "Q": "6.25-",
+    "S": "7.25-",
+    "Y": "Diğer malvarlığına ilişkin suç",
+    "Z": 0.06,
+    "AB": "Devrilme koruma sistemi"
+   }
+  },
+  {
+   "row": 27,
+   "cells": {
+    "G": ".26-",
+    "I": "1.26-",
+    "J": "YOLUN YÜZEYİ",
+    "K": "3.23-YOLUN YÜZEYİ",
+    "M": "4.26-",
+    "N": " YÜKÜN DEĞERİ",
+    "O": "5.26- YÜKÜN DEĞERİ",
+    "Q": "6.26-",
+    "S": "7.26-",
+    "Y": "4. Trafik güvenliğiyle ilgili suçlar",
+    "Z": 0.07,
+    "AB": "Çocuk koltuğu veya çocuk bağlama sistemi (sürücü dışındaki çocuk yolcu için)"
+   }
+  },
+  {
+   "row": 28,
+   "cells": {
+    "G": ".27-",
+    "I": "1.27-",
+    "J": "YOLUN YAPI ÖZELLİĞİ",
+    "K": "3.24-YOLUN YAPI ÖZELLİĞİ",
+    "M": "4.27-",
+    "N": "YÜKÜN CİNSİ",
+    "O": "5.27-YÜKÜN CİNSİ",
+    "Q": "6.27-",
+    "S": "7.27-",
+    "Y": "Trafik güvenliğini tehlikeye sokma",
+    "Z": 0.08,
+    "AB": "Diğer araç içi koruyucu sistem"
+   }
+  },
+  {
+   "row": 29,
+   "cells": {
+    "G": ".28-",
+    "I": "1.28-",
+    "J": " KARAKTERİSTİK YOL YAPISI",
+    "K": "3.25- KARAKTERİSTİK YOL YAPISI",
+    "M": "4.28-",
+    "N": "YÜKÜN SON HALİ",
+    "O": "5.28-YÜKÜN SON HALİ",
+    "Q": "6.28-",
+    "S": "7.28-",
+    "Y": "Trafik güvenliği kurallarına aykırılıkla bağlantılı başka bir suç",
+    "Z": 0.09,
+    "AB": "C. Sürücünün araç ve trafik tehlikelerine karşı korunması"
+   }
+  },
+  {
+   "row": 30,
+   "cells": {
+    "G": ".29-",
+    "I": "1.29-",
+    "J": " YOLUN KESİTSEL / YAPISAL DÜZENİ",
+    "K": "3.26- YOLUN KESİTSEL / YAPISAL DÜZENİ",
+    "M": "4.29-",
+    "N": "ARACIN AVADANLIKLARI",
+    "O": "5.29-ARACIN AVADANLIKLARI",
+    "Q": "6.29-",
+    "S": "7.29-",
+    "Y": "Taşıtın veya trafik sisteminin güvenli kullanımını etkileyen fiil",
+    "Z": 0.1,
+    "AB": "ABS veya fren destek sistemi"
+   }
+  },
+  {
+   "row": 31,
+   "cells": {
+    "G": ".30-",
+    "I": "1.30-",
+    "J": "DÜZ YOL",
+    "K": "3.27-DÜZ YOL",
+    "M": "4.30-",
+    "N": "ARACIN YETKİ BELGESİ",
+    "O": "5.30-ARACIN YETKİ BELGESİ",
+    "Q": "6.30-",
+    "S": "7.30-",
+    "Y": "Suç konusu henüz belirlenmedi",
+    "Z": 0.11,
+    "AB": "Elektronik denge kontrol sistemi (ESC/ESP)"
+   }
+  },
+  {
+   "row": 32,
+   "cells": {
+    "G": ".31-",
+    "I": "1.31-",
+    "J": "EĞİMLİ YOL",
+    "K": "3.28-EĞİMLİ YOL",
+    "M": "4.31-",
+    "N": "RESMÎ VE TİCARİ ARAÇ BAKIMI",
+    "O": "5.31-RESMÎ VE TİCARİ ARAÇ BAKIMI",
+    "Q": "6.31-",
+    "S": "7.31-",
+    "Y": "5. Diğer suç konuları",
+    "Z": 0.12,
+    "AB": "Çarpışma uyarı sistemi"
+   }
+  },
+  {
+   "row": 33,
+   "cells": {
+    "G": ".32-",
+    "I": "1.32-",
+    "J": " IŞIKLI KONTROLLÜ YOL / ALAN",
+    "K": "3.29- IŞIKLI KONTROLLÜ YOL / ALAN",
+    "M": "4.32-",
+    "N": "SERVİS ARAÇLARI REHBER İNCELEMESİ",
+    "O": "5.32-SERVİS ARAÇLARI REHBER İNCELEMESİ",
+    "Q": "6.32-",
+    "S": "7.32-",
+    "Y": "Kamu güvenliğine karşı suç",
+    "Z": 0.13,
+    "AB": "Otomatik acil frenleme sistemi"
+   }
+  },
+  {
+   "row": 34,
+   "cells": {
+    "G": ".33-",
+    "I": "1.33-",
+    "J": "VİRAJLI YOL",
+    "K": "3.30-VİRAJLI YOL",
+    "M": "4.33-",
+    "N": "ESKORTLUK HİZMETİ İNCELEMESİ",
+    "O": "5.33-ESKORTLUK HİZMETİ İNCELEMESİ",
+    "Q": "6.33-",
+    "S": "7.33-",
+    "Y": "Görevin gereklerine aykırılıkla bağlantılı suç",
+    "Z": 0.14,
+    "AB": "Şerit terk uyarı sistemi"
+   }
+  },
+  {
+   "row": 35,
+   "cells": {
+    "G": ".34-",
+    "I": "1.34-",
+    "J": "DİĞER KARAKTERİSTİK YOL YAPISI",
+    "K": "3.31-DİĞER KARAKTERİSTİK YOL YAPISI",
+    "M": "4.34-",
+    "N": "ARAÇ FAR VE SİS AYDINLATMA SİSTEMLERİ",
+    "O": "5.34-ARAÇ FAR VE SİS AYDINLATMA SİSTEMLERİ",
+    "Q": "6.34-",
+    "S": "7.34-",
+    "Y": "Belgede sahtecilik veya kayıtların güvenilirliğiyle bağlantılı suç",
+    "Z": 0.15,
+    "AB": "Kör nokta uyarı sistemi"
+   }
+  },
+  {
+   "row": 36,
+   "cells": {
+    "G": ".35-",
+    "I": "1.35-",
+    "J": "HIZ SINIRI VE HIZ REJİMİ",
+    "K": "3.32-HIZ SINIRI VE HIZ REJİMİ",
+    "M": "4.35-",
+    "N": "ARAÇ PARK VE FREN LAMBALARI",
+    "O": "5.35-ARAÇ PARK VE FREN LAMBALARI",
+    "Q": "6.35-",
+    "S": "7.35-",
+    "Y": "Sigorta veya tazminat süreciyle bağlantılı iddia",
+    "Z": 0.16,
+    "AB": "Adaptif hız kontrol sistemi"
+   }
+  },
+  {
+   "row": 37,
+   "cells": {
+    "G": ".36-",
+    "I": "1.36-",
+    "J": "TRAFİK İŞARET LEVHALARI",
+    "K": "3.33-TRAFİK İŞARET LEVHALARI",
+    "M": "4.36-",
+    "N": "ARAÇ SİNYAL LAMBALARI",
+    "O": "5.36-ARAÇ SİNYAL LAMBALARI",
+    "Q": "6.36-",
+    "S": "7.36-",
+    "Y": "Diğer",
+    "Z": 0.17,
+    "AB": "Gece görüş veya sürücü görüş destek sistemi"
+   }
+  },
+  {
+   "row": 38,
+   "cells": {
+    "G": ".37-",
+    "I": "1.37-",
+    "J": "DUR ÇİZGİSİ – YOL VER ÇİZGİSİ – DİĞER YATAY İŞARETLEMELER",
+    "K": "3.34-DUR ÇİZGİSİ – YOL VER ÇİZGİSİ – DİĞER YATAY İŞARETLEMELER",
+    "M": "4.37-",
+    "N": "ARAÇ CAM FİLMLERİ",
+    "O": "5.37-ARAÇ CAM FİLMLERİ",
+    "Q": "6.37-",
+    "S": "7.37-",
+    "Y": "Suç konusu henüz belirlenmedi",
+    "Z": 0.18,
+    "AB": "Aydınlatma ve görüşü destekleyen sistemler"
+   }
+  },
+  {
+   "row": 39,
+   "cells": {
+    "G": ".38-",
+    "I": "1.38-",
+    "J": "KAVŞAK YAPISI VE KAVŞAK KONTROLÜ",
+    "K": "3.35-KAVŞAK YAPISI VE KAVŞAK KONTROLÜ",
+    "M": "4.38-",
+    "N": "ARAÇ AMORTİSÖR VE MAKAS ARIZALARI",
+    "O": "5.38-ARAÇ AMORTİSÖR VE MAKAS ARIZALARI",
+    "Q": "6.38-",
+    "S": "7.38-",
+    "Y": "Listede bulunmayan suç konusu",
+    "Z": 0.19,
+    "AB": "Diğer sürüş destek sistemi"
+   }
+  },
+  {
+   "row": 40,
+   "cells": {
+    "G": ".39-",
+    "I": "1.39-",
+    "J": " GÖRÜŞ MESAFESİ VE GÖRÜLEBİLİRLİK ALANI",
+    "K": "3.36- GÖRÜŞ MESAFESİ VE GÖRÜLEBİLİRLİK ALANI",
+    "M": "4.39-",
+    "N": " DİREKSİYON, ROT VE ROTİL ARIZALARI",
+    "O": "5.39- DİREKSİYON, ROT VE ROTİL ARIZALARI",
+    "Q": "6.39-",
+    "S": "7.39-",
+    "Z": 0.2,
+    "AB": "D. Sürücünün korunmasına yönelik yol ve çevre tedbirleri"
+   }
+  },
+  {
+   "row": 41,
+   "cells": {
+    "G": ".40-",
+    "I": "1.40-",
+    "J": " DRENAJ VE SU TAHLİYESİ",
+    "K": "3.37- DRENAJ VE SU TAHLİYESİ",
+    "M": "4.40-",
+    "N": "ARAÇ FREN SİSTEMLERİ",
+    "O": "5.40-ARAÇ FREN SİSTEMLERİ",
+    "Q": "6.40-",
+    "S": "7.40-",
+    "Z": 0.21,
+    "AB": "Yol kenarı güvenlik bariyeri"
+   }
+  },
+  {
+   "row": 42,
+   "cells": {
+    "G": ".41-",
+    "I": "1.41-",
+    "J": "YOL KENARI GÜVENLİK ALANI",
+    "K": "3.38-YOL KENARI GÜVENLİK ALANI",
+    "O": "5.41-",
+    "Q": "6.41-",
+    "S": "7.41-",
+    "Z": 0.22,
+    "AB": "Çarpma yastığı veya darbe sönümleyici"
+   }
+  },
+  {
+   "row": 43,
+   "cells": {
+    "G": ".42-",
+    "I": "1.42-",
+    "J": "GEÇİCİ / SONRADAN DEĞİŞEN OLAY YERİ DURUMU",
+    "K": "3.39-GEÇİCİ / SONRADAN DEĞİŞEN OLAY YERİ DURUMU",
+    "O": "5.42-",
+    "Q": "6.42-",
+    "S": "7.42-",
+    "Z": 0.23,
+    "AB": "Güvenli kaçış alanı"
+   }
+  },
+  {
+   "row": 44,
+   "cells": {
+    "G": ".43-",
+    "I": "1.43-",
+    "J": "OLAY YERİ ÖLÇÜ VE REFERANS SİSTEMİ",
+    "K": "3.40-OLAY YERİ ÖLÇÜ VE REFERANS SİSTEMİ",
+    "O": "5.43-",
+    "Q": "6.43-",
+    "S": "7.43-",
+    "Z": 0.24,
+    "AB": "Yeterli yol ve kavşak aydınlatması"
+   }
+  },
+  {
+   "row": 45,
+   "cells": {
+    "G": ".44-",
+    "I": "1.44-",
+    "J": "KAZA MAHALLİ VERİ YETERLİLİĞİ VE REKONSTRÜKSİYON SINIRI",
+    "K": "3.41-KAZA MAHALLİ VERİ YETERLİLİĞİ VE REKONSTRÜKSİYON SINIRI",
+    "O": "5.44-",
+    "Q": "6.44-",
+    "S": "7.44-",
+    "Z": 0.25,
+    "AB": "Görüşü engelleyen unsurların giderilmesi"
+   }
+  },
+  {
+   "row": 46,
+   "cells": {
+    "G": ".45-",
+    "I": "1.45-",
+    "O": "5.45-",
+    "Q": "6.45-",
+    "S": "7.45-",
+    "Z": 0.26,
+    "AB": "Yol yüzeyi ve tutunma koşullarının iyileştirilmesi"
+   }
+  },
+  {
+   "row": 47,
+   "cells": {
+    "G": ".46-",
+    "I": "1.46-",
+    "O": "5.46-",
+    "Q": "6.46-",
+    "S": "7.46-",
+    "Z": 0.27,
+    "AB": "Uygun işaretleme ve uyarı levhaları"
+   }
+  },
+  {
+   "row": 48,
+   "cells": {
+    "G": ".47-",
+    "I": "1.47-",
+    "O": "5.47-",
+    "Q": "6.47-",
+    "S": "7.47-",
+    "Z": 0.28,
+    "AB": "Çalışma alanında fiziksel koruma ve trafik düzenlemesi"
+   }
+  },
+  {
+   "row": 49,
+   "cells": {
+    "G": ".48-",
+    "I": "1.48-",
+    "O": "5.48-",
+    "Q": "6.48-",
+    "S": "7.48-",
+    "Z": 0.29,
+    "AB": "Diğer yol veya çevre koruma tedbiri"
+   }
+  },
+  {
+   "row": 50,
+   "cells": {
+    "G": ".49-",
+    "I": "1.49-",
+    "O": "5.49-",
+    "Q": "6.49-",
+    "S": "7.49-",
+    "Z": 0.3,
+    "AB": "E. Koruyucu tedbirin inceleme durumu"
+   }
+  },
+  {
+   "row": 51,
+   "cells": {
+    "G": ".50-",
+    "I": "1.50-",
+    "O": "5.50-",
+    "Q": "6.50-",
+    "S": "7.50-",
+    "Z": 0.31,
+    "AB": "Mevcut ve çalışır durumda"
+   }
+  },
+  {
+   "row": 52,
+   "cells": {
+    "Z": 0.32,
+    "AB": "Mevcut ancak arızalı"
+   }
+  },
+  {
+   "row": 53,
+   "cells": {
+    "Z": 0.33,
+    "AB": "Mevcut ancak yetersiz"
+   }
+  },
+  {
+   "row": 54,
+   "cells": {
+    "Z": 0.34,
+    "AB": "Mevcut değil"
+   }
+  },
+  {
+   "row": 55,
+   "cells": {
+    "Z": 0.35,
+    "AB": "Kontrol edildi; durum belirlenemedi"
+   }
+  },
+  {
+   "row": 56,
+   "cells": {
+    "Z": 0.36,
+    "AB": "İncelenmedi"
+   }
+  },
+  {
+   "row": 57,
+   "cells": {
+    "Z": 0.37,
+    "AB": "Uygulanamaz"
+   }
+  },
+  {
+   "row": 58,
+   "cells": {
+    "Z": 0.38,
+    "AB": "Delil yetersizliği nedeniyle belirlenemedi"
+   }
+  },
+  {
+   "row": 59,
+   "cells": {
+    "Z": 0.39,
+    "AB": "Somut tespitler / açıklama"
+   }
+  },
+  {
+   "row": 60,
+   "cells": {
+    "Z": 0.4,
+    "AB": "Seçilen listeyi kopyala"
+   }
+  }
+ ]
+}

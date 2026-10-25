@@ -1,6 +1,6 @@
 {
- "source": "Tanım!A64:D79 (Grş 1!B6:B20 formülleri)",
- "selectorCell": "Giriş!M11",
+ "source": "Tanım!C64:F79 (v2; Grş 1!B6:B21 formülleri, seçici Grş 1!B1)",
+ "selectorCell": "'Grş 1'!B1",
  "sets": [
   {
    "id": "ceza",
@@ -91,5 +91,5 @@
    "excelIndex": 4
   }
  ],
- "note": "Giriş!M11 hem mahkeme numarası hem etiket seti seçicidir (§3.4). Webde iki alan: mahkemeNo ve dosyaTuru."
+ "note": "v2'de dosya türü seçici Grş 1!B1'e taşındı (1 Ceza, 2 Hukuk, 3 Savcılık, 4 İcra); Giriş!M11 yalnız mahkeme numarası. Grş 1 satır 6 set başlığını gösterir."
 }

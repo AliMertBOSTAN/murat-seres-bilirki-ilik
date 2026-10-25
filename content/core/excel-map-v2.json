@@ -1,0 +1,1988 @@
+{
+ "version": "2.0.0",
+ "format": "v2",
+ "giris": {
+  "J2": "dosya.firma",
+  "J4": "dosya.raporTuru",
+  "M7": "dosya.personel",
+  "M8": "dosya.il",
+  "M9": "dosya.ilce",
+  "M10": "dosya.mahalle",
+  "M11": "dosya.mahkemeNo",
+  "N11": "dosya.mahkemeAdi",
+  "M12": "dosya.dosyaNo",
+  "M13": "dosya.suc"
+ },
+ "dosyaTuruCell": "'Grş 1'!B1",
+ "dosyaTuruMap": {
+  "1": "ceza",
+  "2": "hukuk",
+  "3": "savcilik",
+  "4": "icra"
+ },
+ "grs1": {
+  "6": {
+   "path": "",
+   "kind": "header",
+   "section": "taraflar"
+  },
+  "7": {
+   "path": "taraflar.slot1",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "8": {
+   "path": "taraflar.slot2",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "9": {
+   "path": "taraflar.slot3",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "10": {
+   "path": "taraflar.slot4",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "11": {
+   "path": "taraflar.slot5",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "12": {
+   "path": "taraflar.slot6",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "13": {
+   "path": "taraflar.slot7",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "14": {
+   "path": "taraflar.slot8",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "15": {
+   "path": "taraflar.slot9",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "16": {
+   "path": "taraflar.slot10",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "17": {
+   "path": "taraflar.slot11",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "18": {
+   "path": "taraflar.slot12",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "19": {
+   "path": "bilirkisi.ad",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "20": {
+   "path": "bilirkisi.uzmanlik",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "21": {
+   "path": "bilirkisi.sicilNo",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "22": {
+   "path": "gorevlendirme.incelemeTuru",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "23": {
+   "path": "gorevlendirme.dayanak",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "24": {
+   "path": "gorevlendirme.konu",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "25": {
+   "path": "gorevlendirme.sorular",
+   "kind": "scalar",
+   "section": "taraflar"
+  },
+  "27": {
+   "path": "kazaYeri.tarih",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "28": {
+   "path": "kazaYeri.haftaninGunu",
+   "kind": "derived",
+   "section": "yer-zaman"
+  },
+  "29": {
+   "path": "kazaYeri.saat",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "30": {
+   "path": "dosya.il",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "31": {
+   "path": "dosya.ilce",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "32": {
+   "path": "kazaYeri.mahalle",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "33": {
+   "path": "kazaYeri.adres",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "34": {
+   "path": "kazaYeri.daireNo",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "35": {
+   "path": "kazaYeri.istikametinden",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "36": {
+   "path": "kazaYeri.istikametine",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "37": {
+   "path": "kazaYeri.onunde",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "38": {
+   "path": "kazaYeri.tamAdres",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "39": {
+   "path": "istatistik.saatler.olay",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "40": {
+   "path": "istatistik.saatler.incelemeBaslama",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "41": {
+   "path": "istatistik.saatler.ambulans",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "42": {
+   "path": "istatistik.saatler.ihbar",
+   "kind": "scalar",
+   "section": "yer-zaman"
+  },
+  "44": {
+   "path": "yolCevre.gunDurumu",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "45": {
+   "path": "kazaYeri.saat",
+   "kind": "mirror",
+   "section": "yol-cevre"
+  },
+  "46": {
+   "path": "yolCevre.havaDurumu",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "47": {
+   "path": "yolCevre.yolSinifi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "48": {
+   "path": "yolCevre.akisYonu",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "49": {
+   "path": "yolCevre.yolTipi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "50": {
+   "path": "yolCevre.kaplamaTipi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "51": {
+   "path": "yolCevre.yolYuzeyi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "52": {
+   "path": "yolCevre.yolYuzeyHatalari",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "53": {
+   "path": "yolCevre.yerinKonumu",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "54": {
+   "path": "yolCevre.cevreOzelligi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "55": {
+   "path": "yolCevre.seritSayisi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "56": {
+   "path": "yolEkipman.yolSeritCizgisi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "57": {
+   "path": "yolCevre.platform",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "58": {
+   "path": "yolCevre.yolElemanlari",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "59": {
+   "path": "guzergah.yatay",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "60": {
+   "path": "guzergah.dikey",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "61": {
+   "path": "yolCevre.kazaYeriIsaretleme",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "62": {
+   "path": "yolCevre.isikliSesliUyari",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "63": {
+   "path": "yolCevre.korNokta",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "64": {
+   "path": "yolCevre.yoldaCalisma",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "65": {
+   "path": "yolCevre.yoldaCalismaIsaretleme",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "66": {
+   "path": "yolCevre.gecitOzellikleri",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "67": {
+   "path": "yolCevre.aydinlatma",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "68": {
+   "path": "yolCevre.cevreDiger",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "69": {
+   "path": "yolCevre.yolunOzelligi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "70": {
+   "path": "yolCevre.yolunYapiOzelligi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "71": {
+   "path": "guzergah.yatayDikey",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "72": {
+   "path": "yolCevre.kesitselDuzen",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "73": {
+   "path": "yolCevre.duzYol",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "74": {
+   "path": "yolCevre.egimliYol",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "75": {
+   "path": "yolCevre.isikliKontrolluAlan",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "76": {
+   "path": "yolCevre.virajliYol",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "77": {
+   "path": "yolCevre.digerKarakteristik",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "78": {
+   "path": "yolCevre.hizRejimi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "79": {
+   "path": "yolEkipman.trafikIsaretLevhasi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "80": {
+   "path": "yolEkipman.yatayIsaretleme",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "81": {
+   "path": "yolCevre.kavsak",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "82": {
+   "path": "yolCevre.gorusMesafesi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "83": {
+   "path": "yolCevre.drenaj",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "84": {
+   "path": "yolCevre.yolKenariGuvenlik",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "85": {
+   "path": "yolCevre.geciciDurum",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "86": {
+   "path": "yolCevre.olcuReferans",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "87": {
+   "path": "yolCevre.veriYeterliligi",
+   "kind": "scalar",
+   "section": "yol-cevre"
+  },
+  "90": {
+   "path": "suruculer[].adi",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "91": {
+   "path": "suruculer[].tckn",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "92": {
+   "path": "suruculer[].dogumTarihi",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "93": {
+   "path": "suruculer[].cinsiyet",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "94": {
+   "path": "suruculer[].boy",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "95": {
+   "path": "suruculer[].kilo",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "96": {
+   "path": "suruculer[].tenGozRengi",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "97": {
+   "path": "suruculer[].belgeDurumu",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "98": {
+   "path": "suruculer[].belgeIli",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "99": {
+   "path": "suruculer[].belgeIlcesi",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "100": {
+   "path": "suruculer[].belgeNo",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "101": {
+   "path": "suruculer[].ogrenim",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "102": {
+   "path": "suruculer[].adaylik",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "103": {
+   "path": "suruculer[].kazaSonucu",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "104": {
+   "path": "suruculer[].alkol",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "105": {
+   "path": "suruculer[].psikoFizikselSuphe",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "106": {
+   "path": "suruculer[].koruyucuTertibat",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "107": {
+   "path": "suruculer[].ozelTertibat",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "108": {
+   "path": "suruculer[].egitim",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "109": {
+   "path": "suruculer[].meslek",
+   "kind": "surucu",
+   "section": "suruculer"
+  },
+  "116": {
+   "path": "araclar[].cinsi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "117": {
+   "path": "araclar[].motorGucu",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "118": {
+   "path": "araclar[].markaRenkTip",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "119": {
+   "path": "araclar[].kullanimAmaci",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "120": {
+   "path": "araclar[].fenniMuayeneBitis",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "121": {
+   "path": "araclar[].sahibi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "122": {
+   "path": "araclar[].emniyetKemeri",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "123": {
+   "path": "araclar[].yolcuAdedi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "124": {
+   "path": "araclar[].ozelTertibat",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "125": {
+   "path": "araclar[].istihapAsimi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "126": {
+   "path": "araclar[].gabariYukleme",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "127": {
+   "path": "araclar[].zorunluTrafikSigortasi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "128": {
+   "path": "araclar[].kasko",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "129": {
+   "path": "araclar[].ihtiyariMaliSorumluluk",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "130": {
+   "path": "araclar[].koltukFerdiKaza",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "131": {
+   "path": "araclar[].tasimacilikYukSigortasi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "132": {
+   "path": "araclar[].tehlikeliMaddeSigortasi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "133": {
+   "path": "araclar[].yesilKart",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "134": {
+   "path": "araclar[].sinirSigortasi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "135": {
+   "path": "araclar[].guvenceHesabi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "136": {
+   "path": "araclar[].hasarEkspertizKayitlari",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "137": {
+   "path": "araclar[].onarimGecmisi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "138": {
+   "path": "araclar[].teknikGecmis",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "139": {
+   "path": "araclar[].veriCeliskileri",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "140": {
+   "path": "araclar[].bulgularAktarimi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "141": {
+   "path": "araclar[].yukDegeri",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "142": {
+   "path": "araclar[].yukCinsi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "143": {
+   "path": "araclar[].yukSonHali",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "144": {
+   "path": "araclar[].avadanlik",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "145": {
+   "path": "araclar[].yetkiBelgesi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "146": {
+   "path": "araclar[].bakim",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "147": {
+   "path": "araclar[].servisRehber",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "148": {
+   "path": "araclar[].eskortluk",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "149": {
+   "path": "araclar[].farSisAydinlatma",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "150": {
+   "path": "araclar[].parkFrenLambalari",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "151": {
+   "path": "araclar[].sinyalLambalari",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "152": {
+   "path": "araclar[].camFilmi",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "153": {
+   "path": "araclar[].amortisorMakas",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "154": {
+   "path": "araclar[].direksiyonRot",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "155": {
+   "path": "araclar[].frenSistemleri",
+   "kind": "arac",
+   "section": "araclar"
+  },
+  "162": {
+   "path": "yayalar[].adSoyad",
+   "kind": "yaya",
+   "section": "yayalar"
+  },
+  "163": {
+   "path": "yayalar[].tckn",
+   "kind": "yaya",
+   "section": "yayalar"
+  },
+  "164": {
+   "path": "yayalar[].dogumTarihi",
+   "kind": "yaya",
+   "section": "yayalar"
+  },
+  "165": {
+   "path": "yayalar[].cinsiyet",
+   "kind": "yaya",
+   "section": "yayalar"
+  },
+  "166": {
+   "path": "yayalar[].kazaSonucu",
+   "kind": "yaya",
+   "section": "yayalar"
+  },
+  "167": {
+   "path": "yayalar[].kurallar",
+   "kind": "yaya",
+   "section": "yayalar"
+  },
+  "168": {
+   "path": "yayalar[].kazaOncesiHareket",
+   "kind": "yaya",
+   "section": "yayalar"
+  },
+  "169": {
+   "path": "yayalar[].giysi",
+   "kind": "yaya",
+   "section": "yayalar"
+  },
+  "170": {
+   "path": "yayalar[].alkol",
+   "kind": "yaya",
+   "section": "yayalar"
+  },
+  "171": {
+   "path": "yayalar[].kusurlar",
+   "kind": "yaya",
+   "section": "yayalar"
+  },
+  "172": {
+   "path": "yayalar[].meslek",
+   "kind": "yaya",
+   "section": "yayalar"
+  },
+  "178": {
+   "path": "yolcular[].adSoyad",
+   "kind": "yolcu",
+   "section": "yolcular"
+  },
+  "179": {
+   "path": "yolcular[].tckn",
+   "kind": "yolcu",
+   "section": "yolcular"
+  },
+  "180": {
+   "path": "yolcular[].dogumTarihi",
+   "kind": "yolcu",
+   "section": "yolcular"
+  },
+  "181": {
+   "path": "yolcular[].kazaSonucu",
+   "kind": "yolcu",
+   "section": "yolcular"
+  },
+  "182": {
+   "path": "yolcular[].kurallar",
+   "kind": "yolcu",
+   "section": "yolcular"
+  },
+  "183": {
+   "path": "yolcular[].aractaYer",
+   "kind": "yolcu",
+   "section": "yolcular"
+  },
+  "184": {
+   "path": "yolcular[].guvenlikEkipmani",
+   "kind": "yolcu",
+   "section": "yolcular"
+  },
+  "185": {
+   "path": "yolcular[].kusurlar",
+   "kind": "yolcu",
+   "section": "yolcular"
+  },
+  "186": {
+   "path": "yolcular[].meslek",
+   "kind": "yolcu",
+   "section": "yolcular"
+  }
+ },
+ "entityCols": {
+  "surucu": [
+   "D",
+   "H",
+   "K"
+  ],
+  "arac": [
+   "D",
+   "G",
+   "K"
+  ],
+  "yaya": [
+   "D",
+   "H",
+   "K"
+  ],
+  "yolcu": [
+   "D",
+   "H",
+   "K"
+  ]
+ },
+ "st02Cards": [
+  {
+   "factorId": "yol-elemanlari.gun-durumu",
+   "sheet": "3.",
+   "titleRow": 8,
+   "statusRow": 10,
+   "block": 90,
+   "cells": {
+    "ekDosya": "V8",
+    "durum": "V10",
+    "derece": "V13",
+    "teknikTanim": "F18",
+    "uygulama": "S18",
+    "sinifAciklama": "F21",
+    "sinifKod": "X21",
+    "sinif": "B23",
+    "somutTespit": "F24",
+    "somutKod": "U24",
+    "incelemeDurumu": "F26",
+    "incelemeKod": "U26",
+    "tedbir": "F28",
+    "tedbirKod": "U28",
+    "muteala": "F30",
+    "sorumlu": "F33",
+    "hakimSavci": "S33"
+   }
+  },
+  {
+   "factorId": "yol-elemanlari.saat-dakika",
+   "sheet": "3.",
+   "titleRow": 38,
+   "statusRow": 40,
+   "block": 130,
+   "cells": {
+    "ekDosya": "V38",
+    "durum": "V40",
+    "derece": "V43",
+    "teknikTanim": "F48",
+    "uygulama": "S48",
+    "sinifAciklama": "F51",
+    "sinifKod": "X51",
+    "sinif": "B53",
+    "somutTespit": "F54",
+    "somutKod": "U54",
+    "incelemeDurumu": "F56",
+    "incelemeKod": "U56",
+    "tedbir": "F58",
+    "tedbirKod": "U58",
+    "muteala": "F60",
+    "sorumlu": "F63",
+    "hakimSavci": "S63"
+   }
+  },
+  {
+   "factorId": "yol-elemanlari.hava-durumu",
+   "sheet": "3.",
+   "titleRow": 68,
+   "statusRow": 70,
+   "block": 170,
+   "cells": {
+    "ekDosya": "V68",
+    "durum": "V70",
+    "derece": "V73",
+    "teknikTanim": "F78",
+    "uygulama": "S78",
+    "sinifAciklama": "F81",
+    "sinifKod": "X81",
+    "sinif": "B83",
+    "somutTespit": "F84",
+    "somutKod": "U84",
+    "incelemeDurumu": "F86",
+    "incelemeKod": "U86",
+    "tedbir": "F88",
+    "tedbirKod": "U88",
+    "muteala": "F90",
+    "sorumlu": "F93",
+    "hakimSavci": "S93"
+   }
+  },
+  {
+   "factorId": "yol-elemanlari.yolun-sinifi",
+   "sheet": "3.",
+   "titleRow": 98,
+   "statusRow": 100,
+   "block": 210,
+   "cells": {
+    "ekDosya": "V98",
+    "durum": "V100",
+    "derece": "V103",
+    "teknikTanim": "F108",
+    "uygulama": "S108",
+    "sinifAciklama": "F111",
+    "sinifKod": "X111",
+    "sinif": "B113",
+    "somutTespit": "F114",
+    "somutKod": "U114",
+    "incelemeDurumu": "F116",
+    "incelemeKod": "U116",
+    "tedbir": "F118",
+    "tedbirKod": "U118",
+    "muteala": "F120",
+    "sorumlu": "F123",
+    "hakimSavci": "S123"
+   }
+  },
+  {
+   "factorId": "yol-elemanlari.yolun-akis-yonu",
+   "sheet": "3.",
+   "titleRow": 128,
+   "statusRow": 130,
+   "block": 250,
+   "cells": {
+    "ekDosya": "V128",
+    "durum": "V130",
+    "derece": "V133",
+    "teknikTanim": "F138",
+    "uygulama": "S138",
+    "sinifAciklama": "F141",
+    "sinifKod": "X141",
+    "sinif": "B143",
+    "somutTespit": "F144",
+    "somutKod": "U144",
+    "incelemeDurumu": "F146",
+    "incelemeKod": "U146",
+    "tedbir": "F148",
+    "tedbirKod": "U148",
+    "muteala": "F150",
+    "sorumlu": "F153",
+    "hakimSavci": "S153"
+   }
+  },
+  {
+   "factorId": "yol-elemanlari.yolun-tipi",
+   "sheet": "3.",
+   "titleRow": 158,
+   "statusRow": 160,
+   "block": 290,
+   "cells": {
+    "ekDosya": "V158",
+    "durum": "V160",
+    "derece": "V163",
+    "teknikTanim": "F168",
+    "uygulama": "S168",
+    "sinifAciklama": "F171",
+    "sinifKod": "X171",
+    "sinif": "B173",
+    "somutTespit": "F174",
+    "somutKod": "U174",
+    "incelemeDurumu": "F176",
+    "incelemeKod": "U176",
+    "tedbir": "F178",
+    "tedbirKod": "U178",
+    "muteala": "F180",
+    "sorumlu": "F183",
+    "hakimSavci": "S183"
+   }
+  },
+  {
+   "factorId": "yol-elemanlari.yolun-kaplama-cinsi",
+   "sheet": "3.",
+   "titleRow": 188,
+   "statusRow": 190,
+   "block": 330,
+   "cells": {
+    "ekDosya": "V188",
+    "durum": "V190",
+    "derece": "V193",
+    "teknikTanim": "F198",
+    "uygulama": "S198",
+    "sinifAciklama": "F201",
+    "sinifKod": "X201",
+    "sinif": "B203",
+    "somutTespit": "F204",
+    "somutKod": "U204",
+    "incelemeDurumu": "F206",
+    "incelemeKod": "U206",
+    "tedbir": "F208",
+    "tedbirKod": "U208",
+    "muteala": "F210",
+    "sorumlu": "F213",
+    "hakimSavci": "S213"
+   }
+  },
+  {
+   "factorId": "yol-elemanlari.yolun-yuzeyi",
+   "sheet": "3.",
+   "titleRow": 218,
+   "statusRow": 220,
+   "block": 370,
+   "cells": {
+    "ekDosya": "V218",
+    "durum": "V220",
+    "derece": "V223",
+    "teknikTanim": "F228",
+    "uygulama": "S228",
+    "sinifAciklama": "F231",
+    "sinifKod": "X231",
+    "sinif": "B233",
+    "somutTespit": "F234",
+    "somutKod": "U234",
+    "incelemeDurumu": "F236",
+    "incelemeKod": "U236",
+    "tedbir": "F238",
+    "tedbirKod": "U238",
+    "muteala": "F240",
+    "sorumlu": "F243",
+    "hakimSavci": "S243"
+   }
+  }
+ ],
+ "v1Cards": [
+  {
+   "factorId": "arac.arac-cinsi",
+   "sheet": "4",
+   "titleRow": 11,
+   "valueRow": 12,
+   "statusRow": 13,
+   "cells": {
+    "incelemeDurumu": "E13",
+    "muteala": "E16",
+    "durum": "V13"
+   }
+  },
+  {
+   "factorId": "arac.modeli-motor-gucu",
+   "sheet": "4",
+   "titleRow": 21,
+   "valueRow": 22,
+   "statusRow": 23,
+   "cells": {
+    "incelemeDurumu": "E23",
+    "muteala": "E26",
+    "durum": "V23"
+   }
+  },
+  {
+   "factorId": "arac.markasi-rengi-tipi-kg",
+   "sheet": "4",
+   "titleRow": 31,
+   "valueRow": 32,
+   "statusRow": 33,
+   "cells": {
+    "incelemeDurumu": "E33",
+    "muteala": "E36",
+    "durum": "V33"
+   }
+  },
+  {
+   "factorId": "arac.kullanim-amaci",
+   "sheet": "4",
+   "titleRow": 41,
+   "valueRow": 42,
+   "statusRow": 43,
+   "cells": {
+    "incelemeDurumu": "E43",
+    "muteala": "E46",
+    "durum": "V43"
+   }
+  },
+  {
+   "factorId": "arac.aracin-fenni-muayenesi",
+   "sheet": "4",
+   "titleRow": 51,
+   "valueRow": 52,
+   "statusRow": 53,
+   "cells": {
+    "incelemeDurumu": "E53",
+    "muteala": "E56",
+    "durum": "V53"
+   }
+  },
+  {
+   "factorId": "arac.tasit-sahibi",
+   "sheet": "4",
+   "titleRow": 61,
+   "valueRow": 62,
+   "statusRow": 63,
+   "cells": {
+    "incelemeDurumu": "E63",
+    "muteala": "E66",
+    "durum": "V63"
+   }
+  },
+  {
+   "factorId": "arac.arac-emniyet-kemeri",
+   "sheet": "4",
+   "titleRow": 71,
+   "valueRow": 72,
+   "statusRow": 73,
+   "cells": {
+    "incelemeDurumu": "E73",
+    "muteala": "E76",
+    "durum": "V73"
+   }
+  },
+  {
+   "factorId": "arac.yolcu-adedi",
+   "sheet": "4",
+   "titleRow": 81,
+   "valueRow": 82,
+   "statusRow": 83,
+   "cells": {
+    "incelemeDurumu": "E83",
+    "muteala": "E86",
+    "durum": "V83"
+   }
+  },
+  {
+   "factorId": "arac.araca-ait-ozel-koruyucu-tertibatlar",
+   "sheet": "4",
+   "titleRow": 91,
+   "valueRow": 92,
+   "statusRow": 93,
+   "cells": {
+    "incelemeDurumu": "E93",
+    "muteala": "E96",
+    "durum": "V93"
+   }
+  },
+  {
+   "factorId": "arac.aracin-istihap-haddi",
+   "sheet": "4",
+   "titleRow": 101,
+   "valueRow": 102,
+   "statusRow": 103,
+   "cells": {
+    "incelemeDurumu": "E103",
+    "muteala": "E106",
+    "durum": "V103"
+   }
+  },
+  {
+   "factorId": "arac.gabari-asilmismi-veya-yukleme-durumu",
+   "sheet": "4",
+   "titleRow": 111,
+   "valueRow": 112,
+   "statusRow": 113,
+   "cells": {
+    "incelemeDurumu": "E113",
+    "muteala": "E116",
+    "durum": "V113"
+   }
+  },
+  {
+   "factorId": "arac.mali-sigorta-adi-police-no-tarihi",
+   "sheet": "4",
+   "titleRow": 121,
+   "valueRow": 122,
+   "statusRow": 123,
+   "cells": {
+    "incelemeDurumu": "E123",
+    "muteala": "E126",
+    "durum": "V123"
+   }
+  },
+  {
+   "factorId": "arac.kasko-sigorta",
+   "sheet": "4",
+   "titleRow": 131,
+   "valueRow": 132,
+   "statusRow": 133,
+   "cells": {
+    "incelemeDurumu": "E133",
+    "muteala": "E136",
+    "durum": "V133"
+   }
+  },
+  {
+   "factorId": "arac.ihtiyari-mali-sigorta",
+   "sheet": "4",
+   "titleRow": 141,
+   "valueRow": 142,
+   "statusRow": 143,
+   "cells": {
+    "incelemeDurumu": "E143",
+    "muteala": "E146",
+    "durum": "V143"
+   }
+  },
+  {
+   "factorId": "arac.zorunlu-koltuk-ferdi-kaza-sigortasi",
+   "sheet": "4",
+   "titleRow": 151,
+   "valueRow": 152,
+   "statusRow": 153,
+   "cells": {
+    "incelemeDurumu": "E153",
+    "muteala": "E156",
+    "durum": "V153"
+   }
+  },
+  {
+   "factorId": "arac.arac-yol-yetki-belgesi",
+   "sheet": "4",
+   "titleRow": 161,
+   "valueRow": 162,
+   "statusRow": 163,
+   "cells": {
+    "incelemeDurumu": "E163",
+    "muteala": "E166",
+    "durum": "V163"
+   }
+  },
+  {
+   "factorId": "arac.yukun-degeri",
+   "sheet": "4",
+   "titleRow": 171,
+   "valueRow": 172,
+   "statusRow": 173,
+   "cells": {
+    "incelemeDurumu": "E173",
+    "muteala": "E176",
+    "durum": "V173"
+   }
+  },
+  {
+   "factorId": "arac.yukun-cinsi",
+   "sheet": "4",
+   "titleRow": 181,
+   "valueRow": 182,
+   "statusRow": 183,
+   "cells": {
+    "incelemeDurumu": "E183",
+    "muteala": "E186",
+    "durum": "V183"
+   }
+  },
+  {
+   "factorId": "arac.yukun-son-hali",
+   "sheet": "4",
+   "titleRow": 191,
+   "valueRow": 192,
+   "statusRow": 193,
+   "cells": {
+    "incelemeDurumu": "E193",
+    "muteala": "E196",
+    "durum": "V193"
+   }
+  },
+  {
+   "factorId": "arac.arac-avadanliklari-mevcutmu",
+   "sheet": "4",
+   "titleRow": 201,
+   "valueRow": 202,
+   "statusRow": 203,
+   "cells": {
+    "incelemeDurumu": "E203",
+    "muteala": "E206",
+    "durum": "V203"
+   }
+  },
+  {
+   "factorId": "arac.arac-yetki-belgesi",
+   "sheet": "4",
+   "titleRow": 211,
+   "valueRow": 212,
+   "statusRow": 213,
+   "cells": {
+    "incelemeDurumu": "E213",
+    "muteala": "E216",
+    "durum": "V213"
+   }
+  },
+  {
+   "factorId": "arac.aracin-son-bakim-tarihi-ozel-araclarda-muyene-aranacak-resmi-sirket-veya-ozel-kurum-kuruluslarda-son-bakim-tarihi-aranacak",
+   "sheet": "4",
+   "titleRow": 221,
+   "valueRow": 222,
+   "statusRow": 223,
+   "cells": {
+    "incelemeDurumu": "E223",
+    "muteala": "E226",
+    "durum": "V223"
+   }
+  },
+  {
+   "factorId": "arac.servis-aracinda-rehber-varmi",
+   "sheet": "4",
+   "titleRow": 231,
+   "valueRow": 232,
+   "statusRow": 233,
+   "cells": {
+    "incelemeDurumu": "E233",
+    "muteala": "E236",
+    "durum": "V233"
+   }
+  },
+  {
+   "factorId": "arac.eskortluk-hizmeti",
+   "sheet": "4",
+   "titleRow": 241,
+   "valueRow": 242,
+   "statusRow": 243,
+   "cells": {
+    "incelemeDurumu": "E243",
+    "muteala": "E246",
+    "durum": "V243"
+   }
+  },
+  {
+   "factorId": "arac.arac-ici-kamera",
+   "sheet": "4",
+   "titleRow": 251,
+   "valueRow": 252,
+   "statusRow": 253,
+   "cells": {
+    "incelemeDurumu": "E253",
+    "muteala": "E256",
+    "durum": "V253"
+   }
+  },
+  {
+   "factorId": "arac.arac-far-ve-sis-lambalari",
+   "sheet": "4",
+   "titleRow": 261,
+   "valueRow": 262,
+   "statusRow": 263,
+   "cells": {
+    "incelemeDurumu": "E263",
+    "muteala": "E266",
+    "durum": "V263"
+   }
+  },
+  {
+   "factorId": "arac.arac-dur-sinyalleri",
+   "sheet": "4",
+   "titleRow": 271,
+   "valueRow": 272,
+   "statusRow": 273,
+   "cells": {
+    "incelemeDurumu": "E273",
+    "muteala": "E276",
+    "durum": "V273"
+   }
+  },
+  {
+   "factorId": "arac.arac-sinyal-lambalari",
+   "sheet": "4",
+   "titleRow": 281,
+   "valueRow": 282,
+   "statusRow": 283,
+   "cells": {
+    "incelemeDurumu": "E283",
+    "muteala": "E286",
+    "durum": "V283"
+   }
+  },
+  {
+   "factorId": "arac.arac-cam-filmleri",
+   "sheet": "4",
+   "titleRow": 291,
+   "valueRow": 292,
+   "statusRow": 293,
+   "cells": {
+    "incelemeDurumu": "E293",
+    "muteala": "E296",
+    "durum": "V293"
+   }
+  },
+  {
+   "factorId": "arac.amortisor-makas-arizalari",
+   "sheet": "4",
+   "titleRow": 301,
+   "valueRow": 302,
+   "statusRow": 303,
+   "cells": {
+    "incelemeDurumu": "E303",
+    "muteala": "E306",
+    "durum": "V303"
+   }
+  },
+  {
+   "factorId": "arac.direksiyon-rot-ve-rotil-arizalari",
+   "sheet": "4",
+   "titleRow": 311,
+   "valueRow": 312,
+   "statusRow": 313,
+   "cells": {
+    "incelemeDurumu": "E313",
+    "muteala": "E316",
+    "durum": "V313"
+   }
+  },
+  {
+   "factorId": "arac.frenler",
+   "sheet": "4",
+   "titleRow": 321,
+   "valueRow": 322,
+   "statusRow": 323,
+   "cells": {
+    "incelemeDurumu": "E323",
+    "muteala": "E326",
+    "durum": "V323"
+   }
+  },
+  {
+   "factorId": "arac.motor-ve-diferansiyel-arizalari",
+   "sheet": "4",
+   "titleRow": 331,
+   "valueRow": 332,
+   "statusRow": 333,
+   "cells": {
+    "incelemeDurumu": "E333",
+    "muteala": "E336",
+    "durum": "V333"
+   }
+  },
+  {
+   "factorId": "arac.sanzuman-hidrolik-saft-arizalari",
+   "sheet": "4",
+   "titleRow": 341,
+   "valueRow": 342,
+   "statusRow": 343,
+   "cells": {
+    "incelemeDurumu": "E343",
+    "muteala": "E346",
+    "durum": "V343"
+   }
+  },
+  {
+   "factorId": "arac.elektrik-donanimina-bagli-arizalar",
+   "sheet": "4",
+   "titleRow": 351,
+   "valueRow": 352,
+   "statusRow": 353,
+   "cells": {
+    "incelemeDurumu": "E353",
+    "muteala": "E356",
+    "durum": "V353"
+   }
+  },
+  {
+   "factorId": "arac.arac-hiz-metre-gostergesi",
+   "sheet": "4",
+   "titleRow": 361,
+   "valueRow": 362,
+   "statusRow": 363,
+   "cells": {
+    "incelemeDurumu": "E363",
+    "muteala": "E366",
+    "durum": "V363"
+   }
+  },
+  {
+   "factorId": "arac.arac-hiz-vites-konumu",
+   "sheet": "4",
+   "titleRow": 371,
+   "valueRow": 372,
+   "statusRow": 373,
+   "cells": {
+    "incelemeDurumu": "E373",
+    "muteala": "E376",
+    "durum": "V373"
+   }
+  },
+  {
+   "factorId": "arac.takograf-kontrolu",
+   "sheet": "4",
+   "titleRow": 381,
+   "valueRow": 382,
+   "statusRow": 383,
+   "cells": {
+    "incelemeDurumu": "E383",
+    "muteala": "E386",
+    "durum": "V383"
+   }
+  },
+  {
+   "factorId": "arac.arac-aynalari",
+   "sheet": "4",
+   "titleRow": 391,
+   "valueRow": 392,
+   "statusRow": 393,
+   "cells": {
+    "incelemeDurumu": "E393",
+    "muteala": "E396",
+    "durum": "V393"
+   }
+  },
+  {
+   "factorId": "arac.arac-cam-silecekleri",
+   "sheet": "4",
+   "titleRow": 401,
+   "valueRow": 402,
+   "statusRow": 403,
+   "cells": {
+    "incelemeDurumu": "E403",
+    "muteala": "E406",
+    "durum": "V403"
+   }
+  },
+  {
+   "factorId": "arac.digerleri",
+   "sheet": "4",
+   "titleRow": 411,
+   "valueRow": 412,
+   "statusRow": 413,
+   "cells": {
+    "incelemeDurumu": "E413",
+    "muteala": "E416",
+    "durum": "V413"
+   }
+  },
+  {
+   "factorId": "arac.d-r-plakasi-plakasi-modeli",
+   "sheet": "4",
+   "titleRow": 421,
+   "valueRow": 422,
+   "statusRow": 423,
+   "cells": {
+    "incelemeDurumu": "E423",
+    "muteala": "E426",
+    "durum": "V423"
+   }
+  },
+  {
+   "factorId": "arac.kapali-kasa-dorse-dry-van-box-trailer",
+   "sheet": "4",
+   "titleRow": 431,
+   "valueRow": 432,
+   "statusRow": 433,
+   "cells": {
+    "incelemeDurumu": "E433",
+    "muteala": "E436",
+    "durum": "V433"
+   }
+  },
+  {
+   "factorId": "surucu.surucunun-cinsiyeti-yasi",
+   "sheet": "5",
+   "titleRow": 14,
+   "valueRow": 15,
+   "statusRow": 16,
+   "cells": {
+    "incelemeDurumu": "E16",
+    "muteala": "E19",
+    "durum": "V16"
+   }
+  },
+  {
+   "factorId": "surucu.boyu-kilosu-ten-rengi",
+   "sheet": "5",
+   "titleRow": 24,
+   "valueRow": 25,
+   "statusRow": 26,
+   "cells": {
+    "incelemeDurumu": "E26",
+    "muteala": "E29",
+    "durum": "V26"
+   }
+  },
+  {
+   "factorId": "surucu.surucunun-son-saglik-tarihi",
+   "sheet": "5",
+   "titleRow": 34,
+   "valueRow": 35,
+   "statusRow": 36,
+   "cells": {
+    "incelemeDurumu": "E36",
+    "muteala": "E39",
+    "durum": "V36"
+   }
+  },
+  {
+   "factorId": "surucu.egitimi-calistigi-kurumu-veya-kurulusu-meslegi-gorevi",
+   "sheet": "5",
+   "titleRow": 44,
+   "valueRow": 45,
+   "statusRow": 46,
+   "cells": {
+    "incelemeDurumu": "E46",
+    "muteala": "E49",
+    "durum": "V46"
+   }
+  },
+  {
+   "factorId": "surucu.surucu-reaksiyon-suresi",
+   "sheet": "5",
+   "titleRow": 54,
+   "valueRow": 55,
+   "statusRow": 56,
+   "cells": {
+    "incelemeDurumu": "E56",
+    "muteala": "E59",
+    "durum": "V56"
+   }
+  },
+  {
+   "factorId": "surucu.psikoteknik",
+   "sheet": "5",
+   "titleRow": 64,
+   "valueRow": 65,
+   "statusRow": 66,
+   "cells": {
+    "incelemeDurumu": "E66",
+    "muteala": "E69",
+    "durum": "V66"
+   }
+  },
+  {
+   "factorId": "surucu.ticari-resmi-arac-kullanma-ehliyeti",
+   "sheet": "5",
+   "titleRow": 74,
+   "valueRow": 75,
+   "statusRow": 76,
+   "cells": {
+    "incelemeDurumu": "E76",
+    "muteala": "E79",
+    "durum": "V76"
+   }
+  },
+  {
+   "factorId": "surucu.surucu-ozel-izinli",
+   "sheet": "5",
+   "titleRow": 83,
+   "valueRow": 84,
+   "statusRow": 85,
+   "cells": {
+    "incelemeDurumu": "E85",
+    "muteala": "E88",
+    "durum": "V85"
+   }
+  },
+  {
+   "factorId": "surucu.surucu-kisisel-koruyucu-ekipmanlari",
+   "sheet": "5",
+   "titleRow": 93,
+   "valueRow": 94,
+   "statusRow": 95,
+   "cells": {
+    "incelemeDurumu": "E95",
+    "muteala": "E98",
+    "durum": "V95"
+   }
+  },
+  {
+   "factorId": "surucu.surucu-guzergah-formu",
+   "sheet": "5",
+   "titleRow": 103,
+   "valueRow": 104,
+   "statusRow": 105,
+   "cells": {
+    "incelemeDurumu": "E105",
+    "muteala": "E108",
+    "durum": "V105"
+   }
+  },
+  {
+   "factorId": "surucu.emniyet-kemeri",
+   "sheet": "5",
+   "titleRow": 113,
+   "valueRow": 114,
+   "statusRow": 115,
+   "cells": {
+    "incelemeDurumu": "E115",
+    "muteala": "E118",
+    "durum": "V115"
+   }
+  },
+  {
+   "factorId": "surucu.surucunun-alkol-kontrolu",
+   "sheet": "5",
+   "titleRow": 123,
+   "valueRow": 124,
+   "statusRow": 125,
+   "cells": {
+    "incelemeDurumu": "E125",
+    "muteala": "E128",
+    "durum": "V125"
+   }
+  },
+  {
+   "factorId": "surucu.surucunun-beklenmedik-davranislari",
+   "sheet": "5",
+   "titleRow": 133,
+   "valueRow": 134,
+   "statusRow": 135,
+   "cells": {
+    "incelemeDurumu": "E135",
+    "muteala": "E138",
+    "durum": "V135"
+   }
+  },
+  {
+   "factorId": "surucu.surucunun-son-sefer-gorev-gunu",
+   "sheet": "5",
+   "titleRow": 143,
+   "valueRow": 144,
+   "statusRow": 145,
+   "cells": {
+    "incelemeDurumu": "E145",
+    "muteala": "E148",
+    "durum": "V145"
+   }
+  },
+  {
+   "factorId": "surucu.surucu-kaza-sonrasi-onlemi",
+   "sheet": "5",
+   "titleRow": 153,
+   "valueRow": 154,
+   "statusRow": 155,
+   "cells": {
+    "incelemeDurumu": "E155",
+    "muteala": "E158",
+    "durum": "V155"
+   }
+  },
+  {
+   "factorId": "surucu.src-tasidigi-yolcu-yuk-hakkinda-egitimi-mevcutmu",
+   "sheet": "5",
+   "titleRow": 163,
+   "valueRow": 164,
+   "statusRow": 165,
+   "cells": {
+    "incelemeDurumu": "E165",
+    "muteala": "E168",
+    "durum": "V165"
+   }
+  },
+  {
+   "factorId": "surucu.carpmadan-sonra-surucu-durumu",
+   "sheet": "5",
+   "titleRow": 173,
+   "valueRow": 174,
+   "statusRow": 175,
+   "cells": {
+    "incelemeDurumu": "E175",
+    "muteala": "E178",
+    "durum": "V175"
+   }
+  },
+  {
+   "factorId": "surucu.carpmadan-sonra-surucu-hastane-deyse-elbisesi-pantolon-rengi-kriminal-112-dr-beyani",
+   "sheet": "5",
+   "titleRow": 183,
+   "valueRow": 184,
+   "statusRow": 185,
+   "cells": {
+    "incelemeDurumu": "E185",
+    "muteala": "E188",
+    "durum": "V185"
+   }
+  },
+  {
+   "factorId": "surucu.suruculerin-araclara-gore-gorus-mesafesi",
+   "sheet": "5",
+   "titleRow": 193,
+   "valueRow": 194,
+   "statusRow": 195,
+   "cells": {
+    "incelemeDurumu": "E195",
+    "muteala": "E198",
+    "durum": "V195"
+   }
+  },
+  {
+   "factorId": "surucu.surucunun-surucu-belgesi-herhangi-bir-suctan-geri-alinma-islemi-varmi",
+   "sheet": "5",
+   "titleRow": 203,
+   "valueRow": 204,
+   "statusRow": 205,
+   "cells": {
+    "incelemeDurumu": "E205",
+    "muteala": "E208",
+    "durum": "V205"
+   }
+  },
+  {
+   "factorId": "surucu.surucunun-daha-once-kazasi-varmi",
+   "sheet": "5",
+   "titleRow": 213,
+   "valueRow": 214,
+   "statusRow": 215,
+   "cells": {
+    "incelemeDurumu": "E215",
+    "muteala": "E218",
+    "durum": "V215"
+   }
+  },
+  {
+   "factorId": "surucu.sucta-tekerrur-ve-ozel-tehlikeli-sucu-varmi",
+   "sheet": "5",
+   "titleRow": 223,
+   "valueRow": 224,
+   "statusRow": 225,
+   "cells": {
+    "incelemeDurumu": "E225",
+    "muteala": "E228",
+    "durum": "V225"
+   }
+  },
+  {
+   "factorId": "yolcu.yolcunun-yasi",
+   "sheet": "6",
+   "titleRow": 13,
+   "valueRow": 14,
+   "statusRow": 15,
+   "cells": {
+    "incelemeDurumu": "E15",
+    "muteala": "E18",
+    "durum": "V15"
+   }
+  },
+  {
+   "factorId": "yolcu.yolcunun-bulundugu-arac",
+   "sheet": "6",
+   "titleRow": 23,
+   "valueRow": 24,
+   "statusRow": 25,
+   "cells": {
+    "incelemeDurumu": "E25",
+    "muteala": "E28",
+    "durum": "V25"
+   }
+  },
+  {
+   "factorId": "yolcu.yolcunun-emniyet-kemeri",
+   "sheet": "6",
+   "titleRow": 33,
+   "valueRow": 34,
+   "statusRow": 35,
+   "cells": {
+    "incelemeDurumu": "E35",
+    "muteala": "E38",
+    "durum": "V35"
+   }
+  },
+  {
+   "factorId": "yolcu.yolcununalkol-ilac-veya-uyusturucu-etkisi-altinda-kas-kontrolundeki-bozukluk",
+   "sheet": "6",
+   "titleRow": 43,
+   "valueRow": 44,
+   "statusRow": 45,
+   "cells": {
+    "incelemeDurumu": "E45",
+    "muteala": "E48",
+    "durum": "V45"
+   }
+  },
+  {
+   "factorId": "yolcu.carpmadan-sonra-yolcularin-durumu",
+   "sheet": "6",
+   "titleRow": 53,
+   "valueRow": 54,
+   "statusRow": 55,
+   "cells": {
+    "incelemeDurumu": "E55",
+    "muteala": "E58",
+    "durum": "V55"
+   }
+  },
+  {
+   "factorId": "yolcu.yolcu-oturma-pozisyonu-ve-sirt-dayama-durumu-durumu",
+   "sheet": "6",
+   "titleRow": 63,
+   "valueRow": 64,
+   "statusRow": 65,
+   "cells": {
+    "incelemeDurumu": "E65",
+    "muteala": "E68",
+    "durum": "V65"
+   }
+  },
+  {
+   "factorId": "yaya.dogum-tarihi-yasi",
+   "sheet": "9Y",
+   "titleRow": 13,
+   "valueRow": 14,
+   "statusRow": 15,
+   "cells": {
+    "incelemeDurumu": "E15",
+    "muteala": "E18",
+    "durum": "V15"
+   }
+  },
+  {
+   "factorId": "yaya.yayanin-boyu",
+   "sheet": "9Y",
+   "titleRow": 23,
+   "valueRow": 24,
+   "statusRow": 25,
+   "cells": {
+    "incelemeDurumu": "E25",
+    "muteala": "E28",
+    "durum": "V25"
+   }
+  },
+  {
+   "factorId": "yaya.yayanin-kilosu",
+   "sheet": "9Y",
+   "titleRow": 33,
+   "valueRow": 34,
+   "statusRow": 35,
+   "cells": {
+    "incelemeDurumu": "E35",
+    "muteala": "E38",
+    "durum": "V35"
+   }
+  },
+  {
+   "factorId": "yaya.yayanin-giysi-rengi",
+   "sheet": "9Y",
+   "titleRow": 43,
+   "valueRow": 44,
+   "statusRow": 45,
+   "cells": {
+    "incelemeDurumu": "E45",
+    "muteala": "E48",
+    "durum": "V45"
+   }
+  },
+  {
+   "factorId": "yaya.yayanin-carpilma-noktasi",
+   "sheet": "9Y",
+   "titleRow": 53,
+   "valueRow": 54,
+   "statusRow": 55,
+   "cells": {
+    "incelemeDurumu": "E55",
+    "muteala": "E58",
+    "durum": "V55"
+   }
+  },
+  {
+   "factorId": "yaya.yayanin-alkol-durumu",
+   "sheet": "9Y",
+   "titleRow": 63,
+   "valueRow": 64,
+   "statusRow": 65,
+   "cells": {
+    "incelemeDurumu": "E65",
+    "muteala": "E68",
+    "durum": "V65"
+   }
+  }
+ ],
+ "detect": {
+  "sheet": "Grş 1",
+  "cell": "B27",
+  "startsWith": "1.1"
+ }
+}

@@ -4,7 +4,8 @@ import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { useAuthStore } from '@/store/authStore'
 import { useSummary } from '@/engine/selectors'
-import { GROUP_TITLES } from '@/content'
+import { GROUP_TITLES, GROUP_META } from '@/content'
+import { groupBase } from '@/engine/routes'
 import { formatDateTR } from '@/engine/excel-compat'
 import { MODULES } from '@/modules/registry'
 import { cn } from '@/ui/cn'
@@ -35,21 +36,28 @@ export function AppShell() {
     else void listCases()
   }, [])
 
-  const entityNav = (kind: 'araclar' | 'suruculer' | 'yolcular' | 'yayalar', base: string, label: string, sheet: string): NavItem => ({ to: `${base}/1`, label: `${label} (${Math.max(1, c[kind].length)})`, sheet })
+  const KIND: Record<string, 'araclar' | 'suruculer' | 'yolcular' | 'yayalar'> = { arac: 'araclar', surucu: 'suruculer', yolcu: 'yolcular', yaya: 'yayalar' }
+  // Rapor sırası: Excel sayfa sırası (1. → 2. → '3.' ST-02 → sonuç1 → 4 → 5 → 6 → 9Y). ST-02 araç grubu 4. Araç'ın hemen ardına gelir; v1 "Yol ve Çevre" yalnız anahtarla.
+  const SIRA = ['yol-elemanlari', 'yol-cevre', 'sonuc', 'arac', 'arac-st02', 'surucu', 'yolcu', 'yaya']
+  const groupItem = (g: string): NavItem | null => {
+    const meta = GROUP_META.find((x) => x.group === g)
+    if (!meta || meta.count === meta.drafts) return null
+    if (meta.legacy && !settings.showLegacy) return null
+    const kind = meta.perEntity ? KIND[meta.perEntity] : null
+    const base = groupBase(g)
+    return { to: kind ? `${base}/1` : base, label: `${GROUP_TITLES[g] ?? g}${kind ? ` (${Math.max(1, c[kind].length)})` : ''}`, sheet: meta.sheet, badge: meta.template === 'st02' && meta.sheet === 'Tanım' ? 'hazırlanıyor' : undefined }
+  }
+  const raporItems: NavItem[] = [
+    { to: '/rapor/aciklamalar', label: '1. Açıklamalar', sheet: '1.' },
+    { to: '/analiz/yer-istatistik', label: '2. Yer, Zaman ve İstatistik', sheet: '2.' },
+    ...SIRA.map((g) => (g === 'sonuc' ? { to: '/sonuc', label: 'Sonuç Özeti', sheet: 'sonuç1' } : groupItem(g))).filter((x): x is NavItem => !!x),
+  ]
+  const taslakGruplar = GROUP_META.filter((g) => g.count === g.drafts).map((g) => g.group)
   const groups: NavGroup[] = [
-    { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş · Kapak', sheet: 'Giriş' }, { to: '/dosya/veri', label: 'Veri Girişi', sheet: 'Grş 1' }] },
-    { title: 'Rapor', items: [
-      { to: '/rapor/aciklamalar', label: '1. Açıklamalar', sheet: '1.' },
-      { to: '/analiz/yer-istatistik', label: '2. Yer, Zaman ve İstatistik', sheet: '2.' },
-      { to: '/analiz/yol-cevre', label: '3. Yol ve Çevre', sheet: '3' },
-      { to: '/sonuc', label: 'Sonuç Özeti', sheet: 'sonuç1' },
-      entityNav('araclar', '/analiz/arac', '4. Araç', '4'),
-      entityNav('suruculer', '/analiz/surucu', '5. Sürücü', '5'),
-      entityNav('yolcular', '/analiz/yolcu', '6. Yolcu', '6'),
-      entityNav('yayalar', '/analiz/yaya', '9Y. Yaya', '9Y'),
-    ] },
+    { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş · Kapak', sheet: 'Giriş' }, { to: '/dosya/veri', label: 'Veri Girişi', sheet: 'Grş 1 · Bil List' }] },
+    { title: 'Rapor', items: raporItems },
     { title: 'Modüller', items: MODULES.map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: m.name, sheet: m.pages[0]?.sheetName, badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
-    ...(settings.showDrafts ? [{ title: 'Taslak gruplar', items: ['dorse', 'iz', 'olu-yarali', 'kaza-nedeni'].map((g) => ({ to: `/analiz/grup/${g}`, label: GROUP_TITLES[g] ?? g, sheet: 'Tanım' })) }] : []),
+    ...(settings.showDrafts ? [{ title: 'Taslak gruplar', items: taslakGruplar.map((g) => ({ to: `/analiz/grup/${g}`, label: GROUP_TITLES[g] ?? g, sheet: 'Tanım' })) }] : []),
     { title: 'Araçlar', items: [{ to: '/bag-haritasi', label: 'Bağ Haritası ve Kontroller' }, { to: '/rapor/onizleme', label: 'Rapor Önizleme (A4)' }, ...(isAdmin ? [{ to: '/ayarlar', label: 'Ayarlar (Yönetici)', sheet: 'Tanım · BİLGİ HESAP' }] : [])] },
   ]
 

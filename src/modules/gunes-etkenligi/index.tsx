@@ -32,9 +32,10 @@ export const manifest: ModuleManifest = {
     { route: '/modul/gunes/hesap', title: 'Hesap', sheetName: 'Hesap' }, { route: '/modul/gunes/siniflandirma', title: 'Sınıflandırma', sheetName: 'sınıflandırma' },
     { route: '/modul/gunes/rapor', title: 'Rapor Çıktısı', sheetName: 'Rapor_cıktı' }, { route: '/modul/gunes/kurumsal', title: 'Kurumsal Model', sheetName: 'Kurumsal_Model' },
   ],
-  hooks: [{ targetFactorId: 'yol-cevre.saat-dakika', suggest: 'suggestFromGlare' }, { targetFactorId: 'yol-cevre.gun-durumu', suggest: 'suggestFromGlare' }],
+  hooks: [{ targetFactorId: 'yol-elemanlari.saat-dakika', suggest: 'suggestFromGlare' }, { targetFactorId: 'yol-elemanlari.gun-durumu', suggest: 'suggestFromGlare' },
+    { targetFactorId: 'yol-cevre.saat-dakika', suggest: 'suggestFromGlare' }, { targetFactorId: 'yol-cevre.gun-durumu', suggest: 'suggestFromGlare' }],
   settingsSchema: 'thetaBands[{max,sinif,K}], varsayilanReaksiyon=1.5, varsayilanPitch=0, varsayilanUtcOfset=3, oneriEslemesi{sinif→incelemeDurumu}',
-  reportSections: [{ id: 'gunes', title: 'Güneş Etkenliği Değerlendirmesi', after: 'yol-cevre' }],
+  reportSections: [{ id: 'gunes', title: 'Güneş Etkenliği Değerlendirmesi', after: 'yol-elemanlari' }],
   goldenTests: 'tests/golden/gunes.test.ts',
 }
 

@@ -1,8 +1,33 @@
 # Excel Analizi (otomatik üretilmiş bölüm)
 
-Kaynak: `EĞİTİM 001.xlsx` ve `2.2 Gunes_Etkenligi_Model.xlsx`. Üretici: `scripts/extract/build_content.py`.
+Kaynak: v1 arşivi `EGITIM_001_v1.xlsx` (10.10.2026), v2 `EĞİTİM 001.xlsx` (25.10.2026) ve `2.2 Gunes_Etkenligi_Model.xlsx`. Üretici: `scripts/extract/build_content.py`. v2 değişiklikleri: `docs/excel-v2-degisiklikler.md`.
 
 ## 1. Sayfa envanteri
+
+### 1a. v2 (güncel)
+
+| # | Sayfa | Boyut | Formül | Dizi | Değer | x14 DV | DV | x14 CF | Köprü | Görsel |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | `Sayfa6` | A1:AP2298 | 0 | 0 | 20902 | 0 | 0 | 0 | 1 | 0 |
+| 1 | `BİLGİ HESAP` | A1:AM1289 | 0 | 0 | 2126 | 0 | 0 | 0 | 0 | 0 |
+| 2 | `Bil List` | A1:AB420 | 284 | 0 | 745 | 0 | 0 | 0 | 0 | 9 |
+| 3 | `Tanım` | A1:HX33524 | 99926 | 0 | 347934 | 0 | 0 | 0 | 1 | 18 |
+| 4 | `Giriş` | A1:Y39 | 2 | 0 | 16 | 5 | 1 | 0 | 1 | 3 |
+| 5 | `Grş 1` | A1:K210 | 215 | 0 | 92 | 20 | 1 | 0 | 1 | 0 |
+| 6 | `1.` | A1:AE13 | 27 | 0 | 19 | 0 | 1 | 0 | 1 | 1 |
+| 7 | `2.` | A1:AV405 | 76 | 0 | 193 | 3 | 2 | 0 | 3 | 1 |
+| 8 | `3.` | A1:AB1356 | 799 | 0 | 769 | 91 | 1 | 0 | 1 | 5 |
+| 9 | `4` | A1:AZ439 | 1550 | 0 | 1724 | 0 | 5 | 0 | 2 | 2 |
+| 10 | `5` | A1:AZ232 | 468 | 0 | 815 | 0 | 4 | 0 | 1 | 1 |
+| 11 | `6` | A1:AZ109 | 154 | 0 | 212 | 0 | 4 | 0 | 1 | 1 |
+| 12 | `9Y` | A1:AZ109 | 153 | 0 | 233 | 0 | 4 | 0 | 1 | 1 |
+| 13 | `sonuç1` | A1:L43 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 14 | `19` | A1:AV132 | 72 | 0 | 552 | 0 | 0 | 0 | 5 | 1 |
+| 15 | `Sayfa3` | A1:D91 | 0 | 0 | 240 | 0 | 0 | 0 | 0 | 0 |
+| 16 | `Sayfa4` | A1:G16 | 3 | 0 | 47 | 0 | 0 | 0 | 0 | 0 |
+| 17 | `Sayfa2` | A1:A1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### 1b. v1 arşivi
 
 | # | Sayfa | Boyut | Formül | Dizi | Değer | x14 DV | DV | x14 CF | Köprü | Görsel |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -321,8 +346,92 @@ graph LR
 | kaza-nedeni | `kaza-nedeni.kazanin-temel-nedeni` 11.4. Kazanın Temel Nedeni | cardSelect | factor | kisi | (taslak) ← Tanım!B1740 |
 | kaza-nedeni | `kaza-nedeni.kaza-icin-tedbir-alinabilirmi` 11.5. Kaza için tedbir alınabilirmi | cardSelect | factor | kisi | (taslak) ← Tanım!B1743 |
 | kaza-nedeni | `kaza-nedeni.kazanin-ozelligi` 11.6. kazanın Özelliği | cardSelect | factor | kisi | (taslak) ← Tanım!B1746 |
+| yol-elemanlari | `yol-elemanlari.gun-durumu` 2.1 GÜN DURUMU | yolCevre.gunDurumu | factor | st02 | 3.!B8 ← Tanım!C90 |
+| yol-elemanlari | `yol-elemanlari.saat-dakika` 2.2 SAAT/DAKİKA | kazaYeri.saat | factor | st02 | 3.!B38 ← Tanım!C130 |
+| yol-elemanlari | `yol-elemanlari.hava-durumu` 2.3 HAVA DURUMU | yolCevre.havaDurumu | factor | st02 | 3.!B68 ← Tanım!C170 |
+| yol-elemanlari | `yol-elemanlari.yolun-sinifi` 3.1 YOLUN SINIFI | yolCevre.yolSinifi | factor | st02 | 3.!B98 ← Tanım!C210 |
+| yol-elemanlari | `yol-elemanlari.yolun-akis-yonu` 3.2 YOLUN AKIŞ YÖNÜ | yolCevre.akisYonu | factor | st02 | 3.!B128 ← Tanım!C250 |
+| yol-elemanlari | `yol-elemanlari.yolun-tipi` 3.3 YOLUN TİPİ | yolCevre.yolTipi | factor | st02 | 3.!B158 ← Tanım!C290 |
+| yol-elemanlari | `yol-elemanlari.yolun-kaplama-cinsi` 3.4 YOLUN KAPLAMA CİNSİ | yolCevre.kaplamaTipi | factor | st02 | 3.!B188 ← Tanım!C330 |
+| yol-elemanlari | `yol-elemanlari.yolun-yuzeyi` 3.5 YOLUN YÜZEYİ | yolCevre.yolYuzeyi | factor | st02 | 3.!B218 ← Tanım!C370 |
+| yol-elemanlari | `yol-elemanlari.kazaya-etki-eden-yol-yuzey-hatalari` 3.6 KAZAYA ETKİ EDEN YOL YÜZEY HATALARI | yolCevre.yolYuzeyHatalari | factor | st02 | (Tanım bloğu) ← Tanım!C410 |
+| yol-elemanlari | `yol-elemanlari.kazanin-meydana-geldigi-yerin-konumu` 3.7 KAZANIN MEYDANA GELDİĞİ YERİN KONUMU | yolCevre.yerinKonumu | factor | st02 | (Tanım bloğu) ← Tanım!C450 |
+| yol-elemanlari | `yol-elemanlari.yolun-cevre-ozelligi` 3.8 YOLUN ÇEVRE ÖZELLİĞİ | yolCevre.cevreOzelligi | factor | st02 | (Tanım bloğu) ← Tanım!C490 |
+| yol-elemanlari | `yol-elemanlari.yolun-serit-sayisi` 3.9 YOLUN ŞERİT SAYISI | yolCevre.seritSayisi | factor | st02 | (Tanım bloğu) ← Tanım!C530 |
+| yol-elemanlari | `yol-elemanlari.yolun-serit-cizgisi` 3.10 YOLUN ŞERİT ÇİZGİSİ | yolEkipman.yolSeritCizgisi | factor | st02 | (Tanım bloğu) ← Tanım!C570 |
+| yol-elemanlari | `yol-elemanlari.yolun-platformu` 3.11 YOLUN PLATFORMU | yolCevre.platform | factor | st02 | (Tanım bloğu) ← Tanım!C610 |
+| yol-elemanlari | `yol-elemanlari.yol-elemanlari` 3.12 YOL ELEMANLARI | yolCevre.yolElemanlari | factor | st02 | (Tanım bloğu) ← Tanım!C650 |
+| yol-elemanlari | `yol-elemanlari.yolun-yatay-egimi` 3.13 YOLUN YATAY EĞİMİ | guzergah.yatay | factor | st02 | (Tanım bloğu) ← Tanım!C690 |
+| yol-elemanlari | `yol-elemanlari.yolun-dikey-egimi` 3.14 YOLUN DİKEY EĞİMİ | guzergah.dikey | factor | st02 | (Tanım bloğu) ← Tanım!C730 |
+| yol-elemanlari | `yol-elemanlari.kaza-yeri-isaretleme` 3.15 KAZA YERİ İŞARETLEME | yolCevre.kazaYeriIsaretleme | factor | st02 | (Tanım bloğu) ← Tanım!C770 |
+| yol-elemanlari | `yol-elemanlari.isikli-ve-sesli-uyarilar` 3.16 IŞIKLI VE SESLİ UYARILAR | yolCevre.isikliSesliUyari | factor | st02 | (Tanım bloğu) ← Tanım!C810 |
+| yol-elemanlari | `yol-elemanlari.kor-nokta-ve-gorus-engelleri` 3.17 KÖR NOKTA VE GÖRÜŞ ENGELLERİ | yolCevre.korNokta | factor | st02 | (Tanım bloğu) ← Tanım!C850 |
+| yol-elemanlari | `yol-elemanlari.yolda-calisma` 3.18 YOLDA ÇALIŞMA | yolCevre.yoldaCalisma | factor | st02 | (Tanım bloğu) ← Tanım!C890 |
+| yol-elemanlari | `yol-elemanlari.yolda-calisma-isaretleme` 3.19 YOLDA ÇALIŞMA İŞARETLEME | yolCevre.yoldaCalismaIsaretleme | factor | st02 | (Tanım bloğu) ← Tanım!C930 |
+| yol-elemanlari | `yol-elemanlari.gecitler` 3.20 GEÇİTLER | yolCevre.gecitOzellikleri | factor | st02 | (Tanım bloğu) ← Tanım!C970 |
+| yol-elemanlari | `yol-elemanlari.yolda-aydinlatma-durumu` 3.21 YOLDA AYDINLATMA DURUMU | yolCevre.aydinlatma | factor | st02 | (Tanım bloğu) ← Tanım!C1010 |
+| yol-elemanlari | `yol-elemanlari.cevre-ve-diger-ozellikler` 3.22 ÇEVRE VE DİĞER ÖZELLİKLER | yolCevre.cevreDiger | factor | st02 | (Tanım bloğu) ← Tanım!C1050 |
+| yol-elemanlari | `yol-elemanlari.yolun-yuzeyi-2` 3.23 YOLUN YÜZEYİ | yolCevre.yolunOzelligi | factor | st02 | (Tanım bloğu) ← Tanım!C1090 |
+| yol-elemanlari | `yol-elemanlari.yolun-yapi-ozelligi` 3.24 YOLUN YAPI ÖZELLİĞİ | yolCevre.yolunYapiOzelligi | factor | st02 | (Tanım bloğu) ← Tanım!C1130 |
+| yol-elemanlari | `yol-elemanlari.karakteristik-yol-yapisi` 3.25 KARAKTERİSTİK YOL YAPISI | guzergah.yatayDikey | factor | st02 | (Tanım bloğu) ← Tanım!C1170 |
+| yol-elemanlari | `yol-elemanlari.yolun-kesitsel-yapisal-duzeni` 3.26 YOLUN KESİTSEL / YAPISAL DÜZENİ | yolCevre.kesitselDuzen | factor | st02 | (Tanım bloğu) ← Tanım!C1210 |
+| yol-elemanlari | `yol-elemanlari.duz-yol` 3.27 DÜZ YOL | yolCevre.duzYol | factor | st02 | (Tanım bloğu) ← Tanım!C1250 |
+| yol-elemanlari | `yol-elemanlari.egimli-yol` 3.28 EĞİMLİ YOL | yolCevre.egimliYol | factor | st02 | (Tanım bloğu) ← Tanım!C1290 |
+| yol-elemanlari | `yol-elemanlari.isikli-kontrollu-yol-alan` 3.29 IŞIKLI KONTROLLÜ YOL / ALAN | yolCevre.isikliKontrolluAlan | factor | st02 | (Tanım bloğu) ← Tanım!C1330 |
+| yol-elemanlari | `yol-elemanlari.virajli-yol` 3.30 VİRAJLI YOL | yolCevre.virajliYol | factor | st02 | (Tanım bloğu) ← Tanım!C1370 |
+| yol-elemanlari | `yol-elemanlari.diger-karakteristik-yol-yapisi` 3.31 DİĞER KARAKTERİSTİK YOL YAPISI | yolCevre.digerKarakteristik | factor | st02 | (Tanım bloğu) ← Tanım!C1410 |
+| yol-elemanlari | `yol-elemanlari.hiz-siniri-ve-hiz-rejimi` 3.32 HIZ SINIRI VE HIZ REJİMİ | yolCevre.hizRejimi | factor | st02 | (Tanım bloğu) ← Tanım!C1450 |
+| yol-elemanlari | `yol-elemanlari.trafik-isaret-levhalari` 3.33 TRAFİK İŞARET LEVHALARI | yolEkipman.trafikIsaretLevhasi | factor | st02 | (Tanım bloğu) ← Tanım!C1490 |
+| yol-elemanlari | `yol-elemanlari.dur-cizgisi-yol-ver-cizgisi-diger-yatay-isaretlemeler` 3.34 DUR ÇİZGİSİ – YOL VER ÇİZGİSİ – DİĞER YATAY İŞARETLEMELER | yolEkipman.yatayIsaretleme | factor | st02 | (Tanım bloğu) ← Tanım!C1530 |
+| yol-elemanlari | `yol-elemanlari.kavsak-yapisi-ve-kavsak-kontrolu` 3.35 KAVŞAK YAPISI VE KAVŞAK KONTROLÜ | yolCevre.kavsak | factor | st02 | (Tanım bloğu) ← Tanım!C1570 |
+| yol-elemanlari | `yol-elemanlari.gorus-mesafesi-ve-gorulebilirlik-alani` 3.36 GÖRÜŞ MESAFESİ VE GÖRÜLEBİLİRLİK ALANI | yolCevre.gorusMesafesi | factor | st02 | (Tanım bloğu) ← Tanım!C1610 |
+| yol-elemanlari | `yol-elemanlari.drenaj-ve-su-tahliyesi` 3.37 DRENAJ VE SU TAHLİYESİ | yolCevre.drenaj | factor | st02 | (Tanım bloğu) ← Tanım!C1650 |
+| yol-elemanlari | `yol-elemanlari.yol-kenari-guvenlik-alani` 3.38 YOL KENARI GÜVENLİK ALANI | yolCevre.yolKenariGuvenlik | factor | st02 | (Tanım bloğu) ← Tanım!C1690 |
+| yol-elemanlari | `yol-elemanlari.gecici-sonradan-degisen-olay-yeri-durumu` 3.39 GEÇİCİ / SONRADAN DEĞİŞEN OLAY YERİ DURUMU | yolCevre.geciciDurum | factor | st02 | (Tanım bloğu) ← Tanım!C1730 |
+| yol-elemanlari | `yol-elemanlari.olay-yeri-olcu-ve-referans-sistemi` 3.40 OLAY YERİ ÖLÇÜ VE REFERANS SİSTEMİ | yolCevre.olcuReferans | factor | st02 | (Tanım bloğu) ← Tanım!C1770 |
+| yol-elemanlari | `yol-elemanlari.kaza-mahalli-veri-yeterliligi-ve-rekonstruksiyon-siniri` 3.41 KAZA MAHALLİ VERİ YETERLİLİĞİ VE REKONSTRÜKSİYON SINIRI | yolCevre.veriYeterliligi | factor | st02 | (Tanım bloğu) ← Tanım!C1810 |
+| arac-st02 | `arac-st02.arac-cinsi` 5.1 ARAÇ CİNSİ | araclar[].cinsi | factor | st02 | (Tanım bloğu) ← Tanım!C1850 |
+| arac-st02 | `arac-st02.motor-gucu` 5.2 MOTOR GÜCÜ | araclar[].motorGucu | factor | st02 | (Tanım bloğu) ← Tanım!C1890 |
+| arac-st02 | `arac-st02.aracin-marka-renk-tip-bilgileri` 5.3 ARACIN MARKA – RENK – TİP BİLGİLERİ | araclar[].markaRenkTip | factor | st02 | (Tanım bloğu) ← Tanım!C1930 |
+| arac-st02 | `arac-st02.aracin-kullanim-amaci` 5.4 ARACIN KULLANIM AMACI | araclar[].kullanimAmaci | factor | st02 | (Tanım bloğu) ← Tanım!C1970 |
+| arac-st02 | `arac-st02.aracin-fenni-muayenesi` 5.5 ARACIN FENNİ MUAYENESİ | araclar[].fenniMuayeneBitis | factor | st02 | (Tanım bloğu) ← Tanım!C2010 |
+| arac-st02 | `arac-st02.tasit-sahibi` 5.6 TAŞIT SAHİBİ | araclar[].sahibi | factor | st02 | (Tanım bloğu) ← Tanım!C2050 |
+| arac-st02 | `arac-st02.aracin-emniyet-kemeri` 5.7 ARACIN EMNİYET KEMERİ | araclar[].emniyetKemeri | factor | st02 | (Tanım bloğu) ← Tanım!C2090 |
+| arac-st02 | `arac-st02.yolcu-adedi` 5.8 YOLCU ADEDİ | araclar[].yolcuAdedi | factor | st02 | (Tanım bloğu) ← Tanım!C2130 |
+| arac-st02 | `arac-st02.araca-ait-ozel-tertibatlar` 5.9 ARACA AİT ÖZEL TERTİBATLAR | araclar[].ozelTertibat | factor | st02 | (Tanım bloğu) ← Tanım!C2170 |
+| arac-st02 | `arac-st02.aracin-istihap-haddi` 5.10 ARACIN İSTİHAP HADDİ | araclar[].istihapAsimi | factor | st02 | (Tanım bloğu) ← Tanım!C2210 |
+| arac-st02 | `arac-st02.gabari-ve-yukleme` 5.11 GABARİ VE YÜKLEME | araclar[].gabariYukleme | factor | st02 | (Tanım bloğu) ← Tanım!C2250 |
+| arac-st02 | `arac-st02.zorunlu-trafik-sigortasi` 5.12 ZORUNLU TRAFİK SİGORTASI | araclar[].zorunluTrafikSigortasi | factor | st02 | (Tanım bloğu) ← Tanım!C2290 |
+| arac-st02 | `arac-st02.kasko-sigortasi` 5.13 KASKO SİGORTASI | araclar[].kasko | factor | st02 | (Tanım bloğu) ← Tanım!C2330 |
+| arac-st02 | `arac-st02.ihtiyari-mali-sorumluluk-sigortasi` 5.14 İHTİYARİ MALİ SORUMLULUK SİGORTASI | araclar[].ihtiyariMaliSorumluluk | factor | st02 | (Tanım bloğu) ← Tanım!C2370 |
+| arac-st02 | `arac-st02.zorunlu-koltuk-ferdi-kaza-sigortasi` 5.15 ZORUNLU KOLTUK FERDİ KAZA SİGORTASI | araclar[].koltukFerdiKaza | factor | st02 | (Tanım bloğu) ← Tanım!C2410 |
+| arac-st02 | `arac-st02.tasimacilik-ve-yuk-sigortalari` 5.16 TAŞIMACILIK VE YÜK SİGORTALARI | araclar[].tasimacilikYukSigortasi | factor | st02 | (Tanım bloğu) ← Tanım!C2450 |
+| arac-st02 | `arac-st02.tehlikeli-madde-ve-ozel-yuk-sigortalari` 5.17 TEHLİKELİ MADDE VE ÖZEL YÜK SİGORTALARI | araclar[].tehlikeliMaddeSigortasi | factor | st02 | (Tanım bloğu) ← Tanım!C2490 |
+| arac-st02 | `arac-st02.yesil-kart-sigortasi` 5.18 YEŞİL KART SİGORTASI | araclar[].yesilKart | factor | st02 | (Tanım bloğu) ← Tanım!C2530 |
+| arac-st02 | `arac-st02.sinir-sigortasi` 5.19 SINIR SİGORTASI | araclar[].sinirSigortasi | factor | st02 | (Tanım bloğu) ← Tanım!C2570 |
+| arac-st02 | `arac-st02.guvence-hesabi` 5.20 GÜVENCE HESABI | araclar[].guvenceHesabi | factor | st02 | (Tanım bloğu) ← Tanım!C2610 |
+| arac-st02 | `arac-st02.sigorta-hasar-ve-ekspertiz-kayitlari` 5.21 SİGORTA HASAR VE EKSPERTİZ KAYITLARI | araclar[].hasarEkspertizKayitlari | factor | st02 | (Tanım bloğu) ← Tanım!C2650 |
+| arac-st02 | `arac-st02.sigorta-onarim-ve-parca-degisim-gecmisi` 5.22 SİGORTA ONARIM VE PARÇA DEĞİŞİM GEÇMİŞİ | araclar[].onarimGecmisi | factor | st02 | (Tanım bloğu) ← Tanım!C2690 |
+| arac-st02 | `arac-st02.sigorta-kaynakli-arac-teknik-gecmisi-ve-kronolojik-izleme` 5.23 SİGORTA KAYNAKLI ARAÇ TEKNİK GEÇMİŞİ VE KRONOLOJİK İZLEME | araclar[].teknikGecmis | factor | st02 | (Tanım bloğu) ← Tanım!C2730 |
+| arac-st02 | `arac-st02.sigorta-kayitlarinda-teknik-veri-celiskileri-ve-dogrulama` 5.24 SİGORTA KAYITLARINDA TEKNİK VERİ ÇELİŞKİLERİ VE DOĞRULAMA | araclar[].veriCeliskileri | factor | st02 | (Tanım bloğu) ← Tanım!C2770 |
+| arac-st02 | `arac-st02.sigorta-kayitlarindan-elde-edilen-teknik-bulgularin-ilgili-inceleme-alanlarina-aktarilmasi` 5.25 SİGORTA KAYITLARINDAN ELDE EDİLEN TEKNİK BULGULARIN İLGİLİ İNCELEME ALANLARINA AKTARILMASI | araclar[].bulgularAktarimi | factor | st02 | (Tanım bloğu) ← Tanım!C2810 |
+| arac-st02 | `arac-st02.yukun-degeri` 5.26 YÜKÜN DEĞERİ | araclar[].yukDegeri | factor | st02 | (Tanım bloğu) ← Tanım!C2850 |
+| arac-st02 | `arac-st02.yukun-cinsi` 5.27 YÜKÜN CİNSİ | araclar[].yukCinsi | factor | st02 | (Tanım bloğu) ← Tanım!C2890 |
+| arac-st02 | `arac-st02.yukun-son-hali` 5.28 YÜKÜN SON HALİ | araclar[].yukSonHali | factor | st02 | (Tanım bloğu) ← Tanım!C2930 |
+| arac-st02 | `arac-st02.aracin-avadanliklari` 5.29 ARACIN AVADANLIKLARI | araclar[].avadanlik | factor | st02 | (Tanım bloğu) ← Tanım!C2970 |
+| arac-st02 | `arac-st02.aracin-yetki-belgesi` 5.30 ARACIN YETKİ BELGESİ | araclar[].yetkiBelgesi | factor | st02 | (Tanım bloğu) ← Tanım!C3010 |
+| arac-st02 | `arac-st02.resm-ve-ticari-arac-bakimi` 5.31 RESMÎ VE TİCARİ ARAÇ BAKIMI | araclar[].bakim | factor | st02 | (Tanım bloğu) ← Tanım!C3050 |
+| arac-st02 | `arac-st02.servis-araclari-rehber-incelemesi` 5.32 SERVİS ARAÇLARI REHBER İNCELEMESİ | araclar[].servisRehber | factor | st02 | (Tanım bloğu) ← Tanım!C3090 |
+| arac-st02 | `arac-st02.eskortluk-hizmeti-incelemesi` 5.33 ESKORTLUK HİZMETİ İNCELEMESİ | araclar[].eskortluk | factor | st02 | (Tanım bloğu) ← Tanım!C3130 |
+| arac-st02 | `arac-st02.arac-far-ve-sis-aydinlatma-sistemleri` 5.34 ARAÇ FAR VE SİS AYDINLATMA SİSTEMLERİ | araclar[].farSisAydinlatma | factor | st02 | (Tanım bloğu) ← Tanım!C3170 |
+| arac-st02 | `arac-st02.arac-park-ve-fren-lambalari` 5.35 ARAÇ PARK VE FREN LAMBALARI | araclar[].parkFrenLambalari | factor | st02 | (Tanım bloğu) ← Tanım!C3210 |
+| arac-st02 | `arac-st02.arac-sinyal-lambalari` 5.36 ARAÇ SİNYAL LAMBALARI | araclar[].sinyalLambalari | factor | st02 | (Tanım bloğu) ← Tanım!C3250 |
+| arac-st02 | `arac-st02.arac-cam-filmleri` 5.37 ARAÇ CAM FİLMLERİ | araclar[].camFilmi | factor | st02 | (Tanım bloğu) ← Tanım!C3290 |
+| arac-st02 | `arac-st02.arac-amortisor-ve-makas-arizalari` 5.38 ARAÇ AMORTİSÖR VE MAKAS ARIZALARI | araclar[].amortisorMakas | factor | st02 | (Tanım bloğu) ← Tanım!C3330 |
+| arac-st02 | `arac-st02.direksiyon-rot-ve-rotil-arizalari` 5.39 DİREKSİYON, ROT VE ROTİL ARIZALARI | araclar[].direksiyonRot | factor | st02 | (Tanım bloğu) ← Tanım!C3370 |
+| arac-st02 | `arac-st02.arac-fren-sistemleri` 4.26 ARAÇ FREN SİSTEMLERİ | cardSelect | factor | st02 | (Tanım bloğu) ← Tanım!C3410 |
 
-Toplam kart: **178** (3: 31, 4: 50, 5: 22, 6: 15, 9Y: 22).
+Toplam kart: **262** (ST-02 yol: 44, ST-02 araç: 40; v1 — 3: 31, 4: 50, 5: 22, 6: 15, 9Y: 22).
 Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullanılmayan ve taslak olarak taşınan: **73**.
 
 ## 6. Durum kural profilleri (V sütunu IF zincirlerinden)
@@ -330,8 +439,9 @@ Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullan�
 - **yol-cevre** (ilk görüldüğü yer `3!V11`, sayfalar ['3']): `{"": "", "Yeterli": "ETKEN DEĞİL", "Yetersiz": "İNCELENMELİ", "Aranmadı": "ETKEN DEĞİL", "Yok": "ETKEN", "Davranış": "İNCELENMELİ", "Var": "ETKEN DEĞİL", "Belirsiz": "İNCELENMELİ"}`, tanımsız → `FALSE`
 - **arac** (ilk görüldüğü yer `4!V13`, sayfalar ['4']): `{"": "", "Yeterli": "ETKEN DEĞİL", "Yetersiz": "ÖZEL İSTEMLİ", "Aranmadı": "ETKEN DEĞİL", "Yok": "ETKEN", "Belirsiz": "İNCELEMELİ", "Var": "ETKEN DEĞİL"}`, tanımsız → `FALSE`
 - **kisi** (ilk görüldüğü yer `5!V16`, sayfalar ['5', '6', '9Y']): `{"": "", "Yeterli": "ETKEN DEĞİL", "Yetersiz": "İNCELENMELİ", "Aranmadı": "ETKEN DEĞİL", "Yok": "ETKEN", "Belirsiz": "ÖZEL İSTEMLİ", "Var": "ETKEN DEĞİL"}`, tanımsız → `FALSE`
+- **st02** (ilk görüldüğü yer `'3.'!V10`, sayfalar ['3.']): `{"": "", "Belirlenemedi": "ETKEN DEĞİL", "Kritik / zorunlu bağ": "İNCELENMELİ", "Doğrudan etkili": "ETKEN", "Katkı sağlayıcı": "İNCELENMELİ", "Ortam belirleyici": "İNCELENMELİ", "Bağ yok": "ETKEN DEĞİL"}`, tanımsız → `FALSE`
 
-## 7. Listeler: 130 ayrı kaynak aralığı
+## 7. Listeler: 261 ayrı kaynak aralığı
 
 | Liste | Kaynak | Öğe | Kullanım |
 |---|---|---|---|
@@ -339,18 +449,18 @@ Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullan�
 | `tanim-g4-g85` | `Tanım!G4:G85` | 81 | Giriş!M8:R8, Grş 1!D140:G140 |
 | `tanim-e86-e108` | `Tanım!E86:E108` | 3 | Giriş!M7:R7 |
 | `tanim-f62-f162` | `Tanım!F62:F162` | 101 | Giriş!M11 |
-| `tanim-e2-e7` | `Tanım!E2:E7` | 6 | Giriş!J4:R5 |
+| `tanim-e2-e7` | `Tanım!E2:E7` | 6 | Grş 1!D21:G21 |
 | `tanim-d60-d76` | `Tanım!D60:D76` | 16 | Giriş!M13:R13 |
 | `tanim-b46-b61` | `Tanım!B46:B61` | 14 | Giriş!N11:R11 |
 | `tanim-af3-af150` | `Tanım!AF3:AF150` | 0 | Giriş!M10:R10 |
 | `tanim-e86-e113` | `Tanım!E86:E113` | 3 | Giriş!J2:R3 |
-| `bilgi-hesap-b90-b97` | `BİLGİ HESAP!B90:B97` | 7 | Grş 1!E28:H28 |
-| `tanim-d23-d32` | `Tanım!D23:D32` | 8 | Grş 1!D123 D114 D92:D96 D85:D88 D75:D83 D107:F107, 3!E31 E207 E94 E104 E21 E118 E155 E145 E187 E135 E166 E177 E265 E74 E84 E283 E11 E197 E53 E217 E227 E274 E237 E246 E255 E292 E41 E63, 4!E423 E13 E23 E33 E43 E53 E63 E73 E83 E93 E103 E113 E123 E133 E143 E153 E163 E173 E183 E193 E203 E213 E223 E233 E243 E253 E263 E273 E283 E293 E303 E313 E323 E333 E343 E353 E363 E383 E393 E373 E403 E413 E433 AE423 AE13 AE23 AE33 AE43 AE53 AE63 AE73 AE83 AE93 AE103 AE113 AE123 AE133 AE143 AE153 AE163 AE173 AE183 AE193 AE203 AE213 AE223 AE233 AE243 AE253 AE263 AE273 AE283 AE293 AE303 AE313 AE323 AE333 AE343 AE353 AE363 AE383 AE393 AE373 AE403 AE413 AE433, 5!E36 E46 E56 E16 E26 E66 E76 E85 E95 E105 E115 E125 E135 E145 E155 E165 E175 E185 E195 E205 E215 E225 |
+| `bilgi-hesap-b90-b97` | `BİLGİ HESAP!B90:B97` | 7 | Grş 1!H28:K28 |
+| `tanim-d23-d32` | `Tanım!D23:D32` | 8 | 3!E31 E207 E94 E104 E21 E118 E155 E145 E187 E135 E166 E177 E265 E74 E84 E283 E11 E197 E53 E217 E227 E274 E237 E246 E255 E292 E41 E63 |
 | `bilgi-hesap-b243-b250` | `BİLGİ HESAP!B243:B250` | 7 | Grş 1!E113:H113 |
 | `bilgi-hesap-b253-b261` | `BİLGİ HESAP!B253:B261` | 0 | Grş 1!E122:H122 |
-| `bilgi-hesap-b264-b276` | `BİLGİ HESAP!B264:B276` | 12 | Grş 1!E131:H131 |
-| `tanim-g97-g103` | `Tanım!G97:G103` | 5 | Grş 1!J28 J113 J122 J131, 3!S103 S93 S83 |
-| `tanim-d37-d45` | `Tanım!D37:D45` | 6 | Grş 1!E34:G34 I34 D119:G119 I119 D128:G128 I128, 3!S298 S124 S70 S17 S59 S90 S80 S100 S141 S183 S37 S203 S161 S193 S172 S151 S110 S213 S223 S233 S242 S251 S260 S270 E288 S279 S27 S47, 4!AS299 AS29 AS49 S49 AS69 S69 AS89 S89 AS99 AS109 AS119 AS129 AS139 AS149 AS159 AS169 AS179 AS189 AS199 AS209 AS219 S239 S259 AS259 AS269 S269 AS289 S289 S309 AS309 AS329 S329 AS349 S349 AS359 AS369 S389 AS399 AS409 AS379 AS419 AS429 S29 AS19 S39 AS39 S59 AS59 S79 AS79 S99 S109 S119 S129 S139 S149 S159 S169 S179 S189 S199 S209 S219 S229 AS239 S249 AS229 AS249 S279 AS279 S299 S19 S319 AS319 S339 AS339 S359 S369 S379 AS389 S409 S419 S399 S429 S439 AS439, 5!S141 S32 S121 S52 S221 S22 S111 S161 S201 S231 S151 S62 S191 S72 S42 E81 S181 S91 S171 S101 S131 S211 |
+| `bilgi-hesap-b264-b276` | `BİLGİ HESAP!B264:B276` | 12 | Grş 1!H132:K132 |
+| `tanim-g97-g103` | `Tanım!G97:G103` | 6 | 3!S103 S93 S83 |
+| `tanim-d37-d45` | `Tanım!D37:D45` | 5 | 3!S298 S124 S70 S17 S59 S90 S80 S100 S141 S183 S37 S203 S161 S193 S172 S151 S110 S213 S223 S233 S242 S251 S260 S270 E288 S279 S27 S47 |
 | `tanim-c271-q271` | `Tanım!C271:Q271` | 13 | Grş 1!D47 |
 | `tanim-c270-l270` | `Tanım!C270:L270` | 0 | Grş 1!D49 |
 | `tanim-c344-h344` | `Tanım!C344:H344` | 6 | Grş 1!D139:G139 |
@@ -373,7 +483,7 @@ Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullan�
 | `grs-1-i143-k143` | `Grş 1!I143:K143` | 0 | Grş 1!D144:G144 D163:F163 |
 | `grs-1-i144-p144` | `Grş 1!I144:P144` | 4 | Grş 1!D145:F146 |
 | `grs-1-b967-b976` | `Grş 1!B967:B976` | 0 | Grş 1!D108:F108 |
-| `tanim-f62-f111` | `Tanım!F62:F111` | 50 | 1.!R3 T3, 2.!R3 T3, 3!R3 T3, 4!R3 T3 AR3 AT3 |
+| `tanim-f62-f111` | `Tanım!F62:F111` | 19 | 3!R3 T3 |
 | `tanim-f62-f71` | `Tanım!F62:F71` | 10 | 2.!U15 |
 | `tanim-g104-g144` | `Tanım!G104:G144` | 40 | 2.!N15 |
 | `tanim-ab2-ab27` | `Tanım!AB2:AB27` | 17 | 2.!U17 X17 |
@@ -382,36 +492,36 @@ Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullan�
 | `tanim-ap2-ap53` | `Tanım!AP2:AP53` | 51 | 2.!J15 |
 | `bilgi-hesap-b37-b43` | `BİLGİ HESAP!B37:B43` | 6 | 3!E62 |
 | `bilgi-hesap-b32-b36` | `BİLGİ HESAP!B32:B36` | 4 | 3!V39 |
-| `tanim-f62-f99` | `Tanım!F62:F99` | 38 | 3!Y127:Y129 |
-| `tanim-b446-b454` | `Tanım!B446:B454` | 8 | 3!E73:G73 |
-| `tanim-e61-e80` | `Tanım!E61:E80` | 19 | 3!J144 H144 |
+| `tanim-f62-f99` | `Tanım!F62:F99` | 19 | 3!Y127:Y129 |
+| `tanim-b446-b454` | `Tanım!B446:B454` | 0 | 3!E73:G73 |
+| `tanim-e61-e80` | `Tanım!E61:E80` | 17 | 3!J144 H144 |
 | `bilgi-hesap-b189-b199` | `BİLGİ HESAP!B189:B199` | 9 | 3!E176 |
 | `bilgi-hesap-b151-b158` | `BİLGİ HESAP!B151:B158` | 7 | 3!E165 |
 | `bilgi-hesap-b207-b215` | `BİLGİ HESAP!B207:B215` | 9 | 3!E206 |
-| `tanim-b565-b569` | `Tanım!B565:B569` | 4 | 3!E154:K154 |
+| `tanim-b565-b569` | `Tanım!B565:B569` | 0 | 3!E154:K154 |
 | `bilgi-hesap-b233-b241` | `BİLGİ HESAP!B233:B241` | 8 | 3!E196 |
 | `bilgi-hesap-b223-b230` | `BİLGİ HESAP!B223:B230` | 7 | 3!E186 |
 | `bilgi-hesap-b48-b56` | `BİLGİ HESAP!B48:B56` | 9 | 3!E93 |
-| `tanim-e40-e60` | `Tanım!E40:E60` | 21 | 3!E90:O90 E100:O100 E298:O298 E124:O124 E80:O80 E47:O47 E37:O37 E17:O17 E59:O59 E70:O70 E110:O110 E151:O151 E161:O161 E172:O172 E183:O183 E193:O193 E203:O203 E213:O213 E223:O223 E233:O233 E242:O242 E251:O251 E260:O260 E270:O270 P288:Z288 E279:O279 E27:O27 E141:O141, 4!E29:O29 E39:O39 E49:O49 E59:O59 E69:O69 E79:O79 E89:O89 E99:O99 E109:O109 E119:O119 E129:O129 E139:O139 E149:O149 E159:O159 E169:O169 E179:O179 E189:O189 E199:O199 E209:O209 E219:O219 E229:O229 E239:O239 E249:O249 E259:O259 E269:O269 E279:O279 E289:O289 E299:O299 AE309:AO309 E319:O319 E329:O329 E339:O339 E349:O349 E359:O359 E369:O369 E379:O379 E389:O389 E409:O409 E419:O419 E399:O399 E429:O429 E439:O439 E19:O19 AE29:AO29 AE39:AO39 AE49:AO49 AE59:AO59 AE69:AO69 AE79:AO79 AE89:AO89 AE99:AO99 AE109:AO109 AE119:AO119 AE129:AO129 AE139:AO139 AE149:AO149 AE159:AO159 AE169:AO169 AE179:AO179 AE189:AO189 AE199:AO199 AE209:AO209 AE219:AO219 AE229:AO229 AE239:AO239 AE249:AO249 AE259:AO259 AE269:AO269 AE279:AO279 AE289:AO289 AE299:AO299 AE19:AO19 AE319:AO319 AE329:AO329 AE339:AO339 AE349:AO349 AE359:AO359 AE369:AO369 AE379:AO379 AE389:AO389 AE409:AO409 AE419:AO419 AE399:AO399 AE429:AO429 AE439:AO439 E309:O309, 5!E131:O131 E22:O22 E32:O32 E42:O42 E52:O52 E62:O62 P81:Z81 E72:O72 E91:O91 E101:O101 E111:O111 E221:O221 E121:O121 E141:O141 E231:O231 E151:O151 E171:O171 E181:O181 E191:O191 E201:O201 E161:O161 E211:O211, 6!E31:O31 E41:O41 E51:O51 E61:O61 E71:O71 E21:O21 |
-| `tanim-b458-b465` | `Tanım!B458:B465` | 7 | 3!E83:L83 |
-| `tanim-b494-b501` | `Tanım!B494:B501` | 8 | 3!K117:U117 |
-| `tanim-b522-b529` | `Tanım!B522:B529` | 8 | 3!E134:G134 |
-| `tanim-b638-b644` | `Tanım!B638:B644` | 7 | 3!E216:L216 |
-| `tanim-b652-b660` | `Tanım!B652:B660` | 9 | 3!E103 |
-| `tanim-b652-b663` | `Tanım!B652:B663` | 10 | 3!E226:L226 |
-| `tanim-b504-i504` | `Tanım!B504:I504` | 5 | 3!E117:G117 S144:U144 S154:U154 S165:U165 S176:U176 S186:U186 S196:U196 S206:U206 S216:U216 S226:U226 S236:U236 S245:U245 S254:U254 S264:U264 S273:U273 S282:U282 S291:U291 |
-| `tanim-b388-b390` | `Tanım!B388:B390` | 3 | 3!B22:D22 |
-| `tanim-aa123-aa258` | `Tanım!AA123:AA258` | 112 | 3!O159:Z159 |
-| `tanim-b565-b568` | `Tanım!B565:B568` | 4 | 3!E144 |
-| `tanim-b665-b671` | `Tanım!B665:B671` | 7 | 3!H236:L236 |
-| `tanim-d666-m666` | `Tanım!D666:M666` | 3 | 3!H245:L245 H291:L291 H264:L264 H273:L273 H282:L282 |
-| `tanim-b673-b683` | `Tanım!B673:B683` | 6 | 3!E245 E236 E273 E282 E291 E264 E254 |
-| `tanim-e20-e29` | `Tanım!E20:E29` | 7 | 3!H254:L254 |
-| `tanim-c96-c110` | `Tanım!C96:C110` | 8 | 3!K79 K16 E16 H16 K26 E26 H26 K46 E46 H46 K36 E36 H36 K69 E69 H69 E79 H79 K58 E58 H58 K89 E89 H89 K99 E99 H99 K109 E109 H109 K123 E123 H123 K150 E150 H150 K160 E160 H160 K171 E171 H171 K182 E182 H182 K192 E192 H192 K202 E202 H202 K212 E212 H212 K222 E222 H222 K232 E232 H232 K241 E241 H241 K250 E250 H250 K259 E259 H259 K269 E269 H269 K278 E278 H278 K297 E297 H297 K140 E140 H140, 4!K438 E438 H438 K428 E428 H428 K418 E418 H418 K408 E408 H408 K398 E398 H398 K388 E388 H388 K378 E378 H378 K368 E368 H368 K358 E358 H358 K348 E348 H348 K338 E338 H338 K328 E328 H328 K318 E318 H318 K308 E308 H308 K298 E298 H298 K288 E288 H288 K278 E278 H278 K268 E268 H268 K258 E258 H258 K248 E248 H248 K238 E238 H238 K228 E228 H228 K218 E218 H218 K208 E208 H208 K198 E198 H198 K188 E188 H188 K178 E178 H178 K168 E168 H168 K158 E158 H158 K148 E148 H148 K138 E138 H138 K128 E128 H128 K118 E118 H118 K108 E108 H108 K98 E98 H98 K88 E88 H88 K78 E78 H78 K68 E68 H68 K58 E58 H58 K48 E48 H48 K38 E38 H38 K28 E28 H28 K18 E18 H18 AK438 AE438 AH438 AK428 AE428 AH428 AK418 AE418 AH418 AK408 AE408 AH408 AK398 AE398 AH398 AK388 AE388 AH388 AK378 AE378 AH378 AK368 AE368 AH368 AK358 AE358 AH358 AK348 AE348 AH348 AK338 AE338 AH338 AK328 AE328 AH328 AK318 AE318 AH318 AK308 AE308 AH308 AK298 AE298 AH298 AK288 AE288 AH288 AK278 AE278 AH278 AK268 AE268 AH268 AK258 AE258 AH258 AK248 AE248 AH248 AK238 AE238 AH238 AK228 AE228 AH228 AK218 AE218 AH218 AK208 AE208 AH208 AK198 AE198 AH198 AK188 AE188 AH188 AK178 AE178 AH178 AK168 AE168 AH168 AK158 AE158 AH158 AK148 AE148 AH148 AK138 AE138 AH138 AK128 AE128 AH128 AK118 AE118 AH118 AK108 AE108 AH108 AK98 AE98 AH98 AK88 AE88 AH88 AK78 AE78 AH78 AK68 AE68 AH68 AK58 AE58 AH58 AK48 AE48 AH48 AK38 AE38 AH38 AK28 AE28 AH28 AK18 AE18 AH18, 5!K130 E130 H130 K21 E21 H21 K31 E31 H31 K41 E41 H41 K51 E51 H51 K61 E61 H61 K71 E71 H71 K90 E90 H90 K100 E100 H100 K110 E110 H110 K120 E120 H120 K140 E140 H140 K150 E150 H150 K170 E170 H170 K180 E180 H180 K190 E190 H190 K160 E160 H160 K220 E220 H220 K230 E230 H230 K200 E200 H200 K210 E210 H210, 6!K70 E70 H70 K60 E60 H60 K50 E50 H50 K40 E40 H40 K30 E30 H30 K20 E20 H20 |
-| `tanim-b107-b111` | `Tanım!B107:B111` | 2 | 3!X79:Z79 X16:Z16 X26:Z26 X46:Z46 X36:Z36 X69:Z69 X58:Z58 X89:Z89 X99:Z99 X109:Z109 X123:Z123 X150:Z150 X160:Z160 X171:Z171 X182:Z182 X192:Z192 X202:Z202 X212:Z212 X222:Z222 X232:Z232 X241:Z241 X250:Z250 X259:Z259 X269:Z269 X278:Z278 X297:Z297 X140:Z140, 4!X438:Z438 X428:Z428 X418:Z418 X408:Z408 X398:Z398 X388:Z388 X378:Z378 X368:Z368 X358:Z358 X348:Z348 X338:Z338 X328:Z328 X318:Z318 X308:Z308 X298:Z298 X288:Z288 X278:Z278 X268:Z268 X258:Z258 X248:Z248 X238:Z238 X228:Z228 X218:Z218 X208:Z208 X198:Z198 X188:Z188 X178:Z178 X168:Z168 X158:Z158 X148:Z148 X138:Z138 X128:Z128 X118:Z118 X108:Z108 X98:Z98 X88:Z88 X78:Z78 X68:Z68 X58:Z58 X48:Z48 X38:Z38 X28:Z28 X18:Z18 AX438:AZ438 AX428:AZ428 AX418:AZ418 AX408:AZ408 AX398:AZ398 AX388:AZ388 AX378:AZ378 AX368:AZ368 AX358:AZ358 AX348:AZ348 AX338:AZ338 AX328:AZ328 AX318:AZ318 AX308:AZ308 AX298:AZ298 AX288:AZ288 AX278:AZ278 AX268:AZ268 AX258:AZ258 AX248:AZ248 AX238:AZ238 AX228:AZ228 AX218:AZ218 AX208:AZ208 AX198:AZ198 AX188:AZ188 AX178:AZ178 AX168:AZ168 AX158:AZ158 AX148:AZ148 AX138:AZ138 AX128:AZ128 AX118:AZ118 AX108:AZ108 AX98:AZ98 AX88:AZ88 AX78:AZ78 AX68:AZ68 AX58:AZ58 AX48:AZ48 AX38:AZ38 AX28:AZ28 AX18:AZ18, 5!X130:Z130 X21:Z21 X31:Z31 X41:Z41 X51:Z51 X61:Z61 X71:Z71 X90:Z90 X100:Z100 X110:Z110 X120:Z120 X140:Z140 X150:Z150 X170:Z170 X180:Z180 X190:Z190 X160:Z160 X220:Z220 X230:Z230 X200:Z200 X210:Z210, 6!X70:Z70 X60:Z60 X50:Z50 X40:Z40 X30:Z30 X20:Z20 |
-| `tanim-d2000-d2080` | `Tanım!D2000:D2080` | 60 | 3!P16 Q150:T150 Q278:T278 Q259:T259 Q297:T297 Q250:T250 Q222:T222 Q269:T269 Q241:T241 Q212:T212 Q202:T202 Q26:T26 Q58:T58 Q36:T36 Q182:T182 Q171:T171 Q160:T160 Q140:T140 Q123:T123 Q109:T109 Q99:T99 Q69:T69 Q89:T89 Q79:T79 Q46:T46 Q192:T192 Q232:T232, 4!P438 AP18 AP28 AP38 AP48 AP58 AP68 AP78 AP88 AP98 AP108 AP118 AP128 AP138 AP148 AP158 AP168 AP178 AP188 AP198 AP208 AP218 AP228 AP238 AP248 AP258 AP268 AP278 AP288 AP298 AP308 AP318 AP328 AP338 AP348 AP358 AP368 AP378 AP388 AP398 AP408 AP418 AP428 AP438 P18 P28 P38 P48 P58 P68 P78 P88 P98 P108 P118 P128 P138 P148 P158 P168 P178 P188 P198 P208 P218 P228 P238 P248 P258 P268 P278 P288 P298 P308 P318 P328 P338 P348 P358 P368 P378 P388 P398 P408 P418 P428, 5!P130 P210 P200 P230 P220 P160 P190 P180 P170 P150 P140 P120 P110 P100 P90 P71 P61 P51 P41 P31 P21, 6!P70 P20 P30 P40 P50 P60 |
-| `tanim-e2000-e2080` | `Tanım!E2000:E2080` | 17 | 3!Q16:T16, 4!Q438:T438 Q428:T428 Q418:T418 Q408:T408 Q398:T398 Q388:T388 Q378:T378 Q368:T368 Q358:T358 Q348:T348 Q338:T338 Q328:T328 Q318:T318 Q308:T308 Q298:T298 Q288:T288 Q278:T278 Q268:T268 Q258:T258 Q248:T248 Q238:T238 Q228:T228 Q218:T218 Q208:T208 Q198:T198 Q188:T188 Q178:T178 Q168:T168 Q158:T158 Q148:T148 Q138:T138 Q128:T128 Q118:T118 Q108:T108 Q98:T98 Q88:T88 Q78:T78 Q68:T68 Q58:T58 Q48:T48 Q38:T38 Q28:T28 Q18:T18 AQ438:AT438 AQ428:AT428 AQ418:AT418 AQ408:AT408 AQ398:AT398 AQ388:AT388 AQ378:AT378 AQ368:AT368 AQ358:AT358 AQ348:AT348 AQ338:AT338 AQ328:AT328 AQ318:AT318 AQ308:AT308 AQ298:AT298 AQ288:AT288 AQ278:AT278 AQ268:AT268 AQ258:AT258 AQ248:AT248 AQ238:AT238 AQ228:AT228 AQ218:AT218 AQ208:AT208 AQ198:AT198 AQ188:AT188 AQ178:AT178 AQ168:AT168 AQ158:AT158 AQ148:AT148 AQ138:AT138 AQ128:AT128 AQ118:AT118 AQ108:AT108 AQ98:AT98 AQ88:AT88 AQ78:AT78 AQ68:AT68 AQ58:AT58 AQ48:AT48 AQ38:AT38 AQ28:AT28 AQ18:AT18, 5!Q130:T130 Q21:T21 Q31:T31 Q41:T41 Q51:T51 Q61:T61 Q71:T71 Q90:T90 Q100:T100 Q110:T110 Q120:T120 Q140:T140 Q150:T150 Q170:T170 Q180:T180 Q190:T190 Q160:T160 Q220:T220 Q230:T230 Q200:T200 Q210:T210, 6!Q70:T70 Q60:T60 Q50:T50 Q40:T40 Q30:T30 Q20:T20 |
-| `tanim-c2000-c2080` | `Tanım!C2000:C2080` | 80 | 3!P192 P182 P171 P160 P150 P140 P123 P109 P99 P89 P79 P69 P58 P46 P36 P26 P202 P212 P222 P250 P259 P278 P297 P269 P241 P232 |
+| `tanim-e40-e60` | `Tanım!E40:E60` | 2 | 3!E90:O90 E100:O100 E298:O298 E124:O124 E80:O80 E47:O47 E37:O37 E17:O17 E59:O59 E70:O70 E110:O110 E151:O151 E161:O161 E172:O172 E183:O183 E193:O193 E203:O203 E213:O213 E223:O223 E233:O233 E242:O242 E251:O251 E260:O260 E270:O270 P288:Z288 E279:O279 E27:O27 E141:O141 |
+| `tanim-b458-b465` | `Tanım!B458:B465` | 0 | 3!E83:L83 |
+| `tanim-b494-b501` | `Tanım!B494:B501` | 0 | 3!K117:U117 |
+| `tanim-b522-b529` | `Tanım!B522:B529` | 0 | 3!E134:G134 |
+| `tanim-b638-b644` | `Tanım!B638:B644` | 0 | 3!E216:L216 |
+| `tanim-b652-b660` | `Tanım!B652:B660` | 0 | 3!E103 |
+| `tanim-b652-b663` | `Tanım!B652:B663` | 0 | 3!E226:L226 |
+| `tanim-b504-i504` | `Tanım!B504:I504` | 1 | 3!E117:G117 S144:U144 S154:U154 S165:U165 S176:U176 S186:U186 S196:U196 S206:U206 S216:U216 S226:U226 S236:U236 S245:U245 S254:U254 S264:U264 S273:U273 S282:U282 S291:U291 |
+| `tanim-b388-b390` | `Tanım!B388:B390` | 0 | 3!B22:D22 |
+| `tanim-aa123-aa258` | `Tanım!AA123:AA258` | 0 | 3!O159:Z159 |
+| `tanim-b565-b568` | `Tanım!B565:B568` | 0 | 3!E144 |
+| `tanim-b665-b671` | `Tanım!B665:B671` | 0 | 3!H236:L236 |
+| `tanim-d666-m666` | `Tanım!D666:M666` | 2 | 3!H245:L245 H291:L291 H264:L264 H273:L273 H282:L282 |
+| `tanim-b673-b683` | `Tanım!B673:B683` | 0 | 3!E245 E236 E273 E282 E291 E264 E254 |
+| `tanim-e20-e29` | `Tanım!E20:E29` | 0 | 3!H254:L254 |
+| `tanim-c96-c110` | `Tanım!C96:C110` | 9 | 3!K79 K16 E16 H16 K26 E26 H26 K46 E46 H46 K36 E36 H36 K69 E69 H69 E79 H79 K58 E58 H58 K89 E89 H89 K99 E99 H99 K109 E109 H109 K123 E123 H123 K150 E150 H150 K160 E160 H160 K171 E171 H171 K182 E182 H182 K192 E192 H192 K202 E202 H202 K212 E212 H212 K222 E222 H222 K232 E232 H232 K241 E241 H241 K250 E250 H250 K259 E259 H259 K269 E269 H269 K278 E278 H278 K297 E297 H297 K140 E140 H140 |
+| `tanim-b107-b111` | `Tanım!B107:B111` | 0 | 3!X79:Z79 X16:Z16 X26:Z26 X46:Z46 X36:Z36 X69:Z69 X58:Z58 X89:Z89 X99:Z99 X109:Z109 X123:Z123 X150:Z150 X160:Z160 X171:Z171 X182:Z182 X192:Z192 X202:Z202 X212:Z212 X222:Z222 X232:Z232 X241:Z241 X250:Z250 X259:Z259 X269:Z269 X278:Z278 X297:Z297 X140:Z140 |
+| `tanim-d2000-d2080` | `Tanım!D2000:D2080` | 29 | 3!P16 Q150:T150 Q278:T278 Q259:T259 Q297:T297 Q250:T250 Q222:T222 Q269:T269 Q241:T241 Q212:T212 Q202:T202 Q26:T26 Q58:T58 Q36:T36 Q182:T182 Q171:T171 Q160:T160 Q140:T140 Q123:T123 Q109:T109 Q99:T99 Q69:T69 Q89:T89 Q79:T79 Q46:T46 Q192:T192 Q232:T232 |
+| `tanim-e2000-e2080` | `Tanım!E2000:E2080` | 28 | 3!Q16:T16 |
+| `tanim-c2000-c2080` | `Tanım!C2000:C2080` | 8 | 3!P192 P182 P171 P160 P150 P140 P123 P109 P99 P89 P79 P69 P58 P46 P36 P26 P202 P212 P222 P250 P259 P278 P297 P269 P241 P232 |
 | `tanim-b968-b971` | `Tanım!B968:B971` | 4 | 4!B32:D32 AB32:AD32 |
 | `tanim-c311-o311` | `Tanım!C311:O311` | 7 | 4!E42:G42 AE42:AG42 |
 | `tanim-g993-g998` | `Tanım!G993:G998` | 5 | 4!E52:G52 AE52:AG52 |
@@ -447,24 +557,155 @@ Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullan�
 | `tanim-o1600-o1604` | `Tanım!O1600:O1604` | 4 | 9Y!E34:G34 |
 | `y-ai49-ai52` | `9Y!AI49:AI52` | 0 | 9Y!E44:G44 |
 | `y-ai18-ai18` | `9Y!AI18:AI18` | 0 | 9Y!E14:G14 |
-| `inceleme-durumu` | `Tanım!D23:D32` | 8 |  |
-| `hakim-savci-tespit` | `Tanım!D37:D45` | 6 |  |
-| `sorumlu` | `Tanım!E40:E60` | 21 |  |
-| `tespit-yontemi` | `Tanım!C96:C110` | 8 |  |
-| `tespit-dogrulama` | `Tanım!B107:B111` | 2 |  |
-| `delil-kodu` | `Tanım!C2000:C2080` | 80 |  |
+| `tanim-bx3-bx150` | `Tanım!BX3:BX150` | 24 | Giriş!M9:R9 |
+| `tanim-ds4-ds85` | `Tanım!DS4:DS85` | 80 | Giriş!M8:R8, Grş 1!D98:K98 |
+| `tanim-bz3-bz200` | `Tanım!BZ3:BZ200` | 32 | Giriş!M10:R10 |
+| `bil-list-y1-y39` | `Bil List!Y1:Y39` | 38 | Giriş!M13:R13 |
+| `bil-list-c2-c6724` | `Bil List!C2:C6724` | 3 | Giriş!M7:R7 |
+| `tanim-i3-i12` | `Tanım!I3:I12` | 10 | Grş 1!B1 |
+| `sayfa6-l43-l51` | `Sayfa6!L43:L51` | 7 | Grş 1!D44:G44 |
+| `tanim-f23-f26` | `Tanım!F23:F26` | 4 | Grş 1!D24:G24 |
+| `bil-list-z1-z8` | `Bil List!Z1:Z8` | 6 | Grş 1!D101:K101 |
+| `bil-list-z10-z12` | `Bil List!Z10:Z12` | 2 | Grş 1!D102:K102 |
+| `bil-list-z14-z18` | `Bil List!Z14:Z18` | 5 | Grş 1!D103:K103 |
+| `bil-list-z20-z420` | `Bil List!Z20:Z420` | 401 | Grş 1!D104:K104 |
+| `bil-list-aa2-aa8` | `Bil List!AA2:AA8` | 6 | Grş 1!D105:K105 |
+| `bil-list-ab2-ab7` | `Bil List!AB2:AB7` | 5 | Grş 1!D106:K106 |
+| `bil-list-ab8-ab60` | `Bil List!AB8:AB60` | 53 | Grş 1!D107:K107 |
+| `bil-list-aa8-aa13` | `Bil List!AA8:AA13` | 5 | Grş 1!D108:K108 |
+| `bil-list-aa14-aa33` | `Bil List!AA14:AA33` | 4 | Grş 1!D109:K109 |
+| `tanim-l1405-l1430` | `Tanım!L1405:L1430` | 13 | Grş 1!D116:E116 J116:K116 G116:H116 |
+| `tanim-i1436-i1442` | `Tanım!I1436:I1442` | 0 | Grş 1!D117:E117 G117 |
+| `tanim-y12-y14` | `Tanım!Y12:Y14` | 2 | Grş 1!E34:G34 D42 |
+| `tanim-j11-j40` | `Tanım!J11:J40` | 29 | Grş 1!D34 E35:G36 |
+| `tanim-cj3-cj180` | `Tanım!CJ3:CJ180` | 97 | 2.!I15:J15 |
+| `tanim-k2-k39` | `Tanım!K2:K39` | 38 | 2.!I60:M61 |
+| `tanim-i2-i18` | `Tanım!I2:I18` | 16 | 2.!T15 X15 |
+| `tanim-w91-w105` | `Tanım!W91:W105` | 5 | 3.!F28:T29 |
+| `tanim-v91-v105` | `Tanım!V91:V105` | 8 | 3.!X28:Z29 |
+| `tanim-o91-o105` | `Tanım!O91:O105` | 3 | 3.!X26:Z27 |
+| `tanim-p86-p94` | `Tanım!P86:P94` | 3 | 3.!U24:W29 |
+| `tanim-i86-i94` | `Tanım!I86:I94` | 3 | 3.!F18:M20 F1338:M1340 F1308:M1310 F1248:M1250 F1218:M1220 F1188:M1190 F1278:M1280 F1158:M1160 F258:M260 F288:M290 F318:M320 F348:M350 F378:M380 F408:M410 F438:M440 F468:M470 F498:M500 F528:M530 F558:M560 F588:M590 F618:M620 F648:M650 F678:M680 F708:M710 F738:M740 F768:M770 F798:M800 F828:M830 F858:M860 F888:M890 F918:M920 F948:M950 F978:M980 F1008:M1010 F1038:M1040 F1068:M1070 F1098:M1100 F1128:M1130 |
+| `tanim-j86-j93` | `Tanım!J86:J93` | 2 | 3.!S18 S1338 S1308 S1248 S1218 S1188 S1278 S1158 S258 S288 S318 S348 S378 S408 S438 S468 S498 S528 S558 S588 S618 S648 S678 S708 S738 S768 S798 S828 S858 S888 S918 S948 S978 S1008 S1038 S1068 S1098 S1128 |
+| `tanim-m86-m94` | `Tanım!M86:M94` | 3 | 3.!X1341 U1044:Z1049 U1014:Z1019 X1011 U1344:Z1349 X411 X1311 X981 U1314:Z1319 X1281 X1251 U1284:Z1289 X1221 U1254:Z1259 X1191 U1224:Z1229 X1161 U1194:Z1199 X1131 U1164:Z1169 U1134:Z1139 U1104:Z1109 X1101 X351 U1074:Z1079 X1071 X1041 X381 U444:Z449 X441 U474:Z479 X471 U504:Z509 X501 U534:Z539 X531 U564:Z569 X561 U594:Z599 X591 U624:Z629 X621 U654:Z659 X651 U684:Z689 X681 U714:Z719 X711 U744:Z749 X741 U774:Z779 X771 U804:Z809 X801 U834:Z839 X831 U864:Z869 X861 U894:Z899 X891 U924:Z929 X921 U954:Z959 X951 U984:Z989 |
+| `tanim-q86-q94` | `Tanım!Q86:Q94` | 4 | 3.!F416:T417 F56:T57 F1346:T1347 F1316:T1317 F1286:T1287 F86:T87 F1166:T1167 F1136:T1137 F1256:T1257 F296:T297 F1226:T1227 F356:T357 F1196:T1197 F386:T387 F446:T447 F476:T477 F506:T507 F536:T537 F566:T567 F596:T597 F626:T627 F656:T657 F686:T687 F716:T717 F746:T747 F776:T777 F806:T807 F836:T837 F866:T867 F896:T897 F926:T927 F956:T957 F986:T987 F1016:T1017 F1046:T1047 F1076:T1077 F1106:T1107 |
+| `tanim-n86-n95` | `Tanım!N86:N95` | 4 | 3.!F414:T415 F54:T55 F1344:T1345 F1314:T1315 F84:T85 F1284:T1285 F1134:T1135 F1254:T1255 F1224:T1225 F294:T295 F1194:T1195 F354:T355 F1164:T1165 F384:T385 F444:T445 F474:T475 F504:T505 F534:T535 F564:T565 F594:T595 F624:T625 F654:T655 F684:T685 F714:T715 F744:T745 F774:T775 F804:T805 F834:T835 F864:T865 F894:T895 F924:T925 F954:T955 F984:T985 F1014:T1015 F1044:T1045 F1074:T1075 F1104:T1105 |
+| `tanim-c87-c94` | `Tanım!C87:C94` | 5 | 3.!B923:E923 B953:E953 B1343:E1343 B1313:E1313 B1253:E1253 B1283:E1283 B1223:E1223 B1193:E1193 B1163:E1163 B1133:E1133 B1103:E1103 B1073:E1073 B1043:E1043 B1013:E1013 B983:E983 B473:E473 B503:E503 B533:E533 B563:E563 B593:E593 B623:E623 B653:E653 B683:E683 B713:E713 B743:E743 B773:E773 B803:E803 B833:E833 B863:E863 B893:E893 B23:E23 |
+| `tanim-h86-h92` | `Tanım!H86:H92` | 2 | 3.!V43:Z47 V1213:Z1217 V1333:Z1337 V1183:Z1187 V1153:Z1157 V1303:Z1307 V1123:Z1127 V1093:Z1097 V253:Z257 V283:Z287 V1273:Z1277 V343:Z347 V373:Z377 V403:Z407 V433:Z437 V1243:Z1247 V493:Z497 V523:Z527 V553:Z557 V583:Z587 V613:Z617 V643:Z647 V673:Z677 V703:Z707 V733:Z737 V763:Z767 V793:Z797 V823:Z827 V853:Z857 V883:Z887 V913:Z917 V943:Z947 V973:Z977 V1003:Z1007 V1033:Z1037 V1063:Z1067 |
+| `tanim-h115-h123` | `Tanım!H115:H123` | 0 | 3.!F48:M50 |
+| `tanim-j115-j122` | `Tanım!J115:J122` | 0 | 3.!S48:Z50 |
+| `tanim-d326-d336` | `Tanım!D326:D336` | 2 | 3.!U268:Z269 U298:Z299 |
+| `tanim-ac326-ac333` | `Tanım!AC326:AC333` | 0 | 3.!F268:T269 |
+| `tanim-ac328-ac331` | `Tanım!AC328:AC331` | 0 | 3.!F302:Z302 |
+| `tanim-l326-l341` | `Tanım!L326:L341` | 11 | 3.!X261:Z263 X291:Z293 |
+| `tanim-n326-n339` | `Tanım!N326:N339` | 10 | 3.!F264:T265 |
+| `tanim-m340-m341` | `Tanım!M340:M341` | 0 | 3.!B263:E263 |
+| `tanim-s326-s337` | `Tanım!S326:S337` | 8 | 3.!U266:Z267 U296:Z297 |
+| `tanim-t336-t338` | `Tanım!T336:T338` | 2 | 3.!F266:T267 |
+| `tanim-h355-h364` | `Tanım!H355:H364` | 0 | 3.!V463:Z467 |
+| `tanim-j386-j393` | `Tanım!J386:J393` | 0 | 3.!V313:Z317 |
+| `tanim-w387-w389` | `Tanım!W387:W389` | 0 | 3.!F332:Z332 |
+| `tanim-w387-w392` | `Tanım!W387:W392` | 0 | 3.!F328:T329 |
+| `tanim-n386-n401` | `Tanım!N386:N401` | 0 | 3.!F324:T325 |
+| `tanim-p386-p398` | `Tanım!P386:P398` | 0 | 3.!F326:T327 |
+| `tanim-o386-o400` | `Tanım!O386:O400` | 0 | 3.!U326:Z327 U416:Z417 U386:Z387 U356:Z357 |
+| `tanim-r386-r400` | `Tanım!R386:R400` | 0 | 3.!U328:Z329 U418:Z419 U388:Z389 U358:Z359 |
+| `tanim-k386-k409` | `Tanım!K386:K409` | 1 | 3.!X321:Z323 |
+| `tanim-m416-m436` | `Tanım!M416:M436` | 0 | 3.!B353:E353 |
+| `tanim-m506-m527` | `Tanım!M506:M527` | 0 | 3.!B443:E443 |
+| `tanim-n92-n105` | `Tanım!N92:N105` | 10 | 3.!F24:T25 |
+| `tanim-q91-q105` | `Tanım!Q91:Q105` | 10 | 3.!F26:T27 |
+| `tanim-m91-m105` | `Tanım!M91:M105` | 3 | 3.!X21:Z25 |
+| `tanim-h92-h105` | `Tanım!H92:H105` | 7 | 3.!V13:Z17 |
+| `tanim-h26-h50` | `Tanım!H26:H50` | 25 | 3.!F33:N34 F63:N64 F93:N94 F123:N124 F1353:N1354 F153:N154 F213:N214 F183:N184 F273:N274 F303:N304 F333:N334 F363:N364 F393:N394 F423:N424 F453:N454 F483:N484 F513:N514 F543:N544 F573:N574 F603:N604 F633:N634 F663:N664 F693:N694 F723:N724 F753:N754 F783:N784 F813:N814 F843:N844 F873:N874 F903:N904 F933:N934 F963:N964 F993:N994 F1023:N1024 F1053:N1054 F1083:N1084 F1113:N1114 F1143:N1144 F1173:N1174 F1203:N1204 F1233:N1234 F1263:N1264 F1293:N1294 F1323:N1324 F243:N244 |
+| `tanim-f10-f60` | `Tanım!F10:F60` | 51 | 3.!S33:Z34 S63:Z64 S93:Z94 S123:Z124 S1353:Z1354 S153:Z154 S213:Z214 S183:Z184 S273:Z274 S303:Z304 S333:Z334 S363:Z364 S393:Z394 S423:Z424 S453:Z454 S483:Z484 S513:Z514 S543:Z544 S573:Z574 S603:Z604 S633:Z634 S663:Z664 S693:Z694 S723:Z724 S753:Z754 S783:Z784 S813:Z814 S843:Z844 S873:Z874 S903:Z904 S933:Z934 S963:Z964 S993:Z994 S1023:Z1024 S1053:Z1054 S1083:Z1084 S1113:Z1114 S1143:Z1144 S1173:Z1174 S1203:Z1204 S1233:Z1234 S1263:Z1264 S1293:Z1294 S1323:Z1324 S243:Z244 |
+| `tanim-d131-d145` | `Tanım!D131:D145` | 10 | 3.!B53:E53 |
+| `tanim-m131-m145` | `Tanım!M131:M145` | 3 | 3.!X51:Z55 U54:W55 U56:Z57 |
+| `tanim-w133-w144` | `Tanım!W133:W144` | 7 | 3.!F58:T59 F88:T89 |
+| `tanim-v131-v145` | `Tanım!V131:V145` | 9 | 3.!U58:Z59 |
+| `tanim-k171-k185` | `Tanım!K171:K185` | 15 | 3.!B83:E83 |
+| `tanim-i171-i185` | `Tanım!I171:I185` | 7 | 3.!F78:M80 |
+| `tanim-j171-j185` | `Tanım!J171:J185` | 7 | 3.!S78:Z80 |
+| `tanim-m171-m185` | `Tanım!M171:M185` | 11 | 3.!U84:Z85 X81:Z83 X111:Z113 X141:Z143 |
+| `tanim-o173-o185` | `Tanım!O173:O185` | 9 | 3.!U86:Z87 U116:Z117 X146:Z147 X176:Z177 |
+| `tanim-v171-v185` | `Tanım!V171:V185` | 7 | 3.!U88:Z89 |
+| `tanim-h173-h181` | `Tanım!H173:H181` | 7 | 3.!V73:Z77 V103:Z107 |
+| `tanim-w211-w225` | `Tanım!W211:W225` | 1 | 3.!F118:T119 |
+| `tanim-v201-v215` | `Tanım!V201:V215` | 4 | 3.!X118:Z119 X148:Z149 X178:Z179 |
+| `tanim-q211-q225` | `Tanım!Q211:Q225` | 12 | 3.!F116:T117 |
+| `tanim-n211-n225` | `Tanım!N211:N225` | 10 | 3.!F114:T115 |
+| `tanim-m211-m225` | `Tanım!M211:M225` | 11 | 3.!U114:Z115 X144:Z145 X174:Z175 |
+| `tanim-v201-v225` | `Tanım!V201:V225` | 4 | 3.!U118:W119 |
+| `tanim-k211-k225` | `Tanım!K211:K225` | 15 | 3.!B113:E113 |
+| `tanim-i211-i225` | `Tanım!I211:I225` | 7 | 3.!F108:M110 |
+| `tanim-j211-j225` | `Tanım!J211:J225` | 7 | 3.!S108:Z110 |
+| `tanim-h252-h282` | `Tanım!H252:H282` | 7 | 3.!V133:Z137 V163:Z167 V193:Z197 V223:Z227 |
+| `tanim-i251-i265` | `Tanım!I251:I265` | 7 | 3.!F138:M140 |
+| `tanim-j251-j275` | `Tanım!J251:J275` | 7 | 3.!S138:Z140 |
+| `tanim-l252-l275` | `Tanım!L252:L275` | 10 | 3.!B143:E143 |
+| `tanim-o251-o285` | `Tanım!O251:O285` | 11 | 3.!F144:T145 |
+| `tanim-r251-r285` | `Tanım!R251:R285` | 12 | 3.!F146:T147 |
+| `tanim-p251-p285` | `Tanım!P251:P285` | 11 | 3.!U146:W147 U176:W177 |
+| `tanim-n252-n285` | `Tanım!N252:N285` | 11 | 3.!U144:W145 U174:W175 |
+| `tanim-w251-w285` | `Tanım!W251:W285` | 1 | 3.!U148:W149 U178:W179 |
+| `tanim-z252-z280` | `Tanım!Z252:Z280` | 11 | 3.!F150:Z152 F180:Z182 |
+| `tanim-j291-j311` | `Tanım!J291:J311` | 7 | 3.!S168:Z170 S228:Z230 |
+| `tanim-i291-i310` | `Tanım!I291:I310` | 7 | 3.!F168:M170 F228:M230 |
+| `tanim-l294-l310` | `Tanım!L294:L310` | 16 | 3.!B173:E173 |
+| `tanim-y251-y279` | `Tanım!Y251:Y279` | 28 | 3.!F148:T149 |
+| `tanim-l331-l350` | `Tanım!L331:L350` | 11 | 3.!B203:E203 |
+| `tanim-m326-m338` | `Tanım!M326:M338` | 5 | 3.!U264:Z265 U294:Z295 |
+| `tanim-o331-o351` | `Tanım!O331:O351` | 9 | 3.!F204:T205 F234:T235 |
+| `tanim-r331-r351` | `Tanım!R331:R351` | 7 | 3.!F206:T207 F236:T237 |
+| `tanim-y331-y351` | `Tanım!Y331:Y351` | 13 | 3.!F208:T209 F238:T239 |
+| `tanim-w331-w351` | `Tanım!W331:W351` | 9 | 3.!U208:Z209 U238:Z239 |
+| `tanim-p331-p351` | `Tanım!P331:P351` | 8 | 3.!U206:Z207 U236:Z237 |
+| `tanim-n331-n351` | `Tanım!N331:N351` | 9 | 3.!U204:Z205 U234:Z235 X201:Z203 X231:Z233 |
+| `tanim-k291-k320` | `Tanım!K291:K320` | 21 | 3.!X171:Z173 |
+| `tanim-o291-o315` | `Tanım!O291:O315` | 13 | 3.!F174:T175 |
+| `tanim-r291-r315` | `Tanım!R291:R315` | 8 | 3.!F176:T177 |
+| `tanim-y291-y320` | `Tanım!Y291:Y320` | 15 | 3.!F178:T179 |
+| `tanim-y330-y360` | `Tanım!Y330:Y360` | 14 | 3.!F210:Z212 F240:Z242 |
+| `tanim-i331-i350` | `Tanım!I331:I350` | 7 | 3.!F198:M200 |
+| `tanim-j331-j350` | `Tanım!J331:J350` | 8 | 3.!S198:Z200 |
+| `tanim-l373-l394` | `Tanım!L373:L394` | 14 | 3.!B233:E233 |
+| `tanim-l400-l409` | `Tanım!L400:L409` | 0 | 3.!B323:E323 B413:E413 B383:E383 |
+| `tanim-m356-m371` | `Tanım!M356:M371` | 1 | 3.!B293:E293 |
+| `tanim-m387-m399` | `Tanım!M387:M399` | 0 | 3.!U324:Z325 U414:Z415 U384:Z385 U354:Z355 |
+| `etken-an99-an99` | `5!AN99:AN99` | 0 | 5!E95:G95 E105:G105 E115:G115 E125:G125 E135:G135 |
+| `etken-o829-o833` | `5!O829:O833` | 0 | 5!E155:G155 E165:G165 E175:G175 E185:G185 E195:G195 E205:G205 E215:G215 E225:G225 |
+| `etken-o771-o775` | `5!O771:O775` | 0 | 5!E85:G85 |
+| `inceleme-durumu` | `Tanım!D23:D30` | 8 |  |
+| `hakim-savci-tespit` | `Tanım!F10:F19` | 10 |  |
+| `sorumlu` | `Tanım!H26:H43` | 18 |  |
+| `tespit-yontemi` | `Tanım!C96:C110 (v1 arşivi)` | 8 |  |
+| `tespit-dogrulama` | `Tanım!B107:B111 (v1 arşivi)` | 2 |  |
+| `delil-kodu` | `Tanım!C2000:C2080 (v1 arşivi)` | 80 |  |
 | `skala-5` | `BİLGİ HESAP!B71:B75` | 5 |  |
-| `gun-skala` | `Tanım!G97:G103` | 5 |  |
-| `siklik` | `Tanım!AB2:AB27` | 17 |  |
-| `yol-kesim` | `Tanım!AP2:AP53` | 51 |  |
-| `mahkeme` | `Tanım!B46:B61` | 14 |  |
+| `gun-skala` | `Tanım!G97:G103 (v1 arşivi)` | 5 |  |
+| `siklik` | `Tanım!I3:I19` | 17 |  |
+| `yol-kesim` | `Tanım!CN476:CN526` | 51 |  |
+| `mahkeme` | `Tanım!C41:C55` | 15 |  |
 | `rapor-turu` | `Tanım!E2:E7` | 6 |  |
-| `firma` | `Tanım!E86:E113` | 3 |  |
-| `personel` | `Tanım!E86:E108` | 3 |  |
-| `suc-turu` | `Tanım!D60:D76` | 16 |  |
-| `il` | `Tanım!G4:G85` | 81 |  |
-| `inceleme-turu` | `Tanım!C83:C88` | 5 |  |
-| `gorevlendirme-dayanagi` | `Tanım!C90:C96` | 6 |  |
+| `firma` | `Tanım!E86:E113 (v1 arşivi)` | 3 |  |
+| `personel` | `Bil List!C2:C4` | 3 |  |
+| `suc-turu` | `Bil List!Y1:Y39` | 38 |  |
+| `il` | `Tanım!G4:G85 (v1 arşivi)` | 81 |  |
+| `inceleme-turu` | `Tanım!C83:C88 (v1 arşivi)` | 5 |  |
+| `gorevlendirme-dayanagi` | `Tanım!C90:C96 (v1 arşivi)` | 6 |  |
+| `st02-derece` | `Tanım!H93:H98` | 6 |  |
+| `gun-durumu-v2` | `Sayfa6!L43:L49` | 7 |  |
+| `ogrenim` | `Bil List!Z2:Z7` | 6 |  |
+| `adaylik` | `Bil List!Z10:Z11` | 2 |  |
+| `kaza-sonucu` | `Bil List!Z14:Z18` | 5 |  |
+| `alkol-derecesi` | `Bil List!Z20:Z420` | 401 |  |
+| `psiko-fiziksel` | `Bil List!AA2:AA6` | 5 |  |
+| `surucu-egitimi` | `Bil List!AA8:AA12` | 5 |  |
+| `meslek` | `Bil List!AA14:AA33` | 4 |  |
+| `koruyucu-ekipman-kategori` | `Bil List!AB2:AB6` | 5 |  |
+| `koruyucu-ekipman` | `Bil List!AB10:AB58` | 49 |  |
+| `dosya-turu-no` | `Tanım!I3:I12` | 10 |  |
+| `yol-sinifi-v2` | `Tanım!K212:K226` | 15 |  |
 
 ## 8. Referans veri setleri
 
@@ -531,10 +772,6 @@ Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullan�
 - [3] ekDosya koşulu Sorumlu satırına bakıyor: 3!V116 → E124
 - [3] yaklaşık VLOOKUP (statik anahtar '2.15  IŞIKLI SESLİ UYARILAR') → Excel kayıtlı değeri kullanıldı: E167
 - [3] ekDosya koşulu Sorumlu satırına bakıyor: 3!V175 → E183
-
-## 12. Kalite ölçümleri (10.10.2026, yerel üretim derlemesi)
-
-- Vitest: 128 test (altın + birim) geçiyor. Playwright duman testi: 4/4.
-- Lighthouse (desktop, /dosya/giris): bkz. aşağıdaki satır; mobil: Performans 63, Erişilebilirlik 100.
-- Ekran görüntüleri: `docs/screens/`.
-- Lighthouse desktop: Performans 90, Erişilebilirlik 96.
+- [listeler] v1 DV 112, v2 DV 165, birleşik 261; adlandırılmış taşıma: inceleme-durumu→excel-dv, hakim-savci-tespit→excel-dv, sorumlu→excel-dv, tespit-yontemi→v1-arşiv, tespit-dogrulama→v1-arşiv, delil-kodu→v1-arşiv, skala-5→otomatik, gun-skala→v1-arşiv, siklik→otomatik, yol-kesim→otomatik, mahkeme→excel-dv, rapor-turu→otomatik, firma→v1-arşiv, personel→excel-dv, suc-turu→excel-dv, il→v1-arşiv (v2 bozuk), inceleme-turu→v1-arşiv, gorevlendirme-dayanagi→v1-arşiv
+- [ST-02] 84 Tanım bloğu, 82 tam; '3.' sayfasında 45 kart, 8 hizalı.
+- [referans] kaynak: v1 (Tanım!G:AA, AG:AI, AT:BX, BY:CN, CU:CZ, DD:DI); v2 farkları: ['il→ilçe: Afyonkarahisar (18→15)', 'mahalle satırı 33523→33510 (boş/kaymış satır: 12)', "KGM 4097→4096; eksik kesim: ['625-03.0', '010-22.7', '885-01.1', '885-01.2', '885-01.3']", "ilçe nüfusu 973→972; eksik: [('ANKARA', 'KALECİK')]", 'il istatistik 82→81 (DS:EH bloğu kaymış)']

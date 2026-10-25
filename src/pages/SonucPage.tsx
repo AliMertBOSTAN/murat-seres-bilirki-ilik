@@ -5,9 +5,7 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { GROUP_TITLES } from '@/content'
 import { PageHeader, Segmented, Toggle } from '@/ui/primitives'
 import { StatusChip } from '@/ui/StatusChip'
-import { ENTITY_KIND_BY_FACTOR } from '@/model/case'
-
-const ROUTE: Record<string, string> = { 'yol-cevre': '/analiz/yol-cevre', arac: '/analiz/arac', surucu: '/analiz/surucu', yolcu: '/analiz/yolcu', yaya: '/analiz/yaya' }
+import { cardRoute } from '@/engine/routes'
 
 export function SonucPage() {
   const summary = useSummary()
@@ -22,9 +20,9 @@ export function SonucPage() {
   const shown = rows.filter((r) => filter === 'hepsi' || r.durum === filter)
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="sonuç1" title="Sonuç Özeti" subtitle="Excel'de FILTER formülü yalnız sayfa 3'ü özetliyordu. Burada kapsam seçilebilir; Excel uyumlu görünümde yalnız Yol ve Çevre." next={{ to: '/analiz/arac/1', label: '4. Araç' }}
+      <PageHeader sheet="sonuç1" title="Sonuç Özeti" subtitle="Excel'de FILTER formülü yalnız '3.' sayfasını (ST-02 yol elemanları) özetler. Burada kapsam seçilebilir; Excel uyumlu görünümde yalnız yol kartları." next={{ to: '/analiz/arac/1', label: '4. Araç' }}
         actions={<>
-          <Segmented options={['excel', 'all'] as const} value={settings.summaryScope} onChange={(v) => v && update({ summaryScope: v })} labels={{ excel: 'Excel uyumlu (sayfa 3)', all: 'Tüm gruplar' }} />
+          <Segmented options={['excel', 'all'] as const} value={settings.summaryScope} onChange={(v) => v && update({ summaryScope: v })} labels={{ excel: "Excel uyumlu (sayfa '3.')", all: 'Tüm gruplar' }} />
           <Toggle checked={showAll} onChange={setShowAll} label={<span className="text-xs">Tüm durumları göster</span>} />
         </>} />
       <div className="mb-5 grid gap-3 sm:grid-cols-4">
@@ -41,7 +39,7 @@ export function SonucPage() {
             {shown.map((r) => (
               <tr key={`${r.factorId}-${r.entityIndex ?? 0}`} className="border-t border-krem-200 hover:bg-krem/50">
                 <td className="px-4 py-2 text-xs text-gri">{GROUP_TITLES[r.group] ?? r.group}</td>
-                <td className="px-4 py-2"><Link className="text-lacivert hover:underline" to={`${ROUTE[r.group] ?? '/analiz/grup/' + r.group}${ENTITY_KIND_BY_FACTOR[r.group] ? `/${(r.entityIndex ?? 0) + 1}` : ''}#kart-${r.factorId}-${r.entityIndex ?? 0}`}>{r.title}</Link>{r.entityIndex !== null && r.entityIndex !== undefined && <span className="ml-1 text-xs text-gri">#{r.entityIndex + 1}</span>}</td>
+                <td className="px-4 py-2"><Link className="text-lacivert hover:underline" to={cardRoute(r.group, r.factorId, r.entityIndex)}>{r.title}</Link>{r.entityIndex !== null && r.entityIndex !== undefined && <span className="ml-1 text-xs text-gri">#{r.entityIndex + 1}</span>}</td>
                 <td className="px-4 py-2"><StatusChip value={r.durum} size="sm" /></td>
                 <td className="px-4 py-2 text-xs text-gri">{r.muteala || '—'}</td>
               </tr>

@@ -194,5 +194,29 @@
    "sinif": "Düşük/önemsiz",
    "K": 1
   }
- ]
+ ],
+ "v2Notlar": {
+  "sabitler": {
+   "D23": 1,
+   "J23": 100000,
+   "N23": 10000000,
+   "not": "v2'de Sabit 2 (G23) kaldırıldı; Sabit 3/4 J23/N23'e taşındı (formüllerde kullanılmıyor)."
+  },
+  "onlenebilecekKazalarV2": [
+   {
+    "ad": "Yandan Çarpma",
+    "agirlik": 1
+   },
+   {
+    "ad": "Sabit Cisme Çarpma",
+    "agirlik": 1.25
+   },
+   {
+    "ad": "Yoldan-Baket Kaldırım Çıkma",
+    "agirlik": 2.25
+   }
+  ],
+  "n17": "v2 2.!N17 = VLOOKUP(I15, Tanım!CN3:DP50000, 8, 0) → KGM 'Taşıt/Gün toplamı' (v1: VLOOKUP(il, AL3:BX5000, 38) → İlçe Kz Say). Anlam değişti; motor v1 davranışını korur (tutarsızlık #18/#36).",
+  "ac17": "v2 2.!AC17 (kamyon hızı) #REF! — kırık; motor v1 davranışını korur."
+ }
 }

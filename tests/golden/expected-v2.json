@@ -1,0 +1,6732 @@
+{
+ "source": "EĞİTİM 001.xlsx v2 (25.10.2026) önbelleğe alınmış hesap değerleri",
+ "cells": [
+  {
+   "sheet": "Giriş",
+   "cell": "J12",
+   "formula": "=Tanım!C60",
+   "cached": "DOSYA NO"
+  },
+  {
+   "sheet": "Giriş",
+   "cell": "J13",
+   "formula": "=Tanım!C61",
+   "cached": "SUÇ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "C1",
+   "formula": "=Giriş!N11",
+   "cached": "AĞIR CEZA MAHKEMESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B3",
+   "formula": "=Giriş!M11",
+   "cached": 1
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "C3",
+   "formula": "=CONCATENATE(C1)",
+   "cached": "AĞIR CEZA MAHKEMESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "C4",
+   "formula": "=Giriş!M9",
+   "cached": "Ayaş"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "D4",
+   "formula": "=Giriş!$M$8",
+   "cached": "Ankara"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B5",
+   "formula": "=Giriş!J4",
+   "cached": "BİLİRKİŞİ RAPORUDUR"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B6",
+   "formula": "=IF(D6=\"\",\"\",IF(B$1=1,Tanım!C64,IF(B$1=2,Tanım!D64,IF(B$1=3,Tanım!E64,IF(B$1=4,Tanım!F64,\"\")))))",
+   "cached": "CEZA MAHKEMESİ "
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B7",
+   "formula": "=IF(D7=\"\",\"\",IF(B$1=1,Tanım!C65,IF(B$1=2,Tanım!D65,IF(B$1=3,Tanım!E65,IF(B$1=4,Tanım!F65,\"\")))))",
+   "cached": "DOSYA NO"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B8",
+   "formula": "=IF(D8=\"\",\"\",IF(B$1=1,Tanım!C66,IF(B$1=2,Tanım!D66,IF(B$1=3,Tanım!E66,IF(B$1=4,Tanım!F66,\"\")))))",
+   "cached": "MÜŞTEKİ/MAĞDUR"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B9",
+   "formula": "=IF(D9=\"\",\"\",IF(B$1=1,Tanım!C67,IF(B$1=2,Tanım!D67,IF(B$1=3,Tanım!E67,IF(B$1=4,Tanım!F67,\"\")))))",
+   "cached": "/KATILAN"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B10",
+   "formula": "=IF(D10=\"\",\"\",IF(B$1=1,Tanım!C68,IF(B$1=2,Tanım!D68,IF(B$1=3,Tanım!E68,IF(B$1=4,Tanım!F68,\"\")))))",
+   "cached": "VEKİLİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B11",
+   "formula": "=IF(D11=\"\",\"\",IF(B$1=1,Tanım!C69,IF(B$1=2,Tanım!D69,IF(B$1=3,Tanım!E69,IF(B$1=4,Tanım!F69,\"\")))))",
+   "cached": "SANIK"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B12",
+   "formula": "=IF(D12=\"\",\"\",IF(B$1=1,Tanım!C70,IF(B$1=2,Tanım!D70,IF(B$1=3,Tanım!E70,IF(B$1=4,Tanım!F70,\"\")))))",
+   "cached": "SANIK VEKİLİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B13",
+   "formula": "=IF(D13=\"\",\"\",IF(B$1=1,Tanım!C71,IF(B$1=2,Tanım!D71,IF(B$1=3,Tanım!E71,IF(B$1=4,Tanım!F71,\"\")))))",
+   "cached": "SUÇ TARİHİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B14",
+   "formula": "=IF(D14=\"\",\"\",IF(B$1=1,Tanım!C72,IF(B$1=2,Tanım!D72,IF(B$1=3,Tanım!E72,IF(B$1=4,Tanım!F72,\"\")))))",
+   "cached": "GÖREVLENDİRME "
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B15",
+   "formula": "=IF(D15=\"\",\"\",IF(B$1=1,Tanım!C73,IF(B$1=2,Tanım!D73,IF(B$1=3,Tanım!E73,IF(B$1=4,Tanım!F73,\"\")))))",
+   "cached": "TARİHİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B16",
+   "formula": "=IF(D16=\"\",\"\",IF(B$1=1,Tanım!C74,IF(B$1=2,Tanım!D74,IF(B$1=3,Tanım!E74,IF(B$1=4,Tanım!F74,\"\")))))",
+   "cached": "VERİLEN SÜRE"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B17",
+   "formula": "=IF(D17=\"\",\"\",IF(B$1=1,Tanım!C75,IF(B$1=2,Tanım!D75,IF(B$1=3,Tanım!E75,IF(B$1=4,Tanım!F75,\"\")))))",
+   "cached": "KEŞİF TARİHİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B18",
+   "formula": "=IF(D19=\"\",\"\",IF(B$1=1,Tanım!C76,IF(B$1=2,Tanım!D76,IF(B$1=3,Tanım!E76,IF(B$1=4,Tanım!F76,\"\")))))",
+   "cached": "RAPOR TARİHİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B19",
+   "formula": "=IF(D18=\"\",\"\",IF(B$1=1,Tanım!C77,IF(B$1=2,Tanım!D77,IF(B$1=3,Tanım!E77,IF(B$1=4,Tanım!F77,\"\")))))",
+   "cached": "Bilirkişi Ad Soyadı"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "D19",
+   "formula": "=Giriş!M7",
+   "cached": "Murat Rasim SERES"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B20",
+   "formula": "=IF(D20=\"\",\"\",IF(B$1=1,Tanım!C78,IF(B$1=2,Tanım!D78,IF(B$1=3,Tanım!E78,IF(B$1=4,Tanım!F78,\"\")))))",
+   "cached": "Uzmanlık Alanı"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B21",
+   "formula": "=IF(D21=\"\",\"\",IF(B$1=1,Tanım!C79,IF(B$1=2,Tanım!D79,IF(B$1=3,Tanım!E79,IF(B$1=4,Tanım!F79,\"\")))))",
+   "cached": "Bilirkişi Sicil No: ……"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B22",
+   "formula": "=IF(D22=\"\",\"\",IF(B$1=1,Tanım!C80,IF(B$1=2,Tanım!D80,IF(B$1=3,Tanım!E80,IF(B$1=4,Tanım!F80,\"\")))))",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B23",
+   "formula": "=IF(D23=\"\",\"\",IF(B$1=1,Tanım!C81,IF(B$1=2,Tanım!D81,IF(B$1=3,Tanım!E81,IF(B$1=4,Tanım!F81,\"\")))))",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B24",
+   "formula": "=IF(D24=\"\",\"\",IF(B$1=1,Tanım!C82,IF(B$1=2,Tanım!D82,IF(B$1=3,Tanım!E82,IF(B$1=4,Tanım!F82,\"\")))))",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B25",
+   "formula": "=IF(D25=\"\",\"\",IF(B$1=1,Tanım!C83,IF(B$1=2,Tanım!D83,IF(B$1=3,Tanım!E83,IF(B$1=4,Tanım!F83,\"\")))))",
+   "cached": null
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B26",
+   "formula": "=Tanım!K44",
+   "cached": "KAZA YER VE ZAMANI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B27",
+   "formula": "='Bil List'!I2",
+   "cached": "1.1-TARİH"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B28",
+   "formula": "='Bil List'!I3",
+   "cached": "1.2-HAFTA GÜNÜ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "D28",
+   "formula": "=IF(WEEKDAY(D27)=2,\"PAZARTESİ\",IF(WEEKDAY(D27)=3,\"SALI\",IF(WEEKDAY(D27)=4,\"ÇARŞAMBA\",IF(WEEKDAY(D27)=5,\"PERŞEMBE\",IF(WEEKDAY(D27)=6,\"CUMA\",IF(WEEKDAY(D27)=7,\"CUMARTESİ\",IF(WEEKDAY(D27)=1,\"PAZAR\",)))))))",
+   "cached": "PAZARTESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B29",
+   "formula": "='Bil List'!I4",
+   "cached": "1.3-SAAT/DAKİKA"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B30",
+   "formula": "='Bil List'!I5",
+   "cached": "1.4-İLİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "D30",
+   "formula": "=Giriş!M$8",
+   "cached": "Ankara"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B31",
+   "formula": "='Bil List'!I6",
+   "cached": "1.5-İLÇESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "D31",
+   "formula": "=Giriş!M$9",
+   "cached": "Ayaş"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B32",
+   "formula": "='Bil List'!I7",
+   "cached": "1.6-MAHALLESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B33",
+   "formula": "='Bil List'!I8",
+   "cached": "1.7-ADRESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B34",
+   "formula": "='Bil List'!I9",
+   "cached": "1.8-DAİRE NO"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B35",
+   "formula": "='Bil List'!I10",
+   "cached": "1.9-İli-İlçesi Sokak Cadde istikametinden"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B36",
+   "formula": "='Bil List'!I11",
+   "cached": "1.10-İli-İlçesi Sokak Cadde istikametine"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B37",
+   "formula": "='Bil List'!I12",
+   "cached": "1.11-ÖNÜNDE"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B38",
+   "formula": "='Bil List'!I13",
+   "cached": "1.12-ADRESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B39",
+   "formula": "='Bil List'!I14",
+   "cached": "1.13-Olay Saati"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B40",
+   "formula": "='Bil List'!I15",
+   "cached": "1.14-İnceleme Başlama saati"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B41",
+   "formula": "='Bil List'!I16",
+   "cached": "1.15-Ambulans Geliş Saati"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B42",
+   "formula": "='Bil List'!I17",
+   "cached": "1.16-Kaza İhbar Saati"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B43",
+   "formula": "='Bil List'!I18",
+   "cached": "1.17-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B44",
+   "formula": "='Bil List'!K2",
+   "cached": "2.1-GÜN DURUMU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B45",
+   "formula": "='Bil List'!K3",
+   "cached": "2.2-SAAT/DAKİKA"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B46",
+   "formula": "='Bil List'!K4",
+   "cached": "2.3-HAVA DURUMU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B47",
+   "formula": "='Bil List'!K5",
+   "cached": "3.1-YOLUN SINIFI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B48",
+   "formula": "='Bil List'!K6",
+   "cached": "3.2-YOLUN AKIŞ YÖNÜ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B49",
+   "formula": "='Bil List'!K7",
+   "cached": "3.3-YOLUN TİPİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B50",
+   "formula": "='Bil List'!K8",
+   "cached": "3.4-YOLUN KAPLAMA CİNSİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B51",
+   "formula": "='Bil List'!K9",
+   "cached": "3.5-YOLUN YÜZEYİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B52",
+   "formula": "='Bil List'!K10",
+   "cached": "3.6-KAZAYA ETKİ EDEN YOL YÜZEY HATALARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B53",
+   "formula": "='Bil List'!K11",
+   "cached": "3.7-KAZANIN MEYDANA GELDİĞİ YERİN KONUMU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B54",
+   "formula": "='Bil List'!K12",
+   "cached": "3.8-YOLUN ÇEVRE ÖZELLİĞİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B55",
+   "formula": "='Bil List'!K13",
+   "cached": "3.9-YOLUN ŞERİT SAYISI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B56",
+   "formula": "='Bil List'!K14",
+   "cached": "3.10-YOLUN ŞERİT ÇİZGİSİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B57",
+   "formula": "='Bil List'!K15",
+   "cached": "3.11-YOLUN PLATFORMU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B58",
+   "formula": "='Bil List'!K16",
+   "cached": "3.12-YOL ELEMANLARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B59",
+   "formula": "='Bil List'!K17",
+   "cached": "3.13-YOLUN YATAY EĞİMİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B60",
+   "formula": "='Bil List'!K18",
+   "cached": "3.14- YOLUN DİKEY EĞİMİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B61",
+   "formula": "='Bil List'!K19",
+   "cached": "3.15- KAZA YERİ İŞARETLEME"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B62",
+   "formula": "='Bil List'!K20",
+   "cached": "3.16- IŞIKLI VE SESLİ UYARILAR"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B63",
+   "formula": "='Bil List'!K21",
+   "cached": "3.17-KÖR NOKTA VE GÖRÜŞ ENGELLERİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B64",
+   "formula": "='Bil List'!K22",
+   "cached": "3.18- YOLDA ÇALIŞMA"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B65",
+   "formula": "='Bil List'!K23",
+   "cached": "3.19-YOLDA ÇALIŞMA İŞARETLEME"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B66",
+   "formula": "='Bil List'!K24",
+   "cached": "3.20-GEÇİTLER"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B67",
+   "formula": "='Bil List'!K25",
+   "cached": "3.21- YOLDA AYDINLATMA DURUMU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B68",
+   "formula": "='Bil List'!K26",
+   "cached": "3.22-ÇEVRE VE DİĞER ÖZELLİKLER"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B69",
+   "formula": "='Bil List'!K27",
+   "cached": "3.23-YOLUN YÜZEYİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B70",
+   "formula": "='Bil List'!K28",
+   "cached": "3.24-YOLUN YAPI ÖZELLİĞİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B71",
+   "formula": "='Bil List'!K29",
+   "cached": "3.25- KARAKTERİSTİK YOL YAPISI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B72",
+   "formula": "='Bil List'!K30",
+   "cached": "3.26- YOLUN KESİTSEL / YAPISAL DÜZENİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B73",
+   "formula": "='Bil List'!K31",
+   "cached": "3.27-DÜZ YOL"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B74",
+   "formula": "='Bil List'!K32",
+   "cached": "3.28-EĞİMLİ YOL"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B75",
+   "formula": "='Bil List'!K33",
+   "cached": "3.29- IŞIKLI KONTROLLÜ YOL / ALAN"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B76",
+   "formula": "='Bil List'!K34",
+   "cached": "3.30-VİRAJLI YOL"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B77",
+   "formula": "='Bil List'!K35",
+   "cached": "3.31-DİĞER KARAKTERİSTİK YOL YAPISI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B78",
+   "formula": "='Bil List'!K36",
+   "cached": "3.32-HIZ SINIRI VE HIZ REJİMİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B79",
+   "formula": "='Bil List'!K37",
+   "cached": "3.33-TRAFİK İŞARET LEVHALARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B80",
+   "formula": "='Bil List'!K38",
+   "cached": "3.34-DUR ÇİZGİSİ – YOL VER ÇİZGİSİ – DİĞER YATAY İŞARETLEMELER"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B81",
+   "formula": "='Bil List'!K39",
+   "cached": "3.35-KAVŞAK YAPISI VE KAVŞAK KONTROLÜ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B82",
+   "formula": "='Bil List'!K40",
+   "cached": "3.36- GÖRÜŞ MESAFESİ VE GÖRÜLEBİLİRLİK ALANI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B83",
+   "formula": "='Bil List'!K41",
+   "cached": "3.37- DRENAJ VE SU TAHLİYESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B84",
+   "formula": "='Bil List'!K42",
+   "cached": "3.38-YOL KENARI GÜVENLİK ALANI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B85",
+   "formula": "='Bil List'!K43",
+   "cached": "3.39-GEÇİCİ / SONRADAN DEĞİŞEN OLAY YERİ DURUMU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B86",
+   "formula": "='Bil List'!K44",
+   "cached": "3.40-OLAY YERİ ÖLÇÜ VE REFERANS SİSTEMİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B87",
+   "formula": "='Bil List'!K45",
+   "cached": "3.41-KAZA MAHALLİ VERİ YETERLİLİĞİ VE REKONSTRÜKSİYON SINIRI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B88",
+   "formula": "='Bil List'!K46",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B89",
+   "formula": "='Bil List'!L1",
+   "cached": "SÜRÜCÜLERİN"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B90",
+   "formula": "='Bil List'!M2",
+   "cached": "4.1-ADI SOYADI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B91",
+   "formula": "='Bil List'!M3",
+   "cached": "4.2-VATANDAŞLIK NUMARASI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B92",
+   "formula": "='Bil List'!M4",
+   "cached": "4.3-DOĞUM YILI ( Gün Ay Yıl )"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B93",
+   "formula": "='Bil List'!M5",
+   "cached": "4.4-CİNSİYETİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B94",
+   "formula": "='Bil List'!M6",
+   "cached": "4.5-BOYU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B95",
+   "formula": "='Bil List'!M7",
+   "cached": "4.6-KİLOSU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B96",
+   "formula": "='Bil List'!M8",
+   "cached": "4.7-TEN - GÖZ RENGİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B97",
+   "formula": "='Bil List'!M9",
+   "cached": "4.8-SÜRÜCÜ BELGESİ DURUMU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B98",
+   "formula": "='Bil List'!M10",
+   "cached": "4.9-SÜRÜCÜ BELGESİNİN VERİLDİĞİ İL"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B99",
+   "formula": "='Bil List'!M11",
+   "cached": "4.10-SÜRÜCÜ BELGESİNİN VERİLDİĞİ İLÇE"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B100",
+   "formula": "='Bil List'!M12",
+   "cached": "4.11-SÜRÜCÜ BELGE NO"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B101",
+   "formula": "='Bil List'!M13",
+   "cached": "4.12-SÜRÜCÜNÜN ÖĞRENİM DURUMU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B102",
+   "formula": "='Bil List'!M14",
+   "cached": "4.13-SÜRÜCÜ ADAYLIĞI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B103",
+   "formula": "='Bil List'!M15",
+   "cached": "4.14-SÜRÜCÜ KAZA SONUCU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B104",
+   "formula": "='Bil List'!M16",
+   "cached": "4.15-SÜRÜCÜNÜN ALKOL DERECESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B105",
+   "formula": "='Bil List'!M17",
+   "cached": "4.16-PRİKO-FİZİKSEL DURUM ŞÜPHESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B106",
+   "formula": "='Bil List'!M18",
+   "cached": "4.17-SÜRÜCÜ KORUYUCU TERTİBATLAR"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B107",
+   "formula": "='Bil List'!M19",
+   "cached": "4.18-SÜRÜCÜ ÖZEL TERTİBATLAR"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B108",
+   "formula": "='Bil List'!M20",
+   "cached": "4.19-SÜRÜCÜ EĞİTİMİ "
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B109",
+   "formula": "='Bil List'!M21",
+   "cached": "4.20-SÜRÜCÜNÜN MESLEĞİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B110",
+   "formula": "='Bil List'!M22",
+   "cached": "4.21-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B111",
+   "formula": "='Bil List'!M23",
+   "cached": "4.22-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B112",
+   "formula": "='Bil List'!M24",
+   "cached": "4.23-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B113",
+   "formula": "='Bil List'!M25",
+   "cached": "4.24-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B114",
+   "formula": "='Bil List'!M26",
+   "cached": "4.25-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B115",
+   "formula": "='Bil List'!N1",
+   "cached": "ARAÇLAR"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B116",
+   "formula": "='Bil List'!O2",
+   "cached": "5.1-ARAÇ CİNSİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B117",
+   "formula": "='Bil List'!O3",
+   "cached": "5.2-MOTOR GÜCÜ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B118",
+   "formula": "='Bil List'!O4",
+   "cached": "5.3-ARACIN MARKA – RENK – TİP BİLGİLERİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B119",
+   "formula": "='Bil List'!O5",
+   "cached": "5.4-ARACIN KULLANIM AMACI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B120",
+   "formula": "='Bil List'!O6",
+   "cached": "5.5- ARACIN FENNİ MUAYENESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B121",
+   "formula": "='Bil List'!O7",
+   "cached": "5.6-TAŞIT SAHİBİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B122",
+   "formula": "='Bil List'!O8",
+   "cached": "5.7-ARACIN EMNİYET KEMERİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B123",
+   "formula": "='Bil List'!O9",
+   "cached": "5.8-YOLCU ADEDİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B124",
+   "formula": "='Bil List'!O10",
+   "cached": "5.9-ARACA AİT ÖZEL TERTİBATLAR"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B125",
+   "formula": "='Bil List'!O11",
+   "cached": "5.10-ARACIN İSTİHAP HADDİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B126",
+   "formula": "='Bil List'!O12",
+   "cached": "5.11-GABARİ VE YÜKLEME"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B127",
+   "formula": "='Bil List'!O13",
+   "cached": "5.12- ZORUNLU TRAFİK SİGORTASI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B128",
+   "formula": "='Bil List'!O14",
+   "cached": "5.13-KASKO SİGORTASI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B129",
+   "formula": "='Bil List'!O15",
+   "cached": "5.14-İHTİYARİ MALİ SORUMLULUK SİGORTASI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B130",
+   "formula": "='Bil List'!O16",
+   "cached": "5.15- ZORUNLU KOLTUK FERDİ KAZA SİGORTASI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B131",
+   "formula": "='Bil List'!O17",
+   "cached": "5.16-TAŞIMACILIK VE YÜK SİGORTALARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B132",
+   "formula": "='Bil List'!O18",
+   "cached": "5.17-TEHLİKELİ MADDE VE ÖZEL YÜK SİGORTALARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B133",
+   "formula": "='Bil List'!O19",
+   "cached": "5.18-YEŞİL KART SİGORTASI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B134",
+   "formula": "='Bil List'!O20",
+   "cached": "5.19-SINIR SİGORTASI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B135",
+   "formula": "='Bil List'!O21",
+   "cached": "5.20- GÜVENCE HESABI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B136",
+   "formula": "='Bil List'!O22",
+   "cached": "5.21-SİGORTA HASAR VE EKSPERTİZ KAYITLARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B137",
+   "formula": "='Bil List'!O23",
+   "cached": "5.22-SİGORTA ONARIM VE PARÇA DEĞİŞİM GEÇMİŞİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B138",
+   "formula": "='Bil List'!O24",
+   "cached": "5.23-SİGORTA KAYNAKLI ARAÇ TEKNİK GEÇMİŞİ VE KRONOLOJİK İZLEME"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B139",
+   "formula": "='Bil List'!O25",
+   "cached": "5.24-SİGORTA KAYITLARINDA TEKNİK VERİ ÇELİŞKİLERİ VE DOĞRULAMA"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B140",
+   "formula": "='Bil List'!O26",
+   "cached": "5.25-SİGORTA KAYITLARINDAN ELDE EDİLEN TEKNİK BULGULARIN İLGİLİ İNCELEME ALANLARINA AKTARILMASI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B141",
+   "formula": "='Bil List'!O27",
+   "cached": "5.26- YÜKÜN DEĞERİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B142",
+   "formula": "='Bil List'!O28",
+   "cached": "5.27-YÜKÜN CİNSİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B143",
+   "formula": "='Bil List'!O29",
+   "cached": "5.28-YÜKÜN SON HALİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B144",
+   "formula": "='Bil List'!O30",
+   "cached": "5.29-ARACIN AVADANLIKLARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B145",
+   "formula": "='Bil List'!O31",
+   "cached": "5.30-ARACIN YETKİ BELGESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B146",
+   "formula": "='Bil List'!O32",
+   "cached": "5.31-RESMÎ VE TİCARİ ARAÇ BAKIMI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B147",
+   "formula": "='Bil List'!O33",
+   "cached": "5.32-SERVİS ARAÇLARI REHBER İNCELEMESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B148",
+   "formula": "='Bil List'!O34",
+   "cached": "5.33-ESKORTLUK HİZMETİ İNCELEMESİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B149",
+   "formula": "='Bil List'!O35",
+   "cached": "5.34-ARAÇ FAR VE SİS AYDINLATMA SİSTEMLERİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B150",
+   "formula": "='Bil List'!O36",
+   "cached": "5.35-ARAÇ PARK VE FREN LAMBALARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B151",
+   "formula": "='Bil List'!O37",
+   "cached": "5.36-ARAÇ SİNYAL LAMBALARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B152",
+   "formula": "='Bil List'!O38",
+   "cached": "5.37-ARAÇ CAM FİLMLERİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B153",
+   "formula": "='Bil List'!O39",
+   "cached": "5.38-ARAÇ AMORTİSÖR VE MAKAS ARIZALARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B154",
+   "formula": "='Bil List'!O40",
+   "cached": "5.39- DİREKSİYON, ROT VE ROTİL ARIZALARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B155",
+   "formula": "='Bil List'!O41",
+   "cached": "5.40-ARAÇ FREN SİSTEMLERİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B156",
+   "formula": "='Bil List'!O42",
+   "cached": "5.41-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B157",
+   "formula": "='Bil List'!O43",
+   "cached": "5.42-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B158",
+   "formula": "='Bil List'!O44",
+   "cached": "5.43-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B159",
+   "formula": "='Bil List'!O45",
+   "cached": "5.44-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B160",
+   "formula": "='Bil List'!O46",
+   "cached": "5.45-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B161",
+   "formula": "='Bil List'!P1",
+   "cached": "YAYALAR"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B162",
+   "formula": "='Bil List'!Q2",
+   "cached": "6.1-ADI SOYADI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B163",
+   "formula": "='Bil List'!Q3",
+   "cached": "6.2-VATANDAŞLIK NUMARASI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B164",
+   "formula": "='Bil List'!Q4",
+   "cached": "6.3-DOĞUM YILI ( Gün Ay Yıl )"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B165",
+   "formula": "='Bil List'!Q5",
+   "cached": "6.4-CİNSİYETİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B166",
+   "formula": "='Bil List'!Q6",
+   "cached": "6.5-KAZA SONUCU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B167",
+   "formula": "='Bil List'!Q7",
+   "cached": "6.6-YAYA KURALLARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B168",
+   "formula": "='Bil List'!Q8",
+   "cached": "6.7-YAYA KAZA ÖNCESİ HAREKETİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B169",
+   "formula": "='Bil List'!Q9",
+   "cached": "6.8-YAYA GİYİSİ ÖZELLİĞİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B170",
+   "formula": "='Bil List'!Q10",
+   "cached": "6.9-YAYA ALKOL KONTROLÜ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B171",
+   "formula": "='Bil List'!Q11",
+   "cached": "6.10-YAYA KUSURLARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B172",
+   "formula": "='Bil List'!Q12",
+   "cached": "6.11-YAYANIN MESLEĞİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B173",
+   "formula": "='Bil List'!Q13",
+   "cached": "6.12-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B174",
+   "formula": "='Bil List'!Q14",
+   "cached": "6.13-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B175",
+   "formula": "='Bil List'!Q15",
+   "cached": "6.14-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B176",
+   "formula": "='Bil List'!Q16",
+   "cached": "6.15-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B177",
+   "formula": "='Bil List'!R1",
+   "cached": "YOLCULAR"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B178",
+   "formula": "='Bil List'!S2",
+   "cached": "7.1-ADI SOYADI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B179",
+   "formula": "='Bil List'!S3",
+   "cached": "7.2-VATANDAŞLIK NUMARASI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B180",
+   "formula": "='Bil List'!S4",
+   "cached": "7.3-DOĞUM YILI ( Gün Ay Yıl )"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B181",
+   "formula": "='Bil List'!S5",
+   "cached": "7.4-KAZA SONUCU"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B182",
+   "formula": "='Bil List'!S6",
+   "cached": "7.5-YOLCU KURALLARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B183",
+   "formula": "='Bil List'!S7",
+   "cached": "7.6-YOLCUNUN ARAÇTA BULUNDUĞU YER"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B184",
+   "formula": "='Bil List'!S8",
+   "cached": "7.7-YOLCUNUN GÜVENLİK EKİPMANI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B185",
+   "formula": "='Bil List'!S9",
+   "cached": "7.8-YOLCUNUN KUSURLARI"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B186",
+   "formula": "='Bil List'!S10",
+   "cached": "7.9-YOLCUNUN MESLEĞİ"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B187",
+   "formula": "='Bil List'!S11",
+   "cached": "7.10-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B188",
+   "formula": "='Bil List'!S12",
+   "cached": "7.11-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B189",
+   "formula": "='Bil List'!S13",
+   "cached": "7.12-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B190",
+   "formula": "='Bil List'!S14",
+   "cached": "7.13-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B191",
+   "formula": "='Bil List'!S15",
+   "cached": "7.14-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B192",
+   "formula": "='Bil List'!S16",
+   "cached": "7.15-"
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B193",
+   "formula": "='Bil List'!U1",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B194",
+   "formula": "='Bil List'!U2",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B195",
+   "formula": "='Bil List'!U3",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B196",
+   "formula": "='Bil List'!U4",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B197",
+   "formula": "='Bil List'!U5",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B198",
+   "formula": "='Bil List'!U6",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B199",
+   "formula": "='Bil List'!U7",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B200",
+   "formula": "='Bil List'!U8",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B201",
+   "formula": "='Bil List'!U9",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B202",
+   "formula": "='Bil List'!U10",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B203",
+   "formula": "='Bil List'!U11",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B204",
+   "formula": "='Bil List'!U12",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B205",
+   "formula": "='Bil List'!U13",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B206",
+   "formula": "='Bil List'!U14",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B207",
+   "formula": "='Bil List'!U15",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B208",
+   "formula": "='Bil List'!U16",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B209",
+   "formula": "='Bil List'!U17",
+   "cached": 0
+  },
+  {
+   "sheet": "Grş 1",
+   "cell": "B210",
+   "formula": "='Bil List'!U18",
+   "cached": 0
+  },
+  {
+   "sheet": "1.",
+   "cell": "F2",
+   "formula": "=Giriş!J2",
+   "cached": "SERESLER BİLİRKİŞİLİK"
+  },
+  {
+   "sheet": "1.",
+   "cell": "O2",
+   "formula": "=Tanım!B9",
+   "cached": "Dok.No:"
+  },
+  {
+   "sheet": "1.",
+   "cell": "R2",
+   "formula": "=Tanım!C9",
+   "cached": "TRF.06.AC.E.25..012."
+  },
+  {
+   "sheet": "1.",
+   "cell": "U2",
+   "formula": "=Tanım!B12",
+   "cached": "İso Belge"
+  },
+  {
+   "sheet": "1.",
+   "cell": "X2",
+   "formula": "=Tanım!C12",
+   "cached": "Alınmadı"
+  },
+  {
+   "sheet": "1.",
+   "cell": "F3",
+   "formula": "=Giriş!$J$4",
+   "cached": "BİLİRKİŞİ RAPORUDUR"
+  },
+  {
+   "sheet": "1.",
+   "cell": "O3",
+   "formula": "=Tanım!B10",
+   "cached": "Sayfa No:"
+  },
+  {
+   "sheet": "1.",
+   "cell": "U3",
+   "formula": "=Tanım!B13",
+   "cached": "Bağ.Ol.Ay-Gün"
+  },
+  {
+   "sheet": "1.",
+   "cell": "X3",
+   "formula": "=TODAY()",
+   "cached": "2026-10-25T00:00:00"
+  },
+  {
+   "sheet": "1.",
+   "cell": "O4",
+   "formula": "=Tanım!B11",
+   "cached": "Haz.Tarihi:"
+  },
+  {
+   "sheet": "1.",
+   "cell": "R4",
+   "formula": "=Tanım!C11",
+   "cached": "2015-02-22T00:00:00"
+  },
+  {
+   "sheet": "1.",
+   "cell": "U4",
+   "formula": "=Tanım!B14",
+   "cached": "Yıl"
+  },
+  {
+   "sheet": "1.",
+   "cell": "X4",
+   "formula": "=YEAR(X3)",
+   "cached": 2026
+  },
+  {
+   "sheet": "1.",
+   "cell": "B5",
+   "formula": "=Tanım!B5",
+   "cached": "Birim :"
+  },
+  {
+   "sheet": "1.",
+   "cell": "D5",
+   "formula": "=Tanım!C5",
+   "cached": "Trafik kazaları Bürosu"
+  },
+  {
+   "sheet": "1.",
+   "cell": "K5",
+   "formula": "=Tanım!B19",
+   "cached": "Yenileyen"
+  },
+  {
+   "sheet": "1.",
+   "cell": "O5",
+   "formula": "=Tanım!B15",
+   "cached": "Revizyon No"
+  },
+  {
+   "sheet": "1.",
+   "cell": "R5",
+   "formula": "=Tanım!C15",
+   "cached": "24/01."
+  },
+  {
+   "sheet": "1.",
+   "cell": "U5",
+   "formula": "=Tanım!B17",
+   "cached": "Klasör No :"
+  },
+  {
+   "sheet": "1.",
+   "cell": "X5",
+   "formula": "=Tanım!C17",
+   "cached": "00:00:00"
+  },
+  {
+   "sheet": "1.",
+   "cell": "B6",
+   "formula": "=Tanım!B6",
+   "cached": "Konu "
+  },
+  {
+   "sheet": "1.",
+   "cell": "D6",
+   "formula": "=Tanım!C6",
+   "cached": "4. Trafik güvenliğiyle ilgili suçlar"
+  },
+  {
+   "sheet": "1.",
+   "cell": "K6",
+   "formula": "=Tanım!C19",
+   "cached": "M.R. SERES"
+  },
+  {
+   "sheet": "1.",
+   "cell": "O6",
+   "formula": "=Tanım!B16",
+   "cached": "Rvzyn Tarihi"
+  },
+  {
+   "sheet": "1.",
+   "cell": "R6",
+   "formula": "=Tanım!C16",
+   "cached": "2025-02-12T00:00:00"
+  },
+  {
+   "sheet": "1.",
+   "cell": "U6",
+   "formula": "=Tanım!B18",
+   "cached": "Arşiv Yeri :"
+  },
+  {
+   "sheet": "1.",
+   "cell": "X6",
+   "formula": "=Tanım!C18",
+   "cached": 0
+  },
+  {
+   "sheet": "2.",
+   "cell": "F2",
+   "formula": "=Giriş!J2",
+   "cached": "SERESLER BİLİRKİŞİLİK"
+  },
+  {
+   "sheet": "2.",
+   "cell": "O2",
+   "formula": "=Tanım!B9",
+   "cached": "Dok.No:"
+  },
+  {
+   "sheet": "2.",
+   "cell": "R2",
+   "formula": "=Tanım!C9",
+   "cached": "TRF.06.AC.E.25..012."
+  },
+  {
+   "sheet": "2.",
+   "cell": "U2",
+   "formula": "=Tanım!B12",
+   "cached": "İso Belge"
+  },
+  {
+   "sheet": "2.",
+   "cell": "X2",
+   "formula": "=Tanım!C12",
+   "cached": "Alınmadı"
+  },
+  {
+   "sheet": "2.",
+   "cell": "F3",
+   "formula": "=Giriş!$J$4",
+   "cached": "BİLİRKİŞİ RAPORUDUR"
+  },
+  {
+   "sheet": "2.",
+   "cell": "O3",
+   "formula": "=Tanım!B10",
+   "cached": "Sayfa No:"
+  },
+  {
+   "sheet": "2.",
+   "cell": "U3",
+   "formula": "=Tanım!B13",
+   "cached": "Bağ.Ol.Ay-Gün"
+  },
+  {
+   "sheet": "2.",
+   "cell": "X3",
+   "formula": "=TODAY()",
+   "cached": "2026-10-25T00:00:00"
+  },
+  {
+   "sheet": "2.",
+   "cell": "O4",
+   "formula": "=Tanım!B11",
+   "cached": "Haz.Tarihi:"
+  },
+  {
+   "sheet": "2.",
+   "cell": "R4",
+   "formula": "=Tanım!C11",
+   "cached": "2015-02-22T00:00:00"
+  },
+  {
+   "sheet": "2.",
+   "cell": "U4",
+   "formula": "=Tanım!B14",
+   "cached": "Yıl"
+  },
+  {
+   "sheet": "2.",
+   "cell": "X4",
+   "formula": "=YEAR(X3)",
+   "cached": 2026
+  },
+  {
+   "sheet": "2.",
+   "cell": "B5",
+   "formula": "=Tanım!B5",
+   "cached": "Birim :"
+  },
+  {
+   "sheet": "2.",
+   "cell": "D5",
+   "formula": "=Tanım!C5",
+   "cached": "Trafik kazaları Bürosu"
+  },
+  {
+   "sheet": "2.",
+   "cell": "K5",
+   "formula": "=Tanım!B19",
+   "cached": "Yenileyen"
+  },
+  {
+   "sheet": "2.",
+   "cell": "O5",
+   "formula": "=Tanım!B15",
+   "cached": "Revizyon No"
+  },
+  {
+   "sheet": "2.",
+   "cell": "R5",
+   "formula": "=Tanım!C15",
+   "cached": "24/01."
+  },
+  {
+   "sheet": "2.",
+   "cell": "U5",
+   "formula": "=Tanım!B17",
+   "cached": "Klasör No :"
+  },
+  {
+   "sheet": "2.",
+   "cell": "X5",
+   "formula": "=Tanım!C17",
+   "cached": "00:00:00"
+  },
+  {
+   "sheet": "2.",
+   "cell": "B6",
+   "formula": "=Tanım!B6",
+   "cached": "Konu "
+  },
+  {
+   "sheet": "2.",
+   "cell": "D6",
+   "formula": "=Tanım!C6",
+   "cached": "4. Trafik güvenliğiyle ilgili suçlar"
+  },
+  {
+   "sheet": "2.",
+   "cell": "K6",
+   "formula": "=Tanım!C19",
+   "cached": "M.R. SERES"
+  },
+  {
+   "sheet": "2.",
+   "cell": "O6",
+   "formula": "=Tanım!B16",
+   "cached": "Rvzyn Tarihi"
+  },
+  {
+   "sheet": "2.",
+   "cell": "R6",
+   "formula": "=Tanım!C16",
+   "cached": "2025-02-12T00:00:00"
+  },
+  {
+   "sheet": "2.",
+   "cell": "U6",
+   "formula": "=Tanım!B18",
+   "cached": "Arşiv Yeri :"
+  },
+  {
+   "sheet": "2.",
+   "cell": "X6",
+   "formula": "=Tanım!C18",
+   "cached": 0
+  },
+  {
+   "sheet": "2.",
+   "cell": "B7",
+   "formula": "='Bil List'!I1",
+   "cached": 0
+  },
+  {
+   "sheet": "2.",
+   "cell": "B8",
+   "formula": "='Bil List'!I2",
+   "cached": "1.1-TARİH"
+  },
+  {
+   "sheet": "2.",
+   "cell": "E8",
+   "formula": "='Grş 1'!D27",
+   "cached": "2025-09-01T00:00:00"
+  },
+  {
+   "sheet": "2.",
+   "cell": "J8",
+   "formula": "='Bil List'!I10",
+   "cached": "1.9-İli-İlçesi Sokak Cadde istikametinden"
+  },
+  {
+   "sheet": "2.",
+   "cell": "O8",
+   "formula": "='Grş 1'!D35",
+   "cached": 0
+  },
+  {
+   "sheet": "2.",
+   "cell": "B9",
+   "formula": "='Bil List'!I3",
+   "cached": "1.2-HAFTA GÜNÜ"
+  },
+  {
+   "sheet": "2.",
+   "cell": "E9",
+   "formula": "='Grş 1'!D28",
+   "cached": "PAZARTESİ"
+  },
+  {
+   "sheet": "2.",
+   "cell": "J9",
+   "formula": "='Bil List'!I11",
+   "cached": "1.10-İli-İlçesi Sokak Cadde istikametine"
+  },
+  {
+   "sheet": "2.",
+   "cell": "O9",
+   "formula": "='Grş 1'!D36",
+   "cached": 0
+  },
+  {
+   "sheet": "2.",
+   "cell": "B10",
+   "formula": "='Bil List'!I4",
+   "cached": "1.3-SAAT/DAKİKA"
+  },
+  {
+   "sheet": "2.",
+   "cell": "E10",
+   "formula": "='Grş 1'!D29",
+   "cached": "17:45:00"
+  },
+  {
+   "sheet": "2.",
+   "cell": "J10",
+   "formula": "='Bil List'!I12",
+   "cached": "1.11-ÖNÜNDE"
+  },
+  {
+   "sheet": "2.",
+   "cell": "O10",
+   "formula": "='Grş 1'!D37",
+   "cached": 0
+  },
+  {
+   "sheet": "2.",
+   "cell": "B11",
+   "formula": "='Bil List'!I5",
+   "cached": "1.4-İLİ"
+  },
+  {
+   "sheet": "2.",
+   "cell": "E11",
+   "formula": "=Giriş!$M$8",
+   "cached": "Ankara"
+  },
+  {
+   "sheet": "2.",
+   "cell": "J11",
+   "formula": "='Bil List'!I13",
+   "cached": "1.12-ADRESİ"
+  },
+  {
+   "sheet": "2.",
+   "cell": "O11",
+   "formula": "='Grş 1'!D38",
+   "cached": 0
+  },
+  {
+   "sheet": "2.",
+   "cell": "B12",
+   "formula": "='Bil List'!I6",
+   "cached": "1.5-İLÇESİ"
+  },
+  {
+   "sheet": "2.",
+   "cell": "E12",
+   "formula": "=Giriş!$M$9",
+   "cached": "Ayaş"
+  },
+  {
+   "sheet": "2.",
+   "cell": "J12",
+   "formula": "='Bil List'!I9",
+   "cached": "1.8-DAİRE NO"
+  },
+  {
+   "sheet": "2.",
+   "cell": "N12",
+   "formula": "='Grş 1'!D34",
+   "cached": 50
+  },
+  {
+   "sheet": "2.",
+   "cell": "Q12",
+   "formula": "='Bil List'!$I$14",
+   "cached": "1.13-Olay Saati"
+  },
+  {
+   "sheet": "2.",
+   "cell": "T12",
+   "formula": "='Grş 1'!D39",
+   "cached": "00:00:00"
+  },
+  {
+   "sheet": "2.",
+   "cell": "V12",
+   "formula": "='Bil List'!$I$15",
+   "cached": "1.14-İnceleme Başlama saati"
+  },
+  {
+   "sheet": "2.",
+   "cell": "Y12",
+   "formula": "='Grş 1'!D40",
+   "cached": "00:00:00"
+  },
+  {
+   "sheet": "2.",
+   "cell": "B13",
+   "formula": "='Bil List'!I7",
+   "cached": "1.6-MAHALLESİ"
+  },
+  {
+   "sheet": "2.",
+   "cell": "E13",
+   "formula": "=Giriş!M10",
+   "cached": "ŞEYHMUHİTTİN"
+  },
+  {
+   "sheet": "2.",
+   "cell": "J13",
+   "formula": "='Bil List'!$I$16",
+   "cached": "1.15-Ambulans Geliş Saati"
+  },
+  {
+   "sheet": "2.",
+   "cell": "N13",
+   "formula": "='Grş 1'!D41",
+   "cached": "00:00:00"
+  },
+  {
+   "sheet": "2.",
+   "cell": "Q13",
+   "formula": "='Bil List'!$I$17",
+   "cached": "1.16-Kaza İhbar Saati"
+  },
+  {
+   "sheet": "2.",
+   "cell": "T13",
+   "formula": "='Grş 1'!D42",
+   "cached": "MEKUN MAHAL"
+  },
+  {
+   "sheet": "2.",
+   "cell": "AC13",
+   "formula": "=T15*X15*AC12",
+   "cached": 0.0035
+  },
+  {
+   "sheet": "2.",
+   "cell": "E14",
+   "formula": "=VLOOKUP(E11,Tanım!$EA$4:$EB$50000,2,0)",
+   "cached": 5803482
+  },
+  {
+   "sheet": "2.",
+   "cell": "AC14",
+   "formula": "=AC13*T17",
+   "cached": 0.0385
+  },
+  {
+   "sheet": "2.",
+   "cell": "AD14",
+   "formula": "=AC14*IF(E60=\"1 Hafta\",AD3*I60,IF(E60=\"1 Gün\",AD2*I60,IF(E60=\"1 Ay\",AD4*I60,IF(E60=\"3 Ay\",AD5*I60,IF(E60=\"6 Ay\",AD6*I60,IF(E60=\"1 Yıl\",AD7*I60,IF(E60=\"5 Yıl\",AD2*I60,IF(E60=\"10 Yıl\",AD9*I60))))))))",
+   "cached": 0.1010625
+  },
+  {
+   "sheet": "2.",
+   "cell": "E15",
+   "formula": "=VLOOKUP(E12,Tanım!EY2:EZ975,2,0)",
+   "cached": 15581
+  },
+  {
+   "sheet": "2.",
+   "cell": "N15",
+   "formula": "=IF(I15=\"\",\"Belirsiz\",VLOOKUP(I15,Tanım!$CN$3:$DP$50000,8,0))",
+   "cached": 9390
+  },
+  {
+   "sheet": "2.",
+   "cell": "Q15",
+   "formula": "=IF(I15=\"\",\"Belirsiz\",VLOOKUP(I15,Tanım!$CN$3:$DP$50000,6,0))",
+   "cached": 6
+  },
+  {
+   "sheet": "2.",
+   "cell": "AC15",
+   "formula": "=X17*AC13",
+   "cached": 0.021
+  },
+  {
+   "sheet": "2.",
+   "cell": "AD15",
+   "formula": "=AC15*I61",
+   "cached": 0.01575
+  },
+  {
+   "sheet": "2.",
+   "cell": "E16",
+   "formula": "=VLOOKUP($E$11,Tanım!$BA$4:$BZ$50000,3,0)",
+   "cached": 2596693
+  },
+  {
+   "sheet": "2.",
+   "cell": "E17",
+   "formula": "=VLOOKUP($E$11,Tanım!$BA$4:$BZ$50000,12,0)",
+   "cached": 150438
+  },
+  {
+   "sheet": "2.",
+   "cell": "M17",
+   "formula": "=VLOOKUP($E$11,Tanım!$AL$3:BZ5000,38,0)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "2.",
+   "cell": "Q17",
+   "formula": "=IF(I15=\"\",\"Belirsiz\",VLOOKUP(I15,Tanım!$AT$4:$BZ$5000,31,0))",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "2.",
+   "cell": "AC17",
+   "formula": "=IF(I15=\"\",\"Belirsiz\",VLOOKUP(I15,#REF!,26,0))",
+   "cached": "#REF!"
+  },
+  {
+   "sheet": "2.",
+   "cell": "AG17",
+   "formula": "=IF(I15=\"\",\"Belirsiz\",VLOOKUP(I15,#REF!,27,0))",
+   "cached": "#REF!"
+  },
+  {
+   "sheet": "2.",
+   "cell": "B24",
+   "formula": "=E17*D23/E14*100",
+   "cached": 2.5922024053835266
+  },
+  {
+   "sheet": "2.",
+   "cell": "I24",
+   "formula": "=E17*D23/E16*100",
+   "cached": 5.793445740409052
+  },
+  {
+   "sheet": "2.",
+   "cell": "Q24",
+   "formula": "=IF(Q15=\"Belirsiz\",\"\",Q15*D23/N15*100)",
+   "cached": 0.06389776357827476
+  },
+  {
+   "sheet": "3.",
+   "cell": "F2",
+   "formula": "=Giriş!J2",
+   "cached": "SERESLER BİLİRKİŞİLİK"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O2",
+   "formula": "=Tanım!B9",
+   "cached": "Dok.No:"
+  },
+  {
+   "sheet": "3.",
+   "cell": "R2",
+   "formula": "=Tanım!C9",
+   "cached": "TRF.06.AC.E.25..012."
+  },
+  {
+   "sheet": "3.",
+   "cell": "U2",
+   "formula": "=Tanım!B12",
+   "cached": "İso Belge"
+  },
+  {
+   "sheet": "3.",
+   "cell": "X2",
+   "formula": "=Tanım!C12",
+   "cached": "Alınmadı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F3",
+   "formula": "=Giriş!$J$4",
+   "cached": "BİLİRKİŞİ RAPORUDUR"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O3",
+   "formula": "=Tanım!B10",
+   "cached": "Sayfa No:"
+  },
+  {
+   "sheet": "3.",
+   "cell": "U3",
+   "formula": "=Tanım!B13",
+   "cached": "Bağ.Ol.Ay-Gün"
+  },
+  {
+   "sheet": "3.",
+   "cell": "X3",
+   "formula": "=TODAY()",
+   "cached": "2026-10-25T00:00:00"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O4",
+   "formula": "=Tanım!B11",
+   "cached": "Haz.Tarihi:"
+  },
+  {
+   "sheet": "3.",
+   "cell": "R4",
+   "formula": "=Tanım!C11",
+   "cached": "2015-02-22T00:00:00"
+  },
+  {
+   "sheet": "3.",
+   "cell": "U4",
+   "formula": "=Tanım!B14",
+   "cached": "Yıl"
+  },
+  {
+   "sheet": "3.",
+   "cell": "X4",
+   "formula": "=YEAR(X3)",
+   "cached": 2026
+  },
+  {
+   "sheet": "3.",
+   "cell": "B5",
+   "formula": "=Tanım!B5",
+   "cached": "Birim :"
+  },
+  {
+   "sheet": "3.",
+   "cell": "D5",
+   "formula": "=Tanım!C5",
+   "cached": "Trafik kazaları Bürosu"
+  },
+  {
+   "sheet": "3.",
+   "cell": "K5",
+   "formula": "=Tanım!B19",
+   "cached": "Yenileyen"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O5",
+   "formula": "=Tanım!B15",
+   "cached": "Revizyon No"
+  },
+  {
+   "sheet": "3.",
+   "cell": "R5",
+   "formula": "=Tanım!C15",
+   "cached": "24/01."
+  },
+  {
+   "sheet": "3.",
+   "cell": "U5",
+   "formula": "=Tanım!B17",
+   "cached": "Klasör No :"
+  },
+  {
+   "sheet": "3.",
+   "cell": "X5",
+   "formula": "=Tanım!C17",
+   "cached": "00:00:00"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B6",
+   "formula": "=Tanım!B6",
+   "cached": "Konu "
+  },
+  {
+   "sheet": "3.",
+   "cell": "D6",
+   "formula": "=Tanım!C6",
+   "cached": "4. Trafik güvenliğiyle ilgili suçlar"
+  },
+  {
+   "sheet": "3.",
+   "cell": "K6",
+   "formula": "=Tanım!C19",
+   "cached": "M.R. SERES"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O6",
+   "formula": "=Tanım!B16",
+   "cached": "Rvzyn Tarihi"
+  },
+  {
+   "sheet": "3.",
+   "cell": "R6",
+   "formula": "=Tanım!C16",
+   "cached": "2025-02-12T00:00:00"
+  },
+  {
+   "sheet": "3.",
+   "cell": "U6",
+   "formula": "=Tanım!B18",
+   "cached": "Arşiv Yeri :"
+  },
+  {
+   "sheet": "3.",
+   "cell": "X6",
+   "formula": "=Tanım!C18",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B8",
+   "formula": "=Tanım!C90",
+   "cached": "2.1-GÜN DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V8",
+   "formula": "=IF(V10=\"etken\",B8,IF(V10=\"İNCELENMELİ\",B8,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B10",
+   "formula": "=Tanım!C91",
+   "cached": "1. TANIM"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F10",
+   "formula": "=Tanım!C93",
+   "cached": "Aranan: Günün Gündüz Gece Alaca karanlık veya gün içindeki durumu"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V10",
+   "formula": "=IF(V13=\"\",\"\",IF(V13=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V13=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V13=\"Doğrudan etkili\",\"ETKEN\",IF(V13=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V13=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V13=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B13",
+   "formula": "=Tanım!F91",
+   "cached": "3. NEDENSELLİK TANIMI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F13",
+   "formula": "=Tanım!F92",
+   "cached": "Gün durumuna ilişkin nedensellik, güneşin konumuna bağlı doğal aydınlık koşullarının oluşmasıyla başlar; gün doğumu, gündüz, gün batımı, alacakaranlık ve gece boyunca doğal aydınlık seviyesinin değişmesiyle devam eder. Olay anındaki doğal aydınlık koşulu, görme, fark etme ve algılama ortamını oluşturur; gün durumunun değişmesiyle mevcut aydınlık koşuluna ilişkin nedensellik sona erer ve yeni gün durumuna ait nedensellik başlar. Böylece gün durumu, zaman içerisinde birbirini izleyen ancak olay anındaki etkisi kendi zaman aralığı içinde belirlenen doğal bir nedensellik sürecidir."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B18",
+   "formula": "=Tanım!I92",
+   "cached": "Teknik Tanım"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N18",
+   "formula": "=Tanım!J92",
+   "cached": "Gün Durumu Bakımından Uygulama"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B21",
+   "formula": "=Tanım!K91",
+   "cached": "5. DURUM SINIFLANDIRMASI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F21",
+   "formula": "=VLOOKUP(B23,Tanım!C92:F105,3,0)",
+   "cached": "Gündüzleri görüş mesafesi en yüksek seviyededir. Güneşin konumu gibi faktörler (örneğin, güneşin göz alması) hariç, gündüz gerçekleşen kazalarda ışık koşullarının etkisi genellikle çok düşüktür. Sürücüler kullandıkları araçlara göre görüşü engelleyecek ekipman kullanmak zorundadırlar. Aksi durumlarda Araçlarını en yakın tesiste veya yerde bekleyerek ETKENliğin geçmesini beklemelidir."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B24",
+   "formula": "=Tanım!M91",
+   "cached": "6. SOMUT TESPİTLER"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B26",
+   "formula": "=Tanım!O91",
+   "cached": "7. İNCELEME DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B28",
+   "formula": "=Tanım!V91",
+   "cached": "8. TEDBİR ALMA DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B30",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B33",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O33",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B38",
+   "formula": "=Tanım!C130",
+   "cached": "2.2-SAAT/DAKİKA"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V38",
+   "formula": "=IF(V40=\"etken\",B38,IF(V40=\"İNCELENMELİ\",B38,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B40",
+   "formula": "=Tanım!C131",
+   "cached": "1. TANIM"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F40",
+   "formula": "=Tanım!C132",
+   "cached": "Kazanın gerçekleştiği saat ve dakika ile ilgili zaman koşullarının belirlenmesi"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V40",
+   "formula": "=IF(V43=\"\",\"\",IF(V43=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V43=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V43=\"Doğrudan etkili\",\"ETKEN\",IF(V43=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V43=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V43=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B43",
+   "formula": "=Tanım!F131",
+   "cached": "3. NEDENSELLİK TANIMI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F43",
+   "formula": "=Tanım!F132",
+   "cached": "Aranmadı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B48",
+   "formula": "=Tanım!I132",
+   "cached": "Teknik Tanım"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N48",
+   "formula": "=Tanım!J132",
+   "cached": "Gün Durumu Bakımından Uygulama"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B51",
+   "formula": "=Tanım!K131",
+   "cached": "5. DURUM SINIFLANDIRMASI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F51",
+   "formula": "=VLOOKUP(B53,Tanım!D132:F145,2,0)",
+   "cached": "ETKEN / ETKEN DEĞİL / İNCELENMELİ / BELİRSİZ"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B54",
+   "formula": "=Tanım!M131",
+   "cached": "6. SOMUT TESPİTLER"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B56",
+   "formula": "=Tanım!O131",
+   "cached": "7. İNCELEME DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B58",
+   "formula": "=Tanım!V131",
+   "cached": "8. TEDBİR ALMA DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B60",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B63",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O63",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B68",
+   "formula": "=Tanım!C170",
+   "cached": "2.3-HAVA DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V68",
+   "formula": "=IF(V70=\"etken\",B68,IF(V70=\"İNCELENMELİ\",B68,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B70",
+   "formula": "=Tanım!C171",
+   "cached": "1. TANIM"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F70",
+   "formula": "=Tanım!C172",
+   "cached": "Hava durumu; olay anında ve olay öncesindeki zaman diliminde olay çevresinde mevcut olan yağış, sis, rüzgâr, sıcaklık, don, kar ve benzeri meteorolojik koşulların bütününü ifade eder. Hava durumu yalnızca olay anındaki görünür meteorolojik durumu değil, olaydan önce başlayarak olay ortamında etkisini sürdüren meteorolojik süreçleri de kapsar."
+  },
+  {
+   "sheet": "3.",
+   "cell": "V70",
+   "formula": "=IF(V73=\"\",\"\",IF(V73=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V73=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V73=\"Doğrudan etkili\",\"ETKEN\",IF(V73=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V73=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V73=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B73",
+   "formula": "=Tanım!F171",
+   "cached": "3. NEDENSELLİK TANIMI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F73",
+   "formula": "=Tanım!F172",
+   "cached": "Hava durumuna ilişkin nedensellik, olay çevresinde etkili olabilecek meteorolojik olayın başlamasıyla başlar; meteorolojik olayın şiddeti, süresi ve oluşturduğu fiziksel çevre koşullarıyla devam eder. Meteorolojik olay sona erdiğinde olayın doğrudan nedenselliği sona erebilir; ancak oluşturduğu su birikimi, kar örtüsü, buzlanma veya benzeri sonuçlar varlığını sürdürüyorsa bunlar kendi nedenselliklerini devam ettirir veya yeni bir nedensellik oluşturur. Birden fazla meteorolojik sürecin aynı zaman ve alanda bulunması hâlinde bu nedensellikler birbirini tamamlayabilir, dönüştürebilir veya ortak etki oluşturabilir. Her nedensellik, kendisini oluşturan meteorolojik durumun ve meydana getirdiği sonucun ortadan kalkmasıyla kendi sınırları içerisinde sona erer."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B78",
+   "formula": "=Tanım!I172",
+   "cached": "Teknik Tanım"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N78",
+   "formula": "=Tanım!J172",
+   "cached": "Gün Durumu Bakımından Uygulama"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B81",
+   "formula": "=Tanım!K171",
+   "cached": "5. DURUM SINIFLANDIRMASI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F81",
+   "formula": "=VLOOKUP(B83,Tanım!K173:L187,2,0)",
+   "cached": "Açık / Yağışsız"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B84",
+   "formula": "=Tanım!M171",
+   "cached": "6. SOMUT TESPİTLER"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B86",
+   "formula": "=Tanım!O171",
+   "cached": "7. İNCELEME DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B88",
+   "formula": "=Tanım!V171",
+   "cached": "8. TEDBİR ALMA DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B90",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B93",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O93",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B98",
+   "formula": "=Tanım!C210",
+   "cached": "3.1-YOLUN SINIFI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V98",
+   "formula": "=IF(V100=\"etken\",B98,IF(V100=\"İNCELENMELİ\",B98,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B100",
+   "formula": "=Tanım!C211",
+   "cached": "1. TANIM"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F100",
+   "formula": "=Tanım!C212",
+   "cached": "Yolun sınıfı; yolun ulaşım ağı içerisindeki idari, teknik ve işlevsel konumunu, kullanım amacını, hizmet verdiği trafik yapısını ve buna bağlı işletme, kontrol ve bakım gereklerini belirleyen temel yol niteliğidir. Yolun resmî sınıfı ile olay tarihindeki fiilî kullanım biçimi birlikte değerlendirilir."
+  },
+  {
+   "sheet": "3.",
+   "cell": "V100",
+   "formula": "=IF(V103=\"\",\"\",IF(V103=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V103=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V103=\"Doğrudan etkili\",\"ETKEN\",IF(V103=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V103=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V103=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B103",
+   "formula": "=Tanım!F211",
+   "cached": "3. NEDENSELLİK TANIMI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F103",
+   "formula": "=Tanım!F212",
+   "cached": "Yolun sınıfına ilişkin nedensellik, yolun kullanım amacı ve ulaşım ağı içerisindeki işlevine göre sınıfının belirlenmesiyle başlar; yolun kullanımı süresince trafik yapısı, çevresel kullanım ve yolun fiilî işlevindeki değişimlerle devam eder. Yolun mevcut sınıfı ile fiilî kullanımının uyumu sürdüğü sürece bu nedensellik korunur; kullanım ve işlev değiştiğinde yol sınıfının yeniden değerlendirilmesi gerekir. Yolun yeniden sınıflandırılması, kullanım dışı bırakılması veya yol niteliğinin sona ermesiyle yol sınıfına ilişkin nedensellik sona erer."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B108",
+   "formula": "=Tanım!I212",
+   "cached": "Teknik Tanım"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N108",
+   "formula": "=Tanım!J212",
+   "cached": "Yolun Sınıfı Bakımından Uygulama"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B111",
+   "formula": "=Tanım!K211",
+   "cached": "5. DURUM SINIFLANDIRMASI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F111",
+   "formula": "=VLOOKUP(B113,Tanım!K203:L217,2,0)",
+   "cached": "Genellikle şehir içinde yer alan, daha geniş ve çok şeritli olabilen ana yollardır. İşlek ve merkezi alanlarda bulunurlar."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B114",
+   "formula": "=Tanım!M211",
+   "cached": "6. SOMUT TESPİTLER"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B116",
+   "formula": "=Tanım!O211",
+   "cached": "7. İNCELEME DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B118",
+   "formula": "=Tanım!V211",
+   "cached": "8. TEDBİR ALMA DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B120",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B123",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O123",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B128",
+   "formula": "=Tanım!C250",
+   "cached": "3.2-YOLUN AKIŞ YÖNÜ"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V128",
+   "formula": "=IF(V130=\"etken\",B128,IF(V130=\"İNCELENMELİ\",B128,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B130",
+   "formula": "=Tanım!C251",
+   "cached": "1. TANIM"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F130",
+   "formula": "=Tanım!C252",
+   "cached": "Yolun akış yönü; taşıt trafiğinin yol veya yol kesimi üzerinde hangi yön veya yönlerde hareket etmesine izin verildiğini, karşılıklı trafik akımlarının bulunup bulunmadığını ve taşıt hareketlerinin hangi doğrultuda düzenlendiğini ifade eden trafik düzeni özelliğidir. Yolun belirlenmiş akış yönü ile olay tarihindeki fiilî trafik akışı birlikte değerlendirilir."
+  },
+  {
+   "sheet": "3.",
+   "cell": "V130",
+   "formula": "=IF(V133=\"\",\"\",IF(V133=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V133=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V133=\"Doğrudan etkili\",\"ETKEN\",IF(V133=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V133=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V133=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B133",
+   "formula": "=Tanım!F251",
+   "cached": "3. NEDENSELLİK TANIMI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F133",
+   "formula": "=Tanım!F252",
+   "cached": "Yolun akış yönüne ilişkin nedensellik, yol veya yol kesimi üzerinde taşıtların hareket edeceği yön veya yönlerin belirlenmesi ve trafik akışının buna göre düzenlenmesiyle başlar; araçların belirlenen yönler doğrultusunda hareket etmesi ve trafik akışının bu düzen içerisinde sürmesiyle devam eder. Akış yönünün değiştirilmesi, geçici trafik düzenlemesi yapılması veya fiilî trafik akışının belirlenmiş yönden farklılaşması hâlinde mevcut nedensellik değişir ve yeni akış düzenine ilişkin nedensellik başlar. Yolun trafiğe kapatılması, akış yönü uygulamasının kaldırılması veya yolun ulaşım işlevinin sona ermesiyle yolun akış yönüne ilişkin nedensellik sona erer."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B138",
+   "formula": "=Tanım!I252",
+   "cached": "Teknik Tanım"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N138",
+   "formula": "=Tanım!J252",
+   "cached": "Yolun Akış Yönü Bakımından Uygulama"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B141",
+   "formula": "=Tanım!K251",
+   "cached": "5. DURUM SINIFLANDIRMASI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F141",
+   "formula": "=VLOOKUP(B143,Tanım!L251:M283,2,0)",
+   "cached": "Tanım: Taşıt yolunun yalnızca tek bir yöndeki trafik akışına tahsis edildiği, karşı yönden gelen trafik akışının bulunmadığı yol düzenidir."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B144",
+   "formula": "=Tanım!N251",
+   "cached": "6. SOMUT TESPİTLER"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B146",
+   "formula": "=Tanım!P251",
+   "cached": "7. İNCELEME DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B148",
+   "formula": "=Tanım!W251",
+   "cached": "8. TEDBİR ALMA DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B150",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B153",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O153",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B158",
+   "formula": "=Tanım!C290",
+   "cached": "3.3-YOLUN TİPİ"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V158",
+   "formula": "=IF(V160=\"etken\",B158,IF(V160=\"İNCELENMELİ\",B158,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B160",
+   "formula": "=Tanım!D291",
+   "cached": "2. KAÇ NEDENSELLİĞİ VAR"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F160",
+   "formula": "=Tanım!C293",
+   "cached": "Yolun tipi ve fiziksel özellikleri; kazaya karışan yolun geometrik yapısının (tek yönlü, çift yönlü, bölünmüş yol, kavşak kolu, rampalı/eğimli yol vb.), şerit sayısının, genişliğinin, yüzey kaplama cinsinin, sürtünme katsayısının, yatay/düşey kurp yarıçaplarının ve yol üzerindeki trafik kontrollü düzenlemelerin olay ve kaza mekanizması üzerindeki etkisinin incelendiği alandır."
+  },
+  {
+   "sheet": "3.",
+   "cell": "V160",
+   "formula": "=IF(V163=\"\",\"\",IF(V163=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V163=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V163=\"Doğrudan etkili\",\"ETKEN\",IF(V163=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V163=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V163=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B163",
+   "formula": "=Tanım!F291",
+   "cached": "3. NEDENSELLİK TANIMI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F163",
+   "formula": "=Tanım!F292",
+   "cached": "Yolun fiziksel yapısı, kazanın meydana geldiği an itibarıyla sürücünün eylem alanını sınırlayan veya genişleten çevresel bir süreç başlatır. Sürücünün seyir hızı ile yolun fiziksel kapasitesinin (viraj yarıçapı, eğim, sürtünme katsayısı) uyuşmaması hâlinde teknik süreç değişir; bu etkilerin araç hareketleri ve çarpışma noktasıyla kesişmesi hâlinde ilgili teknik nedensellik oluşabilir ve yol etkisinin araç hareketi üzerindeki fiziksel rolünün sona ermesiyle biter. Yol verileri bu nedenselliğin kendisi değil, sürücü ve araç eylemlerinin değerlendirilmesinde kullanılan fiziksel sınır şartlarıdır."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B168",
+   "formula": "=Tanım!I292",
+   "cached": "Teknik Anlam"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N168",
+   "formula": "=Tanım!J292",
+   "cached": "Yol / Fiziksel Altyapı Bakımından"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B171",
+   "formula": "=Tanım!K291",
+   "cached": "5. DURUM SINIFLANDIRMASI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F171",
+   "formula": "=VLOOKUP(B173,Tanım!L294:M343,2,0)",
+   "cached": "Tanım: Trafik akışının yalnızca tek bir yöne müsaade edildiği, karşı yönden gelen araç trafiğinin bulunmadığı karayolu kesimidir."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B174",
+   "formula": "=Tanım!N291",
+   "cached": "6. SOMUT TESPİTLER"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B176",
+   "formula": "=Tanım!P291",
+   "cached": "7. İNCELEME DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B178",
+   "formula": "=Tanım!W291",
+   "cached": "8. TEDBİR ALMA DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B180",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B183",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O183",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B188",
+   "formula": "=Tanım!C330",
+   "cached": "3.4-YOLUN KAPLAMA CİNSİ"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V188",
+   "formula": "=IF(V190=\"etken\",B188,IF(V190=\"İNCELENMELİ\",B188,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B190",
+   "formula": "=Tanım!D331",
+   "cached": "2. KAÇ NEDENSELLİĞİ VAR"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F190",
+   "formula": "=Tanım!D332",
+   "cached": "1 temel nedenselliği vardır: Yol kaplama cinsi nedenselliği."
+  },
+  {
+   "sheet": "3.",
+   "cell": "V190",
+   "formula": "=IF(V193=\"\",\"\",IF(V193=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V193=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V193=\"Doğrudan etkili\",\"ETKEN\",IF(V193=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V193=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V193=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B193",
+   "formula": "=Tanım!F331",
+   "cached": "3. NEDENSELLİK TANIMI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F193",
+   "formula": "=Tanım!F332",
+   "cached": "Yolun kaplama cinsine ilişkin nedensellik, kaplama malzemesinin yol yüzeyine uygulanarak trafiğe açılmasıyla başlar; kaplamanın fiziksel ve işlevsel özellikleriyle yol yüzeyini oluşturduğu sürece devam eder. Kaplamanın aşınması, bozulması, onarılması, yenilenmesi veya farklı bir kaplama cinsine dönüştürülmesiyle mevcut kaplamanın özelliklerine bağlı nedensellik değişir; kaplamanın tamamen kaldırılması veya başka bir kaplama cinsiyle değiştirilmesiyle mevcut kaplama cinsine ilişkin nedensellik sona erer."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B198",
+   "formula": "=Tanım!I332",
+   "cached": "Kaplama cinsinin olay mekanizmasına teknik etkisi bulunmuyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N198",
+   "formula": "=Tanım!J331",
+   "cached": "Yol / Fiziksel Altyapı Bakımından"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B201",
+   "formula": "=Tanım!K330",
+   "cached": "5. DURUM SINIFLANDIRMASI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F201",
+   "formula": "=VLOOKUP(B203,Tanım!L331:M343,2,0)",
+   "cached": "Tanım: Çimento bağlayıcılı beton levhalardan oluşan, yüksek taşıma gücüne sahip ancak sürtünme katsayısı asfalt kaplamaya göre değişebilen sert yüzeyli yol kaplamasıdır."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B204",
+   "formula": "=Tanım!N330",
+   "cached": "6. SOMUT TESPİTLER"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B206",
+   "formula": "=Tanım!P330",
+   "cached": "7. İNCELEME DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B208",
+   "formula": "=Tanım!W330",
+   "cached": "10. TEDBİR ALMA DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B210",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B213",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O213",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B218",
+   "formula": "=Tanım!C370",
+   "cached": "3.5-YOLUN YÜZEYİ"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V218",
+   "formula": "=IF(V220=\"etken\",B218,IF(V220=\"İNCELENMELİ\",B218,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B220",
+   "formula": "=Tanım!D371",
+   "cached": "2. KAÇ NEDENSELLİĞİ VAR"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F220",
+   "formula": "=Tanım!D373",
+   "cached": "NED-YÜZ-01"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V220",
+   "formula": "=IF(V223=\"\",\"\",IF(V223=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V223=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V223=\"Doğrudan etkili\",\"ETKEN\",IF(V223=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V223=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V223=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B223",
+   "formula": "=Tanım!F371",
+   "cached": "3. NEDENSELLİK TANIMI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F223",
+   "formula": "=Tanım!F372",
+   "cached": "Yol yüzeyine ilişkin nedensellik, yüzeyin doğal, çevresel, trafik kaynaklı veya başka bir etkenle mevcut fiziksel durumunu kazanmasıyla başlar; bu durumun yol yüzeyinde varlığını ve araç–yol temasını etkileyebilme özelliğini sürdürmesiyle devam eder. Yağışın sona ermesi gibi yüzey durumunu oluşturan ilk etkenin ortadan kalkması, oluşmuş yüzey durumunun nedenselliğini kendiliğinden sona erdirmez; ıslaklık, su birikintisi, kar, buz, çamur, yağ, gevşek malzeme veya diğer yüzey koşulları varlığını sürdürdüğü sürece kendi nedenselliği devam eder. Yüzey durumunun ortadan kalkması, temizlenmesi, kuruması, erimesi, tahliye edilmesi veya başka bir yüzey durumuna dönüşmesiyle mevcut yüzey nedenselliği sona erer veya yeni yüzey nedenselliği başlar."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B228",
+   "formula": "=Tanım!I372",
+   "cached": "Teknik Tanım"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N228",
+   "formula": "=Tanım!J372",
+   "cached": "Yol Yüzeyi Bakımından Uygulama"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B231",
+   "formula": "=Tanım!K371",
+   "cached": "5. DURUM SINIFLANDIRMASI"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F231",
+   "formula": "=VLOOKUP(B233,Tanım!L371:M393,2,0)",
+   "cached": "Tanım: Yol yüzeyinde tekerlek-yol kilitlenmesini veya mikrotokstür tutunmasını zayıflatacak hiçbir çevresel sıvı, nem veya gevşek malzemenin bulunmadığı, sürtünme katsayısının en kararlı ve en yüksek olduğu (μ ≈ 0.70 - 0.85) ideal standart zemin durumudur."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B234",
+   "formula": "=Tanım!N371",
+   "cached": "6. SOMUT TESPİTLER"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B236",
+   "formula": "=Tanım!P371",
+   "cached": "7. İNCELEME DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B238",
+   "formula": "=Tanım!W371",
+   "cached": "8. TEDBİR ALMA DURUMU"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B240",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B243",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O243",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B248",
+   "formula": "=Tanım!C323",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V248",
+   "formula": "=IF(V250=\"etken\",B248,IF(V250=\"İNCELENMELİ\",B248,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B250",
+   "formula": "=Tanım!C324",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F250",
+   "formula": "=Tanım!C325",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V250",
+   "formula": "=IF(V253=\"\",\"\",IF(V253=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V253=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V253=\"Doğrudan etkili\",\"ETKEN\",IF(V253=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V253=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V253=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B253",
+   "formula": "=Tanım!F324",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F253",
+   "formula": "=Tanım!F325",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B258",
+   "formula": "=Tanım!H325",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N258",
+   "formula": "=Tanım!I325",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B261",
+   "formula": "=Tanım!K324",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F261",
+   "formula": "=VLOOKUP(B263,Tanım!Y326:Z352,2)",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B264",
+   "formula": "=Tanım!M324",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B266",
+   "formula": "=Tanım!O324",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B268",
+   "formula": "=Tanım!V324",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B270",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "F270",
+   "formula": "=Tanım!AC328",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F271",
+   "formula": "=Tanım!AC329",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F272",
+   "formula": "=Tanım!AE325",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B273",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O273",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B278",
+   "formula": "=Tanım!C353",
+   "cached": "Toprak"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V278",
+   "formula": "=IF(V280=\"etken\",B278,IF(V280=\"İNCELENMELİ\",B278,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B280",
+   "formula": "=Tanım!C354",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F280",
+   "formula": "=Tanım!C355",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V280",
+   "formula": "=IF(V283=\"\",\"\",IF(V283=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V283=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V283=\"Doğrudan etkili\",\"ETKEN\",IF(V283=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V283=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V283=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B283",
+   "formula": "=Tanım!F354",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F283",
+   "formula": "=Tanım!F355",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B288",
+   "formula": "=Tanım!H355",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N288",
+   "formula": "=Tanım!I355",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B291",
+   "formula": "=Tanım!K354",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F291",
+   "formula": "=VLOOKUP(B293,Tanım!Y356:Z382,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B294",
+   "formula": "=Tanım!M346",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B296",
+   "formula": "=Tanım!#REF!",
+   "cached": "#REF!"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B298",
+   "formula": "=Tanım!#REF!",
+   "cached": "#REF!"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B300",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "F300",
+   "formula": "=Tanım!AC326",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F301",
+   "formula": "=Tanım!AC327",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B303",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O303",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B308",
+   "formula": "=Tanım!C383",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V308",
+   "formula": "=IF(V310=\"etken\",B308,IF(V310=\"İNCELENMELİ\",B308,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B310",
+   "formula": "=Tanım!C384",
+   "cached": "Ek dosya hazırla"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F310",
+   "formula": "=Tanım!C385",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V310",
+   "formula": "=IF(V313=\"\",\"\",IF(V313=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V313=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V313=\"Doğrudan etkili\",\"ETKEN\",IF(V313=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V313=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V313=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B313",
+   "formula": "=Tanım!F384",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F313",
+   "formula": "=Tanım!F385",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B318",
+   "formula": "=Tanım!H385",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N318",
+   "formula": "=Tanım!I385",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B321",
+   "formula": "=Tanım!K384",
+   "cached": "YÜZ-12"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F321",
+   "formula": "=VLOOKUP(B323,Tanım!Z386:AA412,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B324",
+   "formula": "=Tanım!#REF!",
+   "cached": "#REF!"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B326",
+   "formula": "=Tanım!O384",
+   "cached": "Olay anındaki yol yüzeyi durumu belirlenemedi"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B328",
+   "formula": "=Tanım!V384",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B330",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "F330",
+   "formula": "=Tanım!V387",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F331",
+   "formula": "=Tanım!V388",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B333",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O333",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B338",
+   "formula": "=Tanım!C413",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V338",
+   "formula": "=IF(V340=\"etken\",B338,IF(V340=\"İNCELENMELİ\",B338,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B340",
+   "formula": "=Tanım!C414",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F340",
+   "formula": "=Tanım!C415",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V340",
+   "formula": "=IF(V343=\"\",\"\",IF(V343=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V343=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V343=\"Doğrudan etkili\",\"ETKEN\",IF(V343=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V343=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V343=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B343",
+   "formula": "=Tanım!F414",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F343",
+   "formula": "=Tanım!F415",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B348",
+   "formula": "=Tanım!H415",
+   "cached": "Katkı sağlayıcı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N348",
+   "formula": "=Tanım!H415",
+   "cached": "Katkı sağlayıcı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B351",
+   "formula": "=Tanım!K414",
+   "cached": "YÜH-02"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F351",
+   "formula": "=VLOOKUP(B353,Tanım!Z416:AA442,2)",
+   "cached": "Yol/İdare: Kurum kazı onarımlarında standart dışı yama yapan yüklenicilere teknik yaptırım uygulamak, yamayı ana hatla sıfırlamak."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B354",
+   "formula": "=Tanım!M414",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B356",
+   "formula": "=Tanım!O414",
+   "cached": "Yüzey hatasının konumu tespit edildi"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B358",
+   "formula": "=Tanım!V414",
+   "cached": "Aracın hareket hattı üzerinde ölçülebilir genişlik ve derinliğe sahip çukur bulunduğu ve çukurun olaydan önce mevcut olduğu tespit edildi."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B360",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B363",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O363",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B368",
+   "formula": "=Tanım!C443",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V368",
+   "formula": "=IF(V370=\"etken\",B368,IF(V370=\"İNCELENMELİ\",B368,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B370",
+   "formula": "=Tanım!C444",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F370",
+   "formula": "=Tanım!C445",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V370",
+   "formula": "=IF(V373=\"\",\"\",IF(V373=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V373=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V373=\"Doğrudan etkili\",\"ETKEN\",IF(V373=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V373=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V373=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B373",
+   "formula": "=Tanım!F444",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F373",
+   "formula": "=Tanım!F445",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B378",
+   "formula": "=Tanım!H445",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N378",
+   "formula": "=Tanım!I445",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B381",
+   "formula": "=Tanım!K444",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F381",
+   "formula": "=VLOOKUP(B383,Tanım!Z446:AA472,2)",
+   "cached": "Teknik Tanım: Kaza sonrasında yolun fiziksel deformasyon durumuna dair dosya kapsamında hiçbir teknik ölçüm, kroki veya görsel delilin bulunmaması durumudur."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B384",
+   "formula": "=Tanım!M444",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B386",
+   "formula": "=Tanım!O444",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B388",
+   "formula": "=Tanım!V444",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B390",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B393",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O393",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B398",
+   "formula": "=Tanım!C473",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V398",
+   "formula": "=IF(V400=\"etken\",B398,IF(V400=\"İNCELENMELİ\",B398,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B400",
+   "formula": "=Tanım!C474",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F400",
+   "formula": "=Tanım!C475",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V400",
+   "formula": "=IF(V403=\"\",\"\",IF(V403=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V403=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V403=\"Doğrudan etkili\",\"ETKEN\",IF(V403=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V403=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V403=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B403",
+   "formula": "=Tanım!F474",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F403",
+   "formula": "=Tanım!F475",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B408",
+   "formula": "=Tanım!H475",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N408",
+   "formula": "=Tanım!I475",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B411",
+   "formula": "=Tanım!K474",
+   "cached": "KON-22"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F411",
+   "formula": "=VLOOKUP(B413,Tanım!Z476:AA502,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B414",
+   "formula": "=Tanım!M474",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B416",
+   "formula": "=Tanım!O474",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B418",
+   "formula": "=Tanım!V474",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B420",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B423",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O423",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B428",
+   "formula": "=Tanım!C503",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V428",
+   "formula": "=IF(V430=\"etken\",B428,IF(V430=\"İNCELENMELİ\",B428,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B430",
+   "formula": "=Tanım!C504",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F430",
+   "formula": "=Tanım!C505",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V430",
+   "formula": "=IF(V433=\"\",\"\",IF(V433=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V433=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V433=\"Doğrudan etkili\",\"ETKEN\",IF(V433=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V433=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V433=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B433",
+   "formula": "=Tanım!F504",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F433",
+   "formula": "=Tanım!F505",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B438",
+   "formula": "=Tanım!H505",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N438",
+   "formula": "=Tanım!I505",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B441",
+   "formula": "=Tanım!K504",
+   "cached": "ÇEV-ÖZL-12"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F441",
+   "formula": "=VLOOKUP(B443,Tanım!Z518:AA532,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B444",
+   "formula": "=Tanım!M504",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B446",
+   "formula": "=Tanım!O504",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B448",
+   "formula": "=Tanım!V504",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B450",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B453",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O453",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B458",
+   "formula": "=Tanım!C533",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V458",
+   "formula": "=IF(V460=\"etken\",B458,IF(V460=\"İNCELENMELİ\",B458,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B460",
+   "formula": "=Tanım!C534",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F460",
+   "formula": "=Tanım!C535",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V460",
+   "formula": "=IF(V463=\"\",\"\",IF(V463=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V463=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V463=\"Doğrudan etkili\",\"ETKEN\",IF(V463=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V463=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V463=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B463",
+   "formula": "=Tanım!F534",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F463",
+   "formula": "=Tanım!F535",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B468",
+   "formula": "=Tanım!H535",
+   "cached": "Katkı sağlayıcı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N468",
+   "formula": "=Tanım!I535",
+   "cached": "Şerit sayısı veya buna bağlı trafik hareketleri olay mekanizmasına katkı sağlıyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B471",
+   "formula": "=Tanım!J534",
+   "cached": "Tek, iki veya çok şeritli yapı olayın gerçekleştiği trafik ortamını oluşturuyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F471",
+   "formula": "=VLOOKUP(B473,Tanım!Z536:AA562,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B474",
+   "formula": "=Tanım!L534",
+   "cached": "İki şerit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B476",
+   "formula": "=Tanım!N534",
+   "cached": "ST-ŞRT-02"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B478",
+   "formula": "=Tanım!U534",
+   "cached": "Somut tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B480",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B483",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O483",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B488",
+   "formula": "=Tanım!C563",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V488",
+   "formula": "=IF(V490=\"etken\",B488,IF(V490=\"İNCELENMELİ\",B488,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B490",
+   "formula": "=Tanım!C564",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F490",
+   "formula": "=Tanım!C565",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V490",
+   "formula": "=IF(V493=\"\",\"\",IF(V493=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V493=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V493=\"Doğrudan etkili\",\"ETKEN\",IF(V493=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V493=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V493=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B493",
+   "formula": "=Tanım!F564",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F493",
+   "formula": "=Tanım!F565",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B498",
+   "formula": "=Tanım!H565",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N498",
+   "formula": "=Tanım!I565",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B501",
+   "formula": "=Tanım!J564",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F501",
+   "formula": "=VLOOKUP(B503,Tanım!Z566:AA592,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B504",
+   "formula": "=Tanım!L564",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B506",
+   "formula": "=Tanım!N564",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B508",
+   "formula": "=Tanım!U564",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B510",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B513",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O513",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B518",
+   "formula": "=Tanım!C593",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V518",
+   "formula": "=IF(V520=\"etken\",B518,IF(V520=\"İNCELENMELİ\",B518,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B520",
+   "formula": "=Tanım!C594",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F520",
+   "formula": "=Tanım!C595",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V520",
+   "formula": "=IF(V523=\"\",\"\",IF(V523=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V523=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V523=\"Doğrudan etkili\",\"ETKEN\",IF(V523=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V523=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V523=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B523",
+   "formula": "=Tanım!F594",
+   "cached": "Yol eksen çizgisi"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F523",
+   "formula": "=Tanım!F595",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B528",
+   "formula": "=Tanım!H595",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N528",
+   "formula": "=Tanım!I595",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B531",
+   "formula": "=Tanım!J594",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F531",
+   "formula": "=VLOOKUP(B533,Tanım!Y596:Z622,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B534",
+   "formula": "=Tanım!L594",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B536",
+   "formula": "=Tanım!N594",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B538",
+   "formula": "=Tanım!U594",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B540",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B543",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O543",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B548",
+   "formula": "=Tanım!C623",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V548",
+   "formula": "=IF(V550=\"etken\",B548,IF(V550=\"İNCELENMELİ\",B548,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B550",
+   "formula": "=Tanım!C624",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F550",
+   "formula": "=Tanım!C625",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V550",
+   "formula": "=IF(V553=\"\",\"\",IF(V553=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V553=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V553=\"Doğrudan etkili\",\"ETKEN\",IF(V553=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V553=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V553=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B553",
+   "formula": "=Tanım!F624",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F553",
+   "formula": "=Tanım!F625",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B558",
+   "formula": "=Tanım!H625",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N558",
+   "formula": "=Tanım!I625",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B561",
+   "formula": "=Tanım!J624",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F561",
+   "formula": "=VLOOKUP(B563,Tanım!Y626:Z652,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B564",
+   "formula": "=Tanım!L624",
+   "cached": "Platformun bir bölümü kullanım dışı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B566",
+   "formula": "=Tanım!N624",
+   "cached": "ST-PLT-12"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B568",
+   "formula": "=Tanım!U624",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B570",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B573",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O573",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B578",
+   "formula": "=Tanım!C653",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V578",
+   "formula": "=IF(V580=\"etken\",B578,IF(V580=\"İNCELENMELİ\",B578,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B580",
+   "formula": "=Tanım!C654",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F580",
+   "formula": "=Tanım!C655",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V580",
+   "formula": "=IF(V583=\"\",\"\",IF(V583=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V583=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V583=\"Doğrudan etkili\",\"ETKEN\",IF(V583=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V583=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V583=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B583",
+   "formula": "=Tanım!F654",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F583",
+   "formula": "=Tanım!F655",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B588",
+   "formula": "=Tanım!H655",
+   "cached": "Katkı sağlayıcı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N588",
+   "formula": "=Tanım!I655",
+   "cached": "Elemanın varlığı, yokluğu veya durumu olay mekanizmasına katkı sağlıyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B591",
+   "formula": "=Tanım!J654",
+   "cached": "Refüj, bordür, banket vb. olay alanının fiziksel yapısını oluşturuyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F591",
+   "formula": "=VLOOKUP(B593,Tanım!Y656:Z682,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B594",
+   "formula": "=Tanım!L654",
+   "cached": "Orta refüj"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B596",
+   "formula": "=Tanım!N654",
+   "cached": "ST-YEL-02"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B598",
+   "formula": "=Tanım!U654",
+   "cached": "Somut tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B600",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B603",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O603",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B608",
+   "formula": "=Tanım!C683",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V608",
+   "formula": "=IF(V610=\"etken\",B608,IF(V610=\"İNCELENMELİ\",B608,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B610",
+   "formula": "=Tanım!C684",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F610",
+   "formula": "=Tanım!C685",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V610",
+   "formula": "=IF(V613=\"\",\"\",IF(V613=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V613=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V613=\"Doğrudan etkili\",\"ETKEN\",IF(V613=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V613=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V613=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B613",
+   "formula": "=Tanım!F684",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F613",
+   "formula": "=Tanım!F685",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B618",
+   "formula": "=Tanım!H685",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N618",
+   "formula": "=Tanım!I685",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B621",
+   "formula": "=Tanım!J684",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F621",
+   "formula": "=VLOOKUP(B623,Tanım!Y686:Z712,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B624",
+   "formula": "=Tanım!L684",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B626",
+   "formula": "=Tanım!N684",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B628",
+   "formula": "=Tanım!U684",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B630",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B633",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O633",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B638",
+   "formula": "=Tanım!C713",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V638",
+   "formula": "=IF(V640=\"etken\",B638,IF(V640=\"İNCELENMELİ\",B638,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B640",
+   "formula": "=Tanım!C714",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F640",
+   "formula": "=Tanım!C715",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V640",
+   "formula": "=IF(V643=\"\",\"\",IF(V643=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V643=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V643=\"Doğrudan etkili\",\"ETKEN\",IF(V643=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V643=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V643=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B643",
+   "formula": "=Tanım!F714",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F643",
+   "formula": "=Tanım!F715",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B648",
+   "formula": "=Tanım!H715",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N648",
+   "formula": "=Tanım!I715",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B651",
+   "formula": "=Tanım!J714",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F651",
+   "formula": "=VLOOKUP(B653,Tanım!Y716:Z742,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B654",
+   "formula": "=Tanım!L714",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B656",
+   "formula": "=Tanım!N714",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B658",
+   "formula": "=Tanım!U714",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B660",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B663",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O663",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B668",
+   "formula": "=Tanım!C743",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V668",
+   "formula": "=IF(V670=\"etken\",B668,IF(V670=\"İNCELENMELİ\",B668,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B670",
+   "formula": "=Tanım!C744",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F670",
+   "formula": "=Tanım!C745",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V670",
+   "formula": "=IF(V673=\"\",\"\",IF(V673=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V673=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V673=\"Doğrudan etkili\",\"ETKEN\",IF(V673=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V673=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V673=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B673",
+   "formula": "=Tanım!F744",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F673",
+   "formula": "=Tanım!F745",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B678",
+   "formula": "=Tanım!H745",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N678",
+   "formula": "=Tanım!I745",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B681",
+   "formula": "=Tanım!J744",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F681",
+   "formula": "=VLOOKUP(B683,Tanım!Y746:Z772,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B684",
+   "formula": "=Tanım!L744",
+   "cached": "Değişken boyuna eğim"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B686",
+   "formula": "=Tanım!N744",
+   "cached": "ST-DEĞ-12"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B688",
+   "formula": "=Tanım!U744",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B690",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B693",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O693",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B698",
+   "formula": "=Tanım!C773",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V698",
+   "formula": "=IF(V700=\"etken\",B698,IF(V700=\"İNCELENMELİ\",B698,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B700",
+   "formula": "=Tanım!C774",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F700",
+   "formula": "=Tanım!C775",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V700",
+   "formula": "=IF(V703=\"\",\"\",IF(V703=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V703=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V703=\"Doğrudan etkili\",\"ETKEN\",IF(V703=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V703=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V703=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B703",
+   "formula": "=Tanım!F774",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F703",
+   "formula": "=Tanım!F775",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B708",
+   "formula": "=Tanım!H775",
+   "cached": "Katkı sağlayıcı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N708",
+   "formula": "=Tanım!I775",
+   "cached": "Bulgu olay mekanizmasının bir bölümünü destekliyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B711",
+   "formula": "=Tanım!J774",
+   "cached": "Yol üzerindeki konumu olay çevresini belirliyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F711",
+   "formula": "=VLOOKUP(B713,Tanım!Y776:Z802,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B714",
+   "formula": "=Tanım!L774",
+   "cached": "Araç son konumları işaretlenmiş"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B716",
+   "formula": "=Tanım!N774",
+   "cached": "ST-KYİ-02"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B718",
+   "formula": "=Tanım!U774",
+   "cached": "Somut tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B720",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B723",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O723",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B728",
+   "formula": "=Tanım!C803",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V728",
+   "formula": "=IF(V730=\"etken\",B728,IF(V730=\"İNCELENMELİ\",B728,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B730",
+   "formula": "=Tanım!C804",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F730",
+   "formula": "=Tanım!C805",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V730",
+   "formula": "=IF(V733=\"\",\"\",IF(V733=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V733=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V733=\"Doğrudan etkili\",\"ETKEN\",IF(V733=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V733=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V733=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B733",
+   "formula": "=Tanım!F804",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F733",
+   "formula": "=Tanım!F805",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B738",
+   "formula": "=Tanım!H805",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N738",
+   "formula": "=Tanım!I805",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B741",
+   "formula": "=Tanım!J804",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F741",
+   "formula": "=VLOOKUP(B743,Tanım!Y806:Z832,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B744",
+   "formula": "=Tanım!L804",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B746",
+   "formula": "=Tanım!N804",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B748",
+   "formula": "=Tanım!U804",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B750",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B753",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O753",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B758",
+   "formula": "=Tanım!C833",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V758",
+   "formula": "=IF(V760=\"etken\",B758,IF(V760=\"İNCELENMELİ\",B758,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B760",
+   "formula": "=Tanım!C834",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F760",
+   "formula": "=Tanım!C835",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V760",
+   "formula": "=IF(V763=\"\",\"\",IF(V763=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V763=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V763=\"Doğrudan etkili\",\"ETKEN\",IF(V763=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V763=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V763=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B763",
+   "formula": "=Tanım!F834",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F763",
+   "formula": "=Tanım!F835",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B768",
+   "formula": "=Tanım!H835",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N768",
+   "formula": "=Tanım!I835",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B771",
+   "formula": "=Tanım!J834",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F771",
+   "formula": "=VLOOKUP(B773,Tanım!Y836:Z862,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B774",
+   "formula": "=Tanım!L834",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B776",
+   "formula": "=Tanım!N834",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B778",
+   "formula": "=Tanım!U834",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B780",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B783",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O783",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B788",
+   "formula": "=Tanım!C863",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V788",
+   "formula": "=IF(V790=\"etken\",B788,IF(V790=\"İNCELENMELİ\",B788,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B790",
+   "formula": "=Tanım!C864",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F790",
+   "formula": "=Tanım!C865",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V790",
+   "formula": "=IF(V793=\"\",\"\",IF(V793=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V793=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V793=\"Doğrudan etkili\",\"ETKEN\",IF(V793=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V793=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V793=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B793",
+   "formula": "=Tanım!F864",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F793",
+   "formula": "=Tanım!F865",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B798",
+   "formula": "=Tanım!H865",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N798",
+   "formula": "=Tanım!I865",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B801",
+   "formula": "=Tanım!J864",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F801",
+   "formula": "=VLOOKUP(B803,Tanım!Y866:Z892,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B804",
+   "formula": "=Tanım!L864",
+   "cached": "Malzeme / yük / nesne kaynaklı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B806",
+   "formula": "=Tanım!N864",
+   "cached": "ST-GRŞ-12"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B808",
+   "formula": "=Tanım!U864",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B810",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B813",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O813",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B818",
+   "formula": "=Tanım!C893",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V818",
+   "formula": "=IF(V820=\"etken\",B818,IF(V820=\"İNCELENMELİ\",B818,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B820",
+   "formula": "=Tanım!C894",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F820",
+   "formula": "=Tanım!C895",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V820",
+   "formula": "=IF(V823=\"\",\"\",IF(V823=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V823=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V823=\"Doğrudan etkili\",\"ETKEN\",IF(V823=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V823=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V823=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B823",
+   "formula": "=Tanım!F894",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F823",
+   "formula": "=Tanım!F895",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B828",
+   "formula": "=Tanım!H895",
+   "cached": "Katkı sağlayıcı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N828",
+   "formula": "=Tanım!I895",
+   "cached": "Çalışmanın oluşturduğu durum olay mekanizmasına katkı sağlıyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B831",
+   "formula": "=Tanım!J894",
+   "cached": "Çalışma alanı mevcut ancak doğrudan etkisi gösterilemiyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F831",
+   "formula": "=VLOOKUP(B833,Tanım!Y896:Z922,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B834",
+   "formula": "=Tanım!L894",
+   "cached": "Bakım / onarım çalışması"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B836",
+   "formula": "=Tanım!N894",
+   "cached": "ST-YÇL-02"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B838",
+   "formula": "=Tanım!U894",
+   "cached": "Somut tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B840",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B843",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O843",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B848",
+   "formula": "=Tanım!C923",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V848",
+   "formula": "=IF(V850=\"etken\",B848,IF(V850=\"İNCELENMELİ\",B848,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B850",
+   "formula": "=Tanım!C924",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F850",
+   "formula": "=Tanım!C925",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V850",
+   "formula": "=IF(V853=\"\",\"\",IF(V853=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V853=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V853=\"Doğrudan etkili\",\"ETKEN\",IF(V853=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V853=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V853=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B853",
+   "formula": "=Tanım!F924",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F853",
+   "formula": "=Tanım!F925",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B858",
+   "formula": "=Tanım!H925",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N858",
+   "formula": "=Tanım!I925",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B861",
+   "formula": "=Tanım!J924",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F861",
+   "formula": "=VLOOKUP(B863,Tanım!Y926:Z952,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B864",
+   "formula": "=Tanım!L924",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B866",
+   "formula": "=Tanım!N924",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B868",
+   "formula": "=Tanım!U924",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B870",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B873",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O873",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B878",
+   "formula": "=Tanım!C953",
+   "cached": "Öneri:"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V878",
+   "formula": "=IF(V880=\"etken\",B878,IF(V880=\"İNCELENMELİ\",B878,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B880",
+   "formula": "=Tanım!C954",
+   "cached": "Kazanın Meydana Geldiği Yerin Özellikleri: "
+  },
+  {
+   "sheet": "3.",
+   "cell": "F880",
+   "formula": "=Tanım!C955",
+   "cached": "Yerin Özellikleri: "
+  },
+  {
+   "sheet": "3.",
+   "cell": "V880",
+   "formula": "=IF(V883=\"\",\"\",IF(V883=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V883=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V883=\"Doğrudan etkili\",\"ETKEN\",IF(V883=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V883=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V883=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B883",
+   "formula": "=Tanım!F954",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F883",
+   "formula": "=Tanım!F955",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B888",
+   "formula": "=Tanım!H955",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N888",
+   "formula": "=Tanım!I955",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B891",
+   "formula": "=Tanım!J954",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F891",
+   "formula": "=VLOOKUP(B893,Tanım!Y956:Z982,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B894",
+   "formula": "=Tanım!L954",
+   "cached": "Belirlenemedi"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B896",
+   "formula": "=Tanım!N954",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B898",
+   "formula": "=Tanım!U954",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B900",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B903",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O903",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B908",
+   "formula": "=Tanım!C983",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V908",
+   "formula": "=IF(V910=\"etken\",B908,IF(V910=\"İNCELENMELİ\",B908,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B910",
+   "formula": "=Tanım!C984",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F910",
+   "formula": "=Tanım!C985",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V910",
+   "formula": "=IF(V913=\"\",\"\",IF(V913=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V913=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V913=\"Doğrudan etkili\",\"ETKEN\",IF(V913=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V913=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V913=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B913",
+   "formula": "=Tanım!F984",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F913",
+   "formula": "=Tanım!F985",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B918",
+   "formula": "=Tanım!H985",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N918",
+   "formula": "=Tanım!I985",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B921",
+   "formula": "=Tanım!J984",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F921",
+   "formula": "=VLOOKUP(B923,Tanım!Y986:Z1012,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B924",
+   "formula": "=Tanım!L984",
+   "cached": "Hayvan / tarımsal geçiş alanı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B926",
+   "formula": "=Tanım!N984",
+   "cached": "ST-GÇT-12"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B928",
+   "formula": "=Tanım!U984",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B930",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B933",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O933",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B938",
+   "formula": "=Tanım!C1013",
+   "cached": "Genel Aydınlatma Yönetmeliği de yol, kavşak ve yaya geçidi gibi alanlarda aydınlatma sınıfı, yol aydınlatması özellikleri, hesapları ve ölçümlerinin ilgili mevzuat ve standartlara göre yapılmasını öngörmektedir. Lexpera"
+  },
+  {
+   "sheet": "3.",
+   "cell": "V938",
+   "formula": "=IF(V940=\"etken\",B938,IF(V940=\"İNCELENMELİ\",B938,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B940",
+   "formula": "=Tanım!C1014",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F940",
+   "formula": "=Tanım!C1015",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V940",
+   "formula": "=IF(V943=\"\",\"\",IF(V943=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V943=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V943=\"Doğrudan etkili\",\"ETKEN\",IF(V943=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V943=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V943=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B943",
+   "formula": "=Tanım!F1014",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F943",
+   "formula": "=Tanım!F1015",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B948",
+   "formula": "=Tanım!H1015",
+   "cached": "Katkı sağlayıcı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N948",
+   "formula": "=Tanım!I1015",
+   "cached": "Görme veya fark etme imkânını etkiliyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B951",
+   "formula": "=Tanım!J1014",
+   "cached": "Gece aydınlatması olay alanının genel görüş ortamını oluşturuyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F951",
+   "formula": "=VLOOKUP(B953,Tanım!Y1016:Z1042,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B954",
+   "formula": "=Tanım!L1014",
+   "cached": "Aydınlatma mevcut değil"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B956",
+   "formula": "=Tanım!N1014",
+   "cached": "ST-AYD-02"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B958",
+   "formula": "=Tanım!U1014",
+   "cached": "Somut tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B960",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B963",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O963",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B968",
+   "formula": "=Tanım!C1043",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V968",
+   "formula": "=IF(V970=\"etken\",B968,IF(V970=\"İNCELENMELİ\",B968,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B970",
+   "formula": "=Tanım!C1044",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F970",
+   "formula": "=Tanım!C1045",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V970",
+   "formula": "=IF(V973=\"\",\"\",IF(V973=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V973=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V973=\"Doğrudan etkili\",\"ETKEN\",IF(V973=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V973=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V973=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B973",
+   "formula": "=Tanım!F1044",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F973",
+   "formula": "=Tanım!F1045",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B978",
+   "formula": "=Tanım!H1045",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N978",
+   "formula": "=Tanım!I1045",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B981",
+   "formula": "=Tanım!J1044",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F981",
+   "formula": "=VLOOKUP(B983,Tanım!Y1046:Z1072,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B984",
+   "formula": "=Tanım!L1044",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B986",
+   "formula": "=Tanım!N1044",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B988",
+   "formula": "=Tanım!U1044",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B990",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B993",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O993",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B998",
+   "formula": "=Tanım!C1073",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V998",
+   "formula": "=IF(V1000=\"etken\",B998,IF(V1000=\"İNCELENMELİ\",B998,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1000",
+   "formula": "=Tanım!C1074",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1000",
+   "formula": "=Tanım!C1075",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1000",
+   "formula": "=IF(V1003=\"\",\"\",IF(V1003=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1003=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1003=\"Doğrudan etkili\",\"ETKEN\",IF(V1003=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1003=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1003=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1003",
+   "formula": "=Tanım!F1074",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1003",
+   "formula": "=Tanım!F1075",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1008",
+   "formula": "=Tanım!H1075",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1008",
+   "formula": "=Tanım!I1075",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1011",
+   "formula": "=Tanım!J1074",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1011",
+   "formula": "=VLOOKUP(B1013,Tanım!Y1076:Z1102,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1014",
+   "formula": "=Tanım!L1074",
+   "cached": "Belirlenemedi"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1016",
+   "formula": "=Tanım!N1074",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1018",
+   "formula": "=Tanım!U1074",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1020",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1023",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1023",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1028",
+   "formula": "=Tanım!C1103",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1028",
+   "formula": "=IF(V1030=\"etken\",B1028,IF(V1030=\"İNCELENMELİ\",B1028,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1030",
+   "formula": "=Tanım!C1104",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1030",
+   "formula": "=Tanım!C1105",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1030",
+   "formula": "=IF(V1033=\"\",\"\",IF(V1033=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1033=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1033=\"Doğrudan etkili\",\"ETKEN\",IF(V1033=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1033=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1033=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1033",
+   "formula": "=Tanım!F1104",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1033",
+   "formula": "=Tanım!F1105",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1038",
+   "formula": "=Tanım!H1105",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1038",
+   "formula": "=Tanım!I1105",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1041",
+   "formula": "=Tanım!J1104",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1041",
+   "formula": "=VLOOKUP(B1043,Tanım!Y1106:Z1132,2)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1044",
+   "formula": "=Tanım!L1104",
+   "cached": "Kirlenmiş / yabancı madde bulunan"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1046",
+   "formula": "=Tanım!N1104",
+   "cached": "ST-YÜZ-12"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1048",
+   "formula": "=Tanım!U1104",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1050",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1053",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1053",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1058",
+   "formula": "=Tanım!C1133",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1058",
+   "formula": "=IF(V1060=\"etken\",B1058,IF(V1060=\"İNCELENMELİ\",B1058,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1060",
+   "formula": "=Tanım!C1134",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1060",
+   "formula": "=Tanım!C1135",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1060",
+   "formula": "=IF(V1063=\"\",\"\",IF(V1063=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1063=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1063=\"Doğrudan etkili\",\"ETKEN\",IF(V1063=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1063=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1063=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1063",
+   "formula": "=Tanım!F1134",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1063",
+   "formula": "=Tanım!F1135",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1068",
+   "formula": "=Tanım!H1135",
+   "cached": "Katkı sağlayıcı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1068",
+   "formula": "=Tanım!I1135",
+   "cached": "Yapısal özellik olay mekanizmasına katkı sağlıyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1071",
+   "formula": "=Tanım!J1134",
+   "cached": "Bölünmüş/bölünmemiş yapı hareket alanlarını oluşturuyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1071",
+   "formula": "=VLOOKUP(B1073,Tanım!C1137:F1143,3,0)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1074",
+   "formula": "=Tanım!L1134",
+   "cached": "Bölünmüş yol"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1076",
+   "formula": "=Tanım!N1134",
+   "cached": "ST-YÖZ-02"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1078",
+   "formula": "=Tanım!U1134",
+   "cached": "Olay kesiminde karşı yön trafik akımlarının fiziksel refüj veya bariyerle ayrılmadığı ve araçların aynı taşıt yolu üzerinde karşılıklı yönlerde hareket ettiği tespit edildi."
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1080",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1083",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1083",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1088",
+   "formula": "=Tanım!C1163",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1088",
+   "formula": "=IF(V1090=\"etken\",B1088,IF(V1090=\"İNCELENMELİ\",B1088,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1090",
+   "formula": "=Tanım!C1164",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1090",
+   "formula": "=Tanım!C1165",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1090",
+   "formula": "=IF(V1093=\"\",\"\",IF(V1093=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1093=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1093=\"Doğrudan etkili\",\"ETKEN\",IF(V1093=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1093=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1093=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1093",
+   "formula": "=Tanım!F1164",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1093",
+   "formula": "=Tanım!F1165",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1098",
+   "formula": "=Tanım!H1165",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1098",
+   "formula": "=Tanım!I1165",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1101",
+   "formula": "=Tanım!J1164",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1101",
+   "formula": "=VLOOKUP(B1103,Tanım!C1167:F1173,3,0)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1104",
+   "formula": "=Tanım!L1164",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1106",
+   "formula": "=Tanım!N1164",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1108",
+   "formula": "=Tanım!U1164",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1110",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1113",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1113",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1118",
+   "formula": "=Tanım!C1193",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1118",
+   "formula": "=IF(V1120=\"etken\",B1118,IF(V1120=\"İNCELENMELİ\",B1118,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1120",
+   "formula": "=Tanım!C1194",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1120",
+   "formula": "=Tanım!C1195",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1120",
+   "formula": "=IF(V1123=\"\",\"\",IF(V1123=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1123=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1123=\"Doğrudan etkili\",\"ETKEN\",IF(V1123=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1123=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1123=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1123",
+   "formula": "=Tanım!F1194",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1123",
+   "formula": "=Tanım!F1195",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1128",
+   "formula": "=Tanım!H1195",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1128",
+   "formula": "=Tanım!I1195",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1131",
+   "formula": "=Tanım!J1194",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1131",
+   "formula": "=VLOOKUP(B1133,Tanım!C1197:F1203,3,0)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1134",
+   "formula": "=Tanım!L1194",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1136",
+   "formula": "=Tanım!N1194",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1138",
+   "formula": "=Tanım!U1194",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1140",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1143",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1143",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1148",
+   "formula": "=Tanım!C1223",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1148",
+   "formula": "=IF(V1150=\"etken\",B1148,IF(V1150=\"İNCELENMELİ\",B1148,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1150",
+   "formula": "=Tanım!C1224",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1150",
+   "formula": "=Tanım!C1225",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1150",
+   "formula": "=IF(V1153=\"\",\"\",IF(V1153=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1153=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1153=\"Doğrudan etkili\",\"ETKEN\",IF(V1153=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1153=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1153=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1153",
+   "formula": "=Tanım!F1224",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1153",
+   "formula": "=Tanım!F1225",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1158",
+   "formula": "=Tanım!H1225",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1158",
+   "formula": "=Tanım!I1225",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1161",
+   "formula": "=Tanım!J1224",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1161",
+   "formula": "=VLOOKUP(B1163,Tanım!C1227:F1233,3,0)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1164",
+   "formula": "=Tanım!L1224",
+   "cached": "Ana yol–yan yol düzeni"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1166",
+   "formula": "=Tanım!N1224",
+   "cached": "ST-KYD-12"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1168",
+   "formula": "=Tanım!U1224",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1170",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1173",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1173",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1178",
+   "formula": "=Tanım!C1253",
+   "cached": "Düz yol niteliği, yolun eğimsiz olduğu anlamına gelmez. Bir yol yatay geometrisi bakımından düz, dikey geometrisi bakımından eğimli olabilir."
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1178",
+   "formula": "=IF(V1180=\"etken\",B1178,IF(V1180=\"İNCELENMELİ\",B1178,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1180",
+   "formula": "=Tanım!C1254",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1180",
+   "formula": "=Tanım!C1255",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1180",
+   "formula": "=IF(V1183=\"\",\"\",IF(V1183=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1183=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1183=\"Doğrudan etkili\",\"ETKEN\",IF(V1183=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1183=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1183=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1183",
+   "formula": "=Tanım!F1254",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1183",
+   "formula": "=Tanım!F1255",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1188",
+   "formula": "=Tanım!H1255",
+   "cached": "Katkı sağlayıcı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1188",
+   "formula": "=Tanım!I1255",
+   "cached": "Görüş, algılama veya hareket koşullarına katkı sağlıyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1191",
+   "formula": "=Tanım!J1254",
+   "cached": "Doğrusal yol kesimi olay ortamını oluşturuyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1191",
+   "formula": "=VLOOKUP(B1193,Tanım!C1257:F1263,3,0)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1194",
+   "formula": "=Tanım!L1254",
+   "cached": "Düz ve çıkış eğimli yol"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1196",
+   "formula": "=Tanım!N1254",
+   "cached": "ST-DZY-02"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1198",
+   "formula": "=Tanım!U1254",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1200",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1203",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1203",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1208",
+   "formula": "=Tanım!C1283",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1208",
+   "formula": "=IF(V1210=\"etken\",B1208,IF(V1210=\"İNCELENMELİ\",B1208,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1210",
+   "formula": "=Tanım!C1284",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1210",
+   "formula": "=Tanım!C1285",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1210",
+   "formula": "=IF(V1213=\"\",\"\",IF(V1213=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1213=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1213=\"Doğrudan etkili\",\"ETKEN\",IF(V1213=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1213=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1213=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1213",
+   "formula": "=Tanım!F1284",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1213",
+   "formula": "=Tanım!F1285",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1218",
+   "formula": "=Tanım!H1285",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1218",
+   "formula": "=Tanım!I1285",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1221",
+   "formula": "=Tanım!J1284",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1221",
+   "formula": "=VLOOKUP(B1223,Tanım!C1287:F1293,3,0)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1224",
+   "formula": "=Tanım!L1284",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1226",
+   "formula": "=Tanım!N1284",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1228",
+   "formula": "=Tanım!U1284",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1230",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1233",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1233",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1238",
+   "formula": "=Tanım!C1313",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1238",
+   "formula": "=IF(V1240=\"etken\",B1238,IF(V1240=\"İNCELENMELİ\",B1238,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1240",
+   "formula": "=Tanım!C1314",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1240",
+   "formula": "=Tanım!C1315",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1240",
+   "formula": "=IF(V1243=\"\",\"\",IF(V1243=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1243=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1243=\"Doğrudan etkili\",\"ETKEN\",IF(V1243=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1243=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1243=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1243",
+   "formula": "=Tanım!F1314",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1243",
+   "formula": "=Tanım!F1315",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1248",
+   "formula": "=Tanım!H1315",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1248",
+   "formula": "=Tanım!I1315",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1251",
+   "formula": "=Tanım!J1314",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1251",
+   "formula": "=VLOOKUP(B1253,Tanım!C1317:F1323,3,0)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1254",
+   "formula": "=Tanım!L1314",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1256",
+   "formula": "=Tanım!N1314",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1258",
+   "formula": "=Tanım!U1314",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1260",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1263",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1263",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1268",
+   "formula": "=Tanım!C1343",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1268",
+   "formula": "=IF(V1270=\"etken\",B1268,IF(V1270=\"İNCELENMELİ\",B1268,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1270",
+   "formula": "=Tanım!C1344",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1270",
+   "formula": "=Tanım!C1345",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1270",
+   "formula": "=IF(V1273=\"\",\"\",IF(V1273=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1273=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1273=\"Doğrudan etkili\",\"ETKEN\",IF(V1273=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1273=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1273=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1273",
+   "formula": "=Tanım!F1344",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1273",
+   "formula": "=Tanım!F1345",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1278",
+   "formula": "=Tanım!H1345",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1278",
+   "formula": "=Tanım!I1345",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1281",
+   "formula": "=Tanım!J1344",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1281",
+   "formula": "=VLOOKUP(B1283,Tanım!C1347:F1353,3,0)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1284",
+   "formula": "=Tanım!L1344",
+   "cached": "Sistem çalışmıyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1286",
+   "formula": "=Tanım!N1344",
+   "cached": "ST-IKY-12"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1288",
+   "formula": "=Tanım!U1344",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1290",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1293",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1293",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1298",
+   "formula": "=Tanım!C1373",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1298",
+   "formula": "=IF(V1300=\"etken\",B1298,IF(V1300=\"İNCELENMELİ\",B1298,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1300",
+   "formula": "=Tanım!C1374",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1300",
+   "formula": "=Tanım!C1375",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1300",
+   "formula": "=IF(V1303=\"\",\"\",IF(V1303=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1303=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1303=\"Doğrudan etkili\",\"ETKEN\",IF(V1303=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1303=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1303=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1303",
+   "formula": "=Tanım!F1374",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1303",
+   "formula": "=Tanım!F1375",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1308",
+   "formula": "=Tanım!H1375",
+   "cached": "Katkı sağlayıcı"
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1308",
+   "formula": "=Tanım!I1375",
+   "cached": "Viraj geometrisi olay mekanizmasına katkı sağlıyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1311",
+   "formula": "=Tanım!J1374",
+   "cached": "Olay viraj içerisinde gerçekleşiyor"
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1311",
+   "formula": "=VLOOKUP(B1313,Tanım!C1377:F1383,3,0)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1314",
+   "formula": "=Tanım!L1374",
+   "cached": "Sola viraj"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1316",
+   "formula": "=Tanım!N1374",
+   "cached": "ST-VRJ-02"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1318",
+   "formula": "=Tanım!U1374",
+   "cached": "Somut tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1320",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1323",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1323",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1328",
+   "formula": "=Tanım!C1403",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1328",
+   "formula": "=IF(V1330=\"etken\",B1328,IF(V1330=\"İNCELENMELİ\",B1328,\"\"))",
+   "cached": null
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1330",
+   "formula": "=Tanım!C1404",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1330",
+   "formula": "=Tanım!C1405",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "V1330",
+   "formula": "=IF(V1333=\"\",\"\",IF(V1333=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V1333=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V1333=\"Doğrudan etkili\",\"ETKEN\",IF(V1333=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V1333=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V1333=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "cached": "ETKEN DEĞİL"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1333",
+   "formula": "=Tanım!F1404",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1333",
+   "formula": "=Tanım!F1405",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1338",
+   "formula": "=Tanım!I1405",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "N1338",
+   "formula": "=Tanım!J1405",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1341",
+   "formula": "=Tanım!K1404",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "F1341",
+   "formula": "=VLOOKUP(B1343,Tanım!C1407:F1413,3,0)",
+   "cached": "#N/A"
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1344",
+   "formula": "=Tanım!M1404",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1346",
+   "formula": "=Tanım!O1404",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1348",
+   "formula": "=Tanım!V1404",
+   "cached": 0
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1350",
+   "formula": "=Tanım!$C$57",
+   "cached": "Mütalaa "
+  },
+  {
+   "sheet": "3.",
+   "cell": "B1353",
+   "formula": "=Tanım!$C$58",
+   "cached": "Sorumlu Tespiti"
+  },
+  {
+   "sheet": "3.",
+   "cell": "O1353",
+   "formula": "=Tanım!$C$59",
+   "cached": "Hakim Savcı Tespit"
+  },
+  {
+   "sheet": "sonuç1",
+   "cell": "A1",
+   "formula": "=COUNTIF('3.'!V:V,\"ETKEN\")+COUNTIF('3.'!V:V,\"İNCELENMELİ\")",
+   "cached": 0
+  },
+  {
+   "sheet": "sonuç1",
+   "cell": "B4",
+   "formula": "=_xlfn._xlws.FILTER(IFERROR('3.'!B7:B4996,\"\"),(IFERROR(TRIM('3.'!V7:V4998),\"\")=\"ETKEN\")+(IFERROR(TRIM('3.'!V7:V4998),\"\")=\"İNCELENMELİ\"),\"\")",
+   "cached": "#VALUE!",
+   "arrayRef": "B4"
+  }
+ ]
+}

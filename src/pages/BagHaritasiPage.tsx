@@ -16,7 +16,7 @@ export function BagHaritasiPage() {
   const c = useCaseStore((s) => s.caseData)
   const all = useAllResults()
   const [tab, setTab] = useState<'harita' | 'kontroller'>('harita')
-  const [group, setGroup] = useState<string>('yol-cevre')
+  const [group, setGroup] = useState<string>('yol-elemanlari')
   const graph = useMemo(() => buildGraph(effectiveFactors(settings).filter((f) => f.group === group), { modules: MODULE_DEFS.filter((m) => settings.enabledModules.includes(m.manifest.id) && m.manifest.status !== 'gelistiriliyor').map((m) => ({ id: m.manifest.id, name: m.manifest.name, inputs: m.manifest.inputs.map((i) => i.from), targets: (m.manifest.hooks ?? []).map((h) => h.targetFactorId) })) }), [settings, group])
   const { nodes, edges } = useMemo(() => {
     const cols: Record<string, number> = { input: 0, module: 1, setting: 1, factor: 2, summary: 3, report: 4 }
@@ -34,7 +34,7 @@ export function BagHaritasiPage() {
     return { nodes, edges }
   }, [graph, all])
   const validation = useMemo(() => validateGraph(graph), [graph])
-  const registry = useMemo(() => validateRegistry(settings.enabledModules, new Set([...(inputFields.grs1 as { path: string }[]).map((f) => f.path.replace('[]', '[0]')), 'kazaYeri.konum', 'araclar[0].seyirYonu', 'araclar[0].hiz', 'suruculer[0].bakisEgimi', 'suruculer[0].reaksiyonSuresi'])), [settings.enabledModules])
+  const registry = useMemo(() => validateRegistry(settings.enabledModules, new Set([...(inputFields.grs1 as { path: string }[]).filter((f) => f.path).map((f) => f.path.replace('[]', '[0]')), ...((inputFields as { legacy?: { path: string }[] }).legacy ?? []).map((f) => f.path.replace('[]', '[0]')), 'kazaYeri.konum', 'araclar[0].seyirYonu', 'araclar[0].hiz', 'suruculer[0].bakisEgimi', 'suruculer[0].reaksiyonSuresi'])), [settings.enabledModules])
   const checks = useMemo(() => runConsistencyChecks(c, all, settings), [c, all, settings])
 
   return (
@@ -43,7 +43,7 @@ export function BagHaritasiPage() {
       <Tabs tabs={[{ id: 'harita', label: 'Bağ Haritası' }, { id: 'kontroller', label: 'Kontroller', count: checks.length + registry.length }]} value={tab} onChange={setTab} />
       {tab === 'harita' && (
         <div className="mt-4">
-          <div className="mb-2 seg">{['yol-cevre', 'arac', 'surucu', 'yolcu', 'yaya'].map((g) => <button key={g} aria-pressed={group === g} onClick={() => setGroup(g)}>{g}</button>)}</div>
+          <div className="mb-2 seg">{['yol-elemanlari', 'arac', 'arac-st02', 'surucu', 'yolcu', 'yaya', ...(settings.showLegacy ? ['yol-cevre'] : [])].map((g) => <button key={g} aria-pressed={group === g} onClick={() => setGroup(g)}>{g}</button>)}</div>
           <div className="kart h-[70vh] overflow-hidden">
             <ReactFlow nodes={nodes} edges={edges} fitView minZoom={0.1} nodesDraggable={false}><Background color="#e8dfd0" /><Controls /><MiniMap pannable zoomable /></ReactFlow>
           </div>

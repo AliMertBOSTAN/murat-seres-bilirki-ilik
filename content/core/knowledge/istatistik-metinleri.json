@@ -1,198 +1,212 @@
 {
- "source": "2.!B37:Z84",
+ "source": "2.!B34:Z81 (v2)",
  "blocks": [
   {
    "title": "YOLDA OLUŞABİLECEK KAZA ÇEŞİTLERİ",
-   "cell": "B37",
+   "cell": "B34",
    "items": [
     {
-     "text": "Yandan Çarpma",
-     "cell": "E37"
-    },
-    {
      "text": "Yandan Çarpışma",
-     "cell": "E38"
+     "cell": "E34"
     },
     {
-     "text": "Duran Araca Çarpma",
-     "cell": "E39"
+     "text": "Yandan Çarpma",
+     "cell": "E35"
+    },
+    {
+     "text": "Karşılıklı Çarpışma",
+     "cell": "E36"
     },
     {
      "text": "Sabit Cisme Çarpma",
-     "cell": "E40"
+     "cell": "E37"
     },
     {
-     "text": "Yaya ya Çarpma",
-     "cell": "E41"
+     "text": "Duran Araca Çarpma",
+     "cell": "E38"
+    },
+    {
+     "text": "Devrilme- Düşme",
+     "cell": "E39"
+    },
+    {
+     "text": "Yoldan-Baket Kaldırım Çıkma",
+     "cell": "E40"
     }
    ]
   },
   {
    "title": "KAZA SONRASI ÇEVREYE VERİLEBİLECEK ZARARLAR",
-   "cell": "B44",
+   "cell": "B41",
    "items": [
     {
-     "text": "Yakıt Sızıntısı:",
-     "cell": "E44"
-    },
-    {
-     "text": "Yağ ve Soğutucu Sıvılar",
-     "cell": "E45"
-    },
-    {
-     "text": "Metal Parçacıkları:",
-     "cell": "E46"
-    },
-    {
-     "text": "akü asitleri ve diğer sıvılar",
-     "cell": "E47"
-    },
-    {
-     "text": "Plastik ve cam kırıkları",
-     "cell": "E48"
-    },
-    {
-     "text": "zehirli gazlar",
-     "cell": "E49"
+     "text": "Hava Kirliliği",
+     "cell": "E41"
     },
     {
      "text": "Toprak Kirliliği",
-     "cell": "E50"
+     "cell": "E42"
+    },
+    {
+     "text": "Su Kirliliği",
+     "cell": "E43"
+    },
+    {
+     "text": "Yağ ve Soğutucu Sıvılar",
+     "cell": "E44"
+    },
+    {
+     "text": "Doğal Yaşam Üzerindeki Etkiler",
+     "cell": "E45"
     }
    ]
   },
   {
    "title": "KAZA ÖNCESİ, SONRASI ÇEVREYE VERİLEBİLECEK ZARARLAR EĞİTİMİ",
-   "cell": "B51",
+   "cell": "B48",
    "items": [
     {
      "text": "Sürücü Eğitimi:",
-     "cell": "E51"
+     "cell": "E48"
     },
     {
      "text": "Çevresel etkilerin farkındalığı: Doğanın önemi",
-     "cell": "E52"
+     "cell": "E49"
     },
     {
      "text": "Atık yönetimi: Tehlikeli atıkların bertarafı",
-     "cell": "E53"
+     "cell": "E50"
     },
     {
      "text": "Kirlilik türleri ve etkileri: Hava, su, toprak kirliliği",
-     "cell": "E54"
+     "cell": "E51"
     },
     {
      "text": "Temizleme yöntemleri: Doğru temizleme teknikleri",
-     "cell": "E55"
+     "cell": "E52"
     },
     {
      "text": "Ekonomik kayıplar",
-     "cell": "E56"
+     "cell": "E53"
     },
     {
      "text": "Hava kirliliği (yakıt sızıntıları, yangınlar)",
-     "cell": "E57"
+     "cell": "E54"
     }
    ]
   },
   {
    "title": "YOLUN KAZAYA ETKİSİ",
-   "cell": "B58",
+   "cell": "B55",
    "items": [
     {
-     "text": "Kavşak sistemi",
+     "text": "Düşük Banket ",
+     "cell": "E55"
+    },
+    {
+     "text": "Eğim: Yolun eğimi, özellikle virajlarda, araçların kontrolünü zorlaştırarak kaza riskini artırır.",
+     "cell": "E56"
+    },
+    {
+     "text": "Engeller: Bariyerler, ağaçlar",
+     "cell": "E57"
+    },
+    {
+     "text": "Görüş Mesafesi: Yolun çevresindeki engeller, görüş mesafesini azaltarak kaza riskini artırır.",
      "cell": "E58"
     },
     {
-     "text": "Yol işaretlemeleri: Oklar, çizgiler, levhalar",
+     "text": "Engeller: Bariyerler, ağaçlar",
      "cell": "E59"
-    },
-    {
-     "text": "Yetersiz Aydınlatma: Özellikle gece saatlerinde görüş mesafesini azaltarak kazalara neden olur.",
-     "cell": "E60"
-    },
-    {
-     "text": "Yarıçap: Virajların yarıçapı, aracın güvenli bir şekilde dönmesini etkiler. Dar virajlar, yüksek hızlarda kaza riskini artırır.",
-     "cell": "E61"
-    },
-    {
-     "text": "Hava koşullarının yol üzerindeki etkileri: Buzlanma, çamur",
-     "cell": "E62"
     }
    ]
   },
   {
    "title": "OLASI SIKLIK ARAÇ",
-   "cell": "B63",
+   "cell": "B60",
    "items": [
     {
      "text": "1 Hafta",
-     "cell": "E63",
+     "cell": "E60",
      "value": 1.25
     }
    ]
   },
   {
    "title": "OLASI SIKLIK YAYA",
-   "cell": "B64",
+   "cell": "B61",
    "items": [
     {
-     "text": "3 Ay",
-     "cell": "E64",
-     "value": 1.25
+     "text": "5 Yıl",
+     "cell": "E61",
+     "value": 0.75
     }
    ]
   },
   {
    "title": "YOLDAKİ EKSİKLİKLER",
-   "cell": "B65",
+   "cell": "B62",
    "items": [
     {
-     "text": "Yol Satında Gevşek Malz ",
-     "cell": "E65"
+     "text": "diğerleri",
+     "cell": "E62"
     },
     {
-     "text": "Eksik veya Yanlış İşaretler: Sürücüleri yanıltarak kaza riskini artırır.",
-     "cell": "E66"
-    },
-    {
-     "text": "İki Tarafı Dar Yol",
-     "cell": "E67"
-    },
-    {
-     "text": "Yol işaretlemeleri: Oklar, çizgiler, levhalar",
-     "cell": "E68"
-    },
-    {
-     "text": "Yolda Münferit Çukur ",
-     "cell": "E69"
-    },
-    {
-     "text": "Azami Hız Sınırlaması",
-     "cell": "E70"
+     "text": "EKSİK YOK",
+     "cell": "E63"
     }
    ]
   },
   {
    "title": "EĞİTİM SİSTEMİ",
-   "cell": "B71",
+   "cell": "B68",
    "items": [
     {
-     "text": "E-öğrenme",
-     "cell": "E71"
+     "text": "e DEVLET",
+     "cell": "E68"
     },
     {
-     "text": "Sınıf eğitimleri",
-     "cell": "E72"
+     "text": "İlgili Bakanlık",
+     "cell": "E69"
     }
    ]
   },
   {
    "title": "GEREĞİ İÇİN",
-   "cell": "B73",
+   "cell": "B70",
    "items": [
     {
      "text": "Bölge karayolları Müdürlüğü",
+     "cell": "E70"
+    }
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "cell": "B71",
+   "items": [
+    {
+     "text": "İlçe Jandarma",
+     "cell": "E71"
+    }
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "cell": "B72",
+   "items": [
+    {
+     "text": "İl Trafik",
+     "cell": "E72"
+    }
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "cell": "B73",
+   "items": [
+    {
+     "text": "Emniyet Genel Müdürlüğü",
      "cell": "E73"
     }
    ]
@@ -202,7 +216,7 @@
    "cell": "B74",
    "items": [
     {
-     "text": "Jandarma Genel Komutanlığı",
+     "text": "Ulaştırma Bakanlığı",
      "cell": "E74"
     }
    ]
@@ -212,7 +226,7 @@
    "cell": "B75",
    "items": [
     {
-     "text": "Air Liquide A.Ş.",
+     "text": "Çevre ve şehircilik bakanlığı",
      "cell": "E75"
     }
    ]
@@ -222,7 +236,7 @@
    "cell": "B76",
    "items": [
     {
-     "text": "Ulaştırma Bakanlığı",
+     "text": "Paydaş firma",
      "cell": "E76"
     }
    ]
@@ -232,7 +246,7 @@
    "cell": "B77",
    "items": [
     {
-     "text": "Çevre ve şehircilik bakanlığı",
+     "text": "İç İşleri Bakanliği",
      "cell": "E77"
     }
    ]
@@ -242,7 +256,7 @@
    "cell": "B78",
    "items": [
     {
-     "text": "Tarım Bakanlığı",
+     "text": "Arem ARAŞTIRMA ve ETÜTLER MERKEZİ ",
      "cell": "E78"
     }
    ]
@@ -252,7 +266,7 @@
    "cell": "B79",
    "items": [
     {
-     "text": "Büyükşehir Belediyesi",
+     "text": "Polis Akadesi Trafik Ensitisü",
      "cell": "E79"
     }
    ]
@@ -260,289 +274,246 @@
   {
    "title": "BİLGİ İÇİN",
    "cell": "B80",
-   "items": [
-    {
-     "text": "Karayolları Genel Müdürlüğü",
-     "cell": "E80"
-    }
-   ]
+   "items": []
   },
   {
-   "title": "BİLGİ İÇİN",
-   "cell": "B81",
+   "title": "ÇEVREYE VERİLEBİLECEK ZARARLAR",
+   "cell": "N34",
    "items": [
     {
-     "text": "Polis Akadesi Trafik Ensitisü",
-     "cell": "E81"
-    }
-   ]
-  },
-  {
-   "title": "BİLGİ İÇİN",
-   "cell": "B82",
-   "items": [
-    {
-     "text": "Ufuk Üniversitesi",
-     "cell": "E82"
-    }
-   ]
-  },
-  {
-   "title": "BİLGİ İÇİN",
-   "cell": "B83",
-   "items": [
-    {
-     "text": "Arem ARAŞTIRMA ve ETÜTLER MERKEZİ ",
-     "cell": "E83"
-    }
-   ]
-  },
-  {
-   "title": "KAZADA OLUŞABİLECEK MADDİ MANEVİ KAYIPLAR",
-   "cell": "O37",
-   "items": [
-    {
-     "text": "Tedavi Masrafları: Hastanede yatış, ameliyat, ilaç, fizik tedavi gibi tüm tedavi masrafları.",
-     "cell": "R37"
+     "text": "Hava Kirliliği",
+     "cell": "Q34"
     },
     {
-     "text": "Kazanın Oluşturduğu Diğer Malvarlığı Kayıpları: Kazada zarar gören kişisel eşyalar, kıyafetler gibi diğer malvarlığı kayıpları.",
-     "cell": "R38"
+     "text": "Toprak Kirliliği",
+     "cell": "Q35"
     },
     {
-     "text": "Acı ve Elem: Fiziksel ağrı, sakatlık ve hastalık nedeniyle yaşanan acı ve ıstırap.",
-     "cell": "R39"
+     "text": "Su Kirliliği",
+     "cell": "Q36"
     },
     {
-     "text": "Yakınlarının Üzüntüsü: Kazada hayatını kaybeden veya yaralanan kişinin yakınlarının yaşadığı derin üzüntü, keder ve acı.",
-     "cell": "R40"
+     "text": "Yağ ve Soğutucu Sıvılar",
+     "cell": "Q37"
     },
     {
-     "text": "Kazanın Sonucu İş Gücü Kaybı: Kazanın neden olduğu iş göremezlik süresi boyunca kaybedilen gelir ve gelecekteki kazanç kayıpları.",
-     "cell": "R41"
-    },
-    {
-     "text": "Ulaşım Masrafları: Tedaviye gidiş gelişlerde veya diğer ihtiyaçlar için yapılan ulaşım masrafları.",
-     "cell": "R42"
-    },
-    {
-     "text": "Yaşam Kalitesindeki Düşüş: Sakatlıklar nedeniyle fiziksel aktivitelerin kısıtlanması, sosyal hayattan uzaklaşma ve yaşam kalitesinin düşmesi.",
-     "cell": "R43"
+     "text": "Doğal Yaşam Üzerindeki Etkiler",
+     "cell": "Q38"
     }
    ]
   },
   {
    "title": "KAZA SONRASI İŞ SAĞLIĞI VE GÜVENLİĞİ SONUÇLARI",
-   "cell": "O44",
+   "cell": "N41",
    "items": [
     {
      "text": "Fiziksel Yaralanmalar: Kalıcı sakatlıklar, iş göremezlik, ölüm gibi ağır sonuçlara yol açabilir.",
-     "cell": "R44"
+     "cell": "Q41"
     },
     {
      "text": "Psikolojik Travmalar: Kaza sonrasında psikolojik sorunlar (kaygı, depresyon vb.) yaşanabilir.",
-     "cell": "R45"
+     "cell": "Q42"
     },
     {
      "text": "Ekonomik Kayıplar: Gelir kaybı, tedavi masrafları gibi ekonomik zorluklarla karşılaşılabilir.",
-     "cell": "R46"
+     "cell": "Q43"
     },
     {
-     "text": "Önlemlerin Yetersizliği: Kazanın önlenmesi için gerekli önlemlerin alınmadığı veya yetersiz olduğu anlaşılır.",
-     "cell": "R47"
+     "text": "Sosyal Hayatta Değişimler: Kazanın etkisiyle sosyal ilişkilerde ve yaşam kalitesinde düşüşler görülebilir.",
+     "cell": "Q44"
     },
     {
-     "text": "Verimlilik Kaybı: Kaza sonucu iş gücü kaybı, iş süreçlerinde aksaklıklar ve moral bozulması gibi nedenlerle verimlilik düşebilir.",
-     "cell": "R48"
+     "text": "Sigorta Prim Artışları: İş kazası oranlarının artmasıyla sigorta primlerinde yükselme yaşanır.",
+     "cell": "Q45"
     },
     {
-     "text": "Mevzuata Uygunluk Sorunları: İşletmenin iş sağlığı ve güvenliği mevzuatına uygunluk sorunu ortaya çıkabilir.",
-     "cell": "R49"
+     "text": "Yasal Süreçler: Çalışan veya yakınları tarafından açılan davalar işletmeyi yasal süreçlere sürükleyebilir.",
+     "cell": "Q46"
     },
     {
-     "text": "Risk Değerlendirmesi Eksiklikleri: İş yerindeki risklerin yeterince değerlendirilmediği anlaşılır.",
-     "cell": "R50"
+     "text": "Psikolojik etkiler: Travma sonrası stres bozukluğu, depresyon",
+     "cell": "Q47"
     }
    ]
   },
   {
    "title": "KAZA ÖNCESİ, SONRASI İSG NE ETKİ EĞİTİMİ",
-   "cell": "O51",
+   "cell": "N48",
    "items": [
     {
      "text": "Savunmacı sürüş teknikleri",
-     "cell": "R51"
+     "cell": "Q48"
     },
     {
-     "text": "Trafik işaretleri ve kuralları",
-     "cell": "R52"
+     "text": "Hava koşullarına göre sürüş",
+     "cell": "Q49"
     },
     {
-     "text": "Yaya geçişleri eğitimi",
-     "cell": "R53"
+     "text": "Durma duraklama eğitimi",
+     "cell": "Q50"
     },
     {
-     "text": "Yorgunluk ve dikkat dağınıklığının etkileri",
-     "cell": "R54"
+     "text": "Servis alanından çıkma ve çıkan araç eğitimi",
+     "cell": "Q51"
     },
     {
-     "text": "Trafik işaretleri ve kuralları",
-     "cell": "R55"
+     "text": "Uygun",
+     "cell": "Q55"
     },
     {
-     "text": "Tali yoldan gelen giren araç eğitimi",
-     "cell": "R56"
+     "text": "Restoranlar veya kafe",
+     "cell": "Q56"
     },
     {
-     "text": "Kontrolsüz kavşak eğitimi",
-     "cell": "R57"
-    }
-   ]
-  },
-  {
-   "title": "SABOTAJ-ACİL DURUMLAR ve  DİNLENME BEKLEME YERLERİ",
-   "cell": "O58",
-   "items": [
+     "text": "Dinlenme tesisleri veya tesisler",
+     "cell": "Q57"
+    },
     {
-     "text": "Uygun Değil",
-     "cell": "R58"
+     "text": "İstasyonlar ve mola noktaları",
+     "cell": "Q58"
+    },
+    {
+     "text": "Açık hava dinlenme alanları",
+     "cell": "Q59"
     }
    ]
   },
   {
    "title": "OLABİLECEK KAZALARI ÖNLEME ÖNERİMİZ",
-   "cell": "O65",
+   "cell": "N62",
    "items": [
     {
      "text": "Önlenebilir",
-     "cell": "R65"
+     "cell": "Q62"
     },
     {
      "text": "Makro Çalışma",
-     "cell": "R66"
+     "cell": "Q63"
     },
     {
      "text": "Tehlike Önerileri",
-     "cell": "R67"
+     "cell": "Q64"
     },
     {
-     "text": "Yolda önleme öneri",
-     "cell": "R68"
+     "text": "Ağaç budama yapılması",
+     "cell": "Q65"
     },
     {
-     "text": "İşaretlemelerde öneri",
-     "cell": "R69"
+     "text": "Yoldaki mataryeli kaldırma",
+     "cell": "Q66"
     },
     {
-     "text": "Bilgi Önerileri",
-     "cell": "R70"
+     "text": "Yol önerileri",
+     "cell": "Q67"
     }
    ]
   },
   {
    "title": "YOLUN YOĞUN ARAÇ CİNSLERİ",
-   "cell": "O71",
+   "cell": "N68",
    "items": [
     {
      "text": "Römorklu Traktör-Kamyon",
-     "cell": "R71"
+     "cell": "Q68"
     },
     {
      "text": "Yarı Römork Traktör-Kamyon",
-     "cell": "R72"
+     "cell": "Q69"
     },
     {
      "text": "Arazi Taşıtı",
-     "cell": "R73"
+     "cell": "Q70"
     },
     {
      "text": "İş Makinası",
-     "cell": "R74"
+     "cell": "Q71"
     },
     {
      "text": "Kamyon",
-     "cell": "R75"
+     "cell": "Q72"
     },
     {
      "text": "Kamu Hizmeti Taşıtı: ",
-     "cell": "R76"
+     "cell": "Q73"
     }
    ]
   },
   {
    "title": "KAZAYA YARDIM",
-   "cell": "O77",
+   "cell": "N74",
    "items": [
     {
      "text": "Afat - İtfaiye - Ambulans",
-     "cell": "R77"
+     "cell": "Q74"
     },
     {
      "text": "Paydaş Firma - Dörtler Nakliyat",
-     "cell": "R78"
+     "cell": "Q75"
     }
    ]
   },
   {
    "title": "KAZAYA GÜVENLİK",
-   "cell": "O79",
+   "cell": "N76",
    "items": [
     {
      "text": "Emniyet Karayollar Bölge Müd.",
-     "cell": "R79"
+     "cell": "Q76"
     }
    ]
   },
   {
    "title": "YARDIM ZAMANLAMA",
-   "cell": "O80",
+   "cell": "N77",
    "items": [
     {
-     "text": "Çok Yeterli 10< Dk AZ İSE",
-     "cell": "R80"
+     "text": "Çok Yetersiz 25 Dk fazla",
+     "cell": "Q77"
     }
    ]
   },
   {
    "title": "ÖNLENEBİLECEK KAZALAR",
-   "cell": "O81",
+   "cell": "N78",
    "items": [
     {
      "text": "Yandan Çarpma",
-     "cell": "R81",
-     "weight": 0.5
+     "cell": "Q78",
+     "weight": 1
     },
     {
-     "text": "Arkadan Çarpma",
-     "cell": "R82",
-     "weight": 0.5
+     "text": "Sabit Cisme Çarpma",
+     "cell": "Q79",
+     "weight": 1.25
     },
     {
-     "text": "Devrilme- Düşme",
-     "cell": "R83",
-     "weight": 0.2
+     "text": "Yoldan-Baket Kaldırım Çıkma",
+     "cell": "Q80",
+     "weight": 2.25
     }
    ]
   }
  ],
  "footnote": "         Yapılan çalışmalar sonucu ön görülen kaza düşme oranı verilmiştir.",
  "basliklar": {
-  "B29": "İNCELEMENİN TEKNİK KAPSAMI",
-  "B31": "İNCELEME SINIRLARI",
-  "B33": "EKSİK/TALEP EDİLMESİ GEREKEN BİLGİ VE BELGELER",
-  "B35": "İNCELEMEYE ESAS ALINAN BELGELERİN TARİHİ/VERİ KESİM TARİHİ",
+  "B26": "İNCELEMENİN TEKNİK KAPSAMI",
+  "B28": "İNCELEME SINIRLARI",
+  "B30": "EKSİK/TALEP EDİLMESİ GEREKEN BİLGİ VE BELGELER",
+  "B32": "İNCELEMEYE ESAS ALINAN BELGELERİN TARİHİ/VERİ KESİM TARİHİ",
+  "B34": "YOLDA OLUŞABİLECEK KAZA ÇEŞİTLERİ",
   "B19": "1. Nüfus Üzerinden Kaza Oranı ",
-  "J19": "2. Taşıt Sayısı Üzerinden Kaza Oranı ",
-  "R19": "3. Taşıt-Km Üzerinden Verilen Kaza Oranı",
+  "I19": "2. Taşıt Sayısı Üzerinden Kaza Oranı ",
+  "Q19": "3. Taşıt-Km Üzerinden Verilen Kaza Oranı",
   "B20": "Rn = ",
-  "J20": "Rt =",
-  "R20": "Rk= Dx100x10 000 000/SxMx365",
+  "I20": "Rt =",
+  "Q20": "Rk= Dx100x10 000 000/SxMx365",
   "B21": "P: Mukayeseye girecek toplam nüfus miktarı",
-  "J21": "M : Toplam taşıt sayısı ",
-  "R21": " M: Taşıt sayısı  ",
+  "I21": "M : Toplam taşıt sayısı ",
+  "Q21": " M: Taşıt sayısı  ",
   "B22": "D: Senelik kaza sayısı ",
-  "J22": "D  :Senelik kaza sayısı",
-  "R22": "S: Taşıt başına isabet eden günlük km miktarı",
-  "R23": "D: kaza sayısı"
- }
+  "I22": "D  :Senelik kaza sayısı",
+  "Q22": "S: Taşıt başına isabet eden günlük km miktarı",
+  "Q23": "D: kaza sayısı"
+ },
+ "note": "v2: başlık sütunları B/N, maddeler E/Q (v1: B/O, E/R); 'İNCELEMENİN TEKNİK KAPSAMI' başlığı kaldırıldı, sıklık girişleri E60:E61/I60:I61 (v1 E63:E64/J63:J64)."
 }

@@ -1,15 +1,5 @@
 /** Paketle gelen içerik (Faz 0 çıkarımı). Ayarlar katmanı bunun üstüne biner. */
 import factorsIndex from '@content/core/factors/index.json'
-import yerZaman from '@content/core/factors/yer-zaman.json'
-import yolCevre from '@content/core/factors/yol-cevre.json'
-import arac from '@content/core/factors/arac.json'
-import dorse from '@content/core/factors/dorse.json'
-import surucu from '@content/core/factors/surucu.json'
-import yolcu from '@content/core/factors/yolcu.json'
-import yaya from '@content/core/factors/yaya.json'
-import iz from '@content/core/factors/iz.json'
-import oluYarali from '@content/core/factors/olu-yarali.json'
-import kazaNedeni from '@content/core/factors/kaza-nedeni.json'
 import sections from '@content/core/factors/sections.json'
 import statusProfiles from '@content/core/rules/status-profiles.json'
 import constants from '@content/core/rules/constants.json'
@@ -19,24 +9,36 @@ import legalTexts from '@content/core/legal-texts.json'
 import reportMeta from '@content/core/report-meta.json'
 import partyLabels from '@content/core/party-labels.json'
 import excelMap from '@content/core/excel-map.json'
+import excelMapV2 from '@content/core/excel-map-v2.json'
 import sampleCase from '@content/core/sample-case.json'
+import sampleCaseV1 from '@content/core/sample-case-v1.json'
+import inputFields from '@content/core/input-fields.json'
+import inputFieldsV1 from '@content/core/input-fields-v1.json'
 import istatistikMetinleri from '@content/core/knowledge/istatistik-metinleri.json'
 import type { FactorDef, StatusProfile } from '@/engine/types'
 
-const groupFiles: Record<string, { factors: unknown[] }> = {
-  'yer-zaman': yerZaman as never, 'yol-cevre': yolCevre as never, arac: arac as never, dorse: dorse as never, surucu: surucu as never,
-  yolcu: yolcu as never, yaya: yaya as never, iz: iz as never, 'olu-yarali': oluYarali as never, 'kaza-nedeni': kazaNedeni as never,
+/** Etken grubu dosyaları index.json'daki sırayla yüklenir (yeni grup = yeni dosya; kod değişikliği gerekmez). */
+const groupModules = import.meta.glob('../../content/core/factors/*.json', { eager: true }) as Record<string, { default: { factors?: unknown[] } }>
+const groupFiles: Record<string, { factors: unknown[] }> = {}
+for (const g of factorsIndex.groups) {
+  const key = Object.keys(groupModules).find((p) => p.endsWith(`/${g.file}`))
+  if (key) groupFiles[g.group] = { factors: groupModules[key].default.factors ?? [] }
 }
 
+export interface GroupMeta { group: string; file: string; count: number; drafts: number; template: 'v1' | 'st02'; legacy: boolean; sheet: string; perEntity: 'arac' | 'surucu' | 'yolcu' | 'yaya' | null }
+export const GROUP_META: GroupMeta[] = factorsIndex.groups as GroupMeta[]
+export const GROUP_META_BY_ID: Map<string, GroupMeta> = new Map(GROUP_META.map((g) => [g.group, g]))
 export const GROUP_ORDER = factorsIndex.groups.map((g) => g.group)
 export const GROUP_TITLES: Record<string, string> = factorsIndex.groupTitles as Record<string, string>
+/** Bir Excel sayfasına karşılık gelen (raporda yer alan) gruplar; taslak-yalnız gruplar ve v1 legacy ayrı. */
+export const GROUP_PAGES: GroupMeta[] = GROUP_META.filter((g) => g.count > g.drafts)
 export const SECTION_TITLES: Record<string, string> = (sections as { sections: Record<string, string> }).sections
 
 export const ALL_FACTORS: FactorDef[] = GROUP_ORDER.flatMap((g) => (groupFiles[g]?.factors ?? []) as FactorDef[])
 export const FACTOR_BY_ID: Map<string, FactorDef> = new Map(ALL_FACTORS.map((f) => [f.id, f]))
 export const FACTORS_BY_GROUP: Record<string, FactorDef[]> = Object.fromEntries(GROUP_ORDER.map((g) => [g, (groupFiles[g]?.factors ?? []) as FactorDef[]]))
 
-export const STATUS_PROFILES: StatusProfile[] = [...(statusProfiles.profiles as StatusProfile[]), statusProfiles.merged as unknown as StatusProfile]
+export const STATUS_PROFILES: StatusProfile[] = [...(statusProfiles.profiles as unknown as StatusProfile[]), statusProfiles.merged as unknown as StatusProfile]
 export const STATUS_PROFILE_BY_ID: Map<string, StatusProfile> = new Map(STATUS_PROFILES.map((p) => [p.id, p]))
 export const STATUS_INPUTS: string[] = statusProfiles.inputs
 
@@ -48,7 +50,11 @@ export const LEGAL_TEXTS = legalTexts
 export const REPORT_META = reportMeta
 export const PARTY_LABELS = partyLabels
 export const EXCEL_MAP = excelMap
+export const EXCEL_MAP_V2 = excelMapV2
 export const SAMPLE_CASE = sampleCase
+export const SAMPLE_CASE_V1 = sampleCaseV1
+export const INPUT_FIELDS = inputFields
+export const INPUT_FIELDS_V1 = inputFieldsV1
 export const ISTATISTIK_METINLERI = istatistikMetinleri
 export const CONTENT_VERSION: string = factorsIndex.version
 

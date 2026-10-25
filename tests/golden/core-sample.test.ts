@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ALL_FACTORS, STATUS_PROFILE_BY_ID, SAMPLE_CASE, EXCEL_MAP, CONSTANTS, CONTENT_VERSION } from '../../src/content'
+import { ALL_FACTORS, STATUS_PROFILE_BY_ID, SAMPLE_CASE_V1 as SAMPLE_CASE, EXCEL_MAP, CONSTANTS, CONTENT_VERSION } from '../../src/content'
 import { evaluateFactor } from '../../src/engine/factor'
 import { buildSummary } from '../../src/engine/summary'
 import { weekdayTR, eqTR, concatenate } from '../../src/engine/excel-compat'
@@ -18,6 +18,7 @@ const cards = (EXCEL_MAP as { cards: { factorId: string; sheet: string; titleRow
 const defById = new Map(ALL_FACTORS.map((f) => [f.id, f]))
 const entryById = new Map(entries.map((e) => [e.factorId, e]))
 
+// Bu dosya v1 arşivine (docs/excel-arsiv/EGITIM_001_v1.xlsx, tests/golden/expected.json) kilitlidir; ST-02 (v2) testleri st02.test.ts'de.
 describe('Excel uyumluluk yardımcıları', () => {
   it('Türkçe büyük/küçük harf eşleşmesi', () => {
     expect(eqTR('Yetersiz', 'YETERSİZ')).toBe(true)

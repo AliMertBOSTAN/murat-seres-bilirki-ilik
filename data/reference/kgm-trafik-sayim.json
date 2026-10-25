@@ -1,6 +1,6 @@
 {
  "version": "KGM (yıl belirtilmemiş)",
- "source": "EĞİTİM 001.xlsx › Tanım!AT3:BX4099",
+ "source": "EĞİTİM 001.xlsx v1 (Tanım!G:AA, AG:AI, AT:BX, BY:CN, CU:CZ, DD:DI) › KGM trafik sayımı",
  "headers": {
   "row1": {
    "AT": "",
@@ -69,7 +69,7 @@
    "BX": "Yol Kaza Sayısı"
   }
  },
- "columnIndexNote": "VLOOKUP sütun indeksleri AT=1: 6=uzunlukKm, 8=toplam, 26=siniflar[4].ortHiz, 27=siniflar[4].p85, 31=yolKazaSayisi",
+ "columnIndexNote": "VLOOKUP sütun indeksleri (v1 AT=1 / v2 CN=1): 6=uzunlukKm, 8=toplam, 26=siniflar[4].ortHiz, 27=siniflar[4].p85, 31=yolKazaSayisi",
  "data": [
   {
    "key": "400-19.1",

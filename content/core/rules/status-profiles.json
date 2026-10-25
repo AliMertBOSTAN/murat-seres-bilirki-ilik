@@ -1,5 +1,5 @@
 {
- "version": "1.0.0",
+ "version": "2.0.0",
  "excelCompatible": true,
  "profiles": [
   {
@@ -86,6 +86,35 @@
     "6",
     "9Y"
    ]
+  },
+  {
+   "id": "st02",
+   "mapping": {
+    "": "",
+    "Belirlenemedi": "ETKEN DEĞİL",
+    "Kritik / zorunlu bağ": "İNCELENMELİ",
+    "Doğrudan etkili": "ETKEN",
+    "Katkı sağlayıcı": "İNCELENMELİ",
+    "Ortam belirleyici": "İNCELENMELİ",
+    "Bağ yok": "ETKEN DEĞİL"
+   },
+   "else": "FALSE",
+   "rawKeys": {
+    "": "",
+    "BELİRLENEMEDİ": "ETKEN DEĞİL",
+    "kritik / zorunlu bağ": "İNCELENMELİ",
+    "Doğrudan etkili": "ETKEN",
+    "Katkı sağlayıcı": "İNCELENMELİ",
+    "Ortam belirleyici": "İNCELENMELİ",
+    "BAĞ YOK": "ETKEN DEĞİL"
+   },
+   "excelFormula": "=IF(V13=\"\",\"\",IF(V13=\"BELİRLENEMEDİ\",\"ETKEN DEĞİL\",IF(V13=\"kritik / zorunlu bağ\",\"İNCELENMELİ\",IF(V13=\"Doğrudan etkili\",\"ETKEN\",IF(V13=\"Katkı sağlayıcı\",\"İNCELENMELİ\",IF(V13=\"Ortam belirleyici\",\"İNCELENMELİ\",IF(V13=\"BAĞ YOK\",\"ETKEN DEĞİL\")))))))",
+   "firstSeen": "'3.'!V10",
+   "sheets": [
+    "3."
+   ],
+   "input": "nedensellikDerecesi",
+   "template": "st02"
   }
  ],
  "inputs": [

@@ -1,6 +1,6 @@
 {
  "group": "yol-cevre",
- "version": "1.0.0",
+ "version": "2.0.0",
  "factors": [
   {
    "id": "yol-cevre.gun-durumu",
@@ -300,6 +300,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 9
   },
   {
@@ -517,6 +518,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 7
   },
   {
@@ -942,6 +944,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 18
   },
   {
@@ -1388,6 +1391,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 19
   },
   {
@@ -1536,6 +1540,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 6
   },
   {
@@ -1762,6 +1767,7 @@
      "hakimSavci": "Aranmadı"
     }
    },
+   "legacy": true,
    "libraryRowCount": 8
   },
   {
@@ -2142,6 +2148,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 12
   },
   {
@@ -2466,6 +2473,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 10
   },
   {
@@ -2813,6 +2821,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 12
   },
   {
@@ -3185,6 +3194,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 13
   },
   {
@@ -3418,6 +3428,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 23
   },
   {
@@ -3798,6 +3809,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 40
   },
   {
@@ -4045,6 +4057,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 7
   },
   {
@@ -4248,6 +4261,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 13
   },
   {
@@ -4543,6 +4557,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 12
   },
   {
@@ -4881,6 +4896,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 11
   },
   {
@@ -5065,6 +5081,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 9
   },
   {
@@ -5356,6 +5373,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 12
   },
   {
@@ -5654,6 +5672,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 10
   },
   {
@@ -5974,6 +5993,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 13
   },
   {
@@ -6302,6 +6322,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 14
   },
   {
@@ -6564,6 +6585,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 8
   },
   {
@@ -6695,6 +6717,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 2
   },
   {
@@ -6826,6 +6849,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 2
   },
   {
@@ -6957,6 +6981,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 2
   },
   {
@@ -7088,6 +7113,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 2
   },
   {
@@ -7248,6 +7274,7 @@
     "tespit": null,
     "sorumlu": null
    },
+   "legacy": true,
    "libraryRowCount": 4
   },
   {
@@ -7470,6 +7497,7 @@
      "hakimSavci": "Uzman Tarafından inceleme yapılasına"
     }
    },
+   "legacy": true,
    "libraryRowCount": 2
   },
   {
@@ -7561,6 +7589,7 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
+   "legacy": true,
    "libraryRowCount": 2
   },
   {
@@ -7628,6 +7657,7 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
+   "legacy": true,
    "libraryRowCount": 5
   },
   {
@@ -7669,6 +7699,7 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
+   "legacy": true,
    "libraryRowCount": 1
   }
  ]

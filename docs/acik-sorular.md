@@ -27,3 +27,8 @@ Bilinmeyen veya ürün sahibi kararı gereken noktalar. Her biri için geçici o
 | 21 | Yönetici kimlik doğrulama: demo parola (ADMIN_PASSCODE) yeterli mi, Netlify Identity'ye ne zaman geçilecek? | Demo: parola + imzalı token | bekliyor |
 | 22 | TÜBİR logosu kullanım izni (kapakta görünür) | Excel'deki gibi kapakta | bekliyor |
 | 23 | Örnek dosyadaki mahalle "CEBECİ" Bursa/İnegöl listesinde yok. Mahalle alanı serbest metin kalsın mı, yoksa listeyle sınırlansın mı? | Serbest metin + öneri | bekliyor |
+| 24 | ST-02 durum kuralında "Kritik / zorunlu bağ" → İNCELENMELİ, "Doğrudan etkili" → ETKEN sıralaması kasıtlı mı? (`'3.'!V10`) | Excel kuralı (profil `st02`) | bekliyor |
+| 25 | `'3.'` sayfası kartları 9+ (3.6–3.41) hizalanınca ve 4/5/6/9Y sayfaları ST-02'ye geçince v1 kartları (sayfa 3/4/5/6/9Y) tamamen kaldırılsın mı? | v1 kartları `legacy`; Ayarlar anahtarıyla görünür; 4/5/6/9Y v1 şablonuyla çalışır | bekliyor |
+| 26 | Yeni Excel'de bulunmayan v1 giriş alanları (plaka, model yılı, oluş şekli, ilk çarpışma yeri, kaza sonrası konum… 46 alan) raporda kalsın mı? | "v1 alanları" anahtarıyla; modüller (güneş: `araclar[].hiz`, kaçınma) okumaya devam eder | bekliyor |
+| 27 | Tanım referans tabloları (il→ilçe, KGM, ilçe nüfusu, mahalle) v2 dosyasında düzeltilecek mi? Düzeltilene kadar v1 arşivi kullanılır. | v1 arşivi (tutarsızlık #32) | bekliyor |
+| 28 | `Grş 1!D19` bilirkişi adı = `Giriş!M7` personel adı (Excel formülü). Bilirkişi ile personel her zaman aynı kişi mi? | Personel değişince boş/eşit bilirkişi adı birlikte değişir; elle farklı girilebilir | bekliyor |

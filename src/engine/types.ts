@@ -46,6 +46,8 @@ export interface KazadaRule {
 export interface EkDosyaRule {
   kind: 'rule' | 'manual'
   hideWhen?: string[]
+  /** ST-02: yalnız bu durumlarda göster (V{t} = IF(V{t+2}="etken",B{t},IF(…"İNCELENMELİ",B{t},""))). */
+  showWhen?: string[]
   on?: 'incelemeDurumu' | 'value' | 'sorumlu' | 'other' | string
   onCell?: string
   parts?: Part[]
@@ -59,15 +61,38 @@ export interface FactorOption { label: string; nedensellik?: string; aciklama?: 
 
 export interface LibraryRow { row: number; cells: Record<string, unknown> }
 
+/* ───────────── ST-02 şablonu (EĞİTİM 001 v2: Tanım 40 satırlık bloklar + '3.' sayfası) ───────────── */
+export interface St02Sinif { kod: string; ad: string; aciklama: string; grup: string; row: number }
+export interface St02Kodlu { kod: string; metin: string; row: number }
+export interface St02Content {
+  tanim: string; tanimEk: string[]; aranan: string
+  secenekler: { ad: string; aciklama: string; nedensellik: string; row: number }[]
+  nedensellikAdedi: { metin: string; maddeler: { kod?: string; ad?: string; metin?: string; row: number }[]; altBaslik?: Record<string, string> | null }
+  nedensellikTanimi: string; nedensellikBagi: string
+  dereceler: { ad: string; teknikTanim: string; uygulama: string; row: number }[]; uygulamaBasligi: string
+  siniflar: St02Sinif[]
+  somutTespitler: St02Kodlu[]; incelemeDurumlari: St02Kodlu[]; tedbirler: St02Kodlu[]
+  delilKodlama: { alan: string; kod: string; kaynak: string; row: number }[]; ornekUygulama: { alan: string; kayit: string; row: number }[]
+  sonuc: string; sorumlular: string; tespitYontemi: string; ekDosyaMetinleri: Record<string, string>; headers: Record<string, string>; tamlik: Record<string, boolean>
+}
+/** Bilirkişinin ST-02 kartındaki seçimleri (Excel '3.' sayfası: V{t+5}, B{t+15}, F{t+16}, F{t+18}, F{t+20}). */
+export interface St02Entry { derece?: string; sinif?: string; somutTespit?: string; incelemeDurumu?: string; tedbir?: string; delilKodlari?: string[] }
+export interface St02Result { derece: string; teknikTanim: string; uygulama: string; sinifKod: string; sinifAd: string; sinifAciklama: string; somutTespit: string; somutKod: string; incelemeDurumu: string; incelemeKod: string; tedbir: string; tedbirKod: string }
+
 export interface FactorDef {
   id: string
   group: string
+  /** Kart şablonu: v1 (sayfa 3/4/5/6/9Y düzeni) ya da st02 (Tanım 40 satırlık blok + '3.' sayfası). */
+  template?: 'v1' | 'st02'
+  /** Yeni Excel'de yerini ST-02 kartlarına bırakan v1 kartı (Ayarlar › "v1 şablonu kartlarını göster"). */
+  legacy?: boolean
+  st02?: St02Content
   displayCode: string
   title: string
   subTitle: string
   aranan: string
   perEntity: 'arac' | 'surucu' | 'yolcu' | 'yaya' | null
-  sourceRef: { sheet: string | null; titleRow?: number; statusRow?: number; library: { sheet?: string; cell?: string; literal?: boolean }; layout?: string }
+  sourceRef: { sheet: string | null; titleRow?: number; statusRow?: number; library: { sheet?: string; cell?: string; literal?: boolean }; layout?: string; block?: number; bilList?: string | null }
   valueSource: ValueSource
   degerDurum?: Part[] | { literal: string } | null
   statusProfile: string
@@ -99,6 +124,9 @@ export interface StatusProfile {
   excelFormula?: string
   firstSeen?: string
   sheets?: string[]
+  /** Kuralın girdisi: v1'de İnceleme Durumu, ST-02'de nedensellik derecesi. */
+  input?: 'incelemeDurumu' | 'nedensellikDerecesi' | string
+  template?: 'v1' | 'st02'
 }
 
 export interface Tespit {
@@ -121,6 +149,7 @@ export interface FactorEntry {
   ekler?: { id: string; name: string; type: string; size: number }[]
   moduleSuggestions?: { moduleId: string; version: string; appliedAt?: string; incelemeDurumu?: string; note?: string }[]
   excelMuteala?: string | null
+  st02?: St02Entry
 }
 
 export interface ProvenanceStep {
@@ -145,6 +174,7 @@ export interface FactorResult {
   sorunAciklama: string
   extra: { label: string; text: string }[]
   provenance: ProvenanceStep[]
+  st02?: St02Result
 }
 
 export type RenderMode = 'excel' | 'okunur'

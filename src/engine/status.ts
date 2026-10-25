@@ -15,6 +15,10 @@ export interface StatusDecision { durum: string; defined: boolean; matchedKey: s
 export function decideStatus(profile: StatusProfile, incelemeDurumu: unknown): StatusDecision {
   const key = canonInput(incelemeDurumu)
   if (Object.prototype.hasOwnProperty.call(profile.mapping, key)) return { durum: profile.mapping[key], defined: true, matchedKey: key }
+  // Excel metin karşılaştırması büyük/küçük harf duyarsızdır (ör. '3.'!V10: "BAĞ YOK" ↔ "Bağ yok")
+  const up = trUpper(key)
+  const ci = Object.keys(profile.mapping).find((k) => trUpper(k.trim()) === up)
+  if (ci !== undefined) return { durum: profile.mapping[ci], defined: true, matchedKey: ci }
   const els = profile.else
   if (els === 'FALSE' || els === undefined || els === null) return { durum: '⚠ Kural tanımsız', defined: false, matchedKey: null }
   return { durum: els, defined: true, matchedKey: null }

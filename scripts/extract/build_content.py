@@ -2,7 +2,10 @@
 """
 Faz 0 — İçerik paketlerini Excel çıkarımından üretir.
 
-Girdi : scripts/extract/out/core, scripts/extract/out/gunes  (extract_workbook.py çıktısı)
+Girdi : scripts/extract/out/core (EĞİTİM 001.xlsx v2), scripts/extract/out/core-v1 (docs/excel-arsiv/EGITIM_001_v1.xlsx),
+        scripts/extract/out/gunes  (extract_workbook.py çıktısı)
+v1 arşivi: rapor sayfaları 3/4/5/6/9Y kartları, eski kütüphane, hukuki metin, delil kodları, sabitler (yeni Excel'de kırık/yok).
+v2        : ST-02 kartları (Tanım 40 satırlık bloklar + '3.'), Bil List giriş alanları, listeler, referans veriler, örnek dosya.
 Çıktı : content/core/**, content/modules/**, data/reference/**, tests/golden/expected.json,
         public/brand/*.png, docs/excel-analysis.md (otomatik bölüm)
 
@@ -22,10 +25,14 @@ from lib.formula import parse, Ref, to_text  # noqa: E402
 from lib.paths import GRS1_ROWS, GIRIS_CELLS  # noqa: E402
 from openpyxl.utils import column_index_from_string as col_idx, get_column_letter as col_letter  # noqa: E402
 
+import build_v2  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CORE = Book(os.path.join(ROOT, "scripts/extract/out/core"))
+V1 = Book(os.path.join(ROOT, "scripts/extract/out/core-v1"))  # arşiv: 10 Ekim 2026 sürümü
+V2 = Book(os.path.join(ROOT, "scripts/extract/out/core"))     # güncel: 25 Ekim 2026 sürümü
+CORE = V1  # v1 üreticileri (kartlar 3/4/5/6/9Y, eski kütüphane, hukuki metin, delil kodları, sabitler) arşivden okur
 GUNES = Book(os.path.join(ROOT, "scripts/extract/out/gunes"))
-CONTENT_VERSION = "1.0.0"
+CONTENT_VERSION = "2.0.0"
 REPORT = {"notes": [], "inconsistencies": []}
 
 
@@ -573,7 +580,8 @@ def build_sample_case(sample_entries):
         for ent in case.get(key, []):
             if isinstance(ent, dict) and ent.get("tckn"):
                 ent["tckn"] = "***********"
-    out("content/core/sample-case.json", case)
+    out("content/core/sample-case-v1.json", case)
+    return case
 
 
 def build_input_fields(lists):
@@ -620,7 +628,8 @@ def build_input_fields(lists):
     for cell, path in GIRIS_CELLS.items():
         label_cell = "J" + re.sub(r"\D", "", cell)
         giris.append({"cell": cell, "path": path, "label": clean(CORE.val("Giriş", label_cell)).strip(), "listId": list_for("Giriş", re.match(r"[A-Z]+", cell).group(0), int(re.sub(r"\D", "", cell)))})
-    out("content/core/input-fields.json", {"source": "Grş 1!B6:B175 etiketleri (Tanım'dan), x14 veri doğrulamaları", "grs1": fields, "sections": sections, "giris": giris})
+    out("content/core/input-fields-v1.json", {"source": "Grş 1!B6:B175 etiketleri (Tanım'dan), x14 veri doğrulamaları — v1 arşivi", "grs1": fields, "sections": sections, "giris": giris})
+    return fields
 
 
 def build_expected():
@@ -669,8 +678,12 @@ def build_gunes_content():
 # ----------------------------------------------------------------------------
 def write_analysis_doc(factors_by_group, drafts, heads, profiles, lists, ref_counts, n_expected, entity2_report):
     wb = CORE.workbook
-    lines = ["# Excel Analizi (otomatik üretilmiş bölüm)", "", f"Kaynak: `{wb['source']}` ve `2.2 Gunes_Etkenligi_Model.xlsx`. Üretici: `scripts/extract/build_content.py`.", "",
-             "## 1. Sayfa envanteri", "", "| # | Sayfa | Boyut | Formül | Dizi | Değer | x14 DV | DV | x14 CF | Köprü | Görsel |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    wb2 = V2.workbook
+    lines = ["# Excel Analizi (otomatik üretilmiş bölüm)", "", f"Kaynak: v1 arşivi `{wb['source']}` (10.10.2026), v2 `{wb2['source']}` (25.10.2026) ve `2.2 Gunes_Etkenligi_Model.xlsx`. Üretici: `scripts/extract/build_content.py`. v2 değişiklikleri: `docs/excel-v2-degisiklikler.md`.", "",
+             "## 1. Sayfa envanteri", "", "### 1a. v2 (güncel)", "", "| # | Sayfa | Boyut | Formül | Dizi | Değer | x14 DV | DV | x14 CF | Köprü | Görsel |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for s in wb2["sheets"]:
+        lines.append(f"| {s['index']} | `{s['name']}` | {s['dimension']} | {s['formulas']} | {s['arrayFormulas']} | {s['values']} | {s['x14Validations']} | {s['validations']} | {s['x14CondFmt']} | {s['hyperlinks']} | {s['drawings']} |")
+    lines += ["", "### 1b. v1 arşivi", "", "| # | Sayfa | Boyut | Formül | Dizi | Değer | x14 DV | DV | x14 CF | Köprü | Görsel |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for s in wb["sheets"]:
         lines.append(f"| {s['index']} | `{s['name']}` | {s['dimension']} | {s['formulas']} | {s['arrayFormulas']} | {s['values']} | {s['x14Validations']} | {s['validations']} | {s['x14CondFmt']} | {s['hyperlinks']} | {s['drawings']} |")
     lines += ["", "## 2. Sayfalar arası bağımlılık grafiği (formül referans sayısı)", "", "```mermaid", "graph LR"]
@@ -698,9 +711,9 @@ def write_analysis_doc(factors_by_group, drafts, heads, profiles, lists, ref_cou
             vs = f["valueSource"]
             vsd = vs.get("path") or vs.get("kind")
             sr = f["sourceRef"]
-            where = f"{sr['sheet']}!B{sr['titleRow']}" if sr.get("sheet") else "(taslak)"
+            where = f"{sr['sheet']}!B{sr['titleRow']}" if sr.get("sheet") else ("(taslak)" if f.get("template") != "st02" else "(Tanım bloğu)")
             lines.append(f"| {g} | `{f['id']}` {f['title']} | {vsd} | {f['textLevel']} | {f['statusProfile']} | {where} ← {sr['library'].get('sheet','')}!{sr['library'].get('cell','')} |")
-    lines += ["", f"Toplam kart: **{total}** (3: {len(factors_by_group['yol-cevre'])}, 4: {len(factors_by_group['arac'])}, 5: {len(factors_by_group['surucu'])}, 6: {len(factors_by_group['yolcu'])}, 9Y: {len(factors_by_group['yaya'])}).",
+    lines += ["", f"Toplam kart: **{total}** (ST-02 yol: {len(factors_by_group.get('yol-elemanlari', []))}, ST-02 araç: {len(factors_by_group.get('arac-st02', []))}; v1 — 3: {len(factors_by_group['yol-cevre'])}, 4: {len(factors_by_group['arac'])}, 5: {len(factors_by_group['surucu'])}, 6: {len(factors_by_group['yolcu'])}, 9Y: {len(factors_by_group['yaya'])}).",
               f"Tanım kütüphanesinde numaralı başlık: **{len(heads)}**; rapor sayfalarında kullanılmayan ve taslak olarak taşınan: **{len(drafts)}**.", "",
               "## 6. Durum kural profilleri (V sütunu IF zincirlerinden)", ""]
     for p in profiles:
@@ -730,7 +743,17 @@ def main():
     drafts, heads = build_draft_factors(used_rows, existing_ids, used_titles)
     for d in drafts:
         factors_by_group[d["group"]].append(d)
-    order = ["yer-zaman", "yol-cevre", "arac", "dorse", "surucu", "yolcu", "yaya", "iz", "olu-yarali", "kaza-nedeni", "diger"]
+    # v1 yol-cevre kartları: yeni Excel'de sayfa '3' yerini ST-02 '3.' sayfasına bıraktı → legacy (Ayarlar › v1 şablonu anahtarıyla görünür)
+    for f in factors_by_group["yol-cevre"]:
+        f["legacy"] = True
+    print("[1b] Listeler (v1 + v2 birleşik)")
+    lists, usage, remap = build_v2.build_lists_v2(V1, V2, note, inconsistency)
+    out("content/core/lists/index.json", {"version": CONTENT_VERSION, "lists": lists, "usage": usage, "remap": remap})
+    print("[1c] ST-02 etkenleri (Tanım 40 satırlık bloklar + '3.' sayfası)")
+    st02_groups, st02_profile, st02_card_map, st02_entries, st02_inventory, st02_cards = build_v2.build_st02(V2, out, note, inconsistency, usage)
+    for g, fs in st02_groups.items():
+        factors_by_group[g] = fs
+    order = ["yer-zaman", "yol-elemanlari", "yol-cevre", "arac", "arac-st02", "dorse", "surucu", "yolcu", "yaya", "iz", "olu-yarali", "kaza-nedeni", "diger"]
     index = []
     for g in order:
         fs = factors_by_group.get(g, [])
@@ -742,38 +765,50 @@ def main():
         for f in fs:
             f2 = OrderedDict(f); f2["libraryRowCount"] = len(f.get("libraryRows", [])); f2.pop("libraryRows", None); slim.append(f2)
         out(f"content/core/factors/{g}.json", {"group": g, "version": CONTENT_VERSION, "factors": slim})
-        index.append({"group": g, "file": f"{g}.json", "count": len(fs), "drafts": sum(1 for f in fs if f["draft"])})
+        index.append({"group": g, "file": f"{g}.json", "count": len(fs), "drafts": sum(1 for f in fs if f["draft"]), "template": fs[0].get("template", "v1"), "legacy": bool(fs[0].get("legacy")),
+                      "sheet": {"yol-elemanlari": "3.", "arac-st02": "Tanım", "yol-cevre": "3", "arac": "4", "surucu": "5", "yolcu": "6", "yaya": "9Y"}.get(g, "Tanım"), "perEntity": fs[0].get("perEntity")})
     out("content/core/factors/index.json", {"version": CONTENT_VERSION, "groups": index,
-                                            "groupTitles": {"yer-zaman": "1. Kazanın Yeri ve Zamanı", "yol-cevre": "2. Yol ve Çevre", "arac": "4. Araç", "dorse": "4.35 Dorse", "surucu": "5. Sürücü",
-                                                            "yolcu": "8. Yolcu", "yaya": "9. Yaya", "iz": "6–7. İzler", "olu-yarali": "10. Ölü-Yaralıya Ait İzler", "kaza-nedeni": "11. Kaza Nedeni Mütalaası", "diger": "Diğer"}})
+                                            "groupTitles": {"yer-zaman": "1. Kazanın Yeri ve Zamanı", "yol-elemanlari": "3. Yol Elemanları (ST-02)", "yol-cevre": "2. Yol ve Çevre (v1 şablonu)", "arac": "4. Araç", "arac-st02": "5. Araç (ST-02)", "dorse": "4.35 Dorse", "surucu": "5. Sürücü",
+                                                            "yolcu": "8. Yolcu", "yaya": "9. Yaya", "iz": "6–7. İzler", "olu-yarali": "10. Ölü-Yaralıya Ait İzler", "kaza-nedeni": "11. Kaza Nedeni Mütalaası", "diger": "Diğer"},
+                                            "excel": {"v2": "EĞİTİM 001.xlsx (25.10.2026)", "v1": "docs/excel-arsiv/EGITIM_001_v1.xlsx (10.10.2026)"}})
+    profiles.append(st02_profile)
     out("content/core/rules/status-profiles.json", {"version": CONTENT_VERSION, "excelCompatible": True, "profiles": profiles,
                                                     "inputs": ["", "Yeterli", "Yetersiz", "Var", "Yok", "Yapıldı", "Aranmadı", "Belirsiz", "Davranış"],
                                                     "merged": {"id": "birlesik", "note": "Öneri: ürün sahibi onayı bekler (docs/acik-sorular.md)",
                                                                "mapping": {"": "", "Yeterli": "ETKEN DEĞİL", "Yetersiz": "İNCELENMELİ", "Aranmadı": "ETKEN DEĞİL", "Yok": "ETKEN", "Davranış": "İNCELENMELİ",
                                                                            "Var": "ETKEN DEĞİL", "Belirsiz": "İNCELENMELİ", "Yapıldı": "ETKEN DEĞİL"}, "else": ""}})
-    print("[2] Listeler")
-    lists, usage = build_lists()
-    out("content/core/lists/index.json", {"version": CONTENT_VERSION, "lists": lists, "usage": usage})
-    print("[3] Referans veriler")
-    ref_counts = build_reference()
-    print("[4] Bilgi bankası / meta / hukuki metin / delil kodları / sabitler / renkler")
+    print("[3] Referans veriler (v2 konumları; v1 çıktısıyla karşılaştırma)")
+    ref_counts, ref_diffs = build_v2.build_reference_v2(V1, V2, out, note, inconsistency)
+    print("[4] Bilgi bankası / meta / hukuki metin / delil kodları / sabitler / renkler (v1 arşivi + v2 güncellemeleri)")
     build_knowledge()
-    print("[5] Excel haritası, örnek dosya, altın beklentiler")
-    out("content/core/excel-map.json", {"version": CONTENT_VERSION, "giris": GIRIS_CELLS, "grs1": {str(k): {"path": v[0], "kind": v[1]} for k, v in GRS1_ROWS.items()}, "cards": card_map,
-                                        "entityColumns": {"D": 0, "E": 1, "F": 2}, "sheet4EntityOffset": 26})
-    build_sample_case(sample_entries)
-    build_input_fields(lists)
+    all_st02 = [f for g in ("yol-elemanlari", "arac-st02") for f in factors_by_group.get(g, [])]
+    build_v2.build_knowledge_v2(V1, V2, out, note, inconsistency, all_st02)
+    print("[5] Excel haritaları, örnek dosyalar, giriş alanları, altın beklentiler")
+    out("content/core/excel-map.json", {"version": CONTENT_VERSION, "format": "v1", "giris": GIRIS_CELLS, "grs1": {str(k): {"path": v[0], "kind": v[1]} for k, v in GRS1_ROWS.items()}, "cards": card_map,
+                                        "entityColumns": {"D": 0, "E": 1, "F": 2}, "sheet4EntityOffset": 26, "detect": {"sheet": "Grş 1", "cell": "B27", "startsWith": "1.2"}})
+    from lib.paths_v2 import GRS1_V2_ROWS, ENTITY_COLS_V2, GIRIS_CELLS_V2, DOSYA_TURU_MAP  # noqa: E402
+    out("content/core/excel-map-v2.json", {"version": CONTENT_VERSION, "format": "v2", "giris": GIRIS_CELLS_V2, "dosyaTuruCell": "'Grş 1'!B1", "dosyaTuruMap": DOSYA_TURU_MAP,
+                                           "grs1": {str(k): {"path": v[0], "kind": v[1], "section": v[2]} for k, v in GRS1_V2_ROWS.items()}, "entityCols": ENTITY_COLS_V2, "st02Cards": st02_card_map,
+                                           "v1Cards": [c for c in card_map if c["sheet"] != "3"], "detect": {"sheet": "Grş 1", "cell": "B27", "startsWith": "1.1"}})
+    v1_sample = build_sample_case(sample_entries)
+    v1_fields = build_input_fields(lists)
+    build_v2.build_sample_case_v2(V2, out, st02_entries, v1_sample, note, inconsistency)
+    v2_fields, legacy = build_v2.build_input_fields_v2(V2, V1, out, lists, usage, all_st02, v1_fields, inconsistency)
     n_expected = build_expected()
+    n_expected_v2 = build_v2.build_expected_v2(V2, out)
     print("[6] Güneş modülü içeriği")
     build_gunes_content()
     print("[7] Logolar (Excel'deki görseller docs/excel-logolar altına; uygulama logosu public/brand/logo.jpg elle yönetilir)")
     os.makedirs(os.path.join(ROOT, "docs/excel-logolar"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "public/brand"), exist_ok=True)
     for src, dst in (("image1.png", "sb-bilirkisilik-adaletin-guvencesi.png"), ("image2.png", "tubir.png"), ("image3.png", "sb-bilirkisilik.png")):
-        shutil.copy(os.path.join(ROOT, "scripts/extract/out/core/media", src), os.path.join(ROOT, "docs/excel-logolar", dst))
-    shutil.copy(os.path.join(ROOT, "scripts/extract/out/core/media", "image2.png"), os.path.join(ROOT, "public/brand", "tubir.png"))
+        shutil.copy(os.path.join(ROOT, "scripts/extract/out/core-v1/media", src), os.path.join(ROOT, "docs/excel-logolar", dst))
+    shutil.copy(os.path.join(ROOT, "scripts/extract/out/core-v1/media", "image2.png"), os.path.join(ROOT, "public/brand", "tubir.png"))
     print("[8] Doküman")
     write_analysis_doc(factors_by_group, drafts, heads, profiles, lists, ref_counts, n_expected, entity2_report)
+    with open(os.path.join(ROOT, "docs/excel-v2-degisiklikler.auto.md"), "w", encoding="utf-8") as fh:
+        fh.write("# EĞİTİM 001.xlsx v2 — otomatik envanter\n\n" + build_v2.write_v2_inventory(st02_inventory, st02_cards, remap, v2_fields, legacy, ref_counts, ref_diffs, n_expected_v2, st02_profile))
+    print("  ✓ docs/excel-v2-degisiklikler.auto.md")
     out("scripts/extract/out/build-report.json", REPORT)
     print("Bitti.")
 

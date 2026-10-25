@@ -7,6 +7,7 @@ import { DEFAULT_ENGINE_SETTINGS } from './types'
 import { eqTR, excelText, hourOf, vlookupExact, vlookupApprox } from './excel-compat'
 import { getPath, withEntity } from './path'
 import { decideStatus } from './status'
+import { evaluateSt02 } from './st02'
 
 export interface EvalContext {
   caseData: Record<string, unknown>
@@ -93,6 +94,7 @@ function resolveSource(src: Source | undefined, env: { value: unknown; incelemeD
 }
 
 export function evaluateFactor(def: FactorDef, entry: FactorEntry | undefined, ctx: EvalContext): FactorResult {
+  if (def.template === 'st02' && def.st02) return evaluateSt02(def, entry, ctx)
   const settings = ctx.settings ?? DEFAULT_ENGINE_SETTINGS
   const prov: ProvenanceStep[] = []
   const value = resolveValue(def, entry, ctx, prov)

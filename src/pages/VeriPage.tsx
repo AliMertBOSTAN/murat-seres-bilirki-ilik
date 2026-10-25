@@ -1,46 +1,58 @@
+/**
+ * Ana Veri Girişi (Grş 1, v2 düzeni). Etiketler 'Bil List' numaralı listesinden gelir (content/core/input-fields.json);
+ * bölümler Excel'deki sırayla: Taraflar · 1. Kaza yer ve zamanı · 2–3. Gün, hava, yol elemanları · 4. Sürücüler · 5. Araçlar · 6. Yayalar · 7. Yolcular.
+ * Yeni Excel'de bulunmayan v1 alanları (plaka, model yılı, oluş şekli…) "v1 alanları" anahtarıyla açılır; v1 kartları ve modüller bunları okumaya devam eder.
+ */
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import inputFields from '@content/core/input-fields.json'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
-import { listItems, PARTY_LABELS } from '@/content'
+import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
 import { getPath } from '@/engine/path'
-import { weekdayTR, formatDateTR } from '@/engine/excel-compat'
-import { Field, Select, TextInput, ComboInput, Tabs, PageHeader, Badge, Segmented } from '@/ui/primitives'
+import { weekdayTR, formatDateTR, formatTimeTR } from '@/engine/excel-compat'
+import { Field, Select, TextInput, ComboInput, Tabs, PageHeader, Badge, Segmented, Toggle } from '@/ui/primitives'
 import { ENTITY_KINDS, type EntityKind } from '@/model/case'
 import { ILLER, getIlceler } from '@/data/reference'
 
-interface FieldDef { row: number; path: string; kind: string; label: string; listId: string | null; localOptions: string[] | null }
-const FIELDS = inputFields.grs1 as FieldDef[]
-const SECTIONS = inputFields.sections as { id: string; title: string; rows: number[] }[]
+interface FieldDef { row: number; path: string; kind: string; section: string; label: string; labelFromV1?: boolean; listId: string | null; options: string[] | null; st02FactorId?: string | null; entityCols?: string[] | null }
+interface LegacyDef { path: string; section: string; v1Row: number; label: string; listId: string | null; localOptions: string[] | null; kind: string }
+const FIELDS = INPUT_FIELDS.grs1 as FieldDef[]
+const LEGACY = INPUT_FIELDS.legacy as LegacyDef[]
+const SECTIONS = INPUT_FIELDS.sections as { id: string; title: string; excelHeader: string; rows: number[] }[]
+const YER_ZAMAN_EK = INPUT_FIELDS.yerZamanEkEtiketleri as Record<string, string>
 const INCELEME = listItems('inceleme-durumu')
 /** Birden fazla kişi girilebilen taraf etiketleri */
 const TARAF_RE = /MAĞDUR|KATILAN|VEKİL|SANIK|DAVACI|DAVALI|ŞÜPHELİ|ALACAKLI|BORÇLU/i
+const SECTION_KIND: Record<string, EntityKind | undefined> = { suruculer: 'suruculer', araclar: 'araclar', yayalar: 'yayalar', yolcular: 'yolcular' }
+const ENTITY_COL = (f: { entityCols?: string[] | null }, idx: number) => f.entityCols?.[idx] ?? ['D', 'E', 'F'][idx] ?? 'D'
 
 export function VeriPage() {
   const c = useCaseStore((s) => s.caseData)
   const setField = useCaseStore((s) => s.setField)
   const addEntity = useCaseStore((s) => s.addEntity)
   const removeEntity = useCaseStore((s) => s.removeEntity)
-  const limit = useSettingsStore((s) => s.settings.entityLimit)
+  const settings = useSettingsStore((s) => s.settings)
+  const update = useSettingsStore((s) => s.update)
+  const limit = settings.entityLimit
   const loc = useLocation()
   const [tab, setTab] = useState<string>('taraflar')
   const [entityIdx, setEntityIdx] = useState<Record<EntityKind, number>>({ araclar: 0, suruculer: 0, yayalar: 0, yolcular: 0 })
+  const showLegacy = settings.showLegacy
 
   useEffect(() => {
     const h = decodeURIComponent(loc.hash.replace('#', ''))
     if (!h) return
     const base = h.replace(/\[\d+\]/, '[]')
-    const f = FIELDS.find((x) => x.path === base)
+    const f = FIELDS.find((x) => x.path === base) ?? LEGACY.find((x) => x.path === base)
     const m = /\[(\d+)\]/.exec(h)
     if (f) {
-      const sec = SECTIONS.find((s) => s.rows.includes(f.row))
-      if (sec) setTab(sec.id)
+      setTab(f.section)
       const ek = ENTITY_KINDS.find((k) => f.path.startsWith(k.kind))
       if (ek && m) setEntityIdx((p) => ({ ...p, [ek.kind]: +m[1] }))
-      setTimeout(() => document.getElementById(`alan-${f.row}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60)
+      if ('v1Row' in f && !showLegacy) update({ showLegacy: true })
+      setTimeout(() => document.getElementById(`alan-${f.path}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60)
     }
-  }, [loc.hash])
+  }, [loc.hash]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const labelSet = useMemo(() => {
     const sets = (PARTY_LABELS as { sets: { id: string; title: string; labels: string[] }[] }).sets
@@ -48,24 +60,29 @@ export function VeriPage() {
   }, [c.dosya.dosyaTuru])
 
   const section = SECTIONS.find((s) => s.id === tab) ?? SECTIONS[0]
-  const entityKind = ENTITY_KINDS.find((k) => k.kind === tab)
-  const rows = FIELDS.filter((f) => section.rows.includes(f.row))
+  const kind = SECTION_KIND[tab]
+  const entityKind = ENTITY_KINDS.find((k) => k.kind === kind)
+  const rows = FIELDS.filter((f) => f.section === section.id)
+  const legacyRows = LEGACY.filter((f) => f.section === section.id)
+  const idx = entityKind ? entityIdx[entityKind.kind] : 0
 
-  const renderField = (f: FieldDef, path: string) => {
+  const renderField = (f: { path: string; kind: string; label: string; listId: string | null; options?: string[] | null; localOptions?: string[] | null; row?: number; v1Row?: number; entityCols?: string[] | null; st02FactorId?: string | null }, path: string, legacy = false) => {
     const value = getPath(c, path) as string | number | undefined
     const set = (v: unknown) => setField(path, v)
     let label = f.label || path.split('.').pop() || ''
-    if (f.row >= 6 && f.row <= 20) label = labelSet.labels[f.row - 6] || label
-    // Taraflar: tarih alanları takvimden seçilir; taraf alanlarına "+" ile birden fazla kişi eklenebilir
-    if (f.row >= 6 && f.row <= 17) {
-      const source0 = `Grş 1!D${f.row}`
-      if (/TARİH/i.test(label)) return <Field label={label} source={source0}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
+    const slot = /^taraflar\.slot(\d+)$/.exec(path)
+    if (slot) label = labelSet.labels[+slot[1] - 1] || label
+    const col = f.kind === 'scalar' || f.kind === 'derived' || f.kind === 'mirror' ? 'D' : ENTITY_COL(f, Number(/\[(\d+)\]/.exec(path)?.[1] ?? 0))
+    const source = legacy ? `v1 Grş 1!${col}${f.v1Row}` : `Grş 1!${col}${f.row}`
+    // Taraflar: tarih alanları takvimden; taraf alanlarına "+" ile birden fazla kişi
+    if (slot) {
+      if (/TARİH/i.test(label)) return <Field label={label} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
       if (TARAF_RE.test(label)) {
         const ekPath = `${path}_ek`
         const ekler = (getPath(c, ekPath) as string[] | undefined) ?? []
         const setEk = (arr: string[]) => setField(ekPath, arr)
         return (
-          <Field label={<span className="inline-flex items-center gap-1.5">{label}<button type="button" className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-camgobegi text-[11px] font-bold leading-none text-white hover:bg-lacivert" title={`Birden fazla ${label.toLocaleLowerCase('tr-TR')} ekle`} onClick={() => setEk([...ekler, ''])}>+</button></span>} source={source0}>
+          <Field label={<span className="inline-flex items-center gap-1.5">{label}<button type="button" className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-camgobegi text-[11px] font-bold leading-none text-white hover:bg-lacivert" title={`Birden fazla ${label.toLocaleLowerCase('tr-TR')} ekle`} onClick={() => setEk([...ekler, ''])}>+</button></span>} source={source}>
             <TextInput value={value ?? ''} onChange={set} placeholder={`1. ${label.toLocaleLowerCase('tr-TR')}`} />
             {ekler.map((v, i) => (
               <div key={i} className="mt-1.5 flex gap-1">
@@ -77,44 +94,67 @@ export function VeriPage() {
         )
       }
     }
-    const col = f.kind === 'scalar' || f.kind === 'derived' ? 'D' : ['D', 'E', 'F'][Number(/\[(\d+)\]/.exec(path)?.[1] ?? 0)] ?? 'D'
-    const source = `Grş 1!${col}${f.row}`
     if (f.kind === 'derived') return <Field label={label} source={source}><div className="input bg-krem">{weekdayTR(c.kazaYeri.tarih) || '—'}</div></Field>
-    if (f.path === 'dosya.il') return <Field label={label} source={source}><Select options={ILLER} value={c.dosya.il ?? ''} onChange={(v) => setField('dosya.il', v)} /></Field>
-    if (f.path === 'dosya.ilce') return <Field label={label} source={source}><Select options={getIlceler(c.dosya.il)} value={c.dosya.ilce ?? ''} onChange={(v) => setField('dosya.ilce', v)} /></Field>
-    if (f.path === 'kazaYeri.tarih') return <Field label={label} source={source} hint={formatDateTR(c.kazaYeri.tarih)}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
-    if (f.path === 'kazaYeri.saat') return <Field label={label} source={source}><TextInput type="time" value={String(value ?? '').slice(0, 5)} onChange={set} /></Field>
-    if (/dogumTarihi|Bitis$/i.test(f.path)) return <Field label={label} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
-    const options = f.listId ? listItems(f.listId) : f.localOptions ?? []
-    if (f.listId === 'tanim-d23-d32') return <Field label={label} source={source}><Segmented options={INCELEME} value={String(value ?? '')} onChange={set} size="xs" /></Field>
-    if (options.length > 0) return <Field label={label} source={`${source}${f.listId ? ' ← ' + f.listId : ''}`}><ComboInput options={options} value={value ?? ''} onChange={set} /></Field>
-    return <Field label={label} source={source}><TextInput value={value ?? ''} onChange={set} type={/modelYili|motorGucu|hiz$|frenUzunlugu|azamiHiz/i.test(f.path) ? 'number' : 'text'} /></Field>
+    if (f.kind === 'mirror') return <Field label={label} source={source} hint="1.3 Saat/Dakika alanından gelir (Excel'de aynı değer iki satırda)."><div className="input bg-krem">{formatTimeTR(c.kazaYeri.saat) || '—'}</div></Field>
+    if (path === 'dosya.il') return <Field label={label} source={source}><Select options={ILLER} value={c.dosya.il ?? ''} onChange={(v) => setField('dosya.il', v)} /></Field>
+    if (path === 'dosya.ilce') return <Field label={label} source={source}><Select options={getIlceler(c.dosya.il)} value={c.dosya.ilce ?? ''} onChange={(v) => setField('dosya.ilce', v)} /></Field>
+    if (path === 'bilirkisi.ad') return <Field label={label} source={source} hint="Excel: =Giriş!M7 (personel adı). Boş bırakılırsa personel adı kullanılır."><ComboInput options={listItems('personel')} value={value ?? ''} onChange={set} placeholder={c.dosya.personel ?? ''} /></Field>
+    if (path === 'kazaYeri.tarih') return <Field label={label} source={source} hint={formatDateTR(c.kazaYeri.tarih)}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
+    if (path === 'kazaYeri.saat' || /^istatistik\.saatler\./.test(path)) return <Field label={label} source={source}><TextInput type="time" value={String(value ?? '').slice(0, 5)} onChange={set} /></Field>
+    if (/dogumTarihi|Bitis$|fenniMuayene/i.test(path)) return <Field label={label} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
+    const options = f.listId ? (settings.listOverrides[f.listId] ?? listItems(f.listId)) : (f.options ?? f.localOptions ?? [])
+    const st02 = f.st02FactorId ? FACTOR_BY_ID.get(f.st02FactorId) : undefined
+    const hint = st02 ? <span>ST-02 kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{st02.title}</a></span> : undefined
+    if (f.listId === 'inceleme-durumu' || f.listId === 'tanim-d23-d32' || f.listId === 'tanim-d23-d30') return <Field label={label} source={source} hint={hint}><Segmented options={INCELEME} value={String(value ?? '')} onChange={set} size="xs" /></Field>
+    if (options.length > 0) return <Field label={label} source={`${source}${f.listId ? ' ← ' + f.listId : st02 ? ' ← Tanım bloğu' : ''}`} hint={hint}><ComboInput options={options} value={value ?? ''} onChange={set} /></Field>
+    return <Field label={label} source={source} hint={hint}><TextInput value={value ?? ''} onChange={set} type={/modelYili|motorGucu|hiz$|frenUzunlugu|azamiHiz|daireNo|yolcuAdedi|belgeNo|boy$|kilo$/i.test(path) ? 'number' : 'text'} /></Field>
   }
+
+  const withIdx = (path: string) => (entityKind ? path.replace('[]', `[${idx}]`) : path)
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="Grş 1" title="Ana Veri Girişi" subtitle="Her alanın etiketi Tanım kütüphanesinden gelir; taraf etiketleri dosya türüne göre değişir. Varlık (araç/sürücü/yaya/yolcu) sayısı dinamiktir." next={{ to: '/rapor/aciklamalar', label: '1. Açıklamalar' }} />
-      <Tabs tabs={SECTIONS.map((s) => ({ id: s.id, label: s.title, count: ENTITY_KINDS.find((k) => k.kind === s.id) ? c[s.id as EntityKind].length : undefined }))} value={tab} onChange={setTab} />
+      <PageHeader sheet="Grş 1" title="Ana Veri Girişi" subtitle="Etiketler Excel'in 'Bil List' sayfasındaki numaralı şablondan (1.x yer-zaman, 2–3.x gün/hava/yol, 4.x sürücü, 5.x araç, 6.x yaya, 7.x yolcu). Taraf etiketleri dosya türüne göre değişir; varlık sayısı dinamiktir." next={{ to: '/rapor/aciklamalar', label: '1. Açıklamalar' }}
+        actions={<Toggle checked={showLegacy} onChange={(v) => update({ showLegacy: v })} label={<span className="text-xs" title="Yeni Excel'de bulunmayan v1 alanları (plaka, model yılı, oluş şekli…) ve v1 kartları">v1 alanları</span>} />} />
+      <Tabs tabs={SECTIONS.map((s) => ({ id: s.id, label: s.title, count: SECTION_KIND[s.id] ? c[SECTION_KIND[s.id]!].length : undefined }))} value={tab} onChange={setTab} />
       <div className="kart mt-4 p-5">
-        {tab === 'taraflar' && <div className="mb-4 flex items-center gap-2 text-xs text-gri">Etiket seti: <Badge tone="altin">{labelSet.title}</Badge> <span>(Giriş sayfasındaki dosya türünden)</span></div>}
+        {tab === 'taraflar' && <div className="mb-4 flex items-center gap-2 text-xs text-gri">Etiket seti: <Badge tone="altin">{labelSet.title}</Badge> <span>(Giriş sayfasındaki dosya türü · Excel: Grş 1!B1)</span></div>}
+        {section.excelHeader && tab !== 'taraflar' && <div className="mb-3 text-xs text-gri">Excel bölüm başlığı: <b>{section.excelHeader}</b></div>}
         {entityKind && (
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className="etiket">{entityKind.title}</span>
             <div className="seg">
-              {c[entityKind.kind].map((_, i) => <button key={i} aria-pressed={entityIdx[entityKind.kind] === i} onClick={() => setEntityIdx((p) => ({ ...p, [entityKind.kind]: i }))}>{i + 1}. {entityKind.singular}</button>)}
+              {c[entityKind.kind].map((_, i) => <button key={i} aria-pressed={idx === i} onClick={() => setEntityIdx((p) => ({ ...p, [entityKind.kind]: i }))}>{i + 1}. {entityKind.singular}</button>)}
             </div>
             <button className="btn-outline !py-1 text-xs" disabled={c[entityKind.kind].length >= limit} onClick={() => { addEntity(entityKind.kind); setEntityIdx((p) => ({ ...p, [entityKind.kind]: c[entityKind.kind].length })) }}>+ Ekle</button>
-            {c[entityKind.kind].length > 0 && <button className="btn-ghost !py-1 text-xs text-red-700" onClick={() => { removeEntity(entityKind.kind, entityIdx[entityKind.kind]); setEntityIdx((p) => ({ ...p, [entityKind.kind]: 0 })) }}>Sil</button>}
-            <span className="text-[11px] text-gri">üst sınır {limit} (Ayarlar)</span>
+            {c[entityKind.kind].length > 0 && <button className="btn-ghost !py-1 text-xs text-red-700" onClick={() => { removeEntity(entityKind.kind, idx); setEntityIdx((p) => ({ ...p, [entityKind.kind]: 0 })) }}>Sil</button>}
+            <span className="text-[11px] text-gri">üst sınır {limit} (Ayarlar) · Excel sütunları {rows[0]?.entityCols?.join(' / ') ?? 'D / E / F'}</span>
           </div>
         )}
         {entityKind && c[entityKind.kind].length === 0 ? <p className="text-sm text-gri">Henüz {entityKind.singular.toLocaleLowerCase('tr-TR')} yok. "+ Ekle" ile başlayın.</p> : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {rows.map((f) => {
-              const path = entityKind ? f.path.replace('[]', `[${entityIdx[entityKind.kind]}]`) : f.path
-              return <div key={f.row} id={`alan-${f.row}`}>{renderField(f, path)}</div>
-            })}
-          </div>
+          <>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {rows.filter((f) => f.kind !== 'header' && f.path).map((f) => <div key={f.row} id={`alan-${f.path}`}>{renderField(f, withIdx(f.path))}</div>)}
+            </div>
+            {tab === 'yer-zaman' && (
+              <div className="mt-5">
+                <div className="etiket mb-2">Yer bilgisi — Tanım!K52:K54 ek alanları</div>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {legacyRows.map((f) => <div key={f.path} id={`alan-${f.path}`}>{renderField({ ...f, label: YER_ZAMAN_EK[`K${52 + ['kazaYeri.yerlesim', 'kazaYeri.azamiHiz', 'kazaYeri.azamiHizOnerisi'].indexOf(f.path)}`] || f.label }, f.path, true)}</div>)}
+                </div>
+              </div>
+            )}
+            {tab !== 'yer-zaman' && legacyRows.length > 0 && (
+              showLegacy ? (
+                <div className="mt-5 rounded-lg border border-dashed border-krem-200 p-3">
+                  <div className="mb-2 flex items-center gap-2 text-xs text-gri"><Badge tone="gri">v1 alanları</Badge> Yeni Excel'in Grş 1 sayfasında bulunmayan {legacyRows.length} alan; v1 kartları ve modüller bu değerleri okur.</div>
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {legacyRows.map((f) => <div key={f.path} id={`alan-${f.path}`}>{renderField(f, withIdx(f.path), true)}</div>)}
+                  </div>
+                </div>
+              ) : <p className="mt-4 text-[11px] text-gri">{legacyRows.length} v1 alanı gizli (sağ üstteki "v1 alanları" anahtarı).</p>
+            )}
+          </>
         )}
       </div>
     </div>

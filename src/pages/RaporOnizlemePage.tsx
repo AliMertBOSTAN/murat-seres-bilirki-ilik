@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { useAllResults, useSummary, keyOf } from '@/engine/selectors'
-import { GROUP_TITLES, PARTY_LABELS, CONTENT_VERSION } from '@/content'
+import { GROUP_TITLES, PARTY_LABELS, CONTENT_VERSION, GROUP_META, INPUT_FIELDS } from '@/content'
+import { cardRoute } from '@/engine/routes'
 import { ReportHeader, ReportFooter } from '@/components/ReportHeader'
 import { PageHeader, Toggle, Tabs, Badge } from '@/ui/primitives'
 import { StatusChip } from '@/ui/StatusChip'
@@ -16,16 +17,16 @@ import type { ModuleDefinition } from '@/modules/types'
 import { exportDocx, bolumDahil } from '@/lib/docx'
 import type { EvaluatedCard } from '@/engine/selectors'
 
-const ORDER = ['yol-cevre', 'arac', 'surucu', 'yolcu', 'yaya', 'dorse', 'iz', 'olu-yarali', 'kaza-nedeni']
+/** Rapor bölüm sırası = Excel sayfa sırası ('3.' ST-02 → v1 3 → 4 → ST-02 araç → 5 → 6 → 9Y → taslak gruplar). */
+const ORDER = ['yol-elemanlari', 'yol-cevre', 'arac', 'arac-st02', 'surucu', 'yolcu', 'yaya', ...GROUP_META.map((g) => g.group).filter((g) => !['yer-zaman', 'yol-elemanlari', 'yol-cevre', 'arac', 'arac-st02', 'surucu', 'yolcu', 'yaya'].includes(g))]
 const LOGO: Record<string, string> = {}
-/** Etken grubu → analiz sayfası rotası (varlıklı gruplarda `/n` eklenir). */
-const GROUP_ROUTE: Record<string, string> = { 'yol-cevre': '/analiz/yol-cevre', arac: '/analiz/arac', surucu: '/analiz/surucu', yolcu: '/analiz/yolcu', yaya: '/analiz/yaya' }
+const YER_ZAMAN_LABEL: Record<string, string> = Object.fromEntries((INPUT_FIELDS.grs1 as { path: string; label: string; section: string }[]).filter((f) => f.section === 'yer-zaman').map((f) => [f.path, f.label]))
 /** Sabit rapor bölümleri (etken grupları ve modül bölümleri dinamik eklenir). */
 const SABIT_BOLUMLER: { id: string; label: string }[] = [
   { id: 'kapak', label: 'Kapak' }, { id: 'taraflar', label: 'Taraflar ve Görevlendirme' }, { id: 'aciklamalar', label: '1. Açıklamalar' }, { id: 'yer-zaman', label: '2. Kazanın Yeri ve Zamanı' },
 ]
 const modulBolumId = (m: ModuleDefinition) => `modul-${m.manifest.id}`
-const kartRotasi = (k: EvaluatedCard) => `${GROUP_ROUTE[k.def.group] ?? `/analiz/grup/${k.def.group}`}${k.def.perEntity ? `/${(k.entityIndex ?? 0) + 1}` : ''}#kart-${k.def.id}-${k.entityIndex ?? 0}`
+const kartRotasi = (k: EvaluatedCard) => cardRoute(k.def.group, k.def.id, k.entityIndex)
 const bos = (v: unknown) => v === null || v === undefined || String(v).trim() === ''
 
 interface Eksik { id: string; level: 'hata' | 'uyari'; label: string; to: string }
@@ -82,7 +83,7 @@ export function RaporOnizlemePage() {
   // 2. Yer zaman
   if (dahil('yer-zaman')) pages.push({ title: '2. Kazanın Yeri ve Zamanı', body: (
     <table className="w-full text-[12px]"><tbody>
-      {[['1.2. TARİH', formatDateTR(c.kazaYeri.tarih)], ['1.3. HAFTANIN GÜNÜ', weekdayTR(c.kazaYeri.tarih)], ['1.4. SAAT/DAKİKA', formatTimeTR(c.kazaYeri.saat)], ['1.5. İL', c.dosya.il], ['1.6. İLÇE', c.dosya.ilce], ['1.7. MAH/KÖY', c.dosya.mahalle], ['1.8. ADRESİ', c.kazaYeri.adres]].map(([l, v]) => <tr key={String(l)}><td className="w-56 border border-black px-2 py-0.5 font-bold">{l}</td><td className="border border-black px-2 py-0.5">{String(v ?? '')}</td></tr>)}
+      {([['kazaYeri.tarih', formatDateTR(c.kazaYeri.tarih)], ['kazaYeri.haftaninGunu', weekdayTR(c.kazaYeri.tarih)], ['kazaYeri.saat', formatTimeTR(c.kazaYeri.saat)], ['dosya.il', c.dosya.il], ['dosya.ilce', c.dosya.ilce], ['kazaYeri.mahalle', c.dosya.mahalle || c.kazaYeri.mahalle], ['kazaYeri.adres', c.kazaYeri.adres], ['kazaYeri.daireNo', c.kazaYeri.daireNo], ['kazaYeri.istikametinden', c.kazaYeri.istikametinden], ['kazaYeri.istikametine', c.kazaYeri.istikametine], ['kazaYeri.onunde', c.kazaYeri.onunde]] as [string, unknown][]).filter(([p, v], i) => i < 7 || !bos(v)).map(([p, v]) => <tr key={p}><td className="w-56 border border-black px-2 py-0.5 font-bold">{YER_ZAMAN_LABEL[p] ?? p}</td><td className="border border-black px-2 py-0.5">{String(v ?? '')}</td></tr>)}
     </tbody></table>) })
   // Kart grupları (grup sırası ORDER; modül bölümleri ilgili grubun ardına gelir)
   const raporKartlari: EvaluatedCard[] = []
@@ -130,7 +131,7 @@ export function RaporOnizlemePage() {
 
   return (
     <div>
-      <PageHeader title="Rapor Önizleme — A4 Belge Modu" subtitle={`${pages.length} sayfa. Excel sayfa sırası: Kapak → Taraflar → 1. → 2. → 3 → 4 → 5 → 6 → 9Y → modüller → Sonuç.`}
+      <PageHeader title="Rapor Önizleme — A4 Belge Modu" subtitle={`${pages.length} sayfa. Excel sayfa sırası: Kapak → Taraflar → 1. → 2. → 3. (ST-02) → 4 → 5 → 6 → 9Y → modüller → Sonuç.`}
         actions={<><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" onClick={() => void exportDocx(c, pages.map((p) => p.title), summary, all, settings, { bolumler, haricKartlar: haric })}>DOCX</button><button className="btn-primary" onClick={() => window.print()}>PDF / Yazdır</button></>} />
       <div className="no-print -mt-3 mb-4 flex flex-wrap items-center gap-2">
         {eksikler.length ? <Badge tone={hataSayisi ? 'kirmizi' : 'altin'} title={`${hataSayisi} zorunlu, ${eksikler.length - hataSayisi} öneri`}>{eksikler.length} eksik alan</Badge> : <Badge tone="yesil">Tüm alanlar dolu</Badge>}
@@ -250,6 +251,35 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
   return out
 }
 
+/** ST-02 kartının rapor bloğu ('3.' sayfası düzeni: 1. Tanım … 8. Tedbir, Mütalaa, Sorumlu). */
+function St02Blok({ k, kisa, showProv, vurgula }: { k: EvaluatedCard; kisa: boolean; showProv: boolean; vurgula: boolean }) {
+  const r = k.result, d = k.def, e = k.entry, s = r.st02!
+  const dereceBos = !s.derece
+  const mutealaBos = (r.durum === 'ETKEN' || r.durum === 'İNCELENMELİ') && !e?.muteala
+  const eksikSinif = 'bg-amber-100 text-amber-900 print:bg-transparent print:text-inherit'
+  const Row = ({ l, v, span = true, cls }: { l: string; v: React.ReactNode; span?: boolean; cls?: string }) => <tr><td className="w-44 border-t border-black px-2 py-0.5 font-bold">{l}</td><td colSpan={span ? 3 : 1} className={cn('border-t border-black px-2 py-0.5 text-justify', cls)}>{v}</td></tr>
+  return (
+    <div className="mb-3 break-inside-avoid border border-black">
+      <div className="flex items-center justify-between bg-gray-100 px-2 py-0.5"><b>{d.title}</b><span className="flex items-center gap-2">{r.ekDosyaBayragi && <span className="text-[10px]">📎 {r.ekDosyaBayragi}</span>}<StatusChip value={r.durum} defined={r.durumDefined} size="sm" /></span></div>
+      <table className="w-full"><tbody>
+        {!kisa && <Row l="1. Tanım" v={r.aciklama} />}
+        {!kisa && r.nedensellik && <Row l="3. Nedensellik tanımı" v={r.nedensellik} />}
+        <tr><td className="w-44 border-t border-black px-2 py-0.5 font-bold">5. Durum sınıflandırması</td><td className="border-t border-black px-2 py-0.5">{r.valueText || '—'}</td><td className="w-40 border-t border-l border-black px-2 py-0.5 font-bold">4. Nedensellik derecesi</td><td className={cn('border-t border-black px-2 py-0.5', vurgula && dereceBos && eksikSinif)}>{vurgula && dereceBos ? '— seçilmedi —' : s.derece}</td></tr>
+        {!kisa && s.sinifAciklama && <Row l="Sınıf açıklaması" v={s.sinifAciklama} />}
+        {!kisa && (s.teknikTanim || s.uygulama) && <Row l="Teknik tanım / uygulama" v={[s.teknikTanim, s.uygulama].filter(Boolean).join(' · ')} />}
+        <tr><td className="border-t border-black px-2 py-0.5 font-bold">Durum</td><td className="border-t border-black px-2 py-0.5">{r.durumDefined ? r.durum : '⚠ Kural tanımsız'}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">6. Somut tespit</td><td className="border-t border-black px-2 py-0.5">{[s.somutKod, s.somutTespit].filter(Boolean).join(' — ')}</td></tr>
+        {!kisa && <>
+          <tr><td className="border-t border-black px-2 py-0.5 font-bold">7. İnceleme durumu</td><td className="border-t border-black px-2 py-0.5">{[s.incelemeKod, s.incelemeDurumu].filter(Boolean).join(' — ')}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">8. Tedbir alma durumu</td><td className="border-t border-black px-2 py-0.5">{[s.tedbirKod, s.tedbir].filter(Boolean).join(' — ')}</td></tr>
+          {e?.muteala && <Row l="Mütalaa" v={<span className="whitespace-pre-wrap">{e.muteala}</span>} />}
+          {vurgula && mutealaBos && <Row l="Mütalaa" v="— doldurulmadı —" cls={eksikSinif} />}
+          <tr><td className="border-t border-black px-2 py-0.5 font-bold">Sorumlu Tespiti</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Hâkim / Savcı Tespit</td><td className="border-t border-black px-2 py-0.5">{e?.hakimSavciTespit}</td></tr>
+        </>}
+        {showProv && <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[9px] text-gray-600">{r.provenance.map((p) => `${p.step}: ${p.detail}${p.source ? ` [${p.source}]` : ''}`).join(' · ')}</td></tr>}
+      </tbody></table>
+    </div>
+  )
+}
+
 function BolumKutusu({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: React.ReactNode }) {
   return <label className="flex items-start gap-2 rounded px-1 py-0.5 hover:bg-krem"><input type="checkbox" className="mt-1" checked={checked} onChange={(e) => onChange(e.target.checked)} /><span className={cn(!checked && 'text-gri line-through')}>{label}</span></label>
 }
@@ -276,6 +306,7 @@ function GrupSecimi({ g, cards, dahil, onGrup, kartDahil, onKart }: { g: string;
 
 function KartBlok({ k, kisa, showProv, vurgula }: { k: EvaluatedCard; kisa: boolean; showProv: boolean; vurgula: boolean }) {
   const r = k.result, d = k.def, e = k.entry
+  if (r.st02) return <St02Blok k={k} kisa={kisa} showProv={showProv} vurgula={vurgula} />
   // Eksik alan vurgusu: ekranda sarı arka plan, yazdırmada arka plan kalkar ama metin kalır
   const incelemeBos = !r.incelemeDurumu
   const mutealaBos = (r.durum === 'ETKEN' || r.durum === 'İNCELENMELİ') && !e?.muteala

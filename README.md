@@ -1,6 +1,8 @@
 # SERESLER BİLİRKİŞİLİK — Web Uygulaması
 
-Trafik kazası bilirkişiliği için Excel'de kurulmuş **SERESLER BİLİRKİŞİLİK** sisteminin (`EĞİTİM 001.xlsx` + `2.2 Gunes_Etkenligi_Model.xlsx`) Netlify'da çalışan modüler web uygulaması.
+Trafik kazası bilirkişiliği için Excel'de kurulmuş **SERESLER BİLİRKİŞİLİK** sisteminin (`EĞİTİM 001.xlsx` v2 + v1 arşivi `docs/excel-arsiv/EGITIM_001_v1.xlsx` + `2.2 Gunes_Etkenligi_Model.xlsx`) Netlify'da çalışan modüler web uygulaması.
+
+> **25 Ekim 2026 — Excel v2:** `Bil List` numaralı giriş şablonu, Tanım'da 40 satırlık **ST-02 etken blokları** (84 blok) ve `'3.'` sayfasında yeni kart düzeni. Yeni Excel'de kırık/silinmiş kısımlar (4/5/6/9Y kart formülleri, referans tablolar, delil kodları, hukuki metinler) v1 arşivinden taşınır. Ayrıntı: `docs/excel-v2-degisiklikler.md`, test listesi: `docs/test-rehberi-v2.md`.
 
 - Çalışma mantığı Excel ile bire bir; **altın testler** Excel'in kayıtlı hesap değerlerine kilitler (`tests/golden`).
 - Sayfa yapısı ve numaralandırma korunur; sol navigasyonda her öğenin Excel sayfa adı yazar.
@@ -14,7 +16,7 @@ Trafik kazası bilirkişiliği için Excel'de kurulmuş **SERESLER BİLİRKİŞ�
 npm install
 npm run dev            # http://localhost:5173
 npm run build && npm run preview   # üretim derlemesi, http://localhost:4173
-npm test               # Vitest: altın + birim testler (128)
+npm test               # Vitest: altın (v1 128 + ST-02/v2 19) ve birim testler
 npx playwright test    # uçtan uca duman testi (Chrome gerektirir)
 netlify dev            # Functions + Blobs ile birlikte (Netlify CLI)
 ```
@@ -25,25 +27,26 @@ Demo yönetici parolası: Functions çalışmıyorsa (yerel statik önizleme) `s
 
 ```bash
 python3 -m pip install openpyxl
-npm run extract        # scripts/extract/extract_workbook.py → scripts/extract/out/{core,gunes}
-npm run build:content  # scripts/extract/build_content.py → content/, data/reference/, tests/golden/expected.json, docs/excel-analysis.md
+npm run extract        # extract_workbook.py → scripts/extract/out/{core (v2), core-v1 (arşiv), gunes}
+npm run build:content  # build_content.py + build_v2.py → content/, data/reference/, tests/golden/expected*.json, docs/excel-analysis.md, docs/excel-v2-degisiklikler.auto.md
 ```
 
-Betikler metinleri elle kopyalamaz; her alan Excel hücre referansıyla taşınır. Yeni bir Excel geldiğinde aynı yöntem uygulanır.
+Betikler metinleri elle kopyalamaz; her alan Excel hücre referansıyla taşınır. İki Excel birlikte okunur: v2'den ST-02 kartları, Bil List giriş alanları, listeler, örnek dosya; v1 arşivinden sayfa 3/4/5/6/9Y kartları, eski kütüphane, hukuki metinler, delil kodları, sabitler ve (v2'de bozuk olduğu için) referans tablolar. ST-02 blok çözümleyici: `scripts/extract/lib/st02.py`; Grş 1 v2 alan haritası: `scripts/extract/lib/paths_v2.py`.
 
 ## Dizinler
 
 | Dizin | İçerik |
 |---|---|
 | `scripts/extract/` | Çıkarım (openpyxl + ham XML: x14 veri doğrulama/koşullu biçim, köprü, çizim, dış bağlantı) ve içerik derleme betikleri, formül ayrıştırıcı |
-| `content/core/` | Etken kütüphanesi (178 etken: 105 canlı kart + 73 taslak), listeler (130), kural profilleri, delil kodları, hukuki metinler, rapor meta, sabitler, örnek dosya, Excel hücre haritası |
+| `content/core/` | Etken kütüphanesi: ST-02 (84 blok: 44 yol elemanı + 40 araç) ve v1 (178 etken: 105 canlı + 73 taslak; yol-cevre grubu legacy), listeler (261), kural profilleri (+`st02`), delil kodları, hukuki metinler, rapor meta, sabitler, örnek dosyalar (v2/v1), giriş alanları (v2/v1), Excel hücre haritaları (v1/v2) |
+| `docs/excel-arsiv/` | Önceki Excel sürümü (v1, 10.10.2026) — `npm run extract` ikinci kaynak olarak okur |
 | `content/modules/` | Modül içerikleri (güneş) |
 | `data/reference/` | İl/ilçe (995), mahalle (33.523, il başına parça), il istatistikleri, ilçe nüfusu, KGM trafik sayımı (4.097 kesim) |
-| `src/engine/` | Excel uyumluluk yardımcıları, kart motoru, durum kuralları, istatistik, seçiciler, bağımlılık grafiği, kontroller |
+| `src/engine/` | Excel uyumluluk yardımcıları, kart motoru (v1 `factor.ts` + ST-02 `st02.ts`), durum kuralları, istatistik, seçiciler, rotalar, bağımlılık grafiği, kontroller |
 | `src/modules/` | Modül sözleşmesi, kayıt defteri, Güneş ve Kaçınma modülleri, iskelet modüller |
 | `src/pages/`, `src/components/` | Rotalar ve Etken Kartı / provenance bileşenleri |
 | `netlify/functions/` | `auth-login`, `auth-admin`, `settings-get`, `settings-put`, `module-pack-upload` (Netlify Blobs) |
-| `docs/` | `excel-analysis.md`, `tutarsizlik-raporu.md` (31 madde), `acik-sorular.md` (23 soru), `adr/ADR-001..006`, `screens/` |
+| `docs/` | `excel-analysis.md`, `excel-v2-degisiklikler.md` (+`.auto.md`), `test-rehberi-v2.md`, `tutarsizlik-raporu.md` (41 madde), `acik-sorular.md` (28 soru), `adr/ADR-001..006`, `screens/`, `excel-arsiv/` |
 
 ## Netlify dağıtımı
 

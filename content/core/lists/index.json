@@ -1,5 +1,5 @@
 {
- "version": "1.0.0",
+ "version": "2.0.0",
  "lists": {
   "tanim-ad3-ad92": {
    "id": "tanim-ad3-ad92",
@@ -28,7 +28,8 @@
      "sheet": "Giriş",
      "cells": "M9:R9"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-g4-g85": {
    "id": "tanim-g4-g85",
@@ -125,7 +126,8 @@
      "sheet": "Grş 1",
      "cells": "D140:G140"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-e86-e108": {
    "id": "tanim-e86-e108",
@@ -140,7 +142,8 @@
      "sheet": "Giriş",
      "cells": "M7:R7"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-f62-f162": {
    "id": "tanim-f62-f162",
@@ -253,7 +256,8 @@
      "sheet": "Giriş",
      "cells": "M11"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-e2-e7": {
    "id": "tanim-e2-e7",
@@ -268,10 +272,11 @@
    ],
    "usedBy": [
     {
-     "sheet": "Giriş",
-     "cells": "J4:R5"
+     "sheet": "Grş 1",
+     "cells": "D21:G21"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "tanim-d60-d76": {
    "id": "tanim-d60-d76",
@@ -299,7 +304,8 @@
      "sheet": "Giriş",
      "cells": "M13:R13"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-b46-b61": {
    "id": "tanim-b46-b61",
@@ -325,7 +331,8 @@
      "sheet": "Giriş",
      "cells": "N11:R11"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-af3-af150": {
    "id": "tanim-af3-af150",
@@ -336,7 +343,8 @@
      "sheet": "Giriş",
      "cells": "M10:R10"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-e86-e113": {
    "id": "tanim-e86-e113",
@@ -351,7 +359,8 @@
      "sheet": "Giriş",
      "cells": "J2:R3"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "bilgi-hesap-b90-b97": {
    "id": "bilgi-hesap-b90-b97",
@@ -368,9 +377,10 @@
    "usedBy": [
     {
      "sheet": "Grş 1",
-     "cells": "E28:H28"
+     "cells": "H28:K28"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "tanim-d23-d32": {
    "id": "tanim-d23-d32",
@@ -387,30 +397,11 @@
    ],
    "usedBy": [
     {
-     "sheet": "Grş 1",
-     "cells": "D123 D114 D92:D96 D85:D88 D75:D83 D107:F107"
-    },
-    {
      "sheet": "3",
      "cells": "E31 E207 E94 E104 E21 E118 E155 E145 E187 E135 E166 E177 E265 E74 E84 E283 E11 E197 E53 E217 E227 E274 E237 E246 E255 E292 E41 E63"
-    },
-    {
-     "sheet": "4",
-     "cells": "E423 E13 E23 E33 E43 E53 E63 E73 E83 E93 E103 E113 E123 E133 E143 E153 E163 E173 E183 E193 E203 E213 E223 E233 E243 E253 E263 E273 E283 E293 E303 E313 E323 E333 E343 E353 E363 E383 E393 E373 E403 E413 E433 AE423 AE13 AE23 AE33 AE43 AE53 AE63 AE73 AE83 AE93 AE103 AE113 AE123 AE133 AE143 AE153 AE163 AE173 AE183 AE193 AE203 AE213 AE223 AE233 AE243 AE253 AE263 AE273 AE283 AE293 AE303 AE313 AE323 AE333 AE343 AE353 AE363 AE383 AE393 AE373 AE403 AE413 AE433"
-    },
-    {
-     "sheet": "5",
-     "cells": "E36 E46 E56 E16 E26 E66 E76 E85 E95 E105 E115 E125 E135 E145 E155 E165 E175 E185 E195 E205 E215 E225"
-    },
-    {
-     "sheet": "6",
-     "cells": "E15 E25 E35 E45 E55 E65"
-    },
-    {
-     "sheet": "9Y",
-     "cells": "E15 E25 E35 E45 E55 E65"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "bilgi-hesap-b243-b250": {
    "id": "bilgi-hesap-b243-b250",
@@ -429,7 +420,8 @@
      "sheet": "Grş 1",
      "cells": "E113:H113"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "bilgi-hesap-b253-b261": {
    "id": "bilgi-hesap-b253-b261",
@@ -440,7 +432,8 @@
      "sheet": "Grş 1",
      "cells": "E122:H122"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "bilgi-hesap-b264-b276": {
    "id": "bilgi-hesap-b264-b276",
@@ -462,68 +455,47 @@
    "usedBy": [
     {
      "sheet": "Grş 1",
-     "cells": "E131:H131"
+     "cells": "H132:K132"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "tanim-g97-g103": {
    "id": "tanim-g97-g103",
    "source": "Tanım!G97:G103",
    "items": [
-    "Çok İyi",
-    "İyi",
-    "Orta",
-    "Kötü",
-    "Çok Kötü"
+    ".1-5",
+    ".1-6",
+    ".1-7",
+    ".1-8",
+    ".1-9",
+    ".1-10"
    ],
    "usedBy": [
-    {
-     "sheet": "Grş 1",
-     "cells": "J28 J113 J122 J131"
-    },
     {
      "sheet": "3",
      "cells": "S103 S93 S83"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "tanim-d37-d45": {
    "id": "tanim-d37-d45",
    "source": "Tanım!D37:D45",
    "items": [
-    "Kolluk Kuvvetleri tarafından araştırılmasına",
-    "Savcılık Tarafından araştırılmasına",
-    "Bilirkişi Trafından Tarafından inceleme yapılasına",
-    "Uzman Tarafından inceleme yapılasına",
-    "Tarafından inceleme yapılasına",
-    "Aranmadı"
+    "Ankara Adalet Sarayı’nda 37 Ağır Ceza Mahkemesi bulunmakta ve Merkez Bina'da hizmet vermektedir.",
+    "Ankara Adalet Sarayı’nda 88 Asliye Ceza Mahkemesi bulunmakta ve Merkez Bina'da hizmet vermektedir.",
+    "Fikri ve Sınai Haklar Ceza Mahkemesi",
+    "Ankara Adalet Sarayı’nda 10 Sulh Ceza Mahkemesi bulunmakta ve Merkez Bina'da hizmet vermektedir.",
+    "Adalet Sarayı’nda 47 Asliye Hukuk Mahkemesi bulunmakta ve Ankara Adliyesi 1 Nolu Ek Hizmet Binası'nda hizmet vermektedir."
    ],
    "usedBy": [
     {
-     "sheet": "Grş 1",
-     "cells": "E34:G34 I34 D119:G119 I119 D128:G128 I128"
-    },
-    {
      "sheet": "3",
      "cells": "S298 S124 S70 S17 S59 S90 S80 S100 S141 S183 S37 S203 S161 S193 S172 S151 S110 S213 S223 S233 S242 S251 S260 S270 E288 S279 S27 S47"
-    },
-    {
-     "sheet": "4",
-     "cells": "AS299 AS29 AS49 S49 AS69 S69 AS89 S89 AS99 AS109 AS119 AS129 AS139 AS149 AS159 AS169 AS179 AS189 AS199 AS209 AS219 S239 S259 AS259 AS269 S269 AS289 S289 S309 AS309 AS329 S329 AS349 S349 AS359 AS369 S389 AS399 AS409 AS379 AS419 AS429 S29 AS19 S39 AS39 S59 AS59 S79 AS79 S99 S109 S119 S129 S139 S149 S159 S169 S179 S189 S199 S209 S219 S229 AS239 S249 AS229 AS249 S279 AS279 S299 S19 S319 AS319 S339 AS339 S359 S369 S379 AS389 S409 S419 S399 S429 S439 AS439"
-    },
-    {
-     "sheet": "5",
-     "cells": "S141 S32 S121 S52 S221 S22 S111 S161 S201 S231 S151 S62 S191 S72 S42 E81 S181 S91 S171 S101 S131 S211"
-    },
-    {
-     "sheet": "6",
-     "cells": "S21 S31 S41 S61 S51 S71"
-    },
-    {
-     "sheet": "9Y",
-     "cells": "S51 S31 S71 S41 S61 S21"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "tanim-c271-q271": {
    "id": "tanim-c271-q271",
@@ -548,7 +520,8 @@
      "sheet": "Grş 1",
      "cells": "D47"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-c270-l270": {
    "id": "tanim-c270-l270",
@@ -559,7 +532,8 @@
      "sheet": "Grş 1",
      "cells": "D49"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-c344-h344": {
    "id": "tanim-c344-h344",
@@ -577,7 +551,8 @@
      "sheet": "Grş 1",
      "cells": "D139:G139"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-c347-h347": {
    "id": "tanim-c347-h347",
@@ -594,7 +569,8 @@
      "sheet": "Grş 1",
      "cells": "D143:G143"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "bilgi-hesap-d513-x513": {
    "id": "bilgi-hesap-d513-x513",
@@ -625,7 +601,8 @@
      "sheet": "Grş 1",
      "cells": "D104:F104"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-c294-r294": {
    "id": "tanim-c294-r294",
@@ -651,7 +628,8 @@
      "sheet": "Grş 1",
      "cells": "D89"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-c295-h295": {
    "id": "tanim-c295-h295",
@@ -666,7 +644,8 @@
      "sheet": "Grş 1",
      "cells": "D90"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-c296-n296": {
    "id": "tanim-c296-n296",
@@ -689,7 +668,8 @@
      "sheet": "Grş 1",
      "cells": "D91"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-b982-b991": {
    "id": "tanim-b982-b991",
@@ -711,7 +691,8 @@
      "sheet": "Grş 1",
      "cells": "D106:F106"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-b1086-b1096": {
    "id": "tanim-b1086-b1096",
@@ -734,7 +715,8 @@
      "sheet": "Grş 1",
      "cells": "D112:F112"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "bilgi-hesap-b4-b13": {
    "id": "bilgi-hesap-b4-b13",
@@ -751,7 +733,8 @@
      "sheet": "Grş 1",
      "cells": "D42"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-b395-b408": {
    "id": "tanim-b395-b408",
@@ -775,7 +758,8 @@
      "sheet": "Grş 1",
      "cells": "D43"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-b413-b428": {
    "id": "tanim-b413-b428",
@@ -802,7 +786,8 @@
      "sheet": "Grş 1",
      "cells": "D44"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-b432-b435": {
    "id": "tanim-b432-b435",
@@ -817,7 +802,8 @@
      "sheet": "Grş 1",
      "cells": "D45"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-c83-c88": {
    "id": "tanim-c83-c88",
@@ -834,7 +820,8 @@
      "sheet": "Grş 1",
      "cells": "D21"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-c90-c96": {
    "id": "tanim-c90-c96",
@@ -852,7 +839,8 @@
      "sheet": "Grş 1",
      "cells": "D22"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "grs-1-i136-l136": {
    "id": "grs-1-i136-l136",
@@ -863,7 +851,8 @@
      "sheet": "Grş 1",
      "cells": "D137:G137 D158:F158"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "grs-1-i137-m137": {
    "id": "grs-1-i137-m137",
@@ -878,7 +867,8 @@
      "sheet": "Grş 1",
      "cells": "D138:G138 D159:F159"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "grs-1-i141-m141": {
    "id": "grs-1-i141-m141",
@@ -892,7 +882,8 @@
      "sheet": "Grş 1",
      "cells": "D142:G142"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "grs-1-i143-k143": {
    "id": "grs-1-i143-k143",
@@ -903,7 +894,8 @@
      "sheet": "Grş 1",
      "cells": "D144:G144 D163:F163"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "grs-1-i144-p144": {
    "id": "grs-1-i144-p144",
@@ -919,7 +911,8 @@
      "sheet": "Grş 1",
      "cells": "D145:F146"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "grs-1-b967-b976": {
    "id": "grs-1-b967-b976",
@@ -930,81 +923,40 @@
      "sheet": "Grş 1",
      "cells": "D108:F108"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-f62-f111": {
    "id": "tanim-f62-f111",
    "source": "Tanım!F62:F111",
    "items": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33,
-    34,
-    35,
-    36,
-    37,
-    38,
-    39,
-    40,
-    41,
-    42,
-    43,
-    44,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50
+    "İCRA MAHKEMELERİ",
+    "DOSYA NO",
+    "ALACAKLI",
+    "ALACAKLI VEKİLİ",
+    "BORÇLU",
+    "BORÇLU VEKİLİ",
+    "TAKİP KONUSU",
+    "TAKİP TARİHİ",
+    "GÖREVLENDİRME",
+    "TARİHİ",
+    "VERİLEN SÜRE",
+    "KEŞİF TARİHİ",
+    "RAPOR TARİHİ",
+    "Bilirkişi Ad Soyadı",
+    "Uzmanlık Alanı",
+    "Bilirkişi Sicil No",
+    "3. NEDENSELLİK TANIMI",
+    "Gün durumuna ilişkin nedensellik, güneşin konumuna bağlı doğal aydınlık koşullarının oluşmasıyla başlar; gün doğumu, gündüz, gün batımı, alacakaranlık ve gece boyunca doğal aydınlık seviyesinin değişmesiyle devam eder. Olay anındaki doğal aydınlık koşulu, görme, fark etme ve algılama ortamını oluşturur; gün durumunun değişmesiyle mevcut aydınlık koşuluna ilişkin nedensellik sona erer ve yeni gün durumuna ait nedensellik başlar. Böylece gün durumu, zaman içerisinde birbirini izleyen ancak olay anındaki etkisi kendi zaman aralığı içinde belirlenen doğal bir nedensellik sürecidir.",
+    "Nedensellik Bağı: kazanın gerçekleştiği zaman dilimiyle başlar. O saat dilimindeki güneşin konumu, yol ve sürücü koşulları kazanın oluşumuna doğrudan/dolaylı etki edebilir."
    ],
    "usedBy": [
     {
-     "sheet": "1.",
-     "cells": "R3 T3"
-    },
-    {
-     "sheet": "2.",
-     "cells": "R3 T3"
-    },
-    {
      "sheet": "3",
      "cells": "R3 T3"
-    },
-    {
-     "sheet": "4",
-     "cells": "R3 T3 AR3 AT3"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "tanim-f62-f71": {
    "id": "tanim-f62-f71",
@@ -1026,7 +978,8 @@
      "sheet": "2.",
      "cells": "U15"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-g104-g144": {
    "id": "tanim-g104-g144",
@@ -1078,7 +1031,8 @@
      "sheet": "2.",
      "cells": "N15"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-ab2-ab27": {
    "id": "tanim-ab2-ab27",
@@ -1107,7 +1061,8 @@
      "sheet": "2.",
      "cells": "U17 X17"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-f61-f85": {
    "id": "tanim-f61-f85",
@@ -1143,7 +1098,8 @@
      "sheet": "2.",
      "cells": "X15"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-f61-f211": {
    "id": "tanim-f61-f211",
@@ -1305,7 +1261,8 @@
      "sheet": "2.",
      "cells": "L15"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "tanim-ap2-ap53": {
    "id": "tanim-ap2-ap53",
@@ -1368,7 +1325,8 @@
      "sheet": "2.",
      "cells": "J15"
     }
-   ]
+   ],
+   "excel": "v1"
   },
   "bilgi-hesap-b37-b43": {
    "id": "bilgi-hesap-b37-b43",
@@ -1386,7 +1344,8 @@
      "sheet": "3",
      "cells": "E62"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "bilgi-hesap-b32-b36": {
    "id": "bilgi-hesap-b32-b36",
@@ -1402,108 +1361,82 @@
      "sheet": "3",
      "cells": "V39"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "tanim-f62-f99": {
    "id": "tanim-f62-f99",
    "source": "Tanım!F62:F99",
    "items": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33,
-    34,
-    35,
-    36,
-    37,
-    38
+    "İCRA MAHKEMELERİ",
+    "DOSYA NO",
+    "ALACAKLI",
+    "ALACAKLI VEKİLİ",
+    "BORÇLU",
+    "BORÇLU VEKİLİ",
+    "TAKİP KONUSU",
+    "TAKİP TARİHİ",
+    "GÖREVLENDİRME",
+    "TARİHİ",
+    "VERİLEN SÜRE",
+    "KEŞİF TARİHİ",
+    "RAPOR TARİHİ",
+    "Bilirkişi Ad Soyadı",
+    "Uzmanlık Alanı",
+    "Bilirkişi Sicil No",
+    "3. NEDENSELLİK TANIMI",
+    "Gün durumuna ilişkin nedensellik, güneşin konumuna bağlı doğal aydınlık koşullarının oluşmasıyla başlar; gün doğumu, gündüz, gün batımı, alacakaranlık ve gece boyunca doğal aydınlık seviyesinin değişmesiyle devam eder. Olay anındaki doğal aydınlık koşulu, görme, fark etme ve algılama ortamını oluşturur; gün durumunun değişmesiyle mevcut aydınlık koşuluna ilişkin nedensellik sona erer ve yeni gün durumuna ait nedensellik başlar. Böylece gün durumu, zaman içerisinde birbirini izleyen ancak olay anındaki etkisi kendi zaman aralığı içinde belirlenen doğal bir nedensellik sürecidir.",
+    "Nedensellik Bağı: kazanın gerçekleştiği zaman dilimiyle başlar. O saat dilimindeki güneşin konumu, yol ve sürücü koşulları kazanın oluşumuna doğrudan/dolaylı etki edebilir."
    ],
    "usedBy": [
     {
      "sheet": "3",
      "cells": "Y127:Y129"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "tanim-b446-b454": {
    "id": "tanim-b446-b454",
    "source": "Tanım!B446:B454",
-   "items": [
-    "Kuru",
-    "Islak",
-    "Karlı",
-    "Buzlu",
-    "Gizli Buzlanma",
-    "Tozlu",
-    "Sulu",
-    "Yolun en son"
-   ],
+   "items": [],
    "usedBy": [
     {
      "sheet": "3",
      "cells": "E73:G73"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "tanim-e61-e80": {
    "id": "tanim-e61-e80",
    "source": "Tanım!E61:E80",
    "items": [
-    0.01,
-    0.02,
-    0.03,
-    0.04,
-    0.05,
-    0.06,
-    0.07,
-    0.08,
-    0.09,
-    0.1,
-    0.11,
-    0.12,
-    0.13,
-    0.14,
-    0.15,
-    0.16,
-    0.17,
-    0.18,
-    0.19
+    "Araç Ticari",
+    "CUMHURİYET BAŞSAVCILIĞI",
+    "SORUŞTURMA NO",
+    "MÜŞTEKİ/MAĞDUR",
+    "VEKİLİ",
+    "ŞÜPHELİ",
+    "ŞÜPHELİ VEKİLİ",
+    "SORUŞTURMA KONUSU",
+    "SUÇ TARİHİ",
+    "GÖREVLENDİRME",
+    "TARİHİ",
+    "VERİLEN SÜRE",
+    "KEŞİF TARİHİ",
+    "RAPOR TARİHİ",
+    "Bilirkişi Ad Soyadı",
+    "Uzmanlık Alanı",
+    "Bilirkişi Sicil No"
    ],
    "usedBy": [
     {
      "sheet": "3",
      "cells": "J144 H144"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "bilgi-hesap-b189-b199": {
    "id": "bilgi-hesap-b189-b199",
@@ -1524,7 +1457,8 @@
      "sheet": "3",
      "cells": "E176"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "bilgi-hesap-b151-b158": {
    "id": "bilgi-hesap-b151-b158",
@@ -1543,7 +1477,8 @@
      "sheet": "3",
      "cells": "E165"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "bilgi-hesap-b207-b215": {
    "id": "bilgi-hesap-b207-b215",
@@ -1564,23 +1499,20 @@
      "sheet": "3",
      "cells": "E206"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "tanim-b565-b569": {
    "id": "tanim-b565-b569",
    "source": "Tanım!B565:B569",
-   "items": [
-    "Yatay Eğim",
-    "Dikey Eğim",
-    "Yatay-Dikey",
-    "Düz Yol Aranmadı"
-   ],
+   "items": [],
    "usedBy": [
     {
      "sheet": "3",
      "cells": "E154:K154"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "bilgi-hesap-b233-b241": {
    "id": "bilgi-hesap-b233-b241",
@@ -1600,7 +1532,8 @@
      "sheet": "3",
      "cells": "E196"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "bilgi-hesap-b223-b230": {
    "id": "bilgi-hesap-b223-b230",
@@ -1619,7 +1552,8 @@
      "sheet": "3",
      "cells": "E186"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "bilgi-hesap-b48-b56": {
    "id": "bilgi-hesap-b48-b56",
@@ -1640,11 +1574,2629 @@
      "sheet": "3",
      "cells": "E93"
     }
-   ]
+   ],
+   "excel": "v2"
   },
   "tanim-e40-e60": {
    "id": "tanim-e40-e60",
    "source": "Tanım!E40:E60",
+   "items": [
+    "Araç Kazası",
+    "Yaya Kazası"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "E90:O90 E100:O100 E298:O298 E124:O124 E80:O80 E47:O47 E37:O37 E17:O17 E59:O59 E70:O70 E110:O110 E151:O151 E161:O161 E172:O172 E183:O183 E193:O193 E203:O203 E213:O213 E223:O223 E233:O233 E242:O242 E251:O251 E260:O260 E270:O270 P288:Z288 E279:O279 E27:O27 E141:O141"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b458-b465": {
+   "id": "tanim-b458-b465",
+   "source": "Tanım!B458:B465",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "E83:L83"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b494-b501": {
+   "id": "tanim-b494-b501",
+   "source": "Tanım!B494:B501",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "K117:U117"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b522-b529": {
+   "id": "tanim-b522-b529",
+   "source": "Tanım!B522:B529",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "E134:G134"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b638-b644": {
+   "id": "tanim-b638-b644",
+   "source": "Tanım!B638:B644",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "E216:L216"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b652-b660": {
+   "id": "tanim-b652-b660",
+   "source": "Tanım!B652:B660",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "E103"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b652-b663": {
+   "id": "tanim-b652-b663",
+   "source": "Tanım!B652:B663",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "E226:L226"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b504-i504": {
+   "id": "tanim-b504-i504",
+   "source": "Tanım!B504:I504",
+   "items": [
+    "Yolun çevre özelliğinde tek bir sabit nedensellik sayısı yoktur. Olay alanındaki her bağımsız çevre özelliği kendi nedenselliğini oluşturabilir; birden fazla çevre özelliğinin aynı kaza eylem alanında kesişmesi hâlinde ortak nedensellik meydana gelebilir."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "E117:G117 S144:U144 S154:U154 S165:U165 S176:U176 S186:U186 S196:U196 S206:U206 S216:U216 S226:U226 S236:U236 S245:U245 S254:U254 S264:U264 S273:U273 S282:U282 S291:U291"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b388-b390": {
+   "id": "tanim-b388-b390",
+   "source": "Tanım!B388:B390",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "B22:D22"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-aa123-aa258": {
+   "id": "tanim-aa123-aa258",
+   "source": "Tanım!AA123:AA258",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "O159:Z159"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b565-b568": {
+   "id": "tanim-b565-b568",
+   "source": "Tanım!B565:B568",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "E144"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b665-b671": {
+   "id": "tanim-b665-b671",
+   "source": "Tanım!B665:B671",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "H236:L236"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-d666-m666": {
+   "id": "tanim-d666-m666",
+   "source": "Tanım!D666:M666",
+   "items": [
+    "YEL-14",
+    "Şev / yarma / dolgu sınırı"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "H245:L245 H291:L291 H264:L264 H273:L273 H282:L282"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b673-b683": {
+   "id": "tanim-b673-b683",
+   "source": "Tanım!B673:B683",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "E245 E236 E273 E282 E291 E264 E254"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-e20-e29": {
+   "id": "tanim-e20-e29",
+   "source": "Tanım!E20:E29",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "H254:L254"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-c96-c110": {
+   "id": "tanim-c96-c110",
+   "source": "Tanım!C96:C110",
+   "items": [
+    "Gün Ortası",
+    "Gün Arası",
+    "Alacakaranlık",
+    "Şafak Vakti",
+    "Sonuç: Kazanın gerçekleştiği saat ve güneşin konumu, olayın oluşumunda etkili bir faktör olabilir. (Örn. göz kamaşması, düşük görüş, dikkat kaybı vb.)",
+    "Ek dosya hazırla",
+    "Sorumlular: Doğrudan saatten veya güneşten sorumlu kişi yoktur; ancak sürücü ve işveren, riskli saatlerde sürüş planlaması yaparken tedbir almakla yükümlüdür.",
+    "Yönetmeliğe uygun güvenlik önleminin alınması",
+    "Tespit Yöntemi:  Olay tutanakları, kamera kayıtları, tanık ifadeleri, takograf verileri, meteoroloji ve astronomi kayıtları (gün doğumu/batımı saatleri)."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "K79 K16 E16 H16 K26 E26 H26 K46 E46 H46 K36 E36 H36 K69 E69 H69 E79 H79 K58 E58 H58 K89 E89 H89 K99 E99 H99 K109 E109 H109 K123 E123 H123 K150 E150 H150 K160 E160 H160 K171 E171 H171 K182 E182 H182 K192 E192 H192 K202 E202 H202 K212 E212 H212 K222 E222 H222 K232 E232 H232 K241 E241 H241 K250 E250 H250 K259 E259 H259 K269 E269 H269 K278 E278 H278 K297 E297 H297 K140 E140 H140"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b107-b111": {
+   "id": "tanim-b107-b111",
+   "source": "Tanım!B107:B111",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "X79:Z79 X16:Z16 X26:Z26 X46:Z46 X36:Z36 X69:Z69 X58:Z58 X89:Z89 X99:Z99 X109:Z109 X123:Z123 X150:Z150 X160:Z160 X171:Z171 X182:Z182 X192:Z192 X202:Z202 X212:Z212 X222:Z222 X232:Z232 X241:Z241 X250:Z250 X259:Z259 X269:Z269 X278:Z278 X297:Z297 X140:Z140"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-d2000-d2080": {
+   "id": "tanim-d2000-d2080",
+   "source": "Tanım!D2000:D2080",
+   "items": [
+    "2. KAÇ NEDENSELLİĞİ VAR",
+    "Kod",
+    "NED-FM-01",
+    "NED-FM-02",
+    "NED-FM-03",
+    "NED-FM-04",
+    "NED-FM-05",
+    "NED-FM-06",
+    "NED-FM-07",
+    "NED-FM-08",
+    "NED-FM-09",
+    "NED-FM-10",
+    "İnceleme açıklaması:",
+    "Burada üç soru birbirinden ayrılmalıdır: Araç muayeneli miydi? Muayenede hangi teknik durum tespit edilmişti? Kaza tarihinde araç fiilen hangi teknik durumdaydı? Nedensellik üçüncü sorudan hareketle kurulmalıdır.",
+    "2. KAÇ NEDENSELLİĞİ VAR",
+    "Kod",
+    "NED-TSH-01",
+    "NED-TSH-02",
+    "NED-TSH-03",
+    "NED-TSH-04",
+    "NED-TSH-05",
+    "NED-TSH-06",
+    "NED-TSH-07",
+    "NED-TSH-08",
+    "NED-TSH-09",
+    "NED-TSH-10",
+    "NED-TSH-11",
+    "NED-TSH-12",
+    "İnceleme açıklaması:"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "P16 Q150:T150 Q278:T278 Q259:T259 Q297:T297 Q250:T250 Q222:T222 Q269:T269 Q241:T241 Q212:T212 Q202:T202 Q26:T26 Q58:T58 Q36:T36 Q182:T182 Q171:T171 Q160:T160 Q140:T140 Q123:T123 Q109:T109 Q99:T99 Q69:T69 Q89:T89 Q79:T79 Q46:T46 Q192:T192 Q232:T232"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-e2000-e2080": {
+   "id": "tanim-e2000-e2080",
+   "source": "Tanım!E2000:E2080",
+   "items": [
+    "Olası Teknik İlişki / Nedensellik",
+    "Muayenenin geçerlilik durumu",
+    "Muayene süresinin geçmiş olması",
+    "Muayenede tespit edilen kusur",
+    "Kusurun giderilmesi/giderilmemesi",
+    "Muayene sonrası oluşan teknik kusur",
+    "Muayene kaydı–fiilî araç durumu farklılığı",
+    "Muayenede tespit edilebilir teknik kusur",
+    "Kaza mekanizmasına etkili teknik kusur",
+    "Sonuç şiddetine etkili teknik kusur",
+    "Birleşik/ortak teknik nedensellik",
+    "Fenni muayene esas olarak idari ve teknik doğrulama verisidir. Muayenenin yapılmış veya yapılmamış olması tek başına kaza nedenselliği oluşturmaz.",
+    "Muayenede tespit edilmiş veya muayene sonrasında ortaya çıkmış somut teknik kusurlar ise kendi fiziksel nedensellikleri içerisinde ayrıca incelenir.",
+    "Olası Teknik İlişki / Nedensellik",
+    "Tescil sahipliği",
+    "Fiilî sahiplik/tasarruf",
+    "Sahip–zilyet ilişkisi",
+    "Sahip–işleten ilişkisi",
+    "Sahip–sürücü ilişkisi",
+    "Taşıtın teslim edilmesi",
+    "Kullanım izni/yetkilendirme",
+    "Bakım ve teknik kontrol ilişkisi",
+    "Bilinen/bilinebilir teknik kusur",
+    "Teknik kusura rağmen kullanım/teslim",
+    "Kurumsal sahiplik ve dağıtılmış kontrol",
+    "Birleşik/ortak nedensellik",
+    "Taşıt sahipliği tek başına kaza nedenselliği değildir. Sahiplikten doğan teknik önem; taşıt sahibinin araç üzerindeki fiilî kontrolü, kullanım kararı, teslimi, bakım ve teknik durum üzerindeki müdahale imkânına göre ortaya çıkar.",
+    "Burada iki ayrı soru korunmalıdır: “Taşıt kimin adına kayıtlıdır?” ve “Olay tarihinde taşıt üzerinde kim, hangi konuda fiilî kontrol ve müdahale yetkisine sahiptir?” İlk soru sahipliği, ikinci soru teknik atıf alanını belirler."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "Q16:T16"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-c2000-c2080": {
+   "id": "tanim-c2000-c2080",
+   "source": "Tanım!C2000:C2080",
+   "items": [
+    "5.5- ARACIN FENNİ MUAYENESİ",
+    "1. TANIM",
+    "Aracın fenni muayenesi; aracın olay tarihinde mevzuatta öngörülen periyodik teknik muayeneden geçirilip geçirilmediğini, muayenenin geçerlilik durumunu, muayenede tespit edilen kusurları ve bu kusurların kaza tarihindeki fiilî teknik durumla ilişkisini belirleyen inceleme alanıdır.",
+    "Fenni muayenenin geçerli olması, aracın kaza tarihinde teknik olarak kusursuz olduğunu; muayenenin geçersiz veya süresinin geçmiş olması da aracın kazaya teknik olarak etki eden bir arızasının bulunduğunu tek başına göstermez. Esas inceleme, muayene kaydı ile aracın olay tarihindeki somut teknik durumunun birlikte değerlendirilmesidir.",
+    "5.6-TAŞIT SAHİBİ",
+    "1. TANIM",
+    "Taşıt sahibi; kazaya karışan taşıtın olay tarihinde tescil ve mülkiyet kayıtlarına göre kime ait olduğunu, kayıtlı sahiplik ile fiilî tasarruf durumunun örtüşüp örtüşmediğini ve taşıtın kullanım, teslim, bakım ve teknik kontrol zincirinde sahibin hangi konumda bulunduğunu belirleyen inceleme alanıdır.",
+    "Bu incelemenin amacı, taşıt sahibini doğrudan sürücü veya işleten kabul etmek ya da sahiplik sıfatından hareketle kusur oluşturmak değildir. Taşıt sahibi, sürücü, işleten, fiilî zilyet, kiracı, kullanıcı ve bakım/teknik kontrol sorumlusu ayrı aktörler olabilir. Bu nedenle sahiplik bilgisi öncelikle aktör ve kontrol zincirinin kurulmasında kullanılır."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3",
+     "cells": "P192 P182 P171 P160 P150 P140 P123 P109 P99 P89 P79 P69 P58 P46 P36 P26 P202 P212 P222 P250 P259 P278 P297 P269 P241 P232"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-b968-b971": {
+   "id": "tanim-b968-b971",
+   "source": "Tanım!B968:B971",
+   "items": [
+    "Rengi",
+    "Markası",
+    "Tipi",
+    "kg"
+   ],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "B32:D32 AB32:AD32"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-c311-o311": {
+   "id": "tanim-c311-o311",
+   "source": "Tanım!C311:O311",
+   "items": [
+    "1 Hususi (Özel)",
+    "2 Ticari",
+    "3 Emniyet",
+    "4 Askeri",
+    "5 Diğer Kamu Kuruluşu",
+    "6 Zirai",
+    "7 Yabancı"
+   ],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E42:G42 AE42:AG42"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-g993-g998": {
+   "id": "tanim-g993-g998",
+   "source": "Tanım!G993:G998",
+   "items": [
+    "Araç Muayesi",
+    "1. Periyodik Araç Muayenesi",
+    "2. Egzoz Gazı Emisyon Ölçümü",
+    "3. Tadilat Sonrası Muayene",
+    "4. Yola Elverişlilik Muayenesi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E52:G52 AE52:AG52"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-g1006-g1009": {
+   "id": "tanim-g1006-g1009",
+   "source": "Tanım!G1006:G1009",
+   "items": [
+    "Emniyet kemeri",
+    "Kontrol"
+   ],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E72:G72 AE72:AG72"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-g1013-g1016": {
+   "id": "tanim-g1013-g1016",
+   "source": "Tanım!G1013:G1016",
+   "items": [
+    "Yolcu adedi",
+    "Fazla yolcu"
+   ],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E82:G82 AE82:AG82"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-g1020-g1021": {
+   "id": "tanim-g1020-g1021",
+   "source": "Tanım!G1020:G1021",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E92:G92 AE92:AG92"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-g1248-g1252": {
+   "id": "tanim-g1248-g1252",
+   "source": "Tanım!G1248:G1252",
+   "items": [
+    "Aynalar",
+    "İç Dikiz Aynası",
+    "Dış Dikiz Aynası"
+   ],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E402:G402 AE402:AG402"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-g1239-g1244": {
+   "id": "tanim-g1239-g1244",
+   "source": "Tanım!G1239:G1244",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E392:G392 AE392:AG392"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-b1289-b1298": {
+   "id": "tanim-b1289-b1298",
+   "source": "Tanım!B1289:B1298",
+   "items": [
+    "1. Tenteli / Perde Dorse (Curtain Sider)",
+    "2. Kapalı Kasa Dorse (Dry Van/Box Trailer)",
+    "3. Frigo / Soğutuculu Dorse (Reefer)",
+    "4. Lowbed Dorse (Havuzlu/Alçak Yataklı)",
+    "5. Tanker Dorse",
+    "6. Silobas Dorse (Silo/Bulk Carrier)",
+    "7. Damper Dorse (Kaldırmalı Kasa/Tipper)",
+    "8. Platform / Düz Dorse (Flatbed)",
+    "9. Konteyner Taşıyıcı Dorse (Skelet/İskelet)"
+   ],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E432:G432 AE432:AG432"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-b1087-b1096": {
+   "id": "tanim-b1087-b1096",
+   "source": "Tanım!B1087:B1096",
+   "items": [
+    "Genel Ticari Yük",
+    "Hızlı Tüketim Malları (Kurye)",
+    "Tehlikeli Madde",
+    "Dökme Yük",
+    "Canlı Hayvan",
+    "Ağır/Özel Yük",
+    "Posta/Evrak/Değerli Evrak",
+    "Atık/Çöp",
+    "Boş (Yüksüz)",
+    "Kişisel Eşya/Ekipman"
+   ],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E182:G182 AE182:AG182"
+    }
+   ],
+   "excel": "v1"
+  },
+  "etken-g981-g986": {
+   "id": "etken-g981-g986",
+   "source": "4!G981:G986",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E62:G62 AE62:AG62"
+    }
+   ],
+   "excel": "v2"
+  },
+  "etken-g1008-g1009": {
+   "id": "etken-g1008-g1009",
+   "source": "4!G1008:G1009",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E102:G102 AE372:AG372 AE362:AG362 AE352:AG352 AE342:AG342 AE332:AG332 AE322:AG322 AE312:AG312 AE302:AG302 AE292:AG292 AE282:AG282 AE272:AG272 AE262:AG262 AE252:AG252 AE242:AG242 AE232:AG232 AE222:AG222 AE212:AG212 AE202:AG202 AE192:AG192 AE112:AG112 AE172:AG172 AE162:AG162 AE152:AG152 AE142:AG142 AE132:AG132 AE122:AG122 AE102:AG102 E372:G372 E362:G362 E352:G352 E342:G342 E332:G332 E322:G322 E312:G312 E302:G302 E292:G292 E282:G282 E272:G272 E262:G262 E252:G252 E242:G242 E232:G232 E222:G222 E212:G212 E202:G202 E192:G192 E112:G112 E172:G172 E162:G162 E152:G152 E142:G142 E132:G132 E122:G122"
+    }
+   ],
+   "excel": "v2"
+  },
+  "etken-g1214-g1219": {
+   "id": "etken-g1214-g1219",
+   "source": "4!G1214:G1219",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E382:G382 AE382:AG382"
+    }
+   ],
+   "excel": "v2"
+  },
+  "etken-g1243-g1247": {
+   "id": "etken-g1243-g1247",
+   "source": "4!G1243:G1247",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "4",
+     "cells": "E412:G412 AE422:AG422 AE412:AG412 E422:G422"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-o685-o688": {
+   "id": "tanim-o685-o688",
+   "source": "Tanım!O685:O688",
+   "items": [
+    "Reşit değil",
+    "Reşit",
+    "Aday sürücü"
+   ],
+   "usedBy": [
+    {
+     "sheet": "5",
+     "cells": "E15:G15"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-o698-o703": {
+   "id": "tanim-o698-o703",
+   "source": "Tanım!O698:O703",
+   "items": [
+    "5 Yıllık var",
+    "10 Yıllık Var",
+    "Sağlık taraması Yok",
+    "Sağlık taraması Yok"
+   ],
+   "usedBy": [
+    {
+     "sheet": "5",
+     "cells": "E35:G35"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-o705-o711": {
+   "id": "tanim-o705-o711",
+   "source": "Tanım!O705:O711",
+   "items": [
+    "Özel eğitim almış",
+    "Mesleki Eğitimli",
+    "Sürüş eğitimli",
+    "Yasal eğitimli",
+    "Eğitimsiz"
+   ],
+   "usedBy": [
+    {
+     "sheet": "5",
+     "cells": "E45:G45"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-o731-o735": {
+   "id": "tanim-o731-o735",
+   "source": "Tanım!O731:O735",
+   "items": [
+    "Yeterli Reaksiyon",
+    "Yetersiz Reaksiyon",
+    "İncelenmeli"
+   ],
+   "usedBy": [
+    {
+     "sheet": "5",
+     "cells": "E55:G55"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-o742-o745": {
+   "id": "tanim-o742-o745",
+   "source": "Tanım!O742:O745",
+   "items": [
+    "Psiko Teknik"
+   ],
+   "usedBy": [
+    {
+     "sheet": "5",
+     "cells": "E65:G65"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-o749-o753": {
+   "id": "tanim-o749-o753",
+   "source": "Tanım!O749:O753",
+   "items": [
+    "Ticari",
+    "Resmi",
+    "Özel",
+    "Hususi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "5",
+     "cells": "E75:G75"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-o830-o834": {
+   "id": "tanim-o830-o834",
+   "source": "Tanım!O830:O834",
+   "items": [
+    "Var",
+    "Yok",
+    "Aranmadı",
+    "İncelenmeli"
+   ],
+   "usedBy": [
+    {
+     "sheet": "5",
+     "cells": "E144:G144"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-q691-q694": {
+   "id": "tanim-q691-q694",
+   "source": "Tanım!Q691:Q694",
+   "items": [
+    "Boyu",
+    "Kilosu",
+    "Yaşı",
+    "Ten Rengi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "5",
+     "cells": "E25:G25"
+    }
+   ],
+   "excel": "v1"
+  },
+  "etken-an98-an98": {
+   "id": "etken-an98-an98",
+   "source": "5!AN98:AN98",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "5",
+     "cells": "E94:G94 E104:G104 E114:G114 E124:G124 E134:G134"
+    }
+   ],
+   "excel": "v1"
+  },
+  "etken-o828-o832": {
+   "id": "etken-o828-o832",
+   "source": "5!O828:O832",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "5",
+     "cells": "E154:G154 E164:G164 E174:G174 E184:G184 E194:G194 E204:G204 E214:G214 E224:G224"
+    }
+   ],
+   "excel": "v1"
+  },
+  "etken-o770-o774": {
+   "id": "etken-o770-o774",
+   "source": "5!O770:O774",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "5",
+     "cells": "E84:G84"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-o1520-o1524": {
+   "id": "tanim-o1520-o1524",
+   "source": "Tanım!O1520:O1524",
+   "items": [
+    "Yolcu Koltuğunda",
+    "Ayakta",
+    "Yerde oturuyor"
+   ],
+   "usedBy": [
+    {
+     "sheet": "6",
+     "cells": "E24:G24"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-o1527-o1531": {
+   "id": "tanim-o1527-o1531",
+   "source": "Tanım!O1527:O1531",
+   "items": [
+    "Kemer takılı",
+    "Kemer takılı değil",
+    "Tespit edilemedi",
+    "İncelemede"
+   ],
+   "usedBy": [
+    {
+     "sheet": "6",
+     "cells": "E34:G34"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-o1534-o1541": {
+   "id": "tanim-o1534-o1541",
+   "source": "Tanım!O1534:O1541",
+   "items": [
+    "Alkollü",
+    "Alkollü değil",
+    "Tespit edilemedi",
+    "Dr Raporlu",
+    "Dr Tarafından inceleme",
+    "0 \"Sıfır\""
+   ],
+   "usedBy": [
+    {
+     "sheet": "6",
+     "cells": "E44:G44"
+    }
+   ],
+   "excel": "v1"
+  },
+  "etken-ai17-ai18": {
+   "id": "etken-ai17-ai18",
+   "source": "6!AI17:AI18",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "6",
+     "cells": "E14:G14"
+    }
+   ],
+   "excel": "v2"
+  },
+  "etken-ak57-ak58": {
+   "id": "etken-ak57-ak58",
+   "source": "6!AK57:AK58",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "6",
+     "cells": "E54:G54 E64:G64"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-c1576-c1581": {
+   "id": "tanim-c1576-c1581",
+   "source": "Tanım!C1576:C1581",
+   "items": [
+    "Üstüme geliyor",
+    "Sağdan Geliyor",
+    "Soldan Geliyor",
+    "İler gidiyor",
+    "Geri Geliyor"
+   ],
+   "usedBy": [
+    {
+     "sheet": "9Y",
+     "cells": "E24:G24"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-o1617-o1620": {
+   "id": "tanim-o1617-o1620",
+   "source": "Tanım!O1617:O1620",
+   "items": [
+    "Sağlam",
+    "Yaralı",
+    "EKS"
+   ],
+   "usedBy": [
+    {
+     "sheet": "9Y",
+     "cells": "E54:G54"
+    }
+   ],
+   "excel": "v1"
+  },
+  "tanim-o1600-o1604": {
+   "id": "tanim-o1600-o1604",
+   "source": "Tanım!O1600:O1604",
+   "items": [
+    "Kemer takılı",
+    "Kemer takılı değil",
+    "Tespit edilemedi",
+    "İncelemede"
+   ],
+   "usedBy": [
+    {
+     "sheet": "9Y",
+     "cells": "E34:G34"
+    }
+   ],
+   "excel": "v1"
+  },
+  "y-ai49-ai52": {
+   "id": "y-ai49-ai52",
+   "source": "9Y!AI49:AI52",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "9Y",
+     "cells": "E44:G44"
+    }
+   ],
+   "excel": "v2"
+  },
+  "y-ai18-ai18": {
+   "id": "y-ai18-ai18",
+   "source": "9Y!AI18:AI18",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "9Y",
+     "cells": "E14:G14"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-bx3-bx150": {
+   "id": "tanim-bx3-bx150",
+   "source": "Tanım!BX3:BX150",
+   "items": [
+    "Altındağ",
+    "Ayaş",
+    "Bala",
+    "Beypazarı",
+    "Çamlıdere",
+    "Çankaya",
+    "Çubuk",
+    "Elmadağ",
+    "Güdül",
+    "Haymana",
+    "Kalecik",
+    "Kızılcahamam",
+    "Nallıhan",
+    "Polatlı",
+    "Şereflikoçhisar",
+    "Yenimahalle",
+    "06 GÖLBAŞI",
+    "Keçiören",
+    "Mamak",
+    "Sincan",
+    "Kazan",
+    "Akyurt",
+    "Evren",
+    "Pursaklar"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Giriş",
+     "cells": "M9:R9"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-ds4-ds85": {
+   "id": "tanim-ds4-ds85",
+   "source": "Tanım!DS4:DS85",
+   "items": [
+    "Adana",
+    "Adıyaman",
+    "Afyonkarahisar",
+    "Ağrı",
+    "Aksaray",
+    "Amasya",
+    "Ankara",
+    "Antalya",
+    "Ardahan",
+    "Artvin",
+    "Aydın",
+    "Balıkesir",
+    "Bartın",
+    "Batman",
+    "Bayburt",
+    "Bilecik",
+    "Bingöl",
+    "Bitlis",
+    "Bolu",
+    "Burdur",
+    "Bursa",
+    "Çanakkale",
+    "Çankırı",
+    "Çorum",
+    "Denizli",
+    "Diyarbakır",
+    "Düzce",
+    "Edirne",
+    "Elazığ",
+    "Erzincan",
+    "Erzurum",
+    "Eskişehir",
+    "Gaziantep",
+    "Giresun",
+    "Gümüşhane",
+    "Hakkari",
+    "Hatay",
+    "Iğdır",
+    "Isparta",
+    "İstanbul",
+    "İzmir",
+    "K.Maraş",
+    "Karabük",
+    "Karaman",
+    "Kars",
+    "Kastamonu",
+    "Kayseri",
+    "Kırıkkale",
+    "Kırklareli",
+    "Kırşehir",
+    "Kilis",
+    "Kocaeli",
+    "Konya",
+    "Kütahya",
+    "Malatya",
+    "Manisa",
+    "Mardin",
+    "Mersin",
+    "Muğla",
+    "Muş",
+    "Nevşehir",
+    "Niğde",
+    "Ordu",
+    "Osmaniye",
+    "Rize",
+    "Sakarya",
+    "Samsun",
+    "Siirt",
+    "Sinop",
+    "Sivas",
+    "Ş.Urfa",
+    "Şırnak",
+    "Tekirdağ",
+    "Tokat",
+    "Trabzon",
+    "Tunceli",
+    "Uşak",
+    "Van",
+    "Yozgat",
+    "Zonguldak"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Giriş",
+     "cells": "M8:R8"
+    },
+    {
+     "sheet": "Grş 1",
+     "cells": "D98:K98"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-bz3-bz200": {
+   "id": "tanim-bz3-bz200",
+   "source": "Tanım!BZ3:BZ200",
+   "items": [
+    "BAŞAYAŞ",
+    "BAŞBEREKET",
+    "BAYAT",
+    "BAYRAM",
+    "CAMİATİK",
+    "ÇANILLI ÇİĞDEMCİ",
+    "ÇANILLI ULUYOL",
+    "DERVİŞİMAM",
+    "EMİNE TEVFİKA AYAŞLI",
+    "EVCİ",
+    "FERAHFAKİ",
+    "FERUZ",
+    "GENÇALİ",
+    "GÖKÇEBAĞ",
+    "GÖKLER",
+    "HACIMEMİ",
+    "HACIRECEP",
+    "HACIVELİ",
+    "ILICA",
+    "İLHANKÖY",
+    "OLTAN",
+    "ORTABEREKET",
+    "ÖMEROĞLU",
+    "PINARYAKA",
+    "SİNANLI CUMA",
+    "SİNANLI HOCASİNAN",
+    "SİNANLI MAHKEME",
+    "ŞEYHMUHİTTİN",
+    "TEKKE",
+    "UĞURÇAYIRI",
+    "ULUPINAR",
+    "YAĞMURDEDE"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Giriş",
+     "cells": "M10:R10"
+    }
+   ],
+   "excel": "v2"
+  },
+  "bil-list-y1-y39": {
+   "id": "bil-list-y1-y39",
+   "source": "Bil List!Y1:Y39",
+   "items": [
+    "1. Kişilere karşı suçlar",
+    "Kasten öldürme",
+    "Taksirle öldürme",
+    "Kasten yaralama",
+    "Taksirle yaralama",
+    "Birden fazla kişinin ölümü",
+    "Bir kişinin ölümü ve bir veya daha fazla kişinin yaralanması",
+    "Birden fazla kişinin yaralanması",
+    "Kişilerin hayatı, sağlığı veya vücut bütünlüğünün tehlikeye sokulması",
+    "Diğer kişilere karşı suç",
+    "2. Kişilere karşı suçlar",
+    "Kasten öldürme",
+    "Taksirle öldürme",
+    "Kasten yaralama",
+    "Taksirle yaralama",
+    "Birden fazla kişinin ölümü",
+    "Bir kişinin ölümü ve bir veya daha fazla kişinin yaralanması",
+    "Birden fazla kişinin yaralanması",
+    "Kişilerin hayatı, sağlığı veya vücut bütünlüğünün tehlikeye sokulması",
+    "3. Trafik güvenliğiyle ilgili suçlar",
+    "Mala zarar verme",
+    "Kamu malına zarar verme",
+    "Özel mülkiyete ait mala zarar verme",
+    "Taşıt veya yük hasarıyla bağlantılı suç",
+    "Diğer malvarlığına ilişkin suç",
+    "4. Trafik güvenliğiyle ilgili suçlar",
+    "Trafik güvenliğini tehlikeye sokma",
+    "Trafik güvenliği kurallarına aykırılıkla bağlantılı başka bir suç",
+    "Taşıtın veya trafik sisteminin güvenli kullanımını etkileyen fiil",
+    "Suç konusu henüz belirlenmedi",
+    "5. Diğer suç konuları",
+    "Kamu güvenliğine karşı suç",
+    "Görevin gereklerine aykırılıkla bağlantılı suç",
+    "Belgede sahtecilik veya kayıtların güvenilirliğiyle bağlantılı suç",
+    "Sigorta veya tazminat süreciyle bağlantılı iddia",
+    "Diğer",
+    "Suç konusu henüz belirlenmedi",
+    "Listede bulunmayan suç konusu"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Giriş",
+     "cells": "M13:R13"
+    }
+   ],
+   "excel": "v2"
+  },
+  "bil-list-c2-c6724": {
+   "id": "bil-list-c2-c6724",
+   "source": "Bil List!C2:C6724",
+   "items": [
+    "Murat Rasim SERES",
+    "Mehmet ÖNEL",
+    "Mustafa NAZLIGÜL"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Giriş",
+     "cells": "M7:R7"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-i3-i12": {
+   "id": "tanim-i3-i12",
+   "source": "Tanım!I3:I12",
+   "items": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "B1"
+    }
+   ],
+   "excel": "v2"
+  },
+  "sayfa6-l43-l51": {
+   "id": "sayfa6-l43-l51",
+   "source": "Sayfa6!L43:L51",
+   "items": [
+    "Gündüz",
+    "Gün doğumu / alacakaranlık",
+    "Gün batımı / alacakaranlık",
+    "Gece – yapay aydınlatma mevcut",
+    "Gece – yapay aydınlatma yok",
+    "Gece – yapay aydınlatma yetersiz / düzensiz",
+    "Gün durumu belirlenemedi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D44:G44"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-f23-f26": {
+   "id": "tanim-f23-f26",
+   "source": "Tanım!F23:F26",
+   "items": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D24:G24"
+    }
+   ],
+   "excel": "v2"
+  },
+  "bil-list-z1-z8": {
+   "id": "bil-list-z1-z8",
+   "source": "Bil List!Z1:Z8",
+   "items": [
+    "İlk Okul",
+    "Orta Okul",
+    "Lise",
+    "Lisans",
+    "Yüksek Okul",
+    "BELİRSİZ"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D101:K101"
+    }
+   ],
+   "excel": "v2"
+  },
+  "bil-list-z10-z12": {
+   "id": "bil-list-z10-z12",
+   "source": "Bil List!Z10:Z12",
+   "items": [
+    "ASİL",
+    "ADAY"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D102:K102"
+    }
+   ],
+   "excel": "v2"
+  },
+  "bil-list-z14-z18": {
+   "id": "bil-list-z14-z18",
+   "source": "Bil List!Z14:Z18",
+   "items": [
+    "SAĞLAM",
+    "YARALI",
+    "EXS",
+    "HAFİF YARALI",
+    "TEDBİR AMAÇLI"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D103:K103"
+    }
+   ],
+   "excel": "v2"
+  },
+  "bil-list-z20-z420": {
+   "id": "bil-list-z20-z420",
+   "source": "Bil List!Z20:Z420",
+   "items": [
+    "0.00",
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.13,
+    0.14,
+    0.15,
+    0.16,
+    0.17,
+    0.18,
+    0.19,
+    0.2,
+    0.21,
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26,
+    0.27,
+    0.28,
+    0.29,
+    0.3,
+    0.31,
+    0.32,
+    0.33,
+    0.34,
+    0.35,
+    0.36,
+    0.37,
+    0.38,
+    0.39,
+    0.4,
+    0.41,
+    0.42,
+    0.43,
+    0.44,
+    0.45,
+    0.46,
+    0.47,
+    0.48,
+    0.49,
+    0.5,
+    0.51,
+    0.52,
+    0.53,
+    0.54,
+    0.55,
+    0.56,
+    0.57,
+    0.58,
+    0.59,
+    0.6,
+    0.61,
+    0.62,
+    0.63,
+    0.64,
+    0.65,
+    0.66,
+    0.67,
+    0.68,
+    0.69,
+    0.7,
+    0.71,
+    0.72,
+    0.73,
+    0.74,
+    0.75,
+    0.76,
+    0.77,
+    0.78,
+    0.79,
+    0.8,
+    0.81,
+    0.82,
+    0.83,
+    0.84,
+    0.85,
+    0.86,
+    0.87,
+    0.88,
+    0.89,
+    0.9,
+    0.91,
+    0.92,
+    0.93,
+    0.94,
+    0.95,
+    0.96,
+    0.97,
+    0.98,
+    0.99,
+    1,
+    1.01,
+    1.02,
+    1.03,
+    1.04,
+    1.05,
+    1.06,
+    1.07,
+    1.08,
+    1.09,
+    1.1,
+    1.11,
+    1.12,
+    1.13,
+    1.14,
+    1.15,
+    1.16,
+    1.17,
+    1.18,
+    1.19,
+    1.2,
+    1.21,
+    1.22,
+    1.23,
+    1.24,
+    1.25,
+    1.26,
+    1.27,
+    1.28,
+    1.29,
+    1.3,
+    1.31,
+    1.32,
+    1.33,
+    1.34,
+    1.35,
+    1.36,
+    1.37,
+    1.38,
+    1.39,
+    1.4,
+    1.41,
+    1.42,
+    1.43,
+    1.44,
+    1.45,
+    1.46,
+    1.47,
+    1.48,
+    1.49,
+    1.5,
+    1.51,
+    1.52,
+    1.53,
+    1.54,
+    1.55,
+    1.56,
+    1.57,
+    1.58,
+    1.59,
+    1.6,
+    1.61,
+    1.62,
+    1.63,
+    1.64,
+    1.65,
+    1.66,
+    1.67,
+    1.68,
+    1.69,
+    1.7,
+    1.71,
+    1.72,
+    1.73,
+    1.74,
+    1.75,
+    1.76,
+    1.77,
+    1.78,
+    1.79,
+    1.8,
+    1.81,
+    1.82,
+    1.83,
+    1.84,
+    1.85,
+    1.86,
+    1.87,
+    1.88,
+    1.89,
+    1.9,
+    1.91,
+    1.92,
+    1.93,
+    1.94,
+    1.95,
+    1.96,
+    1.97,
+    1.98,
+    1.99,
+    2,
+    2.01,
+    2.02,
+    2.03,
+    2.04,
+    2.05,
+    2.06,
+    2.07,
+    2.08,
+    2.09,
+    2.1,
+    2.11,
+    2.12,
+    2.13,
+    2.14,
+    2.15,
+    2.16,
+    2.17,
+    2.18,
+    2.19,
+    2.2,
+    2.21,
+    2.22,
+    2.23,
+    2.24,
+    2.25,
+    2.26,
+    2.27,
+    2.28,
+    2.29,
+    2.3,
+    2.31,
+    2.32,
+    2.33,
+    2.34,
+    2.35,
+    2.36,
+    2.37,
+    2.38,
+    2.39,
+    2.4,
+    2.41,
+    2.42,
+    2.43,
+    2.44,
+    2.45,
+    2.46,
+    2.47,
+    2.48,
+    2.49,
+    2.5,
+    2.51,
+    2.52,
+    2.53,
+    2.54,
+    2.55,
+    2.56,
+    2.57,
+    2.58,
+    2.59,
+    2.6,
+    2.61,
+    2.62,
+    2.63,
+    2.64,
+    2.65,
+    2.66,
+    2.67,
+    2.68,
+    2.69,
+    2.7,
+    2.71,
+    2.72,
+    2.73,
+    2.74,
+    2.75,
+    2.76,
+    2.77,
+    2.78,
+    2.79,
+    2.8,
+    2.81,
+    2.82,
+    2.83,
+    2.84,
+    2.85,
+    2.86,
+    2.87,
+    2.88,
+    2.89,
+    2.9,
+    2.91,
+    2.92,
+    2.93,
+    2.94,
+    2.95,
+    2.96,
+    2.97,
+    2.98,
+    2.99,
+    3,
+    3.01,
+    3.02,
+    3.03,
+    3.04,
+    3.05,
+    3.06,
+    3.07,
+    3.08,
+    3.09,
+    3.1,
+    3.11,
+    3.12,
+    3.13,
+    3.14,
+    3.15,
+    3.16,
+    3.17,
+    3.18,
+    3.19,
+    3.2,
+    3.21,
+    3.22,
+    3.23,
+    3.24,
+    3.25,
+    3.26,
+    3.27,
+    3.28,
+    3.29,
+    3.3,
+    3.31,
+    3.32,
+    3.33,
+    3.34,
+    3.35,
+    3.36,
+    3.37,
+    3.38,
+    3.39,
+    3.4,
+    3.41,
+    3.42,
+    3.43,
+    3.44,
+    3.45,
+    3.46,
+    3.47,
+    3.48,
+    3.49,
+    3.5,
+    3.51,
+    3.52,
+    3.53,
+    3.54,
+    3.55,
+    3.56,
+    3.57,
+    3.58,
+    3.59,
+    3.6,
+    3.61,
+    3.62,
+    3.63,
+    3.64,
+    3.65,
+    3.66,
+    3.67,
+    3.68,
+    3.69,
+    3.7,
+    3.71,
+    3.72,
+    3.73,
+    3.74,
+    3.75,
+    3.76,
+    3.77,
+    3.78,
+    3.79,
+    3.8,
+    3.81,
+    3.82,
+    3.83,
+    3.84,
+    3.85,
+    3.86,
+    3.87,
+    3.88,
+    3.89,
+    3.9,
+    3.91,
+    3.92,
+    3.93,
+    3.94,
+    3.95,
+    3.96,
+    3.97,
+    3.98,
+    3.99,
+    4
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D104:K104"
+    }
+   ],
+   "excel": "v2"
+  },
+  "bil-list-aa2-aa8": {
+   "id": "bil-list-aa2-aa8",
+   "source": "Bil List!AA2:AA8",
+   "items": [
+    "VAR",
+    "YOK",
+    "HASTANEYE SEVK",
+    "DR RAPOR",
+    "KONTROL EDİLDİ",
+    "EĞİTİMLİ SÜRÜCÜ"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D105:K105"
+    }
+   ],
+   "excel": "v2"
+  },
+  "bil-list-ab2-ab7": {
+   "id": "bil-list-ab2-ab7",
+   "source": "Bil List!AB2:AB7",
+   "items": [
+    "A. Sürücünün kişisel koruyucu donanımları",
+    "B. Araç içi koruyucu sistemler",
+    "C. Sürücünün araç ve trafik tehlikelerine karşı korunması",
+    "D. Sürücünün korunmasına yönelik yol ve çevre tedbirleri",
+    "E. Koruyucu tedbirin inceleme durumu"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D106:K106"
+    }
+   ],
+   "excel": "v2"
+  },
+  "bil-list-ab8-ab60": {
+   "id": "bil-list-ab8-ab60",
+   "source": "Bil List!AB8:AB60",
+   "items": [
+    "1. Sürücü koruyucu tedbirleri — Seçim listesi",
+    "İlgili tedbirleri işaretleyin. Birden fazla seçenek seçilebilir. Tedbirin varlığı, çalışması ve kazada koruyucu etkisi ayrı ayrı değerlendirilmelidir.",
+    "A. Sürücünün kişisel koruyucu donanımları",
+    "Emniyet kemeri",
+    "Kask (motosiklet ve uygun araç türleri)",
+    "Koruyucu gözlük veya vizör",
+    "Koruyucu giysi",
+    "Görünürlüğü artıran reflektif giysi veya ekipman",
+    "Diğer kişisel koruyucu donanım",
+    "Uygulanamaz",
+    "B. Araç içi koruyucu sistemler",
+    "Sürücü hava yastığı",
+    "Yan hava yastığı",
+    "Perde hava yastığı",
+    "Emniyet kemeri ön gergi sistemi",
+    "Emniyet kemeri yük sınırlayıcı sistemi",
+    "Baş desteği",
+    "Koltuk ve koltuk bağlantı sistemi",
+    "Devrilme koruma sistemi",
+    "Çocuk koltuğu veya çocuk bağlama sistemi (sürücü dışındaki çocuk yolcu için)",
+    "Diğer araç içi koruyucu sistem",
+    "C. Sürücünün araç ve trafik tehlikelerine karşı korunması",
+    "ABS veya fren destek sistemi",
+    "Elektronik denge kontrol sistemi (ESC/ESP)",
+    "Çarpışma uyarı sistemi",
+    "Otomatik acil frenleme sistemi",
+    "Şerit terk uyarı sistemi",
+    "Kör nokta uyarı sistemi",
+    "Adaptif hız kontrol sistemi",
+    "Gece görüş veya sürücü görüş destek sistemi",
+    "Aydınlatma ve görüşü destekleyen sistemler",
+    "Diğer sürüş destek sistemi",
+    "D. Sürücünün korunmasına yönelik yol ve çevre tedbirleri",
+    "Yol kenarı güvenlik bariyeri",
+    "Çarpma yastığı veya darbe sönümleyici",
+    "Güvenli kaçış alanı",
+    "Yeterli yol ve kavşak aydınlatması",
+    "Görüşü engelleyen unsurların giderilmesi",
+    "Yol yüzeyi ve tutunma koşullarının iyileştirilmesi",
+    "Uygun işaretleme ve uyarı levhaları",
+    "Çalışma alanında fiziksel koruma ve trafik düzenlemesi",
+    "Diğer yol veya çevre koruma tedbiri",
+    "E. Koruyucu tedbirin inceleme durumu",
+    "Mevcut ve çalışır durumda",
+    "Mevcut ancak arızalı",
+    "Mevcut ancak yetersiz",
+    "Mevcut değil",
+    "Kontrol edildi; durum belirlenemedi",
+    "İncelenmedi",
+    "Uygulanamaz",
+    "Delil yetersizliği nedeniyle belirlenemedi",
+    "Somut tespitler / açıklama",
+    "Seçilen listeyi kopyala"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D107:K107"
+    }
+   ],
+   "excel": "v2"
+  },
+  "bil-list-aa8-aa13": {
+   "id": "bil-list-aa8-aa13",
+   "source": "Bil List!AA8:AA13",
+   "items": [
+    "EĞİTİMLİ SÜRÜCÜ",
+    "SÜRÜCÜ",
+    "SÜRÜCÜ EĞİTİCİSİ",
+    "ÖZEL EĞİTİMLİ",
+    "ASKERİ EĞİTİMLİ"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D108:K108"
+    }
+   ],
+   "excel": "v2"
+  },
+  "bil-list-aa14-aa33": {
+   "id": "bil-list-aa14-aa33",
+   "source": "Bil List!AA14:AA33",
+   "items": [
+    "İŞÇİ",
+    "ESNAF",
+    "TİCARİ SÜRÜCÜ",
+    "KAMU ÇALIŞANI"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D109:K109"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-l1405-l1430": {
+   "id": "tanim-l1405-l1430",
+   "source": "Tanım!L1405:L1430",
+   "items": [
+    "Diğer Karakteristik Yol Yapısı",
+    "Tepe noktası / özel düşey geçiş",
+    "Yol çukuru / düşey geometrik geçiş",
+    "Saç tokası / çok keskin dönüş",
+    "Ardışık geometrik geçiş",
+    "Özel dönüş/manevra alanı",
+    "Cep/özel bekleme alanı",
+    "Özel giriş–çıkış düzeni",
+    "Geçici geometrik düzen",
+    "Standart dışı/alışılmadık yol geometrisi",
+    "Birden fazla özel yapı",
+    "Diğer: ........................................",
+    "Belirlenemedi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D116:E116 J116:K116 G116:H116"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-i1436-i1442": {
+   "id": "tanim-i1436-i1442",
+   "source": "Tanım!I1436:I1442",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D117:E117 G117"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-y12-y14": {
+   "id": "tanim-y12-y14",
+   "source": "Tanım!Y12:Y14",
+   "items": [
+    "MEKUN MAHAL",
+    "MEKUN MAHAL DIŞI"
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "E34:G34 D42"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-j11-j40": {
+   "id": "tanim-j11-j40",
+   "source": "Tanım!J11:J40",
+   "items": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    145,
+    150
+   ],
+   "usedBy": [
+    {
+     "sheet": "Grş 1",
+     "cells": "D34 E35:G36"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-cj3-cj180": {
+   "id": "tanim-cj3-cj180",
+   "source": "Tanım!CJ3:CJ180",
+   "items": [
+    "750-09.0",
+    "750-10.1",
+    "750-10.2",
+    "140-03.1",
+    "140-03.2",
+    "140-03.3",
+    "140-04.1",
+    "140-04.2",
+    "140-04.3",
+    "140-05.1",
+    "140-05.2",
+    "140-05.3",
+    "140-05.4",
+    "140-05.5",
+    "140-06.1",
+    "140-06.2",
+    "140-06.3",
+    "140-06.4",
+    "170-02.1",
+    "170-02.2",
+    "180-07.1",
+    "180-07.2",
+    "200-11.0",
+    "200-12.1",
+    "200-12.2",
+    "200-12.3",
+    "200-12.4",
+    "200-13.1",
+    "200-13.2",
+    "260-04.1",
+    "260-04.2",
+    "260-05.1",
+    "260-05.2",
+    "260-05.3",
+    "260-06.1",
+    "260-06.2",
+    "260-06.3",
+    "655-03.0",
+    "695-01.1",
+    "695-01.2",
+    "695-01.3",
+    "750-05.1",
+    "750-05.2",
+    "750-05.3",
+    "750-06.1",
+    "750-06.2",
+    "750-06.3",
+    "750-07.1",
+    "750-07.2",
+    "750-08.1",
+    "750-08.2",
+    "753-03.1",
+    "753-03.2",
+    "765-06.0",
+    "765-07.1",
+    "765-07.2",
+    "06-30.1",
+    "06-30.2",
+    "06-34.1",
+    "06-34.2",
+    "06-07.0",
+    "06-10.1",
+    "06-10.2",
+    "06-10.3",
+    "06-51.1",
+    "06-51.2",
+    "06-51.3",
+    "06-51.4",
+    "06-51.5",
+    "06-53.0",
+    "06-55.1",
+    "06-55.2",
+    "06-55.3",
+    "06-59.0",
+    "06-60.0",
+    "06-75.0",
+    "06-76.1",
+    "06-76.2",
+    "06-77.0",
+    "06-79.1",
+    "06-79.2",
+    "06-80.1",
+    "06-80.2",
+    "06-81.0",
+    "06-82.1",
+    "06-82.2",
+    "06-82.3",
+    "06-82.4",
+    "06-84.0",
+    "06-86.1",
+    "06-86.2",
+    "06-88.1",
+    "06-88.2",
+    "06-91.1",
+    "06-91.2",
+    "06-93.0",
+    "06-94.0"
+   ],
+   "usedBy": [
+    {
+     "sheet": "2.",
+     "cells": "I15:J15"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-k2-k39": {
+   "id": "tanim-k2-k39",
+   "source": "Tanım!K2:K39",
+   "items": [
+    "1 defa veya hiç",
+    0.05,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.25,
+    1.5,
+    1.75,
+    2,
+    2.25,
+    2.5,
+    2.75,
+    3,
+    3.25,
+    3.5,
+    3.75,
+    4,
+    4.25,
+    4.5,
+    4.75,
+    5,
+    5.25,
+    5.5,
+    5.75,
+    6,
+    6.25,
+    6.5,
+    6.75,
+    7,
+    7.25,
+    7.5,
+    7.75,
+    8,
+    8.25,
+    8.5,
+    8.75,
+    9
+   ],
+   "usedBy": [
+    {
+     "sheet": "2.",
+     "cells": "I60:M61"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-i2-i18": {
+   "id": "tanim-i2-i18",
+   "source": "Tanım!I2:I18",
+   "items": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "usedBy": [
+    {
+     "sheet": "2.",
+     "cells": "T15 X15"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-w91-w105": {
+   "id": "tanim-w91-w105",
+   "source": "Tanım!W91:W105",
+   "items": [
+    "İnceleme Durumu",
+    "Özel tertibat",
+    "Aranmadı",
+    "Güneş gözlüğü",
+    "Araç Siperliği"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F28:T29"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-v91-v105": {
+   "id": "tanim-v91-v105",
+   "source": "Tanım!V91:V105",
+   "items": [
+    "8. TEDBİR ALMA DURUMU",
+    "kod",
+    "ST.TBR01",
+    "ST.TBR02",
+    "ST.TBR03",
+    "ST.TBR04",
+    "ST.TBR05",
+    "ST.TBR06"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "X28:Z29"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-o91-o105": {
+   "id": "tanim-o91-o105",
+   "source": "Tanım!O91:O105",
+   "items": [
+    "7. İNCELEME DURUMU",
+    "Kod",
+    "İNC-GÜN"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "X26:Z27"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-p86-p94": {
+   "id": "tanim-p86-p94",
+   "source": "Tanım!P86:P94",
+   "items": [
+    "İnceleme Durumu",
+    "Tespit edildi",
+    "Uygun / Yeterli"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U24:W29"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-i86-i94": {
+   "id": "tanim-i86-i94",
+   "source": "Tanım!I86:I94",
+   "items": [
+    "Teknik Tanım",
+    "Gün durumunun olay mekanizmasına teknik etkisi bulunmuyor",
+    "Gün durumu olayın çevresel koşullarından biridir ancak doğrudan etki gösterilemiyor"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F18:M20 F1338:M1340 F1308:M1310 F1248:M1250 F1218:M1220 F1188:M1190 F1278:M1280 F1158:M1160 F258:M260 F288:M290 F318:M320 F348:M350 F378:M380 F408:M410 F438:M440 F468:M470 F498:M500 F528:M530 F558:M560 F588:M590 F618:M620 F648:M650 F678:M680 F708:M710 F738:M740 F768:M770 F798:M800 F828:M830 F858:M860 F888:M890 F918:M920 F948:M950 F978:M980 F1008:M1010 F1038:M1040 F1068:M1070 F1098:M1100 F1128:M1130"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-j86-j93": {
+   "id": "tanim-j86-j93",
+   "source": "Tanım!J86:J93",
+   "items": [
+    "Gün Durumu Bakımından Uygulama",
+    "Doğal aydınlık koşulunun olayın oluşumuna etkisi gösterilemiyor"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "S18 S1338 S1308 S1248 S1218 S1188 S1278 S1158 S258 S288 S318 S348 S378 S408 S438 S468 S498 S528 S558 S588 S618 S648 S678 S708 S738 S768 S798 S828 S858 S888 S918 S948 S978 S1008 S1038 S1068 S1098 S1128"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-m86-m94": {
+   "id": "tanim-m86-m94",
+   "source": "Tanım!M86:M94",
+   "items": [
+    "6. SOMUT TESPİTLER",
+    "Kod",
+    "ST-GÜN"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "X1341 U1044:Z1049 U1014:Z1019 X1011 U1344:Z1349 X411 X1311 X981 U1314:Z1319 X1281 X1251 U1284:Z1289 X1221 U1254:Z1259 X1191 U1224:Z1229 X1161 U1194:Z1199 X1131 U1164:Z1169 U1134:Z1139 U1104:Z1109 X1101 X351 U1074:Z1079 X1071 X1041 X381 U444:Z449 X441 U474:Z479 X471 U504:Z509 X501 U534:Z539 X531 U564:Z569 X561 U594:Z599 X591 U624:Z629 X621 U654:Z659 X651 U684:Z689 X681 U714:Z719 X711 U744:Z749 X741 U774:Z779 X771 U804:Z809 X801 U834:Z839 X831 U864:Z869 X861 U894:Z899 X891 U924:Z929 X921 U954:Z959 X951 U984:Z989"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-q86-q94": {
+   "id": "tanim-q86-q94",
+   "source": "Tanım!Q86:Q94",
+   "items": [
+    "8. İNCELEME ALANI DELİL KODLAMASI",
+    "İnceleme Alanı",
+    "Olay tarihi ve saati",
+    "Olay anındaki  aydınlık"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F416:T417 F56:T57 F1346:T1347 F1316:T1317 F1286:T1287 F86:T87 F1166:T1167 F1136:T1137 F1256:T1257 F296:T297 F1226:T1227 F356:T357 F1196:T1197 F386:T387 F446:T447 F476:T477 F506:T507 F536:T537 F566:T567 F596:T597 F626:T627 F656:T657 F686:T687 F716:T717 F746:T747 F776:T777 F806:T807 F836:T837 F866:T867 F896:T897 F926:T927 F956:T957 F986:T987 F1016:T1017 F1046:T1047 F1076:T1077 F1106:T1107"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-n86-n95": {
+   "id": "tanim-n86-n95",
+   "source": "Tanım!N86:N95",
+   "items": [
+    "Somut Tespit",
+    "Olay anındaki gün durumu tespit edildi",
+    "Olay doğal aydınlık koşullarında gerçekleşti",
+    "Olay alacakaranlık geçiş döneminde gerçekleşti"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F414:T415 F54:T55 F1344:T1345 F1314:T1315 F84:T85 F1284:T1285 F1134:T1135 F1254:T1255 F1224:T1225 F294:T295 F1194:T1195 F354:T355 F1164:T1165 F384:T385 F444:T445 F474:T475 F504:T505 F534:T535 F564:T565 F594:T595 F624:T625 F654:T655 F684:T685 F714:T715 F744:T745 F774:T775 F804:T805 F834:T835 F864:T865 F894:T895 F924:T925 F954:T955 F984:T985 F1014:T1015 F1044:T1045 F1074:T1075 F1104:T1105"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-c87-c94": {
+   "id": "tanim-c87-c94",
+   "source": "Tanım!C87:C94",
+   "items": [
+    "2.1-GÜN DURUMU",
+    "1. TANIM",
+    "Gün durumu; olay anındaki doğal aydınlık seviyesini ve günün aydınlık, alacakaranlık veya karanlık dönemlerinden hangisinde bulunduğunu ifade eder. Gün durumu; görme, fark etme, algılama ve çevresel unsurların seçilebilirliği bakımından olay ortamının temel özelliklerinden biridir.",
+    "Aranan: Günün Gündüz Gece Alaca karanlık veya gün içindeki durumu",
+    "Gündüz"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "B923:E923 B953:E953 B1343:E1343 B1313:E1313 B1253:E1253 B1283:E1283 B1223:E1223 B1193:E1193 B1163:E1163 B1133:E1133 B1103:E1103 B1073:E1073 B1043:E1043 B1013:E1013 B983:E983 B473:E473 B503:E503 B533:E533 B563:E563 B593:E593 B623:E623 B653:E653 B683:E683 B713:E713 B743:E743 B773:E773 B803:E803 B833:E833 B863:E863 B893:E893 B23:E23"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-h86-h92": {
+   "id": "tanim-h86-h92",
+   "source": "Tanım!H86:H92",
+   "items": [
+    "4. NEDENSELLİK DERECESİ",
+    "Nedensellik Derecesi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "V43:Z47 V1213:Z1217 V1333:Z1337 V1183:Z1187 V1153:Z1157 V1303:Z1307 V1123:Z1127 V1093:Z1097 V253:Z257 V283:Z287 V1273:Z1277 V343:Z347 V373:Z377 V403:Z407 V433:Z437 V1243:Z1247 V493:Z497 V523:Z527 V553:Z557 V583:Z587 V613:Z617 V643:Z647 V673:Z677 V703:Z707 V733:Z737 V763:Z767 V793:Z797 V823:Z827 V853:Z857 V883:Z887 V913:Z917 V943:Z947 V973:Z977 V1003:Z1007 V1033:Z1037 V1063:Z1067"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-h115-h123": {
+   "id": "tanim-h115-h123",
+   "source": "Tanım!H115:H123",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F48:M50"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-j115-j122": {
+   "id": "tanim-j115-j122",
+   "source": "Tanım!J115:J122",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "S48:Z50"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-d326-d336": {
+   "id": "tanim-d326-d336",
+   "source": "Tanım!D326:D336",
+   "items": [
+    "2. KAÇ NEDENSELLİĞİ VAR",
+    "1 temel nedenselliği vardır: Yol kaplama cinsi nedenselliği."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U268:Z269 U298:Z299"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-ac326-ac333": {
+   "id": "tanim-ac326-ac333",
+   "source": "Tanım!AC326:AC333",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F268:T269"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-ac328-ac331": {
+   "id": "tanim-ac328-ac331",
+   "source": "Tanım!AC328:AC331",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F302:Z302"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-l326-l341": {
+   "id": "tanim-l326-l341",
+   "source": "Tanım!L326:L341",
+   "items": [
+    "Kaplama Cinsi",
+    "Beton",
+    "Parke",
+    "Stabilize",
+    "Asfalt",
+    "Kaplama cinsi önerisi",
+    "Mıcır / granüler yüzey",
+    "Karma / geçişli kaplama",
+    "Diğer",
+    "Taş kaplama",
+    "Toprak"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "X261:Z263 X291:Z293"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-n326-n339": {
+   "id": "tanim-n326-n339",
+   "source": "Tanım!N326:N339",
+   "items": [
+    "6. SOMUT TESPİTLER",
+    "Kod",
+    "ST-KPL-01",
+    "ST-KPL-02",
+    "ST-KPL-03",
+    "ST-KPL-04",
+    "ST-KPL-05",
+    "ST-KPL-06",
+    "ST-KPL-07",
+    "ST-KPL-08"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F264:T265"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-m340-m341": {
+   "id": "tanim-m340-m341",
+   "source": "Tanım!M340:M341",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "B263:E263"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-s326-s337": {
+   "id": "tanim-s326-s337",
+   "source": "Tanım!S326:S337",
+   "items": [
+    "8. İNCELEME ALANI DELİL KODLAMASI",
+    "Delil Kodu Örneği",
+    "D-001 / FOT-01",
+    "D-002 / KMR-01",
+    "D-003 / ÖLÇ-01",
+    "D-004 / RES-01",
+    "D-005 / RES-02",
+    "D-006 / TUT-01"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U266:Z267 U296:Z297"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-t336-t338": {
+   "id": "tanim-t336-t338",
+   "source": "Tanım!T336:T338",
+   "items": [
+    "Kurum bakım kayıtları",
+    "Olay yeri tutanağı"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F266:T267"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-h355-h364": {
+   "id": "tanim-h355-h364",
+   "source": "Tanım!H355:H364",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "V463:Z467"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-j386-j393": {
+   "id": "tanim-j386-j393",
+   "source": "Tanım!J386:J393",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "V313:Z317"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-w387-w389": {
+   "id": "tanim-w387-w389",
+   "source": "Tanım!W387:W389",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F332:Z332"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-w387-w392": {
+   "id": "tanim-w387-w392",
+   "source": "Tanım!W387:W392",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F328:T329"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-n386-n401": {
+   "id": "tanim-n386-n401",
+   "source": "Tanım!N386:N401",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F324:T325"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-p386-p398": {
+   "id": "tanim-p386-p398",
+   "source": "Tanım!P386:P398",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F326:T327"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-o386-o400": {
+   "id": "tanim-o386-o400",
+   "source": "Tanım!O386:O400",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U326:Z327 U416:Z417 U386:Z387 U356:Z357"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-r386-r400": {
+   "id": "tanim-r386-r400",
+   "source": "Tanım!R386:R400",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U328:Z329 U418:Z419 U388:Z389 U358:Z359"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-k386-k409": {
+   "id": "tanim-k386-k409",
+   "source": "Tanım!K386:K409",
+   "items": [
+    "YÜZ-14"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "X321:Z323"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-m416-m436": {
+   "id": "tanim-m416-m436",
+   "source": "Tanım!M416:M436",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "B353:E353"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-m506-m527": {
+   "id": "tanim-m506-m527",
+   "source": "Tanım!M506:M527",
+   "items": [],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "B443:E443"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-n92-n105": {
+   "id": "tanim-n92-n105",
+   "source": "Tanım!N92:N105",
+   "items": [
+    "Somut Tespit",
+    "Olay anındaki gün durumu tespit edildi",
+    "Olay doğal aydınlık koşullarında gerçekleşti",
+    "Olay alacakaranlık geçiş döneminde gerçekleşti",
+    "Olay doğal karanlık koşullarında gerçekleşti",
+    "Olay anında yapay aydınlatma mevcut",
+    "Olay anında yapay aydınlatma mevcut değil",
+    "Yapay aydınlatmanın yetersiz / düzensiz olduğu tespit edildi",
+    "Gün durumu ile kayıtlı olay saati arasında uyumsuzluk tespit edildi",
+    "Olay anındaki gün durumu somut olarak belirlenemedi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F24:T25"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-q91-q105": {
+   "id": "tanim-q91-q105",
+   "source": "Tanım!Q91:Q105",
+   "items": [
+    "8. İNCELEME ALANI DELİL KODLAMASI",
+    "İnceleme Alanı",
+    "Olay tarihi ve saati",
+    "Olay anındaki  aydınlık",
+    "Olay anındaki doğal aydınlık",
+    "Gün doğumu / gün batımı zamanı",
+    "Yapay aydınlatma durumu",
+    "Aydınlatma tesisatı",
+    "Aydınlatma kayıtları",
+    "Aydınlık seviyesi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F26:T27"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-m91-m105": {
+   "id": "tanim-m91-m105",
+   "source": "Tanım!M91:M105",
+   "items": [
+    "6. SOMUT TESPİTLER",
+    "Kod",
+    "ST-GÜN"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "X21:Z25"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-h92-h105": {
+   "id": "tanim-h92-h105",
+   "source": "Tanım!H92:H105",
+   "items": [
+    "Nedensellik Derecesi",
+    "Bağ yok",
+    "Ortam belirleyici",
+    "Katkı sağlayıcı",
+    "Doğrudan etkili",
+    "Kritik / zorunlu bağ",
+    "Belirlenemedi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "V13:Z17"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-h26-h50": {
+   "id": "tanim-h26-h50",
+   "source": "Tanım!H26:H50",
    "items": [
     "Sorumlu Tespiti yapılması",
     "Sorumlu Yok",
@@ -1666,465 +4218,34 @@
     "Kolluk ve Adalet sorgusu",
     3,
     4,
+    5,
+    5,
+    5,
+    5,
     5
    ],
    "usedBy": [
     {
-     "sheet": "3",
-     "cells": "E90:O90 E100:O100 E298:O298 E124:O124 E80:O80 E47:O47 E37:O37 E17:O17 E59:O59 E70:O70 E110:O110 E151:O151 E161:O161 E172:O172 E183:O183 E193:O193 E203:O203 E213:O213 E223:O223 E233:O233 E242:O242 E251:O251 E260:O260 E270:O270 P288:Z288 E279:O279 E27:O27 E141:O141"
-    },
-    {
-     "sheet": "4",
-     "cells": "E29:O29 E39:O39 E49:O49 E59:O59 E69:O69 E79:O79 E89:O89 E99:O99 E109:O109 E119:O119 E129:O129 E139:O139 E149:O149 E159:O159 E169:O169 E179:O179 E189:O189 E199:O199 E209:O209 E219:O219 E229:O229 E239:O239 E249:O249 E259:O259 E269:O269 E279:O279 E289:O289 E299:O299 AE309:AO309 E319:O319 E329:O329 E339:O339 E349:O349 E359:O359 E369:O369 E379:O379 E389:O389 E409:O409 E419:O419 E399:O399 E429:O429 E439:O439 E19:O19 AE29:AO29 AE39:AO39 AE49:AO49 AE59:AO59 AE69:AO69 AE79:AO79 AE89:AO89 AE99:AO99 AE109:AO109 AE119:AO119 AE129:AO129 AE139:AO139 AE149:AO149 AE159:AO159 AE169:AO169 AE179:AO179 AE189:AO189 AE199:AO199 AE209:AO209 AE219:AO219 AE229:AO229 AE239:AO239 AE249:AO249 AE259:AO259 AE269:AO269 AE279:AO279 AE289:AO289 AE299:AO299 AE19:AO19 AE319:AO319 AE329:AO329 AE339:AO339 AE349:AO349 AE359:AO359 AE369:AO369 AE379:AO379 AE389:AO389 AE409:AO409 AE419:AO419 AE399:AO399 AE429:AO429 AE439:AO439 E309:O309"
-    },
-    {
-     "sheet": "5",
-     "cells": "E131:O131 E22:O22 E32:O32 E42:O42 E52:O52 E62:O62 P81:Z81 E72:O72 E91:O91 E101:O101 E111:O111 E221:O221 E121:O121 E141:O141 E231:O231 E151:O151 E171:O171 E181:O181 E191:O191 E201:O201 E161:O161 E211:O211"
-    },
-    {
-     "sheet": "6",
-     "cells": "E31:O31 E41:O41 E51:O51 E61:O61 E71:O71 E21:O21"
-    },
-    {
-     "sheet": "9Y",
-     "cells": "E71:O71 E61:O61 E51:O51 E41:O41 E31:O31 E21:O21"
+     "sheet": "3.",
+     "cells": "F33:N34 F63:N64 F93:N94 F123:N124 F1353:N1354 F153:N154 F213:N214 F183:N184 F273:N274 F303:N304 F333:N334 F363:N364 F393:N394 F423:N424 F453:N454 F483:N484 F513:N514 F543:N544 F573:N574 F603:N604 F633:N634 F663:N664 F693:N694 F723:N724 F753:N754 F783:N784 F813:N814 F843:N844 F873:N874 F903:N904 F933:N934 F963:N964 F993:N994 F1023:N1024 F1053:N1054 F1083:N1084 F1113:N1114 F1143:N1144 F1173:N1174 F1203:N1204 F1233:N1234 F1263:N1264 F1293:N1294 F1323:N1324 F243:N244"
     }
-   ]
-  },
-  "tanim-b458-b465": {
-   "id": "tanim-b458-b465",
-   "source": "Tanım!B458:B465",
-   "items": [
-    "Tekerlek izinde oturma",
-    "Şerit çökmesi",
-    "Kısmi veya münferit çökme (Çukurlar)",
-    "Düşük banket",
-    "Yol sathında gevşek malzeme",
-    "Yol üzerindeki döküntü veya yabancı maddeler",
-    "Diğer"
    ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "E83:L83"
-    }
-   ]
+   "excel": "v2"
   },
-  "tanim-b494-b501": {
-   "id": "tanim-b494-b501",
-   "source": "Tanım!B494:B501",
+  "tanim-f10-f60": {
+   "id": "tanim-f10-f60",
+   "source": "Tanım!F10:F60",
    "items": [
-    "Kesikli Çizgi",
-    "Kesintisiz Çizgi",
-    "İkili Kesintisiz Çizgi",
-    "Kesikli ve Kesintisiz Çizgilerin Yan Yana Olması",
-    "Şerit Çizgisi ve Nedensellik Bağı:",
-    "Nedensellik Bağı:",
-    "Nedensellik bağı :",
-    "Şerit Çizgisi Durumu ve Açıklamaları"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "K117:U117"
-    }
-   ]
-  },
-  "tanim-b522-b529": {
-   "id": "tanim-b522-b529",
-   "source": "Tanım!B522:B529",
-   "items": [
-    "Yol elemanları Açıklamaları",
-    "Bariyer",
-    "Bordür",
-    "Yaya Kaldırıı",
-    "Orta Refüj",
-    "Kavşak",
-    "Yaya Geçidi",
-    "Bariyer İsteminin Kök Nedenleri ve Belirlenmesi"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "E134:G134"
-    }
-   ]
-  },
-  "tanim-b638-b644": {
-   "id": "tanim-b638-b644",
-   "source": "Tanım!B638:B644",
-   "items": [
-    "Aydınlatma",
-    "Görüş Mesafesinin Kısıtlanması",
-    "Parıltı (Yan Yansıma) Etkisi",
-    "Standartlara Aykırılık",
-    "Işık Şiddeti (Lüks Değeri)",
-    "Işık Homojenliği",
-    "Armatür Yüksekliği ve Aralığı"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "E216:L216"
-    }
-   ]
-  },
-  "tanim-b652-b660": {
-   "id": "tanim-b652-b660",
-   "source": "Tanım!B652:B660",
-   "items": [
-    "Park",
-    "Bahçe",
-    "Bina",
-    "Okul",
-    "Hastane",
-    "Market",
-    "Akaryakıt İstasyonu",
-    "Diğer: .....",
-    "Yol Üzerinde"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "E103"
-    }
-   ]
-  },
-  "tanim-b652-b663": {
-   "id": "tanim-b652-b663",
-   "source": "Tanım!B652:B663",
-   "items": [
-    "Park",
-    "Bahçe",
-    "Bina",
-    "Okul",
-    "Hastane",
-    "Market",
-    "Akaryakıt İstasyonu",
-    "Diğer: .....",
-    "Yol Üzerinde",
-    "Öneri"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "E226:L226"
-    }
-   ]
-  },
-  "tanim-b504-i504": {
-   "id": "tanim-b504-i504",
-   "source": "Tanım!B504:I504",
-   "items": [
-    "Çok İyi",
-    "İyi",
-    "Normal",
-    "Kötü",
-    "Çok Kötü"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "E117:G117 S144:U144 S154:U154 S165:U165 S176:U176 S186:U186 S196:U196 S206:U206 S216:U216 S226:U226 S236:U236 S245:U245 S254:U254 S264:U264 S273:U273 S282:U282 S291:U291"
-    }
-   ]
-  },
-  "tanim-b388-b390": {
-   "id": "tanim-b388-b390",
-   "source": "Tanım!B388:B390",
-   "items": [
-    "Görüş Koşulları (Karanlık/Aydınlık)",
-    "İnsan Faktörü (Biyolojik Saat ve Davranış)",
-    "Önleyici Tedbirler İçin Kullanımı"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "B22:D22"
-    }
-   ]
-  },
-  "tanim-aa123-aa258": {
-   "id": "tanim-aa123-aa258",
-   "source": "Tanım!AA123:AA258",
-   "items": [
-    "EKSİK YOK",
-    "Açılan Köprü",
-    "Ada Etrafında Dönünüz",
-    "Ana Yol - Tali Yol Kavşağı",
-    "At Arabası Giremez",
-    "Azami Hız Sınırlaması",
-    "Belirli Miktardan",
-    "Bisiklet Geçebilir",
-    "Bisiklet Giremez",
-    "Bütün Yasaklama ve Kısıtlamaların Sonu",
-    "Demir Bariyer",
-    "Deniz veya Nehir",
-    "Dikkat",
-    "Dingil Başina ... Tondan Fazla Yük Düşen Taşıt Giremez",
-    "Dönel Kavşak Yaklaşımı",
-    "DUR",
-    "Duraklamak ve Parketmek Yasaktır",
-    "Ehli Hayvanlar Geçebilir",
-    "El Arabası Giremez",
-    "Fazla Patlayıcı ve Parlayıcı Madde",
-    "Fazla Su Kirletici Madde Taşıyan",
-    "Geçme Yasağı Sonu",
-    "Genişliği ... Metreden Fazla Olan Taşıt Giremez",
-    "Gevşek Malzemeli Zemin",
-    "Gevşek Şev",
-    "Giremez",
-    "Gümrük - Durmadan Geçmek Yasaktır",
-    "Haftanın Çift Günlerinde Parketmek Yasaktır",
-    "Haftanın Tek Günlerinde Parketmek Yasaktır",
-    "Hava Alanı (Alçak Uçuş)",
-    "Her İki Yandan Gidiniz",
-    "Hız kesici şeritler",
-    "Hız Sınırlaması Sonu",
-    "Işıklı İşaret Cihazı",
-    "İki Taraflı Daralan Yol",
-    "İki Taraftan genişletilen yol",
-    "İki Taraftan Daralan Kaplama",
-    "İki Yönlu Trafik",
-    "İleri Mecburi Yön",
-    "İleri ve Sağa Mecburi Yön",
-    "İleri ve Sola Mecburi Yön",
-    "iş makinası çıkabilir",
-    "Kamyon Giremez",
-    "Kamyonlar İçin Geçme Yasağı Sonu",
-    "Kamyonlar İçin Öndeki Taşıtı Geçmek Yasaktır",
-    "Karşıdan Gelene Yol Ver",
-    "Kasisli Köprü Yaklaşımı",
-    "Kasisli Yol",
-    "Kaygan Yol",
-    "Kıyısında Biten Yol",
-    "Kontrollü Demiryolu Geçidi",
-    "Kontrolsüz Demiryolu",
-    "Kontrolsüz Kavşak",
-    "Mecburi Asgari Hız",
-    "Mecburi Asgari Hız Sonu",
-    "Mecburi At Yolu",
-    "Mecburi Bisiklet Yolu",
-    "Mecburi Yaya Yolu",
-    "Mopet Giremez",
-    "Motorlu Taşıt Giremez",
-    "Motosiklet Giremez",
-    "Motosiklet Hariç Motorlu Taşıt Trafiğine Kapalı Yol",
-    "Okul Geçidi",
-    "Otobüs Giremez",
-    "Otoyol Band Değiştirme",
-    "Otoyol Başlangıcı",
-    "Otoyol Bilgi İşaretleri (Refuj Ortası Yön Levhası)",
-    "Otoyol Çıkış Levhası",
-    "Otoyol Sonu",
-    "Otoyol Şerit Düzenleme Levhasi",
-    "Otoyol Şerit Kapatma Levhası",
-    "Öndeki Taşıt ... Metreden Daha Yakın Takip Edilmez",
-    "Park Yeri",
-    "Parketmek Yasaktır",
-    "Sağa Dönülmez",
-    "Sağa Mecburi Yön",
-    "Sağa Tehlikeli Devamlı Virajlar",
-    "Sağa Tehlikeli Viraj",
-    "Sağa ve Sola Mecburi Yön",
-    "Sağdan Ana Yola Giriş",
-    "Sağdan Daralan Kaplama",
-    "Sağdan Gidiniz",
-    "Sesli İkaz Cihazlarının Kullanımı Yasaktır",
-    "Sınırlı Süreli Park",
-    "Sola Dönülmez",
-    "Sola Mecburi Yön",
-    "Sola Tehlikeli Devamlı Virajlar",
-    "Sola Tehlikeli Viraj",
-    "Soldan Ana Yola Giriş",
-    "Soldan Daralan Kaplama",
-    "Su Kanalı",
-    "Tarım Aracı çıkabilir",
-    "Tarım Traktörü Giremez",
-    "Taşıt Giremez",
-    "Taşıt Trafiğine Kapalı Yol",
-    "Taşıyan Taşıt",
-    "Tehlikeli Eğim (Çıkış)",
-    "Tehlikeli Eğim (İniş)",
-    "Treyler Giremez",
-    "U Dönüşü Yapılmaz",
-    "Uzunluğu ... Metreden Fazla Olan Araç Giremez",
-    "Vahşi Hayvanlar Geçebilir",
-    "Yandan Rüzgar",
-    "Yaya Geçidi",
-    "Yaya Giremez",
-    "Yol Ver",
-    "Yola katılım şeridi",
-    "Yolda Çalışma Var",
-    "Yüklü Ağırlığı ... Tondan Fazla Olan Taşıt Giremez",
-    "Yüksekliği ... Metreden Fazla Olan Taşıt Giremez",
-    "Zincir Takma Mecburiyeti Sonu",
-    "Zincir Takmak Mecburidir"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "O159:Z159"
-    }
-   ]
-  },
-  "tanim-b565-b568": {
-   "id": "tanim-b565-b568",
-   "source": "Tanım!B565:B568",
-   "items": [
-    "Yatay Eğim",
-    "Dikey Eğim",
-    "Yatay-Dikey",
-    "Düz Yol Aranmadı"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "E144"
-    }
-   ]
-  },
-  "tanim-b665-b671": {
-   "id": "tanim-b665-b671",
-   "source": "Tanım!B665:B671",
-   "items": [
-    "1  Üç yönlü (T)",
-    "2  Üç yönlü (Y)",
-    "3  Dört Yönlü",
-    "4  Dönel Kavşak",
-    "5  Döner kavşak + - X tipi",
-    "6  Köprülü kavşak",
-    "7  Kavşak Yok Diğerleri"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "H236:L236"
-    }
-   ]
-  },
-  "tanim-d666-m666": {
-   "id": "tanim-d666-m666",
-   "source": "Tanım!D666:M666",
-   "items": [
-    "Kavşak, farklı istikametlerdeki yolların birbiri ile aynı düzlemde kesiştiği, farklı yönlerden gelen araçların emniyetle birbirlerinin güzergahlarından geçtiği veya yön değiştirdiği nokta. Bir yolun kavşağa birleşen kısmına kavşak ayağı ya da kavşak kolu olarak adlandırılır.  Kavşaklar, karayollarında güvenliğin en az olduğu, bunun yanında karayolun kapasitesini belirleyen kesimlerdir. Kol sayısına göre 3 yönlü Y tipi kavşak lardır",
-    "Sonuç Olarak: Kavşağın kusurlu olması teknolojik ve mühendislik hatasından kaynaklanmaktadır. Kazada etken olabilmesi çevre, nüfus doğal ve araç sayısının yeterli özenle alınmaması üzerine değerlendirme yapılmalıdır.",
-    "Tespit ediliş şekli: Kaza Tespit tutanağı, Bilirkişi ve uzman görüş raporu, Resimler ve video çekimlerle yapılmakta Mühendisin onayı ile belirme oanaylanmasıyla yapılmaktadır"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "H245:L245 H291:L291 H264:L264 H273:L273 H282:L282"
-    }
-   ]
-  },
-  "tanim-b673-b683": {
-   "id": "tanim-b673-b683",
-   "source": "Tanım!B673:B683",
-   "items": [
-    "2.22.2 Viraj",
-    "2.22.3. Düz Yol",
-    "2.22.4  Işıklı Kontrol",
-    "2.22.5  Eğimli Yol",
-    "2.22.5  Yaya Geçidi",
-    "Diğer: ........................................"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "E245 E236 E273 E282 E291 E264 E254"
-    }
-   ]
-  },
-  "tanim-e20-e29": {
-   "id": "tanim-e20-e29",
-   "source": "Tanım!E20:E29",
-   "items": [
-    "1 Yönlü",
-    "2 Yönlü",
-    "3 Yönlü",
-    "4 Yönlü",
-    "5 Yönlü",
-    "6 Yönlü",
-    "7 Yönlü"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "H254:L254"
-    }
-   ]
-  },
-  "tanim-c96-c110": {
-   "id": "tanim-c96-c110",
-   "source": "Tanım!C96:C110",
-   "items": [
-    "Tespit edilemedi",
-    "Belirsiz",
-    "Olay tutanakları,",
-    "Kamera kayıtları,",
-    "Tanık ifadeleri,",
-    "Takograf verileri,",
-    "Meteoroloji",
-    "Astronomi"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "K79 K16 E16 H16 K26 E26 H26 K46 E46 H46 K36 E36 H36 K69 E69 H69 E79 H79 K58 E58 H58 K89 E89 H89 K99 E99 H99 K109 E109 H109 K123 E123 H123 K150 E150 H150 K160 E160 H160 K171 E171 H171 K182 E182 H182 K192 E192 H192 K202 E202 H202 K212 E212 H212 K222 E222 H222 K232 E232 H232 K241 E241 H241 K250 E250 H250 K259 E259 H259 K269 E269 H269 K278 E278 H278 K297 E297 H297 K140 E140 H140"
-    },
-    {
-     "sheet": "4",
-     "cells": "K438 E438 H438 K428 E428 H428 K418 E418 H418 K408 E408 H408 K398 E398 H398 K388 E388 H388 K378 E378 H378 K368 E368 H368 K358 E358 H358 K348 E348 H348 K338 E338 H338 K328 E328 H328 K318 E318 H318 K308 E308 H308 K298 E298 H298 K288 E288 H288 K278 E278 H278 K268 E268 H268 K258 E258 H258 K248 E248 H248 K238 E238 H238 K228 E228 H228 K218 E218 H218 K208 E208 H208 K198 E198 H198 K188 E188 H188 K178 E178 H178 K168 E168 H168 K158 E158 H158 K148 E148 H148 K138 E138 H138 K128 E128 H128 K118 E118 H118 K108 E108 H108 K98 E98 H98 K88 E88 H88 K78 E78 H78 K68 E68 H68 K58 E58 H58 K48 E48 H48 K38 E38 H38 K28 E28 H28 K18 E18 H18 AK438 AE438 AH438 AK428 AE428 AH428 AK418 AE418 AH418 AK408 AE408 AH408 AK398 AE398 AH398 AK388 AE388 AH388 AK378 AE378 AH378 AK368 AE368 AH368 AK358 AE358 AH358 AK348 AE348 AH348 AK338 AE338 AH338 AK328 AE328 AH328 AK318 AE318 AH318 AK308 AE308 AH308 AK298 AE298 AH298 AK288 AE288 AH288 AK278 AE278 AH278 AK268 AE268 AH268 AK258 AE258 AH258 AK248 AE248 AH248 AK238 AE238 AH238 AK228 AE228 AH228 AK218 AE218 AH218 AK208 AE208 AH208 AK198 AE198 AH198 AK188 AE188 AH188 AK178 AE178 AH178 AK168 AE168 AH168 AK158 AE158 AH158 AK148 AE148 AH148 AK138 AE138 AH138 AK128 AE128 AH128 AK118 AE118 AH118 AK108 AE108 AH108 AK98 AE98 AH98 AK88 AE88 AH88 AK78 AE78 AH78 AK68 AE68 AH68 AK58 AE58 AH58 AK48 AE48 AH48 AK38 AE38 AH38 AK28 AE28 AH28 AK18 AE18 AH18"
-    },
-    {
-     "sheet": "5",
-     "cells": "K130 E130 H130 K21 E21 H21 K31 E31 H31 K41 E41 H41 K51 E51 H51 K61 E61 H61 K71 E71 H71 K90 E90 H90 K100 E100 H100 K110 E110 H110 K120 E120 H120 K140 E140 H140 K150 E150 H150 K170 E170 H170 K180 E180 H180 K190 E190 H190 K160 E160 H160 K220 E220 H220 K230 E230 H230 K200 E200 H200 K210 E210 H210"
-    },
-    {
-     "sheet": "6",
-     "cells": "K70 E70 H70 K60 E60 H60 K50 E50 H50 K40 E40 H40 K30 E30 H30 K20 E20 H20"
-    },
-    {
-     "sheet": "9Y",
-     "cells": "K70 E70 H70 K60 E60 H60 K50 E50 H50 K40 E40 H40 K30 E30 H30 K20 E20 H20"
-    }
-   ]
-  },
-  "tanim-b107-b111": {
-   "id": "tanim-b107-b111",
-   "source": "Tanım!B107:B111",
-   "items": [
-    "Doğrulandı",
-    "Belirsiz"
-   ],
-   "usedBy": [
-    {
-     "sheet": "3",
-     "cells": "X79:Z79 X16:Z16 X26:Z26 X46:Z46 X36:Z36 X69:Z69 X58:Z58 X89:Z89 X99:Z99 X109:Z109 X123:Z123 X150:Z150 X160:Z160 X171:Z171 X182:Z182 X192:Z192 X202:Z202 X212:Z212 X222:Z222 X232:Z232 X241:Z241 X250:Z250 X259:Z259 X269:Z269 X278:Z278 X297:Z297 X140:Z140"
-    },
-    {
-     "sheet": "4",
-     "cells": "X438:Z438 X428:Z428 X418:Z418 X408:Z408 X398:Z398 X388:Z388 X378:Z378 X368:Z368 X358:Z358 X348:Z348 X338:Z338 X328:Z328 X318:Z318 X308:Z308 X298:Z298 X288:Z288 X278:Z278 X268:Z268 X258:Z258 X248:Z248 X238:Z238 X228:Z228 X218:Z218 X208:Z208 X198:Z198 X188:Z188 X178:Z178 X168:Z168 X158:Z158 X148:Z148 X138:Z138 X128:Z128 X118:Z118 X108:Z108 X98:Z98 X88:Z88 X78:Z78 X68:Z68 X58:Z58 X48:Z48 X38:Z38 X28:Z28 X18:Z18 AX438:AZ438 AX428:AZ428 AX418:AZ418 AX408:AZ408 AX398:AZ398 AX388:AZ388 AX378:AZ378 AX368:AZ368 AX358:AZ358 AX348:AZ348 AX338:AZ338 AX328:AZ328 AX318:AZ318 AX308:AZ308 AX298:AZ298 AX288:AZ288 AX278:AZ278 AX268:AZ268 AX258:AZ258 AX248:AZ248 AX238:AZ238 AX228:AZ228 AX218:AZ218 AX208:AZ208 AX198:AZ198 AX188:AZ188 AX178:AZ178 AX168:AZ168 AX158:AZ158 AX148:AZ148 AX138:AZ138 AX128:AZ128 AX118:AZ118 AX108:AZ108 AX98:AZ98 AX88:AZ88 AX78:AZ78 AX68:AZ68 AX58:AZ58 AX48:AZ48 AX38:AZ38 AX28:AZ28 AX18:AZ18"
-    },
-    {
-     "sheet": "5",
-     "cells": "X130:Z130 X21:Z21 X31:Z31 X41:Z41 X51:Z51 X61:Z61 X71:Z71 X90:Z90 X100:Z100 X110:Z110 X120:Z120 X140:Z140 X150:Z150 X170:Z170 X180:Z180 X190:Z190 X160:Z160 X220:Z220 X230:Z230 X200:Z200 X210:Z210"
-    },
-    {
-     "sheet": "6",
-     "cells": "X70:Z70 X60:Z60 X50:Z50 X40:Z40 X30:Z30 X20:Z20"
-    },
-    {
-     "sheet": "9Y",
-     "cells": "X70:Z70 X60:Z60 X50:Z50 X40:Z40 X30:Z30 X20:Z20"
-    }
-   ]
-  },
-  "tanim-d2000-d2080": {
-   "id": "tanim-d2000-d2080",
-   "source": "Tanım!D2000:D2080",
-   "items": [
+    "Trafik kazası",
+    "Dosya Üzerinden",
+    "Mahkeme Üzerinden",
+    "Savcılık Üzerinden",
+    "Kolluk Kuvvetleri tarafından araştırılmasına",
+    "Savcılık Tarafından araştırılmasına",
+    "Bilirkişi Trafından Tarafından inceleme yapılasına",
+    "Uzmanı Tarafından inceleme yapılasına",
+    "Aranmadı",
+    "Aranmadı",
     1,
     2,
     3,
@@ -2165,692 +4286,1223 @@
     38,
     39,
     40,
-    41,
-    42,
-    43,
-    44,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    51,
-    52,
-    53,
-    54,
-    55,
-    56,
-    57,
-    58,
-    59,
-    60
+    41
    ],
    "usedBy": [
     {
-     "sheet": "3",
-     "cells": "P16 Q150:T150 Q278:T278 Q259:T259 Q297:T297 Q250:T250 Q222:T222 Q269:T269 Q241:T241 Q212:T212 Q202:T202 Q26:T26 Q58:T58 Q36:T36 Q182:T182 Q171:T171 Q160:T160 Q140:T140 Q123:T123 Q109:T109 Q99:T99 Q69:T69 Q89:T89 Q79:T79 Q46:T46 Q192:T192 Q232:T232"
-    },
-    {
-     "sheet": "4",
-     "cells": "P438 AP18 AP28 AP38 AP48 AP58 AP68 AP78 AP88 AP98 AP108 AP118 AP128 AP138 AP148 AP158 AP168 AP178 AP188 AP198 AP208 AP218 AP228 AP238 AP248 AP258 AP268 AP278 AP288 AP298 AP308 AP318 AP328 AP338 AP348 AP358 AP368 AP378 AP388 AP398 AP408 AP418 AP428 AP438 P18 P28 P38 P48 P58 P68 P78 P88 P98 P108 P118 P128 P138 P148 P158 P168 P178 P188 P198 P208 P218 P228 P238 P248 P258 P268 P278 P288 P298 P308 P318 P328 P338 P348 P358 P368 P378 P388 P398 P408 P418 P428"
-    },
-    {
-     "sheet": "5",
-     "cells": "P130 P210 P200 P230 P220 P160 P190 P180 P170 P150 P140 P120 P110 P100 P90 P71 P61 P51 P41 P31 P21"
-    },
-    {
-     "sheet": "6",
-     "cells": "P70 P20 P30 P40 P50 P60"
-    },
-    {
-     "sheet": "9Y",
-     "cells": "P70 P20 P30 P40 P50 P60"
+     "sheet": "3.",
+     "cells": "S33:Z34 S63:Z64 S93:Z94 S123:Z124 S1353:Z1354 S153:Z154 S213:Z214 S183:Z184 S273:Z274 S303:Z304 S333:Z334 S363:Z364 S393:Z394 S423:Z424 S453:Z454 S483:Z484 S513:Z514 S543:Z544 S573:Z574 S603:Z604 S633:Z634 S663:Z664 S693:Z694 S723:Z724 S753:Z754 S783:Z784 S813:Z814 S843:Z844 S873:Z874 S903:Z904 S933:Z934 S963:Z964 S993:Z994 S1023:Z1024 S1053:Z1054 S1083:Z1084 S1113:Z1114 S1143:Z1144 S1173:Z1174 S1203:Z1204 S1233:Z1234 S1263:Z1264 S1293:Z1294 S1323:Z1324 S243:Z244"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "tanim-e2000-e2080": {
-   "id": "tanim-e2000-e2080",
-   "source": "Tanım!E2000:E2080",
+  "tanim-d131-d145": {
+   "id": "tanim-d131-d145",
+   "source": "Tanım!D131:D145",
    "items": [
-    "TIME-REF-02",
-    "ROAD-ELEMENTS-01",
-    "LAND-01",
-    "IMPACT-01",
-    "POS-01",
-    "CONTR-01",
-    "WORK-01",
-    "WORKMARK-01",
-    "CROSS-01",
-    "AUS-01",
-    "OBS-01",
-    "LIM-01",
-    "ROAD-FEATURES-01",
-    "Ancak burada bir düzeltme yapmayı öneriyorum: ÇAL-01 yerine YÇL-01 daha doğru. Çünkü ileride ST-02 içinde “çalışma” sözcüğü başka teknik faaliyetler için de kullanılabilir. YÇL = Yol Çalışması kodu çakışmayı önler.",
-    "Aynı nedenle kod sisteminin nihai ana sözlüğünü şöyle sabitlemek daha sağlam olur:",
-    "Bir noktayı da özellikle koruyalım: ST02-04 ve ST02-11 Türkçeleştirilecek kodlar değildir. Bunlar ST-02 sistemindeki bölüm/referans kimlikleridir ve aynen kalmalıdır.",
-    "Bundan sonra yeni kod üretirken de İngilizce kökenli kod kullanmayalım; önce bu sözlüğe bakalım, mevcut aile yoksa yeni Türkçe kod ailesi tanımlayalım. Bu, ileride yüzlerce ST-02 kodunun birbirinden kopmasını engeller."
+    "2. KAÇ NEDENSELLİĞİ VAR",
+    "Saat / dakika",
+    "Gün doğumu / gün batımı ilişkisi",
+    "Güneşin konumu",
+    "Zamanın doğrulanması",
+    "Trafik zaman koşulları",
+    "Somut tespitler",
+    "İnceleme alanı ve delil kodlaması",
+    "Kazada durumu",
+    "Zaman koşuluyla ilişkili tedbir varsa varlığı ve durumu"
    ],
    "usedBy": [
     {
-     "sheet": "3",
-     "cells": "Q16:T16"
-    },
-    {
-     "sheet": "4",
-     "cells": "Q438:T438 Q428:T428 Q418:T418 Q408:T408 Q398:T398 Q388:T388 Q378:T378 Q368:T368 Q358:T358 Q348:T348 Q338:T338 Q328:T328 Q318:T318 Q308:T308 Q298:T298 Q288:T288 Q278:T278 Q268:T268 Q258:T258 Q248:T248 Q238:T238 Q228:T228 Q218:T218 Q208:T208 Q198:T198 Q188:T188 Q178:T178 Q168:T168 Q158:T158 Q148:T148 Q138:T138 Q128:T128 Q118:T118 Q108:T108 Q98:T98 Q88:T88 Q78:T78 Q68:T68 Q58:T58 Q48:T48 Q38:T38 Q28:T28 Q18:T18 AQ438:AT438 AQ428:AT428 AQ418:AT418 AQ408:AT408 AQ398:AT398 AQ388:AT388 AQ378:AT378 AQ368:AT368 AQ358:AT358 AQ348:AT348 AQ338:AT338 AQ328:AT328 AQ318:AT318 AQ308:AT308 AQ298:AT298 AQ288:AT288 AQ278:AT278 AQ268:AT268 AQ258:AT258 AQ248:AT248 AQ238:AT238 AQ228:AT228 AQ218:AT218 AQ208:AT208 AQ198:AT198 AQ188:AT188 AQ178:AT178 AQ168:AT168 AQ158:AT158 AQ148:AT148 AQ138:AT138 AQ128:AT128 AQ118:AT118 AQ108:AT108 AQ98:AT98 AQ88:AT88 AQ78:AT78 AQ68:AT68 AQ58:AT58 AQ48:AT48 AQ38:AT38 AQ28:AT28 AQ18:AT18"
-    },
-    {
-     "sheet": "5",
-     "cells": "Q130:T130 Q21:T21 Q31:T31 Q41:T41 Q51:T51 Q61:T61 Q71:T71 Q90:T90 Q100:T100 Q110:T110 Q120:T120 Q140:T140 Q150:T150 Q170:T170 Q180:T180 Q190:T190 Q160:T160 Q220:T220 Q230:T230 Q200:T200 Q210:T210"
-    },
-    {
-     "sheet": "6",
-     "cells": "Q70:T70 Q60:T60 Q50:T50 Q40:T40 Q30:T30 Q20:T20"
-    },
-    {
-     "sheet": "9Y",
-     "cells": "Q70:T70 Q60:T60 Q50:T50 Q40:T40 Q30:T30 Q20:T20"
+     "sheet": "3.",
+     "cells": "B53:E53"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "tanim-c2000-c2080": {
-   "id": "tanim-c2000-c2080",
-   "source": "Tanım!C2000:C2080",
+  "tanim-m131-m145": {
+   "id": "tanim-m131-m145",
+   "source": "Tanım!M131:M145",
    "items": [
-    "ÇEV-02",
-    "ZMN-KYN-02",
-    "ÇEV-01",
-    "ÇEV-03",
+    "6. SOMUT TESPİTLER",
+    "Kod",
+    "Aranmadı"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "X51:Z55 U54:W55 U56:Z57"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-w133-w144": {
+   "id": "tanim-w133-w144",
+   "source": "Tanım!W133:W144",
+   "items": [
+    "Görüş Koşulları (Karanlık/Aydınlık)",
+    "İnsan Faktörü (Biyolojik Saat ve Davranış)",
+    "Önleyici Tedbirler İçin Kullanımı",
+    "Gece Saatleri (Güneş Batımı - Güneş Doğumu): Özellik: Görüş mesafesi azalır, derinlik algısı düşer, kontrastlar zorlaşır ve yol üzerindeki engeller daha geç fark edilir.Kaza Eğilimi: Özellikle aydınlatmanın yetersiz olduğu karayollarında ciddi yaralanmalı ve ölümlü kaza oranı artar. Sürücünün yorgunluğu ve alkol etkisi gibi faktörler bu saatlerde daha baskındır.",
+    "Sabah Erken Saatler (04:00 - 07:00): Özellik: Biyolojik saatin en düşük performans gösterdiği, uykusuzluk ve dikkat dağınıklığının zirve yaptığı saatlerdir. Kaza Eğilimi: Özellikle ticari araç sürücüleri (uzun yol kamyonları, otobüsler) arasında yorgunluğa bağlı dalgınlık kazaları bu saatlerde artış gösterir.",
+    "Polis Devriyesi: Kaza yoğunluğunun arttığı saatlerde (örneğin iş çıkışları veya gece geç saatler) trafik denetimlerini artırmak.Aydınlatma Yatırımları: Gece kaza oranının yüksek olduğu bölgelerde karayolu aydınlatmasını güçlendirmek.Eğitim Kampanyaları: Belirli saat dilimlerine özgü tehlikelere (örneğin sabah erken saatlerde yorgunluk, hafta sonu gece saatlerinde alkol) odaklanan bilinçlendirme çalışmaları yapmak.",
+    "Alacakaranlık Saatleri (Şafak ve Gün Batımı): Özellik: Gözün farklı ışık seviyelerine uyum sağlamakta zorlandığı (adaptasyon) kritik geçiş anlarıdır.Kaza Eğilimi: Güneşin alçaktan vurması (göz kamaşması) nedeniyle kısa süreli körlük yaşanabilir ve bu da kaza riskini yükseltir."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F58:T59 F88:T89"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-v131-v145": {
+   "id": "tanim-v131-v145",
+   "source": "Tanım!V131:V145",
+   "items": [
+    "8. TEDBİR ALMA DURUMU",
+    "kod",
+    "TEB.001",
+    "TEB.002",
+    "TEB.003",
+    "TEB.004",
+    "TEB.005",
+    "TEB.006",
+    "TEB.007"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U58:Z59"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-k171-k185": {
+   "id": "tanim-k171-k185",
+   "source": "Tanım!K171:K185",
+   "items": [
+    "5. DURUM SINIFLANDIRMASI",
+    "Kod",
+    "ÇEV-01.01",
+    "ÇEV-01.02",
+    "ÇEV-01.03",
+    "ÇEV-01.04",
+    "ÇEV-01.05",
+    "ÇEV-01.06",
+    "ÇEV-01.07",
+    "ÇEV-01.08",
+    "ÇEV-01.09",
+    "ÇEV-01.10",
+    "ÇEV-01.11",
+    "ÇEV-01.12",
+    "ÇEV-01.13"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "B83:E83"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-i171-i185": {
+   "id": "tanim-i171-i185",
+   "source": "Tanım!I171:I185",
+   "items": [
+    "Teknik Tanım",
+    "Hava durumunun olay mekanizmasına teknik etkisi bulunmuyor",
+    "Hava durumu olayın çevresel koşullarından biridir ancak doğrudan etkisi gösterilemiyor",
+    "Meteorolojik koşul olay mekanizmasını belirli ölçüde etkilemiş",
+    "Meteorolojik koşulun olay mekanizmasına doğrudan etkisi gösterilmiş",
+    "Meteorolojik koşul bulunmasaydı incelenen olay mekanizmasının gerçekleşmeyeceği teknik olarak ortaya konulmuş",
+    "Veri yetersizliği nedeniyle nedensellik derecesi belirlenemiyor"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F78:M80"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-j171-j185": {
+   "id": "tanim-j171-j185",
+   "source": "Tanım!J171:J185",
+   "items": [
+    "Gün Durumu Bakımından Uygulama",
+    "Meteorolojik koşul mevcut olmakla birlikte olay mekanizmasına etkisi gösterilemiyor",
+    "Yağmur, kar, sis, rüzgâr vb. olay çevresinin koşullarını oluşturuyor",
+    "Meteorolojik olay görüş, yüzey veya çevresel koşulları değiştirerek olayın gelişimine katkı sağlamış",
+    "Yağış, sis, rüzgâr, kar, buzlanma vb. ile olay mekanizması arasında doğrudan teknik ilişki kurulmuş",
+    "Meteorolojik olay veya onun oluşturduğu sonuç olay mekanizmasının zorunlu unsuru hâline gelmiş",
+    "Meteorolojik durum veya olay üzerindeki etkisi yeterli veriden belirlenemiyor"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "S78:Z80"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-m171-m185": {
+   "id": "tanim-m171-m185",
+   "source": "Tanım!M171:M185",
+   "items": [
+    "6. SOMUT TESPİTLER",
+    "Kod",
+    "ST-HAV-01",
+    "ST-HAV-02",
+    "ST-HAV-03",
+    "ST-HAV-04",
+    "ST-HAV-05",
+    "ST-HAV-06",
+    "ST-HAV-07",
+    "ST-HAV-08",
+    "ST-HAV-09"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U84:Z85 X81:Z83 X111:Z113 X141:Z143"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-o173-o185": {
+   "id": "tanim-o173-o185",
+   "source": "Tanım!O173:O185",
+   "items": [
+    "İNC-HAV-01",
+    "İNC-HAV-02",
+    "İNC-HAV-03",
+    "İNC-HAV-04",
+    "İNC-HAV-05",
+    "İNC-HAV-06",
+    "İNC-HAV-07",
+    "İNC-HAV-08",
+    "İNC-HAV-09"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U86:Z87 U116:Z117 X146:Z147 X176:Z177"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-v171-v185": {
+   "id": "tanim-v171-v185",
+   "source": "Tanım!V171:V185",
+   "items": [
+    "8. TEDBİR ALMA DURUMU",
+    "ST.TBR01",
+    "ST.TBR02",
+    "ST.TBR03",
+    "ST.TBR04",
+    "ST.TBR05",
+    "ST.TBR06"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U88:Z89"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-h173-h181": {
+   "id": "tanim-h173-h181",
+   "source": "Tanım!H173:H181",
+   "items": [
+    "Bağ yok",
+    "Ortam belirleyici",
+    "Katkı sağlayıcı",
+    "Doğrudan etkili",
+    "Kritik / zorunlu bağ",
+    "Belirlenemedi",
+    "Olası Nedensellik"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "V73:Z77 V103:Z107"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-w211-w225": {
+   "id": "tanim-w211-w225",
+   "source": "Tanım!W211:W225",
+   "items": [
+    "İnceleme Durumu"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F118:T119"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-v201-v215": {
+   "id": "tanim-v201-v215",
+   "source": "Tanım!V201:V215",
+   "items": [
+    "8. TEDBİR ALMA DURUMU",
+    "ST-02 — Yolun Sınıfına Göre Tedbir Alma Önerileri",
+    "Yolun sınıfı değerlendirilirken yalnızca yolun adı değil; yolun kullanım amacı, trafik yoğunluğu, araç türleri, hız koşulları, yol geometrisi ve güvenlik ihtiyaçları birlikte ele alınmalıdır.",
+    "ST-02 açısından temel ayrım: Yol sınıfının kendisi bir kusur veya ihlal olarak kabul edilmemelidir. Yol sınıfına göre beklenen teknik özellik, sahadaki gerçek durum ve varsa güvenlik eksikliği ayrı kaydedilmeli; eksikliğin kazayla nedensellik bağı ayrıca değerlendirilmelidir."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "X118:Z119 X148:Z149 X178:Z179"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-q211-q225": {
+   "id": "tanim-q211-q225",
+   "source": "Tanım!Q211:Q225",
+   "items": [
+    "8. İNCELEME ALANI DELİL KODLAMASI",
+    "İnceleme Alanı",
+    "Yolun resmî sınıfı",
+    "Yolun idari statüsü",
+    "Yolun işletici / sorumlu kurumu",
+    "Yol projesi",
+    "Yolun hizmete alınması",
+    "Fiilî kullanım biçimi",
+    "Fiilî kullanım biçimi",
+    "Trafik yapısı",
+    "Olay yeri bilgileri",
+    "Yolun geçmiş sınıf ve kullanım durumu"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F116:T117"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-n211-n225": {
+   "id": "tanim-n211-n225",
+   "source": "Tanım!N211:N225",
+   "items": [
+    "Somut Tespit",
+    "Yolun resmî sınıfı tespit edildi",
+    "Yolun olay tarihindeki fiilî kullanım biçimi tespit edildi",
+    "Resmî yol sınıfı ile fiilî kullanım uyumlu",
+    "Resmî yol sınıfı ile fiilî kullanım farklı",
+    "Yolun kullanım veya işlevinin zaman içinde değiştiği tespit edildi",
+    "Yolun yeniden sınıflandırıldığı tespit edildi",
+    "Yol birden fazla yol sınıfının özelliklerini gösteriyor",
+    "Yol sınıfına ilişkin kayıtlar arasında farklılık bulunuyor",
+    "Yolun sınıfı somut olarak belirlenemedi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F114:T115"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-m211-m225": {
+   "id": "tanim-m211-m225",
+   "source": "Tanım!M211:M225",
+   "items": [
+    "6. SOMUT TESPİTLER",
+    "Kod",
+    "ST-YOS-01",
+    "ST-YOS-02",
+    "ST-YOS-03",
+    "ST-YOS-04",
+    "ST-YOS-05",
+    "ST-YOS-06",
+    "ST-YOS-07",
+    "ST-YOS-08",
+    "ST-YOS-09"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U114:Z115 X144:Z145 X174:Z175"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-v201-v225": {
+   "id": "tanim-v201-v225",
+   "source": "Tanım!V201:V225",
+   "items": [
+    "8. TEDBİR ALMA DURUMU",
+    "ST-02 — Yolun Sınıfına Göre Tedbir Alma Önerileri",
+    "Yolun sınıfı değerlendirilirken yalnızca yolun adı değil; yolun kullanım amacı, trafik yoğunluğu, araç türleri, hız koşulları, yol geometrisi ve güvenlik ihtiyaçları birlikte ele alınmalıdır.",
+    "ST-02 açısından temel ayrım: Yol sınıfının kendisi bir kusur veya ihlal olarak kabul edilmemelidir. Yol sınıfına göre beklenen teknik özellik, sahadaki gerçek durum ve varsa güvenlik eksikliği ayrı kaydedilmeli; eksikliğin kazayla nedensellik bağı ayrıca değerlendirilmelidir."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U118:W119"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-k211-k225": {
+   "id": "tanim-k211-k225",
+   "source": "Tanım!K211:K225",
+   "items": [
+    "5. DURUM SINIFLANDIRMASI",
+    "1 Cadde",
+    "2 Sokak",
+    "3 Otoyol",
+    "4 Devlet yolu",
+    "5 Köy yolu",
+    "6 Bölünmüş yol",
+    "7 Tek yönlü yol",
+    "8 İki yönlü yol",
+    "9 Bağlantı yolu",
+    "10 Servis yolu",
+    "11 Orman yolu",
+    "12 Park alanı",
+    "13 Tesis/mülk önü veya içi",
+    "14 Su yolu taşıtı"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "B113:E113"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-i211-i225": {
+   "id": "tanim-i211-i225",
+   "source": "Tanım!I211:I225",
+   "items": [
+    "Teknik Tanım",
+    "Yol sınıfının olay mekanizmasına teknik etkisi bulunmuyor",
+    "Yol sınıfı olayın gerçekleştiği trafik ortamını belirliyor ancak doğrudan etkisi gösterilemiyor",
+    "Yol sınıfına bağlı özellikler olay mekanizmasına belirli ölçüde katkı sağlıyor",
+    "Yol sınıfı veya sınıfa bağlı düzenleme ile olay mekanizması arasında doğrudan teknik ilişki gösterilmiş",
+    "Yol sınıfına bağlı durum bulunmasaydı incelenen olay mekanizmasının gerçekleşmeyeceği teknik olarak ortaya konulmuş",
+    "Veri yetersizliği nedeniyle nedensellik derecesi belirlenemiyor"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F108:M110"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-j211-j225": {
+   "id": "tanim-j211-j225",
+   "source": "Tanım!J211:J225",
+   "items": [
+    "Yolun Sınıfı Bakımından Uygulama",
+    "Yolun sınıfı belirlenmiş olmakla birlikte olayın oluşumu veya gelişimiyle teknik bağlantısı bulunmuyor",
+    "Yol sınıfı; trafik yapısını, kullanım biçimini ve olayın gerçekleştiği yol ortamını belirliyor",
+    "Yolun sınıfına bağlı trafik yoğunluğu, araç çeşitliliği, erişim veya kullanım özellikleri olayın gelişimine katkı sağlıyor",
+    "Yol sınıfı ile fiilî kullanım arasındaki farklılığın olay mekanizmasına doğrudan etkisi belirlenmiş",
+    "Yol sınıfı veya sınıf–fiilî kullanım farklılığı olay mekanizmasının gerçekleşmesinde zorunlu unsur hâline gelmiş",
+    "Yolun sınıfı, fiilî kullanımı veya bunların olay üzerindeki etkisi yeterli veriden belirlenemiyor"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "S108:Z110"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-h252-h282": {
+   "id": "tanim-h252-h282",
+   "source": "Tanım!H252:H282",
+   "items": [
+    "Nedensellik Derecesi",
+    "Bağ yok",
+    "Ortam belirleyici",
+    "Katkı sağlayıcı",
+    "Doğrudan etkili",
+    "Kritik / zorunlu bağ",
+    "Belirlenemedi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "V133:Z137 V163:Z167 V193:Z197 V223:Z227"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-i251-i265": {
+   "id": "tanim-i251-i265",
+   "source": "Tanım!I251:I265",
+   "items": [
+    "Teknik Tanım",
+    "Akış yönünün olay mekanizmasına teknik etkisi bulunmuyor",
+    "Akış yönü olayın gerçekleştiği trafik düzenini belirliyor ancak doğrudan etkisi gösterilemiyor",
+    "Akış yönüne bağlı trafik hareketleri olay mekanizmasına belirli ölçüde katkı sağlıyor",
+    "Akış yönüne ilişkin hareket veya düzenlemenin olay mekanizmasına doğrudan etkisi gösterilmiş",
+    "Akış yönüne ilişkin durum bulunmasaydı incelenen çatışma mekanizmasının gerçekleşmeyeceği teknik olarak ortaya konulmuş",
+    "Veri yetersizliği nedeniyle nedensellik derecesi belirlenemiyor"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F138:M140"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-j251-j275": {
+   "id": "tanim-j251-j275",
+   "source": "Tanım!J251:J275",
+   "items": [
+    "Yolun Akış Yönü Bakımından Uygulama",
+    "Yolun akış yönü belirlenmiş olmakla birlikte olayın oluşumu veya gelişimiyle teknik bağlantısı bulunmuyor",
+    "Tek veya çift yönlü trafik düzeni olayın gerçekleştiği hareket ortamını oluşturuyor",
+    "Trafik akımlarının yönü, karşılaşma veya kesişme biçiminin oluşmasına katkı sağlıyor",
+    "Ters yön, yanlış yön veya belirlenen akışa aykırı hareket olay mekanizmasına doğrudan katılmış",
+    "Akış yönüne aykırı hareket veya yön düzenindeki farklılık olay mekanizmasının gerçekleşmesinde zorunlu unsur hâline gelmiş",
+    "Yolun akış yönü veya araçların gerçek hareket yönleri yeterli veriden belirlenemiyor"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "S138:Z140"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-l252-l275": {
+   "id": "tanim-l252-l275",
+   "source": "Tanım!L252:L275",
+   "items": [
+    "Akış Yönü",
+    "Tek yönlü",
+    "Çift yönlü",
+    "Bölünmüş yol – tek yönlü taşıt yolu",
+    "Değişken / zaman kontrollü yön",
+    "Geçici trafik düzenine bağlı yön",
+    "Akış yönü değiştirilmiş",
+    "Fiilî akış ile belirlenmiş yön farklı",
+    "Diğer",
+    "Belirlenemedi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "B143:E143"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-o251-o285": {
+   "id": "tanim-o251-o285",
+   "source": "Tanım!O251:O285",
+   "items": [
+    "Somut Tespit",
+    "Yolun belirlenmiş akış yönü tespit edildi",
+    "Olay tarihindeki fiilî trafik akışı tespit edildi",
+    "Araçların olay öncesindeki gerçek hareket yönleri tespit edildi",
+    "Fiilî trafik akışı belirlenmiş akış yönüyle uyumlu",
+    "Fiilî trafik akışı belirlenmiş akış yönünden farklı",
+    "Araç hareketinin belirlenmiş akış yönüne aykırı olduğu tespit edildi",
+    "Geçici veya değiştirilmiş trafik yönü bulunduğu tespit edildi",
+    "Akış yönünü gösteren işaretleme / düzenleme mevcut",
+    "Akış yönü işaretleme veya düzenlemesinin bulunmadığı tespit edildi",
+    "Yolun akış yönü somut olarak belirlenemedi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F144:T145"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-r251-r285": {
+   "id": "tanim-r251-r285",
+   "source": "Tanım!R251:R285",
+   "items": [
+    "8. İNCELEME ALANI DELİL KODLAMASI",
+    "İnceleme Alanı",
+    "Yolun belirlenmiş akış yönü",
+    "Akış yönü işaretleri",
+    "Akış yönü işaretleri",
+    "Araçların gerçek hareket yönleri",
+    "Araçların konum ve hareketleri",
+    "Yatay işaretleme",
+    "Elektronik / değişken yön düzeni",
+    "Geçici trafik düzenlemesi",
+    "Hareket doğrultularının teknik belirlenmesi",
+    "Geçmiş akış yönü düzenlemeleri"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F146:T147"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-p251-p285": {
+   "id": "tanim-p251-p285",
+   "source": "Tanım!P251:P285",
+   "items": [
+    "7. İNCELEME DURUMU",
+    "Kod",
+    "İNC-AKY-01",
+    "İNC-AKY-02",
+    "İNC-AKY-03",
+    "İNC-AKY-04",
+    "İNC-AKY-05",
+    "İNC-AKY-06",
+    "İNC-AKY-07",
+    "İNC-AKY-08",
+    "İNC-AKY-09"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U146:W147 U176:W177"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-n252-n285": {
+   "id": "tanim-n252-n285",
+   "source": "Tanım!N252:N285",
+   "items": [
+    "Kod",
+    "ST-AKY-01",
+    "ST-AKY-02",
+    "ST-AKY-03",
+    "ST-AKY-04",
+    "ST-AKY-05",
+    "ST-AKY-06",
+    "ST-AKY-07",
+    "ST-AKY-08",
+    "ST-AKY-09",
+    "ST-AKY-10"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U144:W145 U174:W175"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-w251-w285": {
+   "id": "tanim-w251-w285",
+   "source": "Tanım!W251:W285",
+   "items": [
+    "8. TEDBİR ALMA DURUMU"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U148:W149 U178:W179"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-z252-z280": {
+   "id": "tanim-z252-z280",
+   "source": "Tanım!Z252:Z280",
+   "items": [
+    "1. Tespit ve Maddi Gerçek",
+    "Dosya kapsamındaki olay yeri incelemeleri neticesinde; kaza mahallindeki trafik akış düzeninin [Örn: Tek Yön / Geçici Akış Değişimi / Bölünmüş Yol] niteliğinde olduğu, ancak sürücünün bu akış karakteristiğini zamanında algılamasını sağlayacak normatif düşey/yatay uyarı ve işaretlemelerin yetersiz veya standart dışı olduğu saptanmıştır.",
+    "2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)",
+    "Trafik akış düzeninin gerektirdiği altyapı ve uyarı sistemleri, sürücünün bilinçli ve güvenli reaksiyon vermesini sağlayan temel emniyet unsurlarıdır. İnceleme konusu olayda yolun akış karakteristiğindeki belirsizlik veya uyarı eksikliği:",
+    "Sürücünün ilk teknik algılanabilir an ile gerçek algılama anı arasındaki karar süresini uzatmıştır.",
+    "Sürücünün sahip olduğu kullanılabilir zaman penceresini (",
+    ") trafik akışının dinamiklerine uyum sağlayamayacak kadar daraltmıştır.",
+    "3. Karşı-Olgusal (ZMN-K) Değerlendirme",
+    "Eğer kural ve standartlara uygun olarak akış yönü net bir şekilde işaretlenmiş veya fiziki olarak düzenlenmiş olsaydı, sürücü yaklaşım hızını ve manevra planını buna göre erkenden şekillendirebilecek, çatışma riskini ortadan kaldırabilecekti.",
+    "4. Sonuç ve Hukuki/Teknik Kanaat",
+    "Sürücülere atfedilen soyut kusur değerlendirmeleri, yolun akış karakteristiğindeki altyapı ve işaretleme eksikliklerinin yarattığı algılama yanılgıları göz ardı edilerek yapılamaz. SERES TEKNİK ST-02 metodolojisi gereği; kazanın oluşumunda idarenin/yapımcı kuruluşun sorumluluğunda olan akış düzeni ve işaretleme eksikliğinin, sürücünün kaçınma imkânını kısıtlayan tali/asli dışsal etken olduğu teknik ve bilimsel bir gerçeklik olarak mütalaa olunur."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F150:Z152 F180:Z182"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-j291-j311": {
+   "id": "tanim-j291-j311",
+   "source": "Tanım!J291:J311",
+   "items": [
+    "Yol / Fiziksel Altyapı Bakımından",
+    "Yol özellikleri standartlara uygun ve olayla ilişkisiz",
+    "Yol tipi, eğim ve şerit sayısı belirleniyor",
+    "Görüş kısıtı, eğim etkisi veya sürtünme faktörü mevcut",
+    "Teknik incelemeyle gösterilmiş (örn. erimiş asfalt/gizli buzlanma)",
+    "İlgili teknik modülde belirlenir",
+    "Veri yetersiz / çelişkili"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "S168:Z170 S228:Z230"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-i291-i310": {
+   "id": "tanim-i291-i310",
+   "source": "Tanım!I291:I310",
+   "items": [
+    "Teknik Anlam",
+    "Yol verisinin olay mekanizmasıyla teknik bağlantısı yok",
+    "Yolun temel geometrik ve fiziksel yapısını ortaya koyuyor",
+    "Yolun fiziksel özellikleri olay mekanizmasına katkı sunuyor",
+    "Yolun fiziksel durumu olayın oluşumuna doğrudan katılmış",
+    "Yol etkisi bulunmasaydı incelenen mekanizmanın gerçekleşmeyeceği gösterilmiş",
+    "Yolun olay öncesi fiziksel durumu yeterince belirlenemiyor"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F168:M170 F228:M230"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-l294-l310": {
+   "id": "tanim-l294-l310",
+   "source": "Tanım!L294:L310",
+   "items": [
+    "1. Tek Yönlü Yol",
+    "2. Çift Yönlü Yol",
+    "3. Bölünmüş Yol",
+    "4. Çok Şeritli Yol",
+    "5. Kavşak Kolu / Bağlantı Kolu",
+    "6. Eğimli Yol / Rampalı Yol",
+    "7. Yatay Kurp / Viraj",
+    "Belirlenemedi",
+    "Durum",
+    "Kuru asfalt / beton yüzey",
+    "Islak / nemli yüzey",
+    "Buzlu / karlı yüzey",
+    "Bozuk / deforme kaplama",
+    "Aydınlatma yetersiz / karanlık ortam",
+    "Görüşü engelleyen fiziki çevre unsurları / parklanma mevcut",
+    "Yol çalışması / geçici fiziki daralma"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "B173:E173"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-y251-y279": {
+   "id": "tanim-y251-y279",
+   "source": "Tanım!Y251:Y279",
+   "items": [
+    "İnceleme Durumu",
+    "1. Tek yönlü trafik akışı: Yolun tek yönlü işletilmesine uygun trafik düzenlemesi, yön işaretleri ve şerit işaretlemeleri sağlanmalıdır.",
+    "2. Çift yönlü trafik akışı: Karşı yönlerden gelen araçların güvenli biçimde ayrılması için yol çizgileri, ayırıcılar ve gerekli diğer önlemler değerlendirilmelidir.",
+    "3. Aynı yönde kesintisiz akış: Araçların hız farklılıkları, takip mesafeleri ve şerit kullanımları dikkate alınarak güvenli trafik akışı sağlanmalıdır.",
+    "4. Karşı yönlü akış: Karşı yönden gelen araçlarla çarpışma riskini azaltacak fiziksel veya yatay işaretlemeye dayalı ayrım tedbirleri değerlendirilmelidir.",
+    "5. Çok şeritli akış: Şeritlerin kullanım amacı, şerit değiştirme alanları ve şeritler arasındaki geçişler düzenlenmelidir.",
+    "6. Şerit daralması: Daralan yol kesimlerinde sürücülerin önceden uyarılması, birleşme alanının düzenlenmesi ve ani manevraların azaltılması sağlanmalıdır.",
+    "7. Şerit birleşmesi: Birleşen trafik akımlarının güvenli katılımı için yeterli mesafe, uygun işaretleme ve gerektiğinde hız düzenlemesi sağlanmalıdır.",
+    "8. Şerit ayrılması: Ayrılan trafik akımlarının doğru yönlendirilmesi için yeterli ön uyarı, yön levhası ve yol çizgisi kullanılmalıdır.",
+    "9. Katılım akışı: Bağlantı yollarından ana yola katılan araçların hızlanma ve katılım alanları ile ana yol trafiğinin görüş koşulları değerlendirilmelidir.",
+    "10. Ayrılma akışı: Ana yoldan ayrılan araçların son anda şerit değiştirmesini azaltacak yönlendirme ve yeterli ayrılma mesafesi sağlanmalıdır.",
+    "11. Kavşak akışı: Kesişen trafik akımlarının geçiş sırası, görüş mesafesi, sinyalizasyon ve kavşak geometrisi birlikte değerlendirilmelidir.",
+    "12. Dönüş akışı: Sağa ve sola dönüşlerde karşı yön, yaya ve bisiklet hareketleriyle oluşabilecek çatışmalar azaltılmalıdır.",
+    "13. Dönel kavşak akışı: Kavşağa giriş, kavşak içi dolaşım ve çıkış hareketlerinin anlaşılır ve güvenli olması sağlanmalıdır.",
+    "14. Yavaşlayan trafik akışı: Ani yavaşlama ve kuyruk oluşumu riski bulunan kesimlerde erken uyarı, yeterli takip mesafesi ve uygun trafik yönetimi tedbirleri değerlendirilmelidir.",
+    "15. Duran trafik ve kuyruklar: Kuyruk sonuna yaklaşan sürücülerin önceden uyarılması ve arkadan çarpma riskinin azaltılması için uygun önlemler alınmalıdır.",
+    "16. Dur-kalk trafik: Sık durma ve hareket etmenin yaşandığı kesimlerde trafik akışını düzenleyen sinyalizasyon, kavşak yönetimi ve gerekli işaretlemeler incelenmelidir.",
+    "17. Yoğun trafik akışı: Trafik hacmi ve yol kapasitesi arasındaki uyum değerlendirilmeli; kapasite yetersizliği, kuyruk ve ani şerit değişiklikleri için tedbir geliştirilmelidir.",
+    "18. Hız farklılıkları: Ağır taşıtlar, hafif araçlar ve diğer araç grupları arasındaki hız farklılıklarının akış güvenliğine etkisi incelenmelidir.",
+    "19. Sollama akışı: Sollamanın güvenli olduğu ve yasaklandığı kesimler açıkça belirlenmeli; görüş mesafesi ve karşı yön trafiği dikkate alınmalıdır.",
+    "20. Trafik akışına katılan yavaş araçlar: Yol kenarından, tesislerden veya tali yollardan katılan yavaş araçların ana trafik akımıyla güvenli biçimde birleşmesi sağlanmalıdır.",
+    "21. Yaya akışı: Yaya geçiş noktaları, yaya yoğunluğu ve araç akışı arasındaki çatışmalar değerlendirilerek güvenli geçiş düzenlemeleri yapılmalıdır.",
+    "22. Bisiklet ve mikromobilite akışı: Bisiklet ve uygun mikromobilite hareketleriyle motorlu araç akışının kesiştiği alanlarda güvenli ayrım veya geçiş düzenlemeleri sağlanmalıdır.",
+    "23. Toplu taşıma akışı: Otobüs durakları, dur-kalk hareketleri ve toplu taşıma araçlarının trafik akışına katılımı güvenlik açısından değerlendirilmelidir.",
+    "24. Ağır taşıt akışı: Ağır taşıtların katılım, dönüş, şerit değiştirme ve yavaşlama hareketleri için aracın boyutları ve hareket özellikleri dikkate alınmalıdır.",
+    "25. Tehlikeli madde taşıyan araçların akışı: Taşıma güzergâhı, trafik kısıtlamaları ve acil durum erişimiyle ilgili uygulanabilir özel düzenlemeler kontrol edilmelidir.",
+    "26. Askerî ve özel görev araçlarının akışı: Araçların olağan trafik içindeki hareketleri ile özel görev koşulları birbirinden ayrılmalı; uygulanabilir trafik ve görev düzenlemeleri incelenmelidir.",
+    "27. Trafik akışının geçici değiştirilmesi: Yol çalışması, kaza, arıza veya başka bir engel nedeniyle akış değiştiğinde geçici yönlendirme ve güvenlik tedbirleri uygulanmalıdır."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F148:T149"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-l331-l350": {
+   "id": "tanim-l331-l350",
+   "source": "Tanım!L331:L350",
+   "items": [
+    "Kaplama Cinsi",
+    "Beton",
+    "Parke",
+    "Stabilize",
+    "Asfalt",
+    "Kaplama cinsi önerisi",
+    "Mıcır / granüler yüzey",
+    "Karma / geçişli kaplama",
+    "Diğer",
+    "Taş kaplama",
+    "Toprak"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "B203:E203"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-m326-m338": {
+   "id": "tanim-m326-m338",
+   "source": "Tanım!M326:M338",
+   "items": [
+    "Tanım: Çimento bağlayıcılı beton levhalardan oluşan, yüksek taşıma gücüne sahip ancak sürtünme katsayısı asfalt kaplamaya göre değişebilen sert yüzeyli yol kaplamasıdır.",
+    "Tanım: Kentsel dokularda veya tarihi güzergahlarda beton veya taş blokların kum yatak üzerine döşenmesiyle oluşan kaplama türüdür.",
+    "Tanım: Kum, çakıl ve kil gibi farklı tanecik boyutuna sahip malzemelerin belirli bir oranda karıştırılmasıyla sıkıştırılarak oluşturulan yarı sert yol yüzeyidir.",
+    "Tanım: Esnek kaplama sınıfında yer alan, bitüm bağlayıcı ve agrega karışımıyla teşkil edilen düzgün ve yüksek sürtünme katsayısına sahip yol yüzeyidir.",
+    "Tanım: Doğal zemin yapısının bırakıldığı veya gevşek malzeme serili olan, standart dışı veya geçici karakterdeki yol yüzeyidir."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U264:Z265 U294:Z295"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-o331-o351": {
+   "id": "tanim-o331-o351",
+   "source": "Tanım!O331:O351",
+   "items": [
+    "Somut Tespit",
+    "Kaplama cinsi tespit edildi",
+    "Kaplama olay alanı boyunca aynı",
+    "Kaplama cinsi olay alanında değişiyor",
+    "Birden fazla kaplama cinsi mevcut",
+    "Kaplama üzerinde onarım/yama alanı mevcut",
+    "Kaplama cinsi kayıtlarla uyumlu",
+    "Kaplama cinsi kayıtlarla farklı",
+    "Kaplama cinsi belirlenemedi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F204:T205 F234:T235"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-r331-r351": {
+   "id": "tanim-r331-r351",
+   "source": "Tanım!R331:R351",
+   "items": [
+    "İnceleme Alanı",
+    "Kaplama cinsi",
+    "Kaplama cinsi",
+    "Kaplama yapısı",
+    "Yol projesi",
+    "Bakım ve kaplama geçmişi",
+    "Olay anındaki yüzey"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F206:T207 F236:T237"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-y331-y351": {
+   "id": "tanim-y331-y351",
+   "source": "Tanım!Y331:Y351",
+   "items": [
+    "1. Tespit ve Maddi Gerçek",
+    "Dosya kapsamındaki olay yeri incelemeleri, fotoğraflar ve teknik tutanaklar neticesinde; kaza mahallindeki yol yüzeyinin [İlgili Kaplama Cinsi: Örn. Parke Taş / Stabilize / Bakımsız Asfalt / Bozulmuş Beton] niteliğinde olduğu, ancak yol kaplamasının olay tarihindeki hava ve trafik koşullarında (ıslaklık, balçık, aşınma vb.) taşıtın güvenli frenleme ve yönlenme için ihtiyaç duyduğu standart sürtünme katsayısını (",
+    ") karşılamadığı saptanmıştır.",
+    "2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)",
+    "Yol kaplama cinsi ve yüzey sürtünme katsayısı, sürücünün acil durumlarda başvurduğu frenleme mesafesinin (",
+    ") ve manevra limitlerinin temel belirleyicisidir. İnceleme konusu olayda kaplama yüzeyinin kusurlu veya uygunsuz olması:",
+    "Sürücünün normal şartlarda öngörebileceği durma mesafesini fiziksel olarak uzatmıştır.",
+    "Sürücünün tehlikeyi ilk algıladığı andan itibaren sahip olduğu kullanılabilir süre (",
+    ") ile aracın fiili duruş mesafesi arasındaki dengeyi bozarak kaçınma imkânını ortadan kaldırmıştır.",
+    "3. Karşı-Olgusal (ZMN-K) Değerlendirme",
+    "Eğer kural ve standartlara uygun, yeterli sürtünme direncine sahip bir kaplama cinsi tesis edilmiş veya gerekli yol bakım/uyarı tedbirleri alınmış olsaydı, sürücü frenleme anında aracı güvenli mesafede durdurabilecek veya yön kontrolünü kaybetmeyecekti.",
+    "4. Sonuç ve Hukuki/Teknik Kanaat",
+    "Sürücülere atfedilen soyut kusur değerlendirmeleri, yol yüzeyindeki kaplama kusurunun ve düşük sürtünme katsayısının yarattığı fiziksel kısıtlar göz ardı edilerek yapılamaz. SERES TEKNİK ST-02 metodolojisi gereği; kazanın oluşumunda idarenin/yapımcı kuruluşun sorumluluğunda olan kaplama cinsi ve yüzey kusurunun, sürücünün kaçınma imkânını kısıtlayan tali/asli dışsal etken olduğu teknik ve bilimsel bir gerçeklik olarak mütalaa olunur."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "F208:T209 F238:T239"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-w331-w351": {
+   "id": "tanim-w331-w351",
+   "source": "Tanım!W331:W351",
+   "items": [
+    "8.ALINABİLECEK TEDBİR",
+    "3. BİLİRKİŞİ GÖZÜ VE SÖZÜYLE ALINABİLECEK TEDBİRLER (İLLİYET BAĞI ANALİZİ)",
+    "Bilirkişi, kaza anındaki kaplama cinsinin doğurduğu risklere karşı aktörlerin (sürücü ve idare) alması gereken somut teknik tedbirleri matematiksel ve kinematik kısıtlar üzerinden rapora yansıtır:",
+    "A) SÜRÜCÜ BAZINDA ALINMASI GEREKEN TEDBİRLER (Hız ve Tedbir Uyum Bağlantısı)",
+    "Kaplama Mukavemetine Göre Hız Yönetimi: Sürücü, aracın hızını yasal sınır levhasına göre değil, altındaki kaplamanın kaza anındaki fiziksel durumuna (Örn: KAP-04 ıslak parke taş veya KAP-01 erimiş asfalt) göre ayarlamakla yükümlüdür. Bilirkişi sözüyle: \"Yasal hız sınırı 50 km/s olan bir yolda, kaplama cinsi ve ıslaklık nedeniyle sürtünme katsayısı 0.30'a düşmüşse, sürücünün hızını duruş mesafesini koruyacak şekilde teknik olarak 30 km/s seviyesine indirmesi kaçınılmaz bir mekanik tedbirdir.\"",
+    "Takip Mesafesinin Dinamik Artırılması: Kaplama cinsinin reaksiyon ve saf fren mesafesine etkisi hesaplanarak, standart 2 saniye kuralının, riskli kaplamalarda (mıcır, toprak, ıslak beton) 4-6 saniye bandına çıkarılması teknik bir sürüş tedbiridir.",
+    "B) YOL / İDARE BAZINDA ALINMASI GEREKEN TEDBİRLER (Altyapı ve İşaretleme Güvenliği)",
+    "Yüzey Sürtünme Sürdürülebilirliği (Makro ve Mikro Tekstür): İdare, yolun kaplama cinsine göre aşınan ve parlayan yüzeyleri (Örn: rijit betonun parlaması veya asfaltın erimesi) tespit ederek kazıma (frezeleme) veya yeniden kaplama tedbirlerini almak zorundadır.",
+    "Fiziksel Kısıtlara Uygun Levhalandırma: Kaplama cinsinin değiştiği noktalarda (Asfalttan sathi kaplamaya geçiş, parke taş başlangıcı) veya kaplamanın özelliğini yitirdiği alanlarda, sürücüyü uyaracak \"Gevşek Malzemeli Zemin\", \"Kaygan Yol\" veya \"Hız Tahdidi\" levhalarının eksiksiz konumlandırılması idari bir tedbirdir."
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U208:Z209 U238:Z239"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-p331-p351": {
+   "id": "tanim-p331-p351",
+   "source": "Tanım!P331:P351",
+   "items": [
+    "Kod",
+    "İNC-KPL-01",
+    "İNC-KPL-02",
+    "İNC-KPL-03",
+    "İNC-KPL-04",
+    "İNC-KPL-05",
+    "İNC-KPL-06",
+    "İNC-KPL-07"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U206:Z207 U236:Z237"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-n331-n351": {
+   "id": "tanim-n331-n351",
+   "source": "Tanım!N331:N351",
+   "items": [
+    "Kod",
+    "ST-KPL-01",
+    "ST-KPL-02",
+    "ST-KPL-03",
+    "ST-KPL-04",
+    "ST-KPL-05",
+    "ST-KPL-06",
+    "ST-KPL-07",
+    "ST-KPL-08"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "U204:Z205 U234:Z235 X201:Z203 X231:Z233"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-k291-k320": {
+   "id": "tanim-k291-k320",
+   "source": "Tanım!K291:K320",
+   "items": [
+    "5. DURUM SINIFLANDIRMASI",
+    "5.1 — Yol Geometrisi ve Tipi",
+    "Kod",
     "YOL-01",
     "YOL-02",
-    "ÇEV-04",
-    "YOL-06",
-    "YÜZ-01",
-    "YOL-07",
-    "TRF-02",
-    "ÇRP-01",
-    "KON-01",
-    "TRF-01",
-    "ÇEV-KUL-01",
     "YOL-03",
-    "YOL-08",
-    "YOL-05",
-    "YOL-ELM-01",
     "YOL-04",
+    "YOL-05",
+    "YOL-06",
+    "YOL-07",
+    "YOL-08",
+    "5.2 — Yol Yüzeyi ve Çevre Durumu",
+    "Kod",
     "YOL-09",
-    "SNY-01",
-    "GRŞ-01",
-    "GRŞ-02",
-    "GRŞ-03",
-    "GRŞ-04",
-    "YOL-11",
-    "BKM-KYT-01",
-    "ÇAL-01",
-    "ÇAL-İŞR-01",
-    "GÇT-01",
     "YOL-10",
+    "YOL-11",
     "YOL-12",
-    "RSK-01",
-    "ÇEV-05",
-    "ETS-01",
-    "HIZ-01",
     "YOL-13",
-    "GÖZ-01",
-    "SIN-01",
-    "YOL-ÖZL-01",
-    "ST02-04",
-    "ST02-11",
-    "ZMN-KYN-02",
-    "YOL-ELM-01",
-    "ÇEV-KUL-01",
-    "ÇRP-01",
-    "KON-01",
-    "BKM-KYT-01",
-    "YÇL-01",
-    "YÇL-İŞR-01",
-    "GÇT-01",
-    "ETS-01",
-    "GÖZ-01",
-    "SIN-01",
-    "YOL-ÖZL-01",
-    "ÇEV",
-    "ZMN",
-    "YOL",
-    "YÜZ",
-    "TRF",
-    "ÇRP",
-    "KON",
-    "GRŞ",
-    "SNY",
-    "BKM",
-    "YÇL",
-    "İŞR",
-    "GÇT",
-    "RSK",
-    "ETS",
-    "HIZ",
-    "GÖZ",
-    "SIN",
-    "ÖZL",
-    "OBS-01",
-    "LIM-01",
-    "ROAD-FEATURES-01",
-    "ST02-04",
-    "ST02-11"
+    "YOL-14",
+    "YOL-15",
+    "YOL-16"
    ],
    "usedBy": [
     {
-     "sheet": "3",
-     "cells": "P192 P182 P171 P160 P150 P140 P123 P109 P99 P89 P79 P69 P58 P46 P36 P26 P202 P212 P222 P250 P259 P278 P297 P269 P241 P232"
+     "sheet": "3.",
+     "cells": "X171:Z173"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "tanim-b968-b971": {
-   "id": "tanim-b968-b971",
-   "source": "Tanım!B968:B971",
+  "tanim-o291-o315": {
+   "id": "tanim-o291-o315",
+   "source": "Tanım!O291:O315",
    "items": [
-    "Rengi",
-    "Markası",
-    "Tipi",
-    "kg"
+    "Somut Tespit",
+    "Yolun tip ve şerit sayısı tespit edildi",
+    "Yol genişliği (şerit ve banket) ölçüldü",
+    "Yolun eğim yüzdesi (meyil) belirlendi",
+    "Viraj yarıçapı ve kurp özellikleri hesaplandı",
+    "Yol yüzeyi sürtünme katsayısı / durumu belirlendi",
+    "Görüş mesafesini kısıtlayan fiziki engel/parklanma saptandı",
+    "Yatay ve düşey işaretlemeler (çizgiler, levhalar) tespit edildi",
+    "Yol üzerinde aydınlatma durumu saptandı",
+    "Sürücünün alabileceği fiziki kaçınma/tedbir alanı tespit edildi",
+    "Olay yerinde yol çalışması / daralma olduğu saptandı",
+    "Yol geometrisinin kaza oluşumuna doğrudan etkisi belirlendi",
+    "Yol durumuna ilişkin somut veri saptanamadı"
    ],
    "usedBy": [
     {
-     "sheet": "4",
-     "cells": "B32:D32 AB32:AD32"
+     "sheet": "3.",
+     "cells": "F174:T175"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "tanim-c311-o311": {
-   "id": "tanim-c311-o311",
-   "source": "Tanım!C311:O311",
+  "tanim-r291-r315": {
+   "id": "tanim-r291-r315",
+   "source": "Tanım!R291:R315",
    "items": [
-    "1 Hususi (Özel)",
-    "2 Ticari",
-    "3 Emniyet",
-    "4 Askeri",
-    "5 Diğer Kamu Kuruluşu",
-    "6 Zirai",
-    "7 Yabancı"
+    "8. İNCELEME ALANI DELİL KODLAMASI",
+    "İnceleme Alanı",
+    "Kroki / Plan",
+    "Yol Ölçümü",
+    "Fotoğraf Kaydı",
+    "Kamera Kaydı",
+    "Sürtünme / Fren",
+    "Trafik İşaretleri"
    ],
    "usedBy": [
     {
-     "sheet": "4",
-     "cells": "E42:G42 AE42:AG42"
+     "sheet": "3.",
+     "cells": "F176:T177"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "tanim-g993-g998": {
-   "id": "tanim-g993-g998",
-   "source": "Tanım!G993:G998",
+  "tanim-y291-y320": {
+   "id": "tanim-y291-y320",
+   "source": "Tanım!Y291:Y320",
    "items": [
-    "Araç Muayesi",
-    "1. Periyodik Araç Muayenesi",
-    "2. Egzoz Gazı Emisyon Ölçümü",
-    "3. Tadilat Sonrası Muayene",
-    "4. Yola Elverişlilik Muayenesi"
+    "MÜTALAA METNİ:",
+    "1. Tespit ve Maddi Gerçek",
+    "Dosya kapsamındaki olay yeri incelemeleri, kroki ve teknik veriler neticesinde; kaza mahallindeki yol kesiminin [İlgili Geometrik Unsur: Örn. Yatay Kurp / Eğimli Yol / Bölünmüş Yol / Kavşak Kolu] niteliğinde olduğu, ancak yolun geometrisinin gerektirdiğifiziksel ve normatif standartların (görüş mesafesi, dever, şerit genişliği veya uyarı düzeni) olay tarihindeki koşulları karşılamadığı saptanmıştır.",
+    "2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)",
+    "Karayolu geometrik unsurları, sürücünün hız ve manevra limitlerini belirleyen temel emniyet sınırlarıdır. İnceleme konusu olayda söz konusu geometrik unsurun standart dışı veya kusurlu olması:",
+    "Sürücünün ilk teknik görülebilir an ile tehlikeyi algılama arasındaki geometrik zaman penceresini daraltmıştır.",
+    "Sürücünün ani bir tehlike karşısında başvurduğu manevra ve frenleme anında sahip olduğu kullanılabilir süre (",
+    ") ile güvenli durma mesafesi arasındaki fiziksel dengeyi bozmuştur.",
+    "3. Karşı-Olgusal (ZMN-K) Değerlendirme",
+    "Eğer kural ve standartlara uygun olarak [İlgili Geometrik Unsur] tasarlanmış veya gerekli teknik tedbirler alınmış olsaydı, sürücü yaklaşım hızını yolun geometrisine uygun şekilde erkenden ayarlayabilecek, görüş kısıtı ortadan kalkacak ve çatışma önlenebilecekti.",
+    "4. Sonuç ve Hukuki/Teknik Kanaat",
+    "Sürücülere atfedilen soyut kusur değerlendirmeleri, yolun geometrik yapısındaki eksikliklerin yarattığı fiziksel kısıtlar ve görüş engelleri göz ardı edilerek yapılamaz. SERES TEKNİK ST-02 metodolojisi gereği; kazanın oluşumunda idarenin/yapımcı kuruluşun sorumluluğunda olan yol geometrisi ve altyapı kusurunun, sürücünün kaçınma imkânını kısıtlayan tali/asli dışsal etken olduğu teknik ve bilimsel bir gerçeklik olarak mütalaa olunur.",
+    "BÖLÜM 2: BİLİRKİŞİNİN GEOMETRİK UNSUR EKSİKLİĞİ VEYA STANDART DIŞILIK HALİNDEKİ BİLİMSEL MÜTALAA ŞABLONU",
+    "SERES TEKNİK ST-02 metodolojisinde, yolun geometrik yapısındaki (örneğin viraj yarıçapının yetersizliği, eğim kusuru, bölünmüş yol standardının ani daralması veya kavşak kolu işaretleme eksikliği) uyumsuzluklar doğrudan \"Dışsal Fiziksel Kısıt ve Geometrik Algılama Yanılgısı\" olarak ele alınır.",
+    ") ve tasarım hızına uygun dever (enine eğim) verilmeli, görüş mesafesini kapatan engeller (yarma şevleri, bitki örtüsü) temizlenmeli veya ikaz levhalarıyla donatılmalıdır."
    ],
    "usedBy": [
     {
-     "sheet": "4",
-     "cells": "E52:G52 AE52:AG52"
+     "sheet": "3.",
+     "cells": "F178:T179"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "tanim-g1006-g1009": {
-   "id": "tanim-g1006-g1009",
-   "source": "Tanım!G1006:G1009",
+  "tanim-y330-y360": {
+   "id": "tanim-y330-y360",
+   "source": "Tanım!Y330:Y360",
    "items": [
-    "Emniyet kemeri",
-    "Kontrol"
+    "MÜTALAA METNİ:",
+    "1. Tespit ve Maddi Gerçek",
+    "Dosya kapsamındaki olay yeri incelemeleri, fotoğraflar ve teknik tutanaklar neticesinde; kaza mahallindeki yol yüzeyinin [İlgili Kaplama Cinsi: Örn. Parke Taş / Stabilize / Bakımsız Asfalt / Bozulmuş Beton] niteliğinde olduğu, ancak yol kaplamasının olay tarihindeki hava ve trafik koşullarında (ıslaklık, balçık, aşınma vb.) taşıtın güvenli frenleme ve yönlenme için ihtiyaç duyduğu standart sürtünme katsayısını (",
+    ") karşılamadığı saptanmıştır.",
+    "2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)",
+    "Yol kaplama cinsi ve yüzey sürtünme katsayısı, sürücünün acil durumlarda başvurduğu frenleme mesafesinin (",
+    ") ve manevra limitlerinin temel belirleyicisidir. İnceleme konusu olayda kaplama yüzeyinin kusurlu veya uygunsuz olması:",
+    "Sürücünün normal şartlarda öngörebileceği durma mesafesini fiziksel olarak uzatmıştır.",
+    "Sürücünün tehlikeyi ilk algıladığı andan itibaren sahip olduğu kullanılabilir süre (",
+    ") ile aracın fiili duruş mesafesi arasındaki dengeyi bozarak kaçınma imkânını ortadan kaldırmıştır.",
+    "3. Karşı-Olgusal (ZMN-K) Değerlendirme",
+    "Eğer kural ve standartlara uygun, yeterli sürtünme direncine sahip bir kaplama cinsi tesis edilmiş veya gerekli yol bakım/uyarı tedbirleri alınmış olsaydı, sürücü frenleme anında aracı güvenli mesafede durdurabilecek veya yön kontrolünü kaybetmeyecekti.",
+    "4. Sonuç ve Hukuki/Teknik Kanaat",
+    "Sürücülere atfedilen soyut kusur değerlendirmeleri, yol yüzeyindeki kaplama kusurunun ve düşük sürtünme katsayısının yarattığı fiziksel kısıtlar göz ardı edilerek yapılamaz. SERES TEKNİK ST-02 metodolojisi gereği; kazanın oluşumunda idarenin/yapımcı kuruluşun sorumluluğunda olan kaplama cinsi ve yüzey kusurunun, sürücünün kaçınma imkânını kısıtlayan tali/asli dışsal etken olduğu teknik ve bilimsel bir gerçeklik olarak mütalaa olunur."
    ],
    "usedBy": [
     {
-     "sheet": "4",
-     "cells": "E72:G72 AE72:AG72"
+     "sheet": "3.",
+     "cells": "F210:Z212 F240:Z242"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "tanim-g1013-g1016": {
-   "id": "tanim-g1013-g1016",
-   "source": "Tanım!G1013:G1016",
+  "tanim-i331-i350": {
+   "id": "tanim-i331-i350",
+   "source": "Tanım!I331:I350",
    "items": [
-    "Yolcu adedi",
-    "Fazla yolcu"
+    "Teknik Anlam",
+    "Kaplama cinsinin olay mekanizmasına teknik etkisi bulunmuyor",
+    "Kaplama olayın gerçekleştiği yol yüzeyi ortamını belirliyor ancak doğrudan etkisi gösterilemiyor",
+    "Kaplamanın özellikleri olay mekanizmasına belirli ölçüde katkı sağlıyor",
+    "Kaplama özelliğinin olay mekanizmasına doğrudan etkisi gösterilmiş",
+    "Kaplamaya ilişkin özellik bulunmasaydı aynı olay mekanizmasının gerçekleşmeyeceği teknik olarak gösterilmiş",
+    "Yeterli veri bulunmuyor"
    ],
    "usedBy": [
     {
-     "sheet": "4",
-     "cells": "E82:G82 AE82:AG82"
+     "sheet": "3.",
+     "cells": "F198:M200"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "tanim-g1020-g1021": {
-   "id": "tanim-g1020-g1021",
-   "source": "Tanım!G1020:G1021",
+  "tanim-j331-j350": {
+   "id": "tanim-j331-j350",
+   "source": "Tanım!J331:J350",
+   "items": [
+    "Yol / Fiziksel Altyapı Bakımından",
+    "Kaplama türünün olayın oluşumuna etkisi gösterilemiyor",
+    "Olay asfalt, beton, parke vb. yüzey üzerinde gerçekleşmiş",
+    "Kaplama özelliğinin araç–yol etkileşimini etkilediği belirlenmiş",
+    "Kaplama özelliği hareket, yönlendirme veya durma mekanizmasına doğrudan etki etmiş",
+    "Kaplamanın somut özelliği olay mekanizmasının gerçekleşmesinde zorunlu unsur hâline gelmiş",
+    "Kaplama cinsi veya etkisi belirlenemiyor",
+    "Kaplama Cinsi Bakımından Uygulama"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "S198:Z200"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-l373-l394": {
+   "id": "tanim-l373-l394",
+   "source": "Tanım!L373:L394",
+   "items": [
+    "1. Kuru",
+    "2. Nemli",
+    "3. Islak",
+    "4. Su Birikintili",
+    "5. Karlı",
+    "6. Sulu Kar",
+    "7. Buzlu",
+    "8. Çamurlu",
+    "9. Yağ / Akaryakıt",
+    "10. Kum / Mıcır / Gevşek Malzeme",
+    "11. Toprak / Malzeme Aşınması / Bozulma",
+    "12. Karma Yüzey Durumu",
+    "13. Diğer",
+    "14. Belirlenemedi"
+   ],
+   "usedBy": [
+    {
+     "sheet": "3.",
+     "cells": "B233:E233"
+    }
+   ],
+   "excel": "v2"
+  },
+  "tanim-l400-l409": {
+   "id": "tanim-l400-l409",
+   "source": "Tanım!L400:L409",
    "items": [],
    "usedBy": [
     {
-     "sheet": "4",
-     "cells": "E92:G92 AE92:AG92"
+     "sheet": "3.",
+     "cells": "B323:E323 B413:E413 B383:E383"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "tanim-g1248-g1252": {
-   "id": "tanim-g1248-g1252",
-   "source": "Tanım!G1248:G1252",
+  "tanim-m356-m371": {
+   "id": "tanim-m356-m371",
+   "source": "Tanım!M356:M371",
    "items": [
-    "Aynalar",
-    "İç Dikiz Aynası",
-    "Dış Dikiz Aynası"
+    "."
    ],
    "usedBy": [
     {
-     "sheet": "4",
-     "cells": "E402:G402 AE402:AG402"
+     "sheet": "3.",
+     "cells": "B293:E293"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "tanim-g1239-g1244": {
-   "id": "tanim-g1239-g1244",
-   "source": "Tanım!G1239:G1244",
+  "tanim-m387-m399": {
+   "id": "tanim-m387-m399",
+   "source": "Tanım!M387:M399",
    "items": [],
    "usedBy": [
     {
-     "sheet": "4",
-     "cells": "E392:G392 AE392:AG392"
+     "sheet": "3.",
+     "cells": "U324:Z325 U414:Z415 U384:Z385 U354:Z355"
     }
-   ]
-  },
-  "tanim-b1289-b1298": {
-   "id": "tanim-b1289-b1298",
-   "source": "Tanım!B1289:B1298",
-   "items": [
-    "1. Tenteli / Perde Dorse (Curtain Sider)",
-    "2. Kapalı Kasa Dorse (Dry Van/Box Trailer)",
-    "3. Frigo / Soğutuculu Dorse (Reefer)",
-    "4. Lowbed Dorse (Havuzlu/Alçak Yataklı)",
-    "5. Tanker Dorse",
-    "6. Silobas Dorse (Silo/Bulk Carrier)",
-    "7. Damper Dorse (Kaldırmalı Kasa/Tipper)",
-    "8. Platform / Düz Dorse (Flatbed)",
-    "9. Konteyner Taşıyıcı Dorse (Skelet/İskelet)"
    ],
-   "usedBy": [
-    {
-     "sheet": "4",
-     "cells": "E432:G432 AE432:AG432"
-    }
-   ]
+   "excel": "v2"
   },
-  "tanim-b1087-b1096": {
-   "id": "tanim-b1087-b1096",
-   "source": "Tanım!B1087:B1096",
-   "items": [
-    "Genel Ticari Yük",
-    "Hızlı Tüketim Malları (Kurye)",
-    "Tehlikeli Madde",
-    "Dökme Yük",
-    "Canlı Hayvan",
-    "Ağır/Özel Yük",
-    "Posta/Evrak/Değerli Evrak",
-    "Atık/Çöp",
-    "Boş (Yüksüz)",
-    "Kişisel Eşya/Ekipman"
-   ],
-   "usedBy": [
-    {
-     "sheet": "4",
-     "cells": "E182:G182 AE182:AG182"
-    }
-   ]
-  },
-  "etken-g981-g986": {
-   "id": "etken-g981-g986",
-   "source": "4!G981:G986",
-   "items": [],
-   "usedBy": [
-    {
-     "sheet": "4",
-     "cells": "E62:G62 AE62:AG62"
-    }
-   ]
-  },
-  "etken-g1008-g1009": {
-   "id": "etken-g1008-g1009",
-   "source": "4!G1008:G1009",
-   "items": [],
-   "usedBy": [
-    {
-     "sheet": "4",
-     "cells": "E102:G102 AE372:AG372 AE362:AG362 AE352:AG352 AE342:AG342 AE332:AG332 AE322:AG322 AE312:AG312 AE302:AG302 AE292:AG292 AE282:AG282 AE272:AG272 AE262:AG262 AE252:AG252 AE242:AG242 AE232:AG232 AE222:AG222 AE212:AG212 AE202:AG202 AE192:AG192 AE112:AG112 AE172:AG172 AE162:AG162 AE152:AG152 AE142:AG142 AE132:AG132 AE122:AG122 AE102:AG102 E372:G372 E362:G362 E352:G352 E342:G342 E332:G332 E322:G322 E312:G312 E302:G302 E292:G292 E282:G282 E272:G272 E262:G262 E252:G252 E242:G242 E232:G232 E222:G222 E212:G212 E202:G202 E192:G192 E112:G112 E172:G172 E162:G162 E152:G152 E142:G142 E132:G132 E122:G122"
-    }
-   ]
-  },
-  "etken-g1214-g1219": {
-   "id": "etken-g1214-g1219",
-   "source": "4!G1214:G1219",
-   "items": [],
-   "usedBy": [
-    {
-     "sheet": "4",
-     "cells": "E382:G382 AE382:AG382"
-    }
-   ]
-  },
-  "etken-g1243-g1247": {
-   "id": "etken-g1243-g1247",
-   "source": "4!G1243:G1247",
-   "items": [],
-   "usedBy": [
-    {
-     "sheet": "4",
-     "cells": "E412:G412 AE422:AG422 AE412:AG412 E422:G422"
-    }
-   ]
-  },
-  "tanim-o685-o688": {
-   "id": "tanim-o685-o688",
-   "source": "Tanım!O685:O688",
-   "items": [
-    "Reşit değil",
-    "Reşit",
-    "Aday sürücü"
-   ],
-   "usedBy": [
-    {
-     "sheet": "5",
-     "cells": "E15:G15"
-    }
-   ]
-  },
-  "tanim-o698-o703": {
-   "id": "tanim-o698-o703",
-   "source": "Tanım!O698:O703",
-   "items": [
-    "5 Yıllık var",
-    "10 Yıllık Var",
-    "Sağlık taraması Yok",
-    "Sağlık taraması Yok"
-   ],
-   "usedBy": [
-    {
-     "sheet": "5",
-     "cells": "E35:G35"
-    }
-   ]
-  },
-  "tanim-o705-o711": {
-   "id": "tanim-o705-o711",
-   "source": "Tanım!O705:O711",
-   "items": [
-    "Özel eğitim almış",
-    "Mesleki Eğitimli",
-    "Sürüş eğitimli",
-    "Yasal eğitimli",
-    "Eğitimsiz"
-   ],
-   "usedBy": [
-    {
-     "sheet": "5",
-     "cells": "E45:G45"
-    }
-   ]
-  },
-  "tanim-o731-o735": {
-   "id": "tanim-o731-o735",
-   "source": "Tanım!O731:O735",
-   "items": [
-    "Yeterli Reaksiyon",
-    "Yetersiz Reaksiyon",
-    "İncelenmeli"
-   ],
-   "usedBy": [
-    {
-     "sheet": "5",
-     "cells": "E55:G55"
-    }
-   ]
-  },
-  "tanim-o742-o745": {
-   "id": "tanim-o742-o745",
-   "source": "Tanım!O742:O745",
-   "items": [
-    "Psiko Teknik"
-   ],
-   "usedBy": [
-    {
-     "sheet": "5",
-     "cells": "E65:G65"
-    }
-   ]
-  },
-  "tanim-o749-o753": {
-   "id": "tanim-o749-o753",
-   "source": "Tanım!O749:O753",
-   "items": [
-    "Ticari",
-    "Resmi",
-    "Özel",
-    "Hususi"
-   ],
-   "usedBy": [
-    {
-     "sheet": "5",
-     "cells": "E75:G75"
-    }
-   ]
-  },
-  "tanim-o830-o834": {
-   "id": "tanim-o830-o834",
-   "source": "Tanım!O830:O834",
-   "items": [
-    "Var",
-    "Yok",
-    "Aranmadı",
-    "İncelenmeli"
-   ],
-   "usedBy": [
-    {
-     "sheet": "5",
-     "cells": "E144:G144"
-    }
-   ]
-  },
-  "tanim-q691-q694": {
-   "id": "tanim-q691-q694",
-   "source": "Tanım!Q691:Q694",
-   "items": [
-    "Boyu",
-    "Kilosu",
-    "Yaşı",
-    "Ten Rengi"
-   ],
-   "usedBy": [
-    {
-     "sheet": "5",
-     "cells": "E25:G25"
-    }
-   ]
-  },
-  "etken-an98-an98": {
-   "id": "etken-an98-an98",
-   "source": "5!AN98:AN98",
+  "etken-an99-an99": {
+   "id": "etken-an99-an99",
+   "source": "5!AN99:AN99",
    "items": [],
    "usedBy": [
     {
      "sheet": "5",
-     "cells": "E94:G94 E104:G104 E114:G114 E124:G124 E134:G134"
+     "cells": "E95:G95 E105:G105 E115:G115 E125:G125 E135:G135"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "etken-o828-o832": {
-   "id": "etken-o828-o832",
-   "source": "5!O828:O832",
+  "etken-o829-o833": {
+   "id": "etken-o829-o833",
+   "source": "5!O829:O833",
    "items": [],
    "usedBy": [
     {
      "sheet": "5",
-     "cells": "E154:G154 E164:G164 E174:G174 E184:G184 E194:G194 E204:G204 E214:G214 E224:G224"
+     "cells": "E155:G155 E165:G165 E175:G175 E185:G185 E195:G195 E205:G205 E215:G215 E225:G225"
     }
-   ]
+   ],
+   "excel": "v2"
   },
-  "etken-o770-o774": {
-   "id": "etken-o770-o774",
-   "source": "5!O770:O774",
+  "etken-o771-o775": {
+   "id": "etken-o771-o775",
+   "source": "5!O771:O775",
    "items": [],
    "usedBy": [
     {
      "sheet": "5",
-     "cells": "E84:G84"
+     "cells": "E85:G85"
     }
-   ]
-  },
-  "tanim-o1520-o1524": {
-   "id": "tanim-o1520-o1524",
-   "source": "Tanım!O1520:O1524",
-   "items": [
-    "Yolcu Koltuğunda",
-    "Ayakta",
-    "Yerde oturuyor"
    ],
-   "usedBy": [
-    {
-     "sheet": "6",
-     "cells": "E24:G24"
-    }
-   ]
-  },
-  "tanim-o1527-o1531": {
-   "id": "tanim-o1527-o1531",
-   "source": "Tanım!O1527:O1531",
-   "items": [
-    "Kemer takılı",
-    "Kemer takılı değil",
-    "Tespit edilemedi",
-    "İncelemede"
-   ],
-   "usedBy": [
-    {
-     "sheet": "6",
-     "cells": "E34:G34"
-    }
-   ]
-  },
-  "tanim-o1534-o1541": {
-   "id": "tanim-o1534-o1541",
-   "source": "Tanım!O1534:O1541",
-   "items": [
-    "Alkollü",
-    "Alkollü değil",
-    "Tespit edilemedi",
-    "Dr Raporlu",
-    "Dr Tarafından inceleme",
-    "0 \"Sıfır\""
-   ],
-   "usedBy": [
-    {
-     "sheet": "6",
-     "cells": "E44:G44"
-    }
-   ]
-  },
-  "etken-ai17-ai18": {
-   "id": "etken-ai17-ai18",
-   "source": "6!AI17:AI18",
-   "items": [],
-   "usedBy": [
-    {
-     "sheet": "6",
-     "cells": "E14:G14"
-    }
-   ]
-  },
-  "etken-ak57-ak58": {
-   "id": "etken-ak57-ak58",
-   "source": "6!AK57:AK58",
-   "items": [],
-   "usedBy": [
-    {
-     "sheet": "6",
-     "cells": "E54:G54 E64:G64"
-    }
-   ]
-  },
-  "tanim-c1576-c1581": {
-   "id": "tanim-c1576-c1581",
-   "source": "Tanım!C1576:C1581",
-   "items": [
-    "Üstüme geliyor",
-    "Sağdan Geliyor",
-    "Soldan Geliyor",
-    "İler gidiyor",
-    "Geri Geliyor"
-   ],
-   "usedBy": [
-    {
-     "sheet": "9Y",
-     "cells": "E24:G24"
-    }
-   ]
-  },
-  "tanim-o1617-o1620": {
-   "id": "tanim-o1617-o1620",
-   "source": "Tanım!O1617:O1620",
-   "items": [
-    "Sağlam",
-    "Yaralı",
-    "EKS"
-   ],
-   "usedBy": [
-    {
-     "sheet": "9Y",
-     "cells": "E54:G54"
-    }
-   ]
-  },
-  "tanim-o1600-o1604": {
-   "id": "tanim-o1600-o1604",
-   "source": "Tanım!O1600:O1604",
-   "items": [
-    "Kemer takılı",
-    "Kemer takılı değil",
-    "Tespit edilemedi",
-    "İncelemede"
-   ],
-   "usedBy": [
-    {
-     "sheet": "9Y",
-     "cells": "E34:G34"
-    }
-   ]
-  },
-  "y-ai49-ai52": {
-   "id": "y-ai49-ai52",
-   "source": "9Y!AI49:AI52",
-   "items": [],
-   "usedBy": [
-    {
-     "sheet": "9Y",
-     "cells": "E44:G44"
-    }
-   ]
-  },
-  "y-ai18-ai18": {
-   "id": "y-ai18-ai18",
-   "source": "9Y!AI18:AI18",
-   "items": [],
-   "usedBy": [
-    {
-     "sheet": "9Y",
-     "cells": "E14:G14"
-    }
-   ]
+   "excel": "v2"
   },
   "inceleme-durumu": {
    "id": "inceleme-durumu",
-   "source": "Tanım!D23:D32",
+   "source": "Tanım!D23:D30",
    "items": [
     "Yeterli",
     "Yetersiz",
@@ -2862,25 +5514,31 @@
     "Davranış"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v2"
   },
   "hakim-savci-tespit": {
    "id": "hakim-savci-tespit",
-   "source": "Tanım!D37:D45",
+   "source": "Tanım!F10:F19",
    "items": [
+    "Trafik kazası",
+    "Dosya Üzerinden",
+    "Mahkeme Üzerinden",
+    "Savcılık Üzerinden",
     "Kolluk Kuvvetleri tarafından araştırılmasına",
     "Savcılık Tarafından araştırılmasına",
     "Bilirkişi Trafından Tarafından inceleme yapılasına",
-    "Uzman Tarafından inceleme yapılasına",
-    "Tarafından inceleme yapılasına",
+    "Uzmanı Tarafından inceleme yapılasına",
+    "Aranmadı",
     "Aranmadı"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v2"
   },
   "sorumlu": {
    "id": "sorumlu",
-   "source": "Tanım!E40:E60",
+   "source": "Tanım!H26:H43",
    "items": [
     "Sorumlu Tespiti yapılması",
     "Sorumlu Yok",
@@ -2899,17 +5557,15 @@
     "Sigorta Şirketi",
     "3. Kişiler",
     "Sorumlu tespit edilemedi",
-    "Kolluk ve Adalet sorgusu",
-    3,
-    4,
-    5
+    "Kolluk ve Adalet sorgusu"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v2"
   },
   "tespit-yontemi": {
    "id": "tespit-yontemi",
-   "source": "Tanım!C96:C110",
+   "source": "Tanım!C96:C110 (v1 arşivi)",
    "items": [
     "Tespit edilemedi",
     "Belirsiz",
@@ -2921,21 +5577,23 @@
     "Astronomi"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v1-arşiv"
   },
   "tespit-dogrulama": {
    "id": "tespit-dogrulama",
-   "source": "Tanım!B107:B111",
+   "source": "Tanım!B107:B111 (v1 arşivi)",
    "items": [
     "Doğrulandı",
     "Belirsiz"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v1-arşiv"
   },
   "delil-kodu": {
    "id": "delil-kodu",
-   "source": "Tanım!C2000:C2080",
+   "source": "Tanım!C2000:C2080 (v1 arşivi)",
    "items": [
     "ÇEV-02",
     "ZMN-KYN-02",
@@ -3019,7 +5677,8 @@
     "ST02-11"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v1-arşiv"
   },
   "skala-5": {
    "id": "skala-5",
@@ -3032,11 +5691,12 @@
     "Çok Kötu"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v2"
   },
   "gun-skala": {
    "id": "gun-skala",
-   "source": "Tanım!G97:G103",
+   "source": "Tanım!G97:G103 (v1 arşivi)",
    "items": [
     "Çok İyi",
     "İyi",
@@ -3045,11 +5705,12 @@
     "Çok Kötü"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v1-arşiv"
   },
   "siklik": {
    "id": "siklik",
-   "source": "Tanım!AB2:AB27",
+   "source": "Tanım!I3:I19",
    "items": [
     1,
     2,
@@ -3070,11 +5731,12 @@
     17
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v2"
   },
   "yol-kesim": {
    "id": "yol-kesim",
-   "source": "Tanım!AP2:AP53",
+   "source": "Tanım!CN476:CN526",
    "items": [
     "150-01.0",
     "160-01.1",
@@ -3110,30 +5772,31 @@
     "595-03.3",
     "595-04.0",
     "595-05.0",
-    "16-30.0",
-    "16-32.0",
-    "16-33.0",
-    "16-34.1",
-    "16-34.2",
-    "16-50.1",
-    "16-50.2",
-    "16-50.3",
-    "16-51.1",
-    "16-51.2",
-    "16-51.3",
-    "16-51.4",
-    "16-51.5",
-    "16-52.0",
-    "16-54.0",
-    "16-55.0",
-    "16-57.1"
+    "120-01.0",
+    "550-03.1",
+    "550-03.2",
+    "550-03.3",
+    "550-15.1",
+    "550-15.2",
+    "200-01.0",
+    "200-02.1",
+    "200-02.2",
+    "200-02.3",
+    "210-01.1",
+    "210-01.2",
+    "210-01.3",
+    "550-04.1",
+    "550-04.2",
+    "550-04.3",
+    "550-05.1"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v2"
   },
   "mahkeme": {
    "id": "mahkeme",
-   "source": "Tanım!B46:B61",
+   "source": "Tanım!C41:C55",
    "items": [
     "AĞIR CEZA MAHKEMESİ",
     "ASLİYE CEZA MAHKEMESİ",
@@ -3148,10 +5811,12 @@
     "ASLİYE TİCARET MAHKEMESİ",
     "TÜKETİCİ MAHKEMESİ",
     "FİKRİ VE SINAİ HAKLAR MAHKEMESİ",
-    "DOSYA NO"
+    "FİKRİ HAKLAR MAHKEMESİ",
+    "SINAYİ HAKLAR HUKUK MAHKEMESİ"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v2"
   },
   "rapor-turu": {
    "id": "rapor-turu",
@@ -3165,57 +5830,83 @@
     4
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v2"
   },
   "firma": {
    "id": "firma",
-   "source": "Tanım!E86:E113",
+   "source": "Tanım!E86:E113 (v1 arşivi)",
    "items": [
     "SERESLER BİLİRKİŞİLİK",
     "Murat Rasim SERES",
     "Mehmet ÖNEL BİLİRKİŞİLİK"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v1-arşiv"
   },
   "personel": {
    "id": "personel",
-   "source": "Tanım!E86:E108",
+   "source": "Bil List!C2:C4",
    "items": [
-    "SERESLER BİLİRKİŞİLİK",
     "Murat Rasim SERES",
-    "Mehmet ÖNEL BİLİRKİŞİLİK"
+    "Mehmet ÖNEL",
+    "Mustafa NAZLIGÜL"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v2"
   },
   "suc-turu": {
    "id": "suc-turu",
-   "source": "Tanım!D60:D76",
+   "source": "Bil List!Y1:Y39",
    "items": [
-    "Araç Kazası",
-    "Yaya Kazası",
-    "Araç Ticari",
-    "İCRA MAHKEMELERİ",
-    "DOSYA NO",
-    "ALACAKLI",
-    "ALACAKLI VEKİLİ",
-    "BORÇLU",
-    "BORÇLU VEKİLİ",
-    "TAKİP KONUSU",
-    "TAKİP TARİHİ",
-    "GÖREVLENDİRME",
-    "TARİHİ",
-    "VERİLEN SÜRE",
-    "KEŞİF TARİHİ",
-    "RAPOR TARİHİ"
+    "1. Kişilere karşı suçlar",
+    "Kasten öldürme",
+    "Taksirle öldürme",
+    "Kasten yaralama",
+    "Taksirle yaralama",
+    "Birden fazla kişinin ölümü",
+    "Bir kişinin ölümü ve bir veya daha fazla kişinin yaralanması",
+    "Birden fazla kişinin yaralanması",
+    "Kişilerin hayatı, sağlığı veya vücut bütünlüğünün tehlikeye sokulması",
+    "Diğer kişilere karşı suç",
+    "2. Kişilere karşı suçlar",
+    "Kasten öldürme",
+    "Taksirle öldürme",
+    "Kasten yaralama",
+    "Taksirle yaralama",
+    "Birden fazla kişinin ölümü",
+    "Bir kişinin ölümü ve bir veya daha fazla kişinin yaralanması",
+    "Birden fazla kişinin yaralanması",
+    "Kişilerin hayatı, sağlığı veya vücut bütünlüğünün tehlikeye sokulması",
+    "3. Trafik güvenliğiyle ilgili suçlar",
+    "Mala zarar verme",
+    "Kamu malına zarar verme",
+    "Özel mülkiyete ait mala zarar verme",
+    "Taşıt veya yük hasarıyla bağlantılı suç",
+    "Diğer malvarlığına ilişkin suç",
+    "4. Trafik güvenliğiyle ilgili suçlar",
+    "Trafik güvenliğini tehlikeye sokma",
+    "Trafik güvenliği kurallarına aykırılıkla bağlantılı başka bir suç",
+    "Taşıtın veya trafik sisteminin güvenli kullanımını etkileyen fiil",
+    "Suç konusu henüz belirlenmedi",
+    "5. Diğer suç konuları",
+    "Kamu güvenliğine karşı suç",
+    "Görevin gereklerine aykırılıkla bağlantılı suç",
+    "Belgede sahtecilik veya kayıtların güvenilirliğiyle bağlantılı suç",
+    "Sigorta veya tazminat süreciyle bağlantılı iddia",
+    "Diğer",
+    "Suç konusu henüz belirlenmedi",
+    "Listede bulunmayan suç konusu"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v2"
   },
   "il": {
    "id": "il",
-   "source": "Tanım!G4:G85",
+   "source": "Tanım!G4:G85 (v1 arşivi)",
    "items": [
     "Adana",
     "Adıyaman",
@@ -3300,11 +5991,12 @@
     "Zonguldak"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v1-arşiv"
   },
   "inceleme-turu": {
    "id": "inceleme-turu",
-   "source": "Tanım!C83:C88",
+   "source": "Tanım!C83:C88 (v1 arşivi)",
    "items": [
     "Bilirkişi Raporu",
     "Bilirkişi Heyeti Raporu",
@@ -3313,11 +6005,12 @@
     "Tamamlayıcı Rapor"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v1-arşiv"
   },
   "gorevlendirme-dayanagi": {
    "id": "gorevlendirme-dayanagi",
-   "source": "Tanım!C90:C96",
+   "source": "Tanım!C90:C96 (v1 arşivi)",
    "items": [
     "Ara karar",
     "Savcılık görevlendirmesi",
@@ -3327,245 +6020,648 @@
     "Tespit edilemedi"
    ],
    "usedBy": [],
-   "named": true
+   "named": true,
+   "excel": "v1-arşiv"
+  },
+  "st02-derece": {
+   "id": "st02-derece",
+   "source": "Tanım!H93:H98",
+   "items": [
+    "Bağ yok",
+    "Ortam belirleyici",
+    "Katkı sağlayıcı",
+    "Doğrudan etkili",
+    "Kritik / zorunlu bağ",
+    "Belirlenemedi"
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "gun-durumu-v2": {
+   "id": "gun-durumu-v2",
+   "source": "Sayfa6!L43:L49",
+   "items": [
+    "Gündüz",
+    "Gün doğumu / alacakaranlık",
+    "Gün batımı / alacakaranlık",
+    "Gece – yapay aydınlatma mevcut",
+    "Gece – yapay aydınlatma yok",
+    "Gece – yapay aydınlatma yetersiz / düzensiz",
+    "Gün durumu belirlenemedi"
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "ogrenim": {
+   "id": "ogrenim",
+   "source": "Bil List!Z2:Z7",
+   "items": [
+    "İlk Okul",
+    "Orta Okul",
+    "Lise",
+    "Lisans",
+    "Yüksek Okul",
+    "BELİRSİZ"
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "adaylik": {
+   "id": "adaylik",
+   "source": "Bil List!Z10:Z11",
+   "items": [
+    "ASİL",
+    "ADAY"
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "kaza-sonucu": {
+   "id": "kaza-sonucu",
+   "source": "Bil List!Z14:Z18",
+   "items": [
+    "SAĞLAM",
+    "YARALI",
+    "EXS",
+    "HAFİF YARALI",
+    "TEDBİR AMAÇLI"
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "alkol-derecesi": {
+   "id": "alkol-derecesi",
+   "source": "Bil List!Z20:Z420",
+   "items": [
+    "0.00",
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.13,
+    0.14,
+    0.15,
+    0.16,
+    0.17,
+    0.18,
+    0.19,
+    0.2,
+    0.21,
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26,
+    0.27,
+    0.28,
+    0.29,
+    0.3,
+    0.31,
+    0.32,
+    0.33,
+    0.34,
+    0.35,
+    0.36,
+    0.37,
+    0.38,
+    0.39,
+    0.4,
+    0.41,
+    0.42,
+    0.43,
+    0.44,
+    0.45,
+    0.46,
+    0.47,
+    0.48,
+    0.49,
+    0.5,
+    0.51,
+    0.52,
+    0.53,
+    0.54,
+    0.55,
+    0.56,
+    0.57,
+    0.58,
+    0.59,
+    0.6,
+    0.61,
+    0.62,
+    0.63,
+    0.64,
+    0.65,
+    0.66,
+    0.67,
+    0.68,
+    0.69,
+    0.7,
+    0.71,
+    0.72,
+    0.73,
+    0.74,
+    0.75,
+    0.76,
+    0.77,
+    0.78,
+    0.79,
+    0.8,
+    0.81,
+    0.82,
+    0.83,
+    0.84,
+    0.85,
+    0.86,
+    0.87,
+    0.88,
+    0.89,
+    0.9,
+    0.91,
+    0.92,
+    0.93,
+    0.94,
+    0.95,
+    0.96,
+    0.97,
+    0.98,
+    0.99,
+    1,
+    1.01,
+    1.02,
+    1.03,
+    1.04,
+    1.05,
+    1.06,
+    1.07,
+    1.08,
+    1.09,
+    1.1,
+    1.11,
+    1.12,
+    1.13,
+    1.14,
+    1.15,
+    1.16,
+    1.17,
+    1.18,
+    1.19,
+    1.2,
+    1.21,
+    1.22,
+    1.23,
+    1.24,
+    1.25,
+    1.26,
+    1.27,
+    1.28,
+    1.29,
+    1.3,
+    1.31,
+    1.32,
+    1.33,
+    1.34,
+    1.35,
+    1.36,
+    1.37,
+    1.38,
+    1.39,
+    1.4,
+    1.41,
+    1.42,
+    1.43,
+    1.44,
+    1.45,
+    1.46,
+    1.47,
+    1.48,
+    1.49,
+    1.5,
+    1.51,
+    1.52,
+    1.53,
+    1.54,
+    1.55,
+    1.56,
+    1.57,
+    1.58,
+    1.59,
+    1.6,
+    1.61,
+    1.62,
+    1.63,
+    1.64,
+    1.65,
+    1.66,
+    1.67,
+    1.68,
+    1.69,
+    1.7,
+    1.71,
+    1.72,
+    1.73,
+    1.74,
+    1.75,
+    1.76,
+    1.77,
+    1.78,
+    1.79,
+    1.8,
+    1.81,
+    1.82,
+    1.83,
+    1.84,
+    1.85,
+    1.86,
+    1.87,
+    1.88,
+    1.89,
+    1.9,
+    1.91,
+    1.92,
+    1.93,
+    1.94,
+    1.95,
+    1.96,
+    1.97,
+    1.98,
+    1.99,
+    2,
+    2.01,
+    2.02,
+    2.03,
+    2.04,
+    2.05,
+    2.06,
+    2.07,
+    2.08,
+    2.09,
+    2.1,
+    2.11,
+    2.12,
+    2.13,
+    2.14,
+    2.15,
+    2.16,
+    2.17,
+    2.18,
+    2.19,
+    2.2,
+    2.21,
+    2.22,
+    2.23,
+    2.24,
+    2.25,
+    2.26,
+    2.27,
+    2.28,
+    2.29,
+    2.3,
+    2.31,
+    2.32,
+    2.33,
+    2.34,
+    2.35,
+    2.36,
+    2.37,
+    2.38,
+    2.39,
+    2.4,
+    2.41,
+    2.42,
+    2.43,
+    2.44,
+    2.45,
+    2.46,
+    2.47,
+    2.48,
+    2.49,
+    2.5,
+    2.51,
+    2.52,
+    2.53,
+    2.54,
+    2.55,
+    2.56,
+    2.57,
+    2.58,
+    2.59,
+    2.6,
+    2.61,
+    2.62,
+    2.63,
+    2.64,
+    2.65,
+    2.66,
+    2.67,
+    2.68,
+    2.69,
+    2.7,
+    2.71,
+    2.72,
+    2.73,
+    2.74,
+    2.75,
+    2.76,
+    2.77,
+    2.78,
+    2.79,
+    2.8,
+    2.81,
+    2.82,
+    2.83,
+    2.84,
+    2.85,
+    2.86,
+    2.87,
+    2.88,
+    2.89,
+    2.9,
+    2.91,
+    2.92,
+    2.93,
+    2.94,
+    2.95,
+    2.96,
+    2.97,
+    2.98,
+    2.99,
+    3,
+    3.01,
+    3.02,
+    3.03,
+    3.04,
+    3.05,
+    3.06,
+    3.07,
+    3.08,
+    3.09,
+    3.1,
+    3.11,
+    3.12,
+    3.13,
+    3.14,
+    3.15,
+    3.16,
+    3.17,
+    3.18,
+    3.19,
+    3.2,
+    3.21,
+    3.22,
+    3.23,
+    3.24,
+    3.25,
+    3.26,
+    3.27,
+    3.28,
+    3.29,
+    3.3,
+    3.31,
+    3.32,
+    3.33,
+    3.34,
+    3.35,
+    3.36,
+    3.37,
+    3.38,
+    3.39,
+    3.4,
+    3.41,
+    3.42,
+    3.43,
+    3.44,
+    3.45,
+    3.46,
+    3.47,
+    3.48,
+    3.49,
+    3.5,
+    3.51,
+    3.52,
+    3.53,
+    3.54,
+    3.55,
+    3.56,
+    3.57,
+    3.58,
+    3.59,
+    3.6,
+    3.61,
+    3.62,
+    3.63,
+    3.64,
+    3.65,
+    3.66,
+    3.67,
+    3.68,
+    3.69,
+    3.7,
+    3.71,
+    3.72,
+    3.73,
+    3.74,
+    3.75,
+    3.76,
+    3.77,
+    3.78,
+    3.79,
+    3.8,
+    3.81,
+    3.82,
+    3.83,
+    3.84,
+    3.85,
+    3.86,
+    3.87,
+    3.88,
+    3.89,
+    3.9,
+    3.91,
+    3.92,
+    3.93,
+    3.94,
+    3.95,
+    3.96,
+    3.97,
+    3.98,
+    3.99,
+    4
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "psiko-fiziksel": {
+   "id": "psiko-fiziksel",
+   "source": "Bil List!AA2:AA6",
+   "items": [
+    "VAR",
+    "YOK",
+    "HASTANEYE SEVK",
+    "DR RAPOR",
+    "KONTROL EDİLDİ"
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "surucu-egitimi": {
+   "id": "surucu-egitimi",
+   "source": "Bil List!AA8:AA12",
+   "items": [
+    "EĞİTİMLİ SÜRÜCÜ",
+    "SÜRÜCÜ",
+    "SÜRÜCÜ EĞİTİCİSİ",
+    "ÖZEL EĞİTİMLİ",
+    "ASKERİ EĞİTİMLİ"
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "meslek": {
+   "id": "meslek",
+   "source": "Bil List!AA14:AA33",
+   "items": [
+    "İŞÇİ",
+    "ESNAF",
+    "TİCARİ SÜRÜCÜ",
+    "KAMU ÇALIŞANI"
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "koruyucu-ekipman-kategori": {
+   "id": "koruyucu-ekipman-kategori",
+   "source": "Bil List!AB2:AB6",
+   "items": [
+    "A. Sürücünün kişisel koruyucu donanımları",
+    "B. Araç içi koruyucu sistemler",
+    "C. Sürücünün araç ve trafik tehlikelerine karşı korunması",
+    "D. Sürücünün korunmasına yönelik yol ve çevre tedbirleri",
+    "E. Koruyucu tedbirin inceleme durumu"
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "koruyucu-ekipman": {
+   "id": "koruyucu-ekipman",
+   "source": "Bil List!AB10:AB58",
+   "items": [
+    "A. Sürücünün kişisel koruyucu donanımları",
+    "Emniyet kemeri",
+    "Kask (motosiklet ve uygun araç türleri)",
+    "Koruyucu gözlük veya vizör",
+    "Koruyucu giysi",
+    "Görünürlüğü artıran reflektif giysi veya ekipman",
+    "Diğer kişisel koruyucu donanım",
+    "Uygulanamaz",
+    "B. Araç içi koruyucu sistemler",
+    "Sürücü hava yastığı",
+    "Yan hava yastığı",
+    "Perde hava yastığı",
+    "Emniyet kemeri ön gergi sistemi",
+    "Emniyet kemeri yük sınırlayıcı sistemi",
+    "Baş desteği",
+    "Koltuk ve koltuk bağlantı sistemi",
+    "Devrilme koruma sistemi",
+    "Çocuk koltuğu veya çocuk bağlama sistemi (sürücü dışındaki çocuk yolcu için)",
+    "Diğer araç içi koruyucu sistem",
+    "C. Sürücünün araç ve trafik tehlikelerine karşı korunması",
+    "ABS veya fren destek sistemi",
+    "Elektronik denge kontrol sistemi (ESC/ESP)",
+    "Çarpışma uyarı sistemi",
+    "Otomatik acil frenleme sistemi",
+    "Şerit terk uyarı sistemi",
+    "Kör nokta uyarı sistemi",
+    "Adaptif hız kontrol sistemi",
+    "Gece görüş veya sürücü görüş destek sistemi",
+    "Aydınlatma ve görüşü destekleyen sistemler",
+    "Diğer sürüş destek sistemi",
+    "D. Sürücünün korunmasına yönelik yol ve çevre tedbirleri",
+    "Yol kenarı güvenlik bariyeri",
+    "Çarpma yastığı veya darbe sönümleyici",
+    "Güvenli kaçış alanı",
+    "Yeterli yol ve kavşak aydınlatması",
+    "Görüşü engelleyen unsurların giderilmesi",
+    "Yol yüzeyi ve tutunma koşullarının iyileştirilmesi",
+    "Uygun işaretleme ve uyarı levhaları",
+    "Çalışma alanında fiziksel koruma ve trafik düzenlemesi",
+    "Diğer yol veya çevre koruma tedbiri",
+    "E. Koruyucu tedbirin inceleme durumu",
+    "Mevcut ve çalışır durumda",
+    "Mevcut ancak arızalı",
+    "Mevcut ancak yetersiz",
+    "Mevcut değil",
+    "Kontrol edildi; durum belirlenemedi",
+    "İncelenmedi",
+    "Uygulanamaz",
+    "Delil yetersizliği nedeniyle belirlenemedi"
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "dosya-turu-no": {
+   "id": "dosya-turu-no",
+   "source": "Tanım!I3:I12",
+   "items": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
+  },
+  "yol-sinifi-v2": {
+   "id": "yol-sinifi-v2",
+   "source": "Tanım!K212:K226",
+   "items": [
+    "1 Cadde",
+    "2 Sokak",
+    "3 Otoyol",
+    "4 Devlet yolu",
+    "5 Köy yolu",
+    "6 Bölünmüş yol",
+    "7 Tek yönlü yol",
+    "8 İki yönlü yol",
+    "9 Bağlantı yolu",
+    "10 Servis yolu",
+    "11 Orman yolu",
+    "12 Park alanı",
+    "13 Tesis/mülk önü veya içi",
+    "14 Su yolu taşıtı",
+    "15 Diğer"
+   ],
+   "usedBy": [],
+   "named": true,
+   "excel": "v2"
   }
  },
  "usage": [
-  {
-   "sheet": "Giriş",
-   "cells": "M9:R9",
-   "listId": "tanim-ad3-ad92"
-  },
-  {
-   "sheet": "Giriş",
-   "cells": "M8:R8",
-   "listId": "tanim-g4-g85"
-  },
-  {
-   "sheet": "Giriş",
-   "cells": "M7:R7",
-   "listId": "tanim-e86-e108"
-  },
-  {
-   "sheet": "Giriş",
-   "cells": "M11",
-   "listId": "tanim-f62-f162"
-  },
-  {
-   "sheet": "Giriş",
-   "cells": "J4:R5",
-   "listId": "tanim-e2-e7"
-  },
-  {
-   "sheet": "Giriş",
-   "cells": "M13:R13",
-   "listId": "tanim-d60-d76"
-  },
-  {
-   "sheet": "Giriş",
-   "cells": "N11:R11",
-   "listId": "tanim-b46-b61"
-  },
-  {
-   "sheet": "Giriş",
-   "cells": "M10:R10",
-   "listId": "tanim-af3-af150"
-  },
-  {
-   "sheet": "Giriş",
-   "cells": "J2:R3",
-   "listId": "tanim-e86-e113"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "E28:H28",
-   "listId": "bilgi-hesap-b90-b97"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D123 D114 D92:D96 D85:D88 D75:D83 D107:F107",
-   "listId": "tanim-d23-d32"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "E113:H113",
-   "listId": "bilgi-hesap-b243-b250"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "E122:H122",
-   "listId": "bilgi-hesap-b253-b261"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "E131:H131",
-   "listId": "bilgi-hesap-b264-b276"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "J28 J113 J122 J131",
-   "listId": "tanim-g97-g103"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "E34:G34 I34 D119:G119 I119 D128:G128 I128",
-   "listId": "tanim-d37-d45"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D47",
-   "listId": "tanim-c271-q271"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D49",
-   "listId": "tanim-c270-l270"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D139:G139",
-   "listId": "tanim-c344-h344"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D140:G140",
-   "listId": "tanim-g4-g85"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D143:G143",
-   "listId": "tanim-c347-h347"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D104:F104",
-   "listId": "bilgi-hesap-d513-x513"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D89",
-   "listId": "tanim-c294-r294"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D90",
-   "listId": "tanim-c295-h295"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D91",
-   "listId": "tanim-c296-n296"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D106:F106",
-   "listId": "tanim-b982-b991"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D112:F112",
-   "listId": "tanim-b1086-b1096"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D42",
-   "listId": "bilgi-hesap-b4-b13"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D43",
-   "listId": "tanim-b395-b408"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D44",
-   "listId": "tanim-b413-b428"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D45",
-   "listId": "tanim-b432-b435"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D21",
-   "listId": "tanim-c83-c88"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D22",
-   "listId": "tanim-c90-c96"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D137:G137 D158:F158",
-   "listId": "grs-1-i136-l136"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D138:G138 D159:F159",
-   "listId": "grs-1-i137-m137"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D142:G142",
-   "listId": "grs-1-i141-m141"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D144:G144 D163:F163",
-   "listId": "grs-1-i143-k143"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D145:F146",
-   "listId": "grs-1-i144-p144"
-  },
-  {
-   "sheet": "Grş 1",
-   "cells": "D108:F108",
-   "listId": "grs-1-b967-b976"
-  },
-  {
-   "sheet": "1.",
-   "cells": "R3 T3",
-   "listId": "tanim-f62-f111"
-  },
-  {
-   "sheet": "2.",
-   "cells": "U15",
-   "listId": "tanim-f62-f71"
-  },
-  {
-   "sheet": "2.",
-   "cells": "N15",
-   "listId": "tanim-g104-g144"
-  },
-  {
-   "sheet": "2.",
-   "cells": "U17 X17",
-   "listId": "tanim-ab2-ab27"
-  },
-  {
-   "sheet": "2.",
-   "cells": "X15",
-   "listId": "tanim-f61-f85"
-  },
-  {
-   "sheet": "2.",
-   "cells": "L15",
-   "listId": "tanim-f61-f211"
-  },
-  {
-   "sheet": "2.",
-   "cells": "J15",
-   "listId": "tanim-ap2-ap53"
-  },
-  {
-   "sheet": "2.",
-   "cells": "R3 T3",
-   "listId": "tanim-f62-f111"
-  },
   {
    "sheet": "3",
    "cells": "S298 S124 S70 S17 S59 S90 S80 S100 S141 S183 S37 S203 S161 S193 S172 S151 S110 S213 S223 S233 S242 S251 S260 S270 E288 S279 S27 S47",
@@ -4065,6 +7161,965 @@
    "sheet": "9Y",
    "cells": "E14:G14",
    "listId": "y-ai18-ai18"
+  },
+  {
+   "sheet": "Giriş",
+   "cells": "M9:R9",
+   "listId": "tanim-bx3-bx150"
+  },
+  {
+   "sheet": "Giriş",
+   "cells": "M8:R8",
+   "listId": "tanim-ds4-ds85"
+  },
+  {
+   "sheet": "Giriş",
+   "cells": "M10:R10",
+   "listId": "tanim-bz3-bz200"
+  },
+  {
+   "sheet": "Giriş",
+   "cells": "M13:R13",
+   "listId": "bil-list-y1-y39"
+  },
+  {
+   "sheet": "Giriş",
+   "cells": "M7:R7",
+   "listId": "bil-list-c2-c6724"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "H28:K28",
+   "listId": "bilgi-hesap-b90-b97"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "H132:K132",
+   "listId": "bilgi-hesap-b264-b276"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D21:G21",
+   "listId": "tanim-e2-e7"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "B1",
+   "listId": "tanim-i3-i12"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D44:G44",
+   "listId": "sayfa6-l43-l51"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D24:G24",
+   "listId": "tanim-f23-f26"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D98:K98",
+   "listId": "tanim-ds4-ds85"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D101:K101",
+   "listId": "bil-list-z1-z8"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D102:K102",
+   "listId": "bil-list-z10-z12"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D103:K103",
+   "listId": "bil-list-z14-z18"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D104:K104",
+   "listId": "bil-list-z20-z420"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D105:K105",
+   "listId": "bil-list-aa2-aa8"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D106:K106",
+   "listId": "bil-list-ab2-ab7"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D107:K107",
+   "listId": "bil-list-ab8-ab60"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D108:K108",
+   "listId": "bil-list-aa8-aa13"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D109:K109",
+   "listId": "bil-list-aa14-aa33"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D116:E116 J116:K116 G116:H116",
+   "listId": "tanim-l1405-l1430"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D117:E117 G117",
+   "listId": "tanim-i1436-i1442"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "E34:G34 D42",
+   "listId": "tanim-y12-y14"
+  },
+  {
+   "sheet": "Grş 1",
+   "cells": "D34 E35:G36",
+   "listId": "tanim-j11-j40"
+  },
+  {
+   "sheet": "2.",
+   "cells": "I15:J15",
+   "listId": "tanim-cj3-cj180"
+  },
+  {
+   "sheet": "2.",
+   "cells": "I60:M61",
+   "listId": "tanim-k2-k39"
+  },
+  {
+   "sheet": "2.",
+   "cells": "T15 X15",
+   "listId": "tanim-i2-i18"
+  },
+  {
+   "sheet": "3",
+   "cells": "S298 S124 S70 S17 S59 S90 S80 S100 S141 S183 S37 S203 S161 S193 S172 S151 S110 S213 S223 S233 S242 S251 S260 S270 E288 S279 S27 S47",
+   "listId": "tanim-d37-d45"
+  },
+  {
+   "sheet": "3",
+   "cells": "E31 E207 E94 E104 E21 E118 E155 E145 E187 E135 E166 E177 E265 E74 E84 E283 E11 E197 E53 E217 E227 E274 E237 E246 E255 E292 E41 E63",
+   "listId": "tanim-d23-d32"
+  },
+  {
+   "sheet": "3",
+   "cells": "E62",
+   "listId": "bilgi-hesap-b37-b43"
+  },
+  {
+   "sheet": "3",
+   "cells": "V39",
+   "listId": "bilgi-hesap-b32-b36"
+  },
+  {
+   "sheet": "3",
+   "cells": "Y127:Y129",
+   "listId": "tanim-f62-f99"
+  },
+  {
+   "sheet": "3",
+   "cells": "E73:G73",
+   "listId": "tanim-b446-b454"
+  },
+  {
+   "sheet": "3",
+   "cells": "S103 S93 S83",
+   "listId": "tanim-g97-g103"
+  },
+  {
+   "sheet": "3",
+   "cells": "J144 H144",
+   "listId": "tanim-e61-e80"
+  },
+  {
+   "sheet": "3",
+   "cells": "E176",
+   "listId": "bilgi-hesap-b189-b199"
+  },
+  {
+   "sheet": "3",
+   "cells": "E165",
+   "listId": "bilgi-hesap-b151-b158"
+  },
+  {
+   "sheet": "3",
+   "cells": "E206",
+   "listId": "bilgi-hesap-b207-b215"
+  },
+  {
+   "sheet": "3",
+   "cells": "E154:K154",
+   "listId": "tanim-b565-b569"
+  },
+  {
+   "sheet": "3",
+   "cells": "E196",
+   "listId": "bilgi-hesap-b233-b241"
+  },
+  {
+   "sheet": "3",
+   "cells": "E186",
+   "listId": "bilgi-hesap-b223-b230"
+  },
+  {
+   "sheet": "3",
+   "cells": "E93",
+   "listId": "bilgi-hesap-b48-b56"
+  },
+  {
+   "sheet": "3",
+   "cells": "E90:O90 E100:O100 E298:O298 E124:O124 E80:O80 E47:O47 E37:O37 E17:O17 E59:O59 E70:O70 E110:O110 E151:O151 E161:O161 E172:O172 E183:O183 E193:O193 E203:O203 E213:O213 E223:O223 E233:O233 E242:O242 E251:O251 E260:O260 E270:O270 P288:Z288 E279:O279 E27:O27 E141:O141",
+   "listId": "tanim-e40-e60"
+  },
+  {
+   "sheet": "3",
+   "cells": "E83:L83",
+   "listId": "tanim-b458-b465"
+  },
+  {
+   "sheet": "3",
+   "cells": "K117:U117",
+   "listId": "tanim-b494-b501"
+  },
+  {
+   "sheet": "3",
+   "cells": "E134:G134",
+   "listId": "tanim-b522-b529"
+  },
+  {
+   "sheet": "3",
+   "cells": "E216:L216",
+   "listId": "tanim-b638-b644"
+  },
+  {
+   "sheet": "3",
+   "cells": "E103",
+   "listId": "tanim-b652-b660"
+  },
+  {
+   "sheet": "3",
+   "cells": "E226:L226",
+   "listId": "tanim-b652-b663"
+  },
+  {
+   "sheet": "3",
+   "cells": "E117:G117 S144:U144 S154:U154 S165:U165 S176:U176 S186:U186 S196:U196 S206:U206 S216:U216 S226:U226 S236:U236 S245:U245 S254:U254 S264:U264 S273:U273 S282:U282 S291:U291",
+   "listId": "tanim-b504-i504"
+  },
+  {
+   "sheet": "3",
+   "cells": "B22:D22",
+   "listId": "tanim-b388-b390"
+  },
+  {
+   "sheet": "3",
+   "cells": "O159:Z159",
+   "listId": "tanim-aa123-aa258"
+  },
+  {
+   "sheet": "3",
+   "cells": "E144",
+   "listId": "tanim-b565-b568"
+  },
+  {
+   "sheet": "3",
+   "cells": "H236:L236",
+   "listId": "tanim-b665-b671"
+  },
+  {
+   "sheet": "3",
+   "cells": "H245:L245 H291:L291 H264:L264 H273:L273 H282:L282",
+   "listId": "tanim-d666-m666"
+  },
+  {
+   "sheet": "3",
+   "cells": "E245 E236 E273 E282 E291 E264 E254",
+   "listId": "tanim-b673-b683"
+  },
+  {
+   "sheet": "3",
+   "cells": "H254:L254",
+   "listId": "tanim-e20-e29"
+  },
+  {
+   "sheet": "3",
+   "cells": "R3 T3",
+   "listId": "tanim-f62-f111"
+  },
+  {
+   "sheet": "3",
+   "cells": "K79 K16 E16 H16 K26 E26 H26 K46 E46 H46 K36 E36 H36 K69 E69 H69 E79 H79 K58 E58 H58 K89 E89 H89 K99 E99 H99 K109 E109 H109 K123 E123 H123 K150 E150 H150 K160 E160 H160 K171 E171 H171 K182 E182 H182 K192 E192 H192 K202 E202 H202 K212 E212 H212 K222 E222 H222 K232 E232 H232 K241 E241 H241 K250 E250 H250 K259 E259 H259 K269 E269 H269 K278 E278 H278 K297 E297 H297 K140 E140 H140",
+   "listId": "tanim-c96-c110"
+  },
+  {
+   "sheet": "3",
+   "cells": "X79:Z79 X16:Z16 X26:Z26 X46:Z46 X36:Z36 X69:Z69 X58:Z58 X89:Z89 X99:Z99 X109:Z109 X123:Z123 X150:Z150 X160:Z160 X171:Z171 X182:Z182 X192:Z192 X202:Z202 X212:Z212 X222:Z222 X232:Z232 X241:Z241 X250:Z250 X259:Z259 X269:Z269 X278:Z278 X297:Z297 X140:Z140",
+   "listId": "tanim-b107-b111"
+  },
+  {
+   "sheet": "3",
+   "cells": "P16 Q150:T150 Q278:T278 Q259:T259 Q297:T297 Q250:T250 Q222:T222 Q269:T269 Q241:T241 Q212:T212 Q202:T202 Q26:T26 Q58:T58 Q36:T36 Q182:T182 Q171:T171 Q160:T160 Q140:T140 Q123:T123 Q109:T109 Q99:T99 Q69:T69 Q89:T89 Q79:T79 Q46:T46 Q192:T192 Q232:T232",
+   "listId": "tanim-d2000-d2080"
+  },
+  {
+   "sheet": "3",
+   "cells": "Q16:T16",
+   "listId": "tanim-e2000-e2080"
+  },
+  {
+   "sheet": "3",
+   "cells": "P192 P182 P171 P160 P150 P140 P123 P109 P99 P89 P79 P69 P58 P46 P36 P26 P202 P212 P222 P250 P259 P278 P297 P269 P241 P232",
+   "listId": "tanim-c2000-c2080"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F28:T29",
+   "listId": "tanim-w91-w105"
+  },
+  {
+   "sheet": "3.",
+   "cells": "X28:Z29",
+   "listId": "tanim-v91-v105"
+  },
+  {
+   "sheet": "3.",
+   "cells": "X26:Z27",
+   "listId": "tanim-o91-o105"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U24:W29",
+   "listId": "tanim-p86-p94"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F18:M20 F1338:M1340 F1308:M1310 F1248:M1250 F1218:M1220 F1188:M1190 F1278:M1280 F1158:M1160 F258:M260 F288:M290 F318:M320 F348:M350 F378:M380 F408:M410 F438:M440 F468:M470 F498:M500 F528:M530 F558:M560 F588:M590 F618:M620 F648:M650 F678:M680 F708:M710 F738:M740 F768:M770 F798:M800 F828:M830 F858:M860 F888:M890 F918:M920 F948:M950 F978:M980 F1008:M1010 F1038:M1040 F1068:M1070 F1098:M1100 F1128:M1130",
+   "listId": "tanim-i86-i94"
+  },
+  {
+   "sheet": "3.",
+   "cells": "S18 S1338 S1308 S1248 S1218 S1188 S1278 S1158 S258 S288 S318 S348 S378 S408 S438 S468 S498 S528 S558 S588 S618 S648 S678 S708 S738 S768 S798 S828 S858 S888 S918 S948 S978 S1008 S1038 S1068 S1098 S1128",
+   "listId": "tanim-j86-j93"
+  },
+  {
+   "sheet": "3.",
+   "cells": "X1341 U1044:Z1049 U1014:Z1019 X1011 U1344:Z1349 X411 X1311 X981 U1314:Z1319 X1281 X1251 U1284:Z1289 X1221 U1254:Z1259 X1191 U1224:Z1229 X1161 U1194:Z1199 X1131 U1164:Z1169 U1134:Z1139 U1104:Z1109 X1101 X351 U1074:Z1079 X1071 X1041 X381 U444:Z449 X441 U474:Z479 X471 U504:Z509 X501 U534:Z539 X531 U564:Z569 X561 U594:Z599 X591 U624:Z629 X621 U654:Z659 X651 U684:Z689 X681 U714:Z719 X711 U744:Z749 X741 U774:Z779 X771 U804:Z809 X801 U834:Z839 X831 U864:Z869 X861 U894:Z899 X891 U924:Z929 X921 U954:Z959 X951 U984:Z989",
+   "listId": "tanim-m86-m94"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F416:T417 F56:T57 F1346:T1347 F1316:T1317 F1286:T1287 F86:T87 F1166:T1167 F1136:T1137 F1256:T1257 F296:T297 F1226:T1227 F356:T357 F1196:T1197 F386:T387 F446:T447 F476:T477 F506:T507 F536:T537 F566:T567 F596:T597 F626:T627 F656:T657 F686:T687 F716:T717 F746:T747 F776:T777 F806:T807 F836:T837 F866:T867 F896:T897 F926:T927 F956:T957 F986:T987 F1016:T1017 F1046:T1047 F1076:T1077 F1106:T1107",
+   "listId": "tanim-q86-q94"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F414:T415 F54:T55 F1344:T1345 F1314:T1315 F84:T85 F1284:T1285 F1134:T1135 F1254:T1255 F1224:T1225 F294:T295 F1194:T1195 F354:T355 F1164:T1165 F384:T385 F444:T445 F474:T475 F504:T505 F534:T535 F564:T565 F594:T595 F624:T625 F654:T655 F684:T685 F714:T715 F744:T745 F774:T775 F804:T805 F834:T835 F864:T865 F894:T895 F924:T925 F954:T955 F984:T985 F1014:T1015 F1044:T1045 F1074:T1075 F1104:T1105",
+   "listId": "tanim-n86-n95"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B923:E923 B953:E953 B1343:E1343 B1313:E1313 B1253:E1253 B1283:E1283 B1223:E1223 B1193:E1193 B1163:E1163 B1133:E1133 B1103:E1103 B1073:E1073 B1043:E1043 B1013:E1013 B983:E983 B473:E473 B503:E503 B533:E533 B563:E563 B593:E593 B623:E623 B653:E653 B683:E683 B713:E713 B743:E743 B773:E773 B803:E803 B833:E833 B863:E863 B893:E893 B23:E23",
+   "listId": "tanim-c87-c94"
+  },
+  {
+   "sheet": "3.",
+   "cells": "V43:Z47 V1213:Z1217 V1333:Z1337 V1183:Z1187 V1153:Z1157 V1303:Z1307 V1123:Z1127 V1093:Z1097 V253:Z257 V283:Z287 V1273:Z1277 V343:Z347 V373:Z377 V403:Z407 V433:Z437 V1243:Z1247 V493:Z497 V523:Z527 V553:Z557 V583:Z587 V613:Z617 V643:Z647 V673:Z677 V703:Z707 V733:Z737 V763:Z767 V793:Z797 V823:Z827 V853:Z857 V883:Z887 V913:Z917 V943:Z947 V973:Z977 V1003:Z1007 V1033:Z1037 V1063:Z1067",
+   "listId": "tanim-h86-h92"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F48:M50",
+   "listId": "tanim-h115-h123"
+  },
+  {
+   "sheet": "3.",
+   "cells": "S48:Z50",
+   "listId": "tanim-j115-j122"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U268:Z269 U298:Z299",
+   "listId": "tanim-d326-d336"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F268:T269",
+   "listId": "tanim-ac326-ac333"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F302:Z302",
+   "listId": "tanim-ac328-ac331"
+  },
+  {
+   "sheet": "3.",
+   "cells": "X261:Z263 X291:Z293",
+   "listId": "tanim-l326-l341"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F264:T265",
+   "listId": "tanim-n326-n339"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B263:E263",
+   "listId": "tanim-m340-m341"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U266:Z267 U296:Z297",
+   "listId": "tanim-s326-s337"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F266:T267",
+   "listId": "tanim-t336-t338"
+  },
+  {
+   "sheet": "3.",
+   "cells": "V463:Z467",
+   "listId": "tanim-h355-h364"
+  },
+  {
+   "sheet": "3.",
+   "cells": "V313:Z317",
+   "listId": "tanim-j386-j393"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F332:Z332",
+   "listId": "tanim-w387-w389"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F328:T329",
+   "listId": "tanim-w387-w392"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F324:T325",
+   "listId": "tanim-n386-n401"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F326:T327",
+   "listId": "tanim-p386-p398"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U326:Z327 U416:Z417 U386:Z387 U356:Z357",
+   "listId": "tanim-o386-o400"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U328:Z329 U418:Z419 U388:Z389 U358:Z359",
+   "listId": "tanim-r386-r400"
+  },
+  {
+   "sheet": "3.",
+   "cells": "X321:Z323",
+   "listId": "tanim-k386-k409"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B353:E353",
+   "listId": "tanim-m416-m436"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B443:E443",
+   "listId": "tanim-m506-m527"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F24:T25",
+   "listId": "tanim-n92-n105"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F26:T27",
+   "listId": "tanim-q91-q105"
+  },
+  {
+   "sheet": "3.",
+   "cells": "X21:Z25",
+   "listId": "tanim-m91-m105"
+  },
+  {
+   "sheet": "3.",
+   "cells": "V13:Z17",
+   "listId": "tanim-h92-h105"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F33:N34 F63:N64 F93:N94 F123:N124 F1353:N1354 F153:N154 F213:N214 F183:N184 F273:N274 F303:N304 F333:N334 F363:N364 F393:N394 F423:N424 F453:N454 F483:N484 F513:N514 F543:N544 F573:N574 F603:N604 F633:N634 F663:N664 F693:N694 F723:N724 F753:N754 F783:N784 F813:N814 F843:N844 F873:N874 F903:N904 F933:N934 F963:N964 F993:N994 F1023:N1024 F1053:N1054 F1083:N1084 F1113:N1114 F1143:N1144 F1173:N1174 F1203:N1204 F1233:N1234 F1263:N1264 F1293:N1294 F1323:N1324 F243:N244",
+   "listId": "tanim-h26-h50"
+  },
+  {
+   "sheet": "3.",
+   "cells": "S33:Z34 S63:Z64 S93:Z94 S123:Z124 S1353:Z1354 S153:Z154 S213:Z214 S183:Z184 S273:Z274 S303:Z304 S333:Z334 S363:Z364 S393:Z394 S423:Z424 S453:Z454 S483:Z484 S513:Z514 S543:Z544 S573:Z574 S603:Z604 S633:Z634 S663:Z664 S693:Z694 S723:Z724 S753:Z754 S783:Z784 S813:Z814 S843:Z844 S873:Z874 S903:Z904 S933:Z934 S963:Z964 S993:Z994 S1023:Z1024 S1053:Z1054 S1083:Z1084 S1113:Z1114 S1143:Z1144 S1173:Z1174 S1203:Z1204 S1233:Z1234 S1263:Z1264 S1293:Z1294 S1323:Z1324 S243:Z244",
+   "listId": "tanim-f10-f60"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B53:E53",
+   "listId": "tanim-d131-d145"
+  },
+  {
+   "sheet": "3.",
+   "cells": "X51:Z55 U54:W55 U56:Z57",
+   "listId": "tanim-m131-m145"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F58:T59 F88:T89",
+   "listId": "tanim-w133-w144"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U58:Z59",
+   "listId": "tanim-v131-v145"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B83:E83",
+   "listId": "tanim-k171-k185"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F78:M80",
+   "listId": "tanim-i171-i185"
+  },
+  {
+   "sheet": "3.",
+   "cells": "S78:Z80",
+   "listId": "tanim-j171-j185"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U84:Z85 X81:Z83 X111:Z113 X141:Z143",
+   "listId": "tanim-m171-m185"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U86:Z87 U116:Z117 X146:Z147 X176:Z177",
+   "listId": "tanim-o173-o185"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U88:Z89",
+   "listId": "tanim-v171-v185"
+  },
+  {
+   "sheet": "3.",
+   "cells": "V73:Z77 V103:Z107",
+   "listId": "tanim-h173-h181"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F118:T119",
+   "listId": "tanim-w211-w225"
+  },
+  {
+   "sheet": "3.",
+   "cells": "X118:Z119 X148:Z149 X178:Z179",
+   "listId": "tanim-v201-v215"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F116:T117",
+   "listId": "tanim-q211-q225"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F114:T115",
+   "listId": "tanim-n211-n225"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U114:Z115 X144:Z145 X174:Z175",
+   "listId": "tanim-m211-m225"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U118:W119",
+   "listId": "tanim-v201-v225"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B113:E113",
+   "listId": "tanim-k211-k225"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F108:M110",
+   "listId": "tanim-i211-i225"
+  },
+  {
+   "sheet": "3.",
+   "cells": "S108:Z110",
+   "listId": "tanim-j211-j225"
+  },
+  {
+   "sheet": "3.",
+   "cells": "V133:Z137 V163:Z167 V193:Z197 V223:Z227",
+   "listId": "tanim-h252-h282"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F138:M140",
+   "listId": "tanim-i251-i265"
+  },
+  {
+   "sheet": "3.",
+   "cells": "S138:Z140",
+   "listId": "tanim-j251-j275"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B143:E143",
+   "listId": "tanim-l252-l275"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F144:T145",
+   "listId": "tanim-o251-o285"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F146:T147",
+   "listId": "tanim-r251-r285"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U146:W147 U176:W177",
+   "listId": "tanim-p251-p285"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U144:W145 U174:W175",
+   "listId": "tanim-n252-n285"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U148:W149 U178:W179",
+   "listId": "tanim-w251-w285"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F150:Z152 F180:Z182",
+   "listId": "tanim-z252-z280"
+  },
+  {
+   "sheet": "3.",
+   "cells": "S168:Z170 S228:Z230",
+   "listId": "tanim-j291-j311"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F168:M170 F228:M230",
+   "listId": "tanim-i291-i310"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B173:E173",
+   "listId": "tanim-l294-l310"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F148:T149",
+   "listId": "tanim-y251-y279"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B203:E203",
+   "listId": "tanim-l331-l350"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U264:Z265 U294:Z295",
+   "listId": "tanim-m326-m338"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F204:T205 F234:T235",
+   "listId": "tanim-o331-o351"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F206:T207 F236:T237",
+   "listId": "tanim-r331-r351"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F208:T209 F238:T239",
+   "listId": "tanim-y331-y351"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U208:Z209 U238:Z239",
+   "listId": "tanim-w331-w351"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U206:Z207 U236:Z237",
+   "listId": "tanim-p331-p351"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U204:Z205 U234:Z235 X201:Z203 X231:Z233",
+   "listId": "tanim-n331-n351"
+  },
+  {
+   "sheet": "3.",
+   "cells": "X171:Z173",
+   "listId": "tanim-k291-k320"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F174:T175",
+   "listId": "tanim-o291-o315"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F176:T177",
+   "listId": "tanim-r291-r315"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F178:T179",
+   "listId": "tanim-y291-y320"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F210:Z212 F240:Z242",
+   "listId": "tanim-y330-y360"
+  },
+  {
+   "sheet": "3.",
+   "cells": "F198:M200",
+   "listId": "tanim-i331-i350"
+  },
+  {
+   "sheet": "3.",
+   "cells": "S198:Z200",
+   "listId": "tanim-j331-j350"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B233:E233",
+   "listId": "tanim-l373-l394"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B323:E323 B413:E413 B383:E383",
+   "listId": "tanim-l400-l409"
+  },
+  {
+   "sheet": "3.",
+   "cells": "B293:E293",
+   "listId": "tanim-m356-m371"
+  },
+  {
+   "sheet": "3.",
+   "cells": "U324:Z325 U414:Z415 U384:Z385 U354:Z355",
+   "listId": "tanim-m387-m399"
+  },
+  {
+   "sheet": "4",
+   "cells": "E62:G62 AE62:AG62",
+   "listId": "etken-g981-g986"
+  },
+  {
+   "sheet": "4",
+   "cells": "E102:G102 AE372:AG372 AE362:AG362 AE352:AG352 AE342:AG342 AE332:AG332 AE322:AG322 AE312:AG312 AE302:AG302 AE292:AG292 AE282:AG282 AE272:AG272 AE262:AG262 AE252:AG252 AE242:AG242 AE232:AG232 AE222:AG222 AE212:AG212 AE202:AG202 AE192:AG192 AE112:AG112 AE172:AG172 AE162:AG162 AE152:AG152 AE142:AG142 AE132:AG132 AE122:AG122 AE102:AG102 E372:G372 E362:G362 E352:G352 E342:G342 E332:G332 E322:G322 E312:G312 E302:G302 E292:G292 E282:G282 E272:G272 E262:G262 E252:G252 E242:G242 E232:G232 E222:G222 E212:G212 E202:G202 E192:G192 E112:G112 E172:G172 E162:G162 E152:G152 E142:G142 E132:G132 E122:G122",
+   "listId": "etken-g1008-g1009"
+  },
+  {
+   "sheet": "4",
+   "cells": "E382:G382 AE382:AG382",
+   "listId": "etken-g1214-g1219"
+  },
+  {
+   "sheet": "4",
+   "cells": "E412:G412 AE422:AG422 AE412:AG412 E422:G422",
+   "listId": "etken-g1243-g1247"
+  },
+  {
+   "sheet": "5",
+   "cells": "E95:G95 E105:G105 E115:G115 E125:G125 E135:G135",
+   "listId": "etken-an99-an99"
+  },
+  {
+   "sheet": "5",
+   "cells": "E155:G155 E165:G165 E175:G175 E185:G185 E195:G195 E205:G205 E215:G215 E225:G225",
+   "listId": "etken-o829-o833"
+  },
+  {
+   "sheet": "5",
+   "cells": "E85:G85",
+   "listId": "etken-o771-o775"
+  },
+  {
+   "sheet": "6",
+   "cells": "E14:G14",
+   "listId": "etken-ai17-ai18"
+  },
+  {
+   "sheet": "6",
+   "cells": "E54:G54 E64:G64",
+   "listId": "etken-ak57-ak58"
+  },
+  {
+   "sheet": "9Y",
+   "cells": "E44:G44",
+   "listId": "y-ai49-ai52"
+  },
+  {
+   "sheet": "9Y",
+   "cells": "E14:G14",
+   "listId": "y-ai18-ai18"
+  }
+ ],
+ "remap": [
+  {
+   "id": "inceleme-durumu",
+   "v1": "Tanım!D23:D32",
+   "v2": "Tanım!D23:D30",
+   "how": "excel-dv",
+   "degisti": false
+  },
+  {
+   "id": "hakim-savci-tespit",
+   "v1": "Tanım!D37:D45",
+   "v2": "Tanım!F10:F19",
+   "how": "excel-dv",
+   "degisti": true
+  },
+  {
+   "id": "sorumlu",
+   "v1": "Tanım!E40:E60",
+   "v2": "Tanım!H26:H43",
+   "how": "excel-dv",
+   "degisti": true
+  },
+  {
+   "id": "tespit-yontemi",
+   "v1": "Tanım!C96:C110",
+   "v2": null,
+   "how": "v1-arşiv",
+   "degisti": true
+  },
+  {
+   "id": "tespit-dogrulama",
+   "v1": "Tanım!B107:B111",
+   "v2": null,
+   "how": "v1-arşiv",
+   "degisti": false
+  },
+  {
+   "id": "delil-kodu",
+   "v1": "Tanım!C2000:C2080",
+   "v2": null,
+   "how": "v1-arşiv",
+   "degisti": false
+  },
+  {
+   "id": "skala-5",
+   "v1": "BİLGİ HESAP!B71:B75",
+   "v2": "BİLGİ HESAP!B71:B75",
+   "how": "otomatik",
+   "degisti": false
+  },
+  {
+   "id": "gun-skala",
+   "v1": "Tanım!G97:G103",
+   "v2": null,
+   "how": "v1-arşiv",
+   "degisti": false
+  },
+  {
+   "id": "siklik",
+   "v1": "Tanım!AB2:AB27",
+   "v2": "Tanım!I3:I19",
+   "how": "otomatik",
+   "degisti": false
+  },
+  {
+   "id": "yol-kesim",
+   "v1": "Tanım!AP2:AP53",
+   "v2": "Tanım!CN476:CN526",
+   "how": "otomatik",
+   "degisti": true
+  },
+  {
+   "id": "mahkeme",
+   "v1": "Tanım!B46:B61",
+   "v2": "Tanım!C41:C55",
+   "how": "excel-dv",
+   "degisti": true
+  },
+  {
+   "id": "rapor-turu",
+   "v1": "Tanım!E2:E7",
+   "v2": "Tanım!E2:E7",
+   "how": "otomatik",
+   "degisti": false
+  },
+  {
+   "id": "firma",
+   "v1": "Tanım!E86:E113",
+   "v2": null,
+   "how": "v1-arşiv",
+   "degisti": false
+  },
+  {
+   "id": "personel",
+   "v1": "Tanım!E86:E108",
+   "v2": "Bil List!C2:C4",
+   "how": "excel-dv",
+   "degisti": true
+  },
+  {
+   "id": "suc-turu",
+   "v1": "Tanım!D60:D76",
+   "v2": "Bil List!Y1:Y39",
+   "how": "excel-dv",
+   "degisti": true
+  },
+  {
+   "id": "il",
+   "v1": "Tanım!G4:G85",
+   "v2": null,
+   "how": "v1-arşiv (v2 bozuk)",
+   "neden": "Tanım!DS4:DS85 (v2) eksik il içeriyor",
+   "degisti": false
+  },
+  {
+   "id": "inceleme-turu",
+   "v1": "Tanım!C83:C88",
+   "v2": null,
+   "how": "v1-arşiv",
+   "degisti": false
+  },
+  {
+   "id": "gorevlendirme-dayanagi",
+   "v1": "Tanım!C90:C96",
+   "v2": null,
+   "how": "v1-arşiv",
+   "degisti": false
   }
  ]
 }

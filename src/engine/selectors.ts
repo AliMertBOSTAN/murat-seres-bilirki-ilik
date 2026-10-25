@@ -23,7 +23,7 @@ export const PACKAGE_ORDER: Map<string, number> = (() => {
 /** Ayarlardaki içerik geçersiz kılmalarını uygular; grup sırası GROUP_ORDER, grup içi sıra `order` (yoksa paket sırası). */
 export function effectiveFactors(settings: Settings): FactorDef[] {
   const ov = settings.contentOverrides
-  const list = ALL_FACTORS.map((f, i) => ({ def: (ov[f.id] ? ({ ...f, ...ov[f.id] } as FactorDef) : f), i }))
+  const list = ALL_FACTORS.filter((f) => settings.showLegacy || !f.legacy).map((f, i) => ({ def: (ov[f.id] ? ({ ...f, ...ov[f.id] } as FactorDef) : f), i }))
   const gi = (g: string) => { const k = GROUP_ORDER.indexOf(g); return k < 0 ? GROUP_ORDER.length : k }
   const ord = (d: FactorDef) => (typeof d.order === 'number' && Number.isFinite(d.order) ? d.order : (PACKAGE_ORDER.get(d.id) ?? 0))
   return list.sort((a, b) => gi(a.def.group) - gi(b.def.group) || ord(a.def) - ord(b.def) || a.i - b.i).map((x) => x.def)
@@ -56,7 +56,7 @@ export function useSummary() {
   const settings = useSettingsStore((s) => s.settings)
   return useMemo(() => {
     const items = [...all.values()].map((c) => ({ def: c.def, result: c.result, muteala: String(c.entry?.muteala ?? '') }))
-    const groups = settings.summaryScope === 'excel' ? ['yol-cevre'] : undefined
+    const groups = settings.summaryScope === 'excel' ? ['yol-elemanlari', 'yol-cevre'] : undefined
     const s = buildSummary(items, groups)
     const etken = s.rows.filter((r) => r.durum === 'ETKEN').length
     const incelenmeli = s.rows.filter((r) => r.durum === 'İNCELENMELİ').length

@@ -1,231 +1,163 @@
 {
  "id": "ornek-excel",
- "title": "Excel örnek dosyası (EĞİTİM 001)",
+ "title": "Excel örnek dosyası (EĞİTİM 001 v2)",
  "createdAt": "2025-09-01",
  "excelCached": true,
+ "excelVersion": "v2",
  "dosya": {
   "firma": "SERESLER BİLİRKİŞİLİK",
   "raporTuru": "BİLİRKİŞİ RAPORUDUR",
   "personel": "Murat Rasim SERES",
-  "il": "Bursa",
-  "ilce": "İnegöl",
-  "mahalle": "CEBECİ",
-  "mahkemeNoVeDosyaTuru": 3,
+  "il": "Ankara",
+  "ilce": "Ayaş",
+  "mahalle": "ŞEYHMUHİTTİN",
+  "mahkemeNo": 1,
   "mahkemeAdi": "AĞIR CEZA MAHKEMESİ",
-  "suc": "Araç Kazası",
-  "mahkemeNo": 3,
-  "dosyaTuru": "savcilik",
-  "dosyaNo": ""
+  "suc": "4. Trafik güvenliğiyle ilgili suçlar",
+  "dosyaNo": "",
+  "dosyaTuru": "ceza"
  },
  "taraflar": {
-  "slot1": 1,
-  "slot2": 2,
-  "slot3": 3,
-  "slot4": 4,
-  "slot5": 5,
-  "slot6": 6,
-  "slot7": 7,
-  "slot8": 8,
-  "slot9": 9,
-  "slot10": 10,
-  "slot11": 11,
-  "slot12": 12
+  "slot1": 2,
+  "slot2": 3,
+  "slot3": 4,
+  "slot4": 5,
+  "slot5": 6,
+  "slot6": 7,
+  "slot7": 8,
+  "slot8": 9,
+  "slot9": "../../….",
+  "slot10": 11,
+  "slot11": "../../….",
+  "slot12": "../../…."
  },
  "bilirkisi": {
   "ad": "Murat Rasim SERES",
   "uzmanlik": "Trafik Kazaları",
   "sicilNo": 109249
  },
+ "gorevlendirme": {
+  "incelemeTuru": "Dosya Üzerinden",
+  "dayanak": "Kurumsal talep",
+  "konu": ""
+ },
  "kazaYeri": {
   "tarih": "2025-09-01T00:00:00",
   "saat": "17:45:00",
   "mahalle": "Merkez",
-  "adres": "Köy hizmetleri misafir hanesi "
+  "adres": "Köy hizmetleri misafir hanesi ",
+  "daireNo": 50,
+  "yerlesim": "MEKUN MAHAL"
  },
- "yolCevre": {
-  "gunDurumu": "Şafak Vakti",
-  "havaDurumu": "Açık ve Güneşli ",
-  "yolSinifi": "2 Sokak",
-  "akisYonu": "Tek Yönlü Yol",
-  "yerinKonumu": "1. Kuru "
- },
- "guzergah": {
-  "yatayDikey": "VAR",
-  "yatay": "YATAY EĞİMSİZ",
-  "dikey": "DİKEY EĞİMSİZ"
- },
- "yolEkipman": {
-  "otoKorkuluk": "Aranmadı",
-  "yayaYolu": "Belirsiz",
-  "emniyetSeridi": "Belirsiz",
-  "yolSeritCizgisi": "Yetersiz",
-  "trafikIsaretLevhasi": "Aranmadı",
-  "isikliSesliIsaret": "Aranmadı",
-  "yolAydinlatmasi": "Yetersiz",
-  "trafikGorevlisi": "Aranmadı",
-  "goruseEngelCisim": "Davranış",
-  "yoldaCalisma": "Aranmadı",
-  "yoldaCalismaIsaretleme": "Aranmadı",
-  "yolSorunu": "Aranmadı",
-  "yolSorunuIsaretleme": "Aranmadı"
- },
- "kaza": {
-  "olusSekli": "3. Yandan Çarpma",
-  "aracSayisinaGore": "3. İki raçlı kaza",
-  "ilkCarpismaYeri": "1. Yol  Üzerinde",
-  "yayaGecidiOzellikleri": "Aranmadı",
-  "gecitDurumu": "Aranmadı",
-  "ilkYardim": "Aranmadı",
-  "digerOzellik": "Aranmadı",
-  "fotoKameraKayitlari": "Aranmadı"
- },
- "araclar": [
-  {
-   "aracNo": "1. Araç",
-   "plaka": "06…….",
-   "modelYili": 1989,
-   "tescilUlkesi": "TC",
-   "cinsi": "1- Otomobil",
-   "motorGucu": 1600,
-   "kullanimAmaci": "1. Hususi (Özel)",
-   "kameraKaydi": "Aranmadı",
-   "kullanimSekli": "1. Hususi (Özel)",
-   "yukCinsi": "Yükün Cinsi Kategorisi"
-  },
-  {
-   "plaka": "06…….",
-   "yukCinsi": "Yükün Cinsi Kategorisi"
-  },
-  {
-   "plaka": "06…….",
-   "yukCinsi": "Yükün Cinsi Kategorisi"
-  }
- ],
- "suruculer": [
-  {
-   "adi": "a…..",
-   "tckn": "***********",
-   "dogumTarihi": "1975-11-24T00:00:00",
-   "cinsiyet": "ERKEK",
-   "kazaSonucu": "SAĞLAM",
-   "belgeDurumu": "1. Yeterli Belge",
-   "belgeIli": "Kırşehir",
-   "adaylik": "SÜRÜCÜ",
-   "ogrenim": "3. Lise",
-   "alkol": "O \"Sıfır\"",
-   "psikoFizikselSuphe": "TESPİT EDİLEMEDİ",
-   "koruyucuTertibat": "VAR",
-   "meslek": "İŞLETMECİ"
-  },
-  {
-   "adi": "b…………",
-   "cinsiyet": "ERKEK",
-   "kazaSonucu": "SAĞLAM",
-   "belgeDurumu": "2. Yeterli Belge",
-   "belgeIli": "Iğdır",
-   "adaylik": "SÜRÜCÜ",
-   "ogrenim": "4. Lise",
-   "alkol": "O \"Sıfır\"",
-   "psikoFizikselSuphe": "TESPİT EDİLEMEDİ",
-   "koruyucuTertibat": "VAR",
-   "meslek": "………….2"
-  },
-  {
-   "cinsiyet": "ERKEK",
-   "kazaSonucu": "SAĞLAM",
-   "belgeDurumu": "3. Yeterli Belge",
-   "belgeIli": "Kırşehir",
-   "adaylik": "SÜRÜCÜ",
-   "ogrenim": "5. Lise",
-   "alkol": "O \"Sıfır\"",
-   "psikoFizikselSuphe": "TESPİT EDİLEMEDİ",
-   "koruyucuTertibat": "YETERSİZ",
-   "meslek": "………….3"
-  }
- ],
- "yayalar": [
-  {
-   "adSoyad": "1. DMS\"",
-   "tckn": "***********",
-   "dogumTarihi": "1970-11-24T00:00:00",
-   "cinsiyet": "ERKEK",
-   "kazaSonucu": "SAĞLAM",
-   "kurallar": "RRRRR  1",
-   "kazaOncesiHareket": "RRRRR  2",
-   "giysi": "RRRRR  3",
-   "alkol": "O \"Sıfır\"",
-   "kusurlar": "RRRRR  4",
-   "meslek": "RRRRR  5"
-  },
-  {
-   "adSoyad": "2. DMS\"",
-   "tckn": "***********",
-   "dogumTarihi": "1970-11-25T00:00:00",
-   "cinsiyet": "ERKEK",
-   "kazaSonucu": "SAĞLAM",
-   "alkol": "O \"Sıfır\""
-  },
-  {
-   "adSoyad": "3. DMS\"",
-   "tckn": "***********",
-   "dogumTarihi": "1970-11-26T00:00:00",
-   "cinsiyet": "ERKEK",
-   "kazaSonucu": "SAĞLAM",
-   "alkol": "O \"Sıfır\""
-  }
- ],
- "yolcular": [
-  {
-   "adi": "SERES 1",
-   "adSoyad": "SERES 2",
-   "tckn": "***********",
-   "dogumTarihi": "SERES 4",
-   "kazaSonucu": "SERES 5",
-   "kurallar": "SERES 6",
-   "aractaYer": "SERES 7",
-   "guvenlikEkipmani": "SERES 8",
-   "kusurlar": "SERES 9",
-   "meslek": "SERES 10"
-  },
-  {
-   "adSoyad": "SERES 3"
-  }
- ],
  "istatistik": {
-  "yolKesimNo": "750-09.0",
+  "yolKesimNo": "360-03.1",
   "yon": 1,
   "hareket": 1,
   "yayaKatsayi": 11,
   "aracKatsayi": 6,
   "siklikArac": "1 Hafta",
-  "siklikYaya": "3 Ay",
+  "siklikYaya": "5 Yıl",
   "siklikAracCarpan": 1.25,
-  "siklikYayaCarpan": 1.25,
-  "saatler": {
-   "olay": "05:55:00",
-   "incelemeBaslama": "06:20:00",
-   "ambulans": "00:20:00",
-   "ihbar": "01:20:00"
-  },
+  "siklikYayaCarpan": 0.75,
+  "saatler": {},
   "metinSecimleri": {},
   "dagitim": {
    "geregiIcin": [
     "Bölge karayolları Müdürlüğü"
    ],
    "bilgiIcin": [
-    "Jandarma Genel Komutanlığı",
-    "Air Liquide A.Ş.",
+    "İlçe Jandarma",
+    "İl Trafik",
+    "Emniyet Genel Müdürlüğü",
     "Ulaştırma Bakanlığı",
     "Çevre ve şehircilik bakanlığı",
-    "Tarım Bakanlığı",
-    "Büyükşehir Belediyesi",
-    "Karayolları Genel Müdürlüğü",
-    "Polis Akadesi Trafik Ensitisü",
-    "Ufuk Üniversitesi",
-    "Arem ARAŞTIRMA ve ETÜTLER MERKEZİ "
+    "Paydaş firma",
+    "İç İşleri Bakanliği",
+    "Arem ARAŞTIRMA ve ETÜTLER MERKEZİ ",
+    "Polis Akadesi Trafik Ensitisü"
    ]
   }
  },
+ "yolCevre": {
+  "gunDurumu": "Gündüz",
+  "havaDurumu": "Açık ve Güneşli ",
+  "yolSinifi": "1. Cadde",
+  "akisYonu": "Tek Yönlü Yol",
+  "yolYuzeyi": "1. Kuru ",
+  "kesitselDuzen": "YATAY EĞİMSİZ",
+  "duzYol": "çömm   v v c "
+ },
+ "guzergah": {
+  "yatayDikey": "VAR"
+ },
+ "suruculer": [
+  {
+   "adi": "MMMMMMM",
+   "tckn": "***********",
+   "dogumTarihi": "1975-11-24T00:00:00",
+   "cinsiyet": "ERKEK",
+   "belgeIli": "Giresun",
+   "belgeIlcesi": "MM",
+   "belgeNo": 2,
+   "ogrenim": "Lise",
+   "adaylik": "ASİL",
+   "kazaSonucu": "SAĞLAM",
+   "alkol": "0.00",
+   "psikoFizikselSuphe": "YOK",
+   "koruyucuTertibat": "A. Sürücünün kişisel koruyucu donanımları",
+   "ozelTertibat": "A. Sürücünün kişisel koruyucu donanımları",
+   "egitim": "SÜRÜCÜ",
+   "meslek": "ESNAF",
+   "belgeDurumu": "1. Yeterli Belge"
+  },
+  {
+   "adi": "b…………",
+   "dogumTarihi": "1975-11-25T00:00:00",
+   "cinsiyet": "ERKEK",
+   "belgeIli": "Iğdır",
+   "belgeIlcesi": "R",
+   "belgeNo": 3,
+   "ogrenim": "Lisans",
+   "adaylik": "ASİL",
+   "kazaSonucu": "YARALI",
+   "alkol": 0.52,
+   "psikoFizikselSuphe": "YOK",
+   "koruyucuTertibat": "A. Sürücünün kişisel koruyucu donanımları",
+   "ozelTertibat": "A. Sürücünün kişisel koruyucu donanımları",
+   "egitim": "ÖZEL EĞİTİMLİ",
+   "meslek": "ESNAF",
+   "belgeDurumu": "2. Yeterli Belge"
+  },
+  {
+   "dogumTarihi": "1975-11-26T00:00:00",
+   "cinsiyet": "ERKEK",
+   "belgeIli": "İstanbul",
+   "belgeIlcesi": "S",
+   "belgeNo": 4,
+   "ogrenim": "Yüksek Okul",
+   "adaylik": "ADAY",
+   "kazaSonucu": "TEDBİR AMAÇLI",
+   "alkol": "0.00",
+   "psikoFizikselSuphe": "YOK",
+   "koruyucuTertibat": "A. Sürücünün kişisel koruyucu donanımları",
+   "ozelTertibat": "A. Sürücünün kişisel koruyucu donanımları",
+   "egitim": "EĞİTİMLİ SÜRÜCÜ",
+   "meslek": "ESNAF",
+   "belgeDurumu": "3. Yeterli Belge"
+  }
+ ],
+ "araclar": [
+  {
+   "cinsi": "Otomobil",
+   "motorGucu": "Motor gücünün olay mekanizmasına teknik etkisi bulunmuyor"
+  },
+  {
+   "cinsi": "Otomobil"
+  },
+  {
+   "cinsi": "Tarım aracı/makinesi"
+  }
+ ],
  "modules": {
   "kacinma-mutalaa": {
    "yolHizi": 50,
@@ -301,6 +233,174 @@
   }
  },
  "factorEntries": [
+  {
+   "factorId": "yol-elemanlari.gun-durumu",
+   "entityIndex": null,
+   "selectedValue": "Gündüz",
+   "incelemeDurumu": "",
+   "muteala": "",
+   "excelMuteala": "Olay alacakaranlık geçiş döneminde gerçekleşti",
+   "st02": {
+    "derece": "Bağ yok",
+    "sinif": "Gündüz",
+    "somutTespit": "Olay anındaki gün durumu tespit edildi",
+    "incelemeDurumu": "Olay anındaki doğal aydınlık",
+    "tedbir": "Araç Siperliği"
+   },
+   "tespit": {
+    "yontemler": [],
+    "puanlar": []
+   },
+   "sorumlu": "Sorumlu Yok",
+   "hakimSavciTespit": "Dosya Üzerinden"
+  },
+  {
+   "factorId": "yol-elemanlari.saat-dakika",
+   "entityIndex": null,
+   "selectedValue": "Kazada durumu",
+   "incelemeDurumu": "",
+   "muteala": "",
+   "excelMuteala": "Olay alacakaranlık geçiş döneminde gerçekleşti",
+   "st02": {
+    "derece": "Bağ yok",
+    "sinif": "Kazada durumu",
+    "somutTespit": "Olay anındaki gün durumu tespit edildi",
+    "incelemeDurumu": "Olay anındaki doğal aydınlık",
+    "tedbir": "  Sabah Erken Saatler (04:00 - 07:00): Özellik: Biyolojik saatin en düşük performans gösterdiği, uykusuzluk ve dikkat dağınıklığının zirve yaptığı saatlerdir. Kaza Eğilimi: Özellikle ticari araç sürücüleri (uzun yol kamyonları, otobüsler) arasında yorgunluğa bağlı dalgınlık kazaları bu saatlerde artış gösterir."
+   },
+   "tespit": {
+    "yontemler": [],
+    "puanlar": []
+   },
+   "sorumlu": "Sorumlu Yok",
+   "hakimSavciTespit": "Dosya Üzerinden"
+  },
+  {
+   "factorId": "yol-elemanlari.hava-durumu",
+   "entityIndex": null,
+   "selectedValue": "ÇEV-01.01",
+   "incelemeDurumu": "",
+   "muteala": "",
+   "excelMuteala": "Olay alacakaranlık geçiş döneminde gerçekleşti",
+   "st02": {
+    "derece": "Bağ yok",
+    "sinif": "ÇEV-01.01",
+    "somutTespit": "Olay anındaki gün durumu tespit edildi",
+    "incelemeDurumu": "Olay anındaki doğal aydınlık",
+    "tedbir": "  Sabah Erken Saatler (04:00 - 07:00): Özellik: Biyolojik saatin en düşük performans gösterdiği, uykusuzluk ve dikkat dağınıklığının zirve yaptığı saatlerdir. Kaza Eğilimi: Özellikle ticari araç sürücüleri (uzun yol kamyonları, otobüsler) arasında yorgunluğa bağlı dalgınlık kazaları bu saatlerde artış gösterir."
+   },
+   "tespit": {
+    "yontemler": [],
+    "puanlar": []
+   },
+   "sorumlu": "Sorumlu Yok",
+   "hakimSavciTespit": "Dosya Üzerinden"
+  },
+  {
+   "factorId": "yol-elemanlari.yolun-sinifi",
+   "entityIndex": null,
+   "selectedValue": "1 Cadde",
+   "incelemeDurumu": "",
+   "muteala": "",
+   "excelMuteala": "Olay alacakaranlık geçiş döneminde gerçekleşti",
+   "st02": {
+    "derece": "Bağ yok",
+    "sinif": "1 Cadde",
+    "somutTespit": "Yolun resmî sınıfı tespit edildi",
+    "incelemeDurumu": "Yolun resmî sınıfı",
+    "tedbir": "İnceleme Durumu"
+   },
+   "tespit": {
+    "yontemler": [],
+    "puanlar": []
+   },
+   "sorumlu": "Sorumlu Yok",
+   "hakimSavciTespit": "Dosya Üzerinden"
+  },
+  {
+   "factorId": "yol-elemanlari.yolun-akis-yonu",
+   "entityIndex": null,
+   "selectedValue": "Tek yönlü",
+   "incelemeDurumu": "",
+   "muteala": "",
+   "excelMuteala": "Trafik akış düzeninin gerektirdiği altyapı ve uyarı sistemleri, sürücünün bilinçli ve güvenli reaksiyon vermesini sağlayan temel emniyet unsurlarıdır. İnceleme konusu olayda yolun akış karakteristiğindeki belirsizlik veya uyarı eksikliği:",
+   "st02": {
+    "derece": "Bağ yok",
+    "sinif": "Tek yönlü",
+    "somutTespit": "Yolun belirlenmiş akış yönü tespit edildi",
+    "incelemeDurumu": "Yolun belirlenmiş akış yönü",
+    "tedbir": "1. Tek yönlü trafik akışı: Yolun tek yönlü işletilmesine uygun trafik düzenlemesi, yön işaretleri ve şerit işaretlemeleri sağlanmalıdır."
+   },
+   "tespit": {
+    "yontemler": [],
+    "puanlar": []
+   },
+   "sorumlu": "Sorumlu Yok",
+   "hakimSavciTespit": "Dosya Üzerinden"
+  },
+  {
+   "factorId": "yol-elemanlari.yolun-tipi",
+   "entityIndex": null,
+   "selectedValue": "1. Tek Yönlü Yol",
+   "incelemeDurumu": "",
+   "muteala": "",
+   "excelMuteala": "1. Tespit ve Maddi Gerçek",
+   "st02": {
+    "derece": "Bağ yok",
+    "sinif": "1. Tek Yönlü Yol",
+    "somutTespit": "Yolun tip ve şerit sayısı tespit edildi",
+    "incelemeDurumu": "Yolun belirlenmiş akış yönü",
+    "tedbir": "Dosya kapsamındaki olay yeri incelemeleri, kroki ve teknik veriler neticesinde; kaza mahallindeki yol kesiminin [İlgili Geometrik Unsur: Örn. Yatay Kurp / Eğimli Yol / Bölünmüş Yol / Kavşak Kolu] niteliğinde olduğu, ancak yolun geometrisinin gerektirdiğifiziksel ve normatif standartların (görüş mesafesi, dever, şerit genişliği veya uyarı düzeni) olay tarihindeki koşulları karşılamadığı saptanmıştır."
+   },
+   "tespit": {
+    "yontemler": [],
+    "puanlar": []
+   },
+   "sorumlu": "Sorumlu Yok",
+   "hakimSavciTespit": "Dosya Üzerinden"
+  },
+  {
+   "factorId": "yol-elemanlari.yolun-kaplama-cinsi",
+   "entityIndex": null,
+   "selectedValue": "Beton",
+   "incelemeDurumu": "",
+   "muteala": "",
+   "excelMuteala": "2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)",
+   "st02": {
+    "derece": "Bağ yok",
+    "sinif": "Beton",
+    "somutTespit": "Kaplama cinsi tespit edildi",
+    "incelemeDurumu": "Kaplama cinsi",
+    "tedbir": "1. Tek yönlü trafik akışı: Yolun tek yönlü işletilmesine uygun trafik düzenlemesi, yön işaretleri ve şerit işaretlemeleri sağlanmalıdır."
+   },
+   "tespit": {
+    "yontemler": [],
+    "puanlar": []
+   },
+   "sorumlu": "Sorumlu Yok",
+   "hakimSavciTespit": "Dosya Üzerinden"
+  },
+  {
+   "factorId": "yol-elemanlari.yolun-yuzeyi",
+   "entityIndex": null,
+   "selectedValue": "1. Kuru",
+   "incelemeDurumu": "",
+   "muteala": "",
+   "excelMuteala": "2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)",
+   "st02": {
+    "derece": "Bağ yok",
+    "sinif": "1. Kuru",
+    "somutTespit": "Kaplama cinsi tespit edildi",
+    "incelemeDurumu": "Kaplama cinsi",
+    "tedbir": "1. Tek yönlü trafik akışı: Yolun tek yönlü işletilmesine uygun trafik düzenlemesi, yön işaretleri ve şerit işaretlemeleri sağlanmalıdır."
+   },
+   "tespit": {
+    "yontemler": [],
+    "puanlar": []
+   },
+   "sorumlu": "Sorumlu Yok",
+   "hakimSavciTespit": "Dosya Üzerinden"
+  },
   {
    "factorId": "yol-cevre.gun-durumu",
    "entityIndex": null,

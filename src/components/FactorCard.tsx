@@ -11,11 +11,17 @@ import { cn } from '@/ui/cn'
 import { ProvenancePanel } from './ProvenancePanel'
 import { ModuleSuggestionStrip } from './ModuleSuggestionStrip'
 import { excelText } from '@/engine/excel-compat'
-import inputFields from '@content/core/input-fields.json'
+import { INPUT_FIELDS, INPUT_FIELDS_V1 } from '@/content'
+import { St02Card } from './St02Card'
 
-const INPUT_LABELS: Record<string, string> = Object.fromEntries((inputFields.grs1 as { path: string; label: string }[]).map((f) => [f.path, f.label]))
+const INPUT_LABELS: Record<string, string> = Object.fromEntries([...(INPUT_FIELDS_V1.grs1 as { path: string; label: string }[]), ...(INPUT_FIELDS.grs1 as { path: string; label: string }[])].map((f) => [f.path, f.label]))
 
-export function FactorCard({ def, entityIndex, entry, result, compact = false }: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; result: FactorResult; compact?: boolean }) {
+export function FactorCard(props: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; result: FactorResult; compact?: boolean }) {
+  if (props.def.template === 'st02' && props.def.st02 && props.result.st02) return <St02Card {...props} />
+  return <V1Card {...props} />
+}
+
+function V1Card({ def, entityIndex, entry, result, compact = false }: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; result: FactorResult; compact?: boolean }) {
   const updateEntry = useCaseStore((s) => s.updateEntry)
   const settings = useSettingsStore((s) => s.settings)
   const [why, setWhy] = useState(false)
@@ -178,7 +184,7 @@ function TextBlock({ label, text, auto }: { label: string; text: string; auto?: 
   )
 }
 
-function Ekler({ def, entityIndex, entry }: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined }) {
+export function Ekler({ def, entityIndex, entry }: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined }) {
   const updateEntry = useCaseStore((s) => s.updateEntry)
   const ekler = entry?.ekler ?? []
   const add = async (files: FileList | null) => {

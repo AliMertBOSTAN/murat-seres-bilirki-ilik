@@ -118,6 +118,8 @@ function Genel({ settings, update }: P) {
       <div className="kart space-y-3 p-4">
         <h3 className="font-semibold text-lacivert">Görünüm</h3>
         <Toggle checked={settings.showDrafts} onChange={(v) => update({ showDrafts: v })} label="Taslak etken gruplarını (6., 7., 10., 11., dorse, 8.11+, 9.9+) navigasyonda göster" />
+        <Toggle checked={settings.showLegacy} onChange={(v) => update({ showLegacy: v })} label="v1 şablonu kartlarını ve alanlarını göster (eski sayfa 3 'Yol ve Çevre' kartları, plaka/model yılı gibi eski Grş 1 alanları)" />
+        <p className="text-[11px] text-gri">Yeni Excel'de (25.10.2026) sayfa 3, ST-02 şablonlu '3.' sayfasıyla değişti; eski kartlar silinmez, bu anahtarla görünür.</p>
         <Toggle checked={settings.showExcelRefs} onChange={(v) => update({ showExcelRefs: v })} label="Excel kaynak izlerini göster (sayfa adları, hücre referansları)" />
         <p className="text-[11px] text-gri">Numaralandırma şeması ayrı sekmede; düzeltme anahtarları Katsayılar ve Tutarsızlık Raporu sekmelerinde.</p>
       </div>
@@ -226,9 +228,86 @@ function DegisiklikGunlugu({ rows }: { rows: LogRow[] }) {
   )
 }
 
+/* ───────────── ST-02 kartı editörü: Tanım bloğundaki metin ve listeler (yerel katmana, contentOverrides[id].st02) ───────────── */
+type St02 = NonNullable<FactorDef['st02']>
+function St02Editor({ eff, setOv }: { eff: FactorDef; setOv: (p: Partial<FactorDef>) => void }) {
+  const st = eff.st02 as St02
+  const set = (patch: Partial<St02>) => setOv({ st02: { ...st, ...patch } })
+  const setItem = <K extends 'dereceler' | 'siniflar' | 'somutTespitler' | 'incelemeDurumlari' | 'tedbirler' | 'delilKodlama'>(key: K, i: number, patch: Partial<St02[K][number]>) => {
+    const arr = [...(st[key] as unknown[])] as St02[K]
+    arr[i] = { ...(arr[i] as object), ...patch } as St02[K][number]
+    set({ [key]: arr } as Partial<St02>)
+  }
+  const addItem = <K extends 'dereceler' | 'siniflar' | 'somutTespitler' | 'incelemeDurumlari' | 'tedbirler' | 'delilKodlama'>(key: K, blank: St02[K][number]) => set({ [key]: [...(st[key] as unknown[]), { ...(blank as object), row: 0 }] } as Partial<St02>)
+  const delItem = (key: 'dereceler' | 'siniflar' | 'somutTespitler' | 'incelemeDurumlari' | 'tedbirler' | 'delilKodlama', i: number) => set({ [key]: (st[key] as unknown[]).filter((_, j) => j !== i) } as Partial<St02>)
+  const inp = 'input !px-1.5 !py-0.5 !text-xs'
+  const Liste = ({ title, keyName, cols, blank, hint }: { title: string; keyName: 'somutTespitler' | 'incelemeDurumlari' | 'tedbirler'; cols: [string, string]; blank: { kod: string; metin: string }; hint?: string }) => (
+    <div>
+      <div className="etiket mb-1">{title} <span className="font-normal normal-case tracking-normal text-gri">({st[keyName].length}){hint ? ` · ${hint}` : ''}</span></div>
+      <div className="scroll-thin max-h-56 overflow-y-auto rounded border border-krem-200">
+        <table className="w-full text-xs"><thead className="bg-krem"><tr><th className="w-32 px-2 py-1 text-left">{cols[0]}</th><th className="px-2 py-1 text-left">{cols[1]}</th><th className="w-8" /></tr></thead><tbody>
+          {st[keyName].map((x, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="p-1"><input className={inp} value={x.kod} onChange={(e) => setItem(keyName, i, { kod: e.target.value } as never)} /></td><td className="p-1"><input className={inp} value={x.metin} onChange={(e) => setItem(keyName, i, { metin: e.target.value } as never)} /></td><td className="p-1"><button className="text-gri hover:text-red-600" title="Sil" onClick={() => delItem(keyName, i)}>✕</button></td></tr>)}
+        </tbody></table>
+      </div>
+      <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => addItem(keyName, blank as never)}>+ Satır</button>
+    </div>
+  )
+  return (
+    <div className="space-y-4">
+      <div className="rounded-lg border border-camgobegi/40 bg-camgobegi-100/60 p-3 text-xs">
+        <b>ST-02 bloğu</b> (Tanım!{eff.sourceRef.library.cell}, 40 satır). Buradaki değişiklikler yerel katmana yazılır ve "Sürüm kaydet" ile hash alır; Excel'e geri yazılmaz. Durum kuralı Kural Profilleri › <code>st02</code>.
+      </div>
+      <Field label="1. Tanım"><TextArea value={st.tanim} onChange={(v) => set({ tanim: v })} /></Field>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label="2. Kaç nedenselliği var (özet)"><TextArea value={st.nedensellikAdedi.metin} onChange={(v) => set({ nedensellikAdedi: { ...st.nedensellikAdedi, metin: v } })} className="!min-h-[56px]" /></Field>
+        <Field label="3. Nedensellik tanımı"><TextArea value={st.nedensellikTanimi} onChange={(v) => set({ nedensellikTanimi: v })} className="!min-h-[56px]" /></Field>
+        <Field label="Nedensellik bağı"><TextArea value={st.nedensellikBagi} onChange={(v) => set({ nedensellikBagi: v })} className="!min-h-[48px]" /></Field>
+        <Field label="Uygulama sütunu başlığı (4. bölüm)"><TextInput value={st.uygulamaBasligi} onChange={(v) => set({ uygulamaBasligi: v })} /></Field>
+      </div>
+      <div>
+        <div className="etiket mb-1">4. Nedensellik derecesi <span className="font-normal normal-case tracking-normal text-gri">({st.dereceler.length}) · derece adları kural profilinin anahtarlarıdır</span></div>
+        <div className="scroll-thin max-h-72 overflow-y-auto rounded border border-krem-200">
+          <table className="w-full text-xs"><thead className="bg-krem"><tr><th className="w-40 px-2 py-1 text-left">Derece</th><th className="px-2 py-1 text-left">Teknik tanım</th><th className="px-2 py-1 text-left">{st.uygulamaBasligi || 'Uygulama'}</th><th className="w-8" /></tr></thead><tbody>
+            {st.dereceler.map((d, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="p-1"><input className={inp} value={d.ad} onChange={(e) => setItem('dereceler', i, { ad: e.target.value })} /></td><td className="p-1"><textarea className={inp + ' min-h-[40px] w-full'} value={d.teknikTanim} onChange={(e) => setItem('dereceler', i, { teknikTanim: e.target.value })} /></td><td className="p-1"><textarea className={inp + ' min-h-[40px] w-full'} value={d.uygulama} onChange={(e) => setItem('dereceler', i, { uygulama: e.target.value })} /></td><td className="p-1"><button className="text-gri hover:text-red-600" title="Sil" onClick={() => delItem('dereceler', i)}>✕</button></td></tr>)}
+          </tbody></table>
+        </div>
+        <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => addItem('dereceler', { ad: '', teknikTanim: '', uygulama: '', row: 0 })}>+ Derece</button>
+      </div>
+      <div>
+        <div className="etiket mb-1">5. Durum sınıflandırması <span className="font-normal normal-case tracking-normal text-gri">({st.siniflar.length}) · Veri Girişi seçenekleri ve kart sınıf listesi buradan gelir</span></div>
+        <div className="scroll-thin max-h-80 overflow-y-auto rounded border border-krem-200">
+          <table className="w-full text-xs"><thead className="bg-krem"><tr><th className="w-28 px-2 py-1 text-left">Kod</th><th className="w-48 px-2 py-1 text-left">Ad</th><th className="px-2 py-1 text-left">Açıklama</th><th className="w-28 px-2 py-1 text-left">Grup</th><th className="w-8" /></tr></thead><tbody>
+            {st.siniflar.map((x, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="p-1"><input className={inp} value={x.kod} onChange={(e) => setItem('siniflar', i, { kod: e.target.value })} /></td><td className="p-1"><input className={inp} value={x.ad} onChange={(e) => setItem('siniflar', i, { ad: e.target.value })} /></td><td className="p-1"><textarea className={inp + ' min-h-[40px] w-full'} value={x.aciklama} onChange={(e) => setItem('siniflar', i, { aciklama: e.target.value })} /></td><td className="p-1"><input className={inp} value={x.grup} onChange={(e) => setItem('siniflar', i, { grup: e.target.value })} /></td><td className="p-1"><button className="text-gri hover:text-red-600" title="Sil" onClick={() => delItem('siniflar', i)}>✕</button></td></tr>)}
+          </tbody></table>
+        </div>
+        <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => setOv({ st02: { ...st, siniflar: [...st.siniflar, { kod: '', ad: 'Yeni sınıf', aciklama: '', grup: '', row: 0 }] }, options: [...eff.options, { label: 'Yeni sınıf' }] })}>+ Sınıf</button>
+      </div>
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Liste title="6. Somut tespitler" keyName="somutTespitler" cols={['Kod', 'Tespit']} blank={{ kod: '', metin: '' }} />
+        <Liste title="7. İnceleme durumu" keyName="incelemeDurumlari" cols={['Kod', 'Durum']} blank={{ kod: '', metin: '' }} />
+        <Liste title="8. Tedbir alma durumu" keyName="tedbirler" cols={['Kod', 'Tedbir']} blank={{ kod: '', metin: '' }} />
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Field label="Sonuç"><TextArea value={st.sonuc} onChange={(v) => set({ sonuc: v })} className="!min-h-[48px]" /></Field>
+        <Field label="Sorumlular"><TextArea value={st.sorumlular} onChange={(v) => set({ sorumlular: v })} className="!min-h-[48px]" /></Field>
+        <Field label="Tespit yöntemi"><TextArea value={st.tespitYontemi} onChange={(v) => set({ tespitYontemi: v })} className="!min-h-[48px]" /></Field>
+      </div>
+      <div>
+        <div className="etiket mb-1">8. İnceleme alanı delil kodlaması <span className="font-normal normal-case tracking-normal text-gri">({st.delilKodlama.length}) · rehber</span></div>
+        <div className="scroll-thin max-h-56 overflow-y-auto rounded border border-krem-200">
+          <table className="w-full text-xs"><thead className="bg-krem"><tr><th className="px-2 py-1 text-left">İnceleme alanı</th><th className="w-36 px-2 py-1 text-left">Delil kodu</th><th className="px-2 py-1 text-left">Kaynak</th><th className="w-8" /></tr></thead><tbody>
+            {st.delilKodlama.map((x, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="p-1"><input className={inp} value={x.alan} onChange={(e) => setItem('delilKodlama', i, { alan: e.target.value })} /></td><td className="p-1"><input className={inp} value={x.kod} onChange={(e) => setItem('delilKodlama', i, { kod: e.target.value })} /></td><td className="p-1"><input className={inp} value={x.kaynak} onChange={(e) => setItem('delilKodlama', i, { kaynak: e.target.value })} /></td><td className="p-1"><button className="text-gri hover:text-red-600" title="Sil" onClick={() => delItem('delilKodlama', i)}>✕</button></td></tr>)}
+          </tbody></table>
+        </div>
+        <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => addItem('delilKodlama', { alan: '', kod: '', kaynak: '', row: 0 })}>+ Satır</button>
+      </div>
+    </div>
+  )
+}
+
 function EtkenEditoru({ settings, update }: P) {
   const [q, setQ] = useState('')
-  const [group, setGroup] = useState<string>('yol-cevre')
+  const [group, setGroup] = useState<string>('yol-elemanlari')
   const [sel, setSel] = useState<string | null>(null)
   const factors = useMemo(() => ALL_FACTORS.filter((f) => f.group === group && (!q || f.title.toLocaleLowerCase('tr-TR').includes(q.toLocaleLowerCase('tr-TR')))), [group, q])
   const def = sel ? ALL_FACTORS.find((f) => f.id === sel) : null
@@ -285,6 +364,7 @@ function EtkenEditoru({ settings, update }: P) {
               </Field>
             </div>
             <Field label="Aranan"><TextArea value={eff.aranan} onChange={(v) => setOv({ aranan: v })} /></Field>
+            {eff.template === 'st02' && eff.st02 ? <St02Editor eff={eff} setOv={setOv} /> : (<>
             {(['aciklama', 'nedensellik', 'sorun', 'sonuc', 'sorumlular', 'tespitYontemi'] as const).map((k) => {
               const src = eff.fields[k] as { kind: string; text?: string; table?: { key: string; text: string }[] } | undefined
               return (
@@ -322,6 +402,7 @@ function EtkenEditoru({ settings, update }: P) {
               <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => setOv({ options: [...eff.options, { label: 'Yeni seçenek' }] })}>+ Seçenek</button>
               <p className="mt-1 text-[10px] text-gri">Not: Seçenek metinleri kart motorunda VLOOKUP tablosundan (fields.*.table) okunur; burada düzenlenen seçenekler yeni paket sürümünde tabloya işlenir.</p>
             </div>
+            </>)}
           </div>
         )}
       </section>
@@ -453,11 +534,11 @@ function Katsayilar({ settings, update }: P) {
 function Referans() {
   const [info, setInfo] = useState<string | null>(null)
   const sets = [
-    { id: 'il-ilce', title: 'İl → ilçe', file: 'data/reference/il-ilce.json', version: '2024', source: 'Tanım!AG3:AI997', rows: '995 satır' },
-    { id: 'mahalle', title: 'İl > ilçe > mahalle', file: 'data/reference/mahalle/*.json', version: '2024', source: 'Tanım!CU3:CZ33525', rows: '33.523 satır (il başına parça, gerektiğinde yüklenir)' },
-    { id: 'il-istatistik', title: 'İl istatistikleri (nüfus, taşıt, kaza)', file: 'data/reference/il-istatistik-2023.json', version: '2023/2024', source: 'Tanım!G2:AA85, BY3:CN85', rows: '82 satır' },
-    { id: 'ilce-nufus', title: 'İlçe nüfusu', file: 'data/reference/ilce-nufus-2023.json', version: '2023', source: 'Tanım!DD2:DI975', rows: '973 satır' },
-    { id: 'kgm', title: 'KGM trafik sayımı', file: 'data/reference/kgm-trafik-sayim.json', version: 'KGM (yıl belirtilmemiş)', source: 'Tanım!AT3:BX4099', rows: '4.097 kesim' },
+    { id: 'il-ilce', title: 'İl → ilçe', file: 'data/reference/il-ilce.json', version: '2024', source: 'v1 Tanım!AG3:AI997 (v2 CD:CE kaymış — tutarsızlık #32)', rows: '995 satır' },
+    { id: 'mahalle', title: 'İl > ilçe > mahalle', file: 'data/reference/mahalle/*.json', version: '2024', source: 'v1 Tanım!CU3:CZ33525 (v2 EO:ET bozuk)', rows: '33.523 satır (il başına parça, gerektiğinde yüklenir)' },
+    { id: 'il-istatistik', title: 'İl istatistikleri (nüfus, taşıt, kaza)', file: 'data/reference/il-istatistik-2023.json', version: '2023/2024', source: 'v1 Tanım!G2:AA85, BY3:CN85 (v2 BA:BU, DS:EH)', rows: '82 satır' },
+    { id: 'ilce-nufus', title: 'İlçe nüfusu', file: 'data/reference/ilce-nufus-2023.json', version: '2023', source: 'v1 Tanım!DD2:DI975 (v2 EX:FC, Kalecik eksik)', rows: '973 satır' },
+    { id: 'kgm', title: 'KGM trafik sayımı', file: 'data/reference/kgm-trafik-sayim.json', version: 'KGM (yıl belirtilmemiş)', source: 'v1 Tanım!AT3:BX4099 (v2 CN:DR, 625-03.0 eksik)', rows: '4.097 kesim' },
     { id: 'ilce-koordinat', title: 'İlçe merkez koordinatları (güneş modülü)', file: 'data/reference/ilce-koordinat.json', version: '—', source: 'yok (açık soru #17)', rows: 'boş yuva' },
   ]
   const onUpload = async (id: string, f: File) => {

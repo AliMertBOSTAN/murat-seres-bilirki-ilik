@@ -9,7 +9,7 @@
   "4"
  ],
  "birim": "Trafik kazaları Bürosu",
- "konu": "Yaralamalı Maddi Hasarlı Trafik kazası",
+ "konu": "4. Trafik güvenliğiyle ilgili suçlar",
  "dosyaYeri": "TRF-25-06.09.00001",
  "hazirlayan": "M. Rasim SERES",
  "dokNo": "TRF.06.AC.E.25..012.",
@@ -20,10 +20,10 @@
  "revizyonTarihi": "2025-02-12T00:00:00",
  "klasorNo": "",
  "arsivYeri": "",
- "yenileyen": "",
+ "yenileyen": "M.R. SERES",
  "onaylayan": "",
  "altbilgiNotu": "NOT: BU SAYFAYI İLGİLİ OLDUĞU DÖKÜMANDAN AYIRMAYINIZ",
- "birimRapor": "SEÇG-K Büro",
+ "birimRapor": "Trafik kazaları Bürosu",
  "yenileyenRapor": "",
  "etiketler": {
   "B2": "SERESLER BİLİRKİŞİLİK",
@@ -64,5 +64,6 @@
   "konu": "Konu ",
   "yenileyen": "Yenileyen"
  },
- "source": "Tanım!B2:E23, 3!B2:X6"
+ "source": "Tanım!B2:E23 (v2), 3.!B2:X6",
+ "hazTarihiExcelV2": "2015-02-22T00:00:00"
 }

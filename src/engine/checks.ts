@@ -42,12 +42,13 @@ export function runConsistencyChecks(c: CaseData, all: Map<string, EvaluatedCard
   for (const k of all.values()) {
     if (!k.result.durumDefined) out.push({ kind: 'tanımsız', level: 'uyari', message: `${k.def.title}: "${k.result.incelemeDurumu}" için ${k.def.statusProfile} profilinde kural yok (Excel FALSE).`, durum: k.result.durum, link: `#kart-${k.def.id}` })
     const vs = k.def.valueSource as { kind: string }
-    if (vs.kind === 'input' && !k.result.valueText && k.result.incelemeDurumu && !eqTR(k.result.incelemeDurumu, 'Aranmadı')) out.push({ kind: 'eksik', level: 'uyari', message: `${k.def.title}: İnceleme Durumu seçilmiş ama Grş 1 değeri boş.`, link: '/dosya/veri' })
+    if (vs.kind === 'input' && !k.result.valueText && k.result.incelemeDurumu && !eqTR(k.result.incelemeDurumu, 'Aranmadı')) out.push({ kind: 'eksik', level: 'uyari', message: `${k.def.title}: ${k.def.template === 'st02' ? 'Nedensellik derecesi' : 'İnceleme Durumu'} seçilmiş ama Grş 1 değeri boş.`, link: `/dosya/veri#${(vs as { path?: string }).path ?? ''}` })
   }
   for (const e of c.factorEntries) if (!FACTOR_BY_ID.has(e.factorId)) out.push({ kind: 'kopuk', level: 'hata', message: `Dosya kütüphanede olmayan bir etkene bağlı: ${e.factorId} (#REF benzeri).` })
   if (settings.enabledModules.includes('gunes-etkenligi')) {
-    const saatKart = [...all.values()].find((k) => k.def.id === 'yol-cevre.saat-dakika')
-    if (saatKart && eqTR(saatKart.result.incelemeDurumu, 'Aranmadı') && c.kazaYeri.konum && eqTR(String(c.yolCevre.havaDurumu ?? ''), 'Açık ve Güneşli')) out.push({ kind: 'öneri', level: 'bilgi', message: 'Hava "Açık ve Güneşli" ve güneş modülü aktif; 1.4 SAAT/DAKİKA kartı "Aranmadı". Güneş önerisini inceleyin.', link: '/analiz/yol-cevre#kart-yol-cevre.saat-dakika-0' })
+    const saatKart = [...all.values()].find((k) => k.def.id === 'yol-elemanlari.saat-dakika') ?? [...all.values()].find((k) => k.def.id === 'yol-cevre.saat-dakika')
+    const hava = String(c.yolCevre.havaDurumu ?? '')
+    if (saatKart && (eqTR(saatKart.result.incelemeDurumu, 'Aranmadı') || eqTR(saatKart.result.incelemeDurumu, 'Bağ yok')) && c.kazaYeri.konum && /Açık/i.test(hava)) out.push({ kind: 'öneri', level: 'bilgi', message: `Hava "${hava.trim()}" ve güneş modülü aktif; ${saatKart.def.title} kartında nedensellik aranmamış. Güneş önerisini inceleyin.`, link: `${saatKart.def.group === 'yol-elemanlari' ? '/analiz/yol-elemanlari' : '/analiz/yol-cevre'}#kart-${saatKart.def.id}-0` })
     if (!c.kazaYeri.konum) out.push({ kind: 'eksik', level: 'bilgi', message: 'Güneş modülü için konum (enlem/boylam) girilmemiş.', link: '/modul/gunes/vaka' })
   }
   for (const r of rules) {

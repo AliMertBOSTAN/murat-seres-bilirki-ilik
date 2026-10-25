@@ -1,5 +1,6 @@
 {
- "version": "1.0.0",
+ "version": "2.0.0",
+ "format": "v1",
  "giris": {
   "J2": "dosya.firma",
   "J4": "dosya.raporTuru",
@@ -1845,5 +1846,10 @@
   "E": 1,
   "F": 2
  },
- "sheet4EntityOffset": 26
+ "sheet4EntityOffset": 26,
+ "detect": {
+  "sheet": "Grş 1",
+  "cell": "B27",
+  "startsWith": "1.2"
+ }
 }

@@ -29,3 +29,7 @@ scripts/extract/out/
 .netlify/
 test-results/
 playwright-report/
+
+# Python derleme önbelleği
+__pycache__/
+*.pyc

@@ -76,11 +76,16 @@ describe('Bağımlılık grafiği', () => {
 })
 
 describe('Kütüphane bütünlüğü', () => {
-  it('178 etken, kimlikler benzersiz, canlı kartların metinleri boş değil', () => {
-    expect(ALL_FACTORS.length).toBeGreaterThanOrEqual(170)
+  it('v1: 178 etken (105 canlı) + v2: 84 ST-02 bloğu (82 canlı); kimlikler benzersiz', () => {
+    expect(ALL_FACTORS.length).toBeGreaterThanOrEqual(170 + 84)
     expect(new Set(ALL_FACTORS.map((f) => f.id)).size).toBe(ALL_FACTORS.length)
-    const live = ALL_FACTORS.filter((f) => !f.draft)
+    const v1 = ALL_FACTORS.filter((f) => f.template !== 'st02')
+    const live = v1.filter((f) => !f.draft)
     expect(live.length).toBe(105)
     for (const f of live) expect(f.libraryRowCount ?? 0).toBeGreaterThan(0)
+    const st02 = ALL_FACTORS.filter((f) => f.template === 'st02')
+    expect(st02.length).toBe(84)
+    expect(st02.filter((f) => !f.draft).length).toBe(82)
+    expect(v1.filter((f) => f.group === 'yol-cevre').every((f) => f.legacy)).toBe(true)
   })
 })

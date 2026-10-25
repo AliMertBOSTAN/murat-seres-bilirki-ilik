@@ -36,17 +36,19 @@ function schedulePersist(c: CaseData) {
 function sampleCase(): CaseData {
   const s = normalizeCase(JSON.parse(JSON.stringify(SAMPLE_CASE)) as Partial<CaseData>)
   s.id = 'ornek-excel'
-  s.title = 'Örnek dosya (EĞİTİM 001)'
+  s.title = 'Örnek dosya (EĞİTİM 001 v2)'
   s.contentVersion = CONTENT_VERSION
   s.settingsVersionHash = useSettingsStore.getState().settings.lastHash
   s.updatedAt = new Date().toISOString()
-  // Giriş!M11 = 3 hem mahkeme no hem etiket seti idi (§3.4): örnekte Ağır Ceza → dosyaTuru 'ceza'
-  s.dosya.dosyaTuru = 'ceza'
-  s.dosya.mahkemeNo = 3
+  // v2: dosya türü Grş 1!B1 (=1 Ceza), mahkeme no Giriş!M11 (=1) ayrı alanlar
+  s.dosya.dosyaTuru = (s.dosya.dosyaTuru as typeof s.dosya.dosyaTuru) ?? 'ceza'
+  s.dosya.mahkemeNo = typeof s.dosya.mahkemeNo === 'number' ? s.dosya.mahkemeNo : 1
   s.dosya.dosyaNo = s.dosya.dosyaNo || '2025/216 ESAS'
   s.kazaYeri.tarih = String(s.kazaYeri.tarih ?? '').slice(0, 10)
   s.kazaYeri.saat = String(s.kazaYeri.saat ?? '').slice(0, 5)
-  s.kazaYeri.konum = { lat: 40.0806, lon: 29.5097 }
+  for (const k of Object.keys((s.istatistik.saatler ?? {}) as Record<string, string>)) { const v = (s.istatistik.saatler as Record<string, string>)[k]; if (/T\d\d:/.test(String(v))) (s.istatistik.saatler as Record<string, string>)[k] = String(v).slice(11, 16) }
+  // Ankara / Ayaş ilçe merkezi (Excel'de koordinat yok; güneş modülü için)
+  s.kazaYeri.konum = s.dosya.il === 'Ankara' ? { lat: 40.0147, lon: 32.3329 } : { lat: 40.0806, lon: 29.5097 }
   s.araclar = (s.araclar ?? []).map((a, i) => ({ ...a, seyirYonu: i === 0 ? 270 : 90 }))
   s.ekler = []
   return s
@@ -57,10 +59,13 @@ export const useCaseStore = create<CaseStore>()(
     caseData: newCase(CONTENT_VERSION, useSettingsStore.getState().settings.lastHash),
     saving: false,
     setField: (path, value) => set((st) => {
+      const oncekiPersonel = String(st.caseData.dosya.personel ?? '')
       setPath(st.caseData as unknown as Record<string, unknown>, path, value)
       // İl değişince ilçe/mahalle sıfırlanır (bağımlı liste)
       if (path === 'dosya.il') { st.caseData.dosya.ilce = ''; st.caseData.dosya.mahalle = '' }
       if (path === 'dosya.ilce') st.caseData.dosya.mahalle = ''
+      // Excel v2: Grş 1!D19 (Bilirkişi Ad Soyadı) = Giriş!M7 (personel) — bilirkişi adı boşsa ya da önceki personel adına eşitse birlikte değişir
+      if (path === 'dosya.personel') { const prev = (st.caseData.bilirkisi.ad ?? '') as string; if (!prev || prev === oncekiPersonel) st.caseData.bilirkisi.ad = String(value ?? '') }
       st.caseData.updatedAt = new Date().toISOString()
       schedulePersist(st.caseData as CaseData)
     }),
