@@ -43,7 +43,7 @@ export async function exportDocx(c: CaseData, _titles: string[], summary: { rows
       ['1. Tanım', r.aciklama], ['3. Nedensellik tanımı', r.nedensellik],
       ['5. Durum sınıflandırması', [r.valueText, r.st02.sinifAciklama].filter(Boolean).join(' — ')],
       ['4. Nedensellik derecesi', [r.st02.derece, r.st02.teknikTanim, r.st02.uygulama].filter(Boolean).join(' · ')], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'],
-      ['6. Somut tespit', [r.st02.somutKod, r.st02.somutTespit].filter(Boolean).join(' — ')], ['7. İnceleme durumu', [r.st02.incelemeKod, r.st02.incelemeDurumu].filter(Boolean).join(' — ')], ['8. Tedbir alma durumu', [r.st02.tedbirKod, r.st02.tedbir].filter(Boolean).join(' — ')],
+      ['6. Somut tespit', [r.st02.somutKod, r.st02.somutTespit].filter(Boolean).join(' — ')], ['7. İnceleme durumu', [r.st02.incelemeKod, r.st02.incelemeDurumu].filter(Boolean).join(' — ')], ['8. Tedbir alma durumu', [r.st02.tedbirKod, r.st02.tedbir].filter(Boolean).join(' — ')], ['Delil kodları', r.st02.delilKodlari],
       ['Mütalaa', e?.muteala ?? ''], ['Sorumlu', [e?.sorumlu, e?.hakimSavciTespit].filter(Boolean).join(' · ')], ['Ek dosya', r.ekDosyaBayragi],
     ] : [[k.def.subTitle || 'Değer', r.valueText], ['İnceleme Durumu', r.incelemeDurumu], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'], ['Kazada Durumu', r.kazadaDurumu], ['Açıklama', r.aciklama], ['Nedensellik', r.nedensellik], ['Müteala', e?.muteala ?? ''], ['Sorun açıklama', r.sorunAciklama],
       ['Tespit Yöntemi', [(e?.tespit?.yontemler ?? []).filter(Boolean).join(', '), e?.tespit?.delilKodu ? `Delil Kodu ${e.tespit.delilKodu}` : '', e?.tespit?.dogrulama ?? ''].filter(Boolean).join(' · ')], ['Sorumlu', [e?.sorumlu, e?.hakimSavciTespit].filter(Boolean).join(' · ')]]

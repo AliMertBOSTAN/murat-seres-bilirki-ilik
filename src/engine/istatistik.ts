@@ -1,5 +1,6 @@
 /** Sayfa 2. — yer/zaman istatistikleri, Rn/Rt/Rk ve risk/sıklık zinciri (Excel formülleri birebir). */
 import { eqTR } from './excel-compat'
+import { resolveIlce } from './yerlesim'
 
 export interface IlIstatistik { il: string; by?: { nufus: number; aracSayisi: number; kaza2023: number } }
 export interface IlceNufus { il: string; ilce: string; nufus2023: number }
@@ -56,9 +57,13 @@ export function computeIstatistik(input: IstatistikInput, ref: IstatistikRef, c:
   const ilArac = il?.by?.aracSayisi ?? null
   const ilKaza = il?.by?.kaza2023 ?? null
   prov.push({ step: 'İl', detail: `${input.il ?? ''}: nüfus ${ilNufus}, araç ${ilArac}, kaza ${ilKaza}`, source: 'Tanım!BY4:CH5000 (VLOOKUP 10/3/2)' })
-  const ilce = ref.ilceNufus.find((r) => eqTR(r.ilce, input.ilce))
+  // Excel VLOOKUP yalnız ilçe adına bakar (Tanım!DE); "Merkez" gibi adlar 81 ilde tekrar ettiğinden önce il+ilçe
+  // (eski/güncel ad biçimleri çözümlenerek) aranır, bulunamazsa Excel davranışına (yalnız ilçe adı) düşülür.
+  const ilRows = ref.ilceNufus.filter((r) => eqTR(r.il, input.il))
+  const ilceKey = resolveIlce(input.il, input.ilce, ilRows.map((r) => r.ilce))
+  const ilce = (ilceKey ? ilRows.find((r) => r.ilce === ilceKey) : undefined) ?? ref.ilceNufus.find((r) => eqTR(r.ilce, input.ilce))
   const ilceNufus = ilce?.nufus2023 ?? null
-  prov.push({ step: 'İlçe', detail: `${input.ilce ?? ''}: nüfus ${ilceNufus}`, source: 'Tanım!DE2:DF975' })
+  prov.push({ step: 'İlçe', detail: `${input.ilce ?? ''}${ilceKey && !eqTR(ilceKey, input.ilce) ? ` (→ ${ilceKey})` : ''}: nüfus ${ilceNufus}`, source: 'Tanım!DE2:DF975 (il+ilçe eşlemesi)' })
   const kesim = input.yolKesimNo ? ref.kgm.find((r) => r.key === input.yolKesimNo) : undefined
   const bel = (v: number | null | undefined): number | 'Belirsiz' | null => (!input.yolKesimNo ? 'Belirsiz' : v ?? null)
   const yoluKullananArac = bel(kesim?.toplam)

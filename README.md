@@ -28,7 +28,8 @@ Demo yönetici parolası: Functions çalışmıyorsa (yerel statik önizleme) `s
 ```bash
 python3 -m pip install openpyxl
 npm run extract        # extract_workbook.py → scripts/extract/out/{core (v2), core-v1 (arşiv), gunes}
-npm run build:content  # build_content.py + build_v2.py → content/, data/reference/, tests/golden/expected*.json, docs/excel-analysis.md, docs/excel-v2-degisiklikler.auto.md
+npm run build:content  # build_content.py + build_v2.py + build_yerlesim.py → content/, data/reference/, tests/golden/expected*.json, docs/excel-analysis.md, docs/excel-v2-degisiklikler.auto.md
+npm run build:yerlesim # yalnız il/ilçe/mahalle-köy referansı (data/source/turkiye-il-ilce-mahalle-koy.json → data/reference/il-ilce.json, mahalle/*.json)
 ```
 
 Betikler metinleri elle kopyalamaz; her alan Excel hücre referansıyla taşınır. İki Excel birlikte okunur: v2'den ST-02 kartları, Bil List giriş alanları, listeler, örnek dosya; v1 arşivinden sayfa 3/4/5/6/9Y kartları, eski kütüphane, hukuki metinler, delil kodları, sabitler ve (v2'de bozuk olduğu için) referans tablolar. ST-02 blok çözümleyici: `scripts/extract/lib/st02.py`; Grş 1 v2 alan haritası: `scripts/extract/lib/paths_v2.py`.
@@ -41,7 +42,7 @@ Betikler metinleri elle kopyalamaz; her alan Excel hücre referansıyla taşın�
 | `content/core/` | Etken kütüphanesi: ST-02 (84 blok: 44 yol elemanı + 40 araç) ve v1 (178 etken: 105 canlı + 73 taslak; yol-cevre grubu legacy), listeler (261), kural profilleri (+`st02`), delil kodları, hukuki metinler, rapor meta, sabitler, örnek dosyalar (v2/v1), giriş alanları (v2/v1), Excel hücre haritaları (v1/v2) |
 | `docs/excel-arsiv/` | Önceki Excel sürümü (v1, 10.10.2026) — `npm run extract` ikinci kaynak olarak okur |
 | `content/modules/` | Modül içerikleri (güneş) |
-| `data/reference/` | İl/ilçe (995), mahalle (33.523, il başına parça), il istatistikleri, ilçe nüfusu, KGM trafik sayımı (4.097 kesim) |
+| `data/reference/` | İl/ilçe (81 il, 973 ilçe) ve mahalle/köy/mezra (74.389, il başına parça) **güncel yerleşim listesinden** (`data/source/turkiye-il-ilce-mahalle-koy.json` → `scripts/extract/build_yerlesim.py`); il istatistikleri, ilçe nüfusu (2023, 973 ilçenin tamamı eşleşir), KGM trafik sayımı (4.097 kesim) Excel v1 arşivinden. Excel'in eski il→ilçe listesi `il-ilce-excel-v1.json` (arşiv) |
 | `src/engine/` | Excel uyumluluk yardımcıları, kart motoru (v1 `factor.ts` + ST-02 `st02.ts`), durum kuralları, istatistik, seçiciler, rotalar, bağımlılık grafiği, kontroller |
 | `src/modules/` | Modül sözleşmesi, kayıt defteri, Güneş ve Kaçınma modülleri, iskelet modüller |
 | `src/pages/`, `src/components/` | Rotalar ve Etken Kartı / provenance bileşenleri |

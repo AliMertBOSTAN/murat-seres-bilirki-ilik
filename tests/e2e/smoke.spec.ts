@@ -55,6 +55,8 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await expect(page.getByRole('heading', { name: 'Kapak ve Dosya Kimliği' })).toBeVisible()
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
     await expect(page.getByText('Ankara / Ayaş')).toBeVisible()
+    // Mahalle/köy listesi güncel yerleşim verisinden gelir (Ayaş için dolu)
+    await expect(page.getByText(/\d+ kayıt \(mahalle, köy, mezra\)/)).toBeVisible()
     // Örnekte tüm hizalı ST-02 kartları "Bağ yok" → ETKEN DEĞİL; sayaç 0 / 0
     await expect(page.getByText('ETKEN 0')).toBeVisible()
     await page.getByRole('link', { name: /3\. Yol Elemanları/ }).click()

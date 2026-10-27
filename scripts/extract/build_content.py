@@ -26,6 +26,7 @@ from lib.paths import GRS1_ROWS, GIRIS_CELLS  # noqa: E402
 from openpyxl.utils import column_index_from_string as col_idx, get_column_letter as col_letter  # noqa: E402
 
 import build_v2  # noqa: E402
+import build_yerlesim  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 V1 = Book(os.path.join(ROOT, "scripts/extract/out/core-v1"))  # arşiv: 10 Ekim 2026 sürümü
@@ -779,6 +780,9 @@ def main():
                                                                            "Var": "ETKEN DEĞİL", "Belirsiz": "İNCELENMELİ", "Yapıldı": "ETKEN DEĞİL"}, "else": ""}})
     print("[3] Referans veriler (v2 konumları; v1 çıktısıyla karşılaştırma)")
     ref_counts, ref_diffs = build_v2.build_reference_v2(V1, V2, out, note, inconsistency)
+    print("[3b] Güncel il → ilçe → mahalle/köy (data/source/turkiye-il-ilce-mahalle-koy.json)")
+    yer = build_yerlesim.build(out, note, inconsistency)
+    ref_counts = (yer[0], yer[2]) + tuple(ref_counts[2:])
     print("[4] Bilgi bankası / meta / hukuki metin / delil kodları / sabitler / renkler (v1 arşivi + v2 güncellemeleri)")
     build_knowledge()
     all_st02 = [f for g in ("yol-elemanlari", "arac-st02") for f in factors_by_group.get(g, [])]

@@ -397,13 +397,9 @@ def build_reference_v2(V1, V2, out, note, inconsistency):
                       "v2 Tanım'da BA:BU / CD:CE / CN:DR / DS:EH / EO:ET / EX:FC tabloları v1 ile birebir değil; bazı sütunlarda satır silinmiş: " + "; ".join(diffs) +
                       ". Excel'in kendi il→ilçe açılır listesi de bu yüzden yanlış ilçe gösterir (Giriş!M9). Uygulama referans verileri v1 arşivinden alır.", ["Tanım!CD3:CE997", "Tanım!CN3:DR4099", "Tanım!EX2:FC975", "Tanım!EO3:ET33524"])
     src = f"EĞİTİM 001.xlsx {label}"
-    out("data/reference/il-ilce.json", {"version": "2024", "source": f"{src} › il→ilçe", "count": sum(len(v) for v in use["il_ilce"].values()), "data": use["il_ilce"]})
-    index = {}
-    for il, ilceler in use["mah"].items():
-        fname = f"data/reference/mahalle/{slugify(il)}.json"
-        out(fname, {"il": il, "ilceler": ilceler})
-        index[il] = fname.split("/")[-1]
-    out("data/reference/mahalle/index.json", {"version": "2024", "source": f"{src} › il>ilçe>mahalle", "rowCount": use["mahN"], "files": index})
+    # il→ilçe ve mahalle listeleri artık güncel kaynaktan üretilir (build_yerlesim.py); Excel'in il→ilçe listesi
+    # yalnızca eski ad eşlemesinin doğrulanması için arşivlenir (Tanım!CU:CZ mahalle tablosu kullanılmaz).
+    out("data/reference/il-ilce-excel-v1.json", {"version": "2024", "source": f"{src} › il→ilçe (arşiv; uygulama data/reference/il-ilce.json kullanır)", "count": sum(len(v) for v in use["il_ilce"].values()), "data": use["il_ilce"]})
     out("data/reference/il-istatistik-2023.json", {"version": "2023/2024", "source": f"{src} › il istatistikleri", "headers": use["headers_g"], "constants": use["consts"], "ilceKazaLookupAL": use["al_rows"], "data": use["il_stats"]})
     out("data/reference/ilce-nufus-2023.json", {"version": "2023", "source": f"{src} › ilçe nüfusu", "headers": {"DD": "İL ADI", "DE": "İLÇELERİ", "DF": "NÜFUS SAYISI (2023)"}, "data": use["ilce"]})
     out("data/reference/kgm-trafik-sayim.json", {"version": "KGM (yıl belirtilmemiş)", "source": f"{src} › KGM trafik sayımı", "headers": {"row1": use["hdr1"], "row2": use["hdr2"]},

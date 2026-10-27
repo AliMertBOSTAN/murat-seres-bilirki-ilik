@@ -79,7 +79,8 @@ docs/excel-arsiv/EGITIM_001_v1.xlsx ──extract──▶ out/core-v1   ─┼�
 | `sample-case.json` (v2 Ankara/Ayaş), `sample-case-v1.json` | v2 / v1 |
 | `excel-map.json` (v1), `excel-map-v2.json` | içe aktarma her iki düzeni tanır (`Grş 1!B27` "1.1-" ile başlıyorsa v2) |
 | `lists/index.json` | v1 + v2 veri doğrulamaları; adlandırılmış listeler otomatik taşındı (`remap`) |
-| `data/reference/*` | **v1 arşivi** (v2 tabloları bozuk; veri birebir doğrulandı) |
+| `data/reference/il-ilce.json`, `mahalle/*` | **güncel yerleşim listesi** `data/source/turkiye-il-ilce-mahalle-koy.json` (`build_yerlesim.py`, 27.10.2026); Excel listesi `il-ilce-excel-v1.json` arşiv (tutarsızlık #42) |
+| `data/reference/*` (nüfus, il istatistik, KGM, taşıt) | **v1 arşivi** (v2 tabloları bozuk; veri birebir doğrulandı) |
 | `report-meta.json`, `party-labels.json`, `knowledge/istatistik-metinleri.json`, `knowledge/bil-list.json` | v2 |
 | `legal-texts.json`, `evidence-codes.json` (+ `st02Codes`), `rules/constants.json` (+ `v2Notlar`), `rules/colors.json` | v1 arşivi (+ v2 notları) |
 | `tests/golden/expected.json` (v1), `expected-v2.json` (v2: Giriş, Grş 1, 1., 2., 3., sonuç1 — 1.121 hücre) | v1 / v2 |

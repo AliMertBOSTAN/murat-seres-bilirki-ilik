@@ -1,4007 +1,1229 @@
 {
- "il": "KONYA ",
+ "il": "Konya",
+ "version": "2025",
  "ilceler": {
-  "EREĞLİ": [
-   {
-    "mahalle": "500 EVLER",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ACIKUYU",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ACIPINAR",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ADABAĞ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AKHÜYÜK",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALHAN",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALPASLAN",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AŞAĞIGÖNDELEN",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AŞIKLAR",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ATAKENT",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AYDINLAR",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AZİZİYE",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAHÇELİ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BARBAROS",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BATIALAGÖZÜ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BELCEAĞAÇ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BELKAYA",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEYKÖY",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEYÖREN",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BOYACIALİ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BULGURLUK",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BURHANİYE",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BÜYÜKDEDE",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CAHI",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CAMİKEBİR",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CİNLER",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAKMAK",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAYHAN",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİLLER",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİMENCİK",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇÖMLEKÇİ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DALMAZ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DOĞUALAGÖZLÜ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ETİ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GAYBİ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKÇEYAZI",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKTÖME",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜLBAHÇE",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIMEMİŞ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIMUSTAFA",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIMUTAHİR",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HAMİDİYE",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HIDIRLI",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HORTU",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAMIŞLIKUYU",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARABURUN",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARGACI",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAZANCI",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KIZILGEDİK",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUSKUNCUK",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUTÖREN",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUZUKUYU",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MEHMET AKİF",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MELLİCEK",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MİMAR SİNAN",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "NAMIK KEMAL",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ORHANGAZİ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ORHANİYE",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÖZGÜRLER",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PINARÖZÜ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PİRÖMER",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARICA",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARITOPALLI",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SELÇUKLU",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SERVİLİ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SÜMER",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ŞİNASİ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TALATPAŞA",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TAŞAĞIL",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TAŞBUDAK",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TATLIKUYU",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TOROS",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TÜRBE",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TÜRKMEN",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ULUMEŞE",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÜÇGÖZ",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAZLIK",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YELLİCE",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİBAĞLAR",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİKÖY",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YILDIRIMBEYAZIT",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YILDIZLI",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUKARIGÖNDELEN",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUNUSLU",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ZENGEN",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ZİYA GÖKALP",
-    "belde": "EREĞLİ-İLÇE MERKEZİ "
-   }
+  "Ahırlı": [
+   "Akkise Mahallesi",
+   "Aliçerçi Mahallesi",
+   "Bademli Mahallesi",
+   "Balıklava Mahallesi",
+   "Büyüköz Mahallesi",
+   "Çiftlik Mahallesi",
+   "Çukurbucak Mahallesi",
+   "Erdoğan Mahallesi",
+   "Hamzalar Mahallesi",
+   "Hengeme Mahallesi",
+   "Karacakuyu Mahallesi",
+   "Kayacık Mahallesi",
+   "Kuruçay Mahallesi",
+   "Küçüköz Mahallesi",
+   "Merkez Mahallesi"
   ],
-  "ÇUMRA": [
-   {
-    "mahalle": "ABDİTOLU",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ADAKALE",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AFŞAR",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALEMDAR",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALISSA",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALİBEYHÜYÜĞÜ",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "APA",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "APASARAYCIK",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ARIKÖREN",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AVDUL",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAĞLAR",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAKKALBAŞI",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BALÇIKHİSAR",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BARAJ",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BARDAKCI",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEYLERCE",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BÜYÜKAŞLAMA",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAYBAŞI",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİÇEK",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇUKURKAVAK",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEDEMOĞLU",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DİNEK",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DİNEKSARAY",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DİNLENDİK",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DOĞANLI",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ERENTEPE",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FETHİYE",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKHÜYÜK",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜVERCİNLİK",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HÜRRİYET",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İÇERİÇUMRA",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İNLİ",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İSTİKLAL",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İZZETBEY",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARKIN",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUZUCU",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÜÇÜKKÖY",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MEYDAN",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "OKÇU",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SEÇME",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SÜRGÜÇ",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TAHTALI",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TAŞAĞIL",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TÜRKMENCAMİLİ",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TÜRKMENKARAHÜYÜK",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "UZUNKUYU",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÜÇHÜYÜK",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÜRÜNLÜ",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİDOĞAN",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİMAHALLE",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİSU",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YÖRÜKCAMİLİ",
-    "belde": "ÇUMRA-İLÇE MERKEZİ "
-   }
+  "Akören": [
+   "Ağalar Mahallesi",
+   "Ahmediye Mahallesi",
+   "Alanköy Mahallesi",
+   "Avdan Mahallesi",
+   "Belkuyu Mahallesi",
+   "Çatören Mahallesi",
+   "Dutlu Mahallesi",
+   "Hacılar Mahallesi",
+   "Karahüyük Mahallesi",
+   "Kayasu Mahallesi",
+   "Orhaniye Mahallesi",
+   "Süleymaniye Mahallesi",
+   "Tülce Mahallesi",
+   "Yeni Mahallesi"
   ],
-  "KARATAY": [
-   "ACIDORT",
-   "AKABE",
-   "AKBAŞ",
-   "AKÖRENKIŞLA",
-   "AKSAKLI",
-   "ARAPLAR",
-   "AZİZİYE",
-   "BAKIRTOLU",
-   "BAŞAK",
-   "BAŞGÖTÜREN",
-   "BEŞAĞIL",
-   "BÜYÜKBURNAK",
-   "ÇATALHÜYÜK",
-   "ÇENGİLTİ",
-   "ÇİMENLİK",
-   "DİVANLAR",
-   "EMİRGAZİ",
-   "ERENLER",
-   "ERLER",
-   "ESENTEPE",
-   "FETİH",
-   "FEVZİÇAKMAK",
-   "GAZİOSMANPAŞA",
-   "GÖÇÜ",
-   "HACIVEYİSZADE",
-   "HAMZAOĞLU",
-   "HAYIROĞLU",
-   "İPEKLER",
-   "İSMİL",
-   "İSTİKLAL",
-   "İŞGALAMAN",
-   "KALENDERHANE",
-   "KARAASLAN",
-   "KARADONA",
-   "KARAKAYA",
-   "KATRANCI",
-   "KEÇECİLER",
-   "KIZÖREN",
-   "KÖSEALİ",
-   "KUMKÖPRÜ",
-   "MENGENE",
-   "NAKİPOĞLU",
-   "OBRUK",
-   "ORTAKONAK",
-   "OVAKAVAĞI",
-   "SAKYATAN",
-   "SARAÇOĞLU",
-   "SARIYAKUP",
-   "SEDİRLER",
-   "SELİMSULTAN",
-   "SULTAN MESUD",
-   "SÜRÜÇ",
-   "ŞATIR",
-   "ŞEMSİTEBRİZİ",
-   "TATLICAK",
-   "ULUBATLIHASAN",
-   "YAĞLIBAYAT",
-   "YARMA",
-   "YAVŞANKUYU",
-   "YEDİLER",
-   "YENİCE",
-   "YENİKENT",
-   "ZİNCİRLİ"
+  "Akşehir": [
+   "Adsız Mahallesi",
+   "Ahicelal Mahallesi",
+   "Alanyurt Mahallesi",
+   "Altunkalem Mahallesi",
+   "Altuntaş Mahallesi",
+   "Anıt Mahallesi",
+   "Atakent Mahallesi",
+   "Bozlağan Mahallesi",
+   "Cankurtaran Mahallesi",
+   "Çakıllar Mahallesi",
+   "Çamlı Mahallesi",
+   "Çay Mahallesi",
+   "Çimendere Mahallesi",
+   "Çimenli Mahallesi",
+   "Değirmenköy Mahallesi",
+   "Doğrugöz Mahallesi",
+   "Engili Mahallesi",
+   "Eskikale Mahallesi",
+   "Gazi Mahallesi",
+   "Gedil Mahallesi",
+   "Gölçayır Mahallesi",
+   "Gözpınarı Mahallesi",
+   "Ilıcak Mahallesi",
+   "İstasyon Mahallesi",
+   "Karabulut Mahallesi",
+   "Karahüyük Mahallesi",
+   "Kızılca Mahallesi",
+   "Kileci Mahallesi",
+   "Kozağaç Mahallesi",
+   "Kuruçay Mahallesi",
+   "Kuşçu Mahallesi",
+   "Meydan Mahallesi",
+   "Nasreddin Mahallesi",
+   "Ortaca Mahallesi",
+   "Ortaköy Mahallesi",
+   "Reis Mahallesi",
+   "Saray Mahallesi",
+   "Savaş Mahallesi",
+   "Selçuk Mahallesi",
+   "Seyran Mahallesi",
+   "Sorkun Mahallesi",
+   "Söğütlü Mahallesi",
+   "Tekkeköy Mahallesi",
+   "Tipiköy Mahallesi",
+   "Tipi Mahallesi",
+   "Ulupınar Mahallesi",
+   "Üçhüyük Mahallesi",
+   "Yarenler Mahallesi",
+   "Yaşarlar Mahallesi",
+   "Yaylabelen Mahallesi",
+   "Yazla Mahallesi",
+   "Yeniköy Mahallesi",
+   "Yeni Mahallesi",
+   "Yeşilköy Mahallesi",
+   "Yıldırım Mahallesi"
   ],
-  "KULU": [
-   {
-    "mahalle": "ACIKUYU",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALPARSLAN",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALTILAR",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ARŞINCI",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAHADIRLI",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEŞKARDEŞ",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BOZAN",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BURUNAĞIL",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CAMİKEBİR",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CANIMANA",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CELEP",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEĞİRMENÖZÜ",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DİNEK",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DİPDEDE",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DOĞUTEPE",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FATİH SULTAN MEHMET",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FEVZİYE",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKLER",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜZELYAYLA",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HİSARKÖY",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARACADAĞ",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARACADERE",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAPINAR",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARŞIYAKA",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KEMALİYE",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KIRKKUYU",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KIRKPINAR",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOZANLI",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÖMÜŞİNİ",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÖSTENGİL",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÖŞKER",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MANDIRA",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÖMERANLI",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARIYAYLA",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SEYİTAHMETLİ",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SOĞUKKUYU",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ŞEREFLİ",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TAVLIÖREN",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TUZYAKA",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YARAŞLI",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAZIÇAYIRI",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİMAHALLE",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YEŞİLTEPE",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YEŞİLYURT",
-    "belde": "KULU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ZİNCİRLİKUYU",
-    "belde": "KULU-İLÇE MERKEZİ "
-   }
+  "Altınekin": [
+   "Akçaşar Mahallesi",
+   "Akıncılar Mahallesi",
+   "Akköy Mahallesi",
+   "Ayışığı Mahallesi",
+   "Borukkuyu Mahallesi",
+   "Dedeler Mahallesi",
+   "Hacınuman Mahallesi",
+   "Kale Mahallesi",
+   "Karakaya Mahallesi",
+   "Koçaş Mahallesi",
+   "Koçyaka Mahallesi",
+   "Mantar Mahallesi",
+   "Oğuzeli Mahallesi",
+   "Ölmez Mahallesi",
+   "Sarnıç Mahallesi",
+   "Topraklık Mahallesi",
+   "Yenice Mahallesi",
+   "Yenikuyu Mahallesi",
+   "Yeniyayla Mahallesi",
+   "Yeni Ölmez Mahallesi"
   ],
-  "ÇELTİK": [
-   {
-    "mahalle": "ADAKASIM",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAHÇELİEVLER",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAHÇESARAY",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DOĞANYURT",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKPINAR",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HONAMLI",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İSHAKUŞAĞI",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARŞIYAKA",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAŞÖREN",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÜÇÜKHASAN",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SELÇUK",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TORUNLAR",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUKARI ALİÇOMAK",
-    "belde": "ÇELTİK-İLÇE MERKEZİ "
-   }
+  "Beyşehir": [
+   "Adaköy Mahallesi",
+   "Ağılönü Mahallesi",
+   "Akburun Mahallesi",
+   "Akçabelen Mahallesi",
+   "Avdancık Mahallesi",
+   "Avşar Mahallesi",
+   "Bademli Mahallesi",
+   "Bahçelievler Mahallesi",
+   "Başgöze Mahallesi",
+   "Bayat Mahallesi",
+   "Bayavşar Mahallesi",
+   "Bayındır Mahallesi",
+   "Bekdemir Mahallesi",
+   "Beytepe Mahallesi",
+   "Çiçekler Mahallesi",
+   "Çiftlik Mahallesi",
+   "Çivril Mahallesi",
+   "Çukurağıl Mahallesi",
+   "Dalyan Mahallesi",
+   "Damlapınar Mahallesi",
+   "Doğanbey Mahallesi",
+   "Doğancık Mahallesi",
+   "Dumanlı Mahallesi",
+   "Eğirler Mahallesi",
+   "Emen Mahallesi",
+   "Esence Mahallesi",
+   "Esentepe Mahallesi",
+   "Evsat Mahallesi",
+   "Eylikler Mahallesi",
+   "Fasıllar Mahallesi",
+   "Göçü Mahallesi",
+   "Gökçekuyu Mahallesi",
+   "Gökçimen Mahallesi",
+   "Gölkaşı Mahallesi",
+   "Gölyaka Mahallesi",
+   "Gönen Mahallesi",
+   "Gündoğdu Mahallesi",
+   "Hacıakif Mahallesi",
+   "Hacıarmağan Mahallesi",
+   "Hamidiye Mahallesi",
+   "Huğlu Mahallesi",
+   "Hüseyinler Mahallesi",
+   "İçerişehir Mahallesi",
+   "İsaköy Mahallesi",
+   "Karaali Mahallesi",
+   "Karabayat Mahallesi",
+   "Karadiken Mahallesi",
+   "Karahisar Mahallesi",
+   "Kayabaşı Mahallesi",
+   "Kurucuova Mahallesi",
+   "Kuşluca Mahallesi",
+   "Küçükavşar Mahallesi",
+   "Mesutlar Mahallesi",
+   "Müftü Mahallesi",
+   "Sadıkhacı Mahallesi",
+   "Sarıköy Mahallesi",
+   "Sevindik Mahallesi",
+   "Şamlar Mahallesi",
+   "Üçpınar Mahallesi",
+   "Üstünler Mahallesi",
+   "Üzümlü Mahallesi",
+   "Yazyurdu Mahallesi",
+   "Yenidoğan Mahallesi",
+   "Yeni Mahallesi",
+   "Yeşildağ Mahallesi",
+   "Yukarıesence Mahallesi",
+   "Yunuslar Mahallesi"
   ],
-  "BEYŞEHİR": [
-   {
-    "mahalle": "ADAKÖY",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AĞILÖNÜ",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AKBURUN",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALİ AKKANAT",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AVDANCIK",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AVŞAR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BADEMLİ",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAHÇELİEVLER",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAŞGÖZE",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAYAT",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAYAVŞAR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAYINDIR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEKTEMİR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEYTEPE",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇETMİ",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİÇEKLER",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİFTLİKKÖY",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİVRİL",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇUKURAĞIL",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DALYAN",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DAMLAPINAR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DOĞANBEY",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DOĞANCIK",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DUMANLI",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "EĞİRLER",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "EĞLİKLER",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "EMEN",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ESENCE",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ESENTEPE",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "EVSAT",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FASILLAR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖÇÜ",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKÇEKUYU",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKÇİMEN",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖLKAŞI",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖLYAKA",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖNEN",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜNDOĞDU",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIAKİF",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIARMAĞAN",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HAMİDİYE",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HUĞLU",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HÜSEYİNLER",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İÇERİŞEHİR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İSAKÖY",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAALİ",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARABAYAT",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARADİKEN",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAHİSAR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYABAŞI",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KURUCAOVA",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUŞLUCA",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÜÇÜKAFŞAR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MESUTLAR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MÜFTÜ",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SADIKHACI",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARIKÖY",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SEVİNDİK",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ŞAMLAR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÜÇPINAR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÜSTÜNLER",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÜZÜMLÜ",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAZYURDU",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİ",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİDOĞAN",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YEŞİLDAĞ",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUKARIESENCE",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUNUSLAR",
-    "belde": "BEYŞEHİR-İLÇE MERKEZİ "
-   }
+  "Bozkır": [
+   "Akçapınar Mahallesi",
+   "Armutlu Mahallesi",
+   "Arslantaş Mahallesi",
+   "Aydınkışla Mahallesi",
+   "Ayvalca Mahallesi",
+   "Bağyurdu Mahallesi",
+   "Baybağan Mahallesi",
+   "Bozdam Mahallesi",
+   "Cumhuriyet Mahallesi",
+   "Çağlayan Mahallesi",
+   "Demirasaf Mahallesi",
+   "Dereiçi Mahallesi",
+   "Dereköy Mahallesi",
+   "Elmaağaç Mahallesi",
+   "Hacılar Mahallesi",
+   "Hacıyunuslar Mahallesi",
+   "Hamzalar Mahallesi",
+   "Harmanpınar Mahallesi",
+   "Hisarlık Mahallesi",
+   "Işıklar Mahallesi",
+   "Karabayır Mahallesi",
+   "Karacaardıç Mahallesi",
+   "Karacahisar Mahallesi",
+   "Karayahya Mahallesi",
+   "Kayacılar Mahallesi",
+   "Kayapınar Mahallesi",
+   "Kınık Mahallesi",
+   "Kızılçakır Mahallesi",
+   "Kildere Mahallesi",
+   "Kovanlık Mahallesi",
+   "Kozağaç Mahallesi",
+   "Kuşca Mahallesi",
+   "Kuzören Mahallesi",
+   "Küçükhisarlık Mahallesi",
+   "Pınarcık Mahallesi",
+   "Sarıoğlan Mahallesi",
+   "Sazlı Mahallesi",
+   "Soğucak Mahallesi",
+   "Sorkun Mahallesi",
+   "Söğüt Mahallesi",
+   "Tarlabaşı Mahallesi",
+   "Taşbaşı Mahallesi",
+   "Tepearası Mahallesi",
+   "Tepelice Mahallesi",
+   "Ulupınar Mahallesi",
+   "Üçpınar Mahallesi",
+   "Yalnızca Mahallesi",
+   "Yazdamı Mahallesi",
+   "Yelbeği Mahallesi",
+   "Yeniköy Mahallesi",
+   "Yolören Mahallesi",
+   "Yukarı Mahallesi"
   ],
-  "KARAPINAR": [
-   {
-    "mahalle": "ADALET",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AKÇAYAZI",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AKÖREN",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALAADDİN",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "APAK",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇETMİ",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİĞİL",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FEVZİPAŞA",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GAZİOSMANPAŞA",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACI İSA",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACI ÖMERLİ",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HANKAPI",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HASANOBA",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HOTAMIŞ",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İPEKÇİ",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İSLİK",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İSMETPAŞA",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KALE",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAKIŞLA",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYACIK",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYALI",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAZANHÜYÜĞÜ",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KESMEZ",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÜÇÜKAŞLAMA",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÜLLÜ",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ORTAOBA",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "OYMALI",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PINARBAŞI",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "REŞADİYE",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SANDIKLI",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SAZLIPINAR",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SELİMİYE",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TÜRÜDİYE",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ULUS",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAĞMAPINAR",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİ",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİKUYU",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YEŞİLYURT",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUNUS EMRE",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ZAFER",
-    "belde": "KARAPINAR-İLÇE MERKEZİ "
-   }
+  "Cihanbeyli": [
+   "Ağabeyli Mahallesi",
+   "Ahirigüzel Mahallesi",
+   "Atçeken Mahallesi",
+   "Bahçelievler Mahallesi",
+   "Beyliova Mahallesi",
+   "Böğrüdelik Mahallesi",
+   "Bulduk Mahallesi",
+   "Büyükbeşkavak Mahallesi",
+   "Cumhuriyet Mahallesi",
+   "Çimen Mahallesi",
+   "Çöl Mahallesi",
+   "Damlakuyu Mahallesi",
+   "Gemecik Mahallesi",
+   "Göktepe Mahallesi",
+   "Gölyazı Mahallesi",
+   "Günyüzü Mahallesi",
+   "Hodoğlu Mahallesi",
+   "İnsuyu Mahallesi",
+   "Kale Mahallesi",
+   "Kandil Mahallesi",
+   "Karabağ Mahallesi",
+   "Karatepe Mahallesi",
+   "Karşıyaka Mahallesi",
+   "Kayı Mahallesi",
+   "Kelhasan Mahallesi",
+   "Kırkışla Mahallesi",
+   "Kocatepe Mahallesi",
+   "Korkmazlar Mahallesi",
+   "Köprübaşı Mahallesi",
+   "Kuşça Mahallesi",
+   "Küçükbeşkavak Mahallesi",
+   "Kütükuşağı Mahallesi",
+   "Mutlukonak Mahallesi",
+   "Pınarbaşı Mahallesi",
+   "Sağlık Mahallesi",
+   "Sığırcık Mahallesi",
+   "Taşpınar Mahallesi",
+   "Turanlar Mahallesi",
+   "Tüfekçipınar Mahallesi",
+   "Uzuncayayla Mahallesi",
+   "Üzerliktepe Mahallesi",
+   "Yapalı Mahallesi",
+   "Yeniceoba Mahallesi",
+   "Yeniyayla Mahallesi",
+   "Yeşilöz Mahallesi",
+   "Yünlükuyu Mahallesi",
+   "Zaferiye Mahallesi"
   ],
-  "AKŞEHİR": [
-   {
-    "mahalle": "ADSIZ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AHİCELAL",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALANYURT",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALTUNKALEM",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALTUNTAŞ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ANIT",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ATAKENT",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BOZLAĞAN",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CANKURTARAN",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAKILLAR",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAMLI",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAY",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİMENDERE",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİMENLİ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEĞİRMENKÖY",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DOĞRUGÖZ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ENGİLLİ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ESKİKALE",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GAZİ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GEDİL",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖLÇAYIR",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖZPINARI",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ILICAK",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İSTASYON",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARABULUT",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAHÜYÜK",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KIZILCA",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KİLECİ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOZAĞAÇ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KURUÇAY",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUŞCU",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MEYDAN",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "NASREDDİN HOCA",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ORTACA",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ORTAKÖY",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "REİS",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARAYKÖY",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SAVAŞ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SELÇUK",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SEYRAN",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SORKUN",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SÖĞÜTLÜ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TEKKEKÖY",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TİPİ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TİPİKÖY",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ULUPINAR",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÜÇHÜYÜK",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YARENLER",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAŞARLAR",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAYLABELEN",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAZLA",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİ",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİKÖY",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YEŞİLKÖY",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YILDIRIM BAYEZİD",
-    "belde": "AKŞEHİR-İLÇE MERKEZİ "
-   }
+  "Çeltik": [
+   "Adakasım Mahallesi",
+   "Bahçelievler Mahallesi",
+   "Bahçe Saray Mahallesi",
+   "Doğanyurt Mahallesi",
+   "Fatih Mahallesi",
+   "Gökpınar Mahallesi",
+   "Honamlı Mahallesi",
+   "İshakuşağı Mahallesi",
+   "Karşıyaka Mahallesi",
+   "Kaşören Mahallesi",
+   "Küçükhasan Mahallesi",
+   "Selçuk Mahallesi",
+   "Torunlar Mahallesi",
+   "Yukarı Aliçomak Mahallesi"
   ],
-  "TAŞKENT": [
-   {
-    "mahalle": "AFŞAR TEPECİK",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AFŞAR YUKARI ",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BALCILAR ORTA",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BALCILAR VELİLER",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BALCILAR YUKARI",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEKTAŞ",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BOLAY",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇETMİ CÖMEŞPINAR",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇETMİ YENİ",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HIRA",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ILICAPINAR",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KEÇİMEN",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KONGUL",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SAZAK",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ŞIHLAR",
-    "belde": "TAŞKENT-İLÇE MERKEZİ "
-   }
+  "Çumra": [
+   "Abditolu Mahallesi",
+   "Adakale Mahallesi",
+   "Afşar Mahallesi",
+   "Alemdar Mahallesi",
+   "Alıssa Mahallesi",
+   "Alibeyhüyüğü Mahallesi",
+   "Apasaraycık Mahallesi",
+   "Apa Mahallesi",
+   "Arıkören Mahallesi",
+   "Avdul Mahallesi",
+   "Bağlar Mahallesi",
+   "Bakkalbaşı Mahallesi",
+   "Balçıkhisar Mahallesi",
+   "Baraj Mahallesi",
+   "Bardakçı Mahallesi",
+   "Beylerce Mahallesi",
+   "Büyükaşlama Mahallesi",
+   "Cumhuriyet Mahallesi",
+   "Çaybaşı Mahallesi",
+   "Çiçekköy Mahallesi",
+   "Çukurkavak Mahallesi",
+   "Dedemoğlu Mahallesi",
+   "Dineksaray Mahallesi",
+   "Dinek Mahallesi",
+   "Dinlendik Mahallesi",
+   "Doğanlı Mahallesi",
+   "Erentepe Mahallesi",
+   "Fethiye Mahallesi",
+   "Gökhüyük Mahallesi",
+   "Güvercinlik Mahallesi",
+   "Hürriyet Mahallesi",
+   "İçeriçumra Mahallesi",
+   "İnli Mahallesi",
+   "İstiklal Mahallesi",
+   "İstiklal Osb Mahallesi",
+   "İzzetbey Mahallesi",
+   "Karkın Mahallesi",
+   "Kuzucu Mahallesi",
+   "Küçükköy Mahallesi",
+   "Meydan Mahallesi",
+   "Okçu Mahallesi",
+   "Seçme Mahallesi",
+   "Sürgüç Mahallesi",
+   "Tahtalı Mahallesi",
+   "Taşağıl Mahallesi",
+   "Türkmencamili Mahallesi",
+   "Türkmenkarahüyük Mahallesi",
+   "Uzunkuyu Mahallesi",
+   "Üçhüyük Mahallesi",
+   "Ürünlü Mahallesi",
+   "Yenidoğan Mahallesi",
+   "Yenisu Mahallesi",
+   "Yeni Mahallesi",
+   "Yörükcamili Mahallesi"
   ],
-  "KADINHANI": [
-   {
-    "mahalle": "AFŞARLI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALABAĞ",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ATLANTI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAKIRPINAR",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAŞKUYU",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAYRAMLI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEYKAVAĞI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BULGURPINARI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAVDAR",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇEŞMECİK",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇUBUK",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEMİROLUK",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DOĞANLAR",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜNGÖREN",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIMEHMETLİ",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIOFLAZLAR",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIPİRLİ",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İSTİKLAL",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KABACALI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAMIŞLIÖZÜ",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAHİSARLI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAKAYA",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAKURTLU",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARASEVİNÇ",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAYÜRÜKLÜ",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYABAŞI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KIZILKUYU",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOLUKISA BERATLI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOLUKISA MESCİT",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KONURÖREN",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÖKEZ",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÖYLÜTOLU",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KURTHASANLI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÜÇÜKKUYU",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MAHMUDİYE",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MEYDANLI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "OSMANCIK",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÖRNEKKÖY",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PINARBAŞI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PİRALİ",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PUSAT",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SAÇIKARA",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARIKAYA",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SÖĞÜTÖZÜ",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ŞAHÖREN",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TEPEBAŞI",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TOSUNOĞLU",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TURGUTLU",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÜNVEREN",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAĞLICA",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAYLAYAKA",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİ",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ZAFER",
-    "belde": "KADINHANI-İLÇE MERKEZİ "
-   }
+  "Derbent": [
+   "Arapözü Mahallesi",
+   "Camiikebir Mahallesi",
+   "Çiftliközü Mahallesi",
+   "Değiş Mahallesi",
+   "Derbenttekke Mahallesi",
+   "Güneyköy Mahallesi",
+   "Güney Mahallesi",
+   "Hacı Ahmet Mahallesi",
+   "Karalar Mahallesi",
+   "Mülayim Mahallesi",
+   "Saraypınar Mahallesi",
+   "Süleyman Mahallesi",
+   "Yukarı Mahallesi"
   ],
-  "DOĞANHİSAR": [
-   {
-    "mahalle": "AĞA",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AYASLAR",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAŞ",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAŞKÖY",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CUMA",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇINAROBA",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DAVRAS",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEŞTİĞİN",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FIRINLI",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HARMAN",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İLYASLAR",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAAĞA",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KEMER",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOÇAŞ",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KONAKKALE",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUZ",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PAZAR",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ŞIH",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TEKKEKÖY",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "UNCULAR",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAZIR",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAZLICA",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YEĞİN",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİCE",
-    "belde": "DOĞANHİSAR-İLÇE MERKEZİ "
-   }
+  "Derebucak": [
+   "Çamlık Mahallesi",
+   "Durak Mahallesi",
+   "Gencek Mahallesi",
+   "Göynem Mahallesi",
+   "Kenankuyu Mahallesi",
+   "Musalla Mahallesi",
+   "Pınarbaşı Mahallesi",
+   "Sarayönü Mahallesi",
+   "Taşlıpınar Mahallesi",
+   "Tepearası Mahallesi",
+   "Uğurlu Mahallesi",
+   "Yeni Mahallesi"
   ],
-  "CİHANBEYLİ": [
-   {
-    "mahalle": "AĞABEYLİ",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AHİRİGÜZEL",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ATÇEKEN",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAHÇELİEVLER",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEYLİOVA",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BÖĞRÜDELİK",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BULDUK",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BÜYÜKBEŞKAVAK",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİMEN",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇÖLYAYLASI",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DAMLAKUYU",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GEMECİK",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKTEPE",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖLYAZI",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜNYÜZÜ",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HODOĞLU",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İNSUYU",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KALE",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KANDİL",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARABAĞ",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARATEPE",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARŞIYAKA",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYI",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KELHASAN",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KIRKIŞLA",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOCATEPE",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KORKMAZLAR",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÖPRÜBAŞI",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUŞCA",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÜÇÜKBEŞKAVAK",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÜTÜKUŞAĞI",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MUTLUKONAK",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PINARBAŞI",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SAĞLIK",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SIĞIRCIK",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TAŞPINAR",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TURANLAR",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TÜFEKÇİPINARI",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "UZUNCAYAYLA",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÜZERLİKTEPE",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAPALI",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİCEOBA",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİYAYLA",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YEŞİLÖZ",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YÜNLÜKUYU",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ZAFERİYE",
-    "belde": "CİHANBEYLİ-İLÇE MERKEZİ "
-   }
+  "Doğanhisar": [
+   "Ağa Mahallesi",
+   "Ayaslar Mahallesi",
+   "Başköy Mahallesi",
+   "Baş Mahallesi",
+   "Cuma Mahallesi",
+   "Çınaroba Mahallesi",
+   "Deştiğin Mahallesi",
+   "Fırınlı Mahallesi",
+   "Güvendik Mahallesi",
+   "Harman Mahallesi",
+   "İlyaslar Mahallesi",
+   "Karaağa Mahallesi",
+   "Kemer Mahallesi",
+   "Koçaş Mahallesi",
+   "Konakkale Mahallesi",
+   "Kuz Mahallesi",
+   "Pazar Mahallesi",
+   "Şıh Mahallesi",
+   "Tekkeköy Mahallesi",
+   "Uncular Mahallesi",
+   "Yazır Mahallesi",
+   "Yazlıca Mahallesi",
+   "Yeğin Mahallesi",
+   "Yenice Mahallesi"
   ],
-  "AKÖREN": [
-   {
-    "mahalle": "AĞALAR",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AHMEDİYE",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALANKÖY",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AVDAN",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BELKUYU",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇATÖREN",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DUTLU",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACILAR",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAHÜYÜK",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYASU",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ORHANİYE",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SÜLEYMANİYE",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TÜLCE",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİ",
-    "belde": "AKÖREN-İLÇE MERKEZİ "
-   }
+  "Emirgazi": [
+   "Akmescit Mahallesi",
+   "Besci Mahallesi",
+   "Camikebir Mahallesi",
+   "Cumhuriyet Mahallesi",
+   "Demirci Mahallesi",
+   "Ekizli Mahallesi",
+   "Fatih Mahallesi",
+   "Gölören Mahallesi",
+   "Işıklar Mahallesi",
+   "Kale Mahallesi",
+   "Karaören Mahallesi",
+   "Meşeli Mahallesi",
+   "Öbektaş Mahallesi",
+   "Türbe Mahallesi",
+   "Yamaç Mahallesi",
+   "Yeni Mahallesi"
   ],
-  "ILGIN": [
-   {
-    "mahalle": "AĞALAR",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ARGITHANI",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AVDAN",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AYVATDEDE",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BALKI",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BARAKMUSLU",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEHLÜLBEY",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BELEKLER",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEYKONAK",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BOĞAZKENT",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BULCUK",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BÜYÜKOBA",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CAMİATİK",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇATAK",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAVUŞÇUGÖL",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİĞİL",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇOBANKAYA",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇÖMLEKÇİ",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEREKÖY",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DIĞRAK",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DÜĞER",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ELDEŞ",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ESENTEPE",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FAHRETTİN ALTAY",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GEÇİTKÖY",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GEDİKÖREN",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKBUDAK",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKÇEYURT",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖLYAKA",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖSTERE",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜNEYPINAR",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HARMANYAZI",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ILICA",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İHSANİYE",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İSTASYON",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KALEKÖY",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAPAKLI",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAKÖY",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MAHMUTHİSAR",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MECİDİYE",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MİLLİ EGEMENLİK",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MİSAFİRLİ",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "OLUKPINAR",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ORHANİYE",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ORMANÖZÜ",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SADIKKÖY",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SAHİP ATA",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SEBİLLER",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ŞIHBEDRETTİN",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ŞIHCARULLAH",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TEKELER",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "UCARI",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YORAZLAR",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUKARIÇİĞİL",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ZAFERİYE",
-    "belde": "ILGIN-İLÇE MERKEZİ "
-   }
+  "Ereğli": [
+   "Acıkuyu Mahallesi",
+   "Acıpınar Mahallesi",
+   "Adabağ Mahallesi",
+   "Akhüyük Mahallesi",
+   "Alhan Mahallesi",
+   "Alpaslan Mahallesi",
+   "Aşağıgöndelen Mahallesi",
+   "Aşıklar Mahallesi",
+   "Atakent Mahallesi",
+   "Aydınlar Mahallesi",
+   "Aziziye Mahallesi",
+   "Bahçeli Mahallesi",
+   "Barbaros Mahallesi",
+   "Batıalagözlü Mahallesi",
+   "Belceağaç Mahallesi",
+   "Belkaya Mahallesi",
+   "Beyköy Mahallesi",
+   "Beyören Mahallesi",
+   "Boyacıali Mahallesi",
+   "Bulgurluk Mahallesi",
+   "Burhaniye Mahallesi",
+   "Büyükdede Mahallesi",
+   "Cahı Mahallesi",
+   "Camikebir Mahallesi",
+   "Cinler Mahallesi",
+   "Çakmak Mahallesi",
+   "Çayhan Mahallesi",
+   "Çiller Mahallesi",
+   "Çimencik Mahallesi",
+   "Çömlekçi Mahallesi",
+   "Dalmaz Mahallesi",
+   "Dogualagözlü Mahallesi",
+   "Eti Mahallesi",
+   "Fatih Mahallesi",
+   "Gaybi Mahallesi",
+   "Gökçeyazı Mahallesi",
+   "Göktöme Mahallesi",
+   "Gülbahçe Mahallesi",
+   "Hacımemiş Mahallesi",
+   "Hacımustafa Mahallesi",
+   "Hacımutahir Mahallesi",
+   "Hamidiye Mahallesi",
+   "Hıdırlı Mahallesi",
+   "Hortu Mahallesi",
+   "Kamışlıkuyu Mahallesi",
+   "Karaburun Mahallesi",
+   "Kargacı Mahallesi",
+   "Kazancı Mahallesi",
+   "Kızılgedik Mahallesi",
+   "Kuskuncuk Mahallesi",
+   "Kutören Mahallesi",
+   "Kuzukuyu Mahallesi",
+   "Mehmet Akif Mahallesi",
+   "Melicek Mahallesi",
+   "Mimar Sinan Mahallesi",
+   "Namık Kemal Mahallesi",
+   "Orhangazi Mahallesi",
+   "Orhaniye Mahallesi",
+   "Özgürler Mahallesi",
+   "Pınarözü Mahallesi",
+   "Pirömer Mahallesi",
+   "Sarıca Mahallesi",
+   "Sarıtopallı Mahallesi",
+   "Selçuklu Mahallesi",
+   "Servili Mahallesi",
+   "Sümer Mahallesi",
+   "Şinasi Mahallesi",
+   "Talatpaşa Mahallesi",
+   "Taşağıl Mahallesi",
+   "Taşbudak Mahallesi",
+   "Tatlıkuyu Mahallesi",
+   "Toros Mahallesi",
+   "Türbe Mahallesi",
+   "Türkmen Mahallesi",
+   "Ulumeşe Mahallesi",
+   "Üçgöz Mahallesi",
+   "Yazlık Mahallesi",
+   "Yellice Mahallesi",
+   "Yenibağlar Mahallesi",
+   "Yeniköy Mahallesi",
+   "Yıldırımbeyazıt Mahallesi",
+   "Yıldızlı Mahallesi",
+   "Yukarıgöndelen Mahallesi",
+   "Yunuslu Mahallesi",
+   "Zengen Mahallesi",
+   "Ziya Gökalp Mahallesi",
+   "500 Evler Mahallesi"
   ],
-  "SELÇUKLU": [
-   "AKADEMİ ",
-   "AKINCILAR",
-   "AKPINAR",
-   "AKŞEMSETTİN",
-   "ARDIÇLI",
-   "AŞAĞIPINARBAŞI-BUCAK",
-   "AYDINLIKEVLER",
-   "BAĞRIKURT",
-   "BAŞARAKAVAK",
-   "BEDİR",
-   "BEYHEKİM",
-   "BİÇER",
-   "BİLECİK",
-   "BİNKONUTLAR",
-   "BOSNAHERSEK",
-   "BUHARA",
-   "BÜYÜKKAYACIK",
-   "CUMHURİYET",
-   "ÇALDERE",
-   "ÇALTI",
-   "ÇANDIR",
-   "DAĞDERE",
-   "DOKUZ",
-   "DUMLUPINAR",
-   "EĞRİBAYAT",
-   "ERENKÖY",
-   "ESENLER",
-   "FATİH",
-   "FERHUNİYE",
-   "FERİTPAŞA",
-   "GÜVENÇ",
-   "HACIKAYMAK",
-   "HANAYBAŞI",
-   "HOCACİHAN",
-   "HOROZLUHAN",
-   "HÜSAMETTİNÇELEBİ",
-   "IŞIKLAR",
-   "İHSANİYE",
-   "KALEKÖY",
-   "KARAÖMERLER",
-   "KERVAN",
-   "KILINÇASLAN",
-   "KINIK",
-   "KIZILCAKUYU",
-   "KOSOVA",
-   "KÜÇÜKMUHSİNE",
-   "MALAZGİRT",
-   "MEHMET AKİF",
-   "MEYDANKÖY",
-   "MUSALLA BAĞLARI",
-   "NİŞANTAŞ",
-   "PARSANA",
-   "SAKARYA",
-   "SANCAK",
-   "SARAYKÖY",
-   "SARICALAR",
-   "SELAHADDİNİ EYYUBİ",
-   "SELAHATTİN",
-   "SELÇUK",
-   "SIZMA",
-   "SİLLE ",
-   "SİLLE AK",
-   "SULUTAŞ",
-   "ŞEKER ",
-   "ŞEYHŞAMİL",
-   "TATKÖY",
-   "TEPEKENT",
-   "TÖMEK",
-   "ULUMUHSİNE",
-   "YAZIBELEN",
-   "YAZIR",
-   "YUKARIPINARBAŞI"
+  "Güneysınır": [
+   "Ağras Mahallesi",
+   "Avcıtepe Mahallesi",
+   "Aydoğmuş Mahallesi",
+   "Bardas Mahallesi",
+   "Durayda Mahallesi",
+   "Emirhan Mahallesi",
+   "Güneybağ Mahallesi",
+   "Gürağaç Mahallesi",
+   "Habiller Mahallesi",
+   "Karasınır Mahallesi",
+   "Kayaağzı Mahallesi",
+   "Kızılöz Mahallesi",
+   "Kurukavak Mahallesi",
+   "Mehmet Ali Mahallesi",
+   "Mevlana Mahallesi",
+   "Ömeroğlu Mahallesi",
+   "Örenboyalı Mahallesi",
+   "Sarıhacı Mahallesi"
   ],
-  "SEYDİŞEHİR": [
-   {
-    "mahalle": "AKÇALAR",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AKTAŞ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALAYLAR BİR",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALAYLAR İKİ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ANABAĞLAR",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AŞAĞIKARAÖREN",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAHÇELİEVLER",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAŞKARAÖREN",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BOSTANDERE",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BOYALI",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BÜKÇE",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇATKÖY",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇATMAKAYA",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAVUŞ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEĞİRMENCİ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DİKİLİTAŞ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GEVREKLİ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKÇEHÜYÜK",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖKHÜYÜK",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖLYÜZÜ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACISEYİDALİ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "IRMAKLI",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İNCESU",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARABULAK",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARACAÖREN",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAKAVAK",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAVAKKÖY",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KESECİK",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KETENLİ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KIZILCA",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KIZILCALAR",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOZLU",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUMLUCA",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KURAN",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MADENLİ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MESUDİYE",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MURADİYE",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "OĞLAKÇI",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ORTAKARAÖREN",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PINARBAŞI",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SAADETLER",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARAYCIK",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SEYİDHARUN",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SOFUHANE",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "STAD",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SUSUZ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TARAŞÇI",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TAŞAĞIL",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TEPECİK",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TOLKÖY",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "UFACIK",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ULUKAPI",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAYLACIK",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİCAMİ",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİCE",
-    "belde": "SEYDİŞEHİR-İLÇE MERKEZİ "
-   }
+  "Hadim": [
+   "Armağanlar Mahallesi",
+   "Aşağıeşenler Mahallesi",
+   "Aşağı Hadim Mahallesi",
+   "Aşağı Mernek Mahallesi",
+   "Bademli Mahallesi",
+   "Beyreli Mahallesi",
+   "Bolat Mahallesi",
+   "Çiftepınar Mahallesi",
+   "Dedemli Mahallesi",
+   "Dolhanlar Mahallesi",
+   "Dülgerler Mahallesi",
+   "Eğiste Mahallesi",
+   "Fakılar Mahallesi",
+   "Gaziler Mahallesi",
+   "Gerez Mahallesi",
+   "Gezlevi Mahallesi",
+   "Göynükkışla Mahallesi",
+   "Hocalar Mahallesi",
+   "İğdeören Mahallesi",
+   "Kalınağıl Mahallesi",
+   "Kaplanlı Mahallesi",
+   "Küplüce Mahallesi",
+   "Mernek Mahallesi",
+   "Oduncu Mahallesi",
+   "Sarnıç Mahallesi",
+   "Selahattin Mahallesi",
+   "Taşpınar Mahallesi",
+   "Umurlar Mahallesi",
+   "Yağcı Mahallesi",
+   "Yelmez Mahallesi",
+   "Yenikonak Mahallesi",
+   "Yukarıeşenler Mahallesi"
   ],
-  "BOZKIR": [
-   {
-    "mahalle": "AKÇAPINAR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ARMUTLU",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ARSLANTAŞ",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AYDINKIŞLA",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AYVALICA",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAĞYURDU",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAYBAĞAN",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BOZDAM",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAĞLAYAN",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEMİRASAF",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEREİÇİ",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEREKÖY",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ELMAAĞAÇ",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACILAR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIYUNUSLAR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HAMZALAR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HARMANPINAR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HİSARLIK",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "IŞIKLAR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARABAYIR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARACAARDIÇ",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARACAHİSAR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAYAHYA",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYACILAR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYAPINAR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KINIK",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KIZILÇAKIR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KİLDERE",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOVANLIK",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOZAĞAÇ",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUŞÇA",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUZÖREN",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÜÇÜKHİSARLIK",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PINARCIK",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARIOĞLAN",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SAZLI",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SOĞUCAK",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SORKUN",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SÖĞÜT",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TARLABAŞI",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TAŞBAŞI",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TEPEARASI",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TEPELİCE",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ULUPINAR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÜÇPINAR",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YALNIZCA",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAZDAMI",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YELBEYİ",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİKÖY",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YOLÖREN",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUKARI",
-    "belde": "BOZKIR-İLÇE MERKEZİ "
-   }
+  "Halkapınar": [
+   "Bahçelievler Mahallesi",
+   "Büyükdoğan Mahallesi",
+   "Cumhuriyet Mahallesi",
+   "Çakıllar Mahallesi",
+   "Dedeli Mahallesi",
+   "Delimahmutlu Mahallesi",
+   "Eskihisar Mahallesi",
+   "İvriz Mahallesi",
+   "Karayusuflu Mahallesi",
+   "Kayasaray Mahallesi",
+   "Körlü Mahallesi",
+   "Küsere Mahallesi",
+   "Nernek Mahallesi",
+   "Osmanköseli Mahallesi",
+   "Seydifakılı Mahallesi",
+   "Yassıkaya Mahallesi",
+   "Yeşilyurt Mahallesi"
   ],
-  "ALTINEKİN": [
-   {
-    "mahalle": "AKÇAŞAR",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AKINCILAR",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AKKÖY",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AYIŞIĞI",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BORUKKUYU",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEDELER",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACINUMAN",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KALE",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAKAYA",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOÇAŞ",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOÇYAKA",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MANTAR",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "OĞUZELİ",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÖLMEZ",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARNIÇKÖY",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TOPRAKLIK",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİ ÖLMEZ",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİCE",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİKUYU",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİYAYLA",
-    "belde": "ALTINEKİN-İLÇE MERKEZİ "
-   }
+  "Hüyük": [
+   "Akdağ Mahallesi",
+   "Bahçeli Evler Mahallesi",
+   "Başlamış Mahallesi",
+   "Budak Mahallesi",
+   "Burunsuz Mahallesi",
+   "Cumhuriyet Mahallesi",
+   "Çamlıca Mahallesi",
+   "Çavuş Mahallesi",
+   "Çukurkent Mahallesi",
+   "Değirmenaltı Mahallesi",
+   "Göçeri Mahallesi",
+   "Görünmez Mahallesi",
+   "İlmen Mahallesi",
+   "İmrenler Mahallesi",
+   "Kıreli Mahallesi",
+   "Köşk Mahallesi",
+   "Mutlu Mahallesi",
+   "Pınarbaşı Mahallesi",
+   "Selki Mahallesi",
+   "Suludere Mahallesi",
+   "Tolca Mahallesi",
+   "Ulupınar Mahallesi",
+   "Yenice Mahallesi"
   ],
-  "HÜYÜK": [
-   {
-    "mahalle": "AKDAĞ",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAHÇELİEVLER",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAŞLAMIŞ",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BUDAK",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BURUNSUZ",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAMLICA",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAVUŞ",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇUKURKENT",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEĞİRMENALTI",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖÇERİ",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖRÜNMEZ",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İLMEN",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İMRENLER",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KIRELİ",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÖŞK",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MUTLU",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PINARBAŞI",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SELKİ",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SULUDERE",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TOLCA",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ULUPINAR",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİCE",
-    "belde": "HÜYÜK-İLÇE MERKEZİ "
-   }
+  "Ilgın": [
+   "Ağalar Mahallesi",
+   "Argıthanı Mahallesi",
+   "Avdan Mahallesi",
+   "Ayvatdede Mahallesi",
+   "Balkı Mahallesi",
+   "Barakmuslu Mahallesi",
+   "Behlülbey Mahallesi",
+   "Belekler Mahallesi",
+   "Beykonak Mahallesi",
+   "Boğazkent Mahallesi",
+   "Bulcuk Mahallesi",
+   "Büyükoba Mahallesi",
+   "Camiiatik Mahallesi",
+   "Çatak Mahallesi",
+   "Çavuşçugöl Mahallesi",
+   "Çiğil Mahallesi",
+   "Çobankaya Mahallesi",
+   "Çömlekçi Mahallesi",
+   "Dereköy Mahallesi",
+   "Dığrak Mahallesi",
+   "Düğer Mahallesi",
+   "Eldeş Mahallesi",
+   "Esentepe Mahallesi",
+   "Fahrettin Altay Mahallesi",
+   "Fatih Mahallesi",
+   "Geçitköy Mahallesi",
+   "Gedikören Mahallesi",
+   "Gökbudak Mahallesi",
+   "Gökçeyurt Mahallesi",
+   "Gölyaka Mahallesi",
+   "Göstere Mahallesi",
+   "Güneypınar Mahallesi",
+   "Harmanyazı Mahallesi",
+   "Ilıca Mahallesi",
+   "İhsaniye Mahallesi",
+   "İstasyon Mahallesi",
+   "Kaleköy Mahallesi",
+   "Kapaklı Mahallesi",
+   "Karaköy Mahallesi",
+   "Mahmuthisar Mahallesi",
+   "Mecidiye Mahallesi",
+   "Milli Egemenlik Mahallesi",
+   "Misafirli Mahallesi",
+   "Olukpınar Mahallesi",
+   "Orhaniye Mahallesi",
+   "Ormanözü Mahallesi",
+   "Sadıkköy Mahallesi",
+   "Sahip Ata Mahallesi",
+   "Sebiller Mahallesi",
+   "Şıhbedrettin Mahallesi",
+   "Şıhcarullah Mahallesi",
+   "Tekeler Mahallesi",
+   "Ucarı Mahallesi",
+   "Yorazlar Mahallesi",
+   "Yukarıçiğil Mahallesi",
+   "Zaferiye Mahallesi"
   ],
-  "AHIRLI": [
-   {
-    "mahalle": "AKKİSE",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ALİÇERÇİ",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BADEMLİ",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BALIKLAVA",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BÜYÜKÖZ",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİFTLİKKÖY",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇUKURBUCAK",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ERDOĞAN",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HAMZALAR",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HENGEME",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARACAKUYU",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYACIK",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KURUÇAY",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÜÇÜKÖZ",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MERKEZ",
-    "belde": "AHIRLI-İLÇE MERKEZİ "
-   }
+  "Kadınhanı": [
+   "Afşarlı Mahallesi",
+   "Alabağ Mahallesi",
+   "Atlantı Mahallesi",
+   "Bakırpınar Mahallesi",
+   "Başkuyu Mahallesi",
+   "Bayramlı Mahallesi",
+   "Beykavağı Mahallesi",
+   "Bulgurpınarı Mahallesi",
+   "Çavdar Mahallesi",
+   "Çeşmecik Mahallesi",
+   "Çubuk Mahallesi",
+   "Demiroluk Mahallesi",
+   "Doğanlar Mahallesi",
+   "Güngören Mahallesi",
+   "Hacımehmetli Mahallesi",
+   "Hacıoflazlar Mahallesi",
+   "Hacıpirli Mahallesi",
+   "İstiklal Mahallesi",
+   "Kabacalı Mahallesi",
+   "Kamışlıözü Mahallesi",
+   "Karahisarlı Mahallesi",
+   "Karakaya Mahallesi",
+   "Karakurtlu Mahallesi",
+   "Karasevinç Mahallesi",
+   "Karayürüklü Mahallesi",
+   "Kayabaşı Mahallesi",
+   "Kızılkuyu Mahallesi",
+   "Kolukısa Beratlı Mahallesi",
+   "Kolukısa Mescit Mahallesi",
+   "Konurören Mahallesi",
+   "Kökez Mahallesi",
+   "Köylütolu Mahallesi",
+   "Kurthasanlı Mahallesi",
+   "Küçükkuyu Mahallesi",
+   "Mahmudiye Mahallesi",
+   "Meydanlı Mahallesi",
+   "Osmancık Mahallesi",
+   "Örnek Mahallesi",
+   "Pınarbaşı Mahallesi",
+   "Pirali Mahallesi",
+   "Pusat Mahallesi",
+   "Saçıkara Mahallesi",
+   "Sarıkaya Mahallesi",
+   "Söğütözü Mahallesi",
+   "Şahören Mahallesi",
+   "Tepebaşı Mahallesi",
+   "Tosunoğlu Mahallesi",
+   "Turgutlu Mahallesi",
+   "Ünveren Mahallesi",
+   "Yağlıca Mahallesi",
+   "Yaylayaka Mahallesi",
+   "Yeni Mahallesi",
+   "Zafer Mahallesi"
   ],
-  "EMİRGAZİ": [
-   {
-    "mahalle": "AKMESCİT",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BESCİ",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CAMİKEBİR",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEMİRCİ",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖLÖREN",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "IŞIKLAR",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İKİZLİ",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KALE",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAÖREN",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MEŞELİ",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÖBEKTAŞ",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TÜRBE",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAMAÇKÖY",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİ",
-    "belde": "EMİRGAZİ-İLÇE MERKEZİ "
-   }
+  "Karapınar": [
+   "Adalet Mahallesi",
+   "Akçayazı Mahallesi",
+   "Akören Mahallesi",
+   "Alaaddin Mahallesi",
+   "Apak Mahallesi",
+   "Cumhuriyet Mahallesi",
+   "Çetmi Mahallesi",
+   "Çiğil Mahallesi",
+   "Fatih Mahallesi",
+   "Fevzi Paşa Mahallesi",
+   "Gazi Osman Paşa Mahallesi",
+   "Hacı İsa Mahallesi",
+   "Hacı Ömerli Mahallesi",
+   "Hankapı Mahallesi",
+   "Hasanoba Mahallesi",
+   "Hotamış Mahallesi",
+   "İpekçiosb Mahallesi",
+   "İpekçi Mahallesi",
+   "İslik Mahallesi",
+   "İsmet Paşa Mahallesi",
+   "Kale Mahallesi",
+   "Karakışla Mahallesi",
+   "Kayacık Mahallesi",
+   "Kayalı Mahallesi",
+   "Kazanhüyüğü Mahallesi",
+   "Kesmez Mahallesi",
+   "Küçükaşlama Mahallesi",
+   "Küllü Mahallesi",
+   "Ortaoba Mahallesi",
+   "Oymalı Mahallesi",
+   "Pınarbaşı Mahallesi",
+   "Reşadiye Mahallesi",
+   "Sandıklı Mahallesi",
+   "Sazlıpınar Mahallesi",
+   "Selimiye Mahallesi",
+   "Türüdiye Mahallesi",
+   "Ulus Mahallesi",
+   "Yağmapınar Mahallesi",
+   "Yenikuyu Mahallesi",
+   "Yeni Mahallesi",
+   "Yeşilyurt Mahallesi",
+   "Yunus Emre Mahallesi",
+   "Zafer Mahallesi"
   ],
-  "MERAM": [
-   "ALAKOVA",
-   "ALAVARDI",
-   "ALİ ULVİ KURUCU",
-   "ALPASLAN",
-   "AŞKAN",
-   "ATEŞBAZ-I VELİ",
-   "AYANBEY",
-   "AYDOĞDU",
-   "AYMANAS",
-   "BAHÇEŞEHİR",
-   "BAYAT",
-   "BORUKTOLU",
-   "BOTSA",
-   "BOYALI",
-   "ÇARIKLAR",
-   "ÇAYBAŞI",
-   "ÇAYIRBAĞI",
-   "ÇOMAKLAR",
-   "ÇOMAKLI",
-   "ÇUKURÇİMEN",
-   "DERE",
-   "DURUNDAY",
-   "ERENKAYA",
-   "EVLİYATEKKE",
-   "GÖDENE",
-   "HADİMİ",
-   "HARMANCIK",
-   "HASANŞEYH",
-   "HATIP",
-   "HATUNSARAY",
-   "HAVZAN",
-   "İKİPINAR",
-   "İNLİCE",
-   "KARAAĞAÇ",
-   "KARADİĞİN",
-   "KARADİĞİNDERESİ",
-   "KARAHÜYÜK",
-   "KAŞINHANI",
-   "KAVAK",
-   "KAYADİBİ",
-   "KAYALI",
-   "KAYIHÜYÜK",
-   "KIZILÖREN",
-   "KİLİSTRA",
-   "KONEVİ",
-   "KOVANAĞZI",
-   "KOZAĞAÇ",
-   "KÖYÇEĞİZ",
-   "KUMRALI",
-   "LALEBAHCE",
-   "MELİKŞAH",
-   "OSMANGAZİ",
-   "PAMUKÇU",
-   "PİREBİ",
-   "SADIKLAR",
-   "SAĞLIK",
-   "SAHİBATA",
-   "SARIKIZ",
-   "SEFAKÖY",
-   "ULUĞBEY",
-   "ULUIRMAK",
-   "UZUNHARMANLAR",
-   "YAKA",
-   "YATAĞAN",
-   "YAYLAPINAR",
-   "YENİBAHÇE",
-   "YENİŞEHİR",
-   "YEŞİLDERE",
-   "YEŞİLTEKKE"
+  "Karatay": [
+   "Acıdort Mahallesi",
+   "Ağsaklı Mahallesi",
+   "Akabe Mahallesi",
+   "Akbaş Mahallesi",
+   "Akçeşme Mahallesi",
+   "Akifpaşa Mahallesi",
+   "Akörenkışla Mahallesi",
+   "Aziziye Mahallesi",
+   "Bakırtolu Mahallesi",
+   "Başak Mahallesi",
+   "Başgötüren Mahallesi",
+   "Beşağıl Mahallesi",
+   "Büyükburnak Mahallesi",
+   "Büyük Sinan Mahallesi",
+   "Çatalhüyük Mahallesi",
+   "Çataltömek Mahallesi",
+   "Çelebi Mahallesi",
+   "Çengilti Mahallesi",
+   "Çimenlik Mahallesi",
+   "Divanlar Mahallesi",
+   "Doğuş Mahallesi",
+   "Elmacı Mahallesi",
+   "Emirgazi Mahallesi",
+   "Erenler Mahallesi",
+   "Erler Mahallesi",
+   "Esentepe Mahallesi",
+   "Fetih Mahallesi",
+   "Fevziçakmak Mahallesi",
+   "Gaziosmanpaşa Mahallesi",
+   "Göçü Mahallesi",
+   "Hacıibalı Mahallesi",
+   "Hacısadık Mahallesi",
+   "Hacıveyiszade Mahallesi",
+   "Hacıyusufmescit Mahallesi",
+   "Hacı Hasan Mahallesi",
+   "Hamzaoğlu Mahallesi",
+   "Hasandedemescit Mahallesi",
+   "Hayıroğlu Mahallesi",
+   "İpekler Mahallesi",
+   "İsmil Mahallesi",
+   "İstiklal Mahallesi",
+   "Kalenderhane Mahallesi",
+   "Karaaslandede Mahallesi",
+   "Karaaslanüzümcü Mahallesi",
+   "Karaciğan Mahallesi",
+   "Karadona Mahallesi",
+   "Karakaya Mahallesi",
+   "Karakulak Mahallesi",
+   "Katrancı Mahallesi",
+   "Kayacıkaraplar Mahallesi",
+   "Keçeciler Mahallesi",
+   "Kerim Dede Mahallesi",
+   "Keykubat Mahallesi",
+   "Kızören Mahallesi",
+   "Köprübaşı Mahallesi",
+   "Köseali Mahallesi",
+   "Kumköprü Mahallesi",
+   "Mengene Mahallesi",
+   "Nakipoğlu Mahallesi",
+   "Obruk Mahallesi",
+   "Orhangazi Mahallesi",
+   "Ortakonak Mahallesi",
+   "Ortakonak Osb Mahallesi",
+   "Ovakavağı Mahallesi",
+   "Sakyatan Mahallesi",
+   "Saraçoğlu Mahallesi",
+   "Sarıyakup Mahallesi",
+   "Selimsultan Mahallesi",
+   "Sultan Mesud Mahallesi",
+   "Sürüç Mahallesi",
+   "Şatır Mahallesi",
+   "Şemsitebrizi Mahallesi",
+   "Tatlıcak Mahallesi",
+   "Ulubatlıhasan Mahallesi",
+   "Yağlıbayat Mahallesi",
+   "Yarma Mahallesi",
+   "Yavşankuyu Mahallesi",
+   "Yediler Mahallesi",
+   "Yenice Mahallesi",
+   "Yenikent Mahallesi",
+   "Zincirli Mahallesi"
   ],
-  "YUNAK": [
-   {
-    "mahalle": "ALTINÖZ",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AYRITEPE",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEŞIŞIKLI",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BÖĞRÜDELİK",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CEBRAİL",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAYIRBAŞI",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "EĞRİKUYU",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ESENTEPE",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "EŞME",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIFAKILI",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIÖMEROĞLU",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HARUNLAR",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HATIRLI",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HURSUNLU",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İMAMOĞLU",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARATAŞ",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAYAYLA",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARGALI",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KILLAR",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KOÇYAZI",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KURTUŞAĞI",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUYUBAŞI",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUZÖREN",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MEŞELİK",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ODABAŞI",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ORTAKIŞLA",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÖZYAYLA",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PİRİBEYLİ",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARAY",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SELÇUK",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SERTLER",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SEVİNÇ",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SIRAM",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SİNANLI",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SÜLÜKLÜ",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TURGUT",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAVAŞLI",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİ",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YEŞİLOBA",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YEŞİLYAYLA",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YIĞAR",
-    "belde": "YUNAK-İLÇE MERKEZİ "
-   }
+  "Kulu": [
+   "Acıkuyu Mahallesi",
+   "Alparslan Mahallesi",
+   "Altılar Mahallesi",
+   "Arşıncı Mahallesi",
+   "Bahadırlı Mahallesi",
+   "Beşkardeş Mahallesi",
+   "Bozan Mahallesi",
+   "Burunağıl Mahallesi",
+   "Camikebir Mahallesi",
+   "Canımana Mahallesi",
+   "Celep Mahallesi",
+   "Cumhuriyet Mahallesi",
+   "Değirmenözü Mahallesi",
+   "Dinek Mahallesi",
+   "Dipdede Mahallesi",
+   "Doğutepe Mahallesi",
+   "Fatih Sultan Mehmet Mahallesi",
+   "Fevziye Mahallesi",
+   "Gökler Mahallesi",
+   "Güzelyayla Mahallesi",
+   "Hisarköy Mahallesi",
+   "Karacadağ Mahallesi",
+   "Karacadere Mahallesi",
+   "Karapınar Mahallesi",
+   "Karşıyaka Mahallesi",
+   "Kemaliye Mahallesi",
+   "Kırkkuyu Mahallesi",
+   "Kırkpınar Mahallesi",
+   "Kozanlı Mahallesi",
+   "Kömüşini Mahallesi",
+   "Köstengil Mahallesi",
+   "Köşker Mahallesi",
+   "Mandıra Mahallesi",
+   "Ömeranlı Mahallesi",
+   "Sarıyayla Mahallesi",
+   "Seyitahmetli Mahallesi",
+   "Soğukkuyu Mahallesi",
+   "Şerefli Mahallesi",
+   "Tavlıören Mahallesi",
+   "Tuzyaka Mahallesi",
+   "Yaraşlı Mahallesi",
+   "Yazıçayır Mahallesi",
+   "Yeni Mahallesi",
+   "Yeşiltepe Mahallesi",
+   "Yeşilyurt Mahallesi",
+   "Zincirlikuyu Mahallesi"
   ],
-  "DERBENT": [
-   {
-    "mahalle": "ARAPÖZÜ",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CAMİİKEBİR",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİFTLİKÖZÜ",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEĞİŞ",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DERBENTTEKKE",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜNEY",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜNEYKÖY",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HACIAHMET",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARALAR",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MÜLAYİM",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARAYPINAR",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SÜLEYMAN",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUKARI",
-    "belde": "DERBENT-İLÇE MERKEZİ "
-   }
+  "Meram": [
+   "Alakova Mahallesi",
+   "Alavardı Mahallesi",
+   "Ali Ulvi Kurucu Mahallesi",
+   "Alpaslan Mahallesi",
+   "Aşkan Mahallesi",
+   "Ateşbaz Veli Mahallesi",
+   "Ayanbey Mahallesi",
+   "Aydoğdu Mahallesi",
+   "Aymanas Mahallesi",
+   "Bahçeşehir Mahallesi",
+   "Bayat Mahallesi",
+   "Boruktolu Mahallesi",
+   "Botsa Mahallesi",
+   "Boyalı Mahallesi",
+   "Çarıklar Mahallesi",
+   "Çaybaşı Mahallesi",
+   "Çayırbağı Mahallesi",
+   "Çomaklar Mahallesi",
+   "Çomaklı Mahallesi",
+   "Çukurçimen Mahallesi",
+   "Dere Mahallesi",
+   "Durunday Mahallesi",
+   "Erenkaya Mahallesi",
+   "Evliyatekke Mahallesi",
+   "Gödene Mahallesi",
+   "Hadimi Mahallesi",
+   "Harmancık Mahallesi",
+   "Hasanşeyh Mahallesi",
+   "Hatıp Mahallesi",
+   "Hatunsaray Mahallesi",
+   "Havzan Mahallesi",
+   "İkipınar Mahallesi",
+   "İnlice Mahallesi",
+   "Karaağaç Mahallesi",
+   "Karadiğinderesi Mahallesi",
+   "Karadiğin Mahallesi",
+   "Karahüyük Mahallesi",
+   "Kaşınhanı Mahallesi",
+   "Kavak Mahallesi",
+   "Kayadibi Mahallesi",
+   "Kayalı Mahallesi",
+   "Kayıhüyük Mahallesi",
+   "Kızılören Mahallesi",
+   "Kilistra Mahallesi",
+   "Konevi Mahallesi",
+   "Kovanağzı Mahallesi",
+   "Kozağaç Mahallesi",
+   "Köyceğiz Mahallesi",
+   "Kumralı Mahallesi",
+   "Lalebahçe Mahallesi",
+   "Melikşah Mahallesi",
+   "Osman Gazi Mahallesi",
+   "Pamukcu Mahallesi",
+   "Pirebi Mahallesi",
+   "Sadıklar Mahallesi",
+   "Sağlık Mahallesi",
+   "Sahibata Mahallesi",
+   "Sarıkız Mahallesi",
+   "Sefaköy Mahallesi",
+   "Uluğbey Mahallesi",
+   "Uluırmak Mahallesi",
+   "Uzunharmanlar Mahallesi",
+   "Yaka Mahallesi",
+   "Yatağan Mahallesi",
+   "Yaylapınar Mahallesi",
+   "Yenibahçe Mahallesi",
+   "Yenişehir Mahallesi",
+   "Yeşildere Mahallesi",
+   "Yeşiltekke Mahallesi"
   ],
-  "YALIHÜYÜK": [
-   {
-    "mahalle": "ARASÖĞÜT",
-    "belde": "YALIHÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AŞAĞI",
-    "belde": "YALIHÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARAYKÖY",
-    "belde": "YALIHÜYÜK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUKARI",
-    "belde": "YALIHÜYÜK-İLÇE MERKEZİ "
-   }
+  "Sarayönü": [
+   "Bahçesaray Mahallesi",
+   "Başhüyük Mahallesi",
+   "Batı İstasyon Mahallesi",
+   "Boyalı Mahallesi",
+   "Büyükzengi Mahallesi",
+   "Çeşmelisebil Mahallesi",
+   "Değirmenli Mahallesi",
+   "Doğu İstasyon Mahallesi",
+   "Ertuğrul Mahallesi",
+   "Fatih Mahallesi",
+   "Gözlü Mahallesi",
+   "Hatip Mahallesi",
+   "İnli Mahallesi",
+   "Kadıoğlu Mahallesi",
+   "Karabıyık Mahallesi",
+   "Karatepe Mahallesi",
+   "Kayıören Mahallesi",
+   "Konar Mahallesi",
+   "Kurşunlu Mahallesi",
+   "Kuyulusebil Mahallesi",
+   "Ladik Mahallesi",
+   "Özkent Mahallesi",
+   "Saraç Mahallesi",
+   "Selimiye Mahallesi",
+   "Yenicekaya Mahallesi",
+   "Yukarı Mahallesi"
   ],
-  "HADİM": [
-   {
-    "mahalle": "ARMAĞANLAR",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AŞAĞI HADİM",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AŞAĞIEŞENLER",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AŞAĞIKIZILKAYA",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BADEMLİ",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BEYRELİ",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BOLAT",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇİFTEPINAR",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEDEMLİ",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DOLHANLAR",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DÜLGERLER",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "EĞİSTE",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FAKILAR",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GAZİLER",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GEREZ",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GEZLEVİ",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖYNÜKKIŞLA",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜLPINAR",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HOCALAR",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İĞDEÖREN",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KALINAĞIL",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAPLANLI",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÜPLÜCE",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ODUNCU",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARNIÇ",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SELAHATTİN",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TAŞPINAR",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "UMURLAR",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YAĞCI",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YELMEZ",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİKONAK",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUKARIEŞENLER",
-    "belde": "HADİM-İLÇE MERKEZİ "
-   }
+  "Selçuklu": [
+   "Akademi Mahallesi",
+   "Akıncılar Mahallesi",
+   "Akpınar Mahallesi",
+   "Akşemsettin Mahallesi",
+   "Ardıçlı Mahallesi",
+   "Aşağıpınarbaşı Mahallesi",
+   "Aşağıpınarbaşı Osb Mahallesi",
+   "Aydınlıkevler Mahallesi",
+   "Bağrıkurt Mahallesi",
+   "Başarakavak Mahallesi",
+   "Bedir Mahallesi",
+   "Beyhekim Mahallesi",
+   "Biçer Mahallesi",
+   "Bilecik Mahallesi",
+   "Binkonutlar Mahallesi",
+   "Bosna Hersek Mahallesi",
+   "Buhara Mahallesi",
+   "Büyükkayacıkosb Mahallesi",
+   "Büyükkayacık Mahallesi",
+   "Cumhuriyet Mahallesi",
+   "Çaldere Mahallesi",
+   "Çaltı Mahallesi",
+   "Çandır Mahallesi",
+   "Dağdere Mahallesi",
+   "Dokuz Mahallesi",
+   "Dumlupınar Mahallesi",
+   "Eğribayat Mahallesi",
+   "Erenköy Mahallesi",
+   "Esenler Mahallesi",
+   "Fatih Mahallesi",
+   "Ferhuniye Mahallesi",
+   "Feritpaşa Mahallesi",
+   "Güvenç Mahallesi",
+   "Hacıkaymak Mahallesi",
+   "Hanaybaşı Mahallesi",
+   "Hocacihan Mahallesi",
+   "Horozluhanosb Mahallesi",
+   "Horozluhan Mahallesi",
+   "Hüsamettin Çelebi Mahallesi",
+   "Işıklar Mahallesi",
+   "İhsaniye Mahallesi",
+   "Kaleköy Mahallesi",
+   "Karaömerler Mahallesi",
+   "Kervan Mahallesi",
+   "Kılınçarslan Mahallesi",
+   "Kınık Mahallesi",
+   "Kızılcakuyu Mahallesi",
+   "Kosova Mahallesi",
+   "Küçükmuhsine Mahallesi",
+   "Malazgirt Mahallesi",
+   "Mehmet Akif Mahallesi",
+   "Meydanköy Mahallesi",
+   "Musalla Bağları Mahallesi",
+   "Nişantaş Mahallesi",
+   "Parsana Mahallesi",
+   "Sakarya Mahallesi",
+   "Salahattin Mahallesi",
+   "Sancak Mahallesi",
+   "Sarayköy Mahallesi",
+   "Sarıcalar Mahallesi",
+   "Selahaddini Eyyubi Mahallesi",
+   "Selçuk Mahallesi",
+   "Sızma Mahallesi",
+   "Sille Ak Mahallesi",
+   "Sille Mahallesi",
+   "Sulutas Mahallesi",
+   "Şeker Mahallesi",
+   "Şeyh Şamil Mahallesi",
+   "Tatköy Mahallesi",
+   "Tepekent Mahallesi",
+   "Tömek Mahallesi",
+   "Ulumuhsine Mahallesi",
+   "Yazıbelen Mahallesi",
+   "Yazır Mahallesi",
+   "Yukarıpınarbaşı Mahallesi"
   ],
-  "TUZLUKÇU": [
-   {
-    "mahalle": "AŞAĞI",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇÖĞÜRLÜ",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DURSUNLU",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ERDOĞDU",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜRSU",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KONARI",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KORAŞI",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÖKLÜCE",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUNDULLU",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MEVLÜTLÜ",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ORTA",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PAZAR",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PAZARKAYA",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SUBATAN",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUKARI",
-    "belde": "TUZLUKÇU-İLÇE MERKEZİ "
-   }
+  "Seydişehir": [
+   "Akçalar Mahallesi",
+   "Aktaş Mahallesi",
+   "Alaylar Bir Mahallesi",
+   "Alaylar İki Mahallesi",
+   "Anabağlar Mahallesi",
+   "Aşağıkaraören Mahallesi",
+   "Bahçelievler Mahallesi",
+   "Başkaraören Mahallesi",
+   "Bostandere Mahallesi",
+   "Boyalı Mahallesi",
+   "Bükçe Mahallesi",
+   "Çatmakaya Mahallesi",
+   "Çat Mahallesi",
+   "Çavuş Mahallesi",
+   "Değirmenci Mahallesi",
+   "Dikilitaş Mahallesi",
+   "Gevrekli Mahallesi",
+   "Gökçehüyük Mahallesi",
+   "Gökhüyük Mahallesi",
+   "Gölyüzü Mahallesi",
+   "Hacıseyitali Mahallesi",
+   "Irmaklı Mahallesi",
+   "İncesu Mahallesi",
+   "Karabulak Mahallesi",
+   "Karacaören Mahallesi",
+   "Karakavak Mahallesi",
+   "Kavak Mahallesi",
+   "Kesecik Mahallesi",
+   "Ketenli Mahallesi",
+   "Kızılcalar Mahallesi",
+   "Kızılca Mahallesi",
+   "Kozlu Mahallesi",
+   "Kumluca Mahallesi",
+   "Kuran Mahallesi",
+   "Madenli Mahallesi",
+   "Mesudiye Mahallesi",
+   "Muradiye Mahallesi",
+   "Oğlakçı Mahallesi",
+   "Ortakaraören Mahallesi",
+   "Pınarbaşı Mahallesi",
+   "Saadetler Mahallesi",
+   "Saraycık Mahallesi",
+   "Seydişehir Osb Mahallesi",
+   "Seyitharun Mahallesi",
+   "Sofuhane Mahallesi",
+   "Stat Mahallesi",
+   "Susuz Mahallesi",
+   "Taraşcı Mahallesi",
+   "Taşağıl Mahallesi",
+   "Tepecik Mahallesi",
+   "Tol Mahallesi",
+   "Ufacık Mahallesi",
+   "Ulukapı Mahallesi",
+   "Yaylacık Mahallesi",
+   "Yenicami Mahallesi",
+   "Yenice Mahallesi"
   ],
-  "GÜNEYSINIR": [
-   {
-    "mahalle": "AVCITEPE",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "AYDOĞMUŞ",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BARDAS",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DURAYDA",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "EMİRHAN",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜNEYBAĞ",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÜRAĞAÇ",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HABİLLER",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAGÜNEY",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARASINIR",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYAAĞZI",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KIZILÖZ",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KURUKAVAK",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MEHMETALİ",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MEVLANA",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÖMEROĞLU",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÖRENBOYALI",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARIHACI",
-    "belde": "GÜNEYSINIR-İLÇE MERKEZİ "
-   }
+  "Taşkent": [
+   "Afşar Tepecik Mahallesi",
+   "Afşar Yukarı Mahallesi",
+   "Balcılar Orta Mahallesi",
+   "Balcılar Veliler Mahallesi",
+   "Balcılar Yukarı Mahallesi",
+   "Bektaş Mahallesi",
+   "Bolay Mahallesi",
+   "Çetmi Cömeşpınar Mahallesi",
+   "Çetmi Yeni Mahallesi",
+   "Hıra Mahallesi",
+   "Ilıcapınar Mahallesi",
+   "Kecimen Mahallesi",
+   "Kongul Mahallesi",
+   "Sazak Mahallesi",
+   "Şıhlar Mahallesi"
   ],
-  "HALKAPINAR": [
-   {
-    "mahalle": "BAHÇELİEVLER",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BÜYÜKDOĞAN",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇAKILLAR",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEDELİ",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DELİMAHMUTLU",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ESKİHİSAR",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İVRİZ",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARAYUSUFLU",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYASARAY",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÖRLÜ",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KÖSERE",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "NERNEK",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "OSMANKÖSELİ",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SEYDİFAKILI",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YASSIKAYA",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YEŞİLYURT",
-    "belde": "HALKAPINAR-İLÇE MERKEZİ "
-   }
+  "Tuzlukçu": [
+   "Aşağı Mahallesi",
+   "Çöğürlü Mahallesi",
+   "Erdoğdu Mahallesi",
+   "Gürsu Mahallesi",
+   "Konarı Mahallesi",
+   "Koraşı Mahallesi",
+   "Köklüce Mahallesi",
+   "Kundullu Mahallesi",
+   "Mevlütlü Mahallesi",
+   "Orta Mahallesi",
+   "Pazarkaya Mahallesi",
+   "Pazar Mahallesi",
+   "Subatan Mahallesi",
+   "Tursunlu Mahallesi",
+   "Yukarı Mahallesi"
   ],
-  "SARAYÖNÜ": [
-   {
-    "mahalle": "BAHÇESARAY",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BAŞHÜYÜK",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BATIİSTASYON",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BOYALI",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "BÜYÜKZENGİ",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÇEŞMELİSEBİL",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DEĞİRMENLİ",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DOĞUİSTASYON",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ERTUGRUL",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖZLÜ",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "HATİP",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "İNLİ",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KADIOĞLU",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARABIYIK",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KARATEPE",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KAYIÖREN",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KONAR",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KURŞUNLU",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KUYULUSEBİL",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "LADİK",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "ÖZKENT",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARAÇ",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SELİMİYE",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİCEKAYA",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YUKARI",
-    "belde": "SARAYÖNÜ-İLÇE MERKEZİ "
-   }
+  "Yalıhüyük": [
+   "Arasöğüt Mahallesi",
+   "Aşağı Mahallesi",
+   "Sarayköy Mahallesi",
+   "Yukarı Mahallesi"
   ],
-  "DEREBUCAK": [
-   {
-    "mahalle": "ÇAMLIK",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "DURAK",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GENCEK",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "GÖYNEM",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "KENANKUYU",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "MUSALLA",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "PINARBAŞI",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "SARAYÖNÜ",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TAŞLIPINAR",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "TEPEARASI",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "UĞURLU",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   },
-   {
-    "mahalle": "YENİ",
-    "belde": "DEREBUCAK-İLÇE MERKEZİ "
-   }
+  "Yunak": [
+   "Altınöz Mahallesi",
+   "Ayrıtepe Mahallesi",
+   "Beşışıklı Mahallesi",
+   "Böğrüdelik Mahallesi",
+   "Cebrail Mahallesi",
+   "Çayırbaşı Mahallesi",
+   "Eğrikuyu Mahallesi",
+   "Esentepe Mahallesi",
+   "Eşme Mahallesi",
+   "Fatih Mahallesi",
+   "Hacıfakılı Mahallesi",
+   "Hacıömeroğlu Mahallesi",
+   "Harunlar Mahallesi",
+   "Hatırlı Mahallesi",
+   "Hursunlu Mahallesi",
+   "İmamoğlu Mahallesi",
+   "Karataş Mahallesi",
+   "Karayayla Mahallesi",
+   "Kargalı Mahallesi",
+   "Kıllar Mahallesi",
+   "Koçyazı Mahallesi",
+   "Kurtuşağı Mahallesi",
+   "Kuyubaşı Mahallesi",
+   "Kuzören Mahallesi",
+   "Meşelik Mahallesi",
+   "Odabaşı Mahallesi",
+   "Ortakışla Mahallesi",
+   "Özyayla Mahallesi",
+   "Piribeyli Mahallesi",
+   "Saray Mahallesi",
+   "Selçuk Mahallesi",
+   "Sertler Mahallesi",
+   "Sevinç Mahallesi",
+   "Sıram Mahallesi",
+   "Sinanlı Mahallesi",
+   "Sülüklü Mahallesi",
+   "Turgut Mahallesi",
+   "Yavaşlı Mahallesi",
+   "Yeni Mahallesi",
+   "Yeşiloba Mahallesi",
+   "Yeşilyayla Mahallesi",
+   "Yığar Mahallesi"
   ]
  }
 }

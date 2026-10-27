@@ -126,12 +126,30 @@ describe('Grş 1 v2 giriş alanları (Bil List) ve listeler', () => {
     expect(d.il).toBe('Ankara'); expect(d.ilce).toBe('Ayaş'); expect(d.mahalle).toBe('ŞEYHMUHİTTİN'); expect(d.dosyaTuru).toBe('ceza'); expect(d.mahkemeNo).toBe(1)
     expect(d.suc).toBe('4. Trafik güvenliğiyle ilgili suçlar')
     expect((ilIlce.data as Record<string, string[]>)['Ankara']).toContain('Ayaş')
-    const mah = (ankara.ilceler as Record<string, unknown[]>)['AYAŞ'].map((m) => (typeof m === 'string' ? m : (m as { mahalle: string }).mahalle))
-    expect(mah).toContain('ŞEYHMUHİTTİN')
+    // Mahalle listesi güncel yerleşim verisinden ("Şeyhmuhittin Mahallesi"); Excel'deki büyük harfli değer serbest metin olarak korunur
+    const mah = (ankara.ilceler as Record<string, string[]>)['Ayaş']
+    expect(mah).toContain('Şeyhmuhittin Mahallesi')
   })
   it('grup meta: yol-elemanlari sayfa 3., arac-st02 henüz Tanım', () => {
     expect(GROUP_META.find((g) => g.group === 'yol-elemanlari')).toMatchObject({ template: 'st02', sheet: '3.', legacy: false })
     expect(GROUP_META.find((g) => g.group === 'yol-cevre')).toMatchObject({ template: 'v1', legacy: true })
     expect(GROUP_META.find((g) => g.group === 'arac-st02')).toMatchObject({ template: 'st02', perEntity: 'arac' })
+  })
+})
+
+describe('ST-02 çoklu seçimler (6. somut tespit, 8. tedbir, delil kodları)', () => {
+  it('liste + elle eklenen tespitler ve tedbirler birleşir; delil kodları rapora açıklamalı girer', async () => {
+    const { evaluateSt02 } = await import('../../src/engine/st02')
+    const { ALL_FACTORS, STATUS_PROFILE_BY_ID } = await import('../../src/content')
+    const def = ALL_FACTORS.find((f) => f.id === 'yol-elemanlari.gun-durumu')!
+    const ctx = { profiles: STATUS_PROFILE_BY_ID, settings: {} as never, contentVersion: '2.0.0' } as never
+    const entry = { factorId: def.id, entityIndex: null, st02: { derece: 'Bağ yok', somutTespitler: ['Olay anındaki gün durumu tespit edildi', 'Sokak lambası arızalı'], tedbirler: ['Güneş gözlüğü', 'Özel tertibat', 'Far ayarı'], delilKodlari: ['TUT-01', 'KMR-02', 'D-099 — ek kamera'] } } as never
+    const r = evaluateSt02(def, entry, ctx).st02!
+    expect(r.somutTespit).toBe('Olay anındaki gün durumu tespit edildi; Sokak lambası arızalı'); expect(r.somutKod).toBe('ST-GÜN')
+    expect(r.tedbir).toBe('Güneş gözlüğü; Özel tertibat; Far ayarı'); expect(r.tedbirKod).toBe('ST.TBR03, ST.TBR01')
+    expect(r.delilKodlari).toBe('TUT-01 (Olay tarihi ve saati · Olay tutanağı); KMR-02 (Yapay aydınlatma durumu · Kamera görüntüsü); D-099 — ek kamera')
+    // eski tek değerli kayıt: liste yoksa string tek öğe
+    const r2 = evaluateSt02(def, { factorId: def.id, entityIndex: null, st02: { derece: 'Bağ yok', somutTespit: 'ST-GÜN', tedbir: 'Aranmadı' } } as never, ctx).st02!
+    expect(r2.somutTespit).toBe('Olay anındaki gün durumu tespit edildi'); expect(r2.tedbir).toBe('Aranmadı'); expect(r2.tedbirKod).toBe('ST.TBR02'); expect(r2.delilKodlari).toBe('')
   })
 })

@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "extract": "python3 scripts/extract/extract_workbook.py \"EĞİTİM 001.xlsx\" scripts/extract/out/core && python3 scripts/extract/extract_workbook.py docs/excel-arsiv/EGITIM_001_v1.xlsx scripts/extract/out/core-v1 && python3 scripts/extract/extract_workbook.py \"2.2 Gunes_Etkenligi_Model.xlsx\" scripts/extract/out/gunes",
     "build:content": "python3 scripts/extract/build_content.py",
+    "build:yerlesim": "python3 scripts/extract/build_yerlesim.py",
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {

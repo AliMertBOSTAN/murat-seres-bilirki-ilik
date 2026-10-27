@@ -7,6 +7,7 @@ import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { StatusChip } from '@/ui/StatusChip'
 import { Badge, ComboInput, Drawer, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
+import { CokluSecim } from '@/ui/CokluSecim'
 import { cn } from '@/ui/cn'
 import { ProvenancePanel } from './ProvenancePanel'
 import { ModuleSuggestionStrip } from './ModuleSuggestionStrip'
@@ -136,8 +137,9 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
             </div>
             <div className="mt-2 grid grid-cols-[1fr_auto] items-end gap-2">
               <div>
-                <span className="etiket">Delil Kodu</span>
-                <Select options={delilList} value={tespit.delilKodu ?? ''} onChange={(v) => patch({ tespit: { ...tespit, delilKodu: v } })} className="!text-xs" />
+                {/* Delil kodu: birden çok kod seçilebilir / elle eklenir; Excel'in tek hücresi için ", " ile birleştirilir */}
+                <CokluSecim label="Delil Kodu" items={delilList.map((k) => ({ kod: '', metin: k.value, ek: k.label.startsWith(k.value + ' — ') ? k.label.slice(k.value.length + 3) : undefined }))} value={String(tespit.delilKodu ?? '').split(/\s*[,;]\s*/).map((x) => x.trim()).filter(Boolean)}
+                  onChange={(list) => patch({ tespit: { ...tespit, delilKodu: list.join(', ') } })} cols={1} placeholder="Elle delil kodu ekle…" manualTag="kod" unitLabel="delil kodu" />
               </div>
               <div>
                 <span className="etiket">Puan</span>

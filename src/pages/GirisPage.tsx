@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useCaseStore } from '@/store/caseStore'
 import { listItems, PARTY_LABELS, REPORT_META } from '@/content'
-import { ILLER, getIlceler, getMahalleler } from '@/data/reference'
+import { ILLER, IL_ILCE_VERSION, getIlceler, getMahalleler } from '@/data/reference'
 import { Field, Select, TextInput, ComboInput, PageHeader, Badge } from '@/ui/primitives'
 import type { DosyaTuru } from '@/model/case'
 import { listCases, deleteCase, loadCaseById } from '@/store/db'
-import { exportCaseJson, importCaseJson } from '@/lib/io'
+import { importCaseJson } from '@/lib/io'
 import { importFromExcel } from '@/lib/excelImport'
 import { useSettingsStore } from '@/store/settingsStore'
 
@@ -28,11 +28,10 @@ export function GirisPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="Giriş" title="Kapak ve Dosya Kimliği" subtitle="Excel'deki Giriş sayfasının karşılığı. İl → ilçe → mahalle bağımlı listeleri Tanım'daki COUNTIF/VLOOKUP motoru yerine indeksli referans veriden gelir." next={{ to: '/dosya/veri', label: 'Veri Girişi (Grş 1)' }}
+      <PageHeader sheet="Giriş" title="Kapak ve Dosya Kimliği" subtitle="Excel'deki Giriş sayfasının karşılığı. İl → ilçe → mahalle/köy bağımlı listeleri Tanım'daki COUNTIF/VLOOKUP motoru yerine güncel yerleşim listesinden (81 il, 973 ilçe, 74 bin mahalle/köy) gelir; nüfus ve taşıt tabloları Excel'den."
         actions={<>
           <button className="btn-primary" onClick={() => loadSample()} title="Excel v2 örnek verisini (Ankara / Ayaş / Şeyhmuhittin, 01.09.2025 17:45 …) tek tıkla yükle">★ Örnek dosyayı yükle</button>
           <button className="btn-outline" onClick={() => newCase()}>Yeni dosya</button>
-          <button className="btn-outline" onClick={() => exportCaseJson(c)}>.seres.json</button>
           <label className="btn-outline cursor-pointer">İçe aktar<input type="file" accept=".json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void importCaseJson(f).then((cc) => cc && loadCase(cc)) }} /></label>
           <label className="btn-outline cursor-pointer" title="EĞİTİM 001.xlsx (v1 ya da v2 düzeni otomatik tanınır) dosyasının Giriş, Grş 1 ve kart girişlerini okur (content/core/excel-map*.json)">Excel'den içe aktar<input type="file" accept=".xlsx,.xlsm" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void importFromExcel(f, settings.lastHash).then(({ caseData, report }) => { loadCase(caseData); setImportMsg(`${report.fields} alan, ${report.entries} kart girişi alındı.${report.warnings.length ? ' Uyarılar: ' + report.warnings.join(' ') : ''}`) }).catch((err) => setImportMsg(`Excel okunamadı: ${String(err)}`)) }} /></label>
         </>} />
@@ -58,9 +57,9 @@ export function GirisPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Dosya başlığı (uygulama içi)"><TextInput value={c.title} onChange={setTitle} /></Field>
             <Field label="Personel adı (bilirkişi)" source="Giriş!M7 ← 'Bil List'!C2:C4" hint="Grş 1!D19 bu alandan beslenir (=Giriş!M7): bilirkişi adı boşsa personel adı kullanılır."><ComboInput options={listItems('personel')} value={c.dosya.personel ?? ''} onChange={(v) => setField('dosya.personel', v)} /></Field>
-            <Field label="İl" source="Giriş!M8 ← Tanım!DS4:DS85 (veri: v1 arşivi)"><Select options={ILLER} value={c.dosya.il ?? ''} onChange={(v) => setField('dosya.il', v)} /></Field>
-            <Field label="İlçe (bağımlı)" source="Giriş!M9 ← Tanım!BX3:BX150"><Select options={getIlceler(c.dosya.il)} value={c.dosya.ilce ?? ''} onChange={(v) => setField('dosya.ilce', v)} disabled={!c.dosya.il} /></Field>
-            <Field label="Mahalle / köy (bağımlı)" source="Giriş!M10 ← Tanım!BZ3:BZ200" hint={mahalleler.length ? `${mahalleler.length} kayıt` : c.dosya.ilce ? 'Bu ilçe için mahalle verisi yok; elle yazın.' : undefined}><ComboInput options={mahalleler} value={c.dosya.mahalle ?? ''} onChange={(v) => setField('dosya.mahalle', v)} disabled={!c.dosya.ilce} /></Field>
+            <Field label="İl" source={`Giriş!M8 ← Tanım!DS4:DS85 (liste: güncel il/ilçe/mahalle verisi ${IL_ILCE_VERSION})`}><Select options={ILLER} value={c.dosya.il ?? ''} onChange={(v) => setField('dosya.il', v)} /></Field>
+            <Field label="İlçe (bağımlı)" source="Giriş!M9 ← Tanım!BX3:BX150 (liste: güncel 973 ilçe; nüfus eşlemesi il+ilçe)"><Select options={getIlceler(c.dosya.il)} value={c.dosya.ilce ?? ''} onChange={(v) => setField('dosya.ilce', v)} disabled={!c.dosya.il} /></Field>
+            <Field label="Mahalle / köy (bağımlı)" source="Giriş!M10 ← Tanım!BZ3:BZ200 (liste: güncel mahalle/köy/mezra verisi)" hint={mahalleler.length ? `${mahalleler.length} kayıt (mahalle, köy, mezra); listede yoksa elle yazılabilir` : c.dosya.ilce ? 'Bu ilçe için mahalle verisi yok; elle yazın.' : undefined}><ComboInput options={mahalleler} value={c.dosya.mahalle ?? ''} onChange={(v) => setField('dosya.mahalle', v)} disabled={!c.dosya.ilce} /></Field>
             <div className="grid grid-cols-[88px_1fr] gap-2">
               <Field label="Mahkeme no" source="Giriş!M11"><TextInput type="number" min={1} value={c.dosya.mahkemeNo ?? ''} onChange={(v) => setField('dosya.mahkemeNo', v === '' ? null : Number(v))} /></Field>
               <Field label="Mahkeme" source="Giriş!N11 ← Tanım!C41:C55"><Select options={listItems('mahkeme')} value={c.dosya.mahkemeAdi ?? ''} onChange={(v) => setField('dosya.mahkemeAdi', v)} /></Field>

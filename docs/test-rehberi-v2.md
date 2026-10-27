@@ -14,7 +14,8 @@ Giriş: `bilirkisi / seres123` (kullanıcı), `admin / seres` (yönetici).
 
 ## 1. Giriş · Kapak (Giriş sayfası)
 - [ ] **Örnek dosyayı yükle** → Ankara / Ayaş / ŞEYHMUHİTTİN, mahkeme no 1 AĞIR CEZA, suç "4. Trafik güvenliğiyle ilgili suçlar", dosya türü Ceza.
-- [ ] Mahalle listesi Ayaş için dolu ve ŞEYHMUHİTTİN içinde (v1'deki CEBECİ sorunu yok).
+- [ ] Mahalle listesi Ayaş için dolu (güncel yerleşim verisi, "Şeyhmuhittin Mahallesi" biçiminde; örnek dosyadaki büyük harfli ŞEYHMUHİTTİN serbest metin olarak kalır). İl listesi 81, ilçe listesi Ankara için 25 (Kahramankazan, Pursaklar dahil).
+- [ ] Yer İstatistik: Bolu / Merkez seçilince ilçe nüfusu Bolu'nun kendi satırından gelir (Adıyaman Merkez değil); eski dosyadaki "Kazan" ilçesi Kahramankazan nüfusunu (60.804) bulur.
 - [ ] Suçun konusu listesi hiyerarşik (▸ 1. Kişilere karşı suçlar … 5. Diğer).
 - [ ] Personel adını değiştirince Veri Girişi › Taraflar › Bilirkişi Ad Soyadı birlikte değişiyor (Excel `Grş 1!D19 = Giriş!M7`); bilirkişi adı elle farklı yazılınca personel değişse de korunuyor.
 - [ ] Üst şeritteki sayaç örnek dosyada **ETKEN 0 · İNCELENMELİ 0** (Excel örneğinde tüm ST-02 kartları "Bağ yok").

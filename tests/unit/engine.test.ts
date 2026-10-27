@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import ilIlce from '../../data/reference/il-ilce.json'
 import bursa from '../../data/reference/mahalle/bursa.json'
+import ilceNufus from '../../data/reference/ilce-nufus-2023.json'
+import ilIstatistik from '../../data/reference/il-istatistik-2023.json'
+import { resolveIlce } from '../../src/engine/yerlesim'
+import { computeIstatistik } from '../../src/engine/istatistik'
 import { PARTY_LABELS, ALL_FACTORS, STATUS_PROFILE_BY_ID, STATUS_PROFILES } from '../../src/content'
 import { evaluateFactor } from '../../src/engine/factor'
 import { decideStatus } from '../../src/engine/status'
@@ -9,18 +13,51 @@ import { trUpper } from '../../src/engine/excel-compat'
 import { normalizeCase } from '../../src/model/case'
 import type { FactorEntry } from '../../src/engine/types'
 
-describe('Bağımlı listeler (il → ilçe → mahalle)', () => {
-  it('Bursa → İnegöl → CEBECİ', () => {
+describe('Bağımlı listeler (il → ilçe → mahalle/köy; güncel yerleşim verisi)', () => {
+  it('Bursa → İnegöl → Cerrah Mahallesi', () => {
     const ilceler = (ilIlce.data as Record<string, string[]>)['Bursa']
     expect(ilceler).toContain('İnegöl')
-    const mah = (bursa.ilceler as Record<string, unknown[]>)[Object.keys(bursa.ilceler).find((k) => trUpper(k) === trUpper('İnegöl'))!]
-    const names = mah.map((m) => (typeof m === 'string' ? m : (m as { mahalle: string }).mahalle))
+    const names = (bursa.ilceler as Record<string, string[]>)[Object.keys(bursa.ilceler).find((k) => trUpper(k) === trUpper('İnegöl'))!]
     expect(names.length).toBeGreaterThan(100)
-    expect(names).toContain('CERRAH')
+    expect(names).toContain('Cerrah Mahallesi')
     // Excel örneğindeki "CEBECİ" İnegöl listesinde yok (Tanım!AF listesi boş kaydedilmiş; değer elle yazılmış) — tutarsızlık #31
-    expect(names).not.toContain('CEBECİ')
+    expect(names.some((n) => trUpper(n).startsWith('CEBECİ'))).toBe(false)
   })
-  it('81 il', () => { expect(Object.keys(ilIlce.data).length).toBe(81) })
+  it('81 il, 973 ilçe; adlar Türkçe büyük/küçük harfe göre düzeltilmiş', () => {
+    expect(Object.keys(ilIlce.data).length).toBe(81)
+    expect(Object.values(ilIlce.data as Record<string, string[]>).reduce((n, v) => n + v.length, 0)).toBe(973)
+    expect(Object.keys(ilIlce.data)).toEqual(expect.arrayContaining(['Adıyaman', 'Afyonkarahisar', 'Iğdır', 'İstanbul', 'Şırnak', 'Kırıkkale']))
+    expect((ilIlce.data as Record<string, string[]>)['Kırıkkale']).toContain('Bahşılı')
+    expect((ilIlce.data as Record<string, string[]>)['Samsun']).toContain('19 Mayıs')
+    expect(JSON.stringify(ilIlce.data)).not.toMatch(/i\u0307/)
+  })
+  it('her ilçenin Excel ilçe nüfusu tablosunda satırı var (il+ilçe eşlemesi)', () => {
+    const rows = new Set((ilceNufus.data as { il: string; ilce: string }[]).map((r) => `${trUpper(r.il.trim())}|${trUpper(r.ilce.trim())}`))
+    const missing = Object.entries(ilIlce.data as Record<string, string[]>).flatMap(([il, v]) => v.filter((ic) => !rows.has(`${trUpper(il)}|${trUpper(ic)}`)).map((ic) => `${il}/${ic}`))
+    expect(missing).toEqual([])
+  })
+  it('eski Excel ilçe adları güncel ada çözümlenir', () => {
+    const adana = (ilIlce.data as Record<string, string[]>)['Adana']
+    const ankara = (ilIlce.data as Record<string, string[]>)['Ankara']
+    expect(resolveIlce('Adıyaman', 'Gölbaşı / Adıyaman', (ilIlce.data as Record<string, string[]>)['Adıyaman'])).toBe('Gölbaşı')
+    expect(resolveIlce('Adıyaman', 'Adıyaman Merkez', (ilIlce.data as Record<string, string[]>)['Adıyaman'])).toBe('Merkez')
+    expect(resolveIlce('Ankara', '06 Gölbaşı', ankara)).toBe('Gölbaşı')
+    expect(resolveIlce('Ankara', 'Kazan', ankara)).toBe('Kahramankazan')
+    expect(resolveIlce('Ankara', 'AYAŞ ', ankara)).toBe('Ayaş')
+    expect(resolveIlce('İstanbul', 'Eyüp', (ilIlce.data as Record<string, string[]>)['İstanbul'])).toBe('Eyüpsultan')
+    expect(resolveIlce('Kırıkkale', 'Bahşili', (ilIlce.data as Record<string, string[]>)['Kırıkkale'])).toBe('Bahşılı')
+    expect(resolveIlce('Samsun', '19 Mayıs', (ilIlce.data as Record<string, string[]>)['Samsun'])).toBe('19 Mayıs')
+    expect(resolveIlce('Antalya', 'Antalya Merkez', (ilIlce.data as Record<string, string[]>)['Antalya'])).toBeUndefined() // 2012'de kaldırıldı
+    expect(resolveIlce('Adana', 'Seyhan', adana)).toBe('Seyhan')
+  })
+  it('ilçe nüfusu: "Merkez" ilin kendi satırından, eski ad biçimi çözümlenerek', () => {
+    const ref = { ilIstatistik: ilIstatistik.data as never, ilceNufus: ilceNufus.data as never, kgm: [], alRows: ilIstatistik.ilceKazaLookupAL as never }
+    const c = { sabit1: 1, sabit2: 1, sabit3: 1, sabit4: 1, riskKatsayisi: 1, siklikTablosu: [], siklikEslemesi: {} }
+    expect(computeIstatistik({ il: 'Bolu', ilce: 'Merkez' }, ref, c).ilceNufus).toBe((ilceNufus.data as { il: string; ilce: string; nufus2023: number }[]).find((r) => r.il === 'BOLU' && r.ilce === 'MERKEZ')!.nufus2023)
+    expect(computeIstatistik({ il: 'Bolu', ilce: 'Bolu Merkez' }, ref, c).ilceNufus).toBe(computeIstatistik({ il: 'Bolu', ilce: 'Merkez' }, ref, c).ilceNufus)
+    expect(computeIstatistik({ il: 'Ankara', ilce: 'Kazan' }, ref, c).ilceNufus).toBe(60804)
+    expect(computeIstatistik({ il: 'Bursa', ilce: 'İnegöl' }, ref, c).ilceNufus).toBe(299203)
+  })
 })
 
 describe('Taraf etiket setleri (Tanım!A64:D79)', () => {

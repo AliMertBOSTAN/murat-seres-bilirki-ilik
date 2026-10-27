@@ -270,6 +270,7 @@ function St02Blok({ k, kisa, showProv, vurgula }: { k: EvaluatedCard; kisa: bool
         <tr><td className="border-t border-black px-2 py-0.5 font-bold">Durum</td><td className="border-t border-black px-2 py-0.5">{r.durumDefined ? r.durum : '⚠ Kural tanımsız'}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">6. Somut tespit</td><td className="border-t border-black px-2 py-0.5">{[s.somutKod, s.somutTespit].filter(Boolean).join(' — ')}</td></tr>
         {!kisa && <>
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">7. İnceleme durumu</td><td className="border-t border-black px-2 py-0.5">{[s.incelemeKod, s.incelemeDurumu].filter(Boolean).join(' — ')}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">8. Tedbir alma durumu</td><td className="border-t border-black px-2 py-0.5">{[s.tedbirKod, s.tedbir].filter(Boolean).join(' — ')}</td></tr>
+          {s.delilKodlari && <Row l="Delil kodları" v={s.delilKodlari} />}
           {e?.muteala && <Row l="Mütalaa" v={<span className="whitespace-pre-wrap">{e.muteala}</span>} />}
           {vurgula && mutealaBos && <Row l="Mütalaa" v="— doldurulmadı —" cls={eksikSinif} />}
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">Sorumlu Tespiti</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Hâkim / Savcı Tespit</td><td className="border-t border-black px-2 py-0.5">{e?.hakimSavciTespit}</td></tr>

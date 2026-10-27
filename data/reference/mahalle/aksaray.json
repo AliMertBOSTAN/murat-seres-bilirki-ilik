@@ -1,509 +1,447 @@
 {
- "il": "AKSARAY",
+ "il": "Aksaray",
+ "version": "2025",
  "ilceler": {
-  "AĞAÇÖREN": [
-   "GÜMÜŞTEPE",
-   "KALE",
-   "YENİ",
-   "YENİŞABANLI",
-   "YURTSEVER",
-   "ZAFER"
+  "Ağaçören": [
+   "Abalı Köyü",
+   "Abdiuşağı Köyü",
+   "Ahırlı Köyü",
+   "Avşar Köyü",
+   "Camili Köyü",
+   "Çatalçeşme Köyü",
+   "Dadılar Köyü",
+   "Demircili Köyü",
+   "Göllü Köyü",
+   "Göynük Köyü",
+   "Gümüştepe Mahallesi",
+   "Güzelöz Köyü",
+   "Hacıahmetlidavutlu Köyü",
+   "Hacıahmetlitepeköy Köyü",
+   "Hacıismailli Köyü",
+   "Hüsrevköy Köyü",
+   "Kale Mahallesi",
+   "Kaşıçalıklar Köyü",
+   "Kederli Köyü",
+   "Kılıçlı Köyü",
+   "Kırımini Köyü",
+   "Kurtini Köyü",
+   "Kütüklü Köyü",
+   "Oymaağaç Köyü",
+   "Sarıağıl Köyü",
+   "Sarıhasanlı Köyü",
+   "Sofular Köyü",
+   "Yağmurhüyüğü Köyü",
+   "Yağmurhüyüğü Köyü, İydeli Yayla Evleri",
+   "Yağmurhüyüğü Köyü, Karapınar Yayla Evleri",
+   "Yenice Köyü",
+   "Yenişabanlı Mahallesi",
+   "Yeni Mahallesi",
+   "Yurtsever Mahallesi",
+   "Zafer Mahallesi"
   ],
-  "ESKİL": [
-   "AYDINLIK",
-   {
-    "mahalle": "CAMİKEBİR",
-    "belde": "EŞMEKAYA"
-   },
-   "CUMHURİYET",
-   "ÇULFA",
-   "FATİH",
-   "FEVZİ ÇAKMAK",
-   "HÜRRİYET",
-   "İSTİKLAL",
-   "KARŞIYAKA",
-   {
-    "mahalle": "KAYACIK",
-    "belde": "EŞMEKAYA"
-   },
-   "MERKEZ",
-   "MİMAR SİNAN",
-   "MURATLI",
-   "YAVUZ SULTAN SELİM",
-   {
-    "mahalle": "YENİ",
-    "belde": "EŞMEKAYA"
-   },
-   {
-    "mahalle": "YEŞİLYURT",
-    "belde": "EŞMEKAYA"
-   },
-   "YILDIRIM",
-   "ZAFER"
+  "Eskil": [
+   "Aydınlık Mahallesi",
+   "Başaran Köyü",
+   "Başaran Köyü, Butacı Yaylası Yayla Evleri",
+   "Bayramdüğün Köyü, Bayramdüğün Kümesi Mevkii",
+   "Büğet Köyü",
+   "Büğet Köyü, Çimyayla Yayla Evleri",
+   "Büğet Köyü, Hoca Yaylası Yayla Evleri",
+   "Büğet Köyü, Şavvel Yaylası Yayla Evleri",
+   "Celil Köyü, Celil Kümesi Mevkii",
+   "Cumhuriyet Mahallesi",
+   "Çukuryurt Köyü, Çukuryurt Kümesi Mevkii",
+   "Çulfa Mahallesi",
+   "Eşmekaya Beldesi, Camikebir Mahallesi",
+   "Eşmekaya Beldesi, Kayacık Mahallesi",
+   "Eşmekaya Beldesi, Yeni Mahallesi",
+   "Eşmekaya Beldesi, Yeşilyurt Mahallesi",
+   "Fatih Mahallesi",
+   "Fevzi Çakmak Mahallesi",
+   "Filikçi Köyü",
+   "Gümüşdüğün Köyü",
+   "Güneşli Köyü",
+   "Güneşli Köyü, Bezirci Yaylası Yayla Evleri",
+   "Güneşli Köyü, Çağlak Yaylası Yayla Evleri",
+   "Güneşli Köyü, Dere Yaylası Yayla Evleri",
+   "Güneşli Köyü, Gedik Yaylası Yayla Evleri",
+   "Güneşli Köyü, Gözerli Yaylası Yayla Evleri",
+   "Güneşli Köyü, Güllüdere Yaylası Yayla Evleri",
+   "Güneşli Köyü, Karaburun Yaylası Yayla Evleri",
+   "Güneşli Köyü, Yukarıbezirci Yaylası Yayla Evleri",
+   "Hürriyet Mahallesi",
+   "İstiklal Mahallesi",
+   "Karşıyaka Mahallesi",
+   "Katrancı Köyü, Katrancı Kümesi Mevkii",
+   "Kökez Köyü",
+   "Merkez Mahallesi",
+   "Mimar Sinan Mahallesi",
+   "Sağsak Köyü, Sağsak Kümesi Mevkii",
+   "Yavuz Sultan Selim Mahallesi",
+   "Yıldırım Mahallesi",
+   "Zafer Mahallesi"
   ],
-  "GÜLAĞAÇ": [
-   "ATATÜRK",
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "GÜLPINAR"
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "SARATLI"
-   },
-   {
-    "mahalle": "ESKİCAMİ",
-    "belde": "DEMİRCİ"
-   },
-   "FATİH",
-   {
-    "mahalle": "FATİH",
-    "belde": "GÜLPINAR"
-   },
-   "HÜRRİYET",
-   "İSTİKLAL",
-   {
-    "mahalle": "İSTİKLAL",
-    "belde": "SARATLI"
-   },
-   {
-    "mahalle": "KALEALTI",
-    "belde": "DEMİRCİ"
-   },
-   {
-    "mahalle": "KARŞIYAKA",
-    "belde": "SARATLI"
-   },
-   {
-    "mahalle": "KOYUNLU",
-    "belde": "GÜLPINAR"
-   },
-   {
-    "mahalle": "KURTULUŞ",
-    "belde": "DEMİRCİ"
-   },
-   "MEYDAN",
-   {
-    "mahalle": "MEYDAN",
-    "belde": "SARATLI"
-   },
-   {
-    "mahalle": "PINARBAŞI",
-    "belde": "GÜLPINAR"
-   },
-   {
-    "mahalle": "PINARBAŞI",
-    "belde": "SARATLI"
-   },
-   {
-    "mahalle": "TUZLA",
-    "belde": "GÜLPINAR"
-   },
-   "YENİ",
-   {
-    "mahalle": "YENİPAZAR",
-    "belde": "DEMİRCİ"
-   },
-   {
-    "mahalle": "ZAFER",
-    "belde": "SARATLI"
-   }
+  "Gülağaç": [
+   "Akmezar Köyü",
+   "Atatürk Mahallesi",
+   "Bekarlar Köyü, Cumhuriyet Mevkii",
+   "Bekarlar Köyü, Hürrem Mevkii",
+   "Bekarlar Köyü, Hürriyet Mevkii",
+   "Bekarlar Köyü, Kayabaşı Mevkii",
+   "Camiliören Köyü, Köyün Kendisi Mevkii",
+   "Çatalsu Köyü",
+   "Demirci Beldesi, Eskicami Mahallesi",
+   "Demirci Beldesi, Kalealtı Mahallesi",
+   "Demirci Beldesi, Kurtuluş Mahallesi",
+   "Demirci Beldesi, Yenipazar Mahallesi",
+   "Fatih Mahallesi",
+   "Gülpınar Beldesi, Cumhuriyet Mahallesi",
+   "Gülpınar Beldesi, Fatih Mahallesi",
+   "Gülpınar Beldesi, Koyunlu Mahallesi",
+   "Gülpınar Beldesi, Pınarbaşı Mahallesi",
+   "Gülpınar Beldesi, Tuzla Mahallesi",
+   "Hürriyet Mahallesi",
+   "İstiklal Mahallesi",
+   "Kızılkaya Köyü, Köyün Kendisi Mevkii",
+   "Meydan Mahallesi",
+   "Osmanlı Köyü",
+   "Pınarbaşı Köyü",
+   "Saratlı Beldesi, Cumhuriyet Mahallesi",
+   "Saratlı Beldesi, İstiklal Mahallesi",
+   "Saratlı Beldesi, Karşıyaka Mahallesi",
+   "Saratlı Beldesi, Meydan Mahallesi",
+   "Saratlı Beldesi, Zafer Mahallesi",
+   "Sofular Köyü, Fatih Mevkii",
+   "Sofular Köyü, Fevzi Çakmak Mevkii",
+   "Sofular Köyü, Yavuz Selim Mevkii",
+   "Süleymanhüyüğü Köyü",
+   "Yeni Mahallesi"
   ],
-  "GÜZELYURT": [
-   {
-    "mahalle": "AKPINAR",
-    "belde": "IHLARA"
-   },
-   "AKYAMAÇ",
-   "AŞAĞI",
-   {
-    "mahalle": "HARMANLIK",
-    "belde": "IHLARA"
-   },
-   {
-    "mahalle": "KARŞIYAKA",
-    "belde": "IHLARA"
-   },
-   {
-    "mahalle": "KAYAALTI",
-    "belde": "SELİME"
-   },
-   {
-    "mahalle": "KAYAARDI",
-    "belde": "IHLARA"
-   },
-   {
-    "mahalle": "KÖPRÜBAŞI",
-    "belde": "SELİME"
-   },
-   "YENİ",
-   {
-    "mahalle": "YENİ",
-    "belde": "SELİME"
-   },
-   "YUKARI"
+  "Güzelyurt": [
+   "Akyamaç Mahallesi",
+   "Alanyurt Köyü",
+   "Aşağı Mahallesi",
+   "Belisırma Köyü",
+   "Bozcayurt Köyü",
+   "Gaziemir Köyü",
+   "Ihlara Beldesi, Akpınar Mahallesi",
+   "Ihlara Beldesi, Harmanlık Mahallesi",
+   "Ihlara Beldesi, Karşıyaka Mahallesi",
+   "Ihlara Beldesi, Kayaardı Mahallesi",
+   "Ilısu Köyü, Meydan Mevkii",
+   "Ilısu Köyü, Yeni Mevkii",
+   "Selime Beldesi, Kayaaltı Mahallesi",
+   "Selime Beldesi, Köprübaşı Mahallesi",
+   "Selime Beldesi, Yeni Mahallesi",
+   "Sivrihisar Köyü",
+   "Uzunkaya Köyü",
+   "Yaprakhisar Köyü",
+   "Yeni Mahallesi",
+   "Yukarı Mahallesi"
   ],
-  "İL MERKEZİ": [
-   {
-    "mahalle": "BAHÇELİ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "BAHÇELİ (ARATOL)",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "BAHÇESARAY",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "BAYRAMBABA",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "BEDİRMUHTAR",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "BÜYÜK BÖLCEK",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "COĞLAKİ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "ÇERDİĞİN",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "ÇİFTLİK",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "DERE",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "EREĞLİKAPI",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "HACIHASANLI",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "HACILAR HARMANI",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "HAMİDİYE",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "HASAS",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "HÜRRİYET",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "İSTİKLAL",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "İSTİKLAL ARATOL",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "KALANLAR",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "KILIÇASLAN",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "KIRIMLI",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "KURTULUŞ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "KÜÇÜK BÖLCEK",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "LALELİ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "MEHMET AKİF ERSOY",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "MEYDAN",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "MİNARECİK",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "MUHSİN ÇELEBİ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "NAKKAŞ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "PAMUCAK",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "PAŞACIK",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "PINAR",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "SANAYİ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "SELÇUKLU",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "SOFULAR",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "SOMUNCU BABA",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "ŞAMLI",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "ŞEYHHAMİT",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "ŞİFAHANE",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "TACİN",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "TAŞPAZAR",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "YAVUZ SULTAN SELİM",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "YENİMAHALLE",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "YUNUS EMRE",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "ZAFER",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "ZİNCİRLİ",
-    "belde": "İL MERKEZİ"
-   }
+  "Merkez": [
+   "Acıpınar Köyü, Bahçelievler Mevkii",
+   "Acıpınar Köyü, Fatih Mevkii",
+   "Ağzıkarahan Köyü",
+   "Akçakent Köyü, Hürriyet Mevkii",
+   "Akçakent Köyü, Yenikent Mevkii",
+   "Akhisar Köyü",
+   "Akin Köyü",
+   "Alayhanı Köyü",
+   "Alayhanı Köyü, Alayhan Mezrası Mezrası",
+   "Altınkaya Köyü, Birlik Mevkii",
+   "Altınkaya Köyü, Kale Mevkii",
+   "Altınkaya Köyü, Şahinler Mevkii",
+   "Altınkaya Köyü, Yeni Mevkii",
+   "Aratol Bahçeli Mahallesi",
+   "Aratol İstiklal Mahallesi",
+   "Armutlu Köyü, Genç Osman Mevkii",
+   "Armutlu Köyü, Yavuz Selim Mevkii",
+   "Ataköy Köyü",
+   "Babakonağı Köyü",
+   "Bağlıkaya Beldesi, Boğaziçi Mahallesi",
+   "Bağlıkaya Beldesi, Çimeli Mahallesi",
+   "Bağlıkaya Beldesi, Kurtuluş Mahallesi",
+   "Bağlıkaya Beldesi, Yenimahalle Mahallesi",
+   "Bağlı Köyü",
+   "Bahçeli Mahallesi",
+   "Bahçesaray Mahallesi",
+   "Bayındır Köyü",
+   "Baymış Köyü",
+   "Bayrambaba Mahallesi",
+   "Bebek Köyü",
+   "Bedir Muhtar Mahallesi",
+   "Borucu Köyü",
+   "Bostanlık Köyü",
+   "Boyalı Köyü",
+   "Bozcatepe Köyü",
+   "Büyükgüve Köyü",
+   "Büyükgüve Köyü, Peçenek Yayla Evleri",
+   "Büyükpörnekler Köyü",
+   "Büyük Bölcek Mahallesi",
+   "Cankıllı Köyü",
+   "Ceran Köyü",
+   "Cerit Köyü",
+   "Coğlaki Mahallesi",
+   "Cumhuriyet Mahallesi",
+   "Çağlayan Köyü",
+   "Çavdarlılar Köyü",
+   "Çekiçler Köyü",
+   "Çeltek Köyü",
+   "Çerdiğin Mahallesi",
+   "Çiftlik Mahallesi",
+   "Çimeliyeni Köyü",
+   "Çolaknebi Köyü",
+   "Darıhüyük Köyü",
+   "Dere Mahallesi",
+   "Dikmen Köyü",
+   "Doğantarla Köyü, Kocatepe Mevkii",
+   "Doğantarla Köyü, Kurtuluş Mevkii",
+   "Doğantarla Köyü, Yeni Mevkii",
+   "Ekecikgödeler Köyü",
+   "Ekeciktol Köyü",
+   "Ekecikyeni Köyü",
+   "Elmacık Köyü",
+   "Ereğlikapı Mahallesi",
+   "Fatih Mahallesi",
+   "Fatmauşağı Köyü",
+   "Gençosman Köyü",
+   "Gökçe Köyü",
+   "Gökçe Köyü, Öz Mevkii Mezrası",
+   "Gökçe Köyü, Siyek Mevkii Mezrası",
+   "Gökçe Köyü, Viranşehir Ve Dölek Mevki Mezrası",
+   "Göksügüzel Köyü",
+   "Gözlükuyu Köyü",
+   "Gücünkaya Köyü",
+   "Gültepe Köyü",
+   "Hacıhasanlı Mahallesi",
+   "Hacılar Harmanı Mahallesi",
+   "Hamidiye Mahallesi",
+   "Hanobası Köyü",
+   "Hasas Mahallesi",
+   "Hatipoğlutolu Köyü",
+   "Helvadere Beldesi, Aydınlar Mahallesi",
+   "Helvadere Beldesi, Cumhuriyet Mahallesi",
+   "Helvadere Beldesi, Kirazlı Mahallesi",
+   "Helvadere Beldesi, Zafer Mahallesi",
+   "Hırkatol Köyü, 1.Küme Mevkii",
+   "Hırkatol Köyü, 2.Küme Mevkii",
+   "Hırkatol Köyü, 3.Küme Mevkii",
+   "Hürriyet Mahallesi",
+   "İncesu Köyü, Akseki Mevkii",
+   "İncesu Köyü, Camikebir Mevkii",
+   "İncesu Köyü, Karşıyaka Mevkii",
+   "İsmailağatolu Köyü",
+   "İstiklal Mahallesi",
+   "Kalanlar Mahallesi",
+   "Kalebalta Köyü",
+   "Karacaören Köyü",
+   "Karaçayır Köyü",
+   "Karakova Köyü",
+   "Karakuyu Köyü",
+   "Karaören Köyü, Atatürk Mevkii",
+   "Karataş Köyü",
+   "Karkın Köyü, Cumhuriyet Mevkii",
+   "Karkın Köyü, Vatan Mevkii",
+   "Kazıcık Köyü",
+   "Kılıçaslan Mahallesi",
+   "Kırımlı Mahallesi",
+   "Kırımlı Osb Mahallesi",
+   "Koçpınar Köyü",
+   "Koyak Köyü",
+   "Kurtuluş Mahallesi",
+   "Kutlu Köyü, Atatürk Mevkii",
+   "Kutlu Köyü, Fatih Mevkii",
+   "Küçükgüve Köyü",
+   "Küçükpörnekler Köyü",
+   "Küçük Bölcek Mahallesi",
+   "Laleli Mahallesi",
+   "Macarlı Köyü",
+   "Mehmet Akif Ersoy Mahallesi",
+   "Meydan Mahallesi",
+   "Minarecik Mahallesi",
+   "Muhsin Çelebi Mahallesi",
+   "Nakkaş Mahallesi",
+   "Nurgöz Köyü",
+   "Pamucak Mahallesi",
+   "Paşacık Mahallesi",
+   "Pınar Mahallesi",
+   "Sağlık Beldesi, Divanoğlu Mahallesi",
+   "Sağlık Beldesi, Fatih Mahallesi",
+   "Sağlık Beldesi, Yenimahalle Mahallesi",
+   "Salmanlı Köyü",
+   "Sanayi Mahallesi",
+   "Sapmaz Köyü",
+   "Sapmaz Köyü, Yeşilyur Yayla Evleri",
+   "Sarayhan Köyü, Beyazsaray Mevkii",
+   "Sarıağıl Köyü",
+   "Selçuklu Mahallesi",
+   "Seleciköse Köyü",
+   "Sevinçli Köyü, Fatih Mevkii",
+   "Sevinçli Köyü, Yeni Mevkii",
+   "Sofular Mahallesi",
+   "Somuncu Baba Mahallesi",
+   "Susadı Köyü",
+   "Şamlı Mahallesi",
+   "Şeyhhamit Mahallesi",
+   "Şeyhler Köyü",
+   "Şifahane Mahallesi",
+   "Tacin Mahallesi",
+   "Taptuk Emre Köyü",
+   "Taşpazar Mahallesi",
+   "Taşpınar Beldesi, Erenler Mahallesi",
+   "Taşpınar Beldesi, Erenler Osb Mahallesi",
+   "Taşpınar Beldesi, Yavuz Selim Mahallesi",
+   "Taşpınar Beldesi, Yeni Cami Mahallesi",
+   "Tatlıca Köyü",
+   "Tatlıca Köyü, Aşağı Mevkii",
+   "Tatlıca Köyü, Bagyolu Mevkii",
+   "Tatlıca Köyü, Bağ Yolu Yayla Evleri",
+   "Tatlıca Köyü, Camii Yayla Evleri",
+   "Tatlıca Köyü, Cami Mevkii",
+   "Tatlıca Köyü, Citkiryolu Mevkii",
+   "Tatlıca Köyü, Çitçir Yolu Yayla Evleri",
+   "Tatlıca Köyü, Sanayi Caddesi Yayla Evleri",
+   "Tatlıca Köyü, Sanayi Mevkii",
+   "Topakkaya Beldesi, Fatih Mahallesi",
+   "Topakkaya Beldesi, Gülhane Mahallesi",
+   "Topakkaya Beldesi, Medeni Mahallesi",
+   "Topakkaya Beldesi, Yeşilçam Mahallesi",
+   "Ulukışlatolu Köyü",
+   "Ulukışla Köyü, Fatih Mevkii",
+   "Ulukışla Köyü, Yavuz Mevkii",
+   "Yağan Köyü",
+   "Yalman Köyü",
+   "Yalnızceviz Köyü",
+   "Yanyurt Köyü",
+   "Yapılcan Köyü",
+   "Yavuz Sultan Selim Mahallesi",
+   "Yenikent Beldesi, Gazi Mahallesi",
+   "Yenikent Beldesi, İstiklal Mahallesi",
+   "Yenikent Beldesi, Zafer Mahallesi",
+   "Yenimahalle Mahallesi",
+   "Yenipınar Köyü",
+   "Yenipınar Köyü, 1.Küme Mevkii",
+   "Yenipınar Köyü, 2.Küme Mevkii",
+   "Yenipınar Köyü, 3.Küme Mevkii",
+   "Yenipınar Köyü, 4.Küme Mevkii",
+   "Yenipınar Köyü, 5.Küme Mevkii",
+   "Yenipınar Köyü, 6.Küme Mevkii",
+   "Yeşilova Beldesi, Alasakallı Mahallesi",
+   "Yeşilova Beldesi, Köseli Mahallesi",
+   "Yeşilova Beldesi, Parabaşlı Mahallesi",
+   "Yeşiltepe Beldesi, Çalışkan Mahallesi",
+   "Yeşiltepe Beldesi, Fatih Mahallesi",
+   "Yeşiltepe Beldesi, Hürriyet Mahallesi",
+   "Yeşiltepe Beldesi, Zafer Mahallesi",
+   "Yunus Emre Mahallesi",
+   "Yuva Köyü, Bahçelievler Mevkii",
+   "Yuva Köyü, Cumhuriyet Mevkii",
+   "Zafer Mahallesi",
+   "Zincirli Mahallesi"
   ],
-  "MERKEZ": [
-   {
-    "mahalle": "ALASAKALLI",
-    "belde": "YEŞİLOVA"
-   },
-   {
-    "mahalle": "AYDINLAR",
-    "belde": "HELVADERE"
-   },
-   {
-    "mahalle": "BOĞAZİÇİ",
-    "belde": "BAĞLIKAYA"
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "HELVADERE"
-   },
-   {
-    "mahalle": "ÇALIŞKAN",
-    "belde": "YEŞİLTEPE"
-   },
-   {
-    "mahalle": "ÇİMENLİ",
-    "belde": "BAĞLIKAYA"
-   },
-   {
-    "mahalle": "DİVANOĞLU",
-    "belde": "SAĞLIK"
-   },
-   {
-    "mahalle": "ERENLER",
-    "belde": "TAŞPINAR"
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "SAĞLIK"
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "TOPAKKAYA"
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "YEŞİLTEPE"
-   },
-   {
-    "mahalle": "GAZİ",
-    "belde": "YENİKENT"
-   },
-   {
-    "mahalle": "GÜLHANE",
-    "belde": "TOPAKKAYA"
-   },
-   {
-    "mahalle": "HÜRRİYET",
-    "belde": "YEŞİLTEPE"
-   },
-   {
-    "mahalle": "İSTİKLAL",
-    "belde": "YENİKENT"
-   },
-   {
-    "mahalle": "KİRAZLI",
-    "belde": "HELVADERE"
-   },
-   {
-    "mahalle": "KÖSELİ",
-    "belde": "YEŞİLOVA"
-   },
-   {
-    "mahalle": "KURTULUŞ",
-    "belde": "BAĞLIKAYA"
-   },
-   {
-    "mahalle": "MEDENİ",
-    "belde": "TOPAKKAYA"
-   },
-   {
-    "mahalle": "PARABAŞLI",
-    "belde": "YEŞİLOVA"
-   },
-   {
-    "mahalle": "YAVUZ SELİM",
-    "belde": "TAŞPINAR"
-   },
-   {
-    "mahalle": "YENİCAMİ",
-    "belde": "TAŞPINAR"
-   },
-   {
-    "mahalle": "YENİMAHALLE",
-    "belde": "BAĞLIKAYA"
-   },
-   {
-    "mahalle": "YENİMAHALLE",
-    "belde": "SAĞLIK"
-   },
-   {
-    "mahalle": "YEŞİLÇAM",
-    "belde": "TOPAKKAYA"
-   },
-   {
-    "mahalle": "ZAFER",
-    "belde": "HELVADERE"
-   },
-   {
-    "mahalle": "ZAFER",
-    "belde": "YENİKENT"
-   },
-   {
-    "mahalle": "ZAFER",
-    "belde": "YEŞİLTEPE"
-   }
+  "Ortaköy": [
+   "Akpınar Köyü",
+   "Akpınar Köyü, 1. Küme Mevkii",
+   "Akpınar Köyü, 2.Küme Mevkii",
+   "Akpınar Köyü, 3.Küme Mevkii",
+   "Akpınar Köyü, 4.Küme Mevkii",
+   "Balcı Mahallesi",
+   "Bozkır Köyü, Cumhuriyet Mevkii",
+   "Bozkır Köyü, Zafer Mevkii",
+   "Camuzluk Köyü",
+   "Camuzluk Köyü, Camızlık Yayla Yayla Evleri",
+   "Ceceli Köyü",
+   "Cumali Köyü",
+   "Çankaya Mahallesi",
+   "Çatin Köyü",
+   "Çatin Köyü, Aşağı Küme Mevkii",
+   "Çatin Köyü, Bağ Kümesi Mevkii",
+   "Çatin Köyü, Caber Kümesi Mevkii",
+   "Çatin Köyü, Çetinkaya Kümesi Mevkii",
+   "Çatin Köyü, Karşı Küme Mevkii",
+   "Çatin Köyü, Koceli Kümesi Mevkii",
+   "Çatin Köyü, Musalla Kümesi Mevkii",
+   "Çatin Köyü, Orta Küme Mevkii",
+   "Çatin Köyü, Şener Kümesi Mevkii",
+   "Çiftevi Köyü, Şehit Ersoy Mevkii",
+   "Çiftevi Köyü, Şehit Mehmet Ali Mevkii",
+   "Çiftevi Köyü, Zafer Mevkii",
+   "Devedamı Köyü, Şht.Yzb.Bahtiyar Er Mevkii",
+   "Devedamı Köyü, Yiğitler Mevkii",
+   "Durhasanlı Köyü",
+   "Esentepe Mahallesi",
+   "Fatih Mahallesi",
+   "Gökkaya Köyü",
+   "Gökler Köyü",
+   "Gökler Köyü, Gökler Mevkii",
+   "Hacıibrahimuşağı Köyü",
+   "Hacımahmutuşağı Köyü",
+   "Hacımahmutuşağı Köyü, Çokyatan Mevkii",
+   "Harmandalı Köyü, Hürriyet Mevkii",
+   "Harmandalı Köyü, Karşıyaka Mevkii",
+   "Harmandalı Köyü, Yeşilyurt Mevkii",
+   "Hıdırlı Köyü",
+   "Hocabeyli Köyü",
+   "İstiklal Mahallesi",
+   "Karapınar Köyü",
+   "Karapınar Köyü, İ.Karapınar Mevkii",
+   "Karşı Mahallesi",
+   "Kızılay Mahallesi",
+   "Kümbet Köyü",
+   "Maltepe Mahallesi",
+   "Mehmet Akif Ersoy Mahallesi",
+   "Namlıkışla Köyü",
+   "Oğuzlar Köyü, Oğuzlar 2 Mevkii",
+   "Oğuzlar Köyü, Oğuzlar1 Mevkii",
+   "Ozancık Köyü, Aşağı Mevkii",
+   "Ozancık Köyü, Karşı Mevkii",
+   "Ozancık Köyü, Yukarı Mevkii",
+   "Pınarbaşı Köyü",
+   "Pirli Köyü",
+   "Plevne Mahallesi",
+   "Reşadiye Köyü",
+   "Salarıalaca Köyü",
+   "Salarıgödeler Köyü",
+   "Sarıkaraman Köyü, Ekincioğlu Mevkii",
+   "Sarıkaraman Köyü, Karamanoğlu Mevkii",
+   "Sarıkaraman Köyü, Yeşilyurt Mevkii",
+   "Sarıkaraman Köyü, Yunus Emre Mevkii",
+   "Satansarı Köyü",
+   "Seksenuşağı Köyü",
+   "Seksenuşağı Köyü, Küme 1 Mevkii",
+   "Seksenuşağı Köyü, 2.Küme Mevkii",
+   "Yeni Mahallesi",
+   "Yıldırımlar Köyü",
+   "Zafer Mahallesi"
   ],
-  "ORTAKÖY": [
-   "BALCI",
-   "ÇANKAYA",
-   "ESENTEPE",
-   "FATİH",
-   "İSTİKLAL",
-   "KARŞI",
-   "KIZILAY",
-   "M.AKİF ERSOY",
-   "MALTEPE",
-   "PLEVNE",
-   "YENİ",
-   "ZAFER"
+  "Sarıyahşi": [
+   "Bekdik Köyü",
+   "Boğazköy Köyü, Boğaziçi Mevkii",
+   "Boğazköy Köyü, Kurtuluş Mevkii",
+   "Boğazköy Köyü, Yeni Mevkii",
+   "Demirciobası Köyü",
+   "Fatih Mahallesi",
+   "Karşıyaka Mahallesi",
+   "Kızılırmak Mahallesi",
+   "Kurtuluş Mahallesi",
+   "Özal Mahallesi",
+   "Sipahiler Köyü",
+   "Şafaktepe Mahallesi",
+   "Yaylak Köyü, Yaylak Mevkii",
+   "Yenidoğan Mahallesi",
+   "Yenitorunobası Köyü",
+   "15 Temmuz Mahallesi"
   ],
-  "SARIYAHŞİ": [
-   "15 TEMMUZ",
-   "FATİH",
-   "KARŞIYAKA",
-   "KIZILIRMAK",
-   "KURTULUŞ",
-   "ÖZAL",
-   "ŞAFAKTEPE",
-   "YENİDOĞAN"
-  ],
-  "SULTANHANI": [
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "İLÇE BELEDİYESİ"
-   },
-   {
-    "mahalle": "GAZİ",
-    "belde": "İLÇE BELEDİYESİ"
-   },
-   {
-    "mahalle": "İSTİKAMET",
-    "belde": "İLÇE BELEDİYESİ"
-   },
-   {
-    "mahalle": "KOYUNCU",
-    "belde": "İLÇE BELEDİYESİ"
-   },
-   {
-    "mahalle": "SELÇUK",
-    "belde": "İLÇE BELEDİYESİ"
-   },
-   {
-    "mahalle": "TÜRKİSTAN",
-    "belde": "İLÇE BELEDİYESİ"
-   },
-   {
-    "mahalle": "ZAFER",
-    "belde": "İLÇE BELEDİYESİ"
-   }
+  "Sultanhanı": [
+   "Cumhuriyet Mahallesi",
+   "Gazi Mahallesi",
+   "İstikamet Mahallesi",
+   "Koyuncu Mahallesi",
+   "Selçuk Mahallesi",
+   "Türkistan Mahallesi",
+   "Yeşiltömek Köyü",
+   "Zafer Mahallesi"
   ]
  }
 }

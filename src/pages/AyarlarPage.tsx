@@ -534,10 +534,10 @@ function Katsayilar({ settings, update }: P) {
 function Referans() {
   const [info, setInfo] = useState<string | null>(null)
   const sets = [
-    { id: 'il-ilce', title: 'İl → ilçe', file: 'data/reference/il-ilce.json', version: '2024', source: 'v1 Tanım!AG3:AI997 (v2 CD:CE kaymış — tutarsızlık #32)', rows: '995 satır' },
-    { id: 'mahalle', title: 'İl > ilçe > mahalle', file: 'data/reference/mahalle/*.json', version: '2024', source: 'v1 Tanım!CU3:CZ33525 (v2 EO:ET bozuk)', rows: '33.523 satır (il başına parça, gerektiğinde yüklenir)' },
+    { id: 'il-ilce', title: 'İl → ilçe', file: 'data/reference/il-ilce.json', version: '2025', source: 'data/source/turkiye-il-ilce-mahalle-koy.json (güncel yerleşim listesi; Excel Tanım!AG:AI listesi il-ilce-excel-v1.json olarak arşivde — tutarsızlık #42)', rows: '81 il, 973 ilçe' },
+    { id: 'mahalle', title: 'İl > ilçe > mahalle / köy', file: 'data/reference/mahalle/*.json', version: '2025', source: 'data/source/turkiye-il-ilce-mahalle-koy.json (Excel Tanım!CU:CZ tablosu artık kullanılmıyor)', rows: '74.389 mahalle/köy/mezra (il başına parça, gerektiğinde yüklenir)' },
     { id: 'il-istatistik', title: 'İl istatistikleri (nüfus, taşıt, kaza)', file: 'data/reference/il-istatistik-2023.json', version: '2023/2024', source: 'v1 Tanım!G2:AA85, BY3:CN85 (v2 BA:BU, DS:EH)', rows: '82 satır' },
-    { id: 'ilce-nufus', title: 'İlçe nüfusu', file: 'data/reference/ilce-nufus-2023.json', version: '2023', source: 'v1 Tanım!DD2:DI975 (v2 EX:FC, Kalecik eksik)', rows: '973 satır' },
+    { id: 'ilce-nufus', title: 'İlçe nüfusu', file: 'data/reference/ilce-nufus-2023.json', version: '2023', source: 'v1 Tanım!DD2:DI975 (v2 EX:FC, Kalecik eksik); 973 ilçenin tamamı güncel ilçe listesiyle eşleşir', rows: '973 satır' },
     { id: 'kgm', title: 'KGM trafik sayımı', file: 'data/reference/kgm-trafik-sayim.json', version: 'KGM (yıl belirtilmemiş)', source: 'v1 Tanım!AT3:BX4099 (v2 CN:DR, 625-03.0 eksik)', rows: '4.097 kesim' },
     { id: 'ilce-koordinat', title: 'İlçe merkez koordinatları (güneş modülü)', file: 'data/reference/ilce-koordinat.json', version: '—', source: 'yok (açık soru #17)', rows: 'boş yuva' },
   ]

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { GROUP_TITLES, GROUP_META_BY_ID, GROUP_META } from '@/content'
 import { groupBase } from '@/engine/routes'
@@ -7,7 +7,6 @@ import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { FactorCard } from '@/components/FactorCard'
 import { PageHeader, Badge, Toggle, Empty } from '@/ui/primitives'
-import { StatusChip } from '@/ui/StatusChip'
 import { ENTITY_KIND_BY_FACTOR, ENTITY_KINDS, type EntityKind } from '@/model/case'
 
 /** "2.3. HAVA DURUMU" → "Hava Durumu" */
@@ -50,9 +49,24 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
   const [compare, setCompare] = useState(false)
   const [filter, setFilter] = useState<'hepsi' | 'ETKEN' | 'İNCELENMELİ' | 'bos'>('hepsi')
   const [compact, setCompact] = useState(false)
+  // Üst şeritten seçilen kart: yalnız o kart görünür, diğerleri gizlenir (DOM'da kalır; veri akışı değişmez)
+  const [selected, setSelected] = useState<string | null>(null)
+  useEffect(() => { setSelected(null) }, [group, idx])
 
   const cards = defs.map((def) => all.get(keyOf(def.id, def.perEntity ? idx : null))).filter((x): x is NonNullable<typeof x> => !!x)
-  const shown = cards.filter((k) => filter === 'hepsi' ? true : filter === 'bos' ? !k.result.incelemeDurumu : k.result.durum === filter)
+  const passes = (k: (typeof cards)[number]) => filter === 'hepsi' ? true : filter === 'bos' ? !k.result.incelemeDurumu : k.result.durum === filter
+  const isVisible = (k: (typeof cards)[number]) => selected ? k.def.id === selected : passes(k)
+  const shown = cards.filter(isVisible)
+  const selIdx = selected ? cards.findIndex((k) => k.def.id === selected) : -1
+  const select = (id: string | null) => { setSelected(id); if (id) window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  /** Şerit rengi: doldurulmuş (derece seçilmiş) kart → durumuna göre yeşil / kırmızı / mavi; boş → açık */
+  const chipTone = (k: (typeof cards)[number]) => {
+    if (!k.result.incelemeDurumu) return 'border-krem-200 bg-white text-lacivert hover:border-camgobegi'
+    if (k.result.durum === 'ETKEN') return 'border-[#c40000] bg-d-etken text-white'
+    if (k.result.durum === 'İNCELENMELİ') return 'border-[#0088c0] bg-d-incelenmeli text-white'
+    if (k.result.durum === 'ETKEN DEĞİL') return 'border-[#6fae2e] bg-d-degil text-lacivert'
+    return 'border-krem-200 bg-krem text-lacivert'
+  }
   const stats = { etken: cards.filter((k) => k.result.durum === 'ETKEN').length, inc: cards.filter((k) => k.result.durum === 'İNCELENMELİ').length, bos: cards.filter((k) => !k.result.incelemeDurumu).length }
   const ek = ENTITY_KINDS.find((e) => e.kind === kind)
 
@@ -76,16 +90,34 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
         </div>
       )}
 
-      <div className="mb-4 flex flex-wrap gap-1.5">
-        {cards.map((k) => <a key={k.def.id} href={`#kart-${k.def.id}-${k.entityIndex ?? 0}`} title={`${k.def.title} — ${k.result.durum || 'durum seçilmedi'}`} className="inline-flex items-center gap-1.5 rounded-full border border-krem-200 bg-white py-0.5 pl-1 pr-2.5 text-[11px] text-lacivert hover:border-camgobegi"><StatusChip value={k.def.displayCode?.replace(/\.$/, '') || '•'} size="sm" className={k.result.durum ? '' : '!bg-krem-200 !text-gri'} defined={k.result.durumDefined} /><span className="max-w-[12rem] truncate">{kisaBaslik(k.def.title)}</span></a>)}
+      <div className="mb-4 flex flex-wrap items-center gap-1.5">
+        <button type="button" aria-pressed={!selected} onClick={() => select(null)} className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${selected ? 'border-krem-200 bg-white text-lacivert hover:border-camgobegi' : 'border-lacivert bg-lacivert text-white'}`}>Tümü {cards.length}</button>
+        {cards.map((k) => (
+          <button key={k.def.id} type="button" aria-pressed={selected === k.def.id} onClick={() => select(selected === k.def.id ? null : k.def.id)}
+            title={`${k.def.title} — ${k.result.durum || 'durum seçilmedi'}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border py-0.5 pl-2 pr-2.5 text-[11px] font-medium transition-colors ${chipTone(k)} ${selected === k.def.id ? 'ring-2 ring-lacivert ring-offset-1' : ''}`}>
+            <span className="font-mono text-[10px] opacity-80">{k.def.displayCode?.replace(/\.$/, '') || '•'}</span><span className="max-w-[12rem] truncate">{kisaBaslik(k.def.title)}</span>
+          </button>
+        ))}
       </div>
+      {selected && (
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-gri">
+          <button className="btn-outline !py-1 text-xs" disabled={selIdx <= 0} onClick={() => select(cards[selIdx - 1]?.def.id ?? null)}>← Önceki</button>
+          <span>{selIdx + 1} / {cards.length} · yalnız seçili kart gösteriliyor</span>
+          <button className="btn-outline !py-1 text-xs" disabled={selIdx < 0 || selIdx >= cards.length - 1} onClick={() => select(cards[selIdx + 1]?.def.id ?? null)}>Sonraki →</button>
+          <button className="btn-ghost !py-1 text-xs" onClick={() => select(null)}>Tümünü göster</button>
+        </div>
+      )}
 
       {shown.length === 0 && <Empty>{defs.length === 0 && meta?.legacy ? 'Bu grup v1 şablonudur ve gizli. Ayarlar › Genel › "v1 şablonu kartlarını göster" ile açılır.' : 'Bu filtrede kart yok.'}</Empty>}
       <div className={compare && kind === 'araclar' ? 'grid gap-4 xl:grid-cols-2' : 'space-y-4'}>
-        {shown.map((k) => (
-          compare && kind === 'araclar'
-            ? [0, 1].map((i) => { const x = all.get(keyOf(k.def.id, i)); return x ? <FactorCard key={`${k.def.id}-${i}`} def={x.def} entityIndex={i} entry={x.entry} result={x.result} compact /> : <div key={`${k.def.id}-${i}`} className="kart p-4 text-sm text-gri">Araç {i + 1} yok</div> })
-            : <FactorCard key={k.def.id} def={k.def} entityIndex={k.entityIndex} entry={k.entry} result={k.result} compact={compact} />
+        {cards.map((k) => (
+          // Seçili/filtre dışı kartlar yalnız gizlenir (DOM'da kalır): girilen veriler ve hesap akışı değişmez
+          <div key={k.def.id} className={isVisible(k) ? (compare && kind === 'araclar' ? 'contents' : '') : 'hidden'}>
+            {compare && kind === 'araclar'
+              ? [0, 1].map((i) => { const x = all.get(keyOf(k.def.id, i)); return x ? <FactorCard key={`${k.def.id}-${i}`} def={x.def} entityIndex={i} entry={x.entry} result={x.result} compact /> : <div key={`${k.def.id}-${i}`} className="kart p-4 text-sm text-gri">Araç {i + 1} yok</div> })
+              : <FactorCard def={k.def} entityIndex={k.entityIndex} entry={k.entry} result={k.result} compact={compact} />}
+          </div>
         ))}
       </div>
       {group === 'arac' && <p className="mt-4 text-xs text-gri"><Badge tone="altin">Not</Badge> Excel'de Araç 2 sütunu kırık referanslar içeriyordu (il verisi çekiyordu). Burada her araç aynı şablondan doğru verilerle üretilir (tutarsızlık #1).</p>}

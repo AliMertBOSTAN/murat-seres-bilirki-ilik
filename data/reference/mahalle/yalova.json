@@ -1,313 +1,127 @@
 {
- "il": "YALOVA",
+ "il": "Yalova",
+ "version": "2025",
  "ilceler": {
-  "ARMUTLU": [
-   "50. YIL",
-   "BAYIR",
-   "KARŞIYAKA",
-   "50. YIL",
-   "BAYIR",
-   "KARŞIYAKA"
+  "Altınova": [
+   "Ahmediye Köyü",
+   "Aktoprak Köyü",
+   "Cumhuriyet Mahallesi",
+   "Çavuşçiftliği Köyü, Devletyolu Altı Mevkii",
+   "Çavuşçiftliği Köyü, Devletyolu Üstü Mevkii",
+   "Çavuş Köyü",
+   "Fevziye Köyü",
+   "Geyikdere Köyü",
+   "Havuzdere Köyü",
+   "Hersek Mahallesi",
+   "Hürriyet Mahallesi",
+   "Karadere Köyü",
+   "Kaytazdere Beldesi, Merkez Mahallesi",
+   "Örencik Köyü",
+   "Sermayecik Köyü",
+   "Soğuksu Köyü",
+   "Subaşı Beldesi, Altınkent Mahallesi",
+   "Subaşı Beldesi, Denizgören Mahallesi",
+   "Subaşı Beldesi, Merkez Mahallesi",
+   "Tavşanlı Beldesi, Fatih Mahallesi",
+   "Tavşanlı Beldesi, Şehitlik Mahallesi",
+   "Tokmak Köyü, Köy Altı Mevkii",
+   "Tokmak Köyü, Köy İçi Mevkii"
   ],
-  "ÇİFTLİKKÖY": [
-   "500 EVLER",
-   "ÇİFTLİK",
-   "MEHMET AKİF ERSOY",
-   {
-    "mahalle": "MERKEZ",
-    "belde": "TAŞKÖPRÜ"
-   },
-   "SAHİL",
-   "SİTELER",
-   "SULTANİYE",
-   {
-    "mahalle": "YENİ",
-    "belde": "TAŞKÖPRÜ"
-   },
-   "500 EVLER",
-   "ÇİFTLİK",
-   "MEHMET AKİF ERSOY",
-   {
-    "mahalle": "MERKEZ",
-    "belde": "TAŞKÖPRÜ"
-   },
-   "SAHİL",
-   "SİTELER",
-   "SULTANİYE",
-   {
-    "mahalle": "YENİ",
-    "belde": "TAŞKÖPRÜ"
-   }
+  "Armutlu": [
+   "Bayır Mahallesi",
+   "Fıstıklı Köyü, Köy Merkezi Mevkii",
+   "Fıstıklı Köyü, Yalı Mevkii",
+   "Hayriye Köyü, Hayriye Merkez Mevkii",
+   "Kapaklı Köyü, Köy Merkezi Mevkii",
+   "Karşıyaka Mahallesi",
+   "Mecidiye Köyü, İhsaniye Mezrası",
+   "Mecidiye Köyü, Köy Merkezi Mevkii",
+   "Mecidiye Köyü, Sultaniye Mezrası",
+   "Selimiye Köyü, Köy Merkezi Mevkii",
+   "50. Yıl Mahallesi"
   ],
-  "İL MERKEZİ": [
-   {
-    "mahalle": "ADNAN MENDERES MAHALLESİ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "BAĞLARBAŞI",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "BAHÇELİEVLER",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "BAYRAKTEPE MAHALLESİ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "DERE MAHALLESİ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "FEVZİÇAKMAK",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "GAZİOSMANPAŞA",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "İSMETPAŞA",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "KAZIM KARABEKİR",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "MUSTAFA KEMAL PAŞA",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "PAŞAKENT",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "RÜSTEMPAŞA",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "SEYRANTEPE",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "SÜLEYMANBEY",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "ADNAN MENDERES MAHALLESİ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "BAĞLARBAŞI",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "BAHÇELİEVLER",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "BAYRAKTEPE MAHALLESİ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "DERE MAHALLESİ",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "FEVZİÇAKMAK",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "GAZİOSMANPAŞA",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "İSMETPAŞA",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "KAZIM KARABEKİR",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "MUSTAFA KEMAL PAŞA",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "PAŞAKENT",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "RÜSTEMPAŞA",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "SEYRANTEPE",
-    "belde": "İL MERKEZİ"
-   },
-   {
-    "mahalle": "SÜLEYMANBEY",
-    "belde": "İL MERKEZİ"
-   }
+  "Çınarcık": [
+   "Çalıca Köyü, Merkez Mevkii",
+   "Çamlık Mahallesi",
+   "Esenköy Beldesi, Aliye Hanım Mahallesi",
+   "Esenköy Beldesi, Liman Mahallesi",
+   "Harmanlar Mahallesi",
+   "Hasanbaba Mahallesi",
+   "Karpuzdere Mahallesi",
+   "Kocadere Köyü, Merkez Mevkii",
+   "Kocadere Köyü, Yalı Mevkii",
+   "Koru Beldesi, Atakent Mahallesi",
+   "Koru Beldesi, Cumhuriyet Mahallesi",
+   "Koru Beldesi, Hürriyet Mahallesi",
+   "Ortaburun Köyü, Merkez Mevkii",
+   "Şenköy Köyü, Köy İçi Mevkii",
+   "Taşliman Mahallesi",
+   "Teşvikiye Beldesi, Cumhuriyet Mahallesi",
+   "Teşvikiye Beldesi, İstiklal Mahallesi",
+   "Teşvikiye Beldesi, Karşıyaka Mahallesi"
   ],
-  "ÇINARCIK": [
-   {
-    "mahalle": "ALİYEHANIM",
-    "belde": "ESENKÖY"
-   },
-   {
-    "mahalle": "ATAKENT",
-    "belde": "KORU"
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "KORU"
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "TEŞVİKİYE"
-   },
-   "ÇAMLIK",
-   "HARMAN",
-   "HASANBABA",
-   {
-    "mahalle": "HÜRRİYET",
-    "belde": "KORU"
-   },
-   {
-    "mahalle": "İSTİKLAL",
-    "belde": "TEŞVİKİYE"
-   },
-   "KARPUZDERE",
-   {
-    "mahalle": "KARŞIYAKA",
-    "belde": "TEŞVİKİYE"
-   },
-   {
-    "mahalle": "LİMAN",
-    "belde": "ESENKÖY"
-   },
-   "TAŞLİMAN",
-   {
-    "mahalle": "ALİYEHANIM",
-    "belde": "ESENKÖY"
-   },
-   {
-    "mahalle": "ATAKENT",
-    "belde": "KORU"
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "KORU"
-   },
-   {
-    "mahalle": "CUMHURİYET",
-    "belde": "TEŞVİKİYE"
-   },
-   "ÇAMLIK",
-   "HARMAN",
-   "HASANBABA",
-   {
-    "mahalle": "HÜRRİYET",
-    "belde": "KORU"
-   },
-   {
-    "mahalle": "İSTİKLAL",
-    "belde": "TEŞVİKİYE"
-   },
-   "KARPUZDERE",
-   {
-    "mahalle": "KARŞIYAKA",
-    "belde": "TEŞVİKİYE"
-   },
-   {
-    "mahalle": "LİMAN",
-    "belde": "ESENKÖY"
-   },
-   "TAŞLİMAN"
+  "Çiftlikköy": [
+   "Burhaniye Köyü",
+   "Çiftlik Mahallesi",
+   "Çukurköy Köyü, Merkez Mevkii",
+   "Çukurköy Köyü, Yukarı Mevkii",
+   "Denizçalı Köyü, Merkez Mevkii",
+   "Dereköy Köyü",
+   "Gacık Köyü, Gacık Mevkii",
+   "Gacık Köyü, Göllü Mevkii",
+   "İlyasköy Köyü, Merkez Mevkii",
+   "İlyasköy Köyü, Yukarı Mevkii",
+   "Kabaklı Köyü",
+   "Kabaklı Köyü, Merkez Mevkii",
+   "Kılıç Köyü, Kılıç Merkez Mevkii",
+   "Kılıç Köyü, Yalova İzmit Karayolu Mevkii",
+   "Laledere Köyü, Merkez Mevkii",
+   "Mehmet Akif Ersoy Mahallesi",
+   "Sahil Mahallesi",
+   "Siteler Mahallesi",
+   "Sultaniye Mahallesi",
+   "Taşköprü Beldesi, Taşköprü Merkez Mahallesi",
+   "Taşköprü Beldesi, Taşköprü Yeni Mahallesi",
+   "500 Evler Mahallesi"
   ],
-  "ALTINOVA": [
-   {
-    "mahalle": "ALTINKENT",
-    "belde": "SUBAŞI"
-   },
-   "CUMHURİYET",
-   {
-    "mahalle": "DENİZGÖREN",
-    "belde": "SUBAŞI"
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "TAVŞANLI"
-   },
-   "HERSEK",
-   "HÜRRİYET",
-   {
-    "mahalle": "MERKEZ",
-    "belde": "KAYTAZDERE"
-   },
-   {
-    "mahalle": "MERKEZ",
-    "belde": "SUBAŞI"
-   },
-   {
-    "mahalle": "ŞEHİTLİK",
-    "belde": "TAVŞANLI"
-   },
-   {
-    "mahalle": "ALTINKENT",
-    "belde": "SUBAŞI"
-   },
-   "CUMHURİYET",
-   {
-    "mahalle": "DENİZGÖREN",
-    "belde": "SUBAŞI"
-   },
-   {
-    "mahalle": "FATİH",
-    "belde": "TAVŞANLI"
-   },
-   "HERSEK",
-   "HÜRRİYET",
-   {
-    "mahalle": "MERKEZ",
-    "belde": "KAYTAZDERE"
-   },
-   {
-    "mahalle": "MERKEZ",
-    "belde": "SUBAŞI"
-   },
-   {
-    "mahalle": "ŞEHİTLİK",
-    "belde": "TAVŞANLI"
-   }
+  "Merkez": [
+   "Adnan Menderes Mahallesi",
+   "Bağlarbaşı Mahallesi",
+   "Bahçelievler Mahallesi",
+   "Bayraktepe Mahallesi",
+   "Dere Mahallesi",
+   "Elmalık Köyü, Merkez Mevkii",
+   "Esadiye Köyü, Merkez Mevkii",
+   "Fevzi Çakmak Mahallesi",
+   "Gazi Osman Paşa Mahallesi",
+   "Güneyköy Köyü, Güneyköy Mücavir Mevkii",
+   "Güneyköy Köyü, Merkez Mevkii",
+   "Hacımehmet Köyü, Merkez Mevkii",
+   "İsmet Paşa Mahallesi",
+   "Kadıköy Beldesi, Merkez Mahallesi",
+   "Kadıköy Beldesi, Özden Mahallesi",
+   "Kazımiye Köyü, Merkez Mevkii",
+   "Kazım Karabekir Mahallesi",
+   "Kirazlı Köyü, Merkez Mevkii",
+   "Kirazlı Köyü, Sanayi Mevkii",
+   "Kurtköy Köyü, Merkez Mevkii",
+   "Mustafa Kemal Paşa Mahallesi",
+   "Paşakent Mahallesi",
+   "Rüstem Paşa Mahallesi",
+   "Safran Köyü, Merkez Mevkii",
+   "Samanlı Köyü, Merkez Mevkii",
+   "Seyrantepe Mahallesi",
+   "Soğucak Köyü, Merkez Mevkii",
+   "Sugören Köyü, Merkez Mevkii",
+   "Sugören Köyü, Sugören Mücavir Mevkii",
+   "Sugören Köyü, Süpürgelik Mevkii",
+   "Süleyman Bey Mahallesi"
   ],
-  "TERMAL": [
-   "GÖKÇEDERE",
-   "ÜVEZPINAR",
-   "GÖKÇEDERE",
-   "ÜVEZPINAR"
-  ],
-  "MERKEZ": [
-   {
-    "mahalle": "MERKEZ",
-    "belde": "KADIKÖY"
-   },
-   {
-    "mahalle": "ÖZDEN",
-    "belde": "KADIKÖY"
-   },
-   {
-    "mahalle": "MERKEZ",
-    "belde": "KADIKÖY"
-   },
-   {
-    "mahalle": "ÖZDEN",
-    "belde": "KADIKÖY"
-   }
+  "Termal": [
+   "Akköy Köyü, Köyiçi Mevkii",
+   "Gökçedere Mahallesi",
+   "Üvezpınar Mahallesi",
+   "Yenimahalle Köyü, Köyiçi Mevkii"
   ]
  }
 }

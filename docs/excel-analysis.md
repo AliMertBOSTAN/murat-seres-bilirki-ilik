@@ -709,7 +709,7 @@ Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullan�
 
 ## 8. Referans veri setleri
 
-- il→ilçe: 81 il; mahalle satırı: 33523; il istatistik: 82; ilçe nüfus: 973; KGM kesim: 4097
+- il→ilçe: 81 il; mahalle satırı: 74389; il istatistik: 82; ilçe nüfus: 973; KGM kesim: 4097
 
 ## 9. Altın beklentiler
 
@@ -775,3 +775,4 @@ Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullan�
 - [listeler] v1 DV 112, v2 DV 165, birleşik 261; adlandırılmış taşıma: inceleme-durumu→excel-dv, hakim-savci-tespit→excel-dv, sorumlu→excel-dv, tespit-yontemi→v1-arşiv, tespit-dogrulama→v1-arşiv, delil-kodu→v1-arşiv, skala-5→otomatik, gun-skala→v1-arşiv, siklik→otomatik, yol-kesim→otomatik, mahkeme→excel-dv, rapor-turu→otomatik, firma→v1-arşiv, personel→excel-dv, suc-turu→excel-dv, il→v1-arşiv (v2 bozuk), inceleme-turu→v1-arşiv, gorevlendirme-dayanagi→v1-arşiv
 - [ST-02] 84 Tanım bloğu, 82 tam; '3.' sayfasında 45 kart, 8 hizalı.
 - [referans] kaynak: v1 (Tanım!G:AA, AG:AI, AT:BX, BY:CN, CU:CZ, DD:DI); v2 farkları: ['il→ilçe: Afyonkarahisar (18→15)', 'mahalle satırı 33523→33510 (boş/kaymış satır: 12)', "KGM 4097→4096; eksik kesim: ['625-03.0', '010-22.7', '885-01.1', '885-01.2', '885-01.3']", "ilçe nüfusu 973→972; eksik: [('ANKARA', 'KALECİK')]", 'il istatistik 82→81 (DS:EH bloğu kaymış)']
+- [yerleşim] data/source/turkiye-il-ilce-mahalle-koy.json: 81 il, 973 ilçe, 74389 mahalle/köy (boş/tek harf atılan: 46); Excel ilçe adı çözümlenemeyen: ['Antalya/Antalya Merkez', 'Aydın/Aydın Merkez', 'Balıkesir/Balıkesir Merkez', 'Denizli/Denizli Merkez', 'Diyarbakır/Diyarbakır Merkez', 'Erzurum/Erzurum Merkez', 'Eskişehir/Eskişehir Merkez', 'Hatay/Hatay Merkez', 'Mersin/Mersin Merkez', 'Kocaeli/Kocaeli Merkez', 'Malatya/Malatya Merkez', 'Manisa/Manisa Merkez', 'Kahramanmaraş/Kahramanmaraş Merkez', 'Mardin/Mardin Merkez', 'Muğla/Muğla Merkez', 'Ordu/Ordu Merkez', 'Sakarya/Sakarya Merkez', 'Samsun/Samsun Merkez', 'Tekirdağ/Tekirdağ Merkez', 'Trabzon/Trabzon Merkez', 'Şanlıurfa/Şanlıurfa Merkez', 'Van/Van Merkez']; ilçe nüfusu olmayan: yok

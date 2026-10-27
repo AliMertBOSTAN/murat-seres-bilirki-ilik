@@ -383,7 +383,7 @@ Yeni Excel'de bulunmayan v1 alanları (47; uygulamada 'v1 alanları' anahtarıyl
 
 ## E. Referans veriler
 
-- il→ilçe: 81 il; mahalle satırı: 33523; il istatistik: 82; ilçe nüfus: 973; KGM kesim: 4097
+- il→ilçe: 81 il; mahalle satırı: 74389; il istatistik: 82; ilçe nüfus: 973; KGM kesim: 4097
 - v1 çıktısıyla fark: il→ilçe: Afyonkarahisar (18→15), mahalle satırı 33523→33510 (boş/kaymış satır: 12), KGM 4097→4096; eksik kesim: ['625-03.0', '010-22.7', '885-01.1', '885-01.2', '885-01.3'], ilçe nüfusu 973→972; eksik: [('ANKARA', 'KALECİK')], il istatistik 82→81 (DS:EH bloğu kaymış)
 
 ## F. Altın beklentiler v2

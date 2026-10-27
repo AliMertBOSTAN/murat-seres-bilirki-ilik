@@ -76,8 +76,10 @@ export interface St02Content {
   sonuc: string; sorumlular: string; tespitYontemi: string; ekDosyaMetinleri: Record<string, string>; headers: Record<string, string>; tamlik: Record<string, boolean>
 }
 /** Bilirkişinin ST-02 kartındaki seçimleri (Excel '3.' sayfası: V{t+5}, B{t+15}, F{t+16}, F{t+18}, F{t+20}). */
-export interface St02Entry { derece?: string; sinif?: string; somutTespit?: string; incelemeDurumu?: string; tedbir?: string; delilKodlari?: string[] }
-export interface St02Result { derece: string; teknikTanim: string; uygulama: string; sinifKod: string; sinifAd: string; sinifAciklama: string; somutTespit: string; somutKod: string; incelemeDurumu: string; incelemeKod: string; tedbir: string; tedbirKod: string }
+/** somutTespitler: birden çok tespit (liste öğeleri + elle eklenenler); somutTespit eski tek değer (Excel F{t+16}) — geriye uyumluluk için "; " ile birleştirilmiş kopyası tutulur. */
+/** tedbirler / delilKodlari: çoklu seçim (liste + elle); tedbir eski tek değer (Excel F{t+20}) birleştirilmiş kopya. ornekGizli: 9. Örnek uygulama bloğu bilirkişi tarafından kaldırıldı. */
+export interface St02Entry { derece?: string; sinif?: string; somutTespit?: string; somutTespitler?: string[]; incelemeDurumu?: string; tedbir?: string; tedbirler?: string[]; delilKodlari?: string[]; ornekGizli?: boolean }
+export interface St02Result { derece: string; teknikTanim: string; uygulama: string; sinifKod: string; sinifAd: string; sinifAciklama: string; somutTespit: string; somutKod: string; incelemeDurumu: string; incelemeKod: string; tedbir: string; tedbirKod: string; delilKodlari: string }
 
 export interface FactorDef {
   id: string

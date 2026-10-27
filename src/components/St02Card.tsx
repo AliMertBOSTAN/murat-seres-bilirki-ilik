@@ -7,6 +7,8 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { FactorDef, FactorEntry, FactorResult, St02Entry } from '@/engine/types'
 import { listItems, loadLibraryRows } from '@/content'
+import { somutListesi, tedbirListesi, delilListesi } from '@/engine/st02'
+import { CokluSecim } from '@/ui/CokluSecim'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { StatusChip } from '@/ui/StatusChip'
@@ -128,24 +130,32 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           <ModuleSuggestionStrip def={def} entityIndex={entityIndex} result={result} entry={entry} />
           {/* 6 / 7 / 8 */}
           <div className="rounded-lg border border-krem-200 bg-white p-3">
-            <KodluSecim label="6. Somut tespitler" items={st.somutTespitler} value={e.somutTespit} onChange={(v) => patchSt({ somutTespit: v })} source={src('F', 16)} />
+            <CokluSecim label="6. Somut tespitler" items={st.somutTespitler} value={somutListesi(e)} onChange={(list) => patchSt({ somutTespitler: list, somutTespit: list.join('; ') })} source={src('F', 16)} placeholder="Elle tespit ekle…" emptyText="Bu blokta liste yok; tespiti elle ekleyin." unitLabel="tespit seçili" />
             <KodluSecim label="7. İnceleme durumu" items={st.incelemeDurumlari} value={e.incelemeDurumu} onChange={(v) => patchSt({ incelemeDurumu: v })} source={src('F', 18)} />
-            <KodluSecim label="8. Tedbir alma durumu" items={st.tedbirler} value={e.tedbir} onChange={(v) => patchSt({ tedbir: v })} source={src('F', 20)} />
+            <CokluSecim label="8. Tedbir alma durumu" items={st.tedbirler} value={tedbirListesi(e)} onChange={(list) => patchSt({ tedbirler: list, tedbir: list.join('; ') })} source={src('F', 20)} placeholder="Elle tedbir ekle…" emptyText="Bu blokta liste yok; tedbiri elle ekleyin." unitLabel="tedbir seçili" />
           </div>
-          {(st.delilKodlama.length > 0 || st.ornekUygulama.length > 0) && (
-            <div className="rounded-lg border border-krem-200 bg-white p-3">
-              <button className="flex w-full items-center justify-between text-left" onClick={() => setOpenRehber((v) => !v)}>
-                <span className="etiket">8. Delil kodlaması ve 9. Örnek uygulama <span className="font-normal normal-case tracking-normal text-gri">(rehber)</span></span><span className="text-xs text-gri">{openRehber ? '▾' : '▸'}</span>
-              </button>
-              {openRehber && (
-                <div className="mt-2 grid gap-3 text-xs sm:grid-cols-2">
-                  <table className="w-full"><thead className="text-left text-gri"><tr><th>İnceleme alanı</th><th>Delil kodu</th><th>Kaynak</th></tr></thead><tbody>
-                    {st.delilKodlama.map((d, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="py-0.5 pr-1">{d.alan}</td><td className="py-0.5 pr-1 font-mono text-camgobegi">{d.kod}</td><td className="py-0.5">{d.kaynak}</td></tr>)}
-                  </tbody></table>
-                  <dl>{st.ornekUygulama.map((o, i) => <div key={i} className="border-t border-krem-200 py-0.5"><dt className="text-gri">{o.alan}</dt><dd>{o.kayit}</dd></div>)}</dl>
+          {/* 8. Delil kodlaması: seçilen kodlar rapora/PDF'e girer; 9. Örnek uygulama yalnız rehberdir, kart bazında kaldırılabilir */}
+          <div className="rounded-lg border border-krem-200 bg-white p-3">
+            <CokluSecim label="8. Delil kodlaması" source={settings.showExcelRefs ? `Tanım bloğu · ${st.delilKodlama.length} kod` : undefined}
+              items={st.delilKodlama.filter((d) => d.kod || d.alan).map((d) => ({ kod: d.kod, metin: d.alan || d.kod, ek: d.kaynak }))}
+              value={delilListesi(e)}
+              onChange={(list) => patchSt({ delilKodlari: list.map((v) => { const hit = st.delilKodlama.find((d) => d.alan === v || d.kod === v); return hit ? (hit.kod || hit.alan) : v }) })}
+              placeholder="Elle delil kodu ekle (ör. D-012 / KMR-03 — kamera kaydı)…" emptyText="Bu blokta delil kodu listesi yok; elle ekleyin." manualTag="kod" unitLabel="delil kodu seçili · rapora eklenir" />
+          </div>
+          {st.ornekUygulama.length > 0 && (
+            e.ornekGizli
+              ? <button type="button" className="text-[11px] text-gri hover:text-camgobegi hover:underline" onClick={() => patchSt({ ornekGizli: false })}>9. Örnek uygulama kaldırıldı — geri getir</button>
+              : (
+                <div className="rounded-lg border border-krem-200 bg-white p-3">
+                  <div className="flex items-center justify-between">
+                    <button type="button" className="flex flex-1 items-center justify-between text-left" onClick={() => setOpenRehber((v) => !v)}>
+                      <span className="etiket">9. Örnek uygulama <span className="font-normal normal-case tracking-normal text-gri">(rehber; rapora girmez)</span></span><span className="text-xs text-gri">{openRehber ? '▾' : '▸'}</span>
+                    </button>
+                    <button type="button" className="ml-2 text-[11px] text-gri hover:text-d-etken" title="Bu karttan örnek uygulamayı kaldır" onClick={() => patchSt({ ornekGizli: true })}>Kaldır ×</button>
+                  </div>
+                  {openRehber && <dl className="mt-2 text-xs">{st.ornekUygulama.map((o, i) => <div key={i} className="border-t border-krem-200 py-0.5"><dt className="text-gri">{o.alan}</dt><dd>{o.kayit}</dd></div>)}</dl>}
                 </div>
-              )}
-            </div>
+              )
           )}
           <div className="grid gap-2 sm:grid-cols-2">
             <div><span className="etiket">Sorumlu Tespiti</span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>

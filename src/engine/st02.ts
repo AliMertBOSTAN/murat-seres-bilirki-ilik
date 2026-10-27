@@ -9,7 +9,7 @@
  *   V{t}     ek dosya bayrağı                 → durum ETKEN/İNCELENMELİ ise başlık
  *   F{t+16} / F{t+18} / F{t+20}               → somut tespit / inceleme durumu / tedbir (liste seçimleri)
  */
-import type { FactorDef, FactorEntry, FactorResult, ProvenanceStep, St02Content } from './types'
+import type { FactorDef, FactorEntry, FactorResult, ProvenanceStep, St02Content, St02Entry } from './types'
 import { DEFAULT_ENGINE_SETTINGS } from './types'
 import type { EvalContext } from './factor'
 import { eqTR, excelText } from './excel-compat'
@@ -39,6 +39,24 @@ export function sinifAciklamasi(st: St02Content, sinif: { kod: string; ad: strin
   if (mad?.metin) return mad.metin
   return sinif && eqTR(sinif.kod, k) ? sinif.ad : ''
 }
+
+/** Seçili somut tespitler: yeni liste alanı; yoksa eski tek değer. */
+export function somutListesi(e: St02Entry | undefined): string[] {
+  if (!e) return []
+  if (Array.isArray(e.somutTespitler)) return e.somutTespitler.map((x) => norm(x)).filter(Boolean)
+  const v = norm(e.somutTespit)
+  return v ? [v] : []
+}
+
+/** Seçili tedbirler: yeni liste alanı; yoksa eski tek değer. */
+export function tedbirListesi(e: St02Entry | undefined): string[] {
+  if (!e) return []
+  if (Array.isArray(e.tedbirler)) return e.tedbirler.map((x) => norm(x)).filter(Boolean)
+  const v = norm(e.tedbir)
+  return v ? [v] : []
+}
+/** Seçili delil kodları (liste kodu ya da elle yazılan). */
+export const delilListesi = (e: St02Entry | undefined): string[] => (e?.delilKodlari ?? []).map((x) => norm(x)).filter(Boolean)
 
 const findKodlu = (items: { kod: string; metin: string }[], key: unknown) => {
   const k = norm(key)
@@ -83,21 +101,24 @@ export function evaluateSt02(def: FactorDef, entry: FactorEntry | undefined, ctx
   const showWhen = def.ekDosya.showWhen ?? ['ETKEN', 'İNCELENMELİ']
   const ekDosya = showWhen.some((w) => eqTR(w, durum)) ? def.title : ''
   prov.push({ step: 'Ek dosya', detail: ekDosya ? `durum ${durum} → "${def.title}"` : 'gizli', source: cell('V', 0) })
-  const somut = findKodlu(st.somutTespitler, e.somutTespit)
+  const somutlar = somutListesi(e).map((v) => { const hit = findKodlu(st.somutTespitler, v); return { kod: hit?.kod ?? '', metin: hit?.metin ?? v } })
   const inc = findKodlu(st.incelemeDurumlari, e.incelemeDurumu)
-  const ted = findKodlu(st.tedbirler, e.tedbir)
+  const tedbirler = tedbirListesi(e).map((v) => { const hit = findKodlu(st.tedbirler, v); return { kod: hit?.kod ?? '', metin: hit?.metin ?? v } })
+  const deliller = delilListesi(e).map((v) => { const hit = st.delilKodlama.find((d) => (d.kod && eqTR(d.kod, v)) || eqTR(d.alan, v)); return hit ? `${hit.kod || hit.alan}${hit.kod && hit.alan ? ` (${hit.alan}${hit.kaynak ? ` · ${hit.kaynak}` : ''})` : ''}` : v })
   prov.push({ step: 'Kütüphane', detail: `İçerik v${ctx.contentVersion ?? '2.0.0'} › ${def.id} (Tanım bloğu C${def.sourceRef.block ?? '?'})`, source: `${def.sourceRef.library.sheet}!${def.sourceRef.library.cell}` })
 
   const st02 = {
     derece, teknikTanim: d?.teknikTanim ?? '', uygulama: d?.uygulama ?? '',
     sinifKod: sinif?.kod ?? '', sinifAd: sinif?.ad ?? (sinifKey || ''), sinifAciklama: sinifAciklamasi(st, sinif, sinifKey),
-    somutTespit: somut?.metin ?? norm(e.somutTespit), somutKod: somut?.kod ?? '', incelemeDurumu: inc?.metin ?? norm(e.incelemeDurumu), incelemeKod: inc?.kod ?? '',
-    tedbir: ted?.metin ?? norm(e.tedbir), tedbirKod: ted?.kod ?? '',
+    somutTespit: somutlar.map((x) => x.metin).join('; '), somutKod: somutlar.map((x) => x.kod).filter(Boolean).join(', '), incelemeDurumu: inc?.metin ?? norm(e.incelemeDurumu), incelemeKod: inc?.kod ?? '',
+    tedbir: tedbirler.map((x) => x.metin).join('; '), tedbirKod: tedbirler.map((x) => x.kod).filter(Boolean).join(', '),
+    delilKodlari: deliller.join('; '),
   }
   const extra: { label: string; text: string }[] = []
-  if (st02.somutTespit) extra.push({ label: '6. Somut tespit', text: `${st02.somutKod ? st02.somutKod + ' — ' : ''}${st02.somutTespit}` })
+  if (somutlar.length) extra.push({ label: somutlar.length > 1 ? '6. Somut tespitler' : '6. Somut tespit', text: somutlar.map((x) => `${x.kod ? x.kod + ' — ' : ''}${x.metin}`).join('; ') })
   if (st02.incelemeDurumu) extra.push({ label: '7. İnceleme durumu', text: `${st02.incelemeKod ? st02.incelemeKod + ' — ' : ''}${st02.incelemeDurumu}` })
-  if (st02.tedbir) extra.push({ label: '8. Tedbir alma durumu', text: `${st02.tedbirKod ? st02.tedbirKod + ' — ' : ''}${st02.tedbir}` })
+  if (tedbirler.length) extra.push({ label: '8. Tedbir alma durumu', text: tedbirler.map((x) => `${x.kod ? x.kod + ' — ' : ''}${x.metin}`).join('; ') })
+  if (deliller.length) extra.push({ label: 'Delil kodları', text: st02.delilKodlari })
   return {
     factorId: def.id, entityIndex: entry?.entityIndex ?? null, value: sinifKey, valueText: sinif ? `${sinif.kod ? sinif.kod + ' ' : ''}${sinif.ad}`.trim() : sinifKey,
     incelemeDurumu: derece, durum, durumDefined, ekDosyaBayragi: ekDosya, degerDurumMetni: st.uygulamaBasligi,
