@@ -1,0 +1,396 @@
+{
+ "kaynak": "Gorus_Mesafesi_Fren_Izi_Hiz_Analiz_Sistemi.xlsx",
+ "baslik": "ST-02 | GÖRÜŞ MESAFESİ – FREN İZİ – HIZ ANALİZİ",
+ "not": "Mavi hücreler kullanıcı girdisidir. Sarı hücreler varsayılan/ayarlanabilir parametredir. Hesap sonuçları teknik inceleme içindir; tek başına kesin hız veya kusur sonucu oluşturmaz.",
+ "aciklamaBaslik": "KULLANIM VE TEKNİK SINIRLAR",
+ "sutunlar": [
+  {
+   "sutun": "B",
+   "key": "gorusMesafesi",
+   "label": "Görüş mesafesi (m)",
+   "labelSatirli": "Görüş mesafesi (m)",
+   "birim": "m",
+   "tur": "olcum",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!B4",
+   "sinir": {
+    "min": 0.0,
+    "max": null,
+    "operator": "greaterThanOrEqual",
+    "kaynak": "'Sürücü Analizi'!B5:C9"
+   }
+  },
+  {
+   "sutun": "C",
+   "key": "frenIzi",
+   "label": "Fren izi (m)",
+   "labelSatirli": "Fren izi (m)",
+   "birim": "m",
+   "tur": "olcum",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!C4",
+   "sinir": {
+    "min": 0.0,
+    "max": null,
+    "operator": "greaterThanOrEqual",
+    "kaynak": "'Sürücü Analizi'!B5:C9"
+   }
+  },
+  {
+   "sutun": "D",
+   "key": "mu",
+   "label": "Sürtünme katsayısı μ",
+   "labelSatirli": "Sürtünme katsayısı μ",
+   "birim": null,
+   "tur": "parametre",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!D4",
+   "sinir": {
+    "min": 0.05,
+    "max": 1.2,
+    "operator": null,
+    "kaynak": "'Sürücü Analizi'!D5:D9"
+   },
+   "varsayilan": 0.6
+  },
+  {
+   "sutun": "E",
+   "key": "tepkiSuresi",
+   "label": "Tepki süresi (sn)",
+   "labelSatirli": "Tepki süresi (sn)",
+   "birim": "sn",
+   "tur": "parametre",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!E4",
+   "sinir": {
+    "min": 0.0,
+    "max": 10.0,
+    "operator": null,
+    "kaynak": "'Sürücü Analizi'!E5:E9"
+   },
+   "varsayilan": 1.5
+  },
+  {
+   "sutun": "F",
+   "key": "egim",
+   "label": "Yol eğimi (%) (+ yokuş yukarı)",
+   "labelSatirli": "Yol eğimi (%)\n(+ yokuş yukarı)",
+   "birim": "%",
+   "tur": "parametre",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!F4",
+   "sinir": {
+    "min": -20.0,
+    "max": 20.0,
+    "operator": null,
+    "kaynak": "'Sürücü Analizi'!F5:F9"
+   },
+   "varsayilan": 0
+  },
+  {
+   "sutun": "G",
+   "key": "kameraMesafe",
+   "label": "Kamera mesafesi (m)",
+   "labelSatirli": "Kamera mesafesi (m)",
+   "birim": "m",
+   "tur": "olcum",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!G4",
+   "sinir": {
+    "min": 0.0,
+    "max": null,
+    "operator": "greaterThanOrEqual",
+    "kaynak": "'Sürücü Analizi'!G5:H9"
+   }
+  },
+  {
+   "sutun": "H",
+   "key": "kameraSure",
+   "label": "Kamera zaman aralığı (sn)",
+   "labelSatirli": "Kamera zaman aralığı (sn)",
+   "birim": "sn",
+   "tur": "olcum",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!H4",
+   "sinir": {
+    "min": 0.0,
+    "max": null,
+    "operator": "greaterThanOrEqual",
+    "kaynak": "'Sürücü Analizi'!G5:H9"
+   }
+  },
+  {
+   "sutun": "I",
+   "key": "kameraHiz",
+   "label": "Kamera hız (km/sa)",
+   "labelSatirli": "Kamera hız (km/sa)",
+   "birim": "km/sa",
+   "tur": "hesap",
+   "yorum": "Kamera hız hesabı: mesafe / zaman × 3,6. Mesafe ve zaman aynı iki konum arasına ait olmalıdır.",
+   "kaynak": "'Sürücü Analizi'!I4",
+   "excelFormul": "=IFERROR(G5/H5*3.6,\"\")"
+  },
+  {
+   "sutun": "J",
+   "key": "frenIziHiz",
+   "label": "Fren izi hızı (km/sa)",
+   "labelSatirli": "Fren izi hızı (km/sa)",
+   "birim": "km/sa",
+   "tur": "hesap",
+   "yorum": "Fren izi hızı: √(2 × etkin yavaşlama × fren izi) × 3,6. Sabit yavaşlama varsayımıdır; fren izinin tamamının aynı frenleme evresini temsil ettiği doğrulanmalıdır.",
+   "kaynak": "'Sürücü Analizi'!J4",
+   "excelFormul": "=IF(OR(C5=\"\",K5<=0),\"\",SQRT(2*K5*C5)*3.6)"
+  },
+  {
+   "sutun": "K",
+   "key": "etkinYavaslama",
+   "label": "Etkin yavaşlama (m/sn²)",
+   "labelSatirli": "Etkin yavaşlama (m/sn²)",
+   "birim": "m/sn²",
+   "tur": "hesap",
+   "yorum": "Etkin yavaşlama = 9,81 × (μ + eğim/100). Eğim pozitif girilirse yokuş yukarı, negatif girilirse yokuş aşağı kabul edilir. Basitleştirilmiş modeldir.",
+   "kaynak": "'Sürücü Analizi'!K4",
+   "excelFormul": "=MAX(0.01,9.81*(D5+F5/100))"
+  },
+  {
+   "sutun": "L",
+   "key": "tepkiMesafesi",
+   "label": "Tepki mesafesi (kamera hızında) (m)",
+   "labelSatirli": "Tepki mesafesi\n(kamera hızında) (m)",
+   "birim": "m",
+   "tur": "hesap",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!L4",
+   "excelFormul": "=IF(I5=\"\",\"\",I5/3.6*E5)"
+  },
+  {
+   "sutun": "M",
+   "key": "frenMesafesi",
+   "label": "Fren mesafesi (kamera hızında) (m)",
+   "labelSatirli": "Fren mesafesi\n(kamera hızında) (m)",
+   "birim": "m",
+   "tur": "hesap",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!M4",
+   "excelFormul": "=IF(I5=\"\",\"\",(I5/3.6)^2/(2*K5))"
+  },
+  {
+   "sutun": "N",
+   "key": "durmaMesafesi",
+   "label": "Toplam durma mesafesi (m)",
+   "labelSatirli": "Toplam durma\nmesafesi (m)",
+   "birim": "m",
+   "tur": "hesap",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!N4",
+   "excelFormul": "=IF(I5=\"\",\"\",L5+M5)"
+  },
+  {
+   "sutun": "O",
+   "key": "gorusAzamiHiz",
+   "label": "Görüşe göre azami teorik hız (km/sa)",
+   "labelSatirli": "Görüşe göre azami\nteorik hız (km/sa)",
+   "birim": "km/sa",
+   "tur": "hesap",
+   "yorum": "Görüşe göre teorik azami hız; tepki mesafesi + fren mesafesi = görüş mesafesi eşitliğinin çözümüdür. Sonuç model varsayımlarına bağlıdır.",
+   "kaynak": "'Sürücü Analizi'!O4",
+   "excelFormul": "=IF(OR(B5=\"\",B5<=0,E5<0),\"\",MAX(0,(-K5*E5+SQRT((K5*E5)^2+2*K5*B5))*3.6))"
+  },
+  {
+   "sutun": "P",
+   "key": "gorusMarji",
+   "label": "Görüş mesafesi marjı (m)",
+   "labelSatirli": "Görüş mesafesi\nmarjı (m)",
+   "birim": "m",
+   "tur": "hesap",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!P4",
+   "excelFormul": "=IF(OR(B5=\"\",N5=\"\"),\"\",B5-N5)"
+  },
+  {
+   "sutun": "Q",
+   "key": "onDegerlendirme",
+   "label": "Ön değerlendirme",
+   "labelSatirli": "Ön değerlendirme",
+   "birim": null,
+   "tur": "hesap",
+   "yorum": null,
+   "kaynak": "'Sürücü Analizi'!Q4",
+   "excelFormul": "=IF(I5=\"\",\"Kamera verisi girilmedi\",IF(B5=\"\",\"Görüş mesafesi girilmedi\",IF(N5<=B5,\"Hesaplanan durma mesafesi görüş içinde\",\"Durma mesafesi görüşü aşıyor\")))"
+  }
+ ],
+ "kosulluBicim": [
+  {
+   "aralik": "P5:P9",
+   "operator": "lessThan",
+   "deger": "0",
+   "dolgu": "FFFCE4D6"
+  },
+  {
+   "aralik": "P5:P9",
+   "operator": "greaterThanOrEqual",
+   "deger": "0",
+   "dolgu": "FFE2F0D9"
+  }
+ ],
+ "onDegerlendirmeMetinleri": {
+  "kameraYok": "Kamera verisi girilmedi",
+  "gorusYok": "Görüş mesafesi girilmedi",
+  "gorusIcinde": "Hesaplanan durma mesafesi görüş içinde",
+  "gorusuAsiyor": "Durma mesafesi görüşü aşıyor"
+ },
+ "excelSatirSayisi": 5,
+ "ornekSatirlar": [
+  {
+   "satir": 5,
+   "ad": "1. Sürücü",
+   "girdi": {
+    "gorusMesafesi": 50,
+    "frenIzi": 12,
+    "mu": 0.6,
+    "tepkiSuresi": 1.5,
+    "egim": 0,
+    "kameraMesafe": 7.5,
+    "kameraSure": 3.6
+   }
+  },
+  {
+   "satir": 6,
+   "ad": "2. Sürücü",
+   "girdi": {
+    "gorusMesafesi": 60,
+    "frenIzi": 10,
+    "mu": 0.6,
+    "tepkiSuresi": 1.5,
+    "egim": 0,
+    "kameraMesafe": 8.5,
+    "kameraSure": 4.11
+   }
+  }
+ ],
+ "g": 9.81,
+ "minYavaslama": 0.01,
+ "aciklamalar": [
+  {
+   "no": 1,
+   "baslik": "Amaç",
+   "metin": "Görüş mesafesi, fren izi ve kamera zaman/mesafe verilerini aynı sürücü satırında ayrı ayrı hesaplamak.",
+   "kaynak": "Açıklamalar!A3:B3"
+  },
+  {
+   "no": 2,
+   "baslik": "Mavi hücreler",
+   "metin": "Dosyaya özgü ölçüm girdileri: görüş mesafesi, fren izi, kamera mesafesi ve kamera zaman aralığı.",
+   "kaynak": "Açıklamalar!A4:B4"
+  },
+  {
+   "no": 3,
+   "baslik": "Sarı hücreler",
+   "metin": "Varsayılan ve değiştirilebilir parametreler: sürtünme katsayısı, tepki süresi ve yol eğimi. Her dosyada dayanağı ayrıca kaydedilmelidir.",
+   "kaynak": "Açıklamalar!A5:B5"
+  },
+  {
+   "no": 4,
+   "baslik": "Kamera hızı",
+   "metin": "Kamera mesafesi (m) / iki görüntü arasındaki gerçek zaman (sn) × 3,6. Zaman aralığı doğru kalibre edilmeli; kare hızı ve zaman damgası doğrulanmalıdır.",
+   "kaynak": "Açıklamalar!A6:B6"
+  },
+  {
+   "no": 5,
+   "baslik": "Fren izi hızı",
+   "metin": "v = √(2 × a × L). Bu hesap, ölçülen fren izinin etkin frenleme mesafesi olduğunu ve yaklaşık sabit yavaşlama bulunduğunu varsayar. ABS, lastik, fren sistemi, yüzey, eğim ve iz niteliği sonucu etkiler.",
+   "kaynak": "Açıklamalar!A7:B7"
+  },
+  {
+   "no": 6,
+   "baslik": "Görüşe göre hız",
+   "metin": "Tepki mesafesi + fren mesafesi = kullanılabilir görüş mesafesi kabulüyle teorik hız sınırı hesaplanır. Görüş mesafesi sürücünün gerçek algılama mesafesi olarak ölçülmeli; yalnızca meteorolojik görüş ile karıştırılmamalıdır.",
+   "kaynak": "Açıklamalar!A8:B8"
+  },
+  {
+   "no": 7,
+   "baslik": "Yol eğimi",
+   "metin": "Eğim yüzde olarak girilir. Pozitif değer yokuş yukarı, negatif değer yokuş aşağıdır. Bu basitleştirilmiş modelde etkin yavaşlama a = g × (μ + eğim/100) alınır. Gerçek frenleme koşulları ayrıca incelenmelidir.",
+   "kaynak": "Açıklamalar!A9:B9"
+  },
+  {
+   "no": 8,
+   "baslik": "Sonuçların yorumu",
+   "metin": "“Durma mesafesi görüşü aşıyor” sonucu tek başına sürücünün kusurlu olduğunu veya kazanın kesinlikle önlenebilir olduğunu göstermez. Algılama, tehlikenin belirginleşmesi, müdahale olanağı, çarpışma geometrisi ve veri güvenilirliği ayrıca değerlendirilir.",
+   "kaynak": "Açıklamalar!A10:B10"
+  },
+  {
+   "no": 9,
+   "baslik": "Fren izi yoksa",
+   "metin": "Fren izi bulunmaması hızın sıfır veya düşük olduğunu kanıtlamaz. ABS, fren yapılmaması, yüzey/iz koşulları ve çarpışma öncesi manevra ihtimalleri değerlendirilmelidir.",
+   "kaynak": "Açıklamalar!A11:B11"
+  },
+  {
+   "no": 10,
+   "baslik": "Ayrı tutulacak veriler",
+   "metin": "Kamera hızını, fren izi hızını ve görüşe göre teorik hızı tek bir hücrede ortalamayın. Fark varsa veri kaynakları ve varsayımlar karşılaştırılmalıdır.",
+   "kaynak": "Açıklamalar!A12:B12"
+  },
+  {
+   "no": 11,
+   "baslik": "Kullanım sınırı",
+   "metin": "Bu çalışma hesaplama ve teknik inceleme yardımcısıdır. Resmî hız tespiti veya bilirkişi kanaati yerine geçmez; ölçüm ve model geçerliliği dosya bazında doğrulanmalıdır.",
+   "kaynak": "Açıklamalar!A13:B13"
+  }
+ ],
+ "kontrolTablosu": {
+  "baslik": "HIZ – REAKSİYON – FREN – DURMA MESAFESİ (KULLANICI PARAMETRELİ)",
+  "not": "Bu tablo, Sürücü Analizi sayfasındaki varsayılan μ=0,60, tepki süresi=1,50 sn, eğim=0 değerleriyle örnek hesap verir.",
+  "basliklar": [
+   "Hız (km/sa)",
+   "Hız (m/sn)",
+   "Tepki süresi (sn)",
+   "Tepki mesafesi (m)",
+   "Etkin yavaşlama (m/sn²)",
+   "Fren mesafesi (m)",
+   "Durma mesafesi (m)",
+   "50 m görüşte marj (m)"
+  ],
+  "hizlar": [
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90,
+   95,
+   100,
+   105,
+   110,
+   115,
+   120,
+   125,
+   130
+  ],
+  "gorusMesafesi": 50.0,
+  "mu": 0.6,
+  "tepkiSuresi": 1.5,
+  "g": 9.81,
+  "formuller": {
+   "B": "=A5/3.6",
+   "C": 1.5,
+   "D": "=B5*C5",
+   "E": "=9.81*0.6",
+   "F": "=B5^2/(2*E5)",
+   "G": "=D5+F5",
+   "H": "=50-G5"
+  },
+  "kaynak": "'Hız Kontrol Tablosu'!A4:H29"
+ }
+}

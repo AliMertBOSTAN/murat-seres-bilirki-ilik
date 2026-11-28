@@ -4,6 +4,7 @@ import type { EngineSettings, FactorDef } from '@/engine/types'
 import type { NormatifOverride } from '@/engine/normatif'
 import { CONTENT_VERSION } from '@/content'
 import { stampBases, trimAll, trimNormatif } from '@/engine/overrides'
+import { GFH_VARSAYILAN, type GfhAyar } from '@/modules/gorus-fren-hiz/compute'
 
 /** Bir yayın kaydı. `changes`: o yayında değişen alanlar ve yöneticinin her biri için yazdığı not. */
 export interface SettingsVersion { version: string; note: string; at: string; hash: string; by?: string; changes?: { key: string; label: string; kind: string; not?: string }[] }
@@ -35,6 +36,10 @@ export interface Settings {
   numberingScheme: 'v1' | 'v2' | 'ozel'
   duzeltmeler: { siklikEslemesi: boolean; kacinmaCarpan: boolean; kurumAnlam: boolean; rkEtiket: boolean; ekDosyaIncelemeDurumu: boolean }
   gunes: { thetaBands: { max: number; sinif: string; K: number }[]; varsayilanReaksiyon: number; varsayilanPitch: number; varsayilanUtcOfset: number; oneriEslemesi: Record<string, string> }
+  /** Görüş – Fren izi – Hız modülü varsayılanları (Excel sarı hücreleri ve Hız Kontrol Tablosu). */
+  gfh: GfhAyar
+  /** Kayıtlı ayarların gördüğü modüller: sonradan eklenen hazır modül, eski ayarlarda kendiliğinden açılır (yönetici kapatmışsa kapalı kalır). */
+  knownModules: string[]
   contentOverrides: Record<string, Partial<FactorDef>>
   listOverrides: Record<string, string[]>
   textOverrides: Record<string, string>
@@ -57,9 +62,14 @@ export interface Settings {
   lastHash: string
 }
 
+/** Varsayılan açık modüller (registry'deki hazır modüller). */
+/** knownModules alanından önceki sürümlerin bildiği modüller (kapatılmışlarsa yeniden açılmaz). */
+const ESKI_MODULLER = ['gunes-etkenligi', 'kacinma-mutalaa']
+export const VARSAYILAN_MODULLER = ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus-fren-hiz']
+
 export const DEFAULT_SETTINGS: Settings = {
   engine: { renderMode: 'excel', statusProfileOverride: null, vlookupExactAlways: true },
-  summaryScope: 'all', showDrafts: false, showLegacy: false, showExcelRefs: true, entityLimit: 6, enabledModules: ['gunes-etkenligi', 'kacinma-mutalaa'],
+  summaryScope: 'all', showDrafts: false, showLegacy: false, showExcelRefs: true, entityLimit: 6, enabledModules: [...VARSAYILAN_MODULLER], knownModules: [...VARSAYILAN_MODULLER], gfh: GFH_VARSAYILAN,
   reportAranmadi: 'tam', reportShowDrafts: false, numberingScheme: 'v1',
   duzeltmeler: { siklikEslemesi: false, kacinmaCarpan: false, kurumAnlam: false, rkEtiket: false, ekDosyaIncelemeDurumu: false },
   gunes: { thetaBands: [{ max: 5, sinif: 'Tam körlük', K: 0.1 }, { max: 10, sinif: 'Çok yüksek', K: 0.4 }, { max: 20, sinif: 'Yüksek', K: 0.6 }, { max: 45, sinif: 'Orta', K: 0.8 }, { max: 180, sinif: 'Düşük/önemsiz', K: 1 }],
@@ -79,6 +89,10 @@ export function mergeSettings(partial: Partial<Settings> | null | undefined): Se
     engine: { ...DEFAULT_SETTINGS.engine, ...(p.engine ?? {}) },
     duzeltmeler: { ...DEFAULT_SETTINGS.duzeltmeler, ...(p.duzeltmeler ?? {}) },
     gunes: { ...DEFAULT_SETTINGS.gunes, ...(p.gunes ?? {}) },
+    gfh: { ...DEFAULT_SETTINGS.gfh, ...(p.gfh ?? {}) },
+    // Yeni eklenen modüller: kayıtlı ayar onları hiç görmediyse aç
+    enabledModules: [...(p.enabledModules ?? DEFAULT_SETTINGS.enabledModules), ...VARSAYILAN_MODULLER.filter((m) => p.enabledModules && !(p.knownModules ?? ESKI_MODULLER).includes(m) && !p.enabledModules.includes(m))],
+    knownModules: [...VARSAYILAN_MODULLER],
     contentOverrides: p.contentOverrides ?? {}, listOverrides: p.listOverrides ?? {}, textOverrides: p.textOverrides ?? {}, reportMetaOverrides: p.reportMetaOverrides ?? {},
     evidenceOverrides: { added: p.evidenceOverrides?.added ?? [], edited: p.evidenceOverrides?.edited ?? {}, removed: p.evidenceOverrides?.removed ?? [] },
     profileOverrides: p.profileOverrides ?? {},

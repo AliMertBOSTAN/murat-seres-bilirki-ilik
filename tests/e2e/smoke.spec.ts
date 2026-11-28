@@ -115,6 +115,27 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await expect(page.locator('[data-etkili]')).toHaveCount(0)
   })
 
+  test('Görüş – Fren izi – Hız: girdiler Veri Girişi › Sürücüler, sonuç ve detay inceleme 1. Kazanın Yeri sayfasında, rapora girer', async ({ page }) => {
+    await page.goto('/dosya/giris')
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
+    await page.getByRole('tab', { name: /4\. Sürücüler/ }).click()
+    const blok = page.locator('#gfh-veri')
+    await blok.locator('[id="alan-suruculer[].gfh.gorusMesafesi"] input[type=text], [id="alan-suruculer[].gfh.gorusMesafesi"] input:not([type=checkbox])').first().fill('50')
+    await blok.locator('[id="alan-suruculer[].gfh.frenIzi"] input:not([type=checkbox])').fill('12')
+    await blok.locator('[id="alan-suruculer[].gfh.kameraMesafe"] input:not([type=checkbox])').fill('7,5')
+    await blok.locator('[id="alan-suruculer[].gfh.kameraSure"] input:not([type=checkbox])').fill('3,6')
+    await expect(blok.getByText('Hesaplanan durma mesafesi görüş içinde')).toBeVisible()
+    await page.locator('aside nav').getByRole('link', { name: /1\. Kazanın Yeri/ }).click()
+    const d = page.locator('#gfh')
+    await expect(d.getByText('61,16')).toBeVisible() // görüşe göre azami hız (Excel O5)
+    await expect(d.getByText(/Varsayılan parametre kullanıldı/)).toBeVisible()
+    await d.getByLabel('Fren izi — niteliği').selectOption('Etkin frenleme izi (tek evre)')
+    await page.locator('nav').getByRole('link', { name: /Rapor Önizleme|Önizleme/ }).first().click()
+    await expect(page.getByText('GÖRÜŞ MESAFESİ – FREN İZİ – HIZ ANALİZİ')).toBeVisible()
+    await expect(page.getByText('Etkin frenleme izi (tek evre)')).toBeVisible()
+  })
+
   test('sonuç, rapor önizleme ve güneş modülü açılır', async ({ page }) => {
     await page.goto('/dosya/giris')
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
@@ -155,11 +176,11 @@ test.describe('Rapor durum filtresi ve dosya kalıcılığı', () => {
     await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
     const f = page.getByRole('group', { name: 'Durum filtresi' })
     await f.locator('li').nth(0).getByRole('button', { name: 'yalnız' }).click()
-    await expect(page.getByText(/^8 sayfa\./)).toBeVisible() // kapak, taraflar, açıklamalar, yer-zaman, 2.1 kartı, modüller, sonuç
+    await expect(page.getByText(/^9 sayfa\./)).toBeVisible() // kapak, taraflar, açıklamalar, yer-zaman, görüş–fren–hız modülü, 2.1 kartı, modüller, sonuç
     await expect(f.getByRole('checkbox').nth(2)).not.toBeChecked()
     await page.waitForTimeout(800) // dosya kaydı 400 ms gecikmeli
     await page.reload()
     await expect(page.getByRole('group', { name: 'Durum filtresi' }).getByRole('checkbox').nth(2)).not.toBeChecked()
-    await expect(page.getByText(/^8 sayfa\./)).toBeVisible() // 2.1 kartının ETKEN durumu da kalıcı
+    await expect(page.getByText(/^9 sayfa\./)).toBeVisible() // 2.1 kartının ETKEN durumu da kalıcı
   })
 })

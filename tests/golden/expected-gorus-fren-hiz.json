@@ -1,0 +1,347 @@
+{
+ "kaynak": "Gorus_Mesafesi_Fren_Izi_Hiz_Analiz_Sistemi.xlsx",
+ "surucuAnalizi": [
+  {
+   "satir": 5,
+   "girdi": {
+    "gorusMesafesi": 50,
+    "frenIzi": 12,
+    "mu": 0.6,
+    "tepkiSuresi": 1.5,
+    "egim": 0,
+    "kameraMesafe": 7.5,
+    "kameraSure": 3.6
+   },
+   "cikti": {
+    "kameraHiz": 7.500000000000001,
+    "frenIziHiz": 42.787631857816116,
+    "etkinYavaslama": 5.886,
+    "tepkiMesafesi": 3.125,
+    "frenMesafesi": 0.368695020198588,
+    "durmaMesafesi": 3.493695020198588,
+    "gorusAzamiHiz": 61.15915321032223,
+    "gorusMarji": 46.50630497980141,
+    "onDegerlendirme": "Hesaplanan durma mesafesi görüş içinde"
+   }
+  },
+  {
+   "satir": 6,
+   "girdi": {
+    "gorusMesafesi": 60,
+    "frenIzi": 10,
+    "mu": 0.6,
+    "tepkiSuresi": 1.5,
+    "egim": 0,
+    "kameraMesafe": 8.5,
+    "kameraSure": 4.11
+   },
+   "cikti": {
+    "kameraHiz": 7.445255474452555,
+    "frenIziHiz": 39.05958525125427,
+    "etkinYavaslama": 5.886,
+    "tepkiMesafesi": 3.102189781021898,
+    "frenMesafesi": 0.3633322549732582,
+    "durmaMesafesi": 3.465522035995156,
+    "gorusAzamiHiz": 69.03303541352358,
+    "gorusMarji": 56.53447796400484,
+    "onDegerlendirme": "Hesaplanan durma mesafesi görüş içinde"
+   }
+  },
+  {
+   "satir": 7,
+   "girdi": {
+    "gorusMesafesi": null,
+    "frenIzi": null,
+    "mu": 0.6,
+    "tepkiSuresi": 1.5,
+    "egim": 0,
+    "kameraMesafe": null,
+    "kameraSure": null
+   },
+   "cikti": {
+    "kameraHiz": null,
+    "frenIziHiz": null,
+    "etkinYavaslama": 5.886,
+    "tepkiMesafesi": null,
+    "frenMesafesi": null,
+    "durmaMesafesi": null,
+    "gorusAzamiHiz": null,
+    "gorusMarji": null,
+    "onDegerlendirme": "Kamera verisi girilmedi"
+   }
+  },
+  {
+   "satir": 8,
+   "girdi": {
+    "gorusMesafesi": null,
+    "frenIzi": null,
+    "mu": 0.6,
+    "tepkiSuresi": 1.5,
+    "egim": 0,
+    "kameraMesafe": null,
+    "kameraSure": null
+   },
+   "cikti": {
+    "kameraHiz": null,
+    "frenIziHiz": null,
+    "etkinYavaslama": 5.886,
+    "tepkiMesafesi": null,
+    "frenMesafesi": null,
+    "durmaMesafesi": null,
+    "gorusAzamiHiz": null,
+    "gorusMarji": null,
+    "onDegerlendirme": "Kamera verisi girilmedi"
+   }
+  },
+  {
+   "satir": 9,
+   "girdi": {
+    "gorusMesafesi": null,
+    "frenIzi": null,
+    "mu": 0.6,
+    "tepkiSuresi": 1.5,
+    "egim": 0,
+    "kameraMesafe": null,
+    "kameraSure": null
+   },
+   "cikti": {
+    "kameraHiz": null,
+    "frenIziHiz": null,
+    "etkinYavaslama": 5.886,
+    "tepkiMesafesi": null,
+    "frenMesafesi": null,
+    "durmaMesafesi": null,
+    "gorusAzamiHiz": null,
+    "gorusMarji": null,
+    "onDegerlendirme": "Kamera verisi girilmedi"
+   }
+  }
+ ],
+ "hizKontrol": [
+  {
+   "hiz": 10,
+   "hizMs": 2.7777777777777777,
+   "tepkiMesafesi": 4.166666666666666,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 0.6554578136863786,
+   "durmaMesafesi": 4.822124480353045,
+   "marj": 45.17787551964695
+  },
+  {
+   "hiz": 15,
+   "hizMs": 4.166666666666667,
+   "tepkiMesafesi": 6.25,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 1.474780080794352,
+   "durmaMesafesi": 7.724780080794352,
+   "marj": 42.27521991920565
+  },
+  {
+   "hiz": 20,
+   "hizMs": 5.555555555555555,
+   "tepkiMesafesi": 8.333333333333332,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 2.6218312547455143,
+   "durmaMesafesi": 10.955164588078846,
+   "marj": 39.044835411921156
+  },
+  {
+   "hiz": 25,
+   "hizMs": 6.944444444444445,
+   "tepkiMesafesi": 10.416666666666668,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 4.096611335539866,
+   "durmaMesafesi": 14.513278002206533,
+   "marj": 35.48672199779347
+  },
+  {
+   "hiz": 30,
+   "hizMs": 8.333333333333334,
+   "tepkiMesafesi": 12.5,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 5.899120323177408,
+   "durmaMesafesi": 18.399120323177407,
+   "marj": 31.600879676822593
+  },
+  {
+   "hiz": 35,
+   "hizMs": 9.722222222222221,
+   "tepkiMesafesi": 14.583333333333332,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 8.029358217658137,
+   "durmaMesafesi": 22.61269155099147,
+   "marj": 27.38730844900853
+  },
+  {
+   "hiz": 40,
+   "hizMs": 11.11111111111111,
+   "tepkiMesafesi": 16.666666666666664,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 10.487325018982057,
+   "durmaMesafesi": 27.15399168564872,
+   "marj": 22.84600831435128
+  },
+  {
+   "hiz": 45,
+   "hizMs": 12.5,
+   "tepkiMesafesi": 18.75,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 13.273020727149166,
+   "durmaMesafesi": 32.02302072714917,
+   "marj": 17.976979272850834
+  },
+  {
+   "hiz": 50,
+   "hizMs": 13.88888888888889,
+   "tepkiMesafesi": 20.833333333333336,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 16.386445342159465,
+   "durmaMesafesi": 37.219778675492805,
+   "marj": 12.780221324507195
+  },
+  {
+   "hiz": 55,
+   "hizMs": 15.277777777777777,
+   "tepkiMesafesi": 22.916666666666664,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 19.82759886401295,
+   "durmaMesafesi": 42.74426553067961,
+   "marj": 7.255734469320387
+  },
+  {
+   "hiz": 60,
+   "hizMs": 16.666666666666668,
+   "tepkiMesafesi": 25,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 23.596481292709633,
+   "durmaMesafesi": 48.59648129270963,
+   "marj": 1.4035187072903668
+  },
+  {
+   "hiz": 65,
+   "hizMs": 18.055555555555554,
+   "tepkiMesafesi": 27.08333333333333,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 27.69309262824949,
+   "durmaMesafesi": 54.77642596158282,
+   "marj": -4.776425961582817
+  },
+  {
+   "hiz": 70,
+   "hizMs": 19.444444444444443,
+   "tepkiMesafesi": 29.166666666666664,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 32.11743287063255,
+   "durmaMesafesi": 61.28409953729921,
+   "marj": -11.284099537299213
+  },
+  {
+   "hiz": 75,
+   "hizMs": 20.833333333333332,
+   "tepkiMesafesi": 31.25,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 36.86950201985879,
+   "durmaMesafesi": 68.1195020198588,
+   "marj": -18.1195020198588
+  },
+  {
+   "hiz": 80,
+   "hizMs": 22.22222222222222,
+   "tepkiMesafesi": 33.33333333333333,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 41.94930007592823,
+   "durmaMesafesi": 75.28263340926156,
+   "marj": -25.282633409261564
+  },
+  {
+   "hiz": 85,
+   "hizMs": 23.61111111111111,
+   "tepkiMesafesi": 35.416666666666664,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 47.356827038840855,
+   "durmaMesafesi": 82.77349370550752,
+   "marj": -32.77349370550752
+  },
+  {
+   "hiz": 90,
+   "hizMs": 25,
+   "tepkiMesafesi": 37.5,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 53.092082908596666,
+   "durmaMesafesi": 90.59208290859667,
+   "marj": -40.592082908596666
+  },
+  {
+   "hiz": 95,
+   "hizMs": 26.38888888888889,
+   "tepkiMesafesi": 39.583333333333336,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 59.15506768519567,
+   "durmaMesafesi": 98.738401018529,
+   "marj": -48.738401018529004
+  },
+  {
+   "hiz": 100,
+   "hizMs": 27.77777777777778,
+   "tepkiMesafesi": 41.66666666666667,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 65.54578136863786,
+   "durmaMesafesi": 107.21244803530453,
+   "marj": -57.21244803530453
+  },
+  {
+   "hiz": 105,
+   "hizMs": 29.166666666666664,
+   "tepkiMesafesi": 43.75,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 72.26422395892324,
+   "durmaMesafesi": 116.01422395892324,
+   "marj": -66.01422395892324
+  },
+  {
+   "hiz": 110,
+   "hizMs": 30.555555555555554,
+   "tepkiMesafesi": 45.83333333333333,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 79.3103954560518,
+   "durmaMesafesi": 125.14372878938512,
+   "marj": -75.14372878938512
+  },
+  {
+   "hiz": 115,
+   "hizMs": 31.944444444444443,
+   "tepkiMesafesi": 47.916666666666664,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 86.68429586002357,
+   "durmaMesafesi": 134.60096252669024,
+   "marj": -84.60096252669024
+  },
+  {
+   "hiz": 120,
+   "hizMs": 33.333333333333336,
+   "tepkiMesafesi": 50,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 94.38592517083853,
+   "durmaMesafesi": 144.38592517083853,
+   "marj": -94.38592517083853
+  },
+  {
+   "hiz": 125,
+   "hizMs": 34.72222222222222,
+   "tepkiMesafesi": 52.08333333333333,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 102.41528338849666,
+   "durmaMesafesi": 154.49861672183,
+   "marj": -104.49861672182999
+  },
+  {
+   "hiz": 130,
+   "hizMs": 36.11111111111111,
+   "tepkiMesafesi": 54.16666666666666,
+   "etkinYavaslama": 5.886,
+   "frenMesafesi": 110.77237051299797,
+   "durmaMesafesi": 164.93903717966464,
+   "marj": -114.93903717966464
+  }
+ ]
+}

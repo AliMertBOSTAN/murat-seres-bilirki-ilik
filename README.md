@@ -100,6 +100,22 @@ Yalnız içerik (kod yok) için: `{ id, factors: FactorDef[], lists: {...} }` bi
 | 4 Ayarlar paneli, sürümleme, Netlify Functions/Blobs, içerik paketi | ✅ (profil matrisi düzenleme yeni paket sürümüyle) |
 | 5 A4 belge modu, PDF/DOCX, Excel içe aktarma, demo modu, Lighthouse, Playwright, Netlify yayını | ✅ kod; canlı URL için Netlify hesabı gerekir |
 
+## Test kullanıcıları (Ayarlar › Kullanıcılar)
+
+Yönetici, **Ayarlar › Kullanıcılar** sekmesinden test kullanıcısı (kullanıcı adı + parola + not) ekler ve siler. Liste merkezi depodadır (Netlify Blobs `users`; yerelde `.local-data/users/`), tüm tarayıcılarda geçerlidir. Tabloda tanımlanma tarihi, ekleyen, son giriş ve **PDF rapor** sayısı (Rapor Önizleme'de "PDF / Yazdır" ya da Ctrl+P ile açılan her yazdırma penceresi bir kez) görünür.
+
+- Test kullanıcıları "bilirkişi" rolündedir (Ayarlar'a giremez); token `USER_PASSCODE` ile imzalanır, bu yüzden Netlify'da `USER_PASSCODE` tanımlı olmalıdır.
+- Parola düz metin saklanmaz (PBKDF2-SHA256, tuzlu); sonradan görüntülenemez. Silinen kullanıcının açık oturumu bir sonraki denetimde (açılış / sekmeye dönüş) kapanır.
+- Uç noktalar: `POST /api/auth-login`, `GET /api/auth-me`, `GET|POST|DELETE /api/users`, `POST /api/usage`. Ortak çekirdek `netlify/functions/_usersCore.ts` (yerel `npm run dev` aynı kodu kullanır). Statik önizlemede (`npm run preview`) kullanıcı deposu yoktur.
+
+## Görüş Mesafesi – Fren İzi – Hız modülü
+
+Kaynak `Gorus_Mesafesi_Fren_Izi_Hiz_Analiz_Sistemi.xlsx` (içerik: `scripts/extract/build_gorus_fren_hiz.py` → `content/modules/gorus-fren-hiz/content.json`; `build:content` adım [6b]).
+- **Girdiler**: Veri Girişi › Sürücüler › sürücü başına görüş mesafesi, fren izi, kamera mesafesi / zaman aralığı (mavi) ve μ, tepki süresi, eğim (sarı; boşsa Ayarlar › Katsayılar varsayılanı, tepki süresi sürücünün reaksiyon süresi girilmişse ondan).
+- **Sonuç ve detay inceleme**: 1. Kazanın Yeri, Zamanı ve İstatistik sayfası (ve Modüller › Görüş – Fren İzi – Hız): Açıklamalar (11 madde), Excel tablosu (I–Q birebir), sürücü başına dayanak / doğrulama kayıtları, Hız Kontrol Tablosu.
+- **Rapor**: "1. Kazanın Yeri ve Zamanı"nın ardından modül bölümü. Ayarlar › Modüller'den kapatılabilir. Excel'e özgü durumlar tutarsızlık #50–54.
+- Altın test `tests/golden/gorus-fren-hiz.test.ts` (Excel önbellek değerleri).
+
 ## Etkili olabilir işareti (Veri Girişi)
 
 Veri Girişi'ndeki her maddenin altında **"Etkili olabilir"** kutusu vardır (taraf / görevlendirme bilgileri hariç). İşaretlenen madde:

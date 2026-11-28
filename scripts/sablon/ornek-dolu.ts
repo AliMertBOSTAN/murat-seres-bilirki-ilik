@@ -124,8 +124,27 @@ function doldur(): CaseData {
   cd.suruculer.forEach((s, i) => { (s as Record<string, unknown>).normatif = veri(surucuSet[i % 3], i, (id) => ({ hiz: id.startsWith('mtsklt') || id === 'prkn' ? [30, 60, 95][i % 3] : 50 })) })
   cd.yayalar.forEach((y, i) => { (y as Record<string, unknown>).normatif = veri(['yynk'], i) })
   cd.yolcular.forEach((y, i) => { (y as Record<string, unknown>).normatif = veri(['ylc'], i) })
+  // Görüş – Fren izi – Hız: 1.–2. sürücü Excel örnek satırları (Sürücü Analizi 5–6), 3. sürücü yokuş aşağı, durma mesafesi görüşü aşan örnek
+  const gfhGirdi = [
+    { gorusMesafesi: 50, frenIzi: 12, mu: 0.6, tepkiSuresi: 1.5, egim: 0, kameraMesafe: 7.5, kameraSure: 3.6 },
+    { gorusMesafesi: 60, frenIzi: 10, mu: 0.6, tepkiSuresi: 1.5, egim: 0, kameraMesafe: 8.5, kameraSure: 4.11 },
+    { gorusMesafesi: 35, frenIzi: 28, mu: 0.45, tepkiSuresi: 1.2, egim: -4, kameraMesafe: 18, kameraSure: 0.9 },
+  ]
+  const gfhInceleme = (i: number) => ({
+    muDayanak: ['Kuru asfalt; yüzey kaplaması 2.6 kartında', 'Kuru asfalt; keşifte yüzey yeni', 'Islak asfalt; olay saatinde yağış (hava durumu)'][i],
+    tepkiDayanak: ['Genel kabul 1,5 sn (beklenmeyen tehlike)', 'Genel kabul 1,5 sn', 'Tehlike önceden görülebilir: 1,2 sn'][i],
+    egimDayanak: ['Keşifte dijital eğim ölçer: %0', 'Proje profili: düz kesim', 'Keşif ölçümü: %4 yokuş aşağı (iniş)'][i],
+    gorusOlcum: ['Olay yerinde algılama mesafesi ölçüldü', 'Kamera / görüntüden belirlendi', 'Keşif / deneme sürüşüyle'][i],
+    kameraDogrulama: ['Doğrulandı', 'Kısmen doğrulandı', 'Doğrulandı'][i],
+    kameraNot: ['MOBESE 25 kare/sn; iki yer işareti arası 7,5 m', 'Araç içi kamera; zaman damgası 1 sn çözünürlüklü', 'İşyeri kamerası; kare sayımıyla 0,90 sn'][i],
+    frenIziNitelik: ['Etkin frenleme izi (tek evre)', 'Kesintili / kısmi iz', 'Etkin frenleme izi (tek evre)'][i],
+    frenIziNot: ['ABS yok; iz kesintisiz, lastikler uygun', 'ABS var; iz kesintili, ölçülen uzunluk alt sınırdır', 'ABS yok; ıslak zeminde düz iz'][i],
+    hizKarsilastirma: ['Kamera hızı fren izi hızından düşük: kamera ölçümü frenleme sonrası evreye ait', 'Fren izi hızı kesintili iz nedeniyle alt sınırdır', 'Kamera ve fren izi hızları yakın; görüşe göre azami hız aşılmış'][i],
+    degerlendirme: ['Durma mesafesi görüş içinde; algılama ve müdahale olanağı birlikte değerlendirildi', 'Ölçüm verileri sınırlı güvenilirliktedir; sonuç teknik inceleme amaçlıdır', 'Durma mesafesi görüşü aşıyor; tek başına kusur sonucu oluşturmaz, çarpışma geometrisi ayrıca incelendi'][i],
+  })
+  cd.suruculer.forEach((s, i) => { (s as Record<string, unknown>).gfh = { ...gfhGirdi[i % 3], inceleme: gfhInceleme(i % 3) } })
   // Veri girişinde "etkili olabilir" işaretleri (kartlarda / bölüm sayfalarında uyarı)
-  cd.etkili = ['yolCevre.gunDurumu', 'yolCevre.havaDurumu', 'suruculer[0].alkol', 'suruculer[1].psikoFizikselSuphe', 'araclar[0].cinsi', 'yayalar[1].kazaSonucu']
+  cd.etkili = ['yolCevre.gunDurumu', 'yolCevre.havaDurumu', 'suruculer[0].alkol', 'suruculer[2].gfh.gorusMesafesi', 'suruculer[1].psikoFizikselSuphe', 'araclar[0].cinsi', 'yayalar[1].kazaSonucu']
   cd.normatif = veri(NORMATIF.listeler.filter((l) => l.kapsam === 'dosya').map((l) => l.id), 0, (id) => ({ sorumluKurum: 'Çankaya Belediyesi', ...(NORMATIF.listeler.find((l) => l.id === id)!.bant.tur === 'hiz' ? { hiz: 50 } : {}) }))
   cd.rapor = { bolumler: {}, haricKartlar: [] }
   return cd

@@ -79,3 +79,36 @@ export async function loginRequest(username: string, password: string): Promise<
   const demo = DEMO_USERS.find((u) => u.username === uname && u.password === password)
   return demo ? { token: `local.${demo.role}.${Date.now()}`, role: demo.role, username: demo.username } : null
 }
+
+/* ---------------- Test kullanıcıları ve kullanım sayacı ---------------- */
+export interface KullaniciSatiri { username: string; rol: UserRole; yerlesik: boolean; createdAt: string | null; createdBy: string | null; note: string | null; lastLoginAt: string | null; pdfCount: number; lastPdfAt: string | null }
+export type KullaniciYaniti = { ok: true; users: KullaniciSatiri[] } | { ok: false; message: string; cevrimdisi?: boolean }
+
+async function kullaniciIstegi(method: 'GET' | 'POST' | 'DELETE', token: string, body?: unknown, query = ''): Promise<KullaniciYaniti> {
+  try {
+    const r = await fetch(`${base}/users${query}`, { method, headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
+    const isJson = (r.headers.get('content-type') ?? '').includes('application/json')
+    if (!isJson) return { ok: false, cevrimdisi: true, message: 'Kullanıcı deposu bu ortamda yok (statik önizleme). `npm run dev`, `netlify dev` ya da Netlify üzerinde çalıştırın.' }
+    const j = (await r.json()) as { users?: KullaniciSatiri[]; error?: string }
+    if (r.ok && j.users) return { ok: true, users: j.users }
+    return { ok: false, message: r.status === 401 ? `${j.error ?? 'Yetkisiz'} — yönetici olarak yeniden giriş yapın.` : (j.error ?? `HTTP ${r.status}`) }
+  } catch { return { ok: false, cevrimdisi: true, message: 'Sunucuya ulaşılamadı.' } }
+}
+export const kullanicilariGetir = (token: string) => kullaniciIstegi('GET', token)
+export const kullaniciEkle = (token: string, username: string, password: string, note?: string) => kullaniciIstegi('POST', token, { username, password, note })
+export const kullaniciSil = (token: string, username: string) => kullaniciIstegi('DELETE', token, undefined, `?username=${encodeURIComponent(username)}`)
+
+/** PDF / yazdırma sayacı (sunucu yoksa sessizce geçer). */
+export async function pdfSayaci(token: string): Promise<void> {
+  try { await fetch(`${base}/usage`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ olay: 'pdf' }), keepalive: true }) } catch { /* çevrimdışı */ }
+}
+
+/** Oturum geçerli mi? `false` yalnız sunucu açıkça reddederse (silinen test kullanıcısı / süresi dolmuş token). */
+export async function oturumGecerli(token: string): Promise<boolean> {
+  if (token.startsWith('local.')) return true
+  try {
+    const r = await fetch(`${base}/auth-me`, { headers: { authorization: `Bearer ${token}` }, cache: 'no-store' })
+    const isJson = (r.headers.get('content-type') ?? '').includes('application/json')
+    return !(r.status === 401 && isJson)
+  } catch { return true }
+}

@@ -12,6 +12,7 @@ import { cn } from '@/ui/cn'
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { listCases, loadCaseById } from '@/store/db'
 import { syncFromCentral } from '@/lib/centralSync'
+import { oturumGecerli } from '@/lib/central'
 
 interface NavItem { to: string; label: string; sheet?: string; badge?: string }
 interface NavGroup { title: string; items: NavItem[] }
@@ -31,8 +32,9 @@ export function AppShell() {
 
   // Merkezi (yayımlı) ayarlar: açılışta, sekmeye dönüşte ve 5 dakikada bir okunur; yönetici yayınlayınca tüm tarayıcılar güncellenir.
   useEffect(() => {
-    void syncFromCentral()
-    const onFocus = () => { if (document.visibilityState === 'visible') void syncFromCentral() }
+    const denetle = () => { const u = useAuthStore.getState().user; if (u) void oturumGecerli(u.token).then((ok) => { if (!ok) useAuthStore.getState().logout() }) }
+    void syncFromCentral(); denetle()
+    const onFocus = () => { if (document.visibilityState === 'visible') { void syncFromCentral(); denetle() } }
     document.addEventListener('visibilitychange', onFocus)
     window.addEventListener('focus', onFocus)
     const t = setInterval(() => void syncFromCentral(), 5 * 60 * 1000)

@@ -94,6 +94,14 @@ describe('SERES veri şablonu', () => {
     expect(bolumIsaretleri(c, ['suruculer'], 0)).toEqual(['suruculer[0].alkol'])
   })
 
+  it('Görüş – Fren izi – Hız modül verisi sürücü sayfasından okunur; Excel ile aynı hesap', async () => {
+    const { cozumle, GFH_VARSAYILAN } = await import('@/modules/gorus-fren-hiz/compute')
+    const a = cozumle(c.suruculer[0], 0, GFH_VARSAYILAN)
+    expect(a.sonuc.gorusAzamiHiz as number).toBeCloseTo(61.15915321032223, 9)
+    expect(cozumle(c.suruculer[2], 2, GFH_VARSAYILAN).sonuc.onDegerlendirme).toBe('Durma mesafesi görüşü aşıyor')
+    expect((c.suruculer[1].gfh as { inceleme: Record<string, string> }).inceleme.frenIziNitelik).toBe('Kesintili / kısmi iz')
+  })
+
   it('boş şablon da tanınır; içe aktarınca boş dosya olur', () => {
     const b = oku('ornek-dosyalar/SERES_veri_sablonu_bos.xlsx')
     expect(isVeriSablonu(b)).toBe(true)

@@ -819,6 +819,9 @@ def main():
     n_expected_v2 = build_v2.build_expected_v2(V2, out)
     print("[6] Güneş modülü içeriği")
     build_gunes_content()
+    print("[6b] Görüş – Fren izi – Hız modülü (Gorus_Mesafesi_Fren_Izi_Hiz_Analiz_Sistemi.xlsx)")
+    import build_gorus_fren_hiz  # noqa: E402
+    build_gorus_fren_hiz.main()
     print("[7] Logolar (Excel'deki görseller docs/excel-logolar altına; uygulama logosu public/brand/logo.jpg elle yönetilir)")
     os.makedirs(os.path.join(ROOT, "docs/excel-logolar"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "public/brand"), exist_ok=True)

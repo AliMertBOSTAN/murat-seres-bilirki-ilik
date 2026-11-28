@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
+import { useAuthStore } from '@/store/authStore'
+import { pdfSayaci } from '@/lib/central'
 import { useAllResults, useSummary, keyOf, groupTitle } from '@/engine/selectors'
 import { PARTY_LABELS, CONTENT_VERSION, GROUP_META, INPUT_FIELDS } from '@/content'
 import { cardRoute } from '@/engine/routes'
@@ -33,6 +35,13 @@ const bos = (v: unknown) => v === null || v === undefined || String(v).trim() ==
 interface Eksik { id: string; level: 'hata' | 'uyari'; label: string; to: string }
 
 export function RaporOnizlemePage() {
+  // PDF / yazdırma sayacı (Ayarlar › Kullanıcılar): düğme ya da Ctrl+P — her yazdırma penceresi bir kez sayılır
+  useEffect(() => {
+    let son = 0
+    const say = () => { const u = useAuthStore.getState().user; if (!u || Date.now() - son < 2000) return; son = Date.now(); void pdfSayaci(u.token) }
+    window.addEventListener('beforeprint', say)
+    return () => window.removeEventListener('beforeprint', say)
+  }, [])
   const c = useCaseStore((s) => s.caseData)
   const setField = useCaseStore((s) => s.setField)
   const setFields = useCaseStore((s) => s.setFields)
@@ -92,6 +101,11 @@ export function RaporOnizlemePage() {
     <table className="w-full text-[12px]"><tbody>
       {([['kazaYeri.tarih', formatDateTR(c.kazaYeri.tarih)], ['kazaYeri.haftaninGunu', weekdayTR(c.kazaYeri.tarih)], ['kazaYeri.saat', formatTimeTR(c.kazaYeri.saat)], ['dosya.il', c.dosya.il], ['dosya.ilce', c.dosya.ilce], ['kazaYeri.mahalle', c.dosya.mahalle || c.kazaYeri.mahalle], ['kazaYeri.adres', c.kazaYeri.adres], ['kazaYeri.daireNo', c.kazaYeri.daireNo], ['kazaYeri.istikametinden', c.kazaYeri.istikametinden], ['kazaYeri.istikametine', c.kazaYeri.istikametine], ['kazaYeri.onunde', c.kazaYeri.onunde]] as [string, unknown][]).filter(([p, v], i) => i < 7 || !bos(v)).map(([p, v]) => <tr key={p}><td className="w-56 border border-black px-2 py-0.5 font-bold">{YER_ZAMAN_LABEL[p] ?? p}</td><td className="border border-black px-2 py-0.5">{String(v ?? '')}</td></tr>)}
     </tbody></table>) })
+  // 1. bölüme bağlı modüller (ör. Görüş – Fren izi – Hız)
+  for (const m of etkinModuller) if (m.ReportSection && m.manifest.reportSections?.some((s) => s.after === 'yer-zaman') && dahil(modulBolumId(m))) {
+    const Sec = m.ReportSection
+    pages.push({ title: m.manifest.reportSections![0].title, body: <Sec caseData={c} settings={settings} /> })
+  }
   // Kart grupları (grup sırası ORDER; modül bölümleri ilgili grubun ardına gelir)
   const raporKartlari: EvaluatedCard[] = []
   for (const g of order) {
@@ -163,7 +177,8 @@ export function RaporOnizlemePage() {
               </div>
               <DurumFiltresi cards={groups.flatMap((x) => x.cards)} haric={haricDurum} onToggle={toggleDurum} onYalniz={yalnizDurum} onHepsi={() => setField('rapor.haricDurumlar', [])} />
               <ul className="space-y-1 text-sm">
-                {SABIT_BOLUMLER.map((b) => <li key={b.id}><BolumKutusu checked={dahil(b.id)} onChange={(v) => setField(`rapor.bolumler.${b.id}`, v)} label={b.label} /></li>)}
+                {SABIT_BOLUMLER.map((b) => <li key={b.id} className="space-y-1"><BolumKutusu checked={dahil(b.id)} onChange={(v) => setField(`rapor.bolumler.${b.id}`, v)} label={b.label} />
+                  {etkinModuller.filter((m) => m.manifest.reportSections?.some((s) => s.after === b.id)).map((m) => <BolumKutusu key={m.manifest.id} checked={dahil(modulBolumId(m))} onChange={(v) => setField(`rapor.bolumler.${modulBolumId(m)}`, v)} label={<span>{m.manifest.reportSections![0].title} <Badge tone="cam" className="ml-1">modül</Badge></span>} />)}</li>)}
                 {order.map((g) => {
                   const grp = groups.find((x) => x.g === g)
                   const moduller = etkinModuller.filter((m) => m.manifest.reportSections?.some((s) => s.after === g))

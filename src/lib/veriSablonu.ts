@@ -18,6 +18,7 @@
 import { CONTENT_VERSION, INPUT_FIELDS, listItems } from '@/content'
 import { getPath, setPath } from '@/engine/path'
 import { kosulSecimEslesir } from '@/engine/selectors'
+import { GFH_SABLON_ALANLARI } from '@/modules/gorus-fren-hiz/alanlar'
 import { ETKILI_NOTU, isaretlenebilir, kodluEtiket, sablonYolu } from '@/engine/etkili'
 import { newCase, normalizeCase, type CaseData, type EntityKind } from '@/model/case'
 import type { FactorDef, FactorEntry } from '@/engine/types'
@@ -59,10 +60,13 @@ export function dosyaAlanlari(): { path: string; bolum: string; label: string; l
 
 export function varlikAlanlari(kind: EntityKind): { path: string; label: string; listKey: string | null; options: string[] }[] {
   const fk = VARLIK_SAYFALARI.find((v) => v.kind === kind)!.factorKind
-  return FIELDS.grs1.filter((f) => f.kind === fk).map((f) => {
+  const temel = FIELDS.grs1.filter((f) => f.kind === fk).map((f) => {
     const opts = f.options?.length ? f.options : listItems(f.listId ?? undefined)
     return { path: f.path, label: f.label, listKey: opts.length ? (f.listId ?? `alan:${f.path}`) : null, options: opts }
   })
+  // Görüş – Fren izi – Hız modülü (ölçüm girdileri + detay inceleme kayıtları)
+  const modul = kind === 'suruculer' ? GFH_SABLON_ALANLARI.map((f) => ({ path: f.path, label: f.label, listKey: f.options ? `alan:${f.path}` : null, options: f.options ?? [] })) : []
+  return [...temel, ...modul]
 }
 
 const str = (v: unknown) => (v === undefined || v === null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v))

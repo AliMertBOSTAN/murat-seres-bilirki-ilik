@@ -6,6 +6,7 @@ import { CONSTANTS, ISTATISTIK_METINLERI, listItems } from '@/content'
 import { computeIstatistik, type IstatistikRef, type IstatistikResult } from '@/engine/istatistik'
 import { loadIstatistikRef } from '@/data/reference'
 import { BolumEtkiliOzet } from '@/components/EtkiliUyari'
+import { GfhDetay } from '@/modules/gorus-fren-hiz/ui'
 import { Field, TextInput, ComboInput, Select, PageHeader, Badge, Drawer } from '@/ui/primitives'
 import { formatNumberTR, formatDateTR, weekdayTR, formatTimeTR } from '@/engine/excel-compat'
 
@@ -105,6 +106,7 @@ export function YerIstatistikPage() {
           </div>
         </section>
       </div>
+      <GfhDetay />
       <Drawer open={why} onClose={() => setWhy(false)} title="Neden? — Sayfa 2 hesapları">
         <ol className="space-y-2 text-sm">{res?.provenance.map((p, i) => <li key={i}><b>{p.step}:</b> {p.detail}{p.source && <div className="font-mono text-[11px] text-camgobegi">Excel: {p.source}</div>}</li>)}</ol>
       </Drawer>

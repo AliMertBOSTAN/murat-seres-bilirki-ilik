@@ -1,6 +1,7 @@
 import type { ModuleDefinition, ModuleManifest } from './types'
 import { gunesModule } from './gunes-etkenligi'
 import { kacinmaModule } from './kacinma-mutalaa'
+import { gorusFrenHizModule } from './gorus-fren-hiz'
 
 function skeleton(id: string, name: string, description: string, after = 'sonuc'): ModuleDefinition {
   const manifest: ModuleManifest = { id, name, version: '0.0.0', kind: 'compute', description, status: 'gelistiriliyor', inputs: [], outputs: [], pages: [{ route: `/modul/${id}`, title: name }], reportSections: [{ id, title: name, after }] }
@@ -11,6 +12,7 @@ function skeleton(id: string, name: string, description: string, after = 'sonuc'
 export const MODULE_DEFS: ModuleDefinition[] = [
   kacinmaModule,
   gunesModule,
+  gorusFrenHizModule,
   skeleton('istatistik-risk', 'İstatistik ve Risk Modülü', 'Yol kesimi, nüfus ve taşıt verilerinden risk ve olası sıklık değerlendirmesi (bağımsız eklenti olarak).'),
   skeleton('ayna', 'Ayna Görüş Analizi', 'Araç aynalarının görüş alanı ve kör nokta değerlendirmesi.'),
   skeleton('zaman-mesafe', 'Zaman–Mesafe Analizi', 'Araçların zaman–mesafe diyagramı, görüş mesafesi ve reaksiyon süresi hesapları.'),

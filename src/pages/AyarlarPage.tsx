@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { GFH, GFH_VARSAYILAN } from '@/modules/gorus-fren-hiz/compute'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useSettingsStore, DEFAULT_SETTINGS, type Settings, type EvidenceOverrides, type CustomGroup } from '@/store/settingsStore'
 import { ALL_FACTORS, FACTOR_BY_ID, LISTS, STATUS_PROFILES, STATUS_PROFILE_BY_ID, STATUS_INPUTS, CONSTANTS, EVIDENCE_CODES, LEGAL_TEXTS, REPORT_META, CONTENT_VERSION, effectiveEvidenceCodes, packageEvidenceCodes, evidenceGroupOf, effectiveProfileList, type EvidenceCode } from '@/content'
@@ -17,6 +18,7 @@ import { blankFactor, copyFactor, newGroupId, withOptionTables, withoutOption } 
 import { YayinPanel, usePendingChanges, setChangeNote } from '@/pages/ayarlar/YayinPanel'
 import { NormatifEditor } from '@/pages/ayarlar/NormatifEditor'
 import { useAuthStore } from '@/store/authStore'
+import { KullanicilarPanel } from './ayarlar/KullanicilarPanel'
 import inputFields from '@content/core/input-fields.json'
 
 const INPUT_LABELS: Record<string, string> = Object.fromEntries((inputFields.grs1 as { path: string; label: string }[]).map((f) => [f.path, f.label]))
@@ -24,7 +26,7 @@ const INPUT_LABELS: Record<string, string> = Object.fromEntries((inputFields.grs
 const SECTIONS = [
   { id: 'yayin', label: 'Yayın' }, { id: 'genel', label: 'Genel' }, { id: 'bilgi-bankasi', label: 'Bilgi Bankası' }, { id: 'listeler', label: 'Listeler' }, { id: 'kurallar', label: 'Kural Profilleri' }, { id: 'katsayilar', label: 'Katsayılar ve Sabitler' },
   { id: 'referans', label: 'Referans Veriler' }, { id: 'delil', label: 'Delil Kodları' }, { id: 'hukuki', label: 'Hukuki Metinler' }, { id: 'meta', label: 'Rapor Meta ve Kimlik' },
-  { id: 'numaralandirma', label: 'Numaralandırma' }, { id: 'moduller', label: 'Modüller' }, { id: 'surum', label: 'Sürüm Geçmişi' }, { id: 'tutarsizlik', label: 'Tutarsızlık Raporu' },
+  { id: 'numaralandirma', label: 'Numaralandırma' }, { id: 'moduller', label: 'Modüller' }, { id: 'kullanicilar', label: 'Kullanıcılar' }, { id: 'surum', label: 'Sürüm Geçmişi' }, { id: 'tutarsizlik', label: 'Tutarsızlık Raporu' },
 ] as const
 type SectionId = (typeof SECTIONS)[number]['id']
 
@@ -84,6 +86,7 @@ export function AyarlarPage() {
         {tab === 'meta' && <Meta settings={settings} update={update} />}
         {tab === 'numaralandirma' && <Numaralandirma settings={settings} update={update} />}
         {tab === 'moduller' && <Moduller settings={settings} update={update} />}
+        {tab === 'kullanicilar' && <KullanicilarPanel token={token} />}
         {tab === 'surum' && <Surum settings={settings} reset={reset} />}
         {tab === 'tutarsizlik' && <Tutarsizlik settings={settings} update={update} />}
       </div>
@@ -630,6 +633,16 @@ function Katsayilar({ settings, update }: P) {
         </div>
         <h4 className="etiket mt-3 mb-1">Önlenebilecek kazalar ağırlıkları (2.!Z81:Z83)</h4>
         <div className="text-xs">{c.onlenebilecekKazalar.map((k) => `${k.ad}: ${k.agirlik}`).join(' · ')}</div>
+      </div>
+      <div className="kart p-4 lg:col-span-2"><h3 className="mb-1 font-semibold text-lacivert">Görüş – Fren izi – Hız modülü — varsayılanlar</h3>
+        <p className="mb-2 text-xs text-gri">Veri Girişi'nde boş bırakılan sarı (parametre) hücrelerde ve Hız Kontrol Tablosu'nda kullanılır. Paket değerleri {GFH.kaynak} dosyasından: μ {GFH_VARSAYILAN.mu} · tepki {GFH_VARSAYILAN.tepkiSuresi} sn · eğim %{GFH_VARSAYILAN.egim} · g {GFH_VARSAYILAN.g} · kontrol görüşü {GFH_VARSAYILAN.kontrolGorus} m.</p>
+        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {([['mu', 'Sürtünme katsayısı μ', '0.01'], ['tepkiSuresi', 'Tepki süresi (sn)', '0.1'], ['egim', 'Yol eğimi (%)', '0.5'], ['g', 'Yerçekimi g (m/sn²)', '0.01'], ['kontrolGorus', 'Kontrol tablosu görüş (m)', '1']] as const).map(([k, l, st]) => (
+            <Field key={k} label={l}><TextInput type="number" step={st} value={settings.gfh[k]} onChange={(v) => update({ gfh: { ...settings.gfh, [k]: Number(v) } })} className={settings.gfh[k] !== GFH_VARSAYILAN[k] ? 'bg-altin-100' : ''} /></Field>
+          ))}
+          <Field label="Kontrol tablosu hızları (km/sa)"><TextInput value={settings.gfh.kontrolHizlar.join(', ')} onChange={(v) => { const a = v.split(/[;,\s]+/).map(Number).filter((x) => Number.isFinite(x) && x > 0); if (a.length) update({ gfh: { ...settings.gfh, kontrolHizlar: a } }) }} /></Field>
+        </div>
+        <button className="btn-ghost mt-2 !py-0.5 text-xs" onClick={() => update({ gfh: GFH_VARSAYILAN })}>Paket değerlerine dön</button>
       </div>
       <div className="kart p-4 lg:col-span-2"><h3 className="mb-2 font-semibold text-lacivert">Güneş modülü — θ bantları ve varsayılanlar</h3>
         <div className="grid gap-3 sm:grid-cols-3">
