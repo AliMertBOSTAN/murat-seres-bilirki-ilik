@@ -4,6 +4,7 @@ import type { CaseData } from '@/model/case'
 import { ENTITY_KIND_BY_FACTOR } from '@/model/case'
 import type { FactorDef, FactorEntry, FactorResult } from './types'
 import { evaluateFactor } from './factor'
+import { applyOverride } from './overrides'
 import { findEntry, useCaseStore } from '@/store/caseStore'
 import { useSettingsStore, type Settings } from '@/store/settingsStore'
 import { buildSummary } from './summary'
@@ -27,7 +28,7 @@ export function effectiveFactors(settings: Settings): FactorDef[] {
   const removed = new Set(settings.removedFactors ?? [])
   const custom = settings.customFactors ?? []
   const base = [...ALL_FACTORS.filter((f) => !removed.has(f.id) && (settings.showLegacy || !f.legacy)), ...custom.filter((f) => !removed.has(f.id))]
-  const list = base.map((f, i) => ({ def: (ov[f.id] ? ({ ...f, ...ov[f.id] } as FactorDef) : f), i }))
+  const list = base.map((f, i) => ({ def: applyOverride(f, ov[f.id]), i }))
   const order = groupOrder(settings)
   const gi = (g: string) => { const k = order.indexOf(g); return k < 0 ? order.length : k }
   const ord = (d: FactorDef) => (typeof d.order === 'number' && Number.isFinite(d.order) ? d.order : (PACKAGE_ORDER.get(d.id) ?? 1000))

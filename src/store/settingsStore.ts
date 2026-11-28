@@ -1,7 +1,9 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { EngineSettings, FactorDef } from '@/engine/types'
+import type { NormatifOverride } from '@/engine/normatif'
 import { CONTENT_VERSION } from '@/content'
+import { stampBases, trimAll, trimNormatif } from '@/engine/overrides'
 
 /** Bir yayın kaydı. `changes`: o yayında değişen alanlar ve yöneticinin her biri için yazdığı not. */
 export interface SettingsVersion { version: string; note: string; at: string; hash: string; by?: string; changes?: { key: string; label: string; kind: string; not?: string }[] }
@@ -46,6 +48,10 @@ export interface Settings {
   customGroups: CustomGroup[]
   /** Yayınlanmamış değişikliklere yöneticinin yazdığı açıklamalar (anahtar: settingsDiff değişiklik anahtarı). Yayında geçmişe taşınır. */
   changeNotes: Record<string, string>
+  /** Her düzenlenen alan için düzenleme anındaki paket değerinin özeti (engine/overrides). Paket sonradan değişirse Yayın sekmesinde çakışma olarak görünür. */
+  overrideBase: Record<string, string>
+  /** Normatif kural listelerine yönetici düzenlemeleri (liste adı, maddeler: metin, başlık, ağırlıklar). */
+  normatifOverrides: Record<string, NormatifOverride>
   version: string
   history: SettingsVersion[]
   lastHash: string
@@ -61,14 +67,14 @@ export const DEFAULT_SETTINGS: Settings = {
   contentOverrides: {}, listOverrides: {}, textOverrides: {}, reportMetaOverrides: {},
   evidenceOverrides: { added: [], edited: {}, removed: [] },
   profileOverrides: {},
-  customFactors: [], removedFactors: [], customGroups: [], changeNotes: {},
+  customFactors: [], removedFactors: [], customGroups: [], changeNotes: {}, overrideBase: {}, normatifOverrides: {},
   version: `${CONTENT_VERSION}`, history: [{ version: CONTENT_VERSION, note: 'Paketle gelen varsayılan içerik (EĞİTİM 001 v2 + v1 arşivi)', at: '2026-10-25T00:00:00Z', hash: 'paket' }], lastHash: 'paket',
 }
 
 /** Eski (persist edilmiş ya da dışa aktarılmış) ayarları DEFAULT_SETTINGS ile tamamlar; eksik alanlar varsayılandan gelir. */
 export function mergeSettings(partial: Partial<Settings> | null | undefined): Settings {
   const p = partial ?? {}
-  return {
+  return normalizeOverrides({
     ...DEFAULT_SETTINGS, ...p,
     engine: { ...DEFAULT_SETTINGS.engine, ...(p.engine ?? {}) },
     duzeltmeler: { ...DEFAULT_SETTINGS.duzeltmeler, ...(p.duzeltmeler ?? {}) },
@@ -78,7 +84,16 @@ export function mergeSettings(partial: Partial<Settings> | null | undefined): Se
     profileOverrides: p.profileOverrides ?? {},
     customFactors: p.customFactors ?? [], removedFactors: p.removedFactors ?? [], customGroups: p.customGroups ?? [], changeNotes: p.changeNotes ?? {},
     history: p.history ?? DEFAULT_SETTINGS.history,
-  }
+    overrideBase: p.overrideBase ?? {},
+    normatifOverrides: p.normatifOverrides ?? {},
+  })
+}
+
+/** Düzenlemelerden pakete eşit kısımları ayıklar (eski sürümlerin tam ST-02 kopyaları dahil) ve eksik tabanları yazar. */
+export function normalizeOverrides(s: Settings): Settings {
+  const contentOverrides = trimAll(s.contentOverrides)
+  const normatifOverrides = trimNormatif(s.normatifOverrides ?? {})
+  return { ...s, contentOverrides, normatifOverrides, overrideBase: stampBases({ ...s, contentOverrides, normatifOverrides }) }
 }
 
 export async function hashSettings(s: Settings): Promise<string> {
@@ -129,7 +144,11 @@ export const useSettingsStore = create<SettingsStore>()(
       settings: DEFAULT_SETTINGS,
       adminToken: null,
       sync: INITIAL_SYNC,
-      update: (patch) => set((st) => ({ settings: { ...st.settings, ...(typeof patch === 'function' ? patch(st.settings) : patch) }, sync: { ...st.sync, dirty: true } })),
+      update: (patch) => set((st) => {
+        const next = { ...st.settings, ...(typeof patch === 'function' ? patch(st.settings) : patch) }
+        const touched = next.contentOverrides !== st.settings.contentOverrides || next.listOverrides !== st.settings.listOverrides || next.normatifOverrides !== st.settings.normatifOverrides
+        return { settings: touched ? normalizeOverrides(next) : next, sync: { ...st.sync, dirty: true } }
+      }),
       prepareVersion: async (note, by, changes) => {
         const s = get().settings
         const [maj, min, pat] = s.version.split('.').map(Number)

@@ -82,3 +82,36 @@ describe('merkezi depo (yayın)', () => {
     expect((await put(kv, admin, { settings: { lastHash: 'b' }, baseHash: 'a' })).status).toBe(200)
   })
 })
+
+describe('yeni kod/içerik sürümünde yönetici düzenlemeleri korunur', async () => {
+  const { applyOverride, trimOverride, findConflicts, stampBases, hashOf } = await import('@/engine/overrides')
+  const { mergeSettings } = await import('@/store/settingsStore')
+  const def = ALL_FACTORS.find((f) => f.id === 'yol-elemanlari.gun-durumu')!
+
+  it('yalnız değiştirilen ST-02 bölümü saklanır; diğer bölümler paketten gelir', () => {
+    const eskiTamKopya = { st02: { ...def.st02!, tanim: 'Yöneticinin tanımı' } }
+    const t = trimOverride(def, eskiTamKopya)!
+    expect(Object.keys(t.st02!)).toEqual(['tanim'])
+    // Paket sınıf listesini güncellemiş olsun → yönetici tanımı kalır, sınıflar yeni paketten
+    const yeniPaket = { ...def, st02: { ...def.st02!, siniflar: [{ kod: 'YENİ', ad: 'Yeni sınıf', aciklama: '', grup: '', row: 0 }] } }
+    const eff = applyOverride(yeniPaket, t)
+    expect(eff.st02!.tanim).toBe('Yöneticinin tanımı')
+    expect(eff.st02!.siniflar[0].kod).toBe('YENİ')
+  })
+
+  it('yüklenen eski ayarda tam ST-02 kopyası ayıklanır, taban yazılır', () => {
+    const s = mergeSettings({ contentOverrides: { [def.id]: { st02: { ...def.st02!, sonuc: 'Düzenlenmiş sonuç' } } } })
+    expect(Object.keys(s.contentOverrides[def.id].st02!)).toEqual(['sonuc'])
+    expect(s.overrideBase[`c:${def.id}:st02.sonuc`]).toBe(hashOf(def.st02!.sonuc))
+  })
+
+  it('paket düzenlenen alanı sonradan değiştirirse çakışma; etken pakette yoksa sahipsiz', () => {
+    const s = { contentOverrides: { [def.id]: { title: 'X' }, 'yok.olan-etken': { title: 'Y' } } as Record<string, Partial<typeof def>>, listOverrides: {}, overrideBase: { [`c:${def.id}:title`]: 'eski-paket-ozeti' } }
+    const c = findConflicts(s)
+    expect(c.find((x) => x.kind === 'paket-degisti')?.key).toBe(`c:${def.id}:title`)
+    expect(c.find((x) => x.kind === 'sahipsiz')?.key).toBe('c:yok.olan-etken')
+    // "Düzenlememi koru" → taban güncel paket özetine çekilince çakışma kalkar
+    const kept = { ...s, overrideBase: stampBases({ ...s, overrideBase: {} }) }
+    expect(findConflicts(kept).filter((x) => x.kind === 'paket-degisti')).toEqual([])
+  })
+})

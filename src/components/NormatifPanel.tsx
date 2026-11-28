@@ -1,0 +1,165 @@
+/**
+ * Normatif kurallar paneli (Trafik Kazası Bilirkişiliği 001.xlsb). Tek bileşen, dört kapsam:
+ *   surucu → suruculer[i].normatif · yaya → yayalar[i].normatif · yolcu → yolcular[i].normatif · dosya → normatif (yol ve çevre)
+ * Sürücü ve dosya kapsamında birden çok liste seçilebilir (ör. Kavşak + Park); yaya ve yolcuda tek liste otomatik açıktır.
+ */
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useCaseStore } from '@/store/caseStore'
+import { useSettingsStore } from '@/store/settingsStore'
+import { getPath } from '@/engine/path'
+import { Badge, Field, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
+import { HIZ_BANTLARI, NORMATIF, hesaplaListe, listelerOf, normalizeVeri, seciliListeler, cevapVar, type ListeSonuc, type NormatifCevap, type NormatifKapsam, type NormatifKayit, type NormatifListe, type NormatifVeri } from '@/engine/normatif'
+
+const CEVAPLAR = ['Evet', 'Hayır', 'Belirsiz', 'Aranmadı'] as const
+const fmt = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 })
+const KD_UYGULAMA: Record<string, string> = { toplam1: 'Toplam = Σ × (1 + KD)', toplam: 'Toplam = Σ × KD', madde: 'Her madde puanı × KD', grup: 'Kavşak kuralları toplamı × KD' }
+
+export const normatifYolu = (kapsam: NormatifKapsam, index: number | null) =>
+  kapsam === 'dosya' ? 'normatif' : `${kapsam === 'surucu' ? 'suruculer' : kapsam === 'yaya' ? 'yayalar' : 'yolcular'}[${index ?? 0}].normatif`
+
+function Ozet({ r }: { r: ListeSonuc }) {
+  const items: [string, string | number, boolean?][] = [['İşlem yapılan madde', r.islem], ['Kurala aykırı', r.aykiri], ['Kurala uyma', r.uyma],
+    [r.liste.toplam === 'ortalama' ? 'Ortalama' : 'Ara toplam', fmt(r.araToplam)], ['Toplam ceza', fmt(r.toplam), true]]
+  return (
+    <dl className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+      {items.map(([k, v, vurgu]) => <div key={k} className={`rounded-lg border px-2 py-1.5 ${vurgu ? 'border-altin/60 bg-altin-100' : 'border-krem-200 bg-white'}`}><dt className="text-[10px] uppercase tracking-wider text-gri">{k}</dt><dd className="font-mono text-base font-semibold text-lacivert">{v}</dd></div>)}
+    </dl>
+  )
+}
+
+function ListeBolumu({ liste, kayit, yolHizi, onChange, onRemove }: { liste: NormatifListe; kayit: NormatifKayit; yolHizi: unknown; onChange: (k: NormatifKayit) => void; onRemove?: () => void }) {
+  const showRefs = useSettingsStore((s) => s.settings.showExcelRefs)
+  const r = hesaplaListe(liste, kayit, yolHizi)
+  const set = (patch: Partial<NormatifKayit>) => onChange({ ...kayit, ...patch })
+  const setCevap = (key: string, v: NormatifCevap) => set({ cevaplar: { ...(kayit.cevaplar ?? {}), [key]: v } })
+  const setSeviye = (key: string, v: string) => set({ seviyeler: { ...(kayit.seviyeler ?? {}), [key]: Number(v) } })
+  const kdOps = useMemo(() => { const s = new Set([...NORMATIF.kusurDegerleri, liste.kd?.varsayilan ?? 1]); return [...s].sort((a, b) => a - b).map((x) => ({ value: String(x), label: x.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) })) }, [liste.kd?.varsayilan])
+  let sira = 0
+  let grup = ''
+  return (
+    <div className="space-y-3 rounded-lg border border-krem-200 p-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <h4 className="font-semibold text-lacivert">{liste.ad}</h4>
+        {showRefs && <Badge tone="gri">{liste.kaynak}</Badge>}
+        {r.islem > 0 && <span className="rounded-full border border-altin/60 bg-altin-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-bronz">Toplam {fmt(r.toplam)}</span>}
+        {onRemove && <button className="btn-ghost ml-auto !py-0.5 text-xs text-red-700" onClick={onRemove} title="Listeyi bu kayıttan çıkar (cevaplar silinmez)">Çıkar</button>}
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {liste.kd && <Field label={liste.kd.etiket ?? 'Kusur değeri (KD)'} hint={`${KD_UYGULAMA[liste.kd.uygulama]}. Excel'de ${liste.kd.kaynak} hücresine ${NORMATIF.kusurDegerleriKaynak} listesinden seçilir.`}>
+          <Select options={kdOps} value={String(kayit.kd ?? liste.kd.varsayilan)} onChange={(v) => set({ kd: v === '' ? undefined : Number(v) })} />
+        </Field>}
+        {liste.bant.tur === 'hiz' ? (
+          <Field label={liste.hizKaynagi === 'arac' ? 'Araç hızı (km/s)' : 'Yolun azami hızı (km/s)'} hint={<>Bant: <b>{HIZ_BANTLARI[r.band]}</b>. {liste.hizKaynagi === 'arac' ? "Excel: HZD4!I64 (araç hızı); boşsa yol hızı." : <>Veri Girişi › kaza yeri azami hızı; burada ayrıca girilebilir. <Link to="/dosya/veri#kazaYeri.azamiHiz" className="text-camgobegi hover:underline">Veri Girişi</Link></>}</>}>
+            <TextInput type="number" value={kayit.hiz ?? ''} onChange={(v) => set({ hiz: v === '' ? undefined : Number(v) })} placeholder={yolHizi === undefined || yolHizi === '' ? '—' : `${String(yolHizi)} (yol)`} />
+          </Field>
+        ) : <div className="text-xs text-gri sm:pt-5">Puan sabit sütundan: <b>{HIZ_BANTLARI[liste.bant.indeks ?? 2]}</b></div>}
+        {liste.sorumluKurum && <Field label="Sorumlu kurum"><TextInput value={kayit.sorumluKurum ?? ''} onChange={(v) => set({ sorumluKurum: v })} placeholder="ör. … Belediyesi" /></Field>}
+      </div>
+      <p className="text-xs text-gri">{liste.dayanak.filter((d) => d.metin || d.kod).map((d) => <span key={d.kod + d.metin} className="mr-2"><b>{d.kod}</b>{d.kod && d.metin ? ' — ' : ''}{d.metin}</span>)}
+        {liste.not && <span className="block text-bronz">{liste.not}</span>}
+        <span className="block">"{liste.ihlal}" cevabı puan doğurur{liste.tur === 'olcekli' ? '; puan = seviye (1 Çok iyi … 5 Çok kötü) × ağırlık' : ''}.</span></p>
+      <div className="scroll-thin overflow-x-auto rounded border border-krem-200">
+        <table className="w-full"><thead className="bg-krem text-left text-[10px] uppercase tracking-wider text-gri"><tr><th className="px-2 py-1">#</th><th className="px-2 py-1">Kural</th>{liste.tur === 'olcekli' && <th className="px-2 py-1">Seviye</th>}<th className="px-2 py-1">Cevap</th><th className="px-2 py-1 text-right">Puan</th></tr></thead>
+          <tbody>
+            {liste.maddeler.map((m) => {
+              const grupBas = m.grup && m.grup !== grup ? (grup = m.grup, liste.gruplar?.find((g) => g.id === m.grup)) : undefined
+              if (m.baslik) return <tr key={m.key} className="border-t border-krem-200 bg-krem/50"><td /><td colSpan={liste.tur === 'olcekli' ? 4 : 3} className="px-2 py-1 text-xs font-semibold text-lacivert">{m.metin}</td></tr>
+              const c = (kayit.cevaplar ?? {})[m.key] ?? ''
+              return [
+                grupBas && <tr key={`g-${m.grup}`} className="border-t border-krem-200 bg-krem/50"><td /><td colSpan={liste.tur === 'olcekli' ? 4 : 3} className="px-2 py-1 text-xs font-semibold text-lacivert">{grupBas.ad}{grupBas.kd ? ' (× KD)' : ''}</td></tr>,
+                <tr key={m.key} className={`border-t border-krem-200 align-top ${c === liste.ihlal ? 'bg-red-50/60' : ''}`}>
+                  <td className="w-8 px-2 py-1 font-mono text-[11px] text-gri">{m.no || ++sira}</td>
+                  <td className="px-2 py-1 text-xs leading-snug">{m.metin}{m.aciklama && <span className="block text-[10px] text-gri">{m.aciklama}</span>}{showRefs && <span className="ml-1 font-mono text-[9px] text-gri">{m.kaynak}</span>}</td>
+                  {liste.tur === 'olcekli' && <td className="w-32 px-2 py-1"><Select options={NORMATIF.seviyeler.map((s) => ({ value: String(s.deger), label: `${s.deger} — ${s.ad}` }))} value={String((kayit.seviyeler ?? {})[m.key] ?? '')} onChange={(v) => setSeviye(m.key, v)} placeholder="—" className="!py-0.5 !text-xs" /></td>}
+                  <td className="w-[19rem] px-2 py-1"><Segmented options={[...CEVAPLAR]} value={c} onChange={(v) => setCevap(m.key, v as NormatifCevap)} size="xs" /></td>
+                  <td className="w-14 px-2 py-1 text-right font-mono text-xs">{r.puanlar[m.key] ? fmt(r.puanlar[m.key]) : ''}</td>
+                </tr>,
+              ]
+            })}
+          </tbody>
+        </table>
+      </div>
+      <Ozet r={r} />
+      <Field label="Mütalaa"><TextArea value={kayit.mutalaa ?? ''} onChange={(v) => set({ mutalaa: v })} placeholder="Yapılan incelemede normatif kurallar yukarıda çıkartılmıştır…" /></Field>
+    </div>
+  )
+}
+
+const BASLIK: Record<NormatifKapsam, string> = { surucu: 'Sürücü Normatif Kuralları', yaya: 'Yaya Normatif Kuralları', yolcu: 'Yolcu Normatif Kuralları', dosya: 'Yol ve Çevre Normatif Kuralları' }
+
+export function NormatifPanel({ kapsam, index }: { kapsam: NormatifKapsam; index: number | null }) {
+  const c = useCaseStore((s) => s.caseData)
+  const setField = useCaseStore((s) => s.setField)
+  const ov = useSettingsStore((s) => s.settings.normatifOverrides)
+  const [acik, setAcik] = useState(true)
+  const yol = normatifYolu(kapsam, index)
+  const veri = normalizeVeri(kapsam, getPath(c, yol))
+  const tum = listelerOf(kapsam, ov)
+  const secili = seciliListeler(kapsam, veri, ov)
+  const save = (v: NormatifVeri) => setField(yol, v)
+  const yolHizi = (c.kazaYeri as Record<string, unknown>).azamiHiz
+  const ent = kapsam === 'dosya' ? null : (getPath(c, yol.replace(/\.normatif$/, '')) as Record<string, unknown> | undefined)
+  const ad = String(ent?.adi ?? ent?.adSoyad ?? '') || (index !== null ? `${index + 1}. ${NORMATIF.kapsamlar[kapsam].toLocaleLowerCase('tr-TR')}` : '')
+  const toplamlar = secili.map((l) => hesaplaListe(l, veri.kayit?.[l.id], yolHizi)).filter((r) => r.islem > 0)
+  const eklenebilir = tum.filter((l) => !secili.some((s) => s.id === l.id))
+  return (
+    <section className="kart mt-6 overflow-hidden" id={`normatif-${kapsam}-${index ?? 0}`}>
+      <header className="flex flex-wrap items-center gap-3 border-b border-krem-200 bg-white/60 px-4 py-3">
+        <button className="min-w-0 flex-1 text-left" onClick={() => setAcik((v) => !v)}>
+          <div className="flex items-center gap-2"><h3 className="text-lg font-semibold text-lacivert">{BASLIK[kapsam]}</h3><Badge tone="cam">normatif</Badge>{secili.length > 1 && <Badge tone="gri">{secili.length} liste</Badge>}</div>
+          <p className="text-xs text-gri">{ad ? `${ad} · ` : ''}{NORMATIF.kaynak}</p>
+        </button>
+        {toplamlar.map((r) => <span key={r.liste.id} className="rounded-full border border-altin/60 bg-altin-100 px-2.5 py-1 font-mono text-xs font-semibold text-bronz" title={r.liste.ad}>{r.liste.ad.slice(0, 18)}{r.liste.ad.length > 18 ? '…' : ''}: {fmt(r.toplam)}</span>)}
+        <span className="text-xs text-gri">{acik ? '▾' : '▸'}</span>
+      </header>
+      {acik && (
+        <div className="space-y-4 px-4 py-4">
+          {tum.length > 1 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="etiket">Kural listeleri</span>
+              {eklenebilir.length ? <Select options={eklenebilir.map((l) => ({ value: l.id, label: l.ad }))} value="" onChange={(id) => id && save({ ...veri, listeler: [...(veri.listeler ?? []), id] })} placeholder="+ liste ekle…" className="!w-80 !py-1 !text-xs" /> : <span className="text-xs text-gri">Tüm listeler ekli.</span>}
+            </div>
+          )}
+          {!secili.length && <p className="rounded-lg bg-krem/60 p-3 text-sm text-gri">Olaya uyan kural listesini ekleyin{kapsam === 'surucu' ? ' (ör. Kavşaklarda sürücü normatif kuralları; motosiklet ya da park gerekiyorsa onları da)' : ''}.</p>}
+          {secili.map((l) => (
+            <ListeBolumu key={l.id} liste={l} kayit={veri.kayit?.[l.id] ?? {}} yolHizi={yolHizi}
+              onChange={(k) => save({ ...veri, listeler: veri.listeler ?? secili.map((x) => x.id), kayit: { ...(veri.kayit ?? {}), [l.id]: k } })}
+              onRemove={tum.length > 1 ? () => save({ ...veri, listeler: (veri.listeler ?? []).filter((x) => x !== l.id) }) : undefined} />
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
+
+/* ───────────── Rapor (A4) ───────────── */
+
+export function normatifRaporVar(kapsam: NormatifKapsam, v: unknown): boolean {
+  return cevapVar(normalizeVeri(kapsam, v))
+}
+
+export function NormatifRaporBlok({ kapsam, veri, yolHizi, overrides }: { kapsam: NormatifKapsam; veri: unknown; yolHizi?: unknown; overrides?: Record<string, { ad?: string }> }) {
+  const v = normalizeVeri(kapsam, veri)
+  const cell = 'border border-black px-2 py-0.5'
+  const listeler = seciliListeler(kapsam, v, overrides as never).filter((l) => Object.values(v.kayit?.[l.id]?.cevaplar ?? {}).some(Boolean))
+  return (
+    <div className="space-y-3 text-[11px]">
+      {listeler.map((l) => {
+        const k = v.kayit?.[l.id] ?? {}
+        const r = hesaplaListe(l, k, yolHizi)
+        const rows = l.maddeler.filter((m) => !m.baslik && (k.cevaplar ?? {})[m.key])
+        return (
+          <div key={l.id}>
+            <h3 className="my-2 text-center text-xs font-bold">{l.baslik ? `${l.baslik} — ` : ''}{l.ad}</h3>
+            {k.sorumluKurum && <p className="mb-1">Sorumlu kurum: <b>{k.sorumluKurum}</b></p>}
+            <table className="w-full border-collapse"><thead><tr><th className={`${cell} text-left`}>Normatif kural</th>{l.tur === 'olcekli' && <th className={`${cell} w-20`}>Seviye</th>}<th className={`${cell} w-20`}>Cevap</th><th className={`${cell} w-14 text-right`}>Puan</th></tr></thead>
+              <tbody>{rows.map((m) => <tr key={m.key}><td className={cell}>{m.metin}</td>{l.tur === 'olcekli' && <td className={`${cell} text-center`}>{NORMATIF.seviyeler.find((s) => s.deger === (k.seviyeler ?? {})[m.key])?.ad ?? ''}</td>}<td className={`${cell} text-center`}>{(k.cevaplar ?? {})[m.key]}</td><td className={`${cell} text-right`}>{r.puanlar[m.key] ? fmt(r.puanlar[m.key]) : ''}</td></tr>)}</tbody></table>
+            <p className="mt-1">İşlem yapılan madde: <b>{r.islem}</b> · Kurala aykırı: <b>{r.aykiri}</b> · Kurala uyma: <b>{r.uyma}</b>{l.bant.tur === 'hiz' ? ` · Hız bandı: ${HIZ_BANTLARI[r.band]} km/s` : ''}{r.kd !== null ? ` · ${l.kd?.etiket ?? 'Kusur değeri'}: ${fmt(r.kd)}` : ''} · <b>Toplam ceza: {fmt(r.toplam)}</b></p>
+            {k.mutalaa && <p className="mt-1 whitespace-pre-line"><b>Mütalaa:</b> {k.mutalaa}</p>}
+          </div>
+        )
+      })}
+    </div>
+  )
+}

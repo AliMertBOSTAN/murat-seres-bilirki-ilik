@@ -7,12 +7,12 @@ import type { Settings } from '@/store/settingsStore'
 
 export interface ChangeItem { key: string; label: string; kind: 'eklendi' | 'değişti' | 'kaldırıldı' }
 
-const SKIP = new Set(['history', 'lastHash', 'version', 'changeNotes'])
+const SKIP = new Set(['history', 'lastHash', 'version', 'changeNotes', 'overrideBase'])
 const SECTION: Record<string, string> = {
   engine: 'Genel › Motor', summaryScope: 'Genel › Sonuç özeti kapsamı', showDrafts: 'Genel › Taslakları göster', showLegacy: 'Genel › v1 kartları', showExcelRefs: 'Genel › Excel izleri',
   entityLimit: 'Genel › Varlık üst sınırı', enabledModules: 'Modüller', reportAranmadi: 'Genel › Aranmadı kartları', reportShowDrafts: 'Genel › Taslak kartlar raporda', numberingScheme: 'Numaralandırma',
   duzeltmeler: 'Tutarsızlık düzeltmeleri', gunes: 'Katsayılar › Güneş modülü', contentOverrides: 'Etken', listOverrides: 'Liste', textOverrides: 'Hukuki metin', reportMetaOverrides: 'Rapor meta',
-  evidenceOverrides: 'Delil kodu', profileOverrides: 'Kural profili', customFactors: 'Yeni etken', removedFactors: 'Kaldırılan etken', customGroups: 'Yeni bölüm',
+  evidenceOverrides: 'Delil kodu', profileOverrides: 'Kural profili', customFactors: 'Yeni etken', removedFactors: 'Kaldırılan etken', customGroups: 'Yeni bölüm', normatifOverrides: 'Normatif kurallar',
 }
 
 const eq = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
@@ -62,6 +62,16 @@ export function diffSettings(base: Settings, next: Settings): ChangeItem[] {
       continue
     }
     out.push({ key: k, label: sec, kind: 'değişti' })
+  }
+  // Paket güncellemesi kararları: düzenlemenin kendisi değişmeden tabanı yenilendiyse ("benimkini koru")
+  const ba = base.overrideBase ?? {}, bb = next.overrideBase ?? {}
+  const changedKeys = new Set(out.map((o) => o.key))
+  for (const k of Object.keys(bb)) {
+    if (ba[k] && ba[k] !== bb[k]) {
+      const id = k.startsWith('l:') ? k.slice(2) : k.split(':')[1]
+      const owner = k.startsWith('l:') ? `listOverrides.${id}` : `contentOverrides.${id}`
+      if (!changedKeys.has(owner)) out.push({ key: `overrideBase.${k}`, label: `Paket güncellemesine rağmen düzenleme korundu: ${k.startsWith('l:') ? `liste ${id}` : factorTitle(id)} › ${k.split(':').slice(2).join(':') || 'öğeler'}`, kind: 'değişti' })
+    }
   }
   return out
 }

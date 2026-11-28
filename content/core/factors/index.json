@@ -22,16 +22,6 @@
    "perEntity": null
   },
   {
-   "group": "arac",
-   "file": "arac.json",
-   "count": 50,
-   "drafts": 7,
-   "template": "v1",
-   "legacy": false,
-   "sheet": "4",
-   "perEntity": "arac"
-  },
-  {
    "group": "arac-st02",
    "file": "arac-st02.json",
    "count": 49,
@@ -39,6 +29,16 @@
    "template": "st02",
    "legacy": false,
    "sheet": "vtbn1",
+   "perEntity": "arac"
+  },
+  {
+   "group": "arac",
+   "file": "arac.json",
+   "count": 50,
+   "drafts": 7,
+   "template": "v1",
+   "legacy": false,
+   "sheet": "4",
    "perEntity": "arac"
   },
   {
@@ -114,10 +114,10 @@
  ],
  "groupTitles": {
   "yer-zaman": "1. Kazanın Yeri ve Zamanı",
-  "yol-elemanlari": "2. Yol Elemanları (ST-02)",
-  "arac": "4. Araç (v1 şablonu)",
-  "arac-st02": "4. Araç (ST-02)",
-  "yol-cevre": "2. Yol ve Çevre (v1 şablonu)",
+  "yol-elemanlari": "2. Yol Elemanları",
+  "arac": "Araç — Ek Tespitler",
+  "arac-st02": "4. Araç",
+  "yol-cevre": "Yol ve Çevre (eski şablon)",
   "dorse": "4.35 Dorse",
   "surucu": "5. Sürücü",
   "yolcu": "8. Yolcu",

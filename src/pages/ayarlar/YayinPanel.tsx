@@ -6,7 +6,10 @@ import { useMemo, useState } from 'react'
 import { DEFAULT_SETTINGS, useSettingsStore } from '@/store/settingsStore'
 import { diffSettings, type ChangeItem } from '@/lib/settingsDiff'
 import { pullCentral, pushCentral } from '@/lib/central'
-import { Badge, Field, TextArea, TextInput } from '@/ui/primitives'
+import { Badge, Field, Select, TextArea, TextInput } from '@/ui/primitives'
+import { findConflicts, hashOf, packageValueOf, type OverrideConflict } from '@/engine/overrides'
+import { ALL_FACTORS } from '@/content'
+import type { FactorDef } from '@/engine/types'
 
 const KIND_TONE: Record<ChangeItem['kind'], 'yesil' | 'altin' | 'kirmizi'> = { eklendi: 'yesil', değişti: 'altin', kaldırıldı: 'kirmizi' }
 const fmt = (s?: string | null) => (s ? new Date(s).toLocaleString('tr-TR') : '—')
@@ -91,6 +94,8 @@ export function YayinPanel({ token, username }: { token: string; username: strin
         </div>
       )}
 
+      <PaketUyumu />
+
       <div className="kart overflow-hidden">
         <div className="flex items-center justify-between bg-krem px-3 py-2"><h3 className="font-semibold text-lacivert">Yayınlanacak değişiklikler</h3><span className="text-xs text-gri">Her satıra neyi neden değiştirdiğinizi yazabilirsiniz; notlar sürüm geçmişinde saklanır.</span></div>
         {changes.length ? (
@@ -111,6 +116,73 @@ export function YayinPanel({ token, username }: { token: string; username: strin
           <button className="btn-ghost text-red-700" disabled={busy} onClick={() => void discard()}>Taslağı at (merkezdekini yükle)</button>
         </div>
       </div>
+    </div>
+  )
+}
+
+/**
+ * Yeni içerik paketi (Excel'den üretilen sürüm) yayınlandıktan sonra: düzenlediğin bir alanı paket de değiştirdiyse
+ * ya da düzenlediğin etken pakette artık yoksa burada görünür. Hiçbir düzenleme kendiliğinden silinmez.
+ */
+function PaketUyumu() {
+  const settings = useSettingsStore((s) => s.settings)
+  const update = useSettingsStore((s) => s.update)
+  const list = useMemo(() => findConflicts(settings), [settings])
+  const [hedef, setHedef] = useState<Record<string, string>>({})
+  if (!list.length) return null
+
+  const keep = (c: OverrideConflict) => update((s) => ({ overrideBase: { ...s.overrideBase, [c.key]: hashOf(packageValueOf(c.key).value) } }))
+  const takePackage = (c: OverrideConflict) => update((s) => {
+    if (c.key.startsWith('l:')) { const o = { ...s.listOverrides }; delete o[c.key.slice(2)]; return { listOverrides: o } }
+    const [, id, field] = c.key.split(':')
+    const o = { ...s.contentOverrides }
+    const f = { ...o[id] } as Record<string, unknown>
+    if (field.startsWith('st02.')) { const st = { ...(f.st02 as object) } as Record<string, unknown>; delete st[field.slice(5)]; if (Object.keys(st).length) f.st02 = st; else delete f.st02 }
+    else delete f[field]
+    if (Object.keys(f).length) o[id] = f as Partial<FactorDef>; else delete o[id]
+    return { contentOverrides: o }
+  })
+  const remove = (c: OverrideConflict) => {
+    if (!confirm(`${c.etken} için yaptığın düzenlemeler silinsin mi?`)) return
+    update((s) => {
+      if (c.key.startsWith('l:')) { const o = { ...s.listOverrides }; delete o[c.key.slice(2)]; return { listOverrides: o } }
+      const o = { ...s.contentOverrides }; delete o[c.key.slice(2)]; return { contentOverrides: o }
+    })
+  }
+  const move = (c: OverrideConflict) => {
+    const to = hedef[c.key]; if (!to) return
+    update((s) => {
+      const from = c.key.slice(2)
+      const o = { ...s.contentOverrides }
+      const src = o[from] ?? {}; const dst = o[to] ?? {}
+      o[to] = { ...dst, ...src, ...(src.st02 || dst.st02 ? { st02: { ...(dst.st02 ?? {}), ...(src.st02 ?? {}) } as FactorDef['st02'] } : {}) }
+      delete o[from]
+      return { contentOverrides: o }
+    })
+  }
+  const options = ALL_FACTORS.filter((f) => !f.legacy).map((f) => ({ value: f.id, label: `${f.displayCode} ${f.title.replace(/^\s*[\d.]+\s*/, '')}` }))
+  return (
+    <div className="kart overflow-hidden border-altin/60">
+      <div className="bg-altin-100 px-3 py-2"><h3 className="font-semibold text-lacivert">Paket güncellemesi sonrası kontrol ({list.length})</h3>
+        <p className="text-xs text-gri">Yeni içerik sürümü, düzenlediğin bazı alanları da değiştirdi ya da düzenlediğin etken artık pakette yok. Senin düzenlemen şu an geçerli; ne yapılacağını sen seç.</p></div>
+      <table className="w-full text-xs"><tbody>
+        {list.map((c) => (
+          <tr key={c.key} className="border-t border-krem-200 align-top">
+            <td className="px-3 py-1.5"><Badge tone={c.kind === 'sahipsiz' ? 'kirmizi' : 'altin'}>{c.kind === 'sahipsiz' ? 'sahipsiz' : 'paket değişti'}</Badge></td>
+            <td className="px-3 py-1.5"><div className="font-medium text-lacivert">{c.etken}</div><div className="text-gri">{c.alan}</div></td>
+            <td className="px-3 py-1.5 text-right">
+              {c.kind === 'paket-degisti' ? <>
+                <button className="btn-outline !py-0.5 text-xs" onClick={() => keep(c)} title="Paketteki yeni hâli yok say, senin düzenlemen kalsın">Düzenlememi koru</button>
+                <button className="btn-ghost !py-0.5 text-xs" onClick={() => takePackage(c)} title="Bu alandaki düzenlemeni kaldır, paketteki yeni hâli kullan">Paketi al</button>
+              </> : <div className="flex flex-wrap items-center justify-end gap-1">
+                {!c.key.startsWith('l:') && <><Select options={options} value={hedef[c.key] ?? ''} onChange={(v) => setHedef((h) => ({ ...h, [c.key]: v }))} placeholder="— taşınacak etken —" className="!w-64 !py-0.5 !text-xs" />
+                  <button className="btn-outline !py-0.5 text-xs" disabled={!hedef[c.key]} onClick={() => move(c)}>Taşı</button></>}
+                <button className="btn-ghost !py-0.5 text-xs text-red-700" onClick={() => remove(c)}>Sil</button>
+              </div>}
+            </td>
+          </tr>
+        ))}
+      </tbody></table>
     </div>
   )
 }

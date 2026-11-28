@@ -1,0 +1,5652 @@
+{
+ "version": "2.0.0",
+ "kaynak": "Trafik Kazası Bilirkişiliği  001.xlsb (28.11.2026)",
+ "cevaplar": [
+  "Evet",
+  "Hayır",
+  "Belirsiz",
+  "Aranmadı"
+ ],
+ "seviyeler": [
+  {
+   "deger": 1,
+   "ad": "Çok iyi"
+  },
+  {
+   "deger": 2,
+   "ad": "İyi"
+  },
+  {
+   "deger": 3,
+   "ad": "Orta"
+  },
+  {
+   "deger": 4,
+   "ad": "Kötü"
+  },
+  {
+   "deger": 5,
+   "ad": "Çok kötü"
+  }
+ ],
+ "kusurDegerleri": [
+  0.8,
+  0.85,
+  0.9,
+  0.95,
+  1.0,
+  1.05,
+  1.1,
+  1.15,
+  1.2,
+  1.25,
+  1.3,
+  1.35,
+  1.4,
+  1.45,
+  1.5,
+  1.55,
+  1.6,
+  1.65,
+  1.7,
+  1.75,
+  1.8,
+  1.85,
+  1.9,
+  1.95,
+  2.0,
+  2.05,
+  2.1,
+  2.15,
+  2.2,
+  2.25,
+  2.3,
+  2.35
+ ],
+ "kusurDegerleriKaynak": "Tanım!G28:G59",
+ "meslekler": [
+  "Hususi Araç Sürücüsü",
+  "Ticari Araç Sürücüsü",
+  "Tarım Araç Sürücüsü",
+  "Askeri Araç Sürücüsü",
+  "İş Makinesi Sürücüsü"
+ ],
+ "kapsamlar": {
+  "surucu": "Sürücü",
+  "yaya": "Yaya",
+  "yolcu": "Yolcu",
+  "dosya": "Yol ve çevre"
+ },
+ "listeler": [
+  {
+   "id": "srnk-1",
+   "kapsam": "surucu",
+   "ad": "OTOYOLLARDA SÜRÜCÜ DAVRANIŞLARI",
+   "baslik": "SÜRÜCÜ HAREKETLERİNİN NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "Tanım!P250 › SRNK",
+   "dayanak": [
+    {
+     "kod": "KTY 2918",
+     "metin": "Sürücüler Araç kullanırken gerekli dikkat ve özeni göstermek zorundadır."
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "hiz"
+   },
+   "hizKaynagi": "yol",
+   "kd": {
+    "varsayilan": 1.0,
+    "uygulama": "toplam1",
+    "kaynak": "SRNK!AI10"
+   },
+   "toplam": "toplam",
+   "maddeler": [
+    {
+     "key": "1",
+     "metin": "1. Hız, Takip Mesafesi ve Yol Koşulları",
+     "baslik": true,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      20.0,
+      17.0,
+      14.0
+     ],
+     "kaynak": "Tanım!Q250 · SRNK!AM12:AR12"
+    },
+    {
+     "key": "2",
+     "metin": "Otoyolda seyir halindeyken hız sınırlarına uydunuz mu? Hava ve yol koşullarının (yağmur, buzlanma, sis gibi) gerektirdiği durumlarda hızınızı düşürdünüz mü?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      21.0,
+      17.5,
+      14.0
+     ],
+     "kaynak": "Tanım!R250 · SRNK!AM13:AR13"
+    },
+    {
+     "key": "3",
+     "metin": "Önünüzdeki araca, ani frenleme durumunda güvenli bir şekilde durabileceğiniz kadar yeterli bir takip mesafesi bıraktınız mı? Bu mesafeyi, hızınıza ve hava koşullarına göre ayarladınız mı?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "Tanım!S250 · SRNK!AM14:AR14"
+    },
+    {
+     "key": "4",
+     "metin": "Hız sabitleyici (cruise control) kullanıyorsanız, yoğun trafikte veya kötü hava koşullarında bunu devre dışı bıraktınız mı?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      16.0,
+      8.0
+     ],
+     "risk": [
+      20.0,
+      15.5,
+      11.0
+     ],
+     "kaynak": "Tanım!T250 · SRNK!AM15:AR15"
+    },
+    {
+     "key": "5",
+     "metin": "Yoldaki su birikintileri nedeniyle oluşan \"akuaplaning\" (su yatağında kayma) riskini fark ettiniz mi? Bu durumda, hızınızı azaltarak ve direksiyon hakimiyetini koruyarak mı yol aldınız?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      8.0
+     ],
+     "kaynak": "Tanım!U250 · SRNK!AM16:AR16"
+    },
+    {
+     "key": "6",
+     "metin": "2. Şerit Kullanımı ve İletişim",
+     "baslik": true,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      8.0
+     ],
+     "kaynak": "Tanım!V250 · SRNK!AM17:AR17"
+    },
+    {
+     "key": "7",
+     "metin": "Şeridinizde sabit bir şekilde seyir ettiniz mi? Şeritler arasında gereksiz ve sık sık geçiş yaparak trafik akışını tehlikeye attınız mı?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      9.0
+     ],
+     "kaynak": "Tanım!W250 · SRNK!AM18:AR18"
+    },
+    {
+     "key": "8",
+     "metin": "Şerit değiştirmeden önce, aynalarınızı ve kör noktalarınızı kontrol ettiniz mi? Şerit değiştirme niyetinizi, arkadaki ve yanınızdaki sürücülere sinyal vererek zamanında bildirdiniz mi?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      15.0
+     ],
+     "kaynak": "Tanım!X250 · SRNK!AM19:AR19"
+    },
+    {
+     "key": "9",
+     "metin": "Hızlı gitmek isteyen araçlara yol verdiniz mi? Gereksiz yere sol şeritte kalarak trafik akışını engellediniz mi?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      10.0
+     ],
+     "kaynak": "Tanım!Y250 · SRNK!AM20:AR20"
+    },
+    {
+     "key": "10",
+     "metin": "Sinyal verdikten sonra, şerit değiştirme manevranızı güvenli bir şekilde tamamladığınızdan emin oldunuz mu?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      14.5,
+      5.0
+     ],
+     "risk": [
+      18.0,
+      16.5,
+      15.0
+     ],
+     "kaynak": "Tanım!Z250 · SRNK!AM21:AR21"
+    },
+    {
+     "key": "11",
+     "metin": "3. Kaza Anı ve Acil Durum Manevraları",
+     "baslik": true,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "Tanım!AA250 · SRNK!AM22:AR22"
+    },
+    {
+     "key": "12",
+     "metin": "Önünüzdeki araç ani fren yaptığında, fren ve direksiyonu doğru şekilde kullanarak kazadan kaçınmaya çalıştınız mı?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AB250 · SRNK!AM23:AR23"
+    },
+    {
+     "key": "13",
+     "metin": "Hızlı ve ani manevra yapma gereksinimi duyduğunuzda, şeridinizden çıkmadan ve diğer araçları tehlikeye atmadan bu manevrayı tamamlamaya çalıştınız mı?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AC250 · SRNK!AM24:AR24"
+    },
+    {
+     "key": "14",
+     "metin": "Aracınızda teknik bir arıza oluştuğunda, ilk olarak dörtlü flaşörleri yakarak diğer sürücüleri uyardınız mı?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AD250 · SRNK!AM25:AR25"
+    },
+    {
+     "key": "15",
+     "metin": "Güvenli bir şekilde emniyet şeridine geçtiniz mi? Emniyet şeridinde durduktan sonra, aracın arkasına yeterli mesafede reflektörlü işaret koydunuz mu?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      14.0
+     ],
+     "kaynak": "Tanım!AE250 · SRNK!AM26:AR26"
+    },
+    {
+     "key": "16",
+     "metin": "4. Varyant Senaryoları (Olağan Dışı Durumlar)",
+     "baslik": true,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      14.0
+     ],
+     "kaynak": "Tanım!AF250 · SRNK!AM27:AR27"
+    },
+    {
+     "key": "17",
+     "metin": "Yaya veya Hayvan Çıkması: Otoyola aniden bir yayanın veya büyük bir hayvanın çıktığını gördüğünüzde, ani frenleme veya ani şerit değiştirme gibi riskli manevralar yerine, aracı kontrollü bir şekilde yavaşlatarak tehlikeyi yönetmeye çalıştınız mı?",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AG250 · SRNK!AM28:AR28"
+    },
+    {
+     "key": "18",
+     "metin": "Kötü Görüş Koşulları: Sisin görüş mesafesini ciddi şekilde düşürdüğü bir durumda, dörtlü flaşörlerinizi yakarak ve hızınızı ciddi şekilde düşürerek seyahat ettiniz mi?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      11.0
+     ],
+     "kaynak": "Tanım!AH250 · SRNK!AM29:AR29"
+    },
+    {
+     "key": "19",
+     "metin": "Araç Arızası: Seyir halindeyken lastiğinizin patlaması durumunda, direksiyonu sıkıca tutarak ve ani fren yapmaktan kaçınarak aracı kontrollü bir şekilde en yakın emniyet şeridine çekebildiniz mi?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      8.0
+     ],
+     "kaynak": "Tanım!AI250 · SRNK!AM30:AR30"
+    },
+    {
+     "key": "20",
+     "metin": "Kötü Niyetli Sürücüler: Hızınızı kesen veya tehlikeli manevralar yapan diğer sürücülere karşı sabırlı davrandınız mı? Onlara karşı saldırgan bir tutum sergilemek yerine, onlardan güvenli bir mesafe alarak mı sürüşünüze devam ettiniz?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      8.0
+     ],
+     "kaynak": "Tanım!AJ250 · SRNK!AM31:AR31"
+    },
+    {
+     "key": "21",
+     "metin": "5. Genel Sürücü Davranışları",
+     "baslik": true,
+     "tehlike": [
+      24.0,
+      14.5,
+      5.0
+     ],
+     "risk": [
+      18.0,
+      16.5,
+      9.0
+     ],
+     "kaynak": "Tanım!AK250 · SRNK!AM32:AR32"
+    },
+    {
+     "key": "22",
+     "metin": "Yavaş gitmesi gereken (ağır tonajlı araçlar, özel taşımacılık yapan araçlar) araçlarla aranızdaki mesafeyi uygun şekilde korudunuz mu?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      15.0
+     ],
+     "kaynak": "Tanım!AL250 · SRNK!AM33:AR33"
+    },
+    {
+     "key": "23",
+     "metin": "Bir kaza anında, kendinizi ve yolcularınızı emniyet şeridine veya bariyerin arkasına alarak güvenli bir alana geçtiniz mi?",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AM250 · SRNK!AM34:AR34"
+    },
+    {
+     "key": "24",
+     "metin": "Otoyolda seyreden bir araca bir cisim (lastik, koli vb.) fırladığında, ani manevralar yerine hızınızı düşürüp kontrollü bir şekilde hareket ettiniz mi?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      15.0
+     ],
+     "kaynak": "Tanım!AN250 · SRNK!AM35:AR35"
+    }
+   ],
+   "formul": "SRNK!AS12: Hayır → tehlike × risk (hız bandı); AS47 = Σ × (1 + KD)"
+  },
+  {
+   "id": "srnk-2",
+   "kapsam": "surucu",
+   "ad": "ŞEHİR İÇİNDE DÜZ YOLDA SÜRÜŞ NORMATİF KURALLAR",
+   "baslik": "SÜRÜCÜ HAREKETLERİNİN NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "Tanım!P251 › SRNK",
+   "dayanak": [
+    {
+     "kod": "KTY 2918",
+     "metin": "Sürücüler Araç kullanırken gerekli dikkat ve özeni göstermek zorundadır."
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "hiz"
+   },
+   "hizKaynagi": "yol",
+   "kd": {
+    "varsayilan": 1.0,
+    "uygulama": "toplam1",
+    "kaynak": "SRNK!AI10"
+   },
+   "toplam": "toplam",
+   "maddeler": [
+    {
+     "key": "1",
+     "metin": "Arkadan gelen trafiği kontrol etmişmi?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      20.0,
+      17.0,
+      14.0
+     ],
+     "kaynak": "Tanım!Q251 · SRNK!AM12:AR12"
+    },
+    {
+     "key": "2",
+     "metin": "Geçme yaparken araç aynalarını ( sol - Sağ dikiz ) kontrol etmişmi?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      21.0,
+      17.5,
+      14.0
+     ],
+     "kaynak": "Tanım!R251 · SRNK!AM13:AR13"
+    },
+    {
+     "key": "3",
+     "metin": "Önünüzdeki aracı yeterli mesafede ( Hızınızın Yarı kadar Mesafede ) takip etmişmi?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "Tanım!S251 · SRNK!AM14:AR14"
+    },
+    {
+     "key": "4",
+     "metin": "Geçme Kurallarına göre geçme yaparken, sol şeridi kullanmışmı?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      16.0,
+      8.0
+     ],
+     "risk": [
+      20.0,
+      15.5,
+      11.0
+     ],
+     "kaynak": "Tanım!T251 · SRNK!AM15:AR15"
+    },
+    {
+     "key": "5",
+     "metin": "Şerit Değiştirme Zamanlamasını Trafik akışını gözlemleyerek uygun bir anı beklemişmi?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      8.0
+     ],
+     "kaynak": "Tanım!U251 · SRNK!AM16:AR16"
+    },
+    {
+     "key": "6",
+     "metin": "Sinyal Kullanımını Şerit değiştirmeden, dönüş yapmadan veya yavaşlamadan önce mutlaka sinyal vermişmi?.",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      8.0
+     ],
+     "kaynak": "Tanım!V251 · SRNK!AM17:AR17"
+    },
+    {
+     "key": "7",
+     "metin": "Güvenli Takip Mesafesini hızınızın yarısı kadar meafeyi Önündeki araçla bırakmışmı?. Bu mesafe, hava koşullarına ve hızınıza göre değişebilir.",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      9.0
+     ],
+     "kaynak": "Tanım!W251 · SRNK!AM18:AR18"
+    },
+    {
+     "key": "8",
+     "metin": "Hız Sınırlamalarına Uymuşmu?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      15.0
+     ],
+     "kaynak": "Tanım!X251 · SRNK!AM19:AR19"
+    },
+    {
+     "key": "9",
+     "metin": "Hızlanıp yavaşlarken ani hareketlerden kaçınmışmı?. Akıcı bir trafik akışı sağlamak için diğer araçlarla uyumlu bir hızda seyretmişmi?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      10.0
+     ],
+     "kaynak": "Tanım!Y251 · SRNK!AM20:AR20"
+    },
+    {
+     "key": "10",
+     "metin": "Araç hareket halindeyken Cep Telefonu Kullanmışmı?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      14.5,
+      5.0
+     ],
+     "risk": [
+      18.0,
+      16.5,
+      15.0
+     ],
+     "kaynak": "Tanım!Z251 · SRNK!AM21:AR21"
+    },
+    {
+     "key": "11",
+     "metin": "Tek Yön Sokaklara girmişmi?",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "Tanım!AA251 · SRNK!AM22:AR22"
+    },
+    {
+     "key": "12",
+     "metin": "Yaya Geçitlerine yaklaşırken yavaşlamışmı?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AB251 · SRNK!AM23:AR23"
+    },
+    {
+     "key": "13",
+     "metin": "Şehir içinde yayalar, bisikletliler, motosikletler ve diğer araçlarla dikkat etmişmi?.",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AC251 · SRNK!AM24:AR24"
+    },
+    {
+     "key": "14",
+     "metin": "Trafik İşaretlerine Uymuşmu?. Bu işaretleri dikkatlice takip etmişmi?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AD251 · SRNK!AM25:AR25"
+    },
+    {
+     "key": "15",
+     "metin": "Okul Bölgelerinde Dikkatli Olmuşmu? Okul saatlerinde okul çevresinde yavaşlayarak çocuklara karşı dikkatli olmuşmu?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      14.0
+     ],
+     "kaynak": "Tanım!AE251 · SRNK!AM26:AR26"
+    },
+    {
+     "key": "16",
+     "metin": "Araç kullanırken Radyo ve Müzik dinlemek için arama veya ses seviyesi için dikkat dağıtmışmı?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      14.0
+     ],
+     "kaynak": "Tanım!AF251 · SRNK!AM27:AR27"
+    },
+    {
+     "key": "17",
+     "metin": "Yol Arkadaşlarıyla Konuşma yapıyormu? ( dikkatinizi dağıtabilir.)",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AG251 · SRNK!AM28:AR28"
+    },
+    {
+     "key": "18",
+     "metin": "Özel eğitimlimi",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      11.0
+     ],
+     "kaynak": "Tanım!AH251 · SRNK!AM29:AR29"
+    },
+    {
+     "key": "19",
+     "metin": "Özel tertibat kullanmamış mı (EVET ise kusura değer vermeyiniz. Kişinin sorumluğu doğmakta kazada etkenliği yoktur. Sadece normatif kuralları çalıştırınız.)",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      8.0
+     ],
+     "kaynak": "Tanım!AI251 · SRNK!AM30:AR30"
+    }
+   ],
+   "formul": "SRNK!AS12: Hayır → tehlike × risk (hız bandı); AS47 = Σ × (1 + KD)"
+  },
+  {
+   "id": "srnk-3",
+   "kapsam": "surucu",
+   "ad": "BÖLÜNMÜŞ YOLLARDA GÜVENLİ SÜRÜŞ KURALLARI ( Öneriler )",
+   "baslik": "SÜRÜCÜ HAREKETLERİNİN NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "Tanım!P252 › SRNK",
+   "dayanak": [
+    {
+     "kod": "KTY 2918",
+     "metin": "Sürücüler Araç kullanırken gerekli dikkat ve özeni göstermek zorundadır."
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "hiz"
+   },
+   "hizKaynagi": "yol",
+   "kd": {
+    "varsayilan": 1.0,
+    "uygulama": "toplam1",
+    "kaynak": "SRNK!AI10"
+   },
+   "toplam": "toplam",
+   "maddeler": [
+    {
+     "key": "1",
+     "metin": "En sağ şeritte gidiyormu?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      20.0,
+      17.0,
+      14.0
+     ],
+     "kaynak": "Tanım!Q252 · SRNK!AM12:AR12"
+    },
+    {
+     "key": "2",
+     "metin": "Arkadan gelen trafiği kontrol etmişmi?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      21.0,
+      17.5,
+      14.0
+     ],
+     "kaynak": "Tanım!R252 · SRNK!AM13:AR13"
+    },
+    {
+     "key": "3",
+     "metin": "Geçme yaparken araç aynalarını ( sol - Sağ dikiz ) kontrol etmişmi?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "Tanım!S252 · SRNK!AM14:AR14"
+    },
+    {
+     "key": "4",
+     "metin": "Önünüzdeki aracı yeterli mesafede ( Hızınızın Yarı kadar Mesafede ) takip etmişmi?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      16.0,
+      8.0
+     ],
+     "risk": [
+      20.0,
+      15.5,
+      11.0
+     ],
+     "kaynak": "Tanım!T252 · SRNK!AM15:AR15"
+    },
+    {
+     "key": "5",
+     "metin": "Geçme Kurallarına göre geçme yaparken, sol şeridi kullanmışmı?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      8.0
+     ],
+     "kaynak": "Tanım!U252 · SRNK!AM16:AR16"
+    },
+    {
+     "key": "6",
+     "metin": "Şerit Değiştirme Zamanlamasını Trafik akışını gözlemleyerek uygun bir anı beklemişmi?",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      8.0
+     ],
+     "kaynak": "Tanım!V252 · SRNK!AM17:AR17"
+    },
+    {
+     "key": "7",
+     "metin": "Çıkış Yapmadan Önce Şerit Değiştirirken mutlaka uygun zamanda şeride geçmişmi?.",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      9.0
+     ],
+     "kaynak": "Tanım!W252 · SRNK!AM18:AR18"
+    },
+    {
+     "key": "8",
+     "metin": "Güvenli Takip Mesafesini hızınızın yarısı kadar meafeyi Önünüzdeki araçla bırakmışmı?. Bu mesafe, hava koşullarına ve hızınıza göre değişebilir.",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      15.0
+     ],
+     "kaynak": "Tanım!X252 · SRNK!AM19:AR19"
+    },
+    {
+     "key": "9",
+     "metin": "Hız Sınırlamalarına Uymuşmu?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      10.0
+     ],
+     "kaynak": "Tanım!Y252 · SRNK!AM20:AR20"
+    },
+    {
+     "key": "10",
+     "metin": "Hızlanıp yavaşlarken ani hareketlerden kaçınmışmı?. Akıcı bir trafik akışı sağlamak için diğer araçlarla uyumlu bir hızda seyretmişmi?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      14.5,
+      5.0
+     ],
+     "risk": [
+      18.0,
+      16.5,
+      15.0
+     ],
+     "kaynak": "Tanım!Z252 · SRNK!AM21:AR21"
+    },
+    {
+     "key": "11",
+     "metin": "Araç kullanırken Cep Telefonu Kullanmışmı?",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "Tanım!AA252 · SRNK!AM22:AR22"
+    },
+    {
+     "key": "12",
+     "metin": "Araç kullanırken Radyo ve Müzik dinlemek için arama veya ses seviyesi için dikkat dağıtmışmı?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AB252 · SRNK!AM23:AR23"
+    },
+    {
+     "key": "13",
+     "metin": "Yol Arkadaşlarıyla Konuşma yapıyormu? ( dikkatinizi dağıtabilir.)",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AC252 · SRNK!AM24:AR24"
+    },
+    {
+     "key": "14",
+     "metin": "Araç sürüş süresine göre Yorgunluk Belirtileri varmı? en son güvenli bir yerde mola vermiş?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AD252 · SRNK!AM25:AR25"
+    },
+    {
+     "key": "15",
+     "metin": "Hava Koşullarına Uygun Sürmüşmü? Yağmur, kar veya sis gibi hava koşullarında hızınızı düşürmüş ve mesafeyi artırmışmı?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      14.0
+     ],
+     "kaynak": "Tanım!AE252 · SRNK!AM26:AR26"
+    },
+    {
+     "key": "16",
+     "metin": "Kavşağa yaklaşırken düz yolda giderken Soldan-önden-sağdan gelen trafiği kontrol etmişmi? Etrafınızdaki araçların geçiş yapacağınzı anladığından emin oldunuzmu?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      14.0
+     ],
+     "kaynak": "Tanım!AF252 · SRNK!AM27:AR27"
+    },
+    {
+     "key": "17",
+     "metin": ".",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AG252 · SRNK!AM28:AR28"
+    },
+    {
+     "key": "18",
+     "metin": "Özel eğitimlimi",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      11.0
+     ],
+     "kaynak": "Tanım!AH252 · SRNK!AM29:AR29"
+    },
+    {
+     "key": "19",
+     "metin": "Özel tertibat kullanmamış mı (EVET ise kusura değer vermeyiniz. Kişinin sorumluğu doğmakta kazada etkenliği yoktur. Sadece normatif kuralları çalıştırınız.)",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      8.0
+     ],
+     "kaynak": "Tanım!AI252 · SRNK!AM30:AR30"
+    }
+   ],
+   "formul": "SRNK!AS12: Hayır → tehlike × risk (hız bandı); AS47 = Σ × (1 + KD)"
+  },
+  {
+   "id": "srnk-4",
+   "kapsam": "surucu",
+   "ad": "KAVŞAKLARDA SÜRÜCÜ NORMATİF KURALLARI",
+   "baslik": "SÜRÜCÜ HAREKETLERİNİN NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "Tanım!P253 › SRNK",
+   "dayanak": [
+    {
+     "kod": "KTY 2918",
+     "metin": "Sürücüler Araç kullanırken gerekli dikkat ve özeni göstermek zorundadır."
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "hiz"
+   },
+   "hizKaynagi": "yol",
+   "kd": {
+    "varsayilan": 1.0,
+    "uygulama": "toplam1",
+    "kaynak": "SRNK!AI10"
+   },
+   "toplam": "toplam",
+   "maddeler": [
+    {
+     "key": "1",
+     "metin": "Yaya geçitlerinde ve kavşaklarda yayaların ve bisikletlilerin geçişine öncelik vermişmi?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      20.0,
+      17.0,
+      14.0
+     ],
+     "kaynak": "Tanım!Q253 · SRNK!AM12:AR12"
+    },
+    {
+     "key": "2",
+     "metin": "Trafik işaretleri ve işaret levhalarını dikkatlice takip etmişmi?.",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      21.0,
+      17.5,
+      14.0
+     ],
+     "kaynak": "Tanım!R253 · SRNK!AM13:AR13"
+    },
+    {
+     "key": "3",
+     "metin": "Sağ -Sol şeride veya işaretlerle dönüş izni verilen şeride girmeye,",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "Tanım!S253 · SRNK!AM14:AR14"
+    },
+    {
+     "key": "4",
+     "metin": "Kavşağa yaklaşırken hızınızı düşürüp çevresini dikkatlice gözlemlemişmi?.",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      16.0,
+      8.0
+     ],
+     "risk": [
+      20.0,
+      15.5,
+      11.0
+     ],
+     "kaynak": "Tanım!T253 · SRNK!AM15:AR15"
+    },
+    {
+     "key": "5",
+     "metin": "Araç kullanırken Cep telefonu, Radyo ve Müzik dinlemek için arama veya ses seviyesi için dikkat dağıtmışmı?Yol Arkadaşlarıyla Konuşma yapıyormu? ( dikkatinizi dağıtabilir.)",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      8.0
+     ],
+     "kaynak": "Tanım!U253 · SRNK!AM16:AR16"
+    },
+    {
+     "key": "6",
+     "metin": "Önünüzdeki araçla güvenli bir mesafe bırakmışmı?",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      8.0
+     ],
+     "kaynak": "Tanım!V253 · SRNK!AM17:AR17"
+    },
+    {
+     "key": "7",
+     "metin": "Kavşakta bulunan trafik ışıkları ve işaretlerini dikkatlice takip etmişmi? ( Kontrolsüz kavşak )",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      9.0
+     ],
+     "kaynak": "Tanım!W253 · SRNK!AM18:AR18"
+    },
+    {
+     "key": "8",
+     "metin": "Tali Yol - Ana Yol Kavşaklarında Tali yoldan ana yola çıkan araçlar, ana yoldan gelen araçlara yol vermişmi?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      15.0
+     ],
+     "kaynak": "Tanım!X253 · SRNK!AM19:AR19"
+    },
+    {
+     "key": "9",
+     "metin": "Dönel kavşağa girmeden önce sağ şeritte beklemişmi? kavşağa girdikten sonra saat yönünde dönmüşmü?.",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      10.0
+     ],
+     "kaynak": "Tanım!Y253 · SRNK!AM20:AR20"
+    },
+    {
+     "key": "10",
+     "metin": "Dönel Kavşaklarda Kavşak içindeki trafiğe yol vermişmi?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      14.5,
+      5.0
+     ],
+     "risk": [
+      18.0,
+      16.5,
+      15.0
+     ],
+     "kaynak": "Tanım!Z253 · SRNK!AM21:AR21"
+    },
+    {
+     "key": "11",
+     "metin": "Trafik Işıkları Olmayan Kavşaklarda Geçiş hakkı önceliğine uymuşmu?, Geçiş Hakkı ve Üstünlüğü olan araçlara yol vermişmi?",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "Tanım!AA253 · SRNK!AM22:AR22"
+    },
+    {
+     "key": "12",
+     "metin": "Tramvay Hattı Bulunan Kavşaklarda Tramvaylara yol vermişmi?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AB253 · SRNK!AM23:AR23"
+    },
+    {
+     "key": "13",
+     "metin": "Kavşak içinde tehlikeli manevra yapmışmı? ( sağ sola ) Kavşak içinde şerit değiştirmek veya geri manevra yapmak tehlikelidir.",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AC253 · SRNK!AM24:AR24"
+    },
+    {
+     "key": "14",
+     "metin": "Döneceğiniz taraftaki şeride geçmeden önce sinyal vererek dönüşe hazırlanmışmı?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AD253 · SRNK!AM25:AR25"
+    },
+    {
+     "key": "15",
+     "metin": "Kavşağa yaklaşırken düz yolda giderken Soldan-önden-sağdan gelen trafiği kontrol etmişmi? Etrafınızdaki araçların geçiş yapacağınzı anladığından emin oldunuzmu?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      14.0
+     ],
+     "kaynak": "Tanım!AE253 · SRNK!AM26:AR26"
+    },
+    {
+     "key": "16",
+     "metin": "Kavşakda, Sağa dönüşlerde Dar bir kavisle, Sola dönüşlerde geniş kavisle dönmüşmü?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      14.0
+     ],
+     "kaynak": "Tanım!AF253 · SRNK!AM27:AR27"
+    },
+    {
+     "key": "17",
+     "metin": "Dönüş veya geçiş sırasında varsa kurallara uygun olarak karşıya geçen yayalara ve bisiklet yolundaki bisikletlilere geçiş hakkı vermişmi?",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AG253 · SRNK!AM28:AR28"
+    },
+    {
+     "key": "18",
+     "metin": "Özel eğitimlimi",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      11.0
+     ],
+     "kaynak": "Tanım!AH253 · SRNK!AM29:AR29"
+    },
+    {
+     "key": "19",
+     "metin": "Özel tertibat kullanmamış mı (EVET ise kusura değer vermeyiniz. Kişinin sorumluğu doğmakta kazada etkenliği yoktur. Sadece normatif kuralları çalıştırınız.)",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      8.0
+     ],
+     "kaynak": "Tanım!AI253 · SRNK!AM30:AR30"
+    },
+    {
+     "key": "29",
+     "metin": "Kırmızı ışıkta geçmişmi?: Kırmızı ışıkta geçmek hem sizin hem de başkalarının hayatını tehlikeye atar.",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AS253 · SRNK!AM40:AR40"
+    },
+    {
+     "key": "30",
+     "metin": "Özel eğitimlimi",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      16.3333333333333,
+      14.3333333333333,
+      8.0
+     ],
+     "kaynak": "Tanım!AT253 · SRNK!AM41:AR41"
+    },
+    {
+     "key": "31",
+     "metin": "Özel tertibat kullanmamış mı (EVET ise kusura değer vermeyiniz. Kişinin sorumluğu doğmakta kazada etkenliği yoktur. Sadece normatif kuralları çalıştırınız.)",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      9.0
+     ],
+     "kaynak": "Tanım!AU253 · SRNK!AM42:AR42"
+    }
+   ],
+   "formul": "SRNK!AS12: Hayır → tehlike × risk (hız bandı); AS47 = Σ × (1 + KD)"
+  },
+  {
+   "id": "srnk-5",
+   "kapsam": "surucu",
+   "ad": "SOKAK ARASI KAVŞAK SÜRÜCÜ DAVRANIŞLARI",
+   "baslik": "SÜRÜCÜ HAREKETLERİNİN NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "Tanım!P254 › SRNK",
+   "dayanak": [
+    {
+     "kod": "KTY 2918",
+     "metin": "Sürücüler Araç kullanırken gerekli dikkat ve özeni göstermek zorundadır."
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "hiz"
+   },
+   "hizKaynagi": "yol",
+   "kd": {
+    "varsayilan": 1.0,
+    "uygulama": "toplam1",
+    "kaynak": "SRNK!AI10"
+   },
+   "toplam": "toplam",
+   "maddeler": [
+    {
+     "key": "1",
+     "metin": "Hız ve Şerit Disiplini",
+     "baslik": true,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      20.0,
+      17.0,
+      14.0
+     ],
+     "kaynak": "Tanım!Q254 · SRNK!AM12:AR12"
+    },
+    {
+     "key": "2",
+     "metin": "Sokak aralarında hız sınırlarına uymuş mu? Yaya trafiğinin yoğun olduğu bölgelerde hız daha da azaltmış mı?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      21.0,
+      17.5,
+      14.0
+     ],
+     "kaynak": "Tanım!R254 · SRNK!AM13:AR13"
+    },
+    {
+     "key": "3",
+     "metin": "Şeritte sabit bir şekilde seyir etmiş mi? Gereksiz ve sık sık şerit değiştirmekten kaçınmış mı?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "Tanım!S254 · SRNK!AM14:AR14"
+    },
+    {
+     "key": "4",
+     "metin": "Kavşağa Yaklaşım ve Konumlanma",
+     "baslik": true,
+     "tehlike": [
+      24.0,
+      16.0,
+      8.0
+     ],
+     "risk": [
+      20.0,
+      15.5,
+      11.0
+     ],
+     "kaynak": "Tanım!T254 · SRNK!AM15:AR15"
+    },
+    {
+     "key": "5",
+     "metin": "Kavşağa yaklaşırken hız, olası bir tehlike anında güvenli bir şekilde durulabilecek kadar azaltmış mı? Bu hız, yayalara veya diğer araçlara yol vermek için yeterli reaksiyon süresi sağlamış mı?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      8.0
+     ],
+     "kaynak": "Tanım!U254 · SRNK!AM16:AR16"
+    },
+    {
+     "key": "6",
+     "metin": "Kavşağa girmeden önce, kavşak içindeki trafik durumu, bisikletliler ve yayalar görecek şekilde etraf yeterince gözlemlemiş mi?",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      8.0
+     ],
+     "kaynak": "Tanım!V254 · SRNK!AM17:AR17"
+    },
+    {
+     "key": "7",
+     "metin": "Kavşaktan hangi yöne (düz, sağa, sola, geri dönüş) gidileceğine karar verildi mi ve buna uygun şerit doğru bir şekilde seçmiş mi? Yöne göre en soldaki veya en sağdaki şeritte konumlanmış mı?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      9.0
+     ],
+     "kaynak": "Tanım!W254 · SRNK!AM18:AR18"
+    },
+    {
+     "key": "8",
+     "metin": "Sinyal Kullanımı ve İletişim",
+     "baslik": true,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      15.0
+     ],
+     "kaynak": "Tanım!X254 · SRNK!AM19:AR19"
+    },
+    {
+     "key": "9",
+     "metin": "Dönüş yapma niyeti, kavşağa girmeden en az 30 metre önce sinyal vererek diğer sürücülere ve yayalara bildirmiş mi? Sinyalin, dönüş tamamlanana kadar açık kalmış mı?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      10.0
+     ],
+     "kaynak": "Tanım!Y254 · SRNK!AM20:AR20"
+    },
+    {
+     "key": "10",
+     "metin": "Kavşak içinde olası bir kafa karışıklığını önlemek için, niyet açıkça belirtmiş mi ve diğer sürücülerin hareketleri de takip etmiş mi?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      14.5,
+      5.0
+     ],
+     "risk": [
+      18.0,
+      16.5,
+      15.0
+     ],
+     "kaynak": "Tanım!Z254 · SRNK!AM21:AR21"
+    },
+    {
+     "key": "11",
+     "metin": "Kavşak İçi Hareket ve Çatışma Noktaları",
+     "baslik": true,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "Tanım!AA254 · SRNK!AM22:AR22"
+    },
+    {
+     "key": "12",
+     "metin": "Kavşağa giriş yapılırken, dur-kalk trafiğinde öndeki araçla güvenli bir mesafe bırakmış mı? Bu mesafe, aracı ileri itilmelere karşı korumak için yeterli mi?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AB254 · SRNK!AM23:AR23"
+    },
+    {
+     "key": "13",
+     "metin": "Dönüş esnasında, kavisli yolu kesmeden ve yavaşlayarak dönüşünü tamamlamış mı? Dönüş bisiklet şeridi veya yaya geçidi gibi alanlara tecavüz etmiş mi?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AC254 · SRNK!AM24:AR24"
+    },
+    {
+     "key": "14",
+     "metin": "Durma ve Bekleme Durumları",
+     "baslik": true,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AD254 · SRNK!AM25:AR25"
+    },
+    {
+     "key": "15",
+     "metin": "Kırmızı ışıkta dururken, öndeki araca güvenli bir mesafede durmuş mu? Bu mesafe, yokuş yukarı durumlarda aracın geri kaymasını engellemek için yeter mi?",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      14.0
+     ],
+     "kaynak": "Tanım!AE254 · SRNK!AM26:AR26"
+    },
+    {
+     "key": "16",
+     "metin": "Işıklar veya trafik yoğunluğu nedeniyle kavşak içinde beklemek zorunda kalındığında, diğer araçların yolunu kapatmayacak şekilde mi durmuş mu?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      14.0
+     ],
+     "kaynak": "Tanım!AF254 · SRNK!AM27:AR27"
+    },
+    {
+     "key": "17",
+     "metin": "Yanlış bir dönüş yaptıktan sonra, tehlikeli bir geri manevra yapmak yerine, en yakın güvenli noktaya kadar ilerlemiş mi?",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AG254 · SRNK!AM28:AR28"
+    },
+    {
+     "key": "18",
+     "metin": "Trafik İşaretleri ve Sinyalizasyon",
+     "baslik": true,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      11.0
+     ],
+     "kaynak": "Tanım!AH254 · SRNK!AM29:AR29"
+    },
+    {
+     "key": "19",
+     "metin": "Kavşaktaki trafik işaret ve levhalarına (dur, yol ver, ana yol vb.) dikkat edildi mi ve bu levhaların gerektirdiği şekilde davranmış mı?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      8.0
+     ],
+     "kaynak": "Tanım!AI254 · SRNK!AM30:AR30"
+    },
+    {
+     "key": "20",
+     "metin": "Yanıp sönen sarı ışık durumunda, bu ışığın \"dikkatli geç\" anlamına kullanmış mı? Bu kurala uygun olarak, tam durmaya hazır olacak şekilde kavşağa yaklaşmış mı?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      8.0
+     ],
+     "kaynak": "Tanım!AJ254 · SRNK!AM31:AR31"
+    },
+    {
+     "key": "21",
+     "metin": "Işıkların çalışmadığı bir durumda, kavşaklarda geçerli olan \"sağdan gelenin önceliği\" kuralı uygulanmış mı? Bu kuralı uygularken diğer sürücülerin de aynı kurala uyduğu kontrol etmiş mi?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      14.5,
+      5.0
+     ],
+     "risk": [
+      18.0,
+      16.5,
+      9.0
+     ],
+     "kaynak": "Tanım!AK254 · SRNK!AM32:AR32"
+    },
+    {
+     "key": "22",
+     "metin": "Zorlu Koşullar ve Hava Şartları",
+     "baslik": true,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      15.0
+     ],
+     "kaynak": "Tanım!AL254 · SRNK!AM33:AR33"
+    },
+    {
+     "key": "23",
+     "metin": "Yolun ıslak, buzlu veya kaygan olması, sisli, karlı veya yağmurlu hava koşulları gibi durumlarda fren mesafesinin uzayacağı hesaba katmış mı? Bu duruma uygun olarak hız ve takip mesafesi ayarlamış mı?",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AM254 · SRNK!AM34:AR34"
+    },
+    {
+     "key": "24",
+     "metin": "Hava koşullarına bağlı olarak silecekler ve farlar etkin bir görüş sağlayacak şekilde çalışıyor mu?",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      15.0
+     ],
+     "kaynak": "Tanım!AN254 · SRNK!AM35:AR35"
+    },
+    {
+     "key": "25",
+     "metin": "Gece veya görüşün azaldığı koşullarda (sisli, yağmurlu hava) farlar, kısa veya uzun farlar uygun şekilde kullanmış mı? Diğer sürücülerin ve yayaların sizi kolayca görebilmesi için ışıklandırmaları etkinleştirmiş mi?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      10.0
+     ],
+     "kaynak": "Tanım!AO254 · SRNK!AM36:AR36"
+    },
+    {
+     "key": "26",
+     "metin": "Gece sürüşü sırasında, karşıdan gelen araçların farlarından kaynaklanan parlamaya karşı gözlerini korumuş mu? Gözler yolun sağına sabitlemiş mi?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AP254 · SRNK!AM37:AR37"
+    },
+    {
+     "key": "27",
+     "metin": "Araç Ekipmanları",
+     "baslik": true,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      10.0
+     ],
+     "kaynak": "Tanım!AQ254 · SRNK!AM38:AR38"
+    },
+    {
+     "key": "28",
+     "metin": "Araçta zorunlu olarak bulundurulması gereken ilk yardım çantası, reflektör ve yangın söndürme tüpü gibi ekipmanlar mevcut mu? ve çalışır durumda mı?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      10.0
+     ],
+     "kaynak": "Tanım!AR254 · SRNK!AM39:AR39"
+    },
+    {
+     "key": "29",
+     "metin": "Kış mevsiminde araçta kış lastikleri takmış mı? Lastiklerin diş derinlikleri yeterli mi?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AS254 · SRNK!AM40:AR40"
+    },
+    {
+     "key": "30",
+     "metin": "Yoğun kar ve buzlanma durumlarında kullanmak üzere araçta kar zinciri bulunduruldu mu?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      16.3333333333333,
+      14.3333333333333,
+      8.0
+     ],
+     "kaynak": "Tanım!AT254 · SRNK!AM41:AR41"
+    },
+    {
+     "key": "31",
+     "metin": "Görüş Kısıtlılığı ve Kör Noktalar",
+     "baslik": true,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      9.0
+     ],
+     "kaynak": "Tanım!AU254 · SRNK!AM42:AR42"
+    },
+    {
+     "key": "32",
+     "metin": "Sokaklarda araç sürüşü sırasında, köşede bulunan duvar, reklam panosu veya park halindeki araçlar gibi görüşü kısıtlayan kör noktalar hesaba katıldı mı? Olası bir tehlikeye (yaya, bisikletli veya araç) karşı hız yeterince düşürülerek durmaya hazır olacak şekilde girildi mi?",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      15.0
+     ],
+     "kaynak": "Tanım!AV254 · SRNK!AM43:AR43"
+    },
+    {
+     "key": "33",
+     "metin": "Önünüzdeki büyük bir araç (otobüs, kamyon) görüşü engellediyse, hız daha da azaltıldı mı? Bu araç durduğunda veya hareket ettiğinde olası bir tehlikeye karşı hazır olundu mu?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      10.0
+     ],
+     "kaynak": "Tanım!AW254 · SRNK!AM44:AR44"
+    },
+    {
+     "key": "34",
+     "metin": "Park etmiş araçların arasından yola çıkabilecek bir yayaya, bisikletliye veya başka bir araca karşı önlem alındı mı? Kör noktaları kontrol etmek için ekstra bir çaba sarf edildi mi?",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      16.3333333333333,
+      14.3333333333333,
+      15.0
+     ],
+     "kaynak": "Tanım!AX254 · SRNK!AM45:AR45"
+    }
+   ],
+   "formul": "SRNK!AS12: Hayır → tehlike × risk (hız bandı); AS47 = Σ × (1 + KD)"
+  },
+  {
+   "id": "mtsklt-hareket",
+   "kapsam": "surucu",
+   "ad": "Motosiklet sürücülerinin normatif hareketleri",
+   "baslik": "MOTOSİKLET NORMATİFİ",
+   "kaynak": "MTSKLT!B12:AR40",
+   "dayanak": [
+    {
+     "kod": "",
+     "metin": "Motorsiklet sürücülerinin Karayolunu kullanırken uyması gereken Normatif Kurallar"
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "hiz"
+   },
+   "hizKaynagi": "arac",
+   "kd": {
+    "varsayilan": 1.0,
+    "uygulama": "madde",
+    "kaynak": "MTSKLT!AJ10"
+   },
+   "toplam": "toplam",
+   "maddeler": [
+    {
+     "key": "12",
+     "no": "1",
+     "metin": "Su birikintilerine girdiğinizde fren yapmadan motorunuzu dik konumda tutmuşmu?",
+     "baslik": false,
+     "tehlike": [
+      11.0,
+      6.0,
+      3.0
+     ],
+     "risk": [
+      11.0,
+      6.0,
+      3.0
+     ],
+     "kaynak": "MTSKLT!C12"
+    },
+    {
+     "key": "13",
+     "no": "2",
+     "metin": "Araçların kör noktalarından uzak durmuşmu?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "kaynak": "MTSKLT!C13"
+    },
+    {
+     "key": "14",
+     "no": "3",
+     "metin": "Aynalarının ikisini de ayrı yeri gösterecek şekilde ayarlanmışmı?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "kaynak": "MTSKLT!C14"
+    },
+    {
+     "key": "15",
+     "no": "4",
+     "metin": "Motosikletini ıslak çimenlerde, çamurlu yollarda, dökülmüş yaprakların üzerinde veya ıslak, çürümüş herhangi bir şey üzerinde sürmüşmü?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      8.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      11.0
+     ],
+     "kaynak": "MTSKLT!C15"
+    },
+    {
+     "key": "16",
+     "no": "5",
+     "metin": "( Kış aylarında veya Keskin rüzgarlı havalarda) Üşümüş vaziyette motor kullanıyormu? \"Alkolle aynı etkileri vardır.\"",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      6.0
+     ],
+     "kaynak": "MTSKLT!C16"
+    },
+    {
+     "key": "17",
+     "no": "6",
+     "metin": "Vizörünüz çok kirlenmişmi ( Vizör görüntü karesi ile gerekli ayarların yapılmasını sağlayan elektronik ekran olarak da bilinmektedir. Vizör sayesinde ekranda bulunan görüntünün tam olarak ve sınırlardan taşmadan alınması mümkün olmaktadır. Gerekli ayarların yapılmasını sağlayan ekran olarak da bilinmektedir. )",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      8.0
+     ],
+     "kaynak": "MTSKLT!C17"
+    },
+    {
+     "key": "18",
+     "no": "7",
+     "metin": "Demir mazgalları veya demiryolu geçitlerine yanal açıylamı girmiş? ( Dik açımı )",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "kaynak": "MTSKLT!C18"
+    },
+    {
+     "key": "19",
+     "no": "8",
+     "metin": "Görünürlüğünüzü artıracak yansıcı renkler kullanmışmı?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      15.0
+     ],
+     "kaynak": "MTSKLT!C19"
+    },
+    {
+     "key": "20",
+     "no": "9",
+     "metin": "Şehir içlerinde yan yol girişlerinin ve çıkışlarının bağlandığı hat olan yavaş hatta sürüş yapmışmı?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "kaynak": "MTSKLT!C20"
+    },
+    {
+     "key": "21",
+     "no": "10",
+     "metin": "Başka sürücünün peri ferik görüş alanı içinde statik olarak fazla kalmışmı? ( Göz muayenesine ilişkin esaslar MADDE 5 – (Değişik:RG-29/12/2015-29577) (4) Görme alanı; b) Periferik görme alanı; yatay düzlemde her iki gözde ayrı ayrı görme alanı 120 dereceden daha az olamaz. ) Ayna ve gözün Peri Ferik görüş açısına girmesi",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      15.0
+     ],
+     "kaynak": "MTSKLT!C21"
+    },
+    {
+     "key": "22",
+     "no": "11",
+     "metin": "Sağ taraftan geçiş yapıyormu?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "kaynak": "MTSKLT!C22"
+    },
+    {
+     "key": "23",
+     "no": "12",
+     "metin": "Kavşaklara mümkün olduğunca sağına bir araç alarak girmişmi?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "kaynak": "MTSKLT!C23"
+    },
+    {
+     "key": "24",
+     "no": "13",
+     "metin": "Arabaların görebilmesi için Araba lastiklerini izleyerek gidmişmi?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      19.0
+     ],
+     "kaynak": "MTSKLT!C24"
+    },
+    {
+     "key": "25",
+     "no": "14",
+     "metin": "İki motor yan yana sürüş yapmışmı?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      15.0
+     ],
+     "kaynak": "MTSKLT!C25"
+    },
+    {
+     "key": "26",
+     "no": "15",
+     "metin": "Kavşakta durduğunda vitesi boşa atm Atmışmı?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "kaynak": "MTSKLT!C26"
+    },
+    {
+     "key": "27",
+     "no": "16",
+     "metin": "Virajlı dağ yollarında eninde sonunda güneşin gözünüze girecek yönden geleceğini bilerek önlemini almışmı?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "kaynak": "MTSKLT!C27"
+    },
+    {
+     "key": "28",
+     "no": "17",
+     "metin": "Dik tırmanışlardaki kör virajlara girerken daima yolun en sağını takip etmişmi?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "kaynak": "MTSKLT!C28"
+    },
+    {
+     "key": "29",
+     "no": "18",
+     "metin": "El sinyallerini de kullanmışmı?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      8.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      11.0
+     ],
+     "kaynak": "MTSKLT!C29"
+    },
+    {
+     "key": "30",
+     "no": "19",
+     "metin": "Gece sürüşlerinde karşıdan gelen aracın ışıkları gözünü almasın diye yolun sağına bakarak iki değişik nokta arasında ileri geri bakışlarınızı tarama yapmışmı?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      6.0
+     ],
+     "kaynak": "MTSKLT!C30"
+    },
+    {
+     "key": "31",
+     "no": "20",
+     "metin": "Bunalmış, yorgun, sıkılmış, üşümüş, uykusuz, aklı başka sorunlarda takılı, dalgın, bitkin, ağır bir yemekten hemen kalkmış, içkili, hasta vaziyette motoru kullanmışmı?.( Çünkü motor sürüş riskleri arabadan 10-15 kat daha fazladır.)",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      8.0
+     ],
+     "kaynak": "MTSKLT!C31"
+    },
+    {
+     "key": "32",
+     "no": "21",
+     "metin": "Hızlı akan trafikte dar ara hat geçişleri yapmışmı?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "kaynak": "MTSKLT!C32"
+    },
+    {
+     "key": "33",
+     "no": "22",
+     "metin": "Arka arkaya dizili park etmiş araçların yanından geçerken ani bir durumla karşılaştığında durabilecek bir sürattemi?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      15.0
+     ],
+     "kaynak": "MTSKLT!C33"
+    },
+    {
+     "key": "34",
+     "no": "23",
+     "metin": "Eldiven dahil daima tam donanımlımı?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "kaynak": "MTSKLT!C34"
+    },
+    {
+     "key": "35",
+     "no": "24",
+     "metin": "Sollamada aynadan, arkadan gelen aracı iki defa kontrol ederek hızını yaklaşma mesafesini kontrol etmişmi?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      15.0
+     ],
+     "kaynak": "MTSKLT!C35"
+    },
+    {
+     "key": "36",
+     "no": "25",
+     "metin": "Karşıdan karşıya geçmekte olan Yaya-Bisikletlileri kontrol ederek hızını ve yaklaşma mesafesini kontrol etmişmi?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "kaynak": "MTSKLT!C36"
+    },
+    {
+     "key": "37",
+     "no": "26",
+     "metin": "Araçlara yada araç kümelerine paralel sürüşler yapmışmı?",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "kaynak": "MTSKLT!C37"
+    },
+    {
+     "key": "38",
+     "no": "27",
+     "metin": "Güneşe karşı giderken arkanızdaki aracın sizi göremeyeceğinden duracağınız zaman sağa veya sola kaçarak durmayı tercih etmişmi?.",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      19.0
+     ],
+     "kaynak": "MTSKLT!C38"
+    }
+   ],
+   "formul": "MTSKLT!AS12: Hayır → tehlike × risk × KD (hız bandı); AS42 = Σ"
+  },
+  {
+   "id": "mtsklt-ekipman",
+   "kapsam": "surucu",
+   "ad": "Motosiklet koruyucu ekipmanları",
+   "baslik": "4.10. Motosiklet sürücülerinin koruyucu Ekipmanları ( Sürücünün sorumluluk etkenlikleri )",
+   "kaynak": "MTSKLT!B64:AR69",
+   "dayanak": [
+    {
+     "kod": "",
+     "metin": "Motorsiklet sürücülerinin Karayolunu kullanırken uyması gereken koruyucu ekipmanları"
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "hiz"
+   },
+   "hizKaynagi": "arac",
+   "kd": {
+    "varsayilan": 1.0,
+    "uygulama": "madde",
+    "kaynak": "MTSKLT!AJ62"
+   },
+   "toplam": "ortalama",
+   "maddeler": [
+    {
+     "key": "64",
+     "no": "1",
+     "metin": "Bot",
+     "baslik": false,
+     "tehlike": [
+      17.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      15.0,
+      7.0
+     ],
+     "kaynak": "MTSKLT!C64",
+     "aciklama": "30-60 arası kazalarda tavsiye edilen ürünler karşılaştırma, 60 üstü bilirkişinin değerledirmesindedir."
+    },
+    {
+     "key": "65",
+     "no": "2",
+     "metin": "Boyunluk",
+     "baslik": false,
+     "tehlike": [
+      25.0,
+      25.0,
+      14.0
+     ],
+     "risk": [
+      25.0,
+      25.0,
+      14.0
+     ],
+     "kaynak": "MTSKLT!C65",
+     "aciklama": "30-60 arası kazalarda tavsiye edilen ürünler karşılaştırma, 60 üstü bilirkişinin değerledirmesindedir."
+    },
+    {
+     "key": "66",
+     "no": "3",
+     "metin": "Maske",
+     "baslik": false,
+     "tehlike": [
+      9.0,
+      7.0,
+      5.0
+     ],
+     "risk": [
+      9.0,
+      7.0,
+      5.0
+     ],
+     "kaynak": "MTSKLT!C66",
+     "aciklama": "30-60 arası kazalarda tavsiye edilen ürünler karşılaştırma, 60 üstü bilirkişinin değerledirmesindedir."
+    },
+    {
+     "key": "67",
+     "no": "4",
+     "metin": "Eldiven",
+     "baslik": false,
+     "tehlike": [
+      17.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      15.0,
+      7.0
+     ],
+     "kaynak": "MTSKLT!C67",
+     "aciklama": "30-60 arası kazalarda tavsiye edilen ürünler karşılaştırma, 60 üstü bilirkişinin değerledirmesindedir."
+    },
+    {
+     "key": "68",
+     "no": "5",
+     "metin": "Gözlük",
+     "baslik": false,
+     "tehlike": [
+      17.0,
+      13.0,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.0,
+      7.0
+     ],
+     "kaynak": "MTSKLT!C68",
+     "aciklama": "30-60 arası kazalarda tavsiye edilen ürünler karşılaştırma, 60 üstü bilirkişinin değerledirmesindedir."
+    },
+    {
+     "key": "69",
+     "no": "6",
+     "metin": "Kask",
+     "baslik": false,
+     "tehlike": [
+      25.0,
+      25.0,
+      15.0
+     ],
+     "risk": [
+      25.0,
+      25.0,
+      15.0
+     ],
+     "kaynak": "MTSKLT!C69",
+     "aciklama": "30-60 arası kazalarda tavsiye edilen ürünler karşılaştırma, 60 üstü bilirkişinin değerledirmesindedir."
+    }
+   ],
+   "formul": "MTSKLT!AS64: Hayır → tehlike × risk × KD; AS70 = Σ / Hayır sayısı"
+  },
+  {
+   "id": "prkn",
+   "kapsam": "surucu",
+   "ad": "Park ve duraklama normatifi",
+   "baslik": "PARK ETME TRAFİK İŞARET LEVHALARININ NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "PRKN!B12:AR49",
+   "dayanak": [
+    {
+     "kod": "KTK -62",
+     "metin": "Madde 61: Duraklamanın Yasak Olduğu yerler ; Madde 62 : Park etmenin yasak olduğu yerler"
+    }
+   ],
+   "tur": "olcekli",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "hiz"
+   },
+   "hizKaynagi": "arac",
+   "kd": {
+    "varsayilan": 1.5,
+    "uygulama": "toplam",
+    "kaynak": "PRKN!AM9",
+    "etiket": "Levhanın kusuru"
+   },
+   "toplam": "toplam",
+   "maddeler": [
+    {
+     "key": "12",
+     "no": "",
+     "metin": "1- En uygun yeri seçmişmi?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      19.0,
+      9.0
+     ],
+     "kaynak": "PRKN!B12"
+    },
+    {
+     "key": "13",
+     "no": "",
+     "metin": "2- Bulunulan şeritte en az yer işgal etmişmi?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      17.0,
+      8.0
+     ],
+     "kaynak": "PRKN!B13"
+    },
+    {
+     "key": "14",
+     "no": "",
+     "metin": "3- Varsa banketten yararlanılyı sağlamışmı?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      11.0,
+      5.0
+     ],
+     "kaynak": "PRKN!B14"
+    },
+    {
+     "key": "15",
+     "no": "",
+     "metin": "4- Duraklama amacı uzun süre beklemeyi gerektiriyor ise, park etmede alınacak önlemlerin alınması, gerekli hallerde park ışıklarının yakılmışmı?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      19.0,
+      9.0
+     ],
+     "kaynak": "PRKN!B15"
+    },
+    {
+     "key": "16",
+     "no": "",
+     "metin": "5- Diğer araçların geçişini zorlaştırmayacak, yüklerin boşaltılması veya yüklenmesi sırasında başkalarına zarar vermeyecek, karayolu yapısını bozmayacak ve kirletmeyecek şekilde tedbirler almışmı?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      13.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B16"
+    },
+    {
+     "key": "17",
+     "no": "",
+     "metin": "6- Yayaların yürümesini zorlaştırmayacak, şekilde tedbirler almışmı?,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      20.0,
+      11.0
+     ],
+     "kaynak": "PRKN!B17"
+    },
+    {
+     "key": "18",
+     "no": "",
+     "metin": "7- Diğer araçların geçişini veya yayaların yürümesini zorlaştırmayacak, başkalarına zarar vermeyecek, şekilde tedbirler almışmı?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      20.0,
+      12.0
+     ],
+     "kaynak": "PRKN!B18"
+    },
+    {
+     "key": "19",
+     "no": "",
+     "metin": "8- Kavşağı kullanan araç veya yayaların görüşünü engelleyecek şekildemi?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      20.0,
+      12.0
+     ],
+     "kaynak": "PRKN!B19"
+    },
+    {
+     "key": "20",
+     "no": "",
+     "metin": "9- Aracın teknik özelliklerine göre girmemesi gereken güzergahlartamı?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      20.0,
+      12.0
+     ],
+     "kaynak": "PRKN!B20"
+    },
+    {
+     "key": "21",
+     "no": "",
+     "metin": "10- Aracı park ettiği yerde Trafik Levhası varmı? Levha Görünüyormu?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      20.0,
+      12.0
+     ],
+     "kaynak": "PRKN!B21"
+    },
+    {
+     "key": "22",
+     "no": "",
+     "metin": "Duraklamanın Yasak Olduğu Yerler:",
+     "baslik": true,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kaynak": "PRKN!B22"
+    },
+    {
+     "key": "23",
+     "no": "",
+     "metin": "1- Duraklamanın yasak olduğu trafik işaretleriyle belirtilmiş olduğu yerlerde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B23"
+    },
+    {
+     "key": "24",
+     "no": "",
+     "metin": "2- Sol şeritte,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B24"
+    },
+    {
+     "key": "25",
+     "no": "",
+     "metin": "3- Yaya, okul ve demiryolu geçitlerinde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B25"
+    },
+    {
+     "key": "26",
+     "no": "",
+     "metin": "4- Kavşaklarda, tünellerde, rampalarda, köprülerde, bağlantı yollarında ve buralara yerleşim yerleri içinde 5m., yerleşim yerleri dışında 100 m. mesafe içinde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B26"
+    },
+    {
+     "key": "27",
+     "no": "",
+     "metin": "5- Görüşün yeterli olmadığı tepe üstlerine yakın yerlerde, dönemeçlerde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B27"
+    },
+    {
+     "key": "28",
+     "no": "",
+     "metin": "6- Otobüs, tramvay ve taksi duraklarında,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B28"
+    },
+    {
+     "key": "29",
+     "no": "",
+     "metin": "7- Duraklayan veya park eden araçların yol tarafındaki yanında,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B29"
+    },
+    {
+     "key": "30",
+     "no": "",
+     "metin": "8- İşaret levhalarına yaklaşım yönünde, yerleşim yerleri içinde 15 m., yerleşim yerleri dışında 100 m. mesafede,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B30"
+    },
+    {
+     "key": "31",
+     "no": "",
+     "metin": "9- Yerleşim yerleri dışındaki karayollarında taşıt yolu üzerinde (zorunlu haller hariç),",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B31"
+    },
+    {
+     "key": "32",
+     "no": "",
+     "metin": "Park etmenin yasak olduğu yerler ve haller:",
+     "baslik": true,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kaynak": "PRKN!B32"
+    },
+    {
+     "key": "33",
+     "no": "",
+     "metin": "Madde 61 – Taşıt yolu üzerinde;",
+     "baslik": true,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kaynak": "PRKN!B33"
+    },
+    {
+     "key": "34",
+     "no": "",
+     "metin": "a) Duraklamanın yasaklandığı yerlerde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B34"
+    },
+    {
+     "key": "35",
+     "no": "",
+     "metin": "b) Park etmenin trafik işaretleri ile yasaklandığı yerlerde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B35"
+    },
+    {
+     "key": "36",
+     "no": "",
+     "metin": "c) Geçiş yolları önünde veya üzerinde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B36"
+    },
+    {
+     "key": "37",
+     "no": "",
+     "metin": "d) Belirlenmiş yangın musluklarına her iki yönden beş metrelik mesafe içinde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B37"
+    },
+    {
+     "key": "38",
+     "no": "",
+     "metin": "e) Kamu hizmeti yapan yolcu taşıtlarının duraklarını belirten levhalara iki yönden onbeş metrelik mesafe içinde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B38"
+    },
+    {
+     "key": "39",
+     "no": "",
+     "metin": "f) Üç veya daha fazla ayrı taşıt yolu olan karayolunda ortadaki taşıt yolunda,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B39"
+    },
+    {
+     "key": "40",
+     "no": "",
+     "metin": "g) Kurallara uygun şekilde park etmiş araçların çıkmasına engel olacak yerlerde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B40"
+    },
+    {
+     "key": "41",
+     "no": "",
+     "metin": "h) Geçiş üstünlüğü olan araçların giriş ve çıkışının yapıldığının belirlendiği işaret levhasından onbeş metre mesafe içinde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B41"
+    },
+    {
+     "key": "42",
+     "no": "",
+     "metin": "i) İşaret levhalarında park etme izni verilen süre veya zamanın dışında,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B42"
+    },
+    {
+     "key": "43",
+     "no": "",
+     "metin": "j) Kamunun faydalandığı ve yönetmelikte belirtilen yerlerin giriş ve çıkış kapılarının her iki yönde beş metrelik mesafe içinde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B43"
+    },
+    {
+     "key": "44",
+     "no": "",
+     "metin": "k) Park için yer ayrılmamış veya trafik işaretleri ile belirtilmemiş kavşakda, alt geçit, üst geçit, üst geçit ve köprüler üzerinde veya bunlara on metrelik mesafe içinde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B44"
+    },
+    {
+     "key": "45",
+     "no": "",
+     "metin": "l) Park etmek için tespit edilen süre ve şeklin dışında,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B45"
+    },
+    {
+     "key": "46",
+     "no": "",
+     "metin": "m) Belirli kişi, kurum ve kuruluşlara ait araçlara, yönetmelikteki esaslara göre ayrılmış ve bir işaret levhası ile belirlenmiş park yerlerinde,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B46"
+    },
+    {
+     "key": "47",
+     "no": "",
+     "metin": "n) Ayrıca yönetmelikte belirtilen haller dışında yaya yollarda,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B47"
+    },
+    {
+     "key": "48",
+     "no": "",
+     "metin": "o) (Ek: 1/7/2005-5378/31 md.) Engellilerin araçları için ayrılmış park yerlerinde, (1)",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B48"
+    },
+    {
+     "key": "49",
+     "no": "",
+     "metin": "Madde 62 – Yerleşim birimleri içindeki karayolunda, bir trafik işaretiyle izin verilmedikçe ve yükleme, boşaltma, indirme, bindirme, arızalanma gibi zorunlu nedenler dışında kamyon, otobüs ve bunların katarları, lastik tekerlekli traktörler ile hertürlü iş makinelerinin park edilmesi yasaktır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "PRKN!B49"
+    }
+   ],
+   "formul": "PRKN!AS23: Hayır → seviye × risk (hız bandı); AS50 = Σ × AM9"
+  },
+  {
+   "id": "ylc",
+   "kapsam": "yolcu",
+   "ad": "Yolcunun normatif kuralı",
+   "baslik": "YOLCU HAREKETLERİNİN NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "YLC 8!B59:AR75",
+   "dayanak": [
+    {
+     "kod": "KTY 108",
+     "metin": "Hızın gerekli şartlara uygunluğunu sağlamak: Madde 85"
+    },
+    {
+     "kod": "KTY 109",
+     "metin": "Madde 109- Kavşaklarda aşağıdaki kurallar uygulanır."
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Evet",
+   "bant": {
+    "tur": "sabit",
+    "indeks": 0
+   },
+   "hizKaynagi": "yol",
+   "kd": null,
+   "toplam": "toplam",
+   "maddeler": [
+    {
+     "key": "59",
+     "no": "",
+     "metin": "Kaza anında gerekli önlemleri almamak",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      20.0,
+      17.0,
+      14.0
+     ],
+     "kaynak": "YLC 8!B59"
+    },
+    {
+     "key": "60",
+     "no": "",
+     "metin": "araçların çamurluk gibi dış aksamları üzerinde seyahat etmek.",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      16.5,
+      10.0
+     ],
+     "risk": [
+      21.0,
+      17.5,
+      14.0
+     ],
+     "kaynak": "YLC 8!B60"
+    },
+    {
+     "key": "61",
+     "no": "",
+     "metin": "Taşıtın dışında seyahat etmek",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kaynak": "YLC 8!B61"
+    },
+    {
+     "key": "62",
+     "no": "",
+     "metin": "Hareket halindeki taşıttan yere atlamak",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "YLC 8!B62"
+    },
+    {
+     "key": "63",
+     "no": "",
+     "metin": "Habersiz inmek veya binmek",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      16.0,
+      8.0
+     ],
+     "risk": [
+      20.0,
+      15.5,
+      11.0
+     ],
+     "kaynak": "YLC 8!B63"
+    },
+    {
+     "key": "64",
+     "no": "",
+     "metin": "Hareket halindeki bir taşıta, sürücünün haberi olmadan binmek ya da inmek.",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      22.0,
+      15.0,
+      8.0
+     ],
+     "kaynak": "YLC 8!B64"
+    },
+    {
+     "key": "65",
+     "no": "",
+     "metin": "Açık yük üzerinde gayri nizami ya da tehlikeli seyahat etmek",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      25.0,
+      16.5,
+      8.0
+     ],
+     "kaynak": "YLC 8!B65"
+    },
+    {
+     "key": "66",
+     "no": "",
+     "metin": "Kamyon, tır ya da traktör gibi araçların kasalarında bulunan yük üzerinde tehlikeli bir şekilde seyahat etmek.",
+     "baslik": false,
+     "tehlike": [
+      23.0,
+      15.0,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      14.0,
+      9.0
+     ],
+     "kaynak": "YLC 8!B66"
+    },
+    {
+     "key": "67",
+     "no": "",
+     "metin": "Taşıt içinde gayri nizami hareket: Hareket halindeki bir taşıt içerisinde ayağa kalkmak,",
+     "baslik": false,
+     "tehlike": [
+      22.0,
+      14.5,
+      7.0
+     ],
+     "risk": [
+      19.0,
+      17.0,
+      15.0
+     ],
+     "kaynak": "YLC 8!B67"
+    },
+    {
+     "key": "68",
+     "no": "",
+     "metin": "Taşıt içinde gayri nizami hareket: sürücüyü meşgul etmek gibi hareketler.",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      15.5,
+      7.0
+     ],
+     "risk": [
+      17.0,
+      13.5,
+      10.0
+     ],
+     "kaynak": "YLC 8!B68"
+    },
+    {
+     "key": "69",
+     "no": "",
+     "metin": "Taşıttan sarkmak: Hareket halindeki bir aracın cam ya da kapısını açıp, dışarı sarkmak.",
+     "baslik": false,
+     "tehlike": [
+      24.0,
+      14.5,
+      5.0
+     ],
+     "risk": [
+      18.0,
+      16.5,
+      15.0
+     ],
+     "kaynak": "YLC 8!B69"
+    },
+    {
+     "key": "70",
+     "no": "",
+     "metin": "Aşırı hız yapmasını teşvik ederek sürücüye baskı yapmak",
+     "baslik": false,
+     "tehlike": [
+      20.0,
+      13.5,
+      7.0
+     ],
+     "risk": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "kaynak": "YLC 8!B70"
+    },
+    {
+     "key": "71",
+     "no": "",
+     "metin": "Alkol veya Uyuşturucu kullanarak",
+     "baslik": false,
+     "tehlike": [
+      15.0,
+      11.0,
+      7.0
+     ],
+     "risk": [
+      5.0,
+      7.5,
+      10.0
+     ],
+     "kaynak": "YLC 8!B71"
+    },
+    {
+     "key": "72",
+     "no": "",
+     "metin": "Diğer kusurlar: Bu madde hükümleri dışında kalan, trafiği ve trafikte bulunan diğer kişileri tehlikeye düşürecek davranışlar.",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kaynak": "YLC 8!B72"
+    },
+    {
+     "key": "73",
+     "no": "",
+     "metin": "Alkollü veya uyuşturucu madde kullanarak araçta sürüşü engelliyecek hareketlerde bulunmak",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kaynak": "YLC 8!B73"
+    },
+    {
+     "key": "74",
+     "no": "",
+     "metin": "Kaza anında çıkış kapılarını engellemek veya diğer yolculara yardım etmek yerine kendi can güvenliğini ön planda tutmak,",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kaynak": "YLC 8!B74"
+    },
+    {
+     "key": "75",
+     "no": "",
+     "metin": "Diğer kusurlar: Bu madde hükümleri dışında kalan, trafiği ve trafikte bulunan diğer kişileri tehlikeye düşürecek davranışlar.",
+     "baslik": false,
+     "tehlike": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kaynak": "YLC 8!B75"
+    }
+   ],
+   "formul": "YLC 8!AS59: Evet (yasak davranış yapıldı) → AM × AP; AS77 = Σ",
+   "not": "Maddeler yapılmaması gereken davranışlardır: 'Evet' = davranış yapıldı (kurala aykırı)."
+  },
+  {
+   "id": "yynk",
+   "kapsam": "yaya",
+   "ad": "Yaya normatif kuralı",
+   "baslik": "YAYALARIN HAREKETLERİNİN NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "YYNK01!B12:AR47",
+   "dayanak": [
+    {
+     "kod": "KTK 57",
+     "metin": "Madde 57 – Kavşaklarda aşağıdaki kurallar uygulanır"
+    },
+    {
+     "kod": "KTY 109",
+     "metin": "Madde 109- Kavşaklarda aşağıdaki kurallar uygulanır."
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "sabit",
+    "indeks": 2
+   },
+   "hizKaynagi": "yol",
+   "kd": {
+    "varsayilan": 1.3,
+    "uygulama": "grup",
+    "grup": "kavsak",
+    "kaynak": "YYNK01!AJ10"
+   },
+   "toplam": "toplam",
+   "gruplar": [
+    {
+     "id": "kavsak",
+     "ad": "Kavşaklarda dikkat edilmesi gereken normatif kurallar",
+     "kd": true
+    },
+    {
+     "id": "cocuk",
+     "ad": "Çocuklar için trafik kuralları",
+     "kd": false
+    }
+   ],
+   "maddeler": [
+    {
+     "key": "kavsak.1",
+     "no": "1",
+     "metin": "Cadde ve sokaklarda yürürken daima yaya kaldırımlarından yürüyünüz.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C12",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.2",
+     "no": "2",
+     "metin": "Yaya kaldırımlarından yürürken daima sağ taraftan yürüyünüz.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C13",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.3",
+     "no": "3",
+     "metin": "Yaya kaldırımlarında, sizden başka yayaların da olacağını düşünerek dikkatli davranınız.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C14",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.4",
+     "no": "4",
+     "metin": "Yaya kaldırımı bulunmayan cadde ve sokaklarda yürümek zorunda kaldığınızda, yolun sol kenarından yürüyünüz.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C15",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.5",
+     "no": "5",
+     "metin": "Kaldırımı olmayan yolların sol kenarından yürüyünüz.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C16",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.6",
+     "no": "6",
+     "metin": "Yola inmeden önce kaldırımın / banketin kenarında durun.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C17",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.7",
+     "no": "7",
+     "metin": "Karşıdan karşıya geçerken dikkatinizi tamamen yola ve araçlara verin başka bir şeyle ilgilenmeyin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C18",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.8",
+     "no": "8",
+     "metin": "Sürücülerle göz göza gelin ve niyetinizi gösterin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C19",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.9",
+     "no": "9",
+     "metin": "Önce Sola, daha sonra sağa, tekrar sola bakılarak yolu kontrol edin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C20",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.10",
+     "no": "10",
+     "metin": "Araç gelmiyorsa veya çok uzak mesafedeyse yol dik olarak koşmadan hızlı adımlarla yürüyün.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C21",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.11",
+     "no": "11",
+     "metin": "Yolun ortasına gelindiğinde tekrar sağa bakın.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C22",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.12",
+     "no": "12",
+     "metin": "Yine koşmadan hızlı adımlarla yürüyüp ve geçişi tamamlayın.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C23",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.13",
+     "no": "13",
+     "metin": "Park etmiş araçların arasından ve arkasından geçmeyin, ( aracın - SÜRÜCÜ yüksekliği )",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C24",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.14",
+     "no": "14",
+     "metin": "Yaya geçitlerinin bulunduğu yerleden geçiniz.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C25",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.15",
+     "no": "15",
+     "metin": "Geçide gelmeden çok önce yeşil yanmış ise, bir sonraki yeşil ışığı bekleyin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C26",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.16",
+     "no": "16",
+     "metin": "Size yeşil ışık yanmış olsa da araçlara dikkat ediniz.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C27",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.17",
+     "no": "17",
+     "metin": "Kavşakta trafik polisi varsa yalnız onun işaretlerini gözleyin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C28",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.18",
+     "no": "18",
+     "metin": "Taşıtları görebilmek için park halindeki araçların yol tarafında durunuz",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C29",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.19",
+     "no": "19",
+     "metin": "Yetersiz görüşün olduğu yerlerde yola çıkmak karşıya geçmek için acele etmeyin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C30",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.20",
+     "no": "20",
+     "metin": "Kavşak ortasından ve çapraz geçmeyin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C31",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.21",
+     "no": "21",
+     "metin": "Mutlaka üst veya Alt geçit varsa geçitleri kullanın",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C32",
+     "grup": "kavsak"
+    },
+    {
+     "key": "kavsak.22",
+     "no": "22",
+     "metin": "Yeşil ışığı, yol kenarına iki adım mesafede bekleyin hemen yola inmeyin.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C33",
+     "grup": "kavsak"
+    },
+    {
+     "key": "cocuk.1",
+     "no": "1",
+     "metin": "Bölünmemiş caddelerde karşıya geçerken solunuzu ve sağınızı dikkatlice kontrol edip öyle geçin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C35",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.2",
+     "no": "2",
+     "metin": "Karşıdan karşıya geçerken dikkatinizi tamamen yola ve araçlara verin başka bir şeyle ilgilenmeyin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C36",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.3",
+     "no": "3",
+     "metin": "Yaya geçitlerinden geçerken dikkatinizi dağıtmayın",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C37",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.4",
+     "no": "4",
+     "metin": "Araçlar size uzak görünebilir ama hızları çok olabilir unutmayın",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C38",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.5",
+     "no": "5",
+     "metin": "Araçlar yakın olabilir ya hızları fazlaysa",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C39",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.6",
+     "no": "6",
+     "metin": "Sürücülerle göz göza gelin ve niyetinizi gösterin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C40",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.7",
+     "no": "7",
+     "metin": "Park etmiş araçların arasından diğer taşıtları görmek zordur çıkmak için acle etmeyin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C41",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.8",
+     "no": "8",
+     "metin": "Taşıtları görebilmek için park halindeki araçların yol tarafında durunuz",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C42",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.9",
+     "no": "9",
+     "metin": "Yetersiz görüşün olduğu yerlerde yola çıkmak karşıya geçmek için acele etmeyin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C43",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.10",
+     "no": "10",
+     "metin": "Yeşil ışığı, yol kenarına iki adım mesafede bekleyin hemen yola inmeyin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C44",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.11",
+     "no": "11",
+     "metin": "Geçide gelmeden çok önce yeşil yanmış ise, bir sonraki yeşil ışığı beklemelisin.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C45",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.12",
+     "no": "12",
+     "metin": "Size yeşil ışık yanmış olsa da araçlara dikkat ediniz.",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C46",
+     "grup": "cocuk"
+    },
+    {
+     "key": "cocuk.13",
+     "no": "13",
+     "metin": "Kavşakta trafik polisi varsa yalnız onun işaretlerini gözleyin",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "YYNK01!C47",
+     "grup": "cocuk"
+    }
+   ],
+   "formul": "YYNK01!AS12: Hayır → AO × AR; AS48 = KD × Σ kavşak + Σ çocuk"
+  },
+  {
+   "id": "cvnk-cop-konteyner",
+   "kapsam": "dosya",
+   "ad": "Çevre koşulları — Çöp Konteyner",
+   "baslik": "ÇEVRE KOŞULLARI NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "ÇVNK!C12:AR25",
+   "dayanak": [
+    {
+     "kod": "KTK 14",
+     "metin": "Karayolu yapısı ve trafik işaretlerinin korunması:\nMadde 14 – Karayolu yapısı ve trafik işaretleri ile ilgili olarak"
+    },
+    {
+     "kod": "KTY 21",
+     "metin": "Karayolu Yapısının ve Trafik İşaretlerinin Korunması Madde 21- Karayolu yapısı ve trafik işaretleri ile ilgili olarak;"
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "sabit",
+    "indeks": 2
+   },
+   "hizKaynagi": "yol",
+   "kd": null,
+   "toplam": "toplam",
+   "sorumluKurum": true,
+   "maddeler": [
+    {
+     "key": "12",
+     "no": "1",
+     "metin": "1. Çöp Konteynerı ;",
+     "baslik": true,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "kaynak": "ÇVNK!C12"
+    },
+    {
+     "key": "13",
+     "no": "2",
+     "metin": "1.1. Karayolu üzerinde kaldırım içinde yol tarafında çöp konteyner ebatında cep içinde olmalı,",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      22.0,
+      22.0,
+      22.0
+     ],
+     "kaynak": "ÇVNK!C13"
+    },
+    {
+     "key": "14",
+     "no": "3",
+     "metin": "1.2. Kaldırım üzerinde yaya ve araç geçişini engellemeyecek durumda olmalı",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C14"
+    },
+    {
+     "key": "15",
+     "no": "4",
+     "metin": "1.3. Çöp konteyner ının yüksekliği 1.00 metreden düşük olmalı",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C15"
+    },
+    {
+     "key": "16",
+     "no": "5",
+     "metin": "1.4. Çöp konteyner ın genişliği Kaldırımın genişliğine göre ( Yaya kullanım oranlı ) olmalı,",
+     "baslik": false,
+     "tehlike": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "risk": [
+      11.0,
+      11.0,
+      11.0
+     ],
+     "kaynak": "ÇVNK!C16"
+    },
+    {
+     "key": "17",
+     "no": "6",
+     "metin": "1.5. Çöp konteyner ın Uzunluğu Kaldırıma göre ( Yaya kullanım oranlı ) olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      6.0,
+      6.0,
+      6.0
+     ],
+     "kaynak": "ÇVNK!C17"
+    },
+    {
+     "key": "18",
+     "no": "7",
+     "metin": "1.6. Çöp konteyner Kavşaklardan 15 metre ileride olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "kaynak": "ÇVNK!C18"
+    },
+    {
+     "key": "19",
+     "no": "8",
+     "metin": "1.7. Çöp konteyner Kavşaklarda 15 metre ileride altı tekerlekli, hareket edebilen olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      9.0,
+      9.0,
+      9.0
+     ],
+     "kaynak": "ÇVNK!C19"
+    },
+    {
+     "key": "20",
+     "no": "9",
+     "metin": "1.8. Çöp konteyner gece ve gündüz görülebilecek renkte olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "kaynak": "ÇVNK!C20"
+    },
+    {
+     "key": "21",
+     "no": "10",
+     "metin": "1.9.Çöp konteyner ın kapakları güvenlikli olmalı ( Üstten kapaklı yola taraf açılan sistemli )",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C21"
+    },
+    {
+     "key": "22",
+     "no": "11",
+     "metin": "1.10. Çöp konteyner ı olduğuna dair Dikkat ( D-K-G çöp ) bilgisi olmalı,",
+     "baslik": false,
+     "tehlike": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "risk": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "kaynak": "ÇVNK!C22"
+    },
+    {
+     "key": "23",
+     "no": "12",
+     "metin": "1.11. Çöp konteyner ı Eğimli Yollarda ( Kavşaklarda Yokuş Yukarı ) sol tarafta olmalı, ( 15 metre geri )",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C23"
+    },
+    {
+     "key": "24",
+     "no": "13",
+     "metin": "1.12. Çöp konteyner ı Eğimli Yollarda ( Kavşak geçildikten sonra sağ tarafta) yapılmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C24"
+    }
+   ],
+   "formul": "ÇVNK!AS12: Hayır → AO × AR; toplam Σ"
+  },
+  {
+   "id": "cvnk-elektrik-panosu",
+   "kapsam": "dosya",
+   "ad": "Çevre koşulları — Elektrik Panosu",
+   "baslik": "ÇEVRE KOŞULLARI NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "ÇVNK!C48:AR62",
+   "dayanak": [
+    {
+     "kod": "KTK 14",
+     "metin": "Karayolu yapısı ve trafik işaretlerinin korunması:\nMadde 14 – Karayolu yapısı ve trafik işaretleri ile ilgili olarak"
+    },
+    {
+     "kod": "KTY 21",
+     "metin": "Karayolu Yapısının ve Trafik İşaretlerinin Korunması Madde 21- Karayolu yapısı ve trafik işaretleri ile ilgili olarak;"
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "sabit",
+    "indeks": 2
+   },
+   "hizKaynagi": "yol",
+   "kd": null,
+   "toplam": "toplam",
+   "sorumluKurum": true,
+   "maddeler": [
+    {
+     "key": "48",
+     "no": "1",
+     "metin": "1. Elektrik Panosu ;",
+     "baslik": true,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "kaynak": "ÇVNK!C48"
+    },
+    {
+     "key": "49",
+     "no": "2",
+     "metin": "1.1. Karayolu üzerinde kaldırım üstünde yol tarafına en uzak nokta da olmalı,",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "ÇVNK!C49"
+    },
+    {
+     "key": "50",
+     "no": "3",
+     "metin": "1.2. Kaldırım üzerinde yaya geçişini engelleyecek durumda olmalı",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C50"
+    },
+    {
+     "key": "51",
+     "no": "4",
+     "metin": "1.3. Elektrik panosunun yüksekliği 1.00 metreden düşük olmalı",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C51"
+    },
+    {
+     "key": "52",
+     "no": "5",
+     "metin": "1.4. Elektrik panosunun genişliği Kaldırımın genişliğine göre ( Yaya kullanım oranı ) olmalı,",
+     "baslik": false,
+     "tehlike": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "risk": [
+      11.0,
+      11.0,
+      11.0
+     ],
+     "kaynak": "ÇVNK!C52"
+    },
+    {
+     "key": "53",
+     "no": "6",
+     "metin": "1.5. Elektrik panosunun Uzunluğu Kaldırımın genişliğine göre ( Yaya kullanım oranı ) olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      6.0,
+      6.0,
+      6.0
+     ],
+     "kaynak": "ÇVNK!C53"
+    },
+    {
+     "key": "54",
+     "no": "7",
+     "metin": "1.6. Elektrik panosunun Kavşaklarda 15 metre geriye yapılmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "kaynak": "ÇVNK!C54"
+    },
+    {
+     "key": "55",
+     "no": "8",
+     "metin": "1.7. Elektrik panosunun Kavşaklarda 15 metre geride altı beton ile desteklenmiş olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      9.0,
+      9.0,
+      9.0
+     ],
+     "kaynak": "ÇVNK!C55"
+    },
+    {
+     "key": "56",
+     "no": "9",
+     "metin": "1.8. Elektrik panosu gece ve gündüz görülebilecek renkte olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "kaynak": "ÇVNK!C56"
+    },
+    {
+     "key": "57",
+     "no": "10",
+     "metin": "1.9. Elektrik panosu kapakları güvenlikli olmalı ( Kilit sistemi )",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C57"
+    },
+    {
+     "key": "58",
+     "no": "11",
+     "metin": "2.0. Elektrik panosu olduğuna dair Dikkat ( Tehlike ) bilgisi olmalı,",
+     "baslik": false,
+     "tehlike": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "risk": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "kaynak": "ÇVNK!C58"
+    },
+    {
+     "key": "59",
+     "no": "12",
+     "metin": "2.1. Elektrik panoları Eğimli Yollarda ( Kavşaklarda Yokuş Yukarı ) sol tarafa olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C59"
+    },
+    {
+     "key": "60",
+     "no": "13",
+     "metin": "2.2. Elektrik panoları Eğimli Yollarda ( Kavşak geçildikten sonra sol tarafa) yapılmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C60"
+    }
+   ],
+   "formul": "ÇVNK!AS48: Hayır → AO × AR; toplam Σ"
+  },
+  {
+   "id": "cvnk-ptt-panosu",
+   "kapsam": "dosya",
+   "ad": "Çevre koşulları — PTT Panosu",
+   "baslik": "ÇEVRE KOŞULLARI NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "ÇVNK!C83:AR96",
+   "dayanak": [
+    {
+     "kod": "KTK 14",
+     "metin": "Karayolu yapısı ve trafik işaretlerinin korunması:\nMadde 14 – Karayolu yapısı ve trafik işaretleri ile ilgili olarak"
+    },
+    {
+     "kod": "KTY 21",
+     "metin": "Karayolu Yapısının ve Trafik İşaretlerinin Korunması Madde 21- Karayolu yapısı ve trafik işaretleri ile ilgili olarak;"
+    }
+   ],
+   "tur": "ikili",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "sabit",
+    "indeks": 2
+   },
+   "hizKaynagi": "yol",
+   "kd": null,
+   "toplam": "toplam",
+   "sorumluKurum": true,
+   "maddeler": [
+    {
+     "key": "83",
+     "no": "1",
+     "metin": "1. Posta Telefon Telgraf Panosu ;",
+     "baslik": true,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "kaynak": "ÇVNK!C83"
+    },
+    {
+     "key": "84",
+     "no": "2",
+     "metin": "1.1. Karayolu üzerinde kaldırım üstünde yol tarafına en uzak nokta da olmalı,",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      14.0,
+      14.0,
+      14.0
+     ],
+     "kaynak": "ÇVNK!C84"
+    },
+    {
+     "key": "85",
+     "no": "3",
+     "metin": "1.2. Kaldırım üzerinde yaya geçişini engelleyecek durumda olmalı",
+     "baslik": false,
+     "tehlike": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C85"
+    },
+    {
+     "key": "86",
+     "no": "4",
+     "metin": "1.3. Ptt panosunun yüksekliği 1.00 metreden düşük olmalı",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C86"
+    },
+    {
+     "key": "87",
+     "no": "5",
+     "metin": "1.4. Ptt panosunun genişliği Kaldırımın genişliğine göre ( Yaya kullanım oranı ) olmalı,",
+     "baslik": false,
+     "tehlike": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "risk": [
+      11.0,
+      11.0,
+      11.0
+     ],
+     "kaynak": "ÇVNK!C87"
+    },
+    {
+     "key": "88",
+     "no": "6",
+     "metin": "1.5. Ptt panosunun Uzunluğu Kaldırımın genişliğine göre ( Yaya kullanım oranı ) olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      6.0,
+      6.0,
+      6.0
+     ],
+     "kaynak": "ÇVNK!C88"
+    },
+    {
+     "key": "89",
+     "no": "7",
+     "metin": "1.6. Ptt panosunun Kavşaklarda 15 metre geriye yapılmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "kaynak": "ÇVNK!C89"
+    },
+    {
+     "key": "90",
+     "no": "8",
+     "metin": "1.7. Ptt panosunun Kavşaklarda 15 metre geride altı beton ile desteklenmiş olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      9.0,
+      9.0,
+      9.0
+     ],
+     "kaynak": "ÇVNK!C90"
+    },
+    {
+     "key": "91",
+     "no": "9",
+     "metin": "1.8. Ptt panosu gece ve gündüz görülebilecek renkte olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "kaynak": "ÇVNK!C91"
+    },
+    {
+     "key": "92",
+     "no": "10",
+     "metin": "1.9. Ptt panosu kapakları güvenlikli olmalı ( Kilit sistemi )",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C92"
+    },
+    {
+     "key": "93",
+     "no": "11",
+     "metin": "2.0. Ptt panosu olduğuna dair Dikkat ( Tehlike ) bilgisi olmalı,",
+     "baslik": false,
+     "tehlike": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "risk": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "kaynak": "ÇVNK!C93"
+    },
+    {
+     "key": "94",
+     "no": "12",
+     "metin": "2.1. Ptt panoları Eğimli Yollarda ( Kavşaklarda Yokuş Yukarı ) sol tarafa olmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C94"
+    },
+    {
+     "key": "95",
+     "no": "",
+     "metin": "2.2. Ptt panoları Eğimli Yollarda ( Kavşak geçildikten sonra sol tarafa) yapılmalı,",
+     "baslik": false,
+     "tehlike": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "risk": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "kaynak": "ÇVNK!C95"
+    }
+   ],
+   "formul": "ÇVNK!AS83: Hayır → AO × AR; toplam Σ"
+  },
+  {
+   "id": "isrnk-levha",
+   "kapsam": "dosya",
+   "ad": "Trafik işaret levhası",
+   "baslik": "TRAFİK İŞARET LEVHALARININ NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "İŞRNK!B12:AR24",
+   "dayanak": [
+    {
+     "kod": "KTK 7-13-15",
+     "metin": "Karayolu Yapısının ve Trafik İşaretlerinin Korunması Madde 21- Karayolu yapısı ve trafik işaretleri ile ilgili olarak;"
+    }
+   ],
+   "tur": "olcekli",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "hiz"
+   },
+   "hizKaynagi": "yol",
+   "kd": null,
+   "toplam": "toplam",
+   "sorumluKurum": true,
+   "maddeler": [
+    {
+     "key": "12",
+     "no": "",
+     "metin": "1. Yeterince dikkat çekici olmalı,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      22.0,
+      14.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B12"
+    },
+    {
+     "key": "13",
+     "no": "",
+     "metin": "2. Basit ve anlamı açık olmalı,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      22.0,
+      14.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B13"
+    },
+    {
+     "key": "14",
+     "no": "",
+     "metin": "3. Saygı ve itibar ediliyor olmalı,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      22.0,
+      14.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B14"
+    },
+    {
+     "key": "15",
+     "no": "",
+     "metin": "4. Kolay okunabiliyor olmalı,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      22.0,
+      14.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B15"
+    },
+    {
+     "key": "16",
+     "no": "",
+     "metin": "5. İşaret ile verilen emrin yerine getirilebilmesi için kullanıcıya yeterli zamanı tanıyor olmalıdır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      22.0,
+      14.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B16"
+    },
+    {
+     "key": "17",
+     "no": "",
+     "metin": "6. Trafik işaretlerinin uygulanmasında yeknesaklık sağlanmalıdır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      22.0,
+      14.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B17"
+    },
+    {
+     "key": "18",
+     "no": "",
+     "metin": "7- Yoldaki İhtiyaç Belirlenmesi",
+     "baslik": true,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kaynak": "İŞRNK!B18"
+    },
+    {
+     "key": "19",
+     "no": "",
+     "metin": "7.1. Karayolu üzerinde tehlike oluşabilecek görüşe engel ağaç-yapı varmı?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      6.0,
+      14.0,
+      22.0
+     ],
+     "kaynak": "İŞRNK!B19"
+    },
+    {
+     "key": "20",
+     "no": "",
+     "metin": "7.2. Karayolu üzerinde tehlike oluşabilecek yaya giriş veya çıkışı varmı?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      6.0,
+      14.0,
+      22.0
+     ],
+     "kaynak": "İŞRNK!B20"
+    },
+    {
+     "key": "21",
+     "no": "",
+     "metin": "7.3. Karayolu üzerinde tehlike oluşabilecek araç giriş çıkışı varmı?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      6.0,
+      14.0,
+      22.0
+     ],
+     "kaynak": "İŞRNK!B21"
+    },
+    {
+     "key": "22",
+     "no": "",
+     "metin": "7.4. Karayolu üzerinde tehlike oluşabilecek mücbir sebebler varmı?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      6.0,
+      14.0,
+      22.0
+     ],
+     "kaynak": "İŞRNK!B22"
+    },
+    {
+     "key": "23",
+     "no": "",
+     "metin": "7.5. Karayolu üzerinde tehlike oluşabilecek çevre etkisi varmı?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      6.0,
+      14.0,
+      22.0
+     ],
+     "kaynak": "İŞRNK!B23"
+    },
+    {
+     "key": "24",
+     "no": "",
+     "metin": "7.6. Karayolu üzerinde tehlike oluşabilecek yol etkisi varmı?",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      6.0,
+      14.0,
+      22.0
+     ],
+     "kaynak": "İŞRNK!B24"
+    }
+   ],
+   "formul": "İŞRNK!AS12: Hayır → seviye × risk (hız bandı); AS25 = Σ"
+  },
+  {
+   "id": "isrnk-isaretleme",
+   "kapsam": "dosya",
+   "ad": "Yol işaretleme malzemeleri",
+   "baslik": "ÇEVRE KOŞULLARI NORMATİF TEHLİKE DEĞERİ",
+   "kaynak": "İŞRNK!B64:AR77",
+   "dayanak": [
+    {
+     "kod": "KTK 14",
+     "metin": "Karayolu yapısı ve trafik işaretlerinin korunması:\nMadde 14 – Karayolu yapısı ve trafik işaretleri ile ilgili olarak"
+    },
+    {
+     "kod": "KTY 21",
+     "metin": "Karayolu Yapısının ve Trafik İşaretlerinin Korunması Madde 21- Karayolu yapısı ve trafik işaretleri ile ilgili olarak;"
+    }
+   ],
+   "tur": "olcekli",
+   "ihlal": "Hayır",
+   "bant": {
+    "tur": "hiz"
+   },
+   "hizKaynagi": "yol",
+   "kd": null,
+   "toplam": "ortalama",
+   "sorumluKurum": true,
+   "maddeler": [
+    {
+     "key": "64",
+     "no": "",
+     "metin": "7. Trafik kontrol elemanlarının kullanımı aşağıdaki genel esaslara dayandırılmalıdır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B64"
+    },
+    {
+     "key": "65",
+     "no": "",
+     "metin": "8. İyi tanımlanmış geometrik boyutlandırma olmalıdır. Yani çizginin eni, boyu, sembol, yazı ve rakamların ebatları verilen toleransları aşmamalıdır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B65"
+    },
+    {
+     "key": "66",
+     "no": "",
+     "metin": "9. Gündüz görünürlüğünün sağlanabilmesi için işaretleme yeterince beyaz, ışığı geri yansıtma (retrorefleksiyon) ve kirlenme direnci (kir ve pas tutmama özelliği) yüksek olmalıdır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B66"
+    },
+    {
+     "key": "67",
+     "no": "",
+     "metin": "10. Her türlü ışık altında yeterince görünür olmalıdır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B67"
+    },
+    {
+     "key": "68",
+     "no": "",
+     "metin": "11. Kaymaya karşı yeterince dirençli olmalıdır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B68"
+    },
+    {
+     "key": "69",
+     "no": "",
+     "metin": "12. Tabana iyi yapışan, her türlü hava şartına ve kar mücadelesi amacıyla yola atılan tuza dayanıklı olmalıdır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B69"
+    },
+    {
+     "key": "70",
+     "no": "",
+     "metin": "13. Aşınmaya dayanıklı olmalıdır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B70"
+    },
+    {
+     "key": "71",
+     "no": "",
+     "metin": "14. Uygulamadan sonra yolun hemen trafiğe açılabilmesi için kuruma süresi kısa olmalıdır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B71"
+    },
+    {
+     "key": "72",
+     "no": "",
+     "metin": "15. Sürüş güvenliği ve drenaj teknikleri nedeniyle yol sathında çok fazla kabarıklık yapmaması gereklidir.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B72"
+    },
+    {
+     "key": "73",
+     "no": "",
+     "metin": "16. Yol yüzeyinde kaplamayı bozucu etkisi olmamalıdır.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B73"
+    },
+    {
+     "key": "74",
+     "no": "",
+     "metin": "17. İş ve çevre güvenliğinin sağlanması için işçi koruma ve çevre yasalarında öngörülen yasaklı kimyasallar içermemelidir.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B74"
+    },
+    {
+     "key": "75",
+     "no": "",
+     "metin": "18. İşaretleme malzemeleri depolanmaya yeterince elverişli olmalı ve kolay işlenebilmelidir.",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B75"
+    },
+    {
+     "key": "76",
+     "no": "",
+     "metin": "19. Bir ihtiyacı karşılıyor olmalı,",
+     "baslik": false,
+     "tehlike": [
+      0,
+      0,
+      0
+     ],
+     "risk": [
+      25.0,
+      15.0,
+      6.0
+     ],
+     "kaynak": "İŞRNK!B76"
+    }
+   ],
+   "formul": "İŞRNK!AS64: Hayır → seviye × risk; AS79 = ortalama"
+  }
+ ]
+}

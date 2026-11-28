@@ -12,8 +12,10 @@ import { countsForSummary } from '@/engine/status'
 import { PACKAGE_ORDER } from '@/engine/selectors'
 import { adminLogin } from '@/lib/central'
 import { effectiveFactors, effectiveGroups, groupTitle } from '@/engine/selectors'
+import { applyOverride } from '@/engine/overrides'
 import { blankFactor, copyFactor, newGroupId, withOptionTables, withoutOption } from '@/lib/newFactor'
 import { YayinPanel, usePendingChanges, setChangeNote } from '@/pages/ayarlar/YayinPanel'
+import { NormatifEditor } from '@/pages/ayarlar/NormatifEditor'
 import { useAuthStore } from '@/store/authStore'
 import inputFields from '@content/core/input-fields.json'
 
@@ -200,13 +202,13 @@ function buildChangeLog(settings: Settings, update: P['update']): LogRow[] {
 }
 
 function BilgiBankasi({ settings, update }: P) {
-  const [sub, setSub] = useState<'editor' | 'bolumler' | 'gunluk'>('editor')
+  const [sub, setSub] = useState<'editor' | 'bolumler' | 'normatif' | 'gunluk'>('editor')
   const [rehber, setRehber] = useState(false)
   const log = useMemo(() => buildChangeLog(settings, update), [settings, update])
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Segmented options={['editor', 'bolumler', 'gunluk'] as const} value={sub} onChange={(v) => v && setSub(v)} labels={{ editor: 'Etken editörü', bolumler: `Bölümler (${effectiveGroups(settings).length})`, gunluk: `Değişiklik günlüğü (${log.length})` }} />
+        <Segmented options={['editor', 'bolumler', 'normatif', 'gunluk'] as const} value={sub} onChange={(v) => v && setSub(v)} labels={{ editor: 'Etken editörü', bolumler: `Bölümler (${effectiveGroups(settings).length})`, normatif: 'Normatif kurallar', gunluk: `Değişiklik günlüğü (${log.length})` }} />
         <button className="btn-outline !py-1 text-xs" onClick={() => setRehber((v) => !v)}>{rehber ? 'Rehberi kapat' : 'Rehber: alanlar ve etkileri'}</button>
       </div>
       {rehber && (
@@ -216,7 +218,7 @@ function BilgiBankasi({ settings, update }: P) {
           </tbody></table>
         </div>
       )}
-      {sub === 'editor' ? <EtkenEditoru settings={settings} update={update} /> : sub === 'bolumler' ? <Bolumler settings={settings} update={update} /> : <DegisiklikGunlugu rows={log} />}
+      {sub === 'editor' ? <EtkenEditoru settings={settings} update={update} /> : sub === 'bolumler' ? <Bolumler settings={settings} update={update} /> : sub === 'normatif' ? <NormatifEditor settings={settings} update={update} /> : <DegisiklikGunlugu rows={log} />}
     </div>
   )
 }
@@ -323,7 +325,7 @@ function EtkenEditoru({ settings, update }: P) {
   const factors = useMemo(() => pool.filter((f) => (settings.contentOverrides[f.id]?.group ?? f.group) === group && (!q || (settings.contentOverrides[f.id]?.title ?? f.title).toLocaleLowerCase('tr-TR').includes(q.toLocaleLowerCase('tr-TR')))), [pool, group, q, settings.contentOverrides])
   const def = sel ? pool.find((f) => f.id === sel) : null
   const ov = (sel && settings.contentOverrides[sel]) || {}
-  const eff = def ? ({ ...def, ...ov } as FactorDef) : null
+  const eff = def ? applyOverride(def, ov) : null
   const profiles = effectiveProfileList(settings)
   const setOv = (patch: Partial<FactorDef>) => sel && update((s) => ({ contentOverrides: { ...s.contentOverrides, [sel]: { ...s.contentOverrides[sel], ...patch } } }))
   const noteKey = sel ? (isCustom(sel) ? `customFactors.${sel}` : `contentOverrides.${sel}`) : ''

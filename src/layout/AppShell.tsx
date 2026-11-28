@@ -49,22 +49,24 @@ export function AppShell() {
   }, [])
 
   const KIND: Record<string, 'araclar' | 'suruculer' | 'yolcular' | 'yayalar'> = { arac: 'araclar', surucu: 'suruculer', yolcu: 'yolcular', yaya: 'yayalar' }
-  // Rapor sırası: Excel sayfa sırası (1. → 2. → '3.' ST-02 → sonuç1 → 4 → 5 → 6 → 9Y). ST-02 araç grubu 4. Araç'ın hemen ardına gelir; v1 "Yol ve Çevre" yalnız anahtarla.
-  const SIRA = ['yol-elemanlari', 'yol-cevre', 'sonuc', 'arac', 'arac-st02', 'surucu', 'yolcu', 'yaya']
+  // Rapor sırası: Açıklamalar → 1. Yer-zaman → 2. Yol Elemanları → Sonuç → 4. Araç (+ ek tespitler) → 5 → 8 → 9; eski "Yol ve Çevre" yalnız anahtarla.
+  // Menü numarası = kart kodlarının ilk hanesi (1.x yer-zaman, 2.x yol, 4.x araç, 5.x sürücü, 8.x yolcu, 9.x yaya); numarasızlar ek bölümdür.
+  const SIRA = ['yol-elemanlari', 'yol-cevre', 'sonuc', 'arac-st02', 'arac', 'surucu', 'yolcu', 'yaya']
+  const TEKIL: Record<string, string> = { araclar: 'araç', suruculer: 'sürücü', yolcular: 'yolcu', yayalar: 'yaya' }
   const groupItem = (g: string): NavItem | null => {
     const meta = GROUP_META.find((x) => x.group === g)
     if (!meta || meta.count === meta.drafts) return null
     if (meta.legacy && !settings.showLegacy) return null
     const kind = meta.perEntity ? KIND[meta.perEntity] : null
     const base = groupBase(g)
-    return { to: kind ? `${base}/1` : base, label: `${GROUP_TITLES[g] ?? g}${kind ? ` (${Math.max(1, c[kind].length)})` : ''}`, sheet: meta.sheet, badge: meta.template === 'st02' && meta.sheet !== '3.' ? 'hazırlanıyor' : undefined }
+    return { to: kind ? `${base}/1` : base, label: `${GROUP_TITLES[g] ?? g}${kind && c[kind].length > 1 ? ` · ${c[kind].length} ${TEKIL[kind]}` : ''}`, sheet: meta.sheet, badge: meta.template === 'st02' && meta.sheet !== '3.' ? 'hazırlanıyor' : undefined }
   }
   const raporItems: NavItem[] = [
-    { to: '/rapor/aciklamalar', label: '1. Açıklamalar', sheet: '1.' },
-    { to: '/analiz/yer-istatistik', label: '2. Yer, Zaman ve İstatistik', sheet: '2.' },
+    { to: '/rapor/aciklamalar', label: 'Açıklamalar', sheet: '1.' },
+    { to: '/analiz/yer-istatistik', label: '1. Kazanın Yeri, Zamanı ve İstatistik', sheet: '2.' },
     ...SIRA.map((g) => (g === 'sonuc' ? { to: '/sonuc', label: 'Sonuç Özeti', sheet: 'sonuç1' } : groupItem(g))).filter((x): x is NavItem => !!x),
     // Yöneticinin bilgi bankasına eklediği bölümler (Ayarlar › Bilgi Bankası › Bölümler)
-    ...settings.customGroups.map((g): NavItem => { const kind = g.perEntity ? KIND[g.perEntity] : null; return { to: kind ? `/analiz/grup/${g.id}/1` : `/analiz/grup/${g.id}`, label: `${g.title}${kind ? ` (${Math.max(1, c[kind].length)})` : ''}`, badge: 'yeni' } }),
+    ...settings.customGroups.map((g): NavItem => { const kind = g.perEntity ? KIND[g.perEntity] : null; return { to: kind ? `/analiz/grup/${g.id}/1` : `/analiz/grup/${g.id}`, label: `${g.title}${kind && c[kind].length > 1 ? ` · ${c[kind].length} ${TEKIL[kind]}` : ''}`, badge: 'yeni' } }),
   ]
   const taslakGruplar = GROUP_META.filter((g) => g.count === g.drafts).map((g) => g.group)
   const groups: NavGroup[] = [

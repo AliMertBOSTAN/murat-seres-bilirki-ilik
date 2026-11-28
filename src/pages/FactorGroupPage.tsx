@@ -6,6 +6,7 @@ import { useAllResults, keyOf, effectiveFactors, groupTitle } from '@/engine/sel
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { FactorCard } from '@/components/FactorCard'
+import { NormatifPanel } from '@/components/NormatifPanel'
 import { PageHeader, Badge, Toggle, Empty } from '@/ui/primitives'
 import { ENTITY_KIND_BY_FACTOR, ENTITY_KINDS, type EntityKind } from '@/model/case'
 
@@ -121,6 +122,8 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
           </div>
         ))}
       </div>
+      {(group === 'surucu' || group === 'yaya' || group === 'yolcu') && idx !== null && <NormatifPanel key={`${group}-${idx}`} kapsam={group} index={idx} />}
+      {group === 'yol-elemanlari' && <NormatifPanel kapsam="dosya" index={null} />}
       {group === 'arac' && <p className="mt-4 text-xs text-gri"><Badge tone="altin">Not</Badge> Excel'de Araç 2 sütunu kırık referanslar içeriyordu (il verisi çekiyordu). Burada her araç aynı şablondan doğru verilerle üretilir (tutarsızlık #1).</p>}
     </div>
   )

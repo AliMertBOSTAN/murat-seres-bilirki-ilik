@@ -15,15 +15,16 @@ import { ENTITY_KIND_BY_FACTOR, ENTITY_KINDS, type CaseData } from '@/model/case
 import { MODULE_DEFS } from '@/modules/registry'
 import type { ModuleDefinition } from '@/modules/types'
 import { exportDocx, bolumDahil } from '@/lib/docx'
+import { NormatifRaporBlok, normatifRaporVar } from '@/components/NormatifPanel'
 import type { EvaluatedCard } from '@/engine/selectors'
 
 /** Rapor bölüm sırası = Excel sayfa sırası ('3.' ST-02 → v1 3 → 4 → ST-02 araç → 5 → 6 → 9Y → taslak gruplar). */
-const ORDER = ['yol-elemanlari', 'yol-cevre', 'arac', 'arac-st02', 'surucu', 'yolcu', 'yaya', ...GROUP_META.map((g) => g.group).filter((g) => !['yer-zaman', 'yol-elemanlari', 'yol-cevre', 'arac', 'arac-st02', 'surucu', 'yolcu', 'yaya'].includes(g))]
+const ORDER = ['yol-elemanlari', 'yol-cevre', 'arac-st02', 'arac', 'surucu', 'yolcu', 'yaya', ...GROUP_META.map((g) => g.group).filter((g) => !['yer-zaman', 'yol-elemanlari', 'yol-cevre', 'arac', 'arac-st02', 'surucu', 'yolcu', 'yaya'].includes(g))]
 const LOGO: Record<string, string> = {}
 const YER_ZAMAN_LABEL: Record<string, string> = Object.fromEntries((INPUT_FIELDS.grs1 as { path: string; label: string; section: string }[]).filter((f) => f.section === 'yer-zaman').map((f) => [f.path, f.label]))
 /** Sabit rapor bölümleri (etken grupları ve modül bölümleri dinamik eklenir). */
 const SABIT_BOLUMLER: { id: string; label: string }[] = [
-  { id: 'kapak', label: 'Kapak' }, { id: 'taraflar', label: 'Taraflar ve Görevlendirme' }, { id: 'aciklamalar', label: '1. Açıklamalar' }, { id: 'yer-zaman', label: '2. Kazanın Yeri ve Zamanı' },
+  { id: 'kapak', label: 'Kapak' }, { id: 'taraflar', label: 'Taraflar ve Görevlendirme' }, { id: 'aciklamalar', label: 'Açıklamalar' }, { id: 'yer-zaman', label: '1. Kazanın Yeri ve Zamanı' },
 ]
 const modulBolumId = (m: ModuleDefinition) => `modul-${m.manifest.id}`
 const kartRotasi = (k: EvaluatedCard) => cardRoute(k.def.group, k.def.id, k.entityIndex)
@@ -79,10 +80,10 @@ export function RaporOnizlemePage() {
         {[['Bilirkişi Ad Soyadı', c.bilirkisi.ad], ['Uzmanlık Alanı', c.bilirkisi.uzmanlik], ['Bilirkişi Sicil No', c.bilirkisi.sicilNo], ['İnceleme Türü', c.gorevlendirme.incelemeTuru], ['Görevlendirme / Talep Dayanağı', c.gorevlendirme.dayanak], ['İnceleme Konusu', c.gorevlendirme.konu], ['Bilirkişiye Yöneltilen Sorular', c.gorevlendirme.sorular]].map(([l, v]) => v ? <tr key={String(l)}><td className="border border-black px-2 py-0.5 font-bold">{String(l)}</td><td className="border border-black px-2 py-0.5">{String(v)}</td></tr> : null)}
       </tbody></table>
     </div>) })
-  // 1. Açıklamalar
-  if (dahil('aciklamalar')) pages.push({ title: '1. Açıklamalar', body: <div><h2 className="my-3 text-center text-base font-bold">AÇIKLAMALAR</h2>{legalParagraphs(legalVariant(c.dosya.raporTuru), settings.textOverrides).map((p, i) => <p key={i} className="mb-2 indent-8 text-justify text-[12px] leading-relaxed">{p.trim()}</p>)}</div> })
-  // 2. Yer zaman
-  if (dahil('yer-zaman')) pages.push({ title: '2. Kazanın Yeri ve Zamanı', body: (
+  // Açıklamalar
+  if (dahil('aciklamalar')) pages.push({ title: 'Açıklamalar', body: <div><h2 className="my-3 text-center text-base font-bold">AÇIKLAMALAR</h2>{legalParagraphs(legalVariant(c.dosya.raporTuru), settings.textOverrides).map((p, i) => <p key={i} className="mb-2 indent-8 text-justify text-[12px] leading-relaxed">{p.trim()}</p>)}</div> })
+  // 1. Yer zaman
+  if (dahil('yer-zaman')) pages.push({ title: '1. Kazanın Yeri ve Zamanı', body: (
     <table className="w-full text-[12px]"><tbody>
       {([['kazaYeri.tarih', formatDateTR(c.kazaYeri.tarih)], ['kazaYeri.haftaninGunu', weekdayTR(c.kazaYeri.tarih)], ['kazaYeri.saat', formatTimeTR(c.kazaYeri.saat)], ['dosya.il', c.dosya.il], ['dosya.ilce', c.dosya.ilce], ['kazaYeri.mahalle', c.dosya.mahalle || c.kazaYeri.mahalle], ['kazaYeri.adres', c.kazaYeri.adres], ['kazaYeri.daireNo', c.kazaYeri.daireNo], ['kazaYeri.istikametinden', c.kazaYeri.istikametinden], ['kazaYeri.istikametine', c.kazaYeri.istikametine], ['kazaYeri.onunde', c.kazaYeri.onunde]] as [string, unknown][]).filter(([p, v], i) => i < 7 || !bos(v)).map(([p, v]) => <tr key={p}><td className="w-56 border border-black px-2 py-0.5 font-bold">{YER_ZAMAN_LABEL[p] ?? p}</td><td className="border border-black px-2 py-0.5">{String(v ?? '')}</td></tr>)}
     </tbody></table>) })
@@ -106,8 +107,15 @@ export function RaporOnizlemePage() {
               {list.slice(i, i + 3).map((k) => <KartBlok key={k.def.id} k={k} kisa={settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı')} showProv={showProv} vurgula={vurgula} />)}
             </div>) })
         }
+        // Normatif kurallar (SRNK / YYNK01): ilgili sürücü / yayanın kartlarının ardından
+        if ((g === 'surucu' || g === 'yaya' || g === 'yolcu') && idx !== null) {
+          const ent = (g === 'surucu' ? c.suruculer : g === 'yaya' ? c.yayalar : c.yolcular)[idx] as Record<string, unknown> | undefined
+          if (ent && normatifRaporVar(g, ent.normatif)) pages.push({ title: `${groupTitle(settings, g)} — ${ek?.singular} ${idx + 1} · Normatif kurallar`, logo: LOGO[g], body: <NormatifRaporBlok kapsam={g} veri={ent.normatif} yolHizi={(c.kazaYeri as Record<string, unknown>).azamiHiz} overrides={settings.normatifOverrides} /> })
+        }
       }
     }
+    // Yol ve çevre normatif kuralları (dosya düzeyi): 2. Yol Elemanları'nın ardından
+    if (g === 'yol-elemanlari' && dahil(g) && normatifRaporVar('dosya', c.normatif)) pages.push({ title: `${groupTitle(settings, g)} · Yol ve çevre normatif kuralları`, logo: LOGO[g], body: <NormatifRaporBlok kapsam="dosya" veri={c.normatif} yolHizi={(c.kazaYeri as Record<string, unknown>).azamiHiz} overrides={settings.normatifOverrides} /> })
     // modül bölümleri
     for (const m of etkinModuller) if (m.ReportSection && m.manifest.reportSections?.some((s) => s.after === g) && dahil(modulBolumId(m))) {
       const Sec = m.ReportSection

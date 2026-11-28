@@ -31,7 +31,7 @@ export function YerIstatistikPage() {
 
   return (
     <div className="mx-auto max-w-7xl">
-      <PageHeader sheet="2." title="2. Kaza Yeri, Zaman, İstatistik ve Risk" subtitle="Nüfus / taşıt / km kaza oranları (Rn, Rt, Rk), KGM kesim bilgisi ve risk-sıklık zinciri Excel formülleriyle birebir hesaplanır. Referans veriler Ayarlar'dan güncellenebilir." next={{ to: '/analiz/yol-cevre', label: '3. Yol ve Çevre' }}
+      <PageHeader sheet="2." title="1. Kazanın Yeri, Zamanı, İstatistik ve Risk" subtitle="Nüfus / taşıt / km kaza oranları (Rn, Rt, Rk), KGM kesim bilgisi ve risk-sıklık zinciri Excel formülleriyle birebir hesaplanır. Referans veriler Ayarlar'dan güncellenebilir." next={{ to: '/analiz/yol-cevre', label: '3. Yol ve Çevre' }}
         actions={<button className="btn-outline" onClick={() => setWhy(true)}>Neden?</button>} />
       <div className="grid gap-5 lg:grid-cols-3">
         <section className="kart p-4 lg:col-span-1">

@@ -763,7 +763,9 @@ def main():
         print("  ✓ docs/st02-guncelleme.auto.md")
     for g, fs in st02_groups.items():
         factors_by_group[g] = fs
-    order = ["yer-zaman", "yol-elemanlari", "yol-cevre", "arac", "arac-st02", "dorse", "surucu", "yolcu", "yaya", "iz", "olu-yarali", "kaza-nedeni", "diger"]
+    # Menü/rapor numarası kart kodlarının ilk hanesidir (ST.02: 1.x yer-zaman, 2.x yol, 4.x araç, 5.x sürücü, 8.x yolcu, 9.x yaya).
+    # ST-02 araç (4.x) ana bölümdür; v1 '4' sayfasında karşılığı olmayan kartlar onun ardında "Araç — Ek Tespitler" olarak kalır.
+    order = ["yer-zaman", "yol-elemanlari", "yol-cevre", "arac-st02", "arac", "dorse", "surucu", "yolcu", "yaya", "iz", "olu-yarali", "kaza-nedeni", "diger"]
     index = []
     for g in order:
         fs = factors_by_group.get(g, [])
@@ -778,7 +780,7 @@ def main():
         index.append({"group": g, "file": f"{g}.json", "count": len(fs), "drafts": sum(1 for f in fs if f["draft"]), "template": fs[0].get("template", "v1"), "legacy": all(f.get("legacy") for f in fs),
                       "sheet": {"yol-elemanlari": "3.", "arac-st02": "vtbn1" if ST02 is not None else "Tanım", "yol-cevre": "3", "arac": "4", "surucu": "5", "yolcu": "6", "yaya": "9Y"}.get(g, "Tanım"), "perEntity": fs[0].get("perEntity")})
     out("content/core/factors/index.json", {"version": CONTENT_VERSION, "groups": index,
-                                            "groupTitles": {"yer-zaman": "1. Kazanın Yeri ve Zamanı", **({"yol-elemanlari": "2. Yol Elemanları (ST-02)", "arac": "4. Araç (v1 şablonu)", "arac-st02": "4. Araç (ST-02)"} if ST02 is not None else {"yol-elemanlari": "3. Yol Elemanları (ST-02)", "arac": "4. Araç", "arac-st02": "5. Araç (ST-02)"}), "yol-cevre": "2. Yol ve Çevre (v1 şablonu)", "dorse": "4.35 Dorse", "surucu": "5. Sürücü",
+                                            "groupTitles": {"yer-zaman": "1. Kazanın Yeri ve Zamanı", **({"yol-elemanlari": "2. Yol Elemanları", "arac": "Araç — Ek Tespitler", "arac-st02": "4. Araç"} if ST02 is not None else {"yol-elemanlari": "3. Yol Elemanları (ST-02)", "arac": "4. Araç", "arac-st02": "5. Araç (ST-02)"}), "yol-cevre": "Yol ve Çevre (eski şablon)", "dorse": "4.35 Dorse", "surucu": "5. Sürücü",
                                                             "yolcu": "8. Yolcu", "yaya": "9. Yaya", "iz": "6–7. İzler", "olu-yarali": "10. Ölü-Yaralıya Ait İzler", "kaza-nedeni": "11. Kaza Nedeni Mütalaası", "diger": "Diğer"},
                                             "excel": {"v2": "EĞİTİM 001.xlsx (25.10.2026)", "v1": "docs/excel-arsiv/EGITIM_001_v1.xlsx (10.10.2026)", **({"st02": "ST.02 SERESLER BİLİRKİŞİLİK.xlsx (28.11.2026) — ST-02 içeriği"} if ST02 is not None else {})}})
     profiles.append(st02_profile)
@@ -787,6 +789,9 @@ def main():
                                                     "merged": {"id": "birlesik", "note": "Öneri: ürün sahibi onayı bekler (docs/acik-sorular.md)",
                                                                "mapping": {"": "", "Yeterli": "ETKEN DEĞİL", "Yetersiz": "İNCELENMELİ", "Aranmadı": "ETKEN DEĞİL", "Yok": "ETKEN", "Davranış": "İNCELENMELİ",
                                                                            "Var": "ETKEN DEĞİL", "Belirsiz": "İNCELENMELİ", "Yapıldı": "ETKEN DEĞİL"}, "else": ""}})
+    print("[1e] Sürücü / yaya normatif kuralları (Trafik Kazası Bilirkişiliği 001.xlsb; pyxlsb2 yoksa mevcut JSON korunur)")
+    import build_normatif  # noqa: E402
+    build_normatif.build(note, inconsistency)
     print("[3] Referans veriler (v2 konumları; v1 çıktısıyla karşılaştırma)")
     ref_counts, ref_diffs = build_v2.build_reference_v2(V1, V2, out, note, inconsistency)
     print("[3b] Güncel il → ilçe → mahalle/köy (data/source/turkiye-il-ilce-mahalle-koy.json)")
