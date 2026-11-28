@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { handleLogin, handleMe, handleUsage, handleUsers } from '../../netlify/functions/_usersCore'
+import { cihazAdi, handleLogin, handleMe, handleUsage, handleUsers } from '../../netlify/functions/_usersCore'
 import type { KV } from '../../netlify/functions/_settingsCore'
 
 /** Test kullanıcıları ve PDF sayacı (Netlify Functions / dev API ortak çekirdeği). */
@@ -50,5 +50,25 @@ describe('Kullanıcılar (test kullanıcısı)', () => {
     expect((await ekle('deneme', 'gizli123')).status).toBe(200)
     expect((await ekle('deneme', 'baska123')).status).toBe(409)
     expect((await handleUsers(istek('DELETE', 'users?username=admin', undefined, admin.token), kv, S)).status).toBe(400)
+  })
+  it('giriş geçmişi: IP, konum, cihaz / tarayıcı, cihaz kimliği; cihaz sayısı; silinince geçmiş gider', async () => {
+    const kv = memKV()
+    const admin = (await (await giris(kv, 'admin', S.admin)).json()) as { token: string }
+    await handleUsers(istek('POST', 'users', { username: 'deneme', password: 'gizli123' }, admin.token), kv, S)
+    const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
+    const gir = (ua: string, cihazId: string, ip: string) => handleLogin(new Request('http://x/api/auth-login', { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': ua }, body: JSON.stringify({ username: 'deneme', password: 'gizli123', cihazId }) }), kv, S, { ip, konum: 'Ankara, Türkiye' })
+    await gir(mac, 'cihaz-aaaa-1111', '85.1.1.1'); await gir(mac, 'cihaz-aaaa-1111', '85.1.1.2'); await gir(iphone, 'cihaz-bbbb-2222', '31.2.2.2')
+    await handleLogin(new Request('http://x/api/auth-login', { method: 'POST', body: JSON.stringify({ username: 'deneme', password: 'yanlis' }) }), kv, S, { ip: '9.9.9.9' })
+    const l = (await (await handleUsers(istek('GET', 'users', undefined, admin.token), kv, S)).json()) as { users: { username: string; girisler: { ip: string; konum: string; cihaz: string; tarayici: string; cihazId: string }[]; cihazSayisi: number }[] }
+    const d = l.users.find((u) => u.username === 'deneme')!
+    expect(d.girisler.length).toBe(3) // hatalı giriş kaydedilmez
+    expect(d.cihazSayisi).toBe(2)
+    expect(d.girisler[0]).toMatchObject({ ip: '31.2.2.2', konum: 'Ankara, Türkiye', cihaz: 'iPhone', tarayici: 'Safari 17', cihazId: 'cihaz-bbbb-2222' })
+    expect(d.girisler[2]).toMatchObject({ cihaz: 'macOS', tarayici: 'Chrome 131' })
+    expect(l.users.find((u) => u.username === 'admin')!.girisler.length).toBe(1) // yerleşik hesap da kaydedilir
+    expect(cihazAdi('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0')).toEqual({ cihaz: 'Windows 10/11', tarayici: 'Edge 131' })
+    await handleUsers(istek('DELETE', 'users?username=deneme', undefined, admin.token), kv, S)
+    expect(JSON.stringify(kv.raw.get('doc'))).not.toContain('cihaz-bbbb-2222')
   })
 })

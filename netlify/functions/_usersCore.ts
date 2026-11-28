@@ -12,7 +12,28 @@ import type { KV } from './_settingsCore.ts'
 
 export interface TestUser { username: string; salt: string; hash: string; createdAt: string; createdBy: string; note?: string; lastLoginAt?: string }
 export interface Stat { pdfCount: number; lastPdfAt?: string }
-interface Doc { users: TestUser[]; stats: Record<string, Stat> }
+/** Bir giriş kaydı. MAC adresi tarayıcıdan alınamaz; cihaz, tarayıcıda saklanan rastgele cihaz kimliğiyle ayırt edilir. */
+export interface Giris { at: string; ip: string | null; konum: string | null; cihaz: string; tarayici: string; cihazId: string | null }
+interface Doc { users: TestUser[]; stats: Record<string, Stat>; girisler: Record<string, Giris[]> }
+/** İsteği yapanın IP'si ve konumu (Netlify context; yerelde başlıklar). */
+export interface Istemci { ip?: string | null; konum?: string | null }
+export const GIRIS_SINIRI = 100
+
+/** User-Agent → "macOS · Chrome 131" gibi kısa cihaz / tarayıcı adı */
+export function cihazAdi(ua: string): { cihaz: string; tarayici: string } {
+  const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows NT 10/.test(ua) ? 'Windows 10/11' : /Windows/.test(ua) ? 'Windows'
+    : /Mac OS X|Macintosh/.test(ua) ? 'macOS' : /CrOS/.test(ua) ? 'ChromeOS' : /Linux/.test(ua) ? 'Linux' : 'Bilinmeyen sistem'
+  const m = /Edg\/(\d+)/.exec(ua) ?? /OPR\/(\d+)/.exec(ua) ?? /Firefox\/(\d+)/.exec(ua) ?? /Chrome\/(\d+)/.exec(ua) ?? /Version\/(\d+).*Safari/.exec(ua)
+  const ad = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Bilinmeyen tarayıcı'
+  return { cihaz: os, tarayici: m ? `${ad} ${m[1]}` : ad }
+}
+
+function girisKaydet(doc: Doc, username: string, req: Request, ist: Istemci, cihazId: unknown) {
+  const ip = ist.ip ?? req.headers.get('x-nf-client-connection-ip') ?? req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null
+  const id = typeof cihazId === 'string' && /^[\w-]{8,64}$/.test(cihazId) ? cihazId : null
+  const kayit: Giris = { at: new Date().toISOString(), ip, konum: ist.konum ?? null, ...cihazAdi(req.headers.get('user-agent') ?? ''), cihazId: id }
+  doc.girisler[username] = [kayit, ...(doc.girisler[username] ?? [])].slice(0, GIRIS_SINIRI)
+}
 
 export const YERLESIK = ['admin', 'bilirkisi'] as const
 const ROLE: Record<string, 'admin' | 'kullanici'> = { admin: 'admin', bilirkisi: 'kullanici' }
@@ -35,7 +56,7 @@ function esit(a: string, b: string) {
 
 async function oku(kv: KV): Promise<Doc> {
   const d = (await kv.get('doc')) as Partial<Doc> | null
-  return { users: d?.users ?? [], stats: d?.stats ?? {} }
+  return { users: d?.users ?? [], stats: d?.stats ?? {}, girisler: d?.girisler ?? {} }
 }
 
 export interface Secrets { admin?: string; user?: string }
@@ -57,9 +78,9 @@ async function yonetici(req: Request, s: Secrets) {
 }
 
 /** POST /api/auth-login — yerleşik hesaplar ya da test kullanıcıları. */
-export async function handleLogin(req: Request, kv: KV, s: Secrets): Promise<Response> {
+export async function handleLogin(req: Request, kv: KV, s: Secrets, ist: Istemci = {}): Promise<Response> {
   if (req.method !== 'POST') return json({ error: 'POST bekleniyor' }, 405)
-  const { username, password } = (await req.json().catch(() => ({}))) as { username?: string; password?: string }
+  const { username, password, cihazId } = (await req.json().catch(() => ({}))) as { username?: string; password?: string; cihazId?: string }
   const uname = (username ?? '').trim().toLowerCase()
   if (!uname || !password) return json({ error: 'Kullanıcı adı veya parola hatalı' }, 401)
   const role = ROLE[uname]
@@ -67,6 +88,7 @@ export async function handleLogin(req: Request, kv: KV, s: Secrets): Promise<Res
     const secret = role === 'admin' ? s.admin : s.user
     if (!secret) return json({ error: role === 'admin' ? 'ADMIN_PASSCODE tanımlı değil' : 'USER_PASSCODE tanımlı değil' }, 500)
     if (password !== secret) return json({ error: 'Kullanıcı adı veya parola hatalı' }, 401)
+    try { const doc = await oku(kv); girisKaydet(doc, uname, req, ist, cihazId); await kv.set('doc', doc) } catch { /* kayıt girişi engellemez */ }
     const token = await issueToken(secret, 12 * 60 * 60 * 1000, { sub: role, role, username: uname })
     return json({ token, role, username: uname, expiresIn: 43200 })
   }
@@ -75,6 +97,7 @@ export async function handleLogin(req: Request, kv: KV, s: Secrets): Promise<Res
   const u = doc.users.find((x) => x.username === uname)
   if (!u || !esit(await ozet(password, u.salt), u.hash)) return json({ error: 'Kullanıcı adı veya parola hatalı' }, 401)
   u.lastLoginAt = new Date().toISOString()
+  girisKaydet(doc, uname, req, ist, cihazId)
   await kv.set('doc', doc)
   const token = await issueToken(s.user, 12 * 60 * 60 * 1000, { sub: 'kullanici', role: 'kullanici', username: uname, test: true })
   return json({ token, role: 'kullanici', username: uname, test: true, expiresIn: 43200 })
@@ -96,6 +119,8 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets): Promise<Res
   const satir = (username: string, rol: string, yerlesik: boolean, u?: TestUser) => ({
     username, rol, yerlesik, createdAt: u?.createdAt ?? null, createdBy: u?.createdBy ?? null, note: u?.note ?? null, lastLoginAt: u?.lastLoginAt ?? null,
     pdfCount: doc.stats[username]?.pdfCount ?? 0, lastPdfAt: doc.stats[username]?.lastPdfAt ?? null,
+    girisler: doc.girisler[username] ?? [],
+    cihazSayisi: new Set((doc.girisler[username] ?? []).map((g) => g.cihazId ?? `${g.cihaz}|${g.tarayici}|${g.ip}`)).size,
   })
   const liste = () => json({ users: [...YERLESIK.map((n) => satir(n, ROLE[n], true)), ...doc.users.map((u) => satir(u.username, 'kullanici', false, u))] })
   if (req.method === 'GET') return liste()
@@ -115,6 +140,7 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets): Promise<Res
     if ((YERLESIK as readonly string[]).includes(uname)) return json({ error: 'Yerleşik hesaplar silinemez.' }, 400)
     if (!doc.users.some((u) => u.username === uname)) return json({ error: 'Kullanıcı yok.' }, 404)
     doc.users = doc.users.filter((u) => u.username !== uname)
+    delete doc.girisler[uname]
     await kv.set('doc', doc)
     return liste()
   }

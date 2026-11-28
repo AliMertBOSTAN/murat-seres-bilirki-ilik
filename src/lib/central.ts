@@ -68,7 +68,7 @@ export const DEMO_USERS: readonly { username: string; password: string; role: Us
 export async function loginRequest(username: string, password: string): Promise<LoginResult | null> {
   const uname = username.trim().toLowerCase()
   try {
-    const r = await fetch(`${base}/auth-login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: uname, password }) })
+    const r = await fetch(`${base}/auth-login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: uname, password, cihazId: cihazKimligi() }) })
     const isJson = (r.headers.get('content-type') ?? '').includes('application/json')
     if (r.status === 401 && isJson) return null
     if (r.ok && isJson) {
@@ -81,7 +81,16 @@ export async function loginRequest(username: string, password: string): Promise<
 }
 
 /* ---------------- Test kullanıcıları ve kullanım sayacı ---------------- */
-export interface KullaniciSatiri { username: string; rol: UserRole; yerlesik: boolean; createdAt: string | null; createdBy: string | null; note: string | null; lastLoginAt: string | null; pdfCount: number; lastPdfAt: string | null }
+/** Bu tarayıcının kalıcı, rastgele cihaz kimliği (MAC adresi tarayıcıdan okunamaz; cihazlar bununla ayırt edilir). */
+export function cihazKimligi(): string | undefined {
+  try {
+    let id = localStorage.getItem('seres-cihaz')
+    if (!id) { id = crypto.randomUUID(); localStorage.setItem('seres-cihaz', id) }
+    return id
+  } catch { return undefined }
+}
+export interface GirisKaydi { at: string; ip: string | null; konum: string | null; cihaz: string; tarayici: string; cihazId: string | null }
+export interface KullaniciSatiri { username: string; rol: UserRole; yerlesik: boolean; createdAt: string | null; createdBy: string | null; note: string | null; lastLoginAt: string | null; pdfCount: number; lastPdfAt: string | null; girisler?: GirisKaydi[]; cihazSayisi?: number }
 export type KullaniciYaniti = { ok: true; users: KullaniciSatiri[] } | { ok: false; message: string; cevrimdisi?: boolean }
 
 async function kullaniciIstegi(method: 'GET' | 'POST' | 'DELETE', token: string, body?: unknown, query = ''): Promise<KullaniciYaniti> {

@@ -105,6 +105,7 @@ Yalnız içerik (kod yok) için: `{ id, factors: FactorDef[], lists: {...} }` bi
 Yönetici, **Ayarlar › Kullanıcılar** sekmesinden test kullanıcısı (kullanıcı adı + parola + not) ekler ve siler. Liste merkezi depodadır (Netlify Blobs `users`; yerelde `.local-data/users/`), tüm tarayıcılarda geçerlidir. Tabloda tanımlanma tarihi, ekleyen, son giriş ve **PDF rapor** sayısı (Rapor Önizleme'de "PDF / Yazdır" ya da Ctrl+P ile açılan her yazdırma penceresi bir kez) görünür.
 
 - Test kullanıcıları "bilirkişi" rolündedir (Ayarlar'a giremez); token `USER_PASSCODE` ile imzalanır, bu yüzden Netlify'da `USER_PASSCODE` tanımlı olmalıdır.
+- **Giriş geçmişi** (satırdaki "n giriş · n cihaz" düğmesi): her başarılı girişte tarih, IP, yaklaşık konum (Netlify geo), işletim sistemi / tarayıcı ve cihaz kimliği (kullanıcı başına son 100; yerleşik hesaplar dahil). MAC adresi web tarayıcısından okunamaz; cihaz, tarayıcıda saklanan rastgele kimlikle (`localStorage › seres-cihaz`) ayırt edilir. IP / konum kişisel veridir (KVKK bilgilendirmesi).
 - Parola düz metin saklanmaz (PBKDF2-SHA256, tuzlu); sonradan görüntülenemez. Silinen kullanıcının açık oturumu bir sonraki denetimde (açılış / sekmeye dönüş) kapanır.
 - Uç noktalar: `POST /api/auth-login`, `GET /api/auth-me`, `GET|POST|DELETE /api/users`, `POST /api/usage`. Ortak çekirdek `netlify/functions/_usersCore.ts` (yerel `npm run dev` aynı kodu kullanır). Statik önizlemede (`npm run preview`) kullanıcı deposu yoktur.
 

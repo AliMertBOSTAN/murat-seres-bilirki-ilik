@@ -55,7 +55,7 @@ export function devApi(): Plugin {
           const request = await toRequest(req)
           if (route === 'settings-get') return send(res, await handleSettingsGet(kv))
           if (route === 'settings-put') return send(res, await handleSettingsPut(request, kv, ADMIN))
-          if (route === 'auth-login') return send(res, await handleLogin(request, usersKv, sirlar))
+          if (route === 'auth-login') return send(res, await handleLogin(request, usersKv, sirlar, { ip: req.socket.remoteAddress ?? null, konum: 'Yerel geliştirme' }))
           if (route === 'auth-me') return send(res, await handleMe(request, usersKv, sirlar))
           if (route === 'users') return send(res, await handleUsers(request, usersKv, sirlar))
           if (route === 'usage') return send(res, await handleUsage(request, usersKv, sirlar))
