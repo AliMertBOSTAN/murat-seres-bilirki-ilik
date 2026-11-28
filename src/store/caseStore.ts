@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { GFH } from '@/modules/gorus-fren-hiz/compute'
 import { varlikSilindi } from '@/engine/etkili'
 import { immer } from 'zustand/middleware/immer'
 import type { CaseData, EntityKind } from '@/model/case'
@@ -48,6 +49,12 @@ function sampleCase(): CaseData {
   s.dosya.dosyaTuru = (s.dosya.dosyaTuru as typeof s.dosya.dosyaTuru) ?? 'ceza'
   s.dosya.mahkemeNo = typeof s.dosya.mahkemeNo === 'number' ? s.dosya.mahkemeNo : 1
   s.dosya.dosyaNo = s.dosya.dosyaNo || '2025/216 ESAS'
+  // Görüş – Fren izi – Hız: Excel'in kendi örnek satırları ('Sürücü Analizi' 5–6) ilk sürücülere
+  GFH.ornekSatirlar.forEach((r, i) => {
+    while (s.suruculer.length <= i) s.suruculer.push({})
+    const g = Object.fromEntries(Object.entries(r.girdi).filter(([, v]) => v !== null && v !== undefined))
+    ;(s.suruculer[i] as Record<string, unknown>).gfh = { ...((s.suruculer[i] as Record<string, unknown>).gfh as object ?? {}), ...g }
+  })
   s.kazaYeri.tarih = String(s.kazaYeri.tarih ?? '').slice(0, 10)
   s.kazaYeri.saat = String(s.kazaYeri.saat ?? '').slice(0, 5)
   for (const k of Object.keys((s.istatistik.saatler ?? {}) as Record<string, string>)) { const v = (s.istatistik.saatler as Record<string, string>)[k]; if (/T\d\d:/.test(String(v))) (s.istatistik.saatler as Record<string, string>)[k] = String(v).slice(11, 16) }

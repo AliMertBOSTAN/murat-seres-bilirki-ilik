@@ -69,6 +69,8 @@ export function varlikAlanlari(kind: EntityKind): { path: string; label: string;
   return [...temel, ...modul]
 }
 
+/** Sayılar Excel'e sayı olarak yazılır (Türkçe Excel'de 0,6 görünür ve hesaplanabilir); diğerleri metin. */
+const hucre = (v: unknown): string | number => (typeof v === 'number' && Number.isFinite(v) ? v : str(v))
 const str = (v: unknown) => (v === undefined || v === null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v))
 const split = (v: unknown) => str(v).split(/\s*;\s*/).map((x) => x.trim()).filter(Boolean)
 
@@ -128,11 +130,11 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
     ['"—" o satırda uygulanmayan hücredir (ör. dosya düzeyindeki kartta Varlık No, Evet/Hayır listelerinde Seviye); içe aktarmada boş sayılır.'],
     ['Seçime bağlı kartlar ("Açılma Koşulu" dolu olanlar, ör. 2.23.3 Düz Yol) yalnız üst kartta ilgili seçim yapılınca rapora girer (2.23.1 Karakteristik yol yapısı: Düz yol / Eğimli yol / Viraj …).'],
     ['Normatif: bir sürücüye birden çok liste verilebilir; Cevap = Evet / Hayır / Belirsiz / Aranmadı; ölçekli listelerde Seviye 1 (Çok iyi) … 5 (Çok kötü).']]
-  sheets['Dosya'] = [['Alan Kodu', 'Bölüm', 'Alan', 'Değer', 'Liste'], ...dosyaAlanlari().map((f) => { reg(f.listKey, f.options); return [f.path, f.bolum, f.label, str(getPath(c, f.path)), f.listKey ?? SERBEST] })]
+  sheets['Dosya'] = [['Alan Kodu', 'Bölüm', 'Alan', 'Değer', 'Liste'], ...dosyaAlanlari().map((f) => { reg(f.listKey, f.options); return [f.path, f.bolum, f.label, hucre(getPath(c, f.path)), f.listKey ?? SERBEST] })]
   for (const v of VARLIK_SAYFALARI) {
     const n = Math.max(3, c[v.kind]?.length ?? 0)
     sheets[v.sayfa] = [['Alan Kodu', 'Alan', 'Liste', ...Array.from({ length: n }, (_, i) => i + 1)],
-      ...varlikAlanlari(v.kind).map((f) => { reg(f.listKey, f.options); return [f.path, f.label, f.listKey ?? SERBEST, ...Array.from({ length: n }, (_, i) => str(getPath(c, f.path.replace('[]', `[${i}]`))))] })]
+      ...varlikAlanlari(v.kind).map((f) => { reg(f.listKey, f.options); return [f.path, f.label, f.listKey ?? SERBEST, ...Array.from({ length: n }, (_, i) => hucre(getPath(c, f.path.replace('[]', `[${i}]`))))] })]
   }
   const kartlar = kartSatirlari(c, defs)
   sheets['Kartlar ST-02'] = [KART_ST02_BASLIK, ...kartlar.st02]

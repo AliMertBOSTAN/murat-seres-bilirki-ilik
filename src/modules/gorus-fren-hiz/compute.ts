@@ -17,6 +17,7 @@ export interface GfhContent {
   kosulluBicim: { aralik: string; operator: string; deger: string; dolgu: string }[]
   onDegerlendirmeMetinleri: { kameraYok: string; gorusYok: string; gorusIcinde: string; gorusuAsiyor: string }
   excelSatirSayisi: number; g: number; minYavaslama: number
+  ornekSatirlar: { satir: number; ad: string; girdi: Record<string, number | null> }[]
   aciklamalar: { no: number; baslik: string; metin: string; kaynak: string }[]
   kontrolTablosu: { baslik: string; not: string; basliklar: string[]; hizlar: number[]; gorusMesafesi: number; mu: number; tepkiSuresi: number; g: number; kaynak: string }
 }
