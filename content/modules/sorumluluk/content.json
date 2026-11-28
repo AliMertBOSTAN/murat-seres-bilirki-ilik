@@ -1,0 +1,229 @@
+{
+ "kaynak": "Trafik Kazası Bilirkişiliği  001.xlsb",
+ "sucunNevi": {
+  "baslik": "HAREKETİNDE SUÇUN NEVİ",
+  "olcek": [
+   {
+    "puan": 5,
+    "ad": "Evet"
+   },
+   {
+    "puan": 4,
+    "ad": "Yeterli"
+   },
+   {
+    "puan": 3,
+    "ad": "Normatif"
+   },
+   {
+    "puan": 2,
+    "ad": "Yetersiz"
+   },
+   {
+    "puan": 1,
+    "ad": "Hayır"
+   }
+  ],
+  "aciklama": "Yapılan incelemeye göre ( Normatif sürücü Kuralları ) suçun nevi üzerine değerlendirme yapılmıştır. Yapılan değerlendirme tamamen hakimin irdelemesine bırakılmak üzer 7 ana madde üzerinden alınmıştır. Bu maddeler ayrıca suçun hafiflemesi - Normatif veya ağırlaştırlmışını verecektir. Normatif değerlendirilmesi 1-5 arasında 5 çok iyi ( Evet ) den başlayarak 1 çok kötü ( Hayır ) olarak son verilmiştir. İfade Dinleme tutanakları olmadığından Ülke normatiflerine ve Kamera kayıtları değerlendirilmesi yapılmıştır.",
+  "surucuSorulari": [
+   "Sürücü asıl amacından hareketle, yan neticeyi göze almışmı?.",
+   "Sürücünün maksadı, yani gerçekleştirmeyi amaçladığı netice bakımından kararlımı?",
+   "Sürücünün asıl amacını gerçekleştirme kararlılığının, başka yan neticeleri ciddi olarak gündeme getirme ihtimalini bilmesine rağmen hareket etme noktası varmı? ( Evet ise olası kastından bahsedilebilebilir.)",
+   "Sürücü asıl amacına güçlü bir tutkuyla bağlılığı varmı? ( Evet ise sürücnün kast sahasında olmadığı söylenebilir.)",
+   "Eğer somut bir tehlike yoksa, yani tehlike soyutsa ya da sürücü kabul edilebilir şekilde somut bir tehlikenin bulunmadığı şeklinde bir yanılsamaya düşmüşmü? (Evet ise sürücü bilinçli taksirle hareket ettiği sonucuna ulaşılabilir.)",
+   "Sürücü, özen yükümlülüğünü yerine getirmemeye karar verdiği sırada, somut bir tehlikenin bulunup bulunmadığı farkındamı?",
+   "Eğer ortada somut bir tehlike varsa, sürücü neticenin gerçekleşmeyeceğine güven duyarak eylemi ne olmuştur. ( Hareketine devam etmişmi? )"
+  ],
+  "zilyetSorulari": [
+   "Zilyetliğinde asıl amacından hareketle, yan neticeyi göze almışmı?.",
+   "Zilyet sahibinin maksadı, yani gerçekleştirmeyi amaçladığı netice bakımından kararlımı?",
+   "Zilyet sahibinin asıl amacını gerçekleştirme kararlılığının, başka yan neticeleri ciddi olarak gündeme getirme ihtimalini bilmesine rağmen hareket etme noktası varmı? ( Evet ise olası kastından bahsedilebilebilir.)",
+   "Zilyet sahibi asıl amacına güçlü bir tutkuyla bağlılığı varmı? ( Evet ise sürücnün kast sahasında olmadığı söylenebilir.)",
+   "Eğer somut bir tehlike yoksa, yani tehlike soyutsa ya da zilyet sahibi kabul edilebilir şekilde somut bir tehlikenin bulunmadığı şeklinde bir yanılsamaya düşmüşmü? (Evet ise sürücü bilinçli taksirle hareket ettiği sonucuna ulaşılabilir.)",
+   "Zilyet sahibi özen yükümlülüğünü yerine getirmemeye karar verdiği sırada, somut bir tehlikenin bulunup bulunmadığı farkındamı?",
+   "Eğer ortada somut bir tehlike varsa, zilyet sahibinin neticenin gerçekleşmeyeceğine güven duyarak eylemi ne olmuştur. ( Hareketine devam etmişmi? )"
+  ],
+  "bilincliTaksirTanimi": "Bilinçli taksir ; failin isteyerek yaptığı hareketten istemediği, fakat öngördüğü/öngördüğünün belirlendiği, ama engel olamadığı neticeye ulaşmasına neden olan her türlü dikkat ve özen yükümlülüğüne aykırı davranış olarak tanımlanabilir",
+  "not": "NOT: BU SAYFAYI İLGİLİ OLDUĞU DÖKÜMANDAN AYIRMAYINIZ. BU DEĞERLENDİRLERİN HEPSİ BİLGİ İÇİN YAPILMIŞTIR BİLİRKİŞİLİK YERİNE GEÇMEZ. Her soruda puan vermeniz halinde suçun nevini bulabilir gerekirse artırıcı ve düşürücü belirlemelerinde hakime yardımcı bilgi belge ve değerlendirme için yapılmıştır. Hukukun artırıcı unsurları ele alınsada, proje kapsamında suçun işleniş nevininde bir değeri oluğuna inanmaktayım. Bu nedenle çalışmam öncelikle suçun nevini belirlerken ara geçişlerin bilimsel yöntemlere hukuka destek verecek sistemi açığa çıkarmaktır.",
+  "kaynakHucre": "TKSR!C13:AP20 (sürücü), C67:AP74 (zilyet)"
+ },
+ "kazaHareketi": {
+  "baslik": "SÜRÜCÜ KAZA HAREKETLERİ",
+  "talimat": "Eylemine uyan bölümü 1 ile 5 arasında doldurunuz. Kesin ve net olan harekete en yüksek değeri 5 veriniz",
+  "surucuOlcek": [
+   "Çok Kararlı (Evet)",
+   "Kararlı",
+   "Normatif",
+   "Az Kararsız",
+   "Çok Kararsız (Hayır)"
+  ],
+  "kurumOlcek": [
+   "Çok Fazla Bilgi var",
+   "çok bilgi var",
+   "Bilgisi var",
+   "Az Bigilisi var",
+   "Çok Az Bilgisi var"
+  ],
+  "gruplar": [
+   {
+    "baslik": "1- Kaza an ı frene basarak durma eylemini vermek",
+    "maddeler": [
+     {
+      "kod": "1.1",
+      "metin": "Kaza mahalli gerçek yerinde durarak nedensellik bağını durdurmak"
+     },
+     {
+      "kod": "1.2",
+      "metin": "Kaza mahalli gerçek yerinde durarak nedensellik bağını durdurmak tekrar seyir haline geçmek."
+     }
+    ]
+   },
+   {
+    "baslik": "2- Kaza sonrası frene basarak durma eylemini vermek",
+    "maddeler": [
+     {
+      "kod": "2.1",
+      "metin": "Kaza sonrası frene basar, ileride durarak nedensellik bağını durdurmak"
+     },
+     {
+      "kod": "2.2",
+      "metin": "Kaza sonrası frene basar ancak sürücü aracını sürümeye devam eder."
+     },
+     {
+      "kod": "2.3",
+      "metin": "Kaza sonrası frene basmadan sürümeye devam eder."
+     }
+    ]
+   }
+  ],
+  "kurumGruplari": [
+   {
+    "baslik": "1- Kaza an ı frene basarak durma eylemini vermek",
+    "maddeler": [
+     {
+      "kod": "1.1",
+      "metin": "İmaryasasına göre gerçek araştırma yaparak nedensellik bağını durdurmak"
+     },
+     {
+      "kod": "1.1",
+      "metin": "Kaza mahalli gerçek araştırma yaparak nedensellik bağını durdurmak tekrar araştırma haline geçmek."
+     }
+    ]
+   },
+   {
+    "baslik": "2- Kaza sonrası frene basarak durma eylemini vermek",
+    "maddeler": [
+     {
+      "kod": "2.1",
+      "metin": "Kaza sonrası ekip gönrerek, ileride olabilecek nedensellik bağını durdurmak"
+     },
+     {
+      "kod": "2.2",
+      "metin": "Kaza sonrası ekiplerini gönderir ancak ekipler kaza mahaline gitmezler."
+     },
+     {
+      "kod": "2.3",
+      "metin": "Kaza sonrası ekiplerini yönlendirmeyerek inceleme başlatmaz"
+     }
+    ]
+   }
+  ],
+  "delilSecenekleri": [
+   "Kamera",
+   "Tanık",
+   "Beyan",
+   "Olay yeri",
+   "İnceleme"
+  ],
+  "delilBaslik": "Sürücü kaza hareketi inceleme delili",
+  "kaynakHucre": "TKSR!B76:AP89 (sürücü), B126:AP137 (kurum / zilyet)"
+ },
+ "carpan": {
+  "baslik": "SÜRÜCÜ KAZA HAREKETLERİ SONUCU",
+  "katsayi": 0.05,
+  "aciklama": "sürücüler, Yaya, yolcu, sorumlu ve zilliyetliler için Ön görülen çarpan",
+  "siniflar": [
+   {
+    "ad": "Taksir",
+    "min": 0,
+    "max": 8,
+    "kaynak": "TKSR!AA148:AJ148"
+   },
+   {
+    "ad": "Yükseltici Taksir",
+    "min": 9,
+    "max": 17,
+    "kaynak": "TKSR!AA148:AJ148"
+   },
+   {
+    "ad": "Takdir Bilinçli",
+    "min": 18,
+    "max": 26,
+    "kaynak": "TKSR!AA148:AJ148"
+   },
+   {
+    "ad": "Bilinçli taksir",
+    "min": 27,
+    "max": 35,
+    "kaynak": "TKSR!AA148:AJ148"
+   }
+  ],
+  "notlar": [
+   "Yukarıdaki değerlendirmeler tarafların ülke genelindeki davranışlarıyla ve varsa Dosya kayıtlarına göre değerlendirme yapılmıştır. Görüş ayrılığı olması halinde hakim tarafından tekrar değerlendirmeye alınır. Uz.Grş sekmeleri kusurun taksirli durumu nu artırıcı etkenlikleri yapılmıştır. Çkn.Sn ise Kazanın 0-5, Maddi hasarlı 6-10, Yaralama belki Maddi hasarlı, 11-15, Yaralamalı Maddi hasarlı, 16-20 Ölümlü belki Yaralamalı maddi hasarlı, 21-25 Ölümlü kesin olarak çarpan alınmıştır. Yönü ( 1 ) hareketi ( 2 ) olan bu yerin mutlak yaralamalı veya ölüm lü bir başka kazası var olacağı kanaatiyle Uzman görüşü ve çıkan sonuç birbirleri ile ağırlaştırılmış çarpan olarak alınmıştır. Bu husus hakim tarafından istenmesi halinde sonra tekrar değerlendirme yapılacaktır. Taksir Bilinçli taksir tablosu istenmesi halinde açıklama olarak verilir.",
+   "NOT 2 : Belirlenen kabahat nevindeki suçlar kazada kusur etkeni olarak durduğundan taraflara çarpan olarak gelecektir."
+  ],
+  "kaynakHucre": "TKSR!Y148, AR148 = AVERAGE(suçun nevi, kaza hareketleri) × Y148"
+ },
+ "kacinma": {
+  "baslik": "SÜRÜCÜ KAZADAN KAÇINMA HESAPLAMASI",
+  "not": "Kaçınabilirdi cevabı hakimin takdirinde olacak olan bir cevaptır. Kişinin samimiyeti ve inandırıcılığı önem alıacakığından 0-20 arası indirme veya yükseltme hakkı hakimin takdirindedir. Bilinçli taksirlerde kanunun vermiş olduğu kusur artırma değeri verilecektir."
+ },
+ "siddet": {
+  "baslik": "KAZANIN ŞİDDET DÜZEYİ",
+  "etiketler": [
+   "Ölümlü",
+   "Ölümlü Yaralamalı",
+   "Yaralamalı",
+   "Maddi Hasarlı Yaralamalı",
+   "Maddi Hasarlı"
+  ],
+  "ulkeBaslik": "KAZANIN ÜLKE GENELİ ŞİDDET DÜZEYİ",
+  "olusumBaslik": "KAZANIN OLUŞUMUNA GÖRE ŞİDDET DÜZEYİ",
+  "karsilastirma": [
+   "Normatif Kaza",
+   "Şiddet Düzeyi Yüksek",
+   "Şiddet Düzeyi Düşük"
+  ],
+  "kaynakHucre": "KŞDZ!AQ (taraf başına şiddet), KNAT!AR7 / AS7, N18, X20"
+ },
+ "kanaat": {
+  "baslik": "TESPİT KANAAT",
+  "kusurEtiketleri": [
+   "ASLİ KUSUR",
+   "1. TALİ KUSUR",
+   "2. TALİ KUSUR",
+   "3. TALİ KUSUR"
+  ],
+  "kusursuz": "KUSURSUZ",
+  "hakimNotu": "Hakim inceleme içinde ifadeler doğrultusunda kendi inisiyafini 0 ile 20 arasında kullanabilir.",
+  "riskNotu": "Riskler Dosya üzerinden inceleme olarak yapılmıştır. Risk Olay Kaza veya Anlaşmazlıklarda Mahallinde Oluşabilecek aynı hareketler sonucu karşılaşılabilecek durum değerlendirilemesi alınmıştır.",
+  "kaynakHucre": "KNAT!AA9:AL16 (tablo 1), AA33:AL40 (yüzde), AA56:AL63 (şiddet ağırlıklı yüzde)"
+ },
+ "hukuk": {
+  "tck22": [
+   "Madde 22- (1) Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.",
+   "(2) Taksir, dikkat ve özen yükümlülüğüne aykırılık dolayısıyla, bir davranışın suçun kanuni tanımında belirtilen neticesi öngörülmeyerek gerçekleştirilmesidir.",
+   "(3) Kişinin öngördüğü neticeyi istememesine karşın, neticenin meydana gelmesi halinde bilinçli taksir vardır; bu halde taksirli suça ilişkin ceza üçte birden yarısına kadar artırılır.",
+   "(4) Taksirle işlenen suçtan dolayı verilecek olan ceza failin kusuruna göre belirlenir.",
+   "(5) Birden fazla kişinin taksirle işlediği suçlarda, herkes kendi kusurundan dolayı sorumlu olur. Her failin cezası kusuruna göre ayrı ayrı belirlenir.",
+   "(6) Taksirli hareket sonucu neden olunan netice, münhasıran failin kişisel ve ailevi durumu bakımından, artık bir cezanın hükmedilmesini gereksiz kılacak derecede mağdur olmasına yol açmışsa ceza verilmez; bilinçli taksir halinde verilecek ceza yarıdan altıda bire kadar indirilebilir."
+  ],
+  "tck137": [
+   "Madde 137- (1) Yukarıdaki maddelerde tanımlanan suçların;",
+   "a) Kamu görevlisi tarafından ve görevinin verdiği yetki kötüye kullanılmak suretiyle,",
+   "b) Belli bir meslek ve sanatın sağladığı kolaylıktan yararlanmak suretiyle,",
+   "İşlenmesi halinde, verilecek ceza yarı oranında artırılır."
+  ],
+  "tck137Baslik": "Eğitimli sürücüler için verilen kusurda artırıcı madde"
+ }
+}

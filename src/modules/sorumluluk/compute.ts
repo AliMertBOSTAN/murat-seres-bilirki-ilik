@@ -1,0 +1,187 @@
+/**
+ * Sorumluluk Puanlaması — Trafik Kazası Bilirkişiliği 001.xlsb (SRNK → SKKİ → TKSR → KŞDZ → KNAT).
+ *
+ *   N   normatif toplam            = (1 + KD)·ΣP                      (SRNK!AS47; uygulamada normatif listeler)
+ *   S   kaçınma puanı              = Σ f(senaryo)·N / kurum: taban × bilgi süresi çarpanı   (SKKİ!AM20 / AR90)
+ *   SN  suçun nevi                 = Σ 7 cevap (Evet 5 … Hayır 1)       (TKSR!AP20)
+ *   KH  kaza hareketleri           = Σ 5 madde (1–5)                     (TKSR!AP87)
+ *   Ç   çarpan                     = ORTALAMA(SN, KH) × 0,05             (TKSR!AR148 — Excel'de başvurular karışık, #57)
+ *   AA  kanaat puanı               = KD>0 ? S·(1 + KD·Ç) − S·W/100 : S·(1 − W/100)   (KNAT!AA9)
+ *   X   şiddet ağırlıklı (seçmeli) = AA × şiddet                         (KNAT!AA56, KŞDZ!AQ)
+ *   %   hesaplanan oran            = X / ΣX                              (KNAT!AL56)
+ *   etiket: X'e göre büyükten küçüğe sıra → ASLİ KUSUR, 1. TALİ, 2. TALİ …; X = 0 → KUSURSUZ   (KNAT!AL9)
+ *
+ * Bilirkişi her taraf için son oranı (%) girer; girilmişse etiketler son orana göre verilir. Hesap bilgi amaçlıdır.
+ */
+import content from '@content/modules/sorumluluk/content.json'
+import type { CaseData } from '@/model/case'
+import type { Settings } from '@/store/settingsStore'
+import { hesaplaListe, normalizeVeri, seciliListeler, type NormatifKapsam } from '@/engine/normatif'
+import { computeKurumKacinma, computeSurucuKacinma } from '@/modules/kacinma-mutalaa/compute'
+import type { KacinmaData } from '@/modules/kacinma-mutalaa'
+
+export const SR = content as unknown as SorumlulukIcerik
+export interface SorumlulukIcerik {
+  kaynak: string
+  sucunNevi: { baslik: string; olcek: { puan: number; ad: string }[]; aciklama: string; surucuSorulari: string[]; zilyetSorulari: string[]; bilincliTaksirTanimi: string; not: string; kaynakHucre: string }
+  kazaHareketi: { baslik: string; talimat: string; surucuOlcek: string[]; kurumOlcek: string[]; gruplar: { baslik: string; maddeler: { kod: string; metin: string }[] }[]; kurumGruplari: { baslik: string; maddeler: { kod: string; metin: string }[] }[]; delilSecenekleri: string[]; delilBaslik: string; kaynakHucre: string }
+  carpan: { baslik: string; katsayi: number; aciklama: string; siniflar: { ad: string; min: number; max: number }[]; notlar: string[]; kaynakHucre: string }
+  kacinma: { baslik: string; not: string }
+  siddet: { baslik: string; etiketler: string[]; ulkeBaslik: string; olusumBaslik: string; karsilastirma: string[]; kaynakHucre: string }
+  kanaat: { baslik: string; kusurEtiketleri: string[]; kusursuz: string; hakimNotu: string; riskNotu: string; kaynakHucre: string }
+  hukuk: { tck22: string[]; tck137: string[]; tck137Baslik: string }
+}
+
+export { SORUMLULUK_VARSAYILAN, type SorumlulukAyar } from './ayar'
+import { SORUMLULUK_VARSAYILAN } from './ayar'
+
+export type TarafTuru = 'surucu' | 'kurum' | 'yaya' | 'ek'
+export interface TarafGirdi {
+  sucunNevi?: (number | null)[]; kazaHareketi?: Record<string, number | null>; delil?: string[]
+  kd?: number | null; W?: number | null; siddet?: number | null; oran?: number | null
+  S?: number | null; muteala?: string; dahil?: boolean
+}
+export interface EkTaraf { id: string; ad: string; tur: 'kurum' | 'yaya' | 'yolcu' | 'diger' }
+export interface SorumlulukVeri { taraflar?: Record<string, TarafGirdi>; ekTaraflar?: EkTaraf[]; ulkeSiddet?: number | null; olusumSiddet?: number | null; genelMuteala?: string; raporaEkle?: boolean }
+
+const num = (v: unknown): number | null => { if (v === null || v === undefined || v === '') return null; const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null }
+const topla = (a: (number | null | undefined)[]) => a.reduce<number>((t, x) => t + (num(x) ?? 0), 0)
+const doluMu = (a: (number | null | undefined)[]) => a.some((x) => num(x) !== null)
+
+/* ---------- Excel formüllerinin karşılıkları (altın test: tests/golden/sorumluluk.test.ts) ---------- */
+
+/** TKSR!AR148 (amaçlanan): ORTALAMA(dolu toplamlar) × katsayı; ikisi de boşsa 0. */
+export function carpanHesapla(sn: number | null, kh: number | null, katsayi = SR.carpan.katsayi): number {
+  const d = [sn, kh].filter((x): x is number => x !== null)
+  return d.length ? (d.reduce((a, b) => a + b, 0) / d.length) * katsayi : 0
+}
+/** KNAT!AA9: KD>0 ise S·(1+KD·Ç) − S·W/100; değilse S·(1 − W/100). W pozitifse puanı azaltır, negatifse artırır. */
+export function kanaatPuani(S: number, kd: number | null, carpan: number, W: number | null): number {
+  const w = W ?? 0
+  return kd !== null && kd > 0 ? S * (1 + kd * carpan) - (S * w) / 100 : S * (1 - w / 100)
+}
+/** TKSR!AA148:AJ148 bantları (Taksir 0-8 / Yükseltici 9-17 / Takdir Bilinçli 18-26 / Bilinçli taksir 27-35) */
+export const sinifBul = (sn: number | null) => (sn === null ? null : SR.carpan.siniflar.find((b) => sn >= b.min && sn <= b.max) ?? null)
+/** KNAT!AL9: büyükten küçüğe sıra (RANK.EQ — eşitler aynı sırayı alır); 0 → KUSURSUZ */
+export function etiketle(degerler: number[]): string[] {
+  return degerler.map((x) => {
+    if (!(x > 0)) return SR.kanaat.kusursuz
+    const sira = 1 + degerler.filter((y) => y > x).length
+    return SR.kanaat.kusurEtiketleri[sira - 1] ?? `${sira - 1}. TALİ KUSUR`
+  })
+}
+/** Yüzdeleri tam sayıya yuvarlar, toplam 100 kalır (en büyük kalan yöntemi). */
+export function yuzdeYuvarla(oranlar: number[]): number[] {
+  const t = oranlar.reduce((a, b) => a + b, 0)
+  if (!(t > 0)) return oranlar.map(() => 0)
+  const ham = oranlar.map((o) => (o / t) * 100)
+  const taban = ham.map(Math.floor)
+  let kalan = 100 - taban.reduce((a, b) => a + b, 0)
+  ham.map((h, i) => [h - taban[i], i] as const).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (kalan > 0) { taban[i]++; kalan-- } })
+  return taban
+}
+
+/* ---------- Uygulamadaki verilerden taraflar ---------- */
+
+/** Taraf için normatif toplam (seçili listelerin toplamı) ve ilk KD'li listenin KD'si. */
+export function normatifOzeti(c: CaseData, kapsam: NormatifKapsam, index: number, settings: Settings) {
+  const ent = (kapsam === 'surucu' ? c.suruculer : kapsam === 'yaya' ? c.yayalar : c.yolcular)[index] as Record<string, unknown> | undefined
+  const veri = normalizeVeri(kapsam, ent?.normatif)
+  const listeler = seciliListeler(kapsam, veri, settings.normatifOverrides)
+  const sonuclar = listeler.map((l) => hesaplaListe(l, veri.kayit?.[l.id], c.kazaYeri.azamiHiz)).filter((r) => r.islem > 0)
+  const toplam = sonuclar.reduce((a, r) => a + r.toplam, 0)
+  const kdList = sonuclar.find((r) => r.kd !== null)
+  return { toplam: sonuclar.length ? toplam : null, kd: kdList?.kd ?? null, listeler: sonuclar.map((r) => `${r.liste.ad.slice(0, 40)}: ${r.toplam.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`) }
+}
+
+/** Kaçınma temel kusur puanı (19!AR12): elle girilmişse o, değilse sürücünün normatif kural toplamı (SRNK!AS47). */
+export function kacinmaTemel(c: CaseData, i: number, settings: Settings): number | null {
+  const ks = ((c.modules['kacinma-mutalaa'] ?? {}) as KacinmaData).suruculer?.[i]
+  return num(ks?.temelKusurPuani) ?? normatifOzeti(c, 'surucu', i, settings).toplam
+}
+
+export interface Taraf {
+  key: string; tur: TarafTuru; ad: string; altBilgi: string
+  N: number | null; S: number; Skaynak: string; kd: number | null; kdKaynak: string
+  sn: number | null; kh: number | null; carpan: number; sinif: string | null
+  W: number; siddet: number | null; AA: number; X: number
+  hesaplananOran: number; etiket: string; sonOran: number | null; sonEtiket: string
+  dahil: boolean; uyarilar: string[]; girdi: TarafGirdi
+}
+export interface SorumlulukSonuc { taraflar: Taraf[]; agirlikli: boolean; sonOranToplam: number | null; sonOranTamam: boolean; uyarilar: string[]; ulkeEtiket: string; olusumEtiket: string; karsilastirma: string }
+
+export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSonuc {
+  const ayar = settings.sorumluluk ?? SORUMLULUK_VARSAYILAN
+  const veri = (c.modules.sorumluluk ?? {}) as SorumlulukVeri
+  const kac = (c.modules['kacinma-mutalaa'] ?? {}) as KacinmaData
+  const g = (key: string): TarafGirdi => veri.taraflar?.[key] ?? {}
+  const ham: Omit<Taraf, 'AA' | 'X' | 'hesaplananOran' | 'etiket' | 'sonOran' | 'sonEtiket' | 'carpan' | 'sinif' | 'sn' | 'kh' | 'W' | 'siddet'>[] = []
+
+  // Sürücüler: S = kaçınma puanı (temel puan boşsa sürücünün normatif toplamı)
+  c.suruculer.forEach((s, i) => {
+    const key = `surucu-${i}`, girdi = g(key), uy: string[] = []
+    const no = normatifOzeti(c, 'surucu', i, settings)
+    const ks = kac.suruculer?.[i] ?? {}
+    const temel = num(ks.temelKusurPuani) ?? no.toplam
+    const r = computeSurucuKacinma({ aldigiYol: num(ks.aldigiYol), yolunZamani: num(ks.yolunZamani), temelKusurPuani: temel, senaryoPuanlari: ks.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })
+    if (no.toplam === null && num(ks.temelKusurPuani) === null) uy.push('Normatif kurallar doldurulmamış (Sürücü sayfası › Normatif kurallar).')
+    if (!doluMu(ks.senaryoPuanlari ?? [])) uy.push('Kazadan kaçınma senaryoları puanlanmamış: kaçınma puanı 0 (Excel SKKİ ile aynı).')
+    const kd = num(girdi.kd) ?? no.kd
+    ham.push({ key, tur: 'surucu', ad: String(s.adi ?? '').trim() || `${i + 1}. Sürücü`, altBilgi: [`${i + 1}. sürücü`, c.araclar[i]?.plaka].filter(Boolean).join(' · '),
+      N: no.toplam, S: r.toplamKusur, Skaynak: `Kaçınma: ${r.senaryolar.filter((x) => x.durum === 'KAZADAN KAÇINABİLİRDİ').length} senaryoda kaçınabilirdi · temel puan ${temel ?? '—'}${num(ks.temelKusurPuani) === null && no.toplam !== null ? ' (normatif toplamdan)' : ''}`,
+      kd, kdKaynak: num(girdi.kd) !== null ? 'elle' : no.kd !== null ? 'normatif listeden (1.SRC81 KD)' : '—', dahil: girdi.dahil ?? true, uyarilar: uy, girdi })
+  })
+  // Kurum / zilyet: S = taban × bilgi süresi çarpanı (SKKİ!AR90)
+  ;(kac.kurumlar ?? []).forEach((k, i) => {
+    const key = `kurum-${i}`, girdi = g(key), uy: string[] = []
+    const r = computeKurumKacinma({ temelKusur: num(k.temelKusur), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
+    if (num(k.temelKusur) === null) uy.push('Kurumun temel kusur puanı girilmemiş (Kazadan Kaçınma › Sorumlu kurum).')
+    ham.push({ key, tur: 'kurum', ad: String(k.kurum ?? '').trim() || `${i + 1}. Kurum`, altBilgi: [k.sube, k.zilyetlik].filter(Boolean).join(' · ') || 'Sorumlu kurum / zilyet',
+      N: num(k.temelKusur), S: r.AR, Skaynak: `Taban ${num(k.temelKusur) ?? '—'} × bilgi süresi (${k.bilgiSuresi || 'Belirsiz'})`,
+      kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : 'yok (Excel: kurumlarda KD yok)', dahil: girdi.dahil ?? true, uyarilar: uy, girdi })
+  })
+  // Yayalar: Excel KNAT'ta yaya satırı yok — normatif (YYNK) toplamı doğrudan S
+  c.yayalar.forEach((y, i) => {
+    const key = `yaya-${i}`, girdi = g(key)
+    const no = normatifOzeti(c, 'yaya', i, settings)
+    if (no.toplam === null && num(girdi.S) === null) return
+    ham.push({ key, tur: 'yaya', ad: String((y as Record<string, unknown>).adSoyad ?? '').trim() || `${i + 1}. Yaya`, altBilgi: `${i + 1}. yaya`,
+      N: no.toplam, S: num(girdi.S) ?? no.toplam ?? 0, Skaynak: num(girdi.S) !== null ? 'elle' : 'Yaya normatif toplamı (Excel KNAT\'ta yaya satırı yok)',
+      kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : '—', dahil: girdi.dahil ?? true, uyarilar: [], girdi })
+  })
+  // Ek taraflar (yolcu, kurum, diğer): S elle
+  ;(veri.ekTaraflar ?? []).forEach((e) => {
+    const key = `ek-${e.id}`, girdi = g(key)
+    ham.push({ key, tur: 'ek', ad: e.ad || 'Ek taraf', altBilgi: { kurum: 'Kurum / kuruluş', yaya: 'Yaya', yolcu: 'Yolcu', diger: 'Diğer' }[e.tur],
+      N: null, S: num(girdi.S) ?? 0, Skaynak: 'elle', kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : '—', dahil: girdi.dahil ?? true,
+      uyarilar: num(girdi.S) === null ? ['Puan (S) girilmemiş.'] : [], girdi })
+  })
+
+  const tam = ham.map((t) => {
+    const sn = doluMu(t.girdi.sucunNevi ?? []) ? topla(t.girdi.sucunNevi ?? []) : null
+    const kh = doluMu(Object.values(t.girdi.kazaHareketi ?? {})) ? topla(Object.values(t.girdi.kazaHareketi ?? {})) : null
+    const carpan = ayar.carpanKullan ? carpanHesapla(sn, kh, ayar.carpanKatsayisi) : 0
+    const W = Math.max(-20, Math.min(20, num(t.girdi.W) ?? 0))
+    const AA = t.dahil ? kanaatPuani(t.S, ayar.kdKullan ? t.kd : null, carpan, W) : 0
+    return { ...t, sn, kh, carpan, sinif: sinifBul(sn)?.ad ?? null, W, siddet: num(t.girdi.siddet), AA }
+  })
+  const uyarilar: string[] = []
+  const aktif = tam.filter((t) => t.dahil && t.AA > 0)
+  const agirlikli = ayar.siddetAgirlikli && aktif.length > 0 && aktif.every((t) => t.siddet !== null && t.siddet > 0)
+  if (ayar.siddetAgirlikli && aktif.length && !agirlikli) uyarilar.push('Şiddet düzeyi (KŞDZ) her taraf için girilmediğinden oran şiddet ağırlıksız hesaplandı (KNAT tablo 2).')
+  const X = tam.map((t) => (t.dahil ? (agirlikli ? t.AA * (t.siddet ?? 0) : t.AA) : 0))
+  const toplamX = X.reduce((a, b) => a + Math.max(0, b), 0)
+  const hesaplanan = X.map((x) => (toplamX > 0 ? (Math.max(0, x) / toplamX) * 100 : 0))
+  const etiketler = etiketle(X)
+  const son = tam.map((t) => (t.dahil ? num(t.girdi.oran) : null))
+  const girilen = son.filter((x, i) => x !== null && tam[i].dahil)
+  const sonOranToplam = girilen.length ? girilen.reduce<number>((a, b) => a + (b ?? 0), 0) : null
+  const sonOranTamam = girilen.length > 0 && girilen.length === tam.filter((t) => t.dahil).length && Math.abs((sonOranToplam ?? 0) - 100) < 0.01
+  if (girilen.length && !sonOranTamam) uyarilar.push(`Bilirkişi oranları ${girilen.length < tam.filter((t) => t.dahil).length ? 'her taraf için girilmeli' : `toplamı %100 olmalı (şu an %${(sonOranToplam ?? 0).toLocaleString('tr-TR')})`}.`)
+  const sonEtiketler = sonOranTamam ? etiketle(son.map((x) => x ?? 0)) : etiketler
+  const taraflar: Taraf[] = tam.map((t, i) => ({ ...t, X: X[i], hesaplananOran: hesaplanan[i], etiket: t.dahil ? etiketler[i] : 'Değerlendirme dışı', sonOran: son[i], sonEtiket: t.dahil ? sonEtiketler[i] : 'Değerlendirme dışı' }))
+  const sE = (v: unknown) => { const n = num(v); return n !== null && n >= 1 && n <= 5 ? SR.siddet.etiketler[n - 1] : '' }
+  const u = num(veri.ulkeSiddet), o = num(veri.olusumSiddet)
+  const karsilastirma = u === null || o === null ? '' : u === o ? SR.siddet.karsilastirma[0] : u > o ? SR.siddet.karsilastirma[1] : SR.siddet.karsilastirma[2]
+  return { taraflar, agirlikli, sonOranToplam, sonOranTamam, uyarilar, ulkeEtiket: sE(u), olusumEtiket: sE(o), karsilastirma }
+}

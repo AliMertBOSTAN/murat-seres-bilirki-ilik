@@ -4,6 +4,7 @@ import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { useAuthStore } from '@/store/authStore'
 import { pdfSayaci } from '@/lib/central'
+import { konumMetni, konumOku } from '@/engine/konum'
 import { useAllResults, useSummary, keyOf, groupTitle } from '@/engine/selectors'
 import { PARTY_LABELS, CONTENT_VERSION, GROUP_META, INPUT_FIELDS } from '@/content'
 import { cardRoute } from '@/engine/routes'
@@ -68,6 +69,8 @@ export function RaporOnizlemePage() {
   const kartDahil = (k: EvaluatedCard) => !haric.has(keyOf(k.def.id, k.entityIndex)) && !durumDisi(k)
   const toggleDurum = (id: string, on: boolean) => { const next = new Set(haricDurum); if (on) next.delete(id); else next.add(id); setField('rapor.haricDurumlar', [...next]) }
   const yalnizDurum = (id: string) => setField('rapor.haricDurumlar', DURUM_KATEGORILERI.map((d) => d.id).filter((x) => x !== id))
+  /** Sorumluluk bölümü yalnız bilirkişi modülde "Rapora ekle" dediyse girer */
+  const modulRapordaMi = (m: ModuleDefinition) => m.manifest.id !== 'sorumluluk' || !!(c.modules.sorumluluk as { raporaEkle?: boolean } | undefined)?.raporaEkle
   const etkinModuller = MODULE_DEFS.filter((m) => settings.enabledModules.includes(m.manifest.id) && m.ReportSection && m.manifest.reportSections?.length)
   const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), 'sonuc']
   const tumKartAnahtarlari = groups.flatMap((x) => x.cards.map((k) => keyOf(k.def.id, k.entityIndex)))
@@ -99,7 +102,7 @@ export function RaporOnizlemePage() {
   // 1. Yer zaman
   if (dahil('yer-zaman')) pages.push({ title: '1. Kazanın Yeri ve Zamanı', body: (
     <table className="w-full text-[12px]"><tbody>
-      {([['kazaYeri.tarih', formatDateTR(c.kazaYeri.tarih)], ['kazaYeri.haftaninGunu', weekdayTR(c.kazaYeri.tarih)], ['kazaYeri.saat', formatTimeTR(c.kazaYeri.saat)], ['dosya.il', c.dosya.il], ['dosya.ilce', c.dosya.ilce], ['kazaYeri.mahalle', c.dosya.mahalle || c.kazaYeri.mahalle], ['kazaYeri.adres', c.kazaYeri.adres], ['kazaYeri.daireNo', c.kazaYeri.daireNo], ['kazaYeri.istikametinden', c.kazaYeri.istikametinden], ['kazaYeri.istikametine', c.kazaYeri.istikametine], ['kazaYeri.onunde', c.kazaYeri.onunde]] as [string, unknown][]).filter(([p, v], i) => i < 7 || !bos(v)).map(([p, v]) => <tr key={p}><td className="w-56 border border-black px-2 py-0.5 font-bold">{YER_ZAMAN_LABEL[p] ?? p}</td><td className="border border-black px-2 py-0.5">{String(v ?? '')}</td></tr>)}
+      {([['kazaYeri.tarih', formatDateTR(c.kazaYeri.tarih)], ['kazaYeri.haftaninGunu', weekdayTR(c.kazaYeri.tarih)], ['kazaYeri.saat', formatTimeTR(c.kazaYeri.saat)], ['dosya.il', c.dosya.il], ['dosya.ilce', c.dosya.ilce], ['kazaYeri.mahalle', c.dosya.mahalle || c.kazaYeri.mahalle], ['kazaYeri.adres', c.kazaYeri.adres], ['kazaYeri.konum', konumMetni(c.kazaYeri.konum)], ['kazaYeri.daireNo', c.kazaYeri.daireNo], ['kazaYeri.istikametinden', c.kazaYeri.istikametinden], ['kazaYeri.istikametine', c.kazaYeri.istikametine], ['kazaYeri.onunde', c.kazaYeri.onunde]] as [string, unknown][]).filter(([p, v], i) => (i < 7 && p !== 'kazaYeri.konum') || !bos(v)).map(([p, v]) => <tr key={p}><td className="w-56 border border-black px-2 py-0.5 font-bold">{p === 'kazaYeri.konum' ? 'KONUM (ENLEM / BOYLAM)' : (YER_ZAMAN_LABEL[p] ?? p)}</td><td className="border border-black px-2 py-0.5">{String(v ?? '')}</td></tr>)}
     </tbody></table>) })
   // 1. bölüme bağlı modüller (ör. Görüş – Fren izi – Hız)
   for (const m of etkinModuller) if (m.ReportSection && m.manifest.reportSections?.some((s) => s.after === 'yer-zaman') && dahil(modulBolumId(m))) {
@@ -140,6 +143,11 @@ export function RaporOnizlemePage() {
       const Sec = m.ReportSection
       pages.push({ title: m.manifest.reportSections[0].title, body: <Sec caseData={c} settings={settings} /> })
     }
+  }
+  // Sonuçtan önce gelen modül bölümleri (ör. Sorumluluk ve Kusur Oranları — yalnız modülde "Rapora ekle" açıksa)
+  for (const m of etkinModuller) if (m.ReportSection && m.manifest.reportSections?.some((s) => s.after === 'sonuc-oncesi') && dahil(modulBolumId(m)) && modulRapordaMi(m)) {
+    const Sec = m.ReportSection
+    pages.push({ title: m.manifest.reportSections![0].title, body: <Sec caseData={c} settings={settings} /> })
   }
   // Sonuç
   if (dahil('sonuc')) pages.push({ title: 'Sonuç', body: (
@@ -190,6 +198,7 @@ export function RaporOnizlemePage() {
                     </li>
                   )
                 })}
+                {etkinModuller.filter((m) => m.manifest.reportSections?.some((x) => x.after === 'sonuc-oncesi')).map((m) => <li key={m.manifest.id}><BolumKutusu checked={dahil(modulBolumId(m)) && modulRapordaMi(m)} onChange={(v) => { setField(`rapor.bolumler.${modulBolumId(m)}`, v); if (m.manifest.id === 'sorumluluk') setField('modules.sorumluluk.raporaEkle', v) }} label={<span>{m.manifest.reportSections![0].title} <Badge tone="cam" className="ml-1">modül</Badge></span>} /></li>)}
                 <li><BolumKutusu checked={dahil('sonuc')} onChange={(v) => setField('rapor.bolumler.sonuc', v)} label="Sonuç ve imza" /></li>
               </ul>
               <p className="mt-3 text-[11px] text-gri">Seçimler Dosya ile birlikte saklanır; DOCX ve yazdırma aynı içeriği kullanır. Hariç tutulan kart: {haric.size}.</p>
@@ -264,8 +273,7 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
   for (const m of moduller) {
     if (m.manifest.id === 'gunes-etkenligi') {
       const md = (c.modules['gunes-etkenligi'] ?? {}) as { konum?: { lat?: number; lon?: number } }
-      const konum = md.konum?.lat !== undefined ? md.konum : c.kazaYeri.konum
-      if (!konum || konum.lat === undefined || konum.lon === undefined) out.push({ id: 'gunes:konum', level: 'hata', label: 'Güneş modülü: kaza konumu (enlem/boylam)', to: '/modul/gunes/vaka' })
+      if (!konumOku(c.kazaYeri.konum) && !konumOku(md.konum)) out.push({ id: 'gunes:konum', level: 'hata', label: 'Güneş modülü: kaza yeri konumu (enlem / boylam — Veri Girişi, 1.7 Adres yanında)', to: '/dosya/veri#alan-kazaYeri.konum' })
       c.araclar.forEach((a, i) => { if (parseNumberTR(a.seyirYonu) === undefined) out.push({ id: `gunes:heading${i}`, level: 'hata', label: `Güneş modülü: Araç ${i + 1} seyir yönü (heading)`, to: '/modul/gunes/vaka' }) })
     }
     if (m.manifest.id === 'kacinma-mutalaa') {

@@ -10,12 +10,13 @@ import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { Badge, Field, TextInput } from '@/ui/primitives'
 import { parseNumberTR, formatNumberTR } from '@/engine/excel-compat'
+import { konumMetni } from '@/engine/konum'
 import { computeGunes } from './compute'
 
 const KonumSecici = lazy(() => import('./KonumSecici').then((m) => ({ default: m.KonumSecici })))
 const MODUL = 'gunes-etkenligi'
 
-/** Veri Girişi › 1. Kaza Yer ve Zamanı: konum (Güneş modülü ve harita için) */
+/** Veri Girişi › 1. Kaza Yer ve Zamanı: konum haritası (enlem / boylam adresin yanında girilir; Güneş modülü açıksa özet) */
 export function GunesKonumGirisi() {
   const acik = useSettingsStore((s) => s.settings.enabledModules.includes(MODUL))
   const c = useCaseStore((s) => s.caseData)
@@ -25,7 +26,6 @@ export function GunesKonumGirisi() {
   const [harita, setHarita] = useState(false)
   const konum = c.kazaYeri.konum ?? undefined
   const res = useMemo(() => (acik ? computeGunes(c, settings) : null), [acik, c, settings])
-  if (!acik) return null
   const set = (lat: number | undefined, lon: number | undefined) => setField('kazaYeri.konum', lat === undefined && lon === undefined ? null : { lat: lat ?? 0, lon: lon ?? 0 })
   // Yalnız il ve ilçe adı gönderilir (adres / kişisel veri gönderilmez); sonuç yaklaşıktır, kaza noktası haritadan seçilmelidir
   const ilceMerkezi = async () => {
@@ -43,12 +43,11 @@ export function GunesKonumGirisi() {
   return (
     <section id="gunes-konum" className="mt-6 rounded-lg border border-camgobegi/40 bg-white p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold text-lacivert">Kaza yeri konumu <Badge tone="cam" className="ml-1">Güneş Etkenliği</Badge></h3>
-        <Link to="/modul/gunes/hesap" className="btn-outline !py-1 text-xs">Güneş hesabı →</Link>
+        <h3 className="font-semibold text-lacivert">Kaza yeri konumu — harita {konumMetni(konum) && <span className="ml-2 font-mono text-xs font-normal text-gri">{konumMetni(konum)}</span>}</h3>
+        {acik && <Link to="/modul/gunes/hesap" className="btn-outline !py-1 text-xs">Güneş hesabı →</Link>}
       </div>
-      <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end">
-        <Field label="Enlem (°)" source="kazaYeri.konum.lat"><TextInput inputMode="decimal" value={konum?.lat ?? ''} onChange={(v) => set(parseNumberTR(v), konum?.lon)} placeholder="40,0186" aria-label="Enlem" /></Field>
-        <Field label="Boylam (°)" source="kazaYeri.konum.lon"><TextInput inputMode="decimal" value={konum?.lon ?? ''} onChange={(v) => set(konum?.lat, parseNumberTR(v))} placeholder="32,3404" aria-label="Boylam" /></Field>
+      <p className="mb-2 text-[11px] text-gri">Enlem / boylam 1.7 Adres'in yanında yazılır; burada haritadan seçilebilir. Konum Güneş modülüne, 1. Kazanın Yeri sayfasına ve rapora aktarılır.</p>
+      <div className="flex flex-wrap gap-2">
         <button type="button" className="btn-outline" onClick={() => void ilceMerkezi()} title="Yalnız il ve ilçe adı OpenStreetMap'e gönderilir">İl / ilçe merkezine git</button>
         <button type="button" className="btn-ghost" onClick={() => setHarita((v) => !v)}>{harita ? 'Haritayı gizle' : 'Haritadan seç'}</button>
       </div>
@@ -57,9 +56,9 @@ export function GunesKonumGirisi() {
         <KonumSecici konum={konum && konum.lat !== undefined ? (konum as { lat: number; lon: number }) : undefined} headings={c.araclar.map((a) => parseNumberTR(a.seyirYonu))} sunAzimuth={res?.sun?.azimuth}
           onKonum={(lat, lon) => set(lat, lon)} onHeading={(i, h) => setField(`araclar[${i}].seyirYonu`, h)} />
       </Suspense><p className="mt-1 text-[11px] text-gri">Haritaya tıklayınca kaza yeri, okları sürükleyince araçların seyir yönü değişir.</p></div>}
-      <p className="mt-2 text-xs">{res?.ok
+      {acik && <p className="mt-2 text-xs">{res?.ok
         ? <>Güneş: elevasyon <b>{formatNumberTR(res.sun!.elevation, 1)}°</b>, azimut <b>{formatNumberTR(res.sun!.azimuth, 1)}°</b> · {res.araclar.filter((a) => a.g).length} / {c.araclar.length} araçta seyir yönü var{res.araclar.some((a) => !a.g) ? ' (eksik yönleri Araçlar sekmesinde girin)' : ''}.</>
-        : <span className="text-amber-800">Güneş hesabı için: {res?.reason}</span>}</p>
+        : <span className="text-amber-800">Güneş hesabı için: {res?.reason}</span>}</p>}
     </section>
   )
 }

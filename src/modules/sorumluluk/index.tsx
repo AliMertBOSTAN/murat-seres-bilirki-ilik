@@ -1,0 +1,191 @@
+/** Sorumluluk Puanlaması modülü — bilirkişi incelemesi ve oran (Trafik Kazası Bilirkişiliği 001.xlsb: TKSR / SKKİ / KŞDZ / KNAT). */
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import type { ModuleDefinition, ModuleManifest } from '../types'
+import { useCaseStore } from '@/store/caseStore'
+import { useSettingsStore } from '@/store/settingsStore'
+import { Badge, Field, PageHeader, Select, TextArea, TextInput, Toggle } from '@/ui/primitives'
+import { SR, sorumlulukHesapla, yuzdeYuvarla, type EkTaraf, type SorumlulukVeri, type Taraf, type TarafGirdi } from './compute'
+import { SorumlulukReportSection } from './ReportSection'
+
+export const manifest: ModuleManifest = {
+  id: 'sorumluluk', name: 'Sorumluluk Puanlaması', version: '1.0.0', kind: 'compute',
+  description: 'Normatif kural puanları ve kazadan kaçınma sonucundan taraf başına kusur puanı; suçun nevi ve kaza hareketleri çarpanı, şiddet düzeyi, bilirkişi kanaati ve kusur oranları (ASLİ / TALİ). Rapora eklenebilir.',
+  inputs: [
+    { key: 'normatif[]', from: 'suruculer[].normatif', required: false, fallback: 'manual' },
+    { key: 'kacinma', from: 'modules.kacinma-mutalaa', required: false, fallback: 'manual' },
+  ],
+  outputs: [{ key: 'taraf[].AA', label: 'Kanaat puanı' }, { key: 'taraf[].oran', label: 'Kusur oranı', unit: '%' }, { key: 'taraf[].etiket', label: 'Kusur durumu' }],
+  dependsOn: [{ id: 'kacinma-mutalaa', version: '1' }],
+  pages: [{ route: '/modul/sorumluluk', title: 'Sorumluluk Puanlaması', sheetName: 'TKSR · SKKİ · KŞDZ · KNAT' }],
+  settingsSchema: 'sorumluluk{carpanKatsayisi, carpanKullan (AP7), kdKullan (AQ7), siddetAgirlikli (AO7)}',
+  reportSections: [{ id: 'sorumluluk', title: 'Sorumluluk ve Kusur Oranları', after: 'sonuc-oncesi' }],
+  goldenTests: 'tests/golden/sorumluluk.test.ts',
+}
+
+const f = (v: number | null | undefined, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? '—' : v.toLocaleString('tr-TR', { maximumFractionDigits: d }))
+const ETIKET_TON: Record<string, 'kirmizi' | 'altin' | 'gri' | 'yesil'> = { 'ASLİ KUSUR': 'kirmizi', KUSURSUZ: 'yesil' }
+
+function useVeri() {
+  const c = useCaseStore((s) => s.caseData)
+  const setModuleData = useCaseStore((s) => s.setModuleData)
+  const veri = (c.modules.sorumluluk ?? {}) as SorumlulukVeri
+  const kaydet = (p: Partial<SorumlulukVeri>) => setModuleData('sorumluluk', { ...veri, ...p })
+  const tarafKaydet = (key: string, p: Partial<TarafGirdi>) => kaydet({ taraflar: { ...(veri.taraflar ?? {}), [key]: { ...(veri.taraflar?.[key] ?? {}), ...p } } })
+  return { c, veri, kaydet, tarafKaydet }
+}
+
+function Olcek({ value, onChange, etiketler, aria }: { value: number | null | undefined; onChange: (v: number | null) => void; etiketler: string[]; aria: string }) {
+  return (
+    <div className="seg !flex-wrap" role="group" aria-label={aria}>
+      {[5, 4, 3, 2, 1].map((p, i) => <button key={p} type="button" aria-pressed={value === p} title={etiketler[i]} onClick={() => onChange(value === p ? null : p)} className="!px-2 !py-0.5 text-[11px]">{p} · {etiketler[i]}</button>)}
+    </div>
+  )
+}
+
+function TarafDetay({ t }: { t: Taraf }) {
+  const { tarafKaydet } = useVeri()
+  const g = t.girdi
+  const set = (p: Partial<TarafGirdi>) => tarafKaydet(t.key, p)
+  const kurumMu = t.tur === 'kurum' || (t.tur === 'ek' && t.altBilgi.startsWith('Kurum'))
+  const sorular = kurumMu ? SR.sucunNevi.zilyetSorulari : SR.sucunNevi.surucuSorulari
+  const gruplar = kurumMu ? SR.kazaHareketi.kurumGruplari : SR.kazaHareketi.gruplar
+  const olcekKH = kurumMu ? SR.kazaHareketi.kurumOlcek : SR.kazaHareketi.surucuOlcek
+  return (
+    <div className="space-y-4" data-taraf-detay={t.key}>
+      <div className="grid gap-3 md:grid-cols-4">
+        <div className="rounded-lg bg-krem p-2 text-xs"><div className="etiket">Normatif toplam (N)</div><div className="font-mono text-base text-lacivert">{f(t.N)}</div><div className="text-[10px] text-gri">SRNK (1+KD)·ΣP</div></div>
+        <div className="rounded-lg bg-krem p-2 text-xs"><div className="etiket">Kaçınma / taban puanı (S)</div><div className="font-mono text-base text-lacivert">{f(t.S)}</div><div className="text-[10px] text-gri">{t.Skaynak}</div></div>
+        {t.tur === 'yaya' || t.tur === 'ek'
+          ? <Field label="Puan S (elle)" hint={t.tur === 'yaya' ? 'Boşsa yaya normatif toplamı' : 'Bu taraf için hesap tabanı'}><TextInput inputMode="decimal" value={g.S ?? ''} onChange={(v) => set({ S: v === '' ? null : Number(v.replace(',', '.')) })} aria-label="Puan S" /></Field>
+          : <div className="rounded-lg bg-krem p-2 text-xs"><div className="etiket">Çarpan (Ç)</div><div className="font-mono text-base text-lacivert">{f(t.carpan, 3)}</div><div className="text-[10px] text-gri">ORT(suçun nevi, kaza hareketleri) × katsayı</div></div>}
+        <Field label="Kusur değeri KD" hint={`Kaynak: ${t.kdKaynak}`}><TextInput inputMode="decimal" value={g.kd ?? ''} onChange={(v) => set({ kd: v === '' ? null : Number(v.replace(',', '.')) })} placeholder={t.kd !== null ? String(t.kd).replace('.', ',') : '—'} aria-label="Kusur değeri" /></Field>
+      </div>
+      {t.uyarilar.map((u, i) => <p key={i} className="rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-900">⚠ {u}</p>)}
+
+      <details className="rounded-lg border border-krem-200 p-3" open>
+        <summary className="cursor-pointer text-sm font-semibold text-lacivert">{SR.sucunNevi.baslik} — {t.sn ?? '—'} puan {t.sinif && <Badge tone="altin" className="ml-1">{t.sinif}</Badge>}</summary>
+        <p className="mt-1 text-[11px] text-gri">{SR.sucunNevi.aciklama}</p>
+        <ol className="mt-2 space-y-1.5 text-xs">{sorular.map((q, i) => (
+          <li key={i} className="grid gap-1 md:grid-cols-[1fr_auto] md:items-center"><span>{i + 1}. {q}</span>
+            <Olcek aria={`Soru ${i + 1}`} value={g.sucunNevi?.[i] ?? null} etiketler={SR.sucunNevi.olcek.map((o) => o.ad)} onChange={(v) => { const a = [...(g.sucunNevi ?? Array(7).fill(null))]; a[i] = v; set({ sucunNevi: a }) }} /></li>
+        ))}</ol>
+        <p className="mt-2 text-[11px] text-gri">Sınıf bantları: {SR.carpan.siniflar.map((b) => `${b.ad} ${b.min}–${b.max}`).join(' · ')}</p>
+      </details>
+
+      <details className="rounded-lg border border-krem-200 p-3" open>
+        <summary className="cursor-pointer text-sm font-semibold text-lacivert">{kurumMu ? 'Kurum / zilyet hareketleri' : SR.kazaHareketi.baslik} — {t.kh ?? '—'} puan</summary>
+        <p className="mt-1 text-[11px] text-gri">{SR.kazaHareketi.talimat}</p>
+        {gruplar.map((gr) => (
+          <div key={gr.baslik} className="mt-2">
+            <div className="text-xs font-semibold text-lacivert">{gr.baslik}</div>
+            {gr.maddeler.map((m) => (
+              <div key={m.kod} className="mt-1 grid gap-1 text-xs md:grid-cols-[1fr_auto] md:items-center"><span>{m.kod} {m.metin}</span>
+                <Olcek aria={`Madde ${m.kod}`} value={g.kazaHareketi?.[m.kod] ?? null} etiketler={olcekKH} onChange={(v) => set({ kazaHareketi: { ...(g.kazaHareketi ?? {}), [m.kod]: v } })} /></div>
+            ))}
+          </div>
+        ))}
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs"><span className="text-gri">{SR.kazaHareketi.delilBaslik}:</span>
+          {SR.kazaHareketi.delilSecenekleri.map((d) => <label key={d} className="inline-flex items-center gap-1"><input type="checkbox" checked={(g.delil ?? []).includes(d)} onChange={(e) => set({ delil: e.target.checked ? [...(g.delil ?? []), d] : (g.delil ?? []).filter((x) => x !== d) })} />{d}</label>)}
+        </div>
+      </details>
+
+      <div className="grid gap-3 md:grid-cols-3">
+        <Field label="Kanaat düzeltmesi W (−20 … +20 %)" hint={SR.kanaat.hakimNotu + ' (+ puanı azaltır, − artırır)'}>
+          <TextInput type="number" min={-20} max={20} step={1} value={g.W ?? ''} onChange={(v) => set({ W: v === '' ? null : Math.max(-20, Math.min(20, Number(v))) })} aria-label="Kanaat düzeltmesi" />
+        </Field>
+        <Field label="Kazanın şiddet düzeyindeki etkenlik (KŞDZ)" hint={SR.carpan.notlar[0].slice(0, 160) + '…'}>
+          <TextInput type="number" min={0} max={25} value={g.siddet ?? ''} onChange={(v) => set({ siddet: v === '' ? null : Number(v) })} placeholder="0–25" aria-label="Şiddet düzeyi" />
+        </Field>
+        <div className="self-end"><Toggle checked={g.dahil ?? true} onChange={(v) => set({ dahil: v })} label={<span className="text-xs">Bu taraf değerlendirmeye dahil</span>} /></div>
+      </div>
+      <Field label="Taraf mütalaası (rapora girer)"><TextArea rows={3} value={g.muteala ?? ''} onChange={(v) => set({ muteala: v })} placeholder="Sürücü; somut olayın gerçekleşme koşullarına ilişkin …" /></Field>
+    </div>
+  )
+}
+
+function SorumlulukPage() {
+  const { c, veri, kaydet, tarafKaydet } = useVeri()
+  const settings = useSettingsStore((s) => s.settings)
+  const r = useMemo(() => sorumlulukHesapla(c, settings), [c, settings])
+  const [acik, setAcik] = useState<string | null>(r.taraflar[0]?.key ?? null)
+  const aktarHesaplanan = () => {
+    const dahil = r.taraflar.filter((t) => t.dahil)
+    const y = yuzdeYuvarla(dahil.map((t) => t.hesaplananOran))
+    const taraflar = { ...(veri.taraflar ?? {}) }
+    dahil.forEach((t, i) => { taraflar[t.key] = { ...(taraflar[t.key] ?? {}), oran: y[i] } })
+    kaydet({ taraflar })
+  }
+  const ekle = (tur: EkTaraf['tur']) => kaydet({ ekTaraflar: [...(veri.ekTaraflar ?? []), { id: Date.now().toString(36), ad: '', tur }] })
+  const siddetSecenek = SR.siddet.etiketler.map((e, i) => ({ value: String(i + 1), label: `${i + 1} — ${e}` }))
+
+  return (
+    <div className="mx-auto max-w-7xl">
+      <PageHeader sheet={manifest.pages[0].sheetName} title={manifest.name} subtitle="Normatif kurallar (SRNK) → kazadan kaçınma (SKKİ) → suçun nevi ve kaza hareketleri çarpanı (TKSR) → şiddet düzeyi (KŞDZ) → kanaat ve oran (KNAT). Hesap bilgi amaçlıdır; son oranı bilirkişi verir."
+        actions={<Toggle checked={!!veri.raporaEkle} onChange={(v) => kaydet({ raporaEkle: v })} label={<span className="text-sm font-semibold">Rapora ekle</span>} />} />
+
+      <div className="mb-4 grid gap-3 rounded-lg border border-krem-200 bg-white p-3 md:grid-cols-[1fr_1fr_1.4fr]">
+        <Field label={SR.siddet.ulkeBaslik} source="KNAT!AR7"><Select options={siddetSecenek} value={veri.ulkeSiddet ? String(veri.ulkeSiddet) : ''} onChange={(v) => kaydet({ ulkeSiddet: v ? Number(v) : null })} /></Field>
+        <Field label={SR.siddet.olusumBaslik} source="KNAT!AS7"><Select options={siddetSecenek} value={veri.olusumSiddet ? String(veri.olusumSiddet) : ''} onChange={(v) => kaydet({ olusumSiddet: v ? Number(v) : null })} /></Field>
+        <div className="self-end text-xs">{r.karsilastirma ? <Badge tone={r.karsilastirma === SR.siddet.karsilastirma[0] ? 'yesil' : 'altin'}>{r.karsilastirma}</Badge> : <span className="text-gri">İki şiddet düzeyi seçilince karşılaştırılır (KNAT!X20).</span>}
+          <div className="mt-1 text-gri">Veriler: <Link className="text-camgobegi underline" to="/analiz/surucu/1">Sürücü › Normatif kurallar</Link> · <Link className="text-camgobegi underline" to="/modul/kacinma">Kazadan Kaçınma</Link></div></div>
+      </div>
+
+      <section className="kart mb-4 overflow-x-auto p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-semibold text-lacivert">{SR.kanaat.baslik} — taraflar ve oranlar</h3>
+          <div className="flex flex-wrap gap-2">
+            <button className="btn-outline !py-1 text-xs" onClick={aktarHesaplanan} disabled={!r.taraflar.some((t) => t.hesaplananOran > 0)}>Hesaplanan oranları bilirkişi oranına aktar</button>
+            <Select className="!w-auto !py-1 !text-xs" value="" onChange={(v) => v && ekle(v as EkTaraf['tur'])} placeholder="+ Taraf ekle" options={[{ value: 'kurum', label: 'Kurum / kuruluş' }, { value: 'yaya', label: 'Yaya' }, { value: 'yolcu', label: 'Yolcu' }, { value: 'diger', label: 'Diğer' }]} />
+          </div>
+        </div>
+        {!r.taraflar.length ? <p className="text-sm text-gri">Taraf yok: Veri Girişi'nde sürücü ekleyin, Kazadan Kaçınma modülünde sorumlu kurum tanımlayın ya da "+ Taraf ekle".</p> : (
+          <table className="w-full text-xs" aria-label="Sorumluluk tablosu">
+            <thead><tr className="text-left text-gri [&>th]:px-1.5 [&>th]:py-1">
+              <th>Taraf</th><th className="text-right">N</th><th className="text-right">S</th><th className="text-right">KD</th><th className="text-right">Suçun nevi</th><th className="text-right">Ç</th><th className="text-right">W</th><th className="text-right">Kanaat puanı</th><th className="text-right">Şiddet</th><th className="text-right">Hesaplanan %</th><th>Hesaplanan durum</th><th className="text-right">Bilirkişi %</th><th>Son durum</th>
+            </tr></thead>
+            <tbody>
+              {r.taraflar.map((t) => (
+                <tr key={t.key} className={`border-t border-krem-200 align-middle [&>td]:px-1.5 [&>td]:py-1 ${t.dahil ? '' : 'opacity-50'} ${acik === t.key ? 'bg-camgobegi-100/40' : ''}`} data-taraf={t.key}>
+                  <td><button className="text-left hover:underline" onClick={() => setAcik(acik === t.key ? null : t.key)}>
+                    {t.tur === 'ek' ? <input className="input !w-40 !py-0.5 !text-xs" value={veri.ekTaraflar?.find((e) => `ek-${e.id}` === t.key)?.ad ?? ''} onClick={(e) => e.stopPropagation()} onChange={(e) => kaydet({ ekTaraflar: (veri.ekTaraflar ?? []).map((x) => (`ek-${x.id}` === t.key ? { ...x, ad: e.target.value } : x)) })} placeholder="Taraf adı" aria-label="Taraf adı" /> : <b>{t.ad}</b>}
+                    <div className="text-[10px] text-gri">{t.altBilgi}{t.uyarilar.length ? ' · ⚠' : ''}</div></button></td>
+                  <td className="text-right font-mono">{f(t.N)}</td><td className="text-right font-mono">{f(t.S)}</td><td className="text-right font-mono">{f(t.kd, 2)}</td>
+                  <td className="text-right">{t.sn ?? '—'}{t.sinif ? <div className="text-[10px] text-gri">{t.sinif}</div> : null}</td>
+                  <td className="text-right font-mono">{f(t.carpan, 3)}</td><td className="text-right font-mono">{t.W || '—'}</td>
+                  <td className="text-right font-mono font-semibold">{f(t.AA)}</td><td className="text-right font-mono">{t.siddet ?? '—'}</td>
+                  <td className="text-right font-mono">{t.dahil ? `%${f(t.hesaplananOran)}` : '—'}</td>
+                  <td><Badge tone={ETIKET_TON[t.etiket] ?? 'altin'}>{t.etiket}</Badge></td>
+                  <td className="text-right"><input type="number" min={0} max={100} step={1} className="input !w-16 !px-1 !py-0.5 text-right !text-xs" value={t.girdi.oran ?? ''} disabled={!t.dahil} onChange={(e) => tarafKaydet(t.key, { oran: e.target.value === '' ? null : Number(e.target.value) })} aria-label={`${t.ad} bilirkişi oranı`} /></td>
+                  <td>{r.sonOranTamam ? <Badge tone={ETIKET_TON[t.sonEtiket] ?? 'altin'}>{t.sonEtiket}</Badge> : <span className="text-[10px] text-gri">—</span>}</td>
+                </tr>
+              ))}
+              <tr className="border-t-2 border-lacivert/30 font-semibold [&>td]:px-1.5 [&>td]:py-1"><td colSpan={9}>Toplam</td><td className="text-right">%{f(r.taraflar.reduce((a, t) => a + (t.dahil ? t.hesaplananOran : 0), 0))}</td><td /><td className={`text-right ${r.sonOranToplam !== null && !r.sonOranTamam ? 'text-red-700' : ''}`}>{r.sonOranToplam === null ? '—' : `%${f(r.sonOranToplam)}`}</td><td /></tr>
+            </tbody>
+          </table>
+        )}
+        <p className="mt-2 text-[11px] text-gri">Hesaplanan oran {r.agirlikli ? 'şiddet ağırlıklı (kanaat puanı × şiddet; KNAT tablo 3)' : 'şiddet ağırlıksız (KNAT tablo 2)'}. Kanaat puanı = S·(1 + KD·Ç) − S·W/100 (KD yoksa S·(1 − W/100)). Durum sıraya göre verilir (en büyük ASLİ KUSUR). Bilirkişi oranları %100'e tamamlanınca son durum bu oranlara göre belirlenir ve raporda kullanılır.</p>
+        {r.uyarilar.map((u, i) => <p key={i} className="mt-1 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-900">⚠ {u}</p>)}
+      </section>
+
+      {r.taraflar.filter((t) => t.key === acik).map((t) => (
+        <section key={t.key} className="kart mb-4 p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-semibold text-lacivert">{t.ad} <span className="text-xs font-normal text-gri">{t.altBilgi}</span></h3>
+            {t.tur === 'ek' && <button className="btn-ghost !py-0.5 text-xs text-red-700" onClick={() => { kaydet({ ekTaraflar: (veri.ekTaraflar ?? []).filter((x) => `ek-${x.id}` !== t.key) }); setAcik(null) }}>Tarafı kaldır</button>}
+          </div>
+          <TarafDetay t={t} />
+        </section>
+      ))}
+
+      <section className="kart p-4">
+        <Field label="Genel kanaat / mütalaa (rapora girer)"><TextArea rows={4} value={veri.genelMuteala ?? ''} onChange={(v) => kaydet({ genelMuteala: v })} placeholder="Yapılan inceleme sonucunda …" /></Field>
+        <details className="mt-3 text-[11px] text-gri"><summary className="cursor-pointer font-semibold text-lacivert">Hukuki dayanak (TCK 22, TCK 137) ve notlar</summary>
+          <div className="mt-1 space-y-1">{SR.hukuk.tck22.map((x, i) => <p key={i}>{x}</p>)}<p className="font-semibold">{SR.hukuk.tck137Baslik}</p>{SR.hukuk.tck137.map((x, i) => <p key={`b${i}`}>{x}</p>)}<p>{SR.kanaat.riskNotu}</p><p>{SR.sucunNevi.not}</p></div>
+        </details>
+      </section>
+    </div>
+  )
+}
+
+export const sorumlulukModule: ModuleDefinition = { manifest, Page: SorumlulukPage, ReportSection: SorumlulukReportSection }

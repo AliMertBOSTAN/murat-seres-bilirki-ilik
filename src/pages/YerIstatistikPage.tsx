@@ -7,6 +7,7 @@ import { computeIstatistik, type IstatistikRef, type IstatistikResult } from '@/
 import { loadIstatistikRef } from '@/data/reference'
 import { BolumEtkiliOzet } from '@/components/EtkiliUyari'
 import { GfhDetay } from '@/modules/gorus-fren-hiz/ui'
+import { haritaBaglantisi, konumMetni } from '@/engine/konum'
 import { Field, TextInput, ComboInput, Select, PageHeader, Badge, Drawer } from '@/ui/primitives'
 import { formatNumberTR, formatDateTR, weekdayTR, formatTimeTR } from '@/engine/excel-compat'
 
@@ -45,6 +46,7 @@ export function YerIstatistikPage() {
             <dt className="text-gri">1.4 Saat</dt><dd>{formatTimeTR(c.kazaYeri.saat) || '—'}</dd>
             <dt className="text-gri">1.5–1.7 Yer</dt><dd>{[c.dosya.il, c.dosya.ilce, c.dosya.mahalle].filter(Boolean).join(' / ') || '—'}</dd>
             <dt className="text-gri">1.8 Adres</dt><dd>{String(c.kazaYeri.adres ?? '—')}</dd>
+            <dt className="text-gri">Konum</dt><dd>{konumMetni(c.kazaYeri.konum) ? <a className="font-mono text-xs text-camgobegi hover:underline" href={haritaBaglantisi(c.kazaYeri.konum)} target="_blank" rel="noreferrer">{konumMetni(c.kazaYeri.konum)}</a> : <a className="text-xs text-camgobegi hover:underline" href="/dosya/veri#alan-kazaYeri.konum">— (Veri Girişi'nde ekle)</a>}</dd>
           </dl>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {[['olay', 'Olay saati', 'M13'], ['incelemeBaslama', 'İnceleme başlama', 'Q13'], ['ambulans', 'Ambulans geliş', 'U13'], ['ihbar', 'Kaza ihbar saati', 'Y13']].map(([k, l, cell]) => <Field key={k} label={l} source={`2.!${cell}`}><TextInput type="time" value={formatTimeTR(saat[k])} onChange={(v) => setField(`istatistik.saatler.${k}`, v)} /></Field>)}

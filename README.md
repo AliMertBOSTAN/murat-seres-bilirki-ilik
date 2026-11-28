@@ -109,6 +109,15 @@ Yönetici, **Ayarlar › Kullanıcılar** sekmesinden test kullanıcısı (kulla
 - Parola düz metin saklanmaz (PBKDF2-SHA256, tuzlu); sonradan görüntülenemez. Silinen kullanıcının açık oturumu bir sonraki denetimde (açılış / sekmeye dönüş) kapanır.
 - Uç noktalar: `POST /api/auth-login`, `GET /api/auth-me`, `GET|POST|DELETE /api/users`, `POST /api/usage`. Ortak çekirdek `netlify/functions/_usersCore.ts` (yerel `npm run dev` aynı kodu kullanır). Statik önizlemede (`npm run preview`) kullanıcı deposu yoktur.
 
+## Sorumluluk Puanlaması modülü
+
+Kaynak `Trafik Kazası Bilirkişiliği 001.xlsb` (TKSR · SKKİ · KŞDZ · KNAT; Excel analizi `docs/sorumluluk-puanlamasi.md`, metinler `scripts/extract/build_sorumluluk.py` → `content/modules/sorumluluk/content.json`).
+Zincir: **normatif kurallar** (sürücü sayfası; N) → **Kazadan Kaçınma** (temel puan boşsa normatif toplamdan; S) → **suçun nevi** (7 soru, Evet 5 … Hayır 1) + **kaza hareketleri** (5 madde) → çarpan Ç = ORT × 0,05 → **kanaat puanı** S·(1 + KD·Ç) − S·W/100 → (şiddet ağırlıklı) **hesaplanan %** ve ASLİ / TALİ durumu.
+- Taraflar: sürücüler, Kazadan Kaçınma'daki sorumlu kurumlar, normatifi doldurulmuş yayalar ve elle eklenen taraflar.
+- Bilirkişi her taraf için **son oranı** girer (toplam %100 denetlenir; "Hesaplanan oranları aktar" yuvarlayarak doldurur). Son oranlar tamamsa rapor ve durum etiketleri bunlara göre.
+- **Rapora ekle** anahtarı (modül sayfası ya da Rapor Önizleme › Rapor İçeriği): "Sorumluluk ve Kusur Oranları" bölümü Sonuç'tan önce.
+- Ayarlar › Katsayılar: çarpan katsayısı ve KNAT anahtarları (çarpan, KD, şiddet ağırlıklı). Excel hataları tutarsızlık #55–62. Altın test `tests/golden/sorumluluk.test.ts`.
+
 ## Güneş Etkenliği — Veri Girişi bağlantısı
 
 Güneş modülü verisini Veri Girişi'nden alır (tek kaynak; modül sayfasında değiştirilen değer Veri Girişi'nde de değişir):

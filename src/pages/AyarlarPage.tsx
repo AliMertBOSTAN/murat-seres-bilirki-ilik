@@ -646,6 +646,15 @@ function Katsayilar({ settings, update }: P) {
         <button className="btn-ghost mt-2 !py-0.5 text-xs" onClick={() => update({ gfh: { ...GFH_VARSAYILAN, muTablosu: settings.gfh.muTablosu } })}>Paket değerlerine dön</button>
       </div>
       <MuTablosuEditor settings={settings} update={update} />
+      <div className="kart p-4 lg:col-span-2" id="sorumluluk-ayar"><h3 className="mb-1 font-semibold text-lacivert">Sorumluluk Puanlaması — hesap anahtarları (KNAT)</h3>
+        <p className="mb-2 text-xs text-gri">Excel KNAT sayfasındaki anahtarlar. Kanaat puanı = S·(1 + KD·Ç) − S·W/100; Ç = ORTALAMA(suçun nevi, kaza hareketleri) × katsayı. Son oranı her zaman bilirkişi verir.</p>
+        <div className="grid gap-3 sm:grid-cols-4 sm:items-end">
+          <Field label="Çarpan katsayısı (TKSR!Y148)"><TextInput type="number" step="0.01" value={settings.sorumluluk.carpanKatsayisi} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, carpanKatsayisi: Number(v) } })} /></Field>
+          <Toggle checked={settings.sorumluluk.carpanKullan} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, carpanKullan: v } })} label={<span className="text-xs">Suçun nevi çarpanı (AP7)</span>} />
+          <Toggle checked={settings.sorumluluk.kdKullan} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, kdKullan: v } })} label={<span className="text-xs">Kusur değeri KD (AQ7)</span>} />
+          <Toggle checked={settings.sorumluluk.siddetAgirlikli} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, siddetAgirlikli: v } })} label={<span className="text-xs">Şiddet ağırlıklı oran (AO7)</span>} />
+        </div>
+      </div>
       <div className="kart p-4 lg:col-span-2"><h3 className="mb-2 font-semibold text-lacivert">Güneş modülü — θ bantları ve varsayılanlar</h3>
         <div className="grid gap-3 sm:grid-cols-3">
           <Field label="Varsayılan reaksiyon süresi t (s)"><TextInput type="number" step="0.1" value={g.varsayilanReaksiyon} onChange={(v) => update({ gunes: { ...g, varsayilanReaksiyon: Number(v) } })} /></Field>

@@ -795,6 +795,9 @@ def main():
     print("[1e] Sürücü / yaya normatif kuralları (Trafik Kazası Bilirkişiliği 001.xlsb; pyxlsb2 yoksa mevcut JSON korunur)")
     import build_normatif  # noqa: E402
     build_normatif.build(note, inconsistency)
+    print("[1e2] Sorumluluk Puanlaması metinleri (TKSR / SKKİ / KŞDZ / KNAT; pyxlsb2 yoksa mevcut JSON korunur)")
+    import build_sorumluluk  # noqa: E402
+    build_sorumluluk.build(note)
     print("[3] Referans veriler (v2 konumları; v1 çıktısıyla karşılaştırma)")
     ref_counts, ref_diffs = build_v2.build_reference_v2(V1, V2, out, note, inconsistency)
     print("[3b] Güncel il → ilçe → mahalle/köy (data/source/turkiye-il-ilce-mahalle-koy.json)")

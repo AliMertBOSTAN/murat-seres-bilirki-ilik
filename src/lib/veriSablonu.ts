@@ -50,7 +50,11 @@ export function dosyaAlanlari(): { path: string; bolum: string; label: string; l
   }
   add('title', 'Dosya', 'Dosya başlığı', null, null)
   for (const g of FIELDS.giris) add(g.path, 'Giriş', g.label, g.listId, g.path === 'dosya.dosyaTuru' ? ['ceza', 'hukuk', 'savcilik', 'icra'] : null)
-  for (const f of FIELDS.grs1) if (f.kind === 'scalar') add(f.path, f.section, f.label, f.listId, f.options)
+  for (const f of FIELDS.grs1) if (f.kind === 'scalar') {
+    add(f.path, f.section, f.label, f.listId, f.options)
+    // konum Veri Girişi'nde 1.7 Adres'in yanında
+    if (f.path === 'kazaYeri.adres') { add('kazaYeri.konum.lat', 'yer-zaman', '1.7a-KONUM — ENLEM (°)', null, null); add('kazaYeri.konum.lon', 'yer-zaman', '1.7a-KONUM — BOYLAM (°)', null, null) }
+  }
   add('kazaYeri.azamiHiz', 'yer-zaman', 'Kaza yeri azami hızı (km/s)', null, null)
   add('kazaYeri.azamiHizOnerisi', 'yer-zaman', 'Kaza yeri azami hız önerisi (km/s)', null, null)
   add('kazaYeri.konum.lat', 'yer-zaman', 'Konum — enlem', null, null)

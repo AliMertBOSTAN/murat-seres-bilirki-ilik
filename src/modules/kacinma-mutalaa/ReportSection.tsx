@@ -4,6 +4,7 @@ import { computeSurucuKacinma, computeKurumKacinma } from './compute'
 import { formatNumberTR } from '@/engine/excel-compat'
 import { CONSTANTS } from '@/content'
 import type { KacinmaData } from './index'
+import { kacinmaTemel } from '@/modules/sorumluluk/compute'
 
 export function KacinmaReportSection({ caseData, settings }: { caseData: CaseData; settings: Settings }) {
   const d = (caseData.modules['kacinma-mutalaa'] ?? {}) as KacinmaData
@@ -12,7 +13,7 @@ export function KacinmaReportSection({ caseData, settings }: { caseData: CaseDat
     <div className="text-[12px]">
       <h2 className="my-3 text-center text-base font-bold">SÜRÜCÜ KAZADAN KAÇINMA HESAPLAMASI (MÜTALAA)</h2>
       {(d.suruculer ?? []).map((s, i) => {
-        const r = computeSurucuKacinma({ aldigiYol: Number(s.aldigiYol), yolunZamani: Number(s.yolunZamani), temelKusurPuani: Number(s.temelKusurPuani), senaryoPuanlari: s.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })
+        const r = computeSurucuKacinma({ aldigiYol: Number(s.aldigiYol), yolunZamani: Number(s.yolunZamani), temelKusurPuani: kacinmaTemel(caseData, i, settings), senaryoPuanlari: s.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })
         return (
           <div key={i} className="mb-3 border border-black p-2">
             <b>{i + 1}. Sürücü</b> {String(caseData.suruculer[i]?.adi ?? '')} · {String(caseData.araclar[i]?.plaka ?? '')} — y = {s.aldigiYol} m, t = {s.yolunZamani} s → V = {r.hizKmS === '' ? '—' : formatNumberTR(r.hizKmS, 2)} km/s ({r.hizMS === '' ? '—' : formatNumberTR(r.hizMS, 2)} m/s)

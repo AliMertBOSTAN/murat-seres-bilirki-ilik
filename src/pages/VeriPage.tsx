@@ -12,6 +12,8 @@ import { isaretlenebilir } from '@/engine/etkili'
 import { EtkiliIsaret } from '@/components/EtkiliUyari'
 import { GfhVeriGirisi } from '@/modules/gorus-fren-hiz/ui'
 import { GunesAracGirisi, GunesKonumGirisi } from '@/modules/gunes-etkenligi/VeriGirisi'
+import { haritaBaglantisi, konumOku } from '@/engine/konum'
+import { parseNumberTR } from '@/engine/excel-compat'
 import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
 import { getPath } from '@/engine/path'
 import { weekdayTR, formatDateTR, formatTimeTR } from '@/engine/excel-compat'
@@ -31,6 +33,24 @@ const SECTION_KIND: Record<string, EntityKind | undefined> = { suruculer: 'suruc
 const ENTITY_COL = (f: { entityCols?: string[] | null }, idx: number) => f.entityCols?.[idx] ?? ['D', 'E', 'F'][idx] ?? 'D'
 
 const INPUT_LABELS_V: Record<string, string> = Object.fromEntries((INPUT_FIELDS as unknown as { grs1: { path: string; label: string }[] }).grs1.map((x) => [x.path, x.label]))
+
+/** 1.7 Adres'in yanında: kaza yeri koordinatı (kazaYeri.konum). Güneş modülü, rapor ve 1. Kazanın Yeri sayfası buradan okur. */
+function KonumAlani() {
+  const konum = useCaseStore((s) => s.caseData.kazaYeri.konum) as { lat?: number; lon?: number } | null | undefined
+  const setField = useCaseStore((s) => s.setField)
+  const set = (lat: number | undefined, lon: number | undefined) => setField('kazaYeri.konum', lat === undefined && lon === undefined ? null : { lat: lat ?? 0, lon: lon ?? 0 })
+  const tam = konumOku(konum)
+  return (
+    <div id="alan-kazaYeri.konum">
+      <Field label="1.7a-KONUM (ENLEM / BOYLAM)" source="kazaYeri.konum" hint={<>{tam ? <a className="text-camgobegi hover:underline" href={haritaBaglantisi(tam)} target="_blank" rel="noreferrer">Haritada aç</a> : 'Ondalık derece (ör. 40,0186 / 32,3404).'} · <a className="text-camgobegi hover:underline" href="#gunes-konum" onClick={(e) => { e.preventDefault(); document.getElementById('gunes-konum')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }}>Haritadan seç</a> · Güneş modülü ve raporda kullanılır.</>}>
+        <div className="grid grid-cols-2 gap-2">
+          <TextInput inputMode="decimal" value={konum?.lat ?? ''} onChange={(v) => set(parseNumberTR(v), konum?.lon)} placeholder="Enlem" aria-label="Enlem" />
+          <TextInput inputMode="decimal" value={konum?.lon ?? ''} onChange={(v) => set(konum?.lat, parseNumberTR(v))} placeholder="Boylam" aria-label="Boylam" />
+        </div>
+      </Field>
+    </div>
+  )
+}
 
 /** Alan + "Etkili olabilir" işareti (taraf bilgileri hariç). İşaretli alan sarı çerçeveyle vurgulanır. */
 function AlanKutusu({ f, path, children }: { f: { path: string }; path: string; children: React.ReactNode }) {
@@ -61,6 +81,11 @@ export function VeriPage() {
     if (!h) return
     const base = h.replace(/^alan-/, '').replace(/\[\d+\]/, '[]')
     // Görüş – Fren izi – Hız modül alanları Sürücüler sekmesindedir
+    if (base === 'kazaYeri.konum' || base.startsWith('kazaYeri.konum.')) {
+      setTab('yer-zaman')
+      setTimeout(() => document.getElementById('alan-kazaYeri.konum')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
+      return
+    }
     if (h === 'gunes-konum' || h === 'gunes-arac') {
       setTab(h === 'gunes-konum' ? 'yer-zaman' : 'araclar')
       setTimeout(() => document.getElementById(h)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
@@ -175,7 +200,8 @@ export function VeriPage() {
         {entityKind && c[entityKind.kind].length === 0 ? <p className="text-sm text-gri">Henüz {entityKind.singular.toLocaleLowerCase('tr-TR')} yok. "+ Ekle" ile başlayın.</p> : (
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {rows.filter((f) => f.kind !== 'header' && f.path).map((f) => <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
+              {rows.filter((f) => f.kind !== 'header' && f.path).flatMap((f) => [<AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>,
+                ...(f.path === 'kazaYeri.adres' ? [<KonumAlani key="konum" />] : [])])}
             </div>
             {tab === 'suruculer' && <GfhVeriGirisi idx={idx} />}
             {tab === 'yer-zaman' && <GunesKonumGirisi />}
