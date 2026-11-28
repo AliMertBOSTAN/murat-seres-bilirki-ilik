@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { varlikSilindi } from '@/engine/etkili'
 import { immer } from 'zustand/middleware/immer'
 import type { CaseData, EntityKind } from '@/model/case'
 import { newCase, newId, normalizeCase } from '@/model/case'
@@ -13,6 +14,7 @@ interface CaseStore {
   saving: boolean
   setField: (path: string, value: unknown) => void
   setFields: (patch: Record<string, unknown>) => void
+  toggleEtkili: (path: string) => void
   updateEntry: (factorId: string, entityIndex: number | null, patch: Partial<FactorEntry>) => void
   addEntity: (kind: EntityKind) => void
   removeEntity: (kind: EntityKind, index: number) => void
@@ -71,6 +73,11 @@ export const useCaseStore = create<CaseStore>()(
       st.caseData.updatedAt = new Date().toISOString()
       schedulePersist(st.caseData as CaseData)
     }),
+    toggleEtkili: (path) => set((st) => {
+      const a = st.caseData.etkili ?? []
+      st.caseData.etkili = a.includes(path) ? a.filter((p) => p !== path) : [...a, path]
+      schedulePersist(st.caseData as CaseData)
+    }),
     setFields: (patch) => set((st) => {
       for (const [p, v] of Object.entries(patch)) setPath(st.caseData as unknown as Record<string, unknown>, p, v)
       st.caseData.updatedAt = new Date().toISOString()
@@ -91,6 +98,7 @@ export const useCaseStore = create<CaseStore>()(
     }),
     removeEntity: (kind, index) => set((st) => {
       st.caseData[kind].splice(index, 1)
+      if (st.caseData.etkili?.length) st.caseData.etkili = varlikSilindi(st.caseData.etkili, kind, index)
       const fk: Record<EntityKind, string> = { araclar: 'arac', suruculer: 'surucu', yayalar: 'yaya', yolcular: 'yolcu' }
       st.caseData.factorEntries = st.caseData.factorEntries.filter((e) => !(e.factorId.startsWith(fk[kind] + '.') && (e.entityIndex ?? 0) === index))
       schedulePersist(st.caseData as CaseData)

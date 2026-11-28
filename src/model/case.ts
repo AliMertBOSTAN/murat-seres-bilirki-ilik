@@ -30,6 +30,8 @@ export interface CaseData {
   ekler?: { id: string; name: string; type: string; size: number; factorId?: string }[]
   /** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil) ve hariç tutulan kart anahtarları (`${factorId}#${entityIndex ?? 0}`). */
   rapor?: RaporSecimi
+  /** Veri girişinde "etkili olabilir" diye işaretlenen alanların somut yolları (ör. yolCevre.gunDurumu, suruculer[0].alkolDerecesi). */
+  etkili?: string[]
   [k: string]: unknown
 }
 

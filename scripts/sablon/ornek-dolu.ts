@@ -17,11 +17,13 @@ import { caseToSheets, dosyaAlanlari, varlikAlanlari, VARLIK_SAYFALARI } from '@
 import ankara from '@data/reference/mahalle/ankara.json'
 
 const OUT = 'ornek-dosyalar'
-const ADET: Record<EntityKind, number> = { araclar: 3, suruculer: 3, yayalar: 2, yolcular: 2 }
+const ADET: Record<EntityKind, number> = { araclar: 3, suruculer: 3, yayalar: 3, yolcular: 3 }
 const h = (s: string) => { let x = 7; for (const ch of s) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return x }
 /** Seçenek listesinden kararlı ama alan/varlık başına değişen seçim (başlık/boş satırlar atlanır). */
 const sec = (opts: string[], key: string, i = 0) => { const o = opts.filter((x) => x.trim() && !/:\s*$/.test(x) && !/^-+$/.test(x)); return o.length ? o[(h(key) + i * 3) % o.length] : '' }
 
+const baslik = (d: { title: string }) => d.title.replace(/^[\d. ]+/, '').trim()
+const TEDBIR = ['Uyarı levhası ve yatay işaretleme yenilenmeli', 'Hız sınırı denetimi artırılmalı', 'Aydınlatma ve görüş engelleri giderilmeli', 'Sürücü eğitimi ve bilgilendirme yapılmalı']
 const ISIM = ['Ahmet Yılmaz', 'Ayşe Demir', 'Mehmet Kaya', 'Fatma Çelik', 'Mustafa Şahin', 'Zeynep Arslan', 'Emre Koç', 'Elif Aydın', 'Burak Öztürk', 'Selin Kılıç']
 const MAH = (ankara as { ilceler: Record<string, string[]> }).ilceler['Çankaya'] ?? ['Kızılay Mahallesi']
 
@@ -91,15 +93,17 @@ function doldur(): CaseData {
         const vs = d.valueSource as { kind: string }
         entries.push({ factorId: d.id, entityIndex: idx, incelemeDurumu: '', tespit: { yontemler: [], puanlar: [] }, ...ortak,
           st02: { derece: dereceler[(n + i) % dereceler.length] ?? 'Bağ yok', sinif: vs.kind === 'input' ? undefined : sec(st.siniflar.map((s) => s.ad || s.kod), d.id, i),
-            incelemeDurumu: st.incelemeDurumlari[(n + i) % Math.max(1, st.incelemeDurumlari.length)]?.metin ?? '',
-            somutTespitler: st.somutTespitler.slice((n + i) % Math.max(1, st.somutTespitler.length)).slice(0, 2).map((x) => x.metin).filter(Boolean),
-            tedbirler: st.tedbirler.filter((x) => x.metin).slice(0, 1).map((x) => x.metin), delilKodlari: st.delilKodlama.slice(0, 2).map((x) => x.kod || x.alan).filter(Boolean) } })
+            // Excel bloğunda liste yoksa (ör. 2.23.3 Düz Yol inceleme durumu, çoğu blokta tedbir) elle yazılmış değer — sistem elle girişi destekler
+            incelemeDurumu: st.incelemeDurumlari[(n + i) % Math.max(1, st.incelemeDurumlari.length)]?.metin || 'Tespit edildi',
+            somutTespitler: (() => { const x = st.somutTespitler.slice((n + i) % Math.max(1, st.somutTespitler.length)).slice(0, 2).map((y) => y.metin).filter(Boolean); return x.length ? x : [`${baslik(d)} olay yerinde tespit edildi`] })(),
+            tedbirler: (() => { const x = st.tedbirler.filter((y) => y.metin).slice(0, 1).map((y) => y.metin); return x.length ? x : [TEDBIR[(n + i) % TEDBIR.length]] })(),
+            delilKodlari: (() => { const x = st.delilKodlama.slice(0, 2).map((y) => y.kod || y.alan).filter(Boolean); return x.length ? x : ['D-001 / FOT-01', 'D-002 / TUT-01'] })() } })
       } else {
         const vs = d.valueSource as { kind: string }
         const secenek = tanimli(d.statusProfile).length ? tanimli(d.statusProfile) : INCELEME_DURUMLARI
         const e: FactorEntry = { factorId: d.id, entityIndex: idx, incelemeDurumu: secenek[(n + i) % secenek.length], ...ortak,
           tespit: { yontemler: [sec(yontem, d.id, i), sec(yontem, d.id, i + 1)].filter((x, j, a) => x && a.indexOf(x) === j), delilKodu: `D-${String(100 + n).padStart(3, '0')}`, puanlar: [], dogrulama: sec(dogrulama, d.id, i) || null } }
-        if (vs.kind === 'cardSelect') e.selectedValue = sec(d.options.map((o) => o.label.trim()), d.id, i) || undefined
+        if (vs.kind === 'cardSelect') e.selectedValue = sec(d.options.map((o) => o.label.trim()), d.id, i) || `${baslik(d)}: dosyadaki tespit`
         entries.push(e)
       }
     }
@@ -116,10 +120,13 @@ function doldur(): CaseData {
   }
   const veri = (ids: string[], n: number, extra: (id: string) => Partial<NormatifKayit> = () => ({})): NormatifVeri => ({ listeler: ids, kayit: Object.fromEntries(ids.map((id) => [id, kayit(id, n, extra(id))])) })
   const surucuSet = [['srnk-4', 'prkn'], ['srnk-2', 'mtsklt-hareket', 'mtsklt-ekipman'], ['srnk-1', 'srnk-5']]
-  cd.suruculer.forEach((s, i) => { (s as Record<string, unknown>).normatif = veri(surucuSet[i % 3], i, (id) => (id.startsWith('mtsklt') || id === 'prkn' ? { hiz: [30, 60, 95][i % 3] } : {})) })
+  // Hız: motosiklet / park listelerinde araç hızı, sürücü setlerinde kaza yeri hızı (her listede açıkça yazılı)
+  cd.suruculer.forEach((s, i) => { (s as Record<string, unknown>).normatif = veri(surucuSet[i % 3], i, (id) => ({ hiz: id.startsWith('mtsklt') || id === 'prkn' ? [30, 60, 95][i % 3] : 50 })) })
   cd.yayalar.forEach((y, i) => { (y as Record<string, unknown>).normatif = veri(['yynk'], i) })
   cd.yolcular.forEach((y, i) => { (y as Record<string, unknown>).normatif = veri(['ylc'], i) })
-  cd.normatif = veri(NORMATIF.listeler.filter((l) => l.kapsam === 'dosya').map((l) => l.id), 0, () => ({ sorumluKurum: 'Çankaya Belediyesi' }))
+  // Veri girişinde "etkili olabilir" işaretleri (kartlarda / bölüm sayfalarında uyarı)
+  cd.etkili = ['yolCevre.gunDurumu', 'yolCevre.havaDurumu', 'suruculer[0].alkol', 'suruculer[1].psikoFizikselSuphe', 'araclar[0].cinsi', 'yayalar[1].kazaSonucu']
+  cd.normatif = veri(NORMATIF.listeler.filter((l) => l.kapsam === 'dosya').map((l) => l.id), 0, (id) => ({ sorumluKurum: 'Çankaya Belediyesi', ...(NORMATIF.listeler.find((l) => l.id === id)!.bant.tur === 'hiz' ? { hiz: 50 } : {}) }))
   cd.rapor = { bolumler: {}, haricKartlar: [] }
   return cd
 }

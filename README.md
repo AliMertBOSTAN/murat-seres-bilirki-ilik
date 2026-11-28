@@ -100,6 +100,14 @@ Yalnız içerik (kod yok) için: `{ id, factors: FactorDef[], lists: {...} }` bi
 | 4 Ayarlar paneli, sürümleme, Netlify Functions/Blobs, içerik paketi | ✅ (profil matrisi düzenleme yeni paket sürümüyle) |
 | 5 A4 belge modu, PDF/DOCX, Excel içe aktarma, demo modu, Lighthouse, Playwright, Netlify yayını | ✅ kod; canlı URL için Netlify hesabı gerekir |
 
+## Etkili olabilir işareti (Veri Girişi)
+
+Veri Girişi'ndeki her maddenin altında **"Etkili olabilir"** kutusu vardır (taraf / görevlendirme bilgileri hariç). İşaretlenen madde:
+- kendi kartı varsa (ör. 2.1 Gün Durumu) kartın üstünde sarı uyarı: *"Bu maddenin kazada etkili olabileceği, veri girişini yapan kişi tarafından değerlendirilmiştir."*; kart şeridinde ⚠;
+- ilgili bölüm sayfasının (Yol ve Çevre, Sürücü n, Yaya n …; yer-zaman için 1. Kazanın Yeri) üstündeki özet kutusunda listelenir.
+
+İşaret durum sonucunu (ETKEN vb.) değiştirmez. Dosyada `caseData.etkili` (somut alan yolları) olarak saklanır; veri şablonunda "Etkili Maddeler" sayfası. Kod: `src/engine/etkili.ts`, `src/components/EtkiliUyari.tsx`.
+
 ## SERES veri şablonu (Excel ile dosya taşıma)
 
 Bir Dosyanın tamamı (Giriş ve Veri Girişi alanları, araç / sürücü / yaya / yolcu, tüm etken kartları, normatif kurallar) tek bir `.xlsx` ile taşınır (`src/lib/veriSablonu.ts`).

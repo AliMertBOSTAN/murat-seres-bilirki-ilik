@@ -5,6 +5,7 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { CONSTANTS, ISTATISTIK_METINLERI, listItems } from '@/content'
 import { computeIstatistik, type IstatistikRef, type IstatistikResult } from '@/engine/istatistik'
 import { loadIstatistikRef } from '@/data/reference'
+import { BolumEtkiliOzet } from '@/components/EtkiliUyari'
 import { Field, TextInput, ComboInput, Select, PageHeader, Badge, Drawer } from '@/ui/primitives'
 import { formatNumberTR, formatDateTR, weekdayTR, formatTimeTR } from '@/engine/excel-compat'
 
@@ -33,6 +34,7 @@ export function YerIstatistikPage() {
     <div className="mx-auto max-w-7xl">
       <PageHeader sheet="2." title="1. Kazanın Yeri, Zamanı, İstatistik ve Risk" subtitle="Nüfus / taşıt / km kaza oranları (Rn, Rt, Rk), KGM kesim bilgisi ve risk-sıklık zinciri Excel formülleriyle birebir hesaplanır. Referans veriler Ayarlar'dan güncellenebilir." next={{ to: '/analiz/yol-cevre', label: '3. Yol ve Çevre' }}
         actions={<button className="btn-outline" onClick={() => setWhy(true)}>Neden?</button>} />
+      <BolumEtkiliOzet bolumler={['yer-zaman']} entityIndex={null} />
       <div className="grid gap-5 lg:grid-cols-3">
         <section className="kart p-4 lg:col-span-1">
           <h3 className="mb-3 text-base font-semibold text-lacivert">1.1 Kazanın yeri ve zamanı</h3>

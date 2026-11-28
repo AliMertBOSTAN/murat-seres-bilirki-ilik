@@ -16,11 +16,21 @@ describe('SERES veri şablonu', () => {
 
   it('örnek dolu dosya tanınır ve tamamı içeri alınır', () => {
     expect(isVeriSablonu(wb)).toBe(true)
-    expect([c.araclar.length, c.suruculer.length, c.yayalar.length, c.yolcular.length]).toEqual([3, 3, 2, 2])
-    expect(report.entries).toBe(294)
+    expect([c.araclar.length, c.suruculer.length, c.yayalar.length, c.yolcular.length]).toEqual([3, 3, 3, 3])
+    expect(report.entries).toBe(306)
     expect(c.kazaYeri.tarih).toBe('2025-06-14'); expect(c.kazaYeri.saat).toBe('18:35'); expect(c.kazaYeri.azamiHiz).toBe(50)
     expect(c.dosya.il).toBe('Ankara'); expect(c.dosya.mahkemeNo).toBe(2)
     expect(c.suruculer[1].adi).toBeTruthy(); expect(c.araclar[2].cinsi).toBeTruthy()
+  })
+
+  it('örnek dosyada boş hücre yok (uygulanmayan hücreler "—")', () => {
+    for (const name of wb.SheetNames.filter((n) => n !== 'Bilgi' && n !== 'Listeler')) {
+      const aoa = XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets[name], { header: 1, defval: '' })
+      const w = (aoa[0] as unknown[]).length
+      const bos = aoa.slice(1).flatMap((row, r) => Array.from({ length: w }, (_, k) => [r + 2, k, String((row as unknown[])[k] ?? '').trim()] as const)).filter(([, , v]) => v === '')
+      expect(bos, `${name} sayfasında boş hücre`).toEqual([])
+    }
+    expect(wb.SheetNames).toEqual(expect.arrayContaining(['Kartlar ST-02', 'Kartlar v1']))
   })
 
   it('her kart bir sonuç üretir; kural tanımsız yok; ETKEN / İNCELENMELİ / ETKEN DEĞİL karışık', () => {
@@ -49,7 +59,7 @@ describe('SERES veri şablonu', () => {
     const wb2 = XLSX.utils.book_new()
     for (const [name, aoa] of Object.entries(caseToSheets(c, defs.filter((x) => !x.draft)))) XLSX.utils.book_append_sheet(wb2, XLSX.utils.aoa_to_sheet(aoa), name)
     const back = sheetsToCase(XLSX, XLSX.read(XLSX.write(wb2, { type: 'buffer', bookType: 'xlsx' }), { type: 'buffer', cellDates: true }), 'paket', defs).caseData
-    const sade = (x: typeof c) => ({ dosya: x.dosya, kazaYeri: x.kazaYeri, araclar: x.araclar, suruculer: x.suruculer, yayalar: x.yayalar, yolcular: x.yolcular, normatif: x.normatif,
+    const sade = (x: typeof c) => ({ etkili: x.etkili, dosya: x.dosya, kazaYeri: x.kazaYeri, araclar: x.araclar, suruculer: x.suruculer, yayalar: x.yayalar, yolcular: x.yolcular, normatif: x.normatif,
       entries: [...x.factorEntries].sort((a, b) => `${a.factorId}#${a.entityIndex}`.localeCompare(`${b.factorId}#${b.entityIndex}`)) })
     expect(sade(back)).toEqual(sade(c))
   })
@@ -63,9 +73,25 @@ describe('SERES veri şablonu', () => {
     const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(ws, { defval: '' })
     const i = rows.findIndex((r) => r['Alan Kodu'] === 'guzergah.yatayDikey')
     ws[`D${i + 2}`] = { t: 's', v: '' }
+    // Kartlar ST-02 sayfasında üst kartın (2.23.1) kart düzeyi seçimi de boşaltılır
+    const ks = kopya.Sheets['Kartlar ST-02']
+    const krows = XLSX.utils.sheet_to_json<Record<string, unknown>>(ks, { defval: '' })
+    const ki = krows.findIndex((r) => r['Kart Kimliği'] === 'yol-elemanlari.karakteristik-yol-yapisi')
+    const kol = XLSX.utils.encode_col(Object.keys(krows[0]).indexOf('Değer / Sınıf'))
+    ks[`${kol}${ki + 2}`] = { t: 's', v: '' }
     const r = sheetsToCase(XLSX, kopya, 'paket', defs)
     expect(r.report.warnings.join(' ')).toMatch(/ayrıntı kartları raporda görünmez.*Düz Yol/i)
     expect([...evaluateAll(r.caseData, DEFAULT_SETTINGS).keys()].some((k) => /duz-yol|egimli-yol/.test(k))).toBe(false)
+  })
+
+  it('etkili olabilir işaretleri okunur ve ilgili kartta / bölümde görünür', async () => {
+    const { kartIsaretleri, bolumIsaretleri } = await import('@/engine/etkili')
+    expect(c.etkili).toEqual(expect.arrayContaining(['yolCevre.gunDurumu', 'suruculer[0].alkol', 'yayalar[1].kazaSonucu']))
+    const gun = defs.find((d) => d.id === 'yol-elemanlari.gun-durumu')!
+    expect(kartIsaretleri(c, gun, null)).toEqual(['yolCevre.gunDurumu'])
+    const cins = defs.find((d) => d.id === 'arac-st02.arac-cinsi')!
+    expect(kartIsaretleri(c, cins, 0)).toEqual(['araclar[0].cinsi']); expect(kartIsaretleri(c, cins, 1)).toEqual([])
+    expect(bolumIsaretleri(c, ['suruculer'], 0)).toEqual(['suruculer[0].alkol'])
   })
 
   it('boş şablon da tanınır; içe aktarınca boş dosya olur', () => {
@@ -73,5 +99,13 @@ describe('SERES veri şablonu', () => {
     expect(isVeriSablonu(b)).toBe(true)
     const r = sheetsToCase(XLSX, b, 'paket', defs)
     expect(r.report.entries).toBe(0); expect(r.report.normatif).toBe(0)
+  })
+})
+
+describe('etkili işaretleri: varlık silinince kayar', () => {
+  it('silinen varlığın işareti gider, sonrakiler bir azalır', async () => {
+    const { varlikSilindi } = await import('@/engine/etkili')
+    expect(varlikSilindi(['suruculer[0].alkol', 'suruculer[1].alkol', 'suruculer[2].kilo', 'yolCevre.gunDurumu'], 'suruculer', 1))
+      .toEqual(['suruculer[0].alkol', 'suruculer[1].kilo', 'yolCevre.gunDurumu'])
   })
 })

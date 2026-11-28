@@ -9,6 +9,7 @@ import { StatusChip } from '@/ui/StatusChip'
 import { Badge, ComboInput, Drawer, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
 import { CokluSecim } from '@/ui/CokluSecim'
 import { cn } from '@/ui/cn'
+import { KartEtkiliUyari } from './EtkiliUyari'
 import { ProvenancePanel } from './ProvenancePanel'
 import { ModuleSuggestionStrip } from './ModuleSuggestionStrip'
 import { excelText } from '@/engine/excel-compat'
@@ -58,6 +59,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
 
   return (
     <article id={`kart-${def.id}-${entityIndex ?? 0}`} className={cn('kart overflow-hidden', draft && 'border-dashed')}>
+      <KartEtkiliUyari def={def} entityIndex={entityIndex} />
       {/* Üst şerit */}
       <header className="flex flex-wrap items-center gap-3 border-b border-krem-200 bg-white/60 px-4 py-3">
         <div className="min-w-0 flex-1">

@@ -14,6 +14,7 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { StatusChip } from '@/ui/StatusChip'
 import { Badge, ComboInput, Drawer, Select, TextArea } from '@/ui/primitives'
 import { cn } from '@/ui/cn'
+import { KartEtkiliUyari } from './EtkiliUyari'
 import { ProvenancePanel } from './ProvenancePanel'
 import { ModuleSuggestionStrip } from './ModuleSuggestionStrip'
 import { Ekler } from './FactorCard'
@@ -60,6 +61,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
   return (
     <article id={`kart-${def.id}-${entityIndex ?? 0}`} className={cn('kart overflow-hidden', def.draft && 'border-dashed', def.kosul && 'ml-4 border-l-4 border-l-camgobegi sm:ml-8')}>
       {ustKart && <div className="border-b border-krem-200 bg-camgobegi-100/60 px-4 py-1 text-[11px] text-lacivert">↳ <b>{ustKart.displayCode} {ustKart.title.replace(/^\s*[\d.]+\s*/, '')}</b> seçimine bağlı ayrıntı: {def.kosul!.siniflar.join(' / ')}</div>}
+      <KartEtkiliUyari def={def} entityIndex={entityIndex ?? null} />
       <header className="flex flex-wrap items-center gap-3 border-b border-krem-200 bg-white/60 px-4 py-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">

@@ -8,6 +8,8 @@ import { useLocation } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { kosulSecimEslesir } from '@/engine/selectors'
+import { isaretlenebilir } from '@/engine/etkili'
+import { EtkiliIsaret } from '@/components/EtkiliUyari'
 import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
 import { getPath } from '@/engine/path'
 import { weekdayTR, formatDateTR, formatTimeTR } from '@/engine/excel-compat'
@@ -27,6 +29,17 @@ const SECTION_KIND: Record<string, EntityKind | undefined> = { suruculer: 'suruc
 const ENTITY_COL = (f: { entityCols?: string[] | null }, idx: number) => f.entityCols?.[idx] ?? ['D', 'E', 'F'][idx] ?? 'D'
 
 const INPUT_LABELS_V: Record<string, string> = Object.fromEntries((INPUT_FIELDS as unknown as { grs1: { path: string; label: string }[] }).grs1.map((x) => [x.path, x.label]))
+
+/** Alan + "Etkili olabilir" işareti (taraf bilgileri hariç). İşaretli alan sarı çerçeveyle vurgulanır. */
+function AlanKutusu({ f, path, children }: { f: { path: string }; path: string; children: React.ReactNode }) {
+  const on = useCaseStore((s) => (s.caseData.etkili ?? []).includes(path))
+  return (
+    <div id={`alan-${f.path}`} className={on ? '-m-1.5 rounded-lg border border-amber-400 bg-amber-50/60 p-1.5' : undefined}>
+      {children}
+      {isaretlenebilir(f.path) && <EtkiliIsaret path={path} />}
+    </div>
+  )
+}
 
 export function VeriPage() {
   const c = useCaseStore((s) => s.caseData)
@@ -147,13 +160,13 @@ export function VeriPage() {
         {entityKind && c[entityKind.kind].length === 0 ? <p className="text-sm text-gri">Henüz {entityKind.singular.toLocaleLowerCase('tr-TR')} yok. "+ Ekle" ile başlayın.</p> : (
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {rows.filter((f) => f.kind !== 'header' && f.path).map((f) => <div key={f.row} id={`alan-${f.path}`}>{renderField(f, withIdx(f.path))}</div>)}
+              {rows.filter((f) => f.kind !== 'header' && f.path).map((f) => <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
             </div>
             {tab === 'yer-zaman' && (
               <div className="mt-5">
                 <div className="etiket mb-2">Yer bilgisi — Tanım!K52:K54 ek alanları</div>
                 <div className="grid gap-4 sm:grid-cols-3">
-                  {legacyRows.map((f) => <div key={f.path} id={`alan-${f.path}`}>{renderField({ ...f, label: YER_ZAMAN_EK[`K${52 + ['kazaYeri.yerlesim', 'kazaYeri.azamiHiz', 'kazaYeri.azamiHizOnerisi'].indexOf(f.path)}`] || f.label }, f.path, true)}</div>)}
+                  {legacyRows.map((f) => <AlanKutusu key={f.path} f={f} path={f.path}>{renderField({ ...f, label: YER_ZAMAN_EK[`K${52 + ['kazaYeri.yerlesim', 'kazaYeri.azamiHiz', 'kazaYeri.azamiHizOnerisi'].indexOf(f.path)}`] || f.label }, f.path, true)}</AlanKutusu>)}
                 </div>
               </div>
             )}
@@ -162,7 +175,7 @@ export function VeriPage() {
                 <div className="mt-5 rounded-lg border border-dashed border-krem-200 p-3">
                   <div className="mb-2 flex items-center gap-2 text-xs text-gri"><Badge tone="gri">v1 alanları</Badge> Yeni Excel'in Grş 1 sayfasında bulunmayan {legacyRows.length} alan; v1 kartları ve modüller bu değerleri okur.</div>
                   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {legacyRows.map((f) => <div key={f.path} id={`alan-${f.path}`}>{renderField(f, withIdx(f.path), true)}</div>)}
+                    {legacyRows.map((f) => <AlanKutusu key={f.path} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path), true)}</AlanKutusu>)}
                   </div>
                 </div>
               ) : <p className="mt-4 text-[11px] text-gri">{legacyRows.length} v1 alanı gizli (sağ üstteki "v1 alanları" anahtarı).</p>

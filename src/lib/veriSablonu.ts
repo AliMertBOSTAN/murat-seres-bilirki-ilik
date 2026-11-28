@@ -18,6 +18,7 @@
 import { CONTENT_VERSION, INPUT_FIELDS, listItems } from '@/content'
 import { getPath, setPath } from '@/engine/path'
 import { kosulSecimEslesir } from '@/engine/selectors'
+import { ETKILI_NOTU, isaretlenebilir, kodluEtiket, sablonYolu } from '@/engine/etkili'
 import { newCase, normalizeCase, type CaseData, type EntityKind } from '@/model/case'
 import type { FactorDef, FactorEntry } from '@/engine/types'
 import { effectiveListeler, normalizeVeri, type NormatifKapsam, type NormatifVeri, type NormatifListe } from '@/engine/normatif'
@@ -74,30 +75,38 @@ function kosulMetni(d: FactorDef, defs: FactorDef[]): string {
   return `${ust ? `${ust.displayCode} ${ust.title.replace(/^\s*[\d.]+\s*/, '')}` : d.kosul.ebeveyn}: ${[...d.kosul.siniflar, ...(d.kosul.hepsi ?? [])].join(' / ')} seçilince`
 }
 
-/** Kartlar sayfasının satırları: etkin kartlar × varlıklar (boş satırlar da yer alır, doldurulsun diye). */
-export function kartSatirlari(c: CaseData, defs: FactorDef[]): (string | number)[][] {
-  const rows: (string | number)[][] = []
+export const UYGULANMAZ = '—'
+/** "Liste" sütununda: alan seçenek listesine bağlı değil (serbest metin). */
+const SERBEST = 'serbest metin'
+
+/** Kart sayfalarının satırları: etkin kartlar × varlıklar (boş satırlar da yer alır, doldurulsun diye).
+ *  ST-02 ve v1 kartları ayrı sayfalardadır; her sayfada yalnız o şablona ait sütunlar bulunur. */
+export function kartSatirlari(c: CaseData, defs: FactorDef[]): { st02: (string | number)[][]; v1: (string | number)[][] } {
+  const out = { st02: [] as (string | number)[][], v1: [] as (string | number)[][] }
   for (const d of defs) {
     const kind = d.perEntity ? VARLIK_SAYFALARI.find((v) => v.factorKind === d.perEntity)!.kind : null
     const n = kind ? Math.max(1, c[kind]?.length ?? 0) : 1
     for (let i = 0; i < n; i++) {
       const e = c.factorEntries.find((x) => x.factorId === d.id && (x.entityIndex ?? 0) === (kind ? i : 0))
-      const st = e?.st02
-      const st02 = d.template === 'st02'
-      rows.push([d.id, d.group, d.displayCode ?? '', d.title, kind ? i + 1 : '', st02 ? 'ST-02' : 'v1',
-        st02 ? str(st?.sinif ?? '') : str(e?.selectedValue ?? ''), st02 ? str(st?.derece ?? '') : '',
-        st02 ? str(st?.incelemeDurumu ?? '') : str(e?.incelemeDurumu ?? ''),
-        st02 ? (st?.somutTespitler ?? (st?.somutTespit ? [st.somutTespit] : [])).join(AYIRAC) : '',
-        st02 ? (st?.tedbirler ?? (st?.tedbir ? [st.tedbir] : [])).join(AYIRAC) : '',
-        st02 ? (st?.delilKodlari ?? []).join(AYIRAC) : '',
-        str(e?.muteala ?? ''), str(e?.sorumlu ?? ''), str(e?.hakimSavciTespit ?? ''),
-        st02 ? '' : (e?.tespit?.yontemler ?? []).join(AYIRAC), st02 ? '' : str(e?.tespit?.delilKodu ?? ''), st02 ? '' : str(e?.tespit?.dogrulama ?? ''),
-        kosulMetni(d, defs)])
+      const vs = d.valueSource as { kind: string; path?: string }
+      const girdi = vs.kind === 'input' && vs.path ? str(getPath(c, vs.path.replace('[]', `[${i}]`))) : ''
+      const ortak = [d.id, d.group, str(d.displayCode) || 'numarasız', d.title, kind ? i + 1 : UYGULANMAZ]
+      if (d.template === 'st02') {
+        const st = e?.st02
+        out.st02.push([...ortak, kosulMetni(d, defs) || 'Her zaman', str(st?.sinif ?? '') || girdi, str(st?.derece ?? ''), str(st?.incelemeDurumu ?? ''),
+          (st?.somutTespitler ?? (st?.somutTespit ? [st.somutTespit] : [])).join(AYIRAC), (st?.tedbirler ?? (st?.tedbir ? [st.tedbir] : [])).join(AYIRAC),
+          (st?.delilKodlari ?? []).join(AYIRAC), str(e?.muteala ?? ''), str(e?.sorumlu ?? ''), str(e?.hakimSavciTespit ?? '')])
+      } else {
+        out.v1.push([...ortak, str(e?.selectedValue ?? '') || girdi, str(e?.incelemeDurumu ?? ''), str(e?.muteala ?? ''), str(e?.sorumlu ?? ''), str(e?.hakimSavciTespit ?? ''),
+          (e?.tespit?.yontemler ?? []).join(AYIRAC), str(e?.tespit?.delilKodu ?? ''), str(e?.tespit?.dogrulama ?? '')])
+      }
     }
   }
-  return rows
+  return out
 }
-export const KART_BASLIK = ['Kart Kimliği', 'Bölüm', 'No', 'Başlık', 'Varlık No', 'Şablon', 'Değer / Sınıf', 'Nedensellik Derecesi', 'İnceleme Durumu', 'Somut Tespitler', 'Tedbirler', 'Delil Kodları', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', 'Tespit Yöntemleri', 'Tespit Delil Kodu', 'Tespit Doğrulama', 'Açılma Koşulu']
+const KART_ORTAK = ['Kart Kimliği', 'Bölüm', 'No', 'Başlık', 'Varlık No']
+export const KART_ST02_BASLIK = [...KART_ORTAK, 'Açılma Koşulu', 'Değer / Sınıf', 'Nedensellik Derecesi', 'İnceleme Durumu', 'Somut Tespitler', 'Tedbirler', 'Delil Kodları', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti']
+export const KART_V1_BASLIK = [...KART_ORTAK, 'Değer / Sınıf', 'İnceleme Durumu', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', 'Tespit Yöntemleri', 'Tespit Delil Kodu', 'Tespit Doğrulama']
 
 /** Çalışma kitabının sayfaları (dizi dizisi). Dışa aktarma ve örnek dosya üretimi bunu kullanır. */
 export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?: Record<string, unknown>): Record<string, (string | number)[][]> {
@@ -108,16 +117,22 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
     ['Kullanım'], ['Bu dosya SERESLER Bilirkişilik sistemine "Excel\'den içe aktar" ile yüklenir; mevcut Dosya yerine yeni bir Dosya oluşturur.'],
     ['Değerler "Değer" ve varlık numarası (1, 2, 3 …) sütunlarına yazılır. Listeli alanlarda geçerli seçenekler "Listeler" sayfasındadır.'],
     ['Birden çok değer (somut tespitler, tedbirler, delil kodları, tespit yöntemleri) " ; " ile ayrılır.'],
-    ['Kartlar: ST-02 kartlarında "Değer / Sınıf" boşsa sınıf Veri Girişi alanından gelir; "Nedensellik Derecesi" durumu belirler.'],
+    ['Kartlar iki sayfadadır: "Kartlar ST-02" (yeni şablon) ve "Kartlar v1" (eski şablon); her sayfada yalnız o şablona ait sütunlar vardır.'],
+    ['ST-02: "Değer / Sınıf" Veri Girişi alanındaki sınıfla başlar, burada değiştirilirse kartta geçerli olur; "Nedensellik Derecesi" durumu belirler.'],
+    ['v1: Veri Girişi alanına bağlı kartlarda "Değer / Sınıf" bilgi amaçlıdır (değer Veri Girişi\'nden okunur); kart üstü seçimli kartlarda geçerlidir.'],
+    ['Etkili Maddeler: veri girişini yapan kişinin kazada etkili olabileceğini düşündüğü maddeler (Alan Kodu = Dosya / varlık sayfalarındaki kod; varlık alanlarında Varlık No). İlgili kartta uyarı gösterilir.'],
+    ['"—" o satırda uygulanmayan hücredir (ör. dosya düzeyindeki kartta Varlık No, Evet/Hayır listelerinde Seviye); içe aktarmada boş sayılır.'],
     ['Seçime bağlı kartlar ("Açılma Koşulu" dolu olanlar, ör. 2.23.3 Düz Yol) yalnız üst kartta ilgili seçim yapılınca rapora girer (2.23.1 Karakteristik yol yapısı: Düz yol / Eğimli yol / Viraj …).'],
     ['Normatif: bir sürücüye birden çok liste verilebilir; Cevap = Evet / Hayır / Belirsiz / Aranmadı; ölçekli listelerde Seviye 1 (Çok iyi) … 5 (Çok kötü).']]
-  sheets['Dosya'] = [['Alan Kodu', 'Bölüm', 'Alan', 'Değer', 'Liste'], ...dosyaAlanlari().map((f) => { reg(f.listKey, f.options); return [f.path, f.bolum, f.label, str(getPath(c, f.path)), f.listKey ?? ''] })]
+  sheets['Dosya'] = [['Alan Kodu', 'Bölüm', 'Alan', 'Değer', 'Liste'], ...dosyaAlanlari().map((f) => { reg(f.listKey, f.options); return [f.path, f.bolum, f.label, str(getPath(c, f.path)), f.listKey ?? SERBEST] })]
   for (const v of VARLIK_SAYFALARI) {
     const n = Math.max(3, c[v.kind]?.length ?? 0)
     sheets[v.sayfa] = [['Alan Kodu', 'Alan', 'Liste', ...Array.from({ length: n }, (_, i) => i + 1)],
-      ...varlikAlanlari(v.kind).map((f) => { reg(f.listKey, f.options); return [f.path, f.label, f.listKey ?? '', ...Array.from({ length: n }, (_, i) => str(getPath(c, f.path.replace('[]', `[${i}]`))))] })]
+      ...varlikAlanlari(v.kind).map((f) => { reg(f.listKey, f.options); return [f.path, f.label, f.listKey ?? SERBEST, ...Array.from({ length: n }, (_, i) => str(getPath(c, f.path.replace('[]', `[${i}]`))))] })]
   }
-  sheets['Kartlar'] = [KART_BASLIK, ...kartSatirlari(c, defs)]
+  const kartlar = kartSatirlari(c, defs)
+  sheets['Kartlar ST-02'] = [KART_ST02_BASLIK, ...kartlar.st02]
+  sheets['Kartlar v1'] = [KART_V1_BASLIK, ...kartlar.v1]
   const nRows: (string | number)[][] = [['Kapsam', 'Varlık No', 'Liste Kimliği', 'Liste', 'Madde Anahtarı', 'Madde', 'Cevap', 'Seviye']]
   const aRows: (string | number)[][] = [['Kapsam', 'Varlık No', 'Liste Kimliği', 'Liste', 'Kusur Değeri', 'Hız', 'Sorumlu Kurum', 'Mütalaa']]
   const lists = effectiveListeler(normatifOverrides as never)
@@ -127,12 +142,18 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
     for (const id of v.listeler ?? Object.keys(v.kayit ?? {})) {
       const l = lists.find((x) => x.id === id); const k = v.kayit?.[id] ?? {}
       if (!l) continue
-      aRows.push([KAPSAM_ADI[kapsam], no, l.id, l.ad, k.kd ?? '', k.hiz ?? '', k.sorumluKurum ?? '', k.mutalaa ?? ''])
-      for (const m of l.maddeler) if (!m.baslik) nRows.push([KAPSAM_ADI[kapsam], no, l.id, l.ad, m.key, m.metin, (k.cevaplar ?? {})[m.key] ?? '', (k.seviyeler ?? {})[m.key] ?? ''])
+      const noH = no === '' ? UYGULANMAZ : no
+      aRows.push([KAPSAM_ADI[kapsam], noH, l.id, l.ad, l.kd ? (k.kd ?? '') : UYGULANMAZ, l.bant.tur === 'hiz' ? (k.hiz ?? '') : UYGULANMAZ, l.sorumluKurum ? (k.sorumluKurum ?? '') : UYGULANMAZ, k.mutalaa ?? ''])
+      for (const m of l.maddeler) if (!m.baslik) nRows.push([KAPSAM_ADI[kapsam], noH, l.id, l.ad, m.key, m.metin, (k.cevaplar ?? {})[m.key] ?? '', l.tur === 'olcekli' ? ((k.seviyeler ?? {})[m.key] ?? '') : UYGULANMAZ])
     }
   }
   sheets['Normatif'] = nRows
   sheets['Normatif Ayar'] = aRows
+  // Veri girişinde "etkili olabilir" işaretlenen maddeler
+  sheets['Etkili Maddeler'] = [['Alan Kodu', 'Varlık No', 'Madde', 'Açıklama'], ...(c.etkili ?? []).map((p) => {
+    const m = /\[(\d+)\]/.exec(p)
+    return [sablonYolu(p), m ? Number(m[1]) + 1 : UYGULANMAZ, kodluEtiket(p), ETKILI_NOTU]
+  })]
   // Listeler: sütun başına bir liste
   const keys = [...listeler.keys()]
   const max = Math.max(0, ...keys.map((k) => listeler.get(k)!.length))
@@ -148,7 +169,10 @@ type WS = Record<string, Cell> & { '!ref'?: string }
 /** Sayfayı başlık satırına göre nesne dizisine çevirir (xlsx.utils.sheet_to_json eşdeğeri, bağımlılıksız). */
 function rowsOf(XLSX: typeof import('xlsx'), ws: WS | undefined): Record<string, unknown>[] {
   if (!ws) return []
-  return XLSX.utils.sheet_to_json<Record<string, unknown>>(ws as never, { defval: '', raw: true })
+  const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(ws as never, { defval: '', raw: true })
+  // "—" (uygulanmaz) boş hücre sayılır
+  for (const r of rows) for (const k of Object.keys(r)) if (typeof r[k] === 'string' && (r[k] as string).trim() === UYGULANMAZ) r[k] = ''
+  return rows
 }
 
 export function isVeriSablonu(wb: { Sheets: Record<string, unknown> }): boolean {
@@ -198,12 +222,17 @@ export function sheetsToCase(XLSX: typeof import('xlsx'), wb: { Sheets: Record<s
   const byId = new Map(defs.map((d) => [d.id, d]))
   const entries: FactorEntry[] = []
   const unknown = new Set<string>()
-  for (const r of rowsOf(XLSX, wb.Sheets['Kartlar'] as WS)) {
+  const kartRows = ['Kartlar ST-02', 'Kartlar v1', 'Kartlar'].flatMap((n) => rowsOf(XLSX, wb.Sheets[n] as WS))
+  for (const r of kartRows) {
     const id = str(r['Kart Kimliği']).trim(); if (!id) continue
     const d = byId.get(id); if (!d) { unknown.add(id); continue }
     const no = Number(r['Varlık No']) || 0
     const idx = d.perEntity ? Math.max(0, no - 1) : null
-    const deger = str(r['Değer / Sınıf']).trim()
+    const degerHam = str(r['Değer / Sınıf']).trim()
+    // Veri Girişi alanına bağlı kartta değer alandan gelir: alanla aynıysa karta ayrıca yazılmaz (alan sonradan değişirse kart takılı kalmasın)
+    const vs = d.valueSource as { kind: string; path?: string }
+    const girdi = vs.kind === 'input' && vs.path ? str(getPath(c, vs.path.replace('[]', `[${idx ?? 0}]`))).trim() : ''
+    const deger = vs.kind === 'input' && (d.template !== 'st02' || degerHam === girdi) ? '' : degerHam
     const ortak = { muteala: str(r['Mütalaa']), sorumlu: str(r['Sorumlu']) || null, hakimSavciTespit: str(r['Hâkim / Savcı Tespiti']) || null }
     let e: FactorEntry
     if (d.template === 'st02') {
@@ -273,6 +302,16 @@ export function sheetsToCase(XLSX: typeof import('xlsx'), wb: { Sheets: Record<s
     while (arr.length <= i) arr.push({})
     ;(arr[i] as Record<string, unknown>).normatif = v
   }
+  // Etkili olabilir işaretleri
+  const etkili: string[] = []
+  for (const r of rowsOf(XLSX, wb.Sheets['Etkili Maddeler'] as WS)) {
+    const kod = str(r['Alan Kodu']).trim()
+    if (!kod) continue
+    if (!isaretlenebilir(kod)) { warnings.push(`Etkili Maddeler: tanınmayan alan kodu ${kod}`); continue }
+    const yol = kod.includes('[]') ? kod.replace('[]', `[${Math.max(0, (Number(r['Varlık No']) || 1) - 1)}]`) : kod
+    if (!etkili.includes(yol)) etkili.push(yol)
+  }
+  if (etkili.length) c.etkili = etkili
   if (!c.title || c.title === 'Yeni dosya') c.title = 'Excel veri şablonu'
   return { caseData: normalizeCase(c), report: { warnings, fields, entries: entries.length, normatif } }
 }

@@ -8,6 +8,8 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { FactorCard } from '@/components/FactorCard'
 import { NormatifPanel } from '@/components/NormatifPanel'
 import { PageHeader, Badge, Toggle, Empty } from '@/ui/primitives'
+import { BolumEtkiliOzet } from '@/components/EtkiliUyari'
+import { grupBolumleri, kartIsaretleri } from '@/engine/etkili'
 import { ENTITY_KIND_BY_FACTOR, ENTITY_KINDS, type EntityKind } from '@/model/case'
 
 /** "2.3. HAVA DURUMU" → "Hava Durumu" */
@@ -98,10 +100,11 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
           <button key={k.def.id} type="button" aria-pressed={selected === k.def.id} onClick={() => select(selected === k.def.id ? null : k.def.id)}
             title={`${k.def.title} — ${k.result.durum || 'durum seçilmedi'}`}
             className={`inline-flex items-center gap-1.5 rounded-full border py-0.5 pl-2 pr-2.5 text-[11px] font-medium transition-colors ${chipTone(k)} ${selected === k.def.id ? 'ring-2 ring-lacivert ring-offset-1' : ''}`}>
-            <span className="font-mono text-[10px] opacity-80">{k.def.displayCode?.replace(/\.$/, '') || '•'}</span><span className="max-w-[12rem] truncate">{kisaBaslik(k.def.title)}</span>
+            {kartIsaretleri(c, k.def, k.entityIndex).length > 0 && <span title="Veri girişinde etkili olabilir işaretli" className="text-amber-600">⚠</span>}<span className="font-mono text-[10px] opacity-80">{k.def.displayCode?.replace(/\.$/, '') || '•'}</span><span className="max-w-[12rem] truncate">{kisaBaslik(k.def.title)}</span>
           </button>
         ))}
       </div>
+      <BolumEtkiliOzet bolumler={grupBolumleri(group, kind)} entityIndex={idx} />
       {selected && (
         <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-gri">
           <button className="btn-outline !py-1 text-xs" disabled={selIdx <= 0} onClick={() => select(cards[selIdx - 1]?.def.id ?? null)}>← Önceki</button>
