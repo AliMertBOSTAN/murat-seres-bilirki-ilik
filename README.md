@@ -99,3 +99,11 @@ Yalnız içerik (kod yok) için: `{ id, factors: FactorDef[], lists: {...} }` bi
 | 3 Modül sistemi, Güneş (düzeltilmiş NOAA, araç başına θ, kart önerisi), Kaçınma | ✅ |
 | 4 Ayarlar paneli, sürümleme, Netlify Functions/Blobs, içerik paketi | ✅ (profil matrisi düzenleme yeni paket sürümüyle) |
 | 5 A4 belge modu, PDF/DOCX, Excel içe aktarma, demo modu, Lighthouse, Playwright, Netlify yayını | ✅ kod; canlı URL için Netlify hesabı gerekir |
+
+## SERES veri şablonu (Excel ile dosya taşıma)
+
+Bir Dosyanın tamamı (Giriş ve Veri Girişi alanları, araç / sürücü / yaya / yolcu, tüm etken kartları, normatif kurallar) tek bir `.xlsx` ile taşınır (`src/lib/veriSablonu.ts`).
+
+- **Giriş · Kapak › Excel'e aktar**: açık dosyayı şablon olarak indirir. **Excel'den içe aktar**: şablonu (Bilgi!A1 = "SERES VERİ ŞABLONU") ya da EĞİTİM 001 düzenini otomatik tanır.
+- Örnekler: `ornek-dosyalar/SERES_ornek_dolu.xlsx` (tüm alanlar, 293 kart girişi, tüm normatif listeler dolu) ve `ornek-dosyalar/SERES_veri_sablonu_bos.xlsx`. Yeniden üretmek için `npm run sablon` (içerik değişince çalıştırın).
+- Sayfalar: Bilgi, Dosya, Araçlar, Sürücüler, Yayalar, Yolcular, Kartlar, Normatif, Normatif Ayar, Listeler. Sütunlar başlık adına göre okunur; çoklu değerler ` ; ` ile ayrılır.

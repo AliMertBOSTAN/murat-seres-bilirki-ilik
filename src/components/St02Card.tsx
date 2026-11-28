@@ -6,7 +6,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { FactorDef, FactorEntry, FactorResult, St02Entry } from '@/engine/types'
-import { listItems, loadLibraryRows } from '@/content'
+import { listItems, loadLibraryRows, ALL_FACTORS, FACTOR_BY_ID } from '@/content'
 import { somutListesi, tedbirListesi, delilListesi } from '@/engine/st02'
 import { CokluSecim } from '@/ui/CokluSecim'
 import { useCaseStore } from '@/store/caseStore'
@@ -47,9 +47,19 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
   const src = (col: string, off: number) => (settings.showExcelRefs && def.sourceRef.sheet && t ? `${def.sourceRef.sheet}!${col}${t + off}` : undefined)
   const bosDerece = !r.derece
   const secilenSinif = e.sinif ?? (entry?.selectedValue as string | undefined) ?? result.value
+  // Kademeli seçim (ör. Eğimli yol: önce eğim yönü, sonra sınıf)
+  const gruplar = useMemo(() => (st.kademeli ? [...new Set(st.siniflar.map((s) => s.grup).filter(Boolean))] : []), [st])
+  const seciliSinifObj = st.siniflar.find((s) => s.ad === secilenSinif || s.kod === secilenSinif)
+  const [grupSecim, setGrupSecim] = useState<string>('')
+  const aktifGrup = grupSecim || seciliSinifObj?.grup || ''
+  const kademeliOps = useMemo(() => st.siniflar.filter((s) => s.grup === aktifGrup).map((s) => ({ value: s.ad || s.kod, label: `${s.kod ? s.kod + ' — ' : ''}${s.ad}` })), [st, aktifGrup])
+  // Seçime bağlı ayrıntı kartları (bu kart üst seçimse) ve bu kartın üstü (bu kart ayrıntı kartıysa)
+  const altKartlar = useMemo(() => ALL_FACTORS.filter((f) => f.kosul?.ebeveyn === def.id), [def.id])
+  const ustKart = def.kosul ? FACTOR_BY_ID.get(def.kosul.ebeveyn) : undefined
 
   return (
-    <article id={`kart-${def.id}-${entityIndex ?? 0}`} className={cn('kart overflow-hidden', def.draft && 'border-dashed')}>
+    <article id={`kart-${def.id}-${entityIndex ?? 0}`} className={cn('kart overflow-hidden', def.draft && 'border-dashed', def.kosul && 'ml-4 border-l-4 border-l-camgobegi sm:ml-8')}>
+      {ustKart && <div className="border-b border-krem-200 bg-camgobegi-100/60 px-4 py-1 text-[11px] text-lacivert">↳ <b>{ustKart.displayCode} {ustKart.title.replace(/^\s*[\d.]+\s*/, '')}</b> seçimine bağlı ayrıntı: {def.kosul!.siniflar.join(' / ')}</div>}
       <header className="flex flex-wrap items-center gap-3 border-b border-krem-200 bg-white/60 px-4 py-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -95,7 +105,13 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
               <span className="etiket">5. Durum sınıflandırması</span>
               {inputPath && <Link to={`/dosya/veri#${inputPath}`} className="text-[11px] text-camgobegi hover:underline" title={`${INPUT_LABELS[vs.path ?? ''] ?? vs.path} alanına git`}>{settings.showExcelRefs ? `Grş 1 ${vs.cell?.replace("'Grş 1'!", '')}` : 'Veri Girişi'}: {String(result.value ?? '') || '—'}</Link>}
             </div>
-            <Select options={sinifOptions} value={String(secilenSinif ?? '')} onChange={(v) => patchSt({ sinif: v })} placeholder="— sınıf seçin (Grş 1 değeri varsayılan) —" />
+            {st.kademeli && gruplar.length > 1 ? (
+              <div className="grid gap-2 sm:grid-cols-2">
+                <div><span className="mb-0.5 block text-[11px] text-gri">1. {st.kademeli}</span><Select options={gruplar} value={aktifGrup} onChange={(v) => { setGrupSecim(v); if (seciliSinifObj?.grup !== v) patchSt({ sinif: '' }) }} placeholder={`— ${st.kademeli.toLocaleLowerCase('tr-TR')} seçin —`} /></div>
+                <div><span className="mb-0.5 block text-[11px] text-gri">2. Durum</span><Select options={kademeliOps} value={seciliSinifObj?.grup === aktifGrup ? String(secilenSinif ?? '') : ''} onChange={(v) => patchSt({ sinif: v })} placeholder={aktifGrup ? '— seçin —' : `önce ${st.kademeli.toLocaleLowerCase('tr-TR')}`} disabled={!aktifGrup} /></div>
+              </div>
+            ) : <Select options={sinifOptions} value={String(secilenSinif ?? '')} onChange={(v) => patchSt({ sinif: v })} placeholder="— sınıf seçin (Grş 1 değeri varsayılan) —" />}
+            {altKartlar.length > 0 && <p className="mt-1 text-[11px] text-gri">Seçime göre açılan ayrıntı: {altKartlar.map((a) => `${a.kosul!.siniflar.join('/')} → ${a.displayCode} ${a.title.replace(/^\s*[\d.]+\s*/, '')}`).join(' · ')}. "Birleşik karakteristik yapı" hepsini açar.</p>}
             <div className="mt-2 flex items-start justify-between gap-2 text-sm">
               <p className="leading-relaxed">{r.sinifAciklama || <span className="text-gri">Seçilen sınıfın açıklaması burada görünür (Excel F{t ? t + 13 : '…'} VLOOKUP).</span>}</p>
               {r.sinifKod && <span className="shrink-0 rounded bg-krem px-2 py-0.5 font-mono text-[11px] text-lacivert" title="Sınıf kodu">{r.sinifKod}</span>}

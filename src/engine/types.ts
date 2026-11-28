@@ -76,6 +76,8 @@ export interface St02Content {
   sonuc: string; sorumlular: string; tespitYontemi: string; ekDosyaMetinleri: Record<string, string>; headers: Record<string, string>; tamlik: Record<string, boolean>
   /** ST.02 kitabındaki kontrol tabloları (ör. "Sağ–Sol Karşılaştırma", "Kaza Öncesi–Olay–Kaza Sonrası Ayrımı"); bilirkişiye rehber, '........' doldurulacak alan. */
   ekTablolar?: { bolum: string; baslik: string; sutunlar: string[]; satirlar: string[][] }[]
+  /** Kademeli sınıf seçimi: önce grup (bu etiketle, ör. "Eğim yönü"), sonra o gruptaki sınıf. */
+  kademeli?: string
   /** Bölümlere ait açıklama paragrafları (ör. "Kritik soru", nedensellik zincirleri). */
   ekMetinler?: { bolum: string; metin: string }[]
 }
@@ -107,6 +109,8 @@ export interface FactorDef {
   tamamlayicilar?: Tamamlayici[]
   /** Eski şablon kartı: birleşik bölümdeki ST-02 karşılığı. */
   birlesikHedef?: string
+  /** Seçime bağlı ayrıntı kartı: üst kartta bu sınıflardan biri (ya da `hepsi`) seçilince açılır (ör. 2.23.1 → Düz yol → 2.23.3). */
+  kosul?: { ebeveyn: string; siniflar: string[]; hepsi?: string[] }
   displayCode: string
   title: string
   subTitle: string

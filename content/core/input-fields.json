@@ -1371,8 +1371,7 @@
     "Çukur düşey kurbu",
     "Görüşü etkileyen dikey geometri",
     "Diğer",
-    "Belirlenemedi",
-    "Eğim sınıfı yanında ölçülen gerçek eğim oranı (%) ayrıca kaydedilmelidir."
+    "Belirlenemedi"
    ],
    "st02FactorId": "yol-elemanlari.egimli-yol",
    "entityCols": null

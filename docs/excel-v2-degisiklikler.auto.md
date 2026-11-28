@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|---|
 | C90 | 2.1 | 2.1 GÜN DURUMU | yol-elemanlari | ✓ | 8 | `yolCevre.gunDurumu` | 6/7/9/8/8/6/6 |
 | C130 | 2.2 | 2.2 SAAT/DAKİKA | yol-elemanlari | — derece,sinif | 38 | `kazaYeri.saat` | 1/1/1/1/1/1/7 |
-| C170 | 2.3 | 2.3 HAVA DURUMU | yol-elemanlari | ✓ | 68 | `yolCevre.havaDurumu` | 7/15/9/9/9/6/6 |
+| C170 | 2.3 | 2.3 HAVA DURUMU | yol-elemanlari | ✓ | 68 | `yolCevre.havaDurumu` | 6/15/9/9/9/6/6 |
 | C210 | 3.1 | 3.1 YOLUN SINIFI | yol-elemanlari | ✓ | 98 | `yolCevre.yolSinifi` | 6/16/9/9/10/6/28 |
 | C250 | 3.2 | 3.2 YOLUN AKIŞ YÖNÜ | yol-elemanlari | ✓ | 128 | `yolCevre.akisYonu` | 6/9/10/9/10/6/37 |
 | C290 | 3.3 | 3.3 YOLUN TİPİ | yol-elemanlari | ✓ | 158 | `yolCevre.yolTipi` | 6/16/13/12/6/8/8 |
@@ -27,7 +27,7 @@
 | C810 | 3.16 | 3.16 IŞIKLI VE SESLİ UYARILAR | yol-elemanlari | ✓ | — | `yolCevre.isikliSesliUyari` | 6/19/18/14/10/6/0 |
 | C850 | 3.17 | 3.17 KÖR NOKTA VE GÖRÜŞ ENGELLERİ | yol-elemanlari | ✓ | — | `yolCevre.korNokta` | 6/18/17/13/10/6/0 |
 | C890 | 3.18 | 3.18 YOLDA ÇALIŞMA | yol-elemanlari | ✓ | — | `yolCevre.yoldaCalisma` | 6/18/18/13/10/6/0 |
-| C930 | 3.19 | 3.19 YOLDA ÇALIŞMA İŞARETLEME | yol-elemanlari | ✓ | — | `yolCevre.yoldaCalismaIsaretleme` | 7/22/20/16/10/6/0 |
+| C930 | 3.19 | 3.19 YOLDA ÇALIŞMA İŞARETLEME | yol-elemanlari | ✓ | — | `yolCevre.yoldaCalismaIsaretleme` | 6/22/20/16/10/6/0 |
 | C970 | 3.20 | 3.20 GEÇİTLER | yol-elemanlari | ✓ | — | `yolCevre.gecitOzellikleri` | 6/16/20/15/10/6/0 |
 | C1010 | 3.21 | 3.21 YOLDA AYDINLATMA DURUMU | yol-elemanlari | ✓ | — | `yolCevre.aydinlatma` | 6/17/17/14/10/7/0 |
 | C1050 | 3.22 | 3.22 ÇEVRE VE DİĞER ÖZELLİKLER | yol-elemanlari | ✓ | — | `yolCevre.cevreDiger` | 6/22/18/12/10/6/0 |
@@ -46,13 +46,13 @@
 | C1570 | 3.35 | 3.35 KAVŞAK YAPISI VE KAVŞAK KONTROLÜ | yol-elemanlari | ✓ | — | `yolCevre.kavsak` | 6/19/22/14/10/6/0 |
 | C1610 | 3.36 | 3.36 GÖRÜŞ MESAFESİ VE GÖRÜLEBİLİRLİK ALANI | yol-elemanlari | ✓ | — | `yolCevre.gorusMesafesi` | 6/21/18/12/10/6/0 |
 | C1650 | 3.37 | 3.37 DRENAJ VE SU TAHLİYESİ | yol-elemanlari | ✓ | — | `yolCevre.drenaj` | 6/20/18/14/10/6/0 |
-| C1690 | 3.38 | 3.38 YOL KENARI GÜVENLİK ALANI | yol-elemanlari | ✓ | — | `yolCevre.yolKenariGuvenlik` | 7/21/22/15/10/3/0 |
-| C1730 | 3.39 | 3.39 GEÇİCİ / SONRADAN DEĞİŞEN OLAY YERİ DURUMU | yol-elemanlari | ✓ | — | `yolCevre.geciciDurum` | 7/18/20/13/10/6/0 |
+| C1690 | 3.38 | 3.38 YOL KENARI GÜVENLİK ALANI | yol-elemanlari | ✓ | — | `yolCevre.yolKenariGuvenlik` | 6/21/22/15/10/3/0 |
+| C1730 | 3.39 | 3.39 GEÇİCİ / SONRADAN DEĞİŞEN OLAY YERİ DURUMU | yol-elemanlari | ✓ | — | `yolCevre.geciciDurum` | 6/18/20/13/10/6/0 |
 | C1770 | 3.40 | 3.40 OLAY YERİ ÖLÇÜ VE REFERANS SİSTEMİ | yol-elemanlari | ✓ | — | `yolCevre.olcuReferans` | 6/23/20/12/10/6/0 |
 | C1810 | 3.41 | 3.41 KAZA MAHALLİ VERİ YETERLİLİĞİ VE REKONSTRÜKSİYON SINIRI | yol-elemanlari | ✓ | — | `yolCevre.veriYeterliligi` | 6/17/17/14/10/6/0 |
 | C1850 | 5.1 | 5.1 ARAÇ CİNSİ | arac-st02 | ✓ | — | `araclar[].cinsi` | 6/28/19/11/10/7/0 |
 | C1890 | 5.2 | 5.2 MOTOR GÜCÜ | arac-st02 | ✓ | — | `araclar[].motorGucu` | 6/22/18/14/10/6/0 |
-| C1930 | 5.3 | 5.3 ARACIN MARKA – RENK – TİP BİLGİLERİ | arac-st02 | ✓ | — | `araclar[].markaRenkTip` | 7/24/20/14/12/11/0 |
+| C1930 | 5.3 | 5.3 ARACIN MARKA – RENK – TİP BİLGİLERİ | arac-st02 | ✓ | — | `araclar[].markaRenkTip` | 6/24/20/14/12/11/0 |
 | C1970 | 5.4 | 5.4 ARACIN KULLANIM AMACI | arac-st02 | ✓ | — | `araclar[].kullanimAmaci` | 6/33/21/14/12/8/0 |
 | C2010 | 5.5 | 5.5 ARACIN FENNİ MUAYENESİ | arac-st02 | ✓ | — | `araclar[].fenniMuayeneBitis` | 6/14/24/17/12/13/0 |
 | C2050 | 5.6 | 5.6 TAŞIT SAHİBİ | arac-st02 | ✓ | — | `araclar[].sahibi` | 6/31/24/19/13/12/0 |
@@ -61,7 +61,7 @@
 | C2170 | 5.9 | 5.9 ARACA AİT ÖZEL TERTİBATLAR | arac-st02 | ✓ | — | `araclar[].ozelTertibat` | 6/35/26/20/12/8/0 |
 | C2210 | 5.10 | 5.10 ARACIN İSTİHAP HADDİ | arac-st02 | ✓ | — | `araclar[].istihapAsimi` | 6/28/25/20/12/11/0 |
 | C2250 | 5.11 | 5.11 GABARİ VE YÜKLEME | arac-st02 | ✓ | — | `araclar[].gabariYukleme` | 6/25/27/25/12/10/0 |
-| C2290 | 5.12 | 5.12 ZORUNLU TRAFİK SİGORTASI | arac-st02 | ✓ | — | `araclar[].zorunluTrafikSigortasi` | 7/15/24/18/22/11/0 |
+| C2290 | 5.12 | 5.12 ZORUNLU TRAFİK SİGORTASI | arac-st02 | ✓ | — | `araclar[].zorunluTrafikSigortasi` | 6/15/24/18/22/11/0 |
 | C2330 | 5.13 | 5.13 KASKO SİGORTASI | arac-st02 | ✓ | — | `araclar[].kasko` | 6/25/26/18/14/11/0 |
 | C2370 | 5.14 | 5.14 İHTİYARİ MALİ SORUMLULUK SİGORTASI | arac-st02 | ✓ | — | `araclar[].ihtiyariMaliSorumluluk` | 6/23/22/16/13/12/0 |
 | C2410 | 5.15 | 5.15 ZORUNLU KOLTUK FERDİ KAZA SİGORTASI | arac-st02 | ✓ | — | `araclar[].koltukFerdiKaza` | 6/25/25/16/13/11/0 |
@@ -236,7 +236,7 @@ Toplam 84 blok, 82 tam. Durum kuralı (`'3.'!V10`): `{"": "", "Belirlenemedi": "
 | 71 | yol-cevre | 3.25- KARAKTERİSTİK YOL YAPISI | `guzergah.yatayDikey` | 8 seçenek (blok) | yol-elemanlari.karakteristik-yol-yapisi |
 | 72 | yol-cevre | 3.26- YOLUN KESİTSEL / YAPISAL DÜZENİ | `yolCevre.kesitselDuzen` | 21 seçenek (blok) | yol-elemanlari.yolun-kesitsel-yapisal-duzeni |
 | 73 | yol-cevre | 3.27-DÜZ YOL | `yolCevre.duzYol` | 14 seçenek (blok) | yol-elemanlari.duz-yol |
-| 74 | yol-cevre | 3.28-EĞİMLİ YOL | `yolCevre.egimliYol` | 16 seçenek (blok) | yol-elemanlari.egimli-yol |
+| 74 | yol-cevre | 3.28-EĞİMLİ YOL | `yolCevre.egimliYol` | 15 seçenek (blok) | yol-elemanlari.egimli-yol |
 | 75 | yol-cevre | 3.29- IŞIKLI KONTROLLÜ YOL / ALAN | `yolCevre.isikliKontrolluAlan` | 17 seçenek (blok) | yol-elemanlari.isikli-kontrollu-yol-alan |
 | 76 | yol-cevre | 3.30-VİRAJLI YOL | `yolCevre.virajliYol` | 18 seçenek (blok) | yol-elemanlari.virajli-yol |
 | 77 | yol-cevre | 3.31-DİĞER KARAKTERİSTİK YOL YAPISI | `yolCevre.digerKarakteristik` | 12 seçenek (blok) | yol-elemanlari.diger-karakteristik-yol-yapisi |

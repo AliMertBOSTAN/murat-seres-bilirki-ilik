@@ -5,6 +5,7 @@ import { ENTITY_KIND_BY_FACTOR } from '@/model/case'
 import type { FactorDef, FactorEntry, FactorResult } from './types'
 import { evaluateFactor } from './factor'
 import { applyOverride } from './overrides'
+import { eqTR } from './excel-compat'
 import { findEntry, useCaseStore } from '@/store/caseStore'
 import { useSettingsStore, type Settings } from '@/store/settingsStore'
 import { buildSummary } from './summary'
@@ -58,15 +59,33 @@ export function useListItems(listId: string | undefined): string[] {
   return useMemo(() => listItems(listId, ov), [listId, ov])
 }
 
+const yalin = (t: unknown) => String(t ?? '').replace(/^\s*[A-ZÇĞİÖŞÜ]{2,5}-\d+\s*/, '').replace(/[:.…\s]+$/, '').trim()
+/** Üst kartın seçimi (sınıf adı) bu ayrıntı kartını açıyor mu? Üst kart yoksa/değerlendirilmediyse açık kabul edilir. */
+export function kosulAcik(def: FactorDef, ebeveyn: EvaluatedCard | undefined): boolean {
+  if (!def.kosul) return true
+  if (!ebeveyn) return true
+  return kosulSecimEslesir(def, ebeveyn.result.st02?.sinifAd || ebeveyn.result.valueText || ebeveyn.result.value)
+}
+/** Üst seçimin değeri (sınıf adı / kodlu metin) bu ayrıntı kartını açıyor mu? */
+export function kosulSecimEslesir(def: FactorDef, deger: unknown): boolean {
+  if (!def.kosul) return true
+  const secim = yalin(deger)
+  if (!secim) return false
+  return [...def.kosul.siniflar, ...(def.kosul.hepsi ?? [])].some((s) => eqTR(secim, s) || eqTR(secim.split(':')[0], s))
+}
+
 export function evaluateAll(caseData: CaseData, settings: Settings): Map<string, EvaluatedCard> {
   const out = new Map<string, EvaluatedCard>()
   const ctx = { caseData: caseData as unknown as Record<string, unknown>, profiles: effectiveProfiles(settings), settings: settings.engine, contentVersion: CONTENT_VERSION }
   for (const def of effectiveFactors(settings)) {
     if (def.draft && !settings.showDrafts && !def.showInReport) continue
+    // Birleşik bölüm: metni ST-02 kartına tamamlayıcı olarak taşınmış eski şablon kartı yalnız kendi kaydı varsa görünür
+    if (def.birlesikHedef && !caseData.factorEntries.some((e) => e.factorId === def.id && (e.incelemeDurumu || e.muteala || e.selectedValue))) continue
     const kind = def.perEntity ? ENTITY_KIND_BY_FACTOR[def.perEntity] : null
     const count = kind ? Math.max(1, caseData[kind]?.length ?? 0) : 1
     for (let i = 0; i < count; i++) {
       const idx = kind ? i : null
+      if (def.kosul && !kosulAcik(def, out.get(keyOf(def.kosul.ebeveyn, idx)))) continue // seçime bağlı ayrıntı kartı kapalı
       const entry = findEntry(caseData.factorEntries, def.id, idx)
       out.set(keyOf(def.id, idx), { def, entityIndex: idx, entry, result: evaluateFactor(def, entry, ctx) })
     }

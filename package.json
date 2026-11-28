@@ -14,6 +14,7 @@
     "build:content": "python3 scripts/extract/build_content.py",
     "build:yerlesim": "python3 scripts/extract/build_yerlesim.py",
     "build:normatif": "python3 scripts/extract/build_normatif.py",
+    "sablon": "vite-node scripts/sablon/ornek-dolu.ts && /usr/bin/python3 scripts/sablon/bicimle.py",
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {

@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
+import { kosulSecimEslesir } from '@/engine/selectors'
 import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
 import { getPath } from '@/engine/path'
 import { weekdayTR, formatDateTR, formatTimeTR } from '@/engine/excel-compat'
@@ -24,6 +25,8 @@ const YER_ZAMAN_EK = INPUT_FIELDS.yerZamanEkEtiketleri as Record<string, string>
 const TARAF_RE = /MAĞDUR|KATILAN|VEKİL|SANIK|DAVACI|DAVALI|ŞÜPHELİ|ALACAKLI|BORÇLU/i
 const SECTION_KIND: Record<string, EntityKind | undefined> = { suruculer: 'suruculer', araclar: 'araclar', yayalar: 'yayalar', yolcular: 'yolcular' }
 const ENTITY_COL = (f: { entityCols?: string[] | null }, idx: number) => f.entityCols?.[idx] ?? ['D', 'E', 'F'][idx] ?? 'D'
+
+const INPUT_LABELS_V: Record<string, string> = Object.fromEntries((INPUT_FIELDS as unknown as { grs1: { path: string; label: string }[] }).grs1.map((x) => [x.path, x.label]))
 
 export function VeriPage() {
   const c = useCaseStore((s) => s.caseData)
@@ -103,6 +106,17 @@ export function VeriPage() {
     if (/dogumTarihi|Bitis$|fenniMuayene/i.test(path)) return <Field label={label} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
     const options = f.listId ? (listItems(f.listId, settings.listOverrides)) : (f.options ?? f.localOptions ?? [])
     const st02 = f.st02FactorId ? FACTOR_BY_ID.get(f.st02FactorId) : undefined
+    // Seçime bağlı alan (ör. Düz yol / Eğimli yol / Virajlı yol): yalnız üst alandaki seçim gerektiriyorsa açılır
+    if (st02?.kosul) {
+      const ust = FACTOR_BY_ID.get(st02.kosul.ebeveyn)
+      const ustYol = (ust?.valueSource as { path?: string } | undefined)?.path
+      const ustDeger = ustYol ? getPath(c, ustYol) : undefined
+      if (ustYol && !kosulSecimEslesir(st02, ustDeger)) {
+        return <Field label={label} source={source} hint={<>Yalnız <a className="text-camgobegi hover:underline" href={`#${ustYol}`}>{INPUT_LABELS_V[ustYol] ?? ust?.title}</a> alanında "{st02.kosul.siniflar.join(' / ')}" (ya da birleşik yapı) seçilince açılır.</>}>
+          <div className="rounded-md border border-dashed border-krem-200 px-2 py-1.5 text-xs italic text-gri">{ustDeger ? `Üst seçim: ${String(ustDeger)} — bu alan gerekmiyor` : 'Üst seçim yapılmadı'}{value ? ` (kayıtlı değer korunuyor: ${String(value)})` : ''}</div>
+        </Field>
+      }
+    }
     const hint = st02 ? <span>ST-02 kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{st02.title}</a></span> : undefined
     if (f.listId === 'inceleme-durumu' || f.listId === 'tanim-d23-d32' || f.listId === 'tanim-d23-d30') return <Field label={label} source={source} hint={hint}><Segmented options={listItems('inceleme-durumu', settings.listOverrides)} value={String(value ?? '')} onChange={set} size="xs" /></Field>
     if (options.length > 0) return <Field label={label} source={`${source}${f.listId ? ' ← ' + f.listId : st02 ? ' ← Tanım bloğu' : ''}`} hint={hint}><ComboInput options={options} value={value ?? ''} onChange={set} /></Field>

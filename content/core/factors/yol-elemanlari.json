@@ -1562,12 +1562,6 @@
       "teknikTanim": "Veri yetersizliği nedeniyle nedensellik derecesi belirlenemiyor",
       "uygulama": "Meteorolojik durum veya olay üzerindeki etkisi yeterli veriden belirlenemiyor",
       "row": 78
-     },
-     {
-      "ad": "Olası Nedensellik",
-      "teknikTanim": "",
-      "uygulama": "",
-      "row": 79
      }
     ],
     "uygulamaBasligi": "Hava Durumu Bakımından Uygulama",
@@ -18344,12 +18338,6 @@
     "nedensellikBagi": "",
     "dereceler": [
      {
-      "ad": "Nedensellik Derecesi",
-      "teknikTanim": "Teknik Anlam",
-      "uygulama": "Yolda Çalışma İşaretlemesi Bakımından Uygulama",
-      "row": 782
-     },
-     {
       "ad": "Bağ yok",
       "teknikTanim": "İşaretlemenin olay mekanizmasına teknik etkisi bulunmuyor",
       "uygulama": "İşaretleme mevcut ancak olayla bağlantısı gösterilemiyor",
@@ -25854,8 +25842,8 @@
     }
    ],
    "extraBlocks": [],
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
    "st02": {
     "tanim": "Düz yol; yol ekseninin olay alanında araç hareketini belirgin biçimde yön değiştirmeye zorlayan yatay kurp içermediği, sürücünün esas olarak doğrusal bir hareket hattı izlediği yol kesimini ifade eder. İncelemede yalnızca yolun düz olduğunun tespitiyle yetinilmez; düz kesimin başlangıç ve bitişi, uzunluğu, görüş hattı, görüş mesafesi, yaklaşım doğrultusu, yolun diğer geometrik özellikleri ve görülmesi gereken unsurun düz yol üzerindeki konumu birlikte değerlendirilir.",
@@ -25944,98 +25932,98 @@
       "kod": "DZY-01",
       "ad": "Düz ve yatay yol",
       "aciklama": "",
-      "grup": "",
+      "grup": "Eğim durumu",
       "row": 1103
      },
      {
       "kod": "DZY-02",
       "ad": "Düz ve çıkış eğimli yol",
       "aciklama": "",
-      "grup": "",
+      "grup": "Eğim durumu",
       "row": 1104
      },
      {
       "kod": "DZY-03",
       "ad": "Düz ve iniş eğimli yol",
       "aciklama": "",
-      "grup": "",
+      "grup": "Eğim durumu",
       "row": 1105
      },
      {
       "kod": "DZY-04",
       "ad": "Uzun doğrusal yol kesimi",
       "aciklama": "",
-      "grup": "",
+      "grup": "Uzunluk",
       "row": 1106
      },
      {
       "kod": "DZY-05",
       "ad": "Kısa doğrusal yol kesimi",
       "aciklama": "",
-      "grup": "",
+      "grup": "Uzunluk",
       "row": 1107
      },
      {
       "kod": "DZY-06",
       "ad": "Viraj öncesi düz yol",
       "aciklama": "",
-      "grup": "",
+      "grup": "Konum",
       "row": 1108
      },
      {
       "kod": "DZY-07",
       "ad": "Viraj sonrası düz yol",
       "aciklama": "",
-      "grup": "",
+      "grup": "Konum",
       "row": 1109
      },
      {
       "kod": "DZY-08",
       "ad": "Kavşak yaklaşımındaki düz yol",
       "aciklama": "",
-      "grup": "",
+      "grup": "Konum",
       "row": 1110
      },
      {
       "kod": "DZY-09",
       "ad": "Geçit yaklaşımındaki düz yol",
       "aciklama": "",
-      "grup": "",
+      "grup": "Konum",
       "row": 1111
      },
      {
       "kod": "DZY-10",
       "ad": "Görüşü açık düz yol",
       "aciklama": "",
-      "grup": "",
+      "grup": "Görüş",
       "row": 1112
      },
      {
       "kod": "DZY-11",
       "ad": "Görüşü kısmen sınırlı düz yol",
       "aciklama": "",
-      "grup": "",
+      "grup": "Görüş",
       "row": 1113
      },
      {
       "kod": "DZY-12",
       "ad": "Görüşü engellenmiş düz yol",
       "aciklama": "",
-      "grup": "",
+      "grup": "Görüş",
       "row": 1114
      },
      {
       "kod": "DZY-13",
       "ad": "Diğer",
       "aciklama": "",
-      "grup": "",
+      "grup": "Diğer",
       "row": 1115
      },
      {
       "kod": "DZY-14",
       "ad": "Belirlenemedi",
       "aciklama": "",
-      "grup": "",
+      "grup": "Diğer",
       "row": 1116
      }
     ],
@@ -26234,7 +26222,8 @@
      "inceleme": false
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [],
+    "kademeli": "Düz yol özelliği"
    },
    "tamamlayicilar": [
     {
@@ -26253,6 +26242,15 @@
      ]
     }
    ],
+   "kosul": {
+    "ebeveyn": "yol-elemanlari.karakteristik-yol-yapisi",
+    "siniflar": [
+     "Düz yol"
+    ],
+    "hepsi": [
+     "Birleşik karakteristik yapı"
+    ]
+   },
    "libraryRowCount": 20
   },
   {
@@ -26530,12 +26528,6 @@
      "kod": "EĞY-15",
      "nedensellik": "",
      "row": 1157
-    },
-    {
-     "label": "Eğim sınıfı yanında ölçülen gerçek eğim oranı (%) ayrıca kaydedilmelidir.",
-     "kod": "",
-     "nedensellik": "",
-     "row": 1158
     }
    ],
    "extraBlocks": [],
@@ -26649,113 +26641,106 @@
       "kod": "EĞY-01",
       "ad": "Hafif çıkış",
       "aciklama": "",
-      "grup": "",
+      "grup": "Çıkış",
       "row": 1143
      },
      {
       "kod": "EĞY-02",
       "ad": "Çıkış",
       "aciklama": "",
-      "grup": "",
+      "grup": "Çıkış",
       "row": 1144
      },
      {
       "kod": "EĞY-03",
       "ad": "Dik çıkış",
       "aciklama": "",
-      "grup": "",
+      "grup": "Çıkış",
       "row": 1145
      },
      {
       "kod": "EĞY-04",
       "ad": "Hafif iniş",
       "aciklama": "",
-      "grup": "",
+      "grup": "İniş",
       "row": 1146
      },
      {
       "kod": "EĞY-05",
       "ad": "İniş",
       "aciklama": "",
-      "grup": "",
+      "grup": "İniş",
       "row": 1147
      },
      {
       "kod": "EĞY-06",
       "ad": "Dik iniş",
       "aciklama": "",
-      "grup": "",
+      "grup": "İniş",
       "row": 1148
      },
      {
       "kod": "EĞY-07",
       "ad": "Eğim başlangıç alanı",
       "aciklama": "",
-      "grup": "",
+      "grup": "Eğim geçişi",
       "row": 1149
      },
      {
       "kod": "EĞY-08",
       "ad": "Eğim bitiş alanı",
       "aciklama": "",
-      "grup": "",
+      "grup": "Eğim geçişi",
       "row": 1150
      },
      {
       "kod": "EĞY-09",
       "ad": "Eğim değişim/geçiş alanı",
       "aciklama": "",
-      "grup": "",
+      "grup": "Eğim geçişi",
       "row": 1151
      },
      {
       "kod": "EĞY-10",
       "ad": "Değişken eğimli yol",
       "aciklama": "",
-      "grup": "",
+      "grup": "Eğim geçişi",
       "row": 1152
      },
      {
       "kod": "EĞY-11",
       "ad": "Tepe düşey kurbu",
       "aciklama": "",
-      "grup": "",
+      "grup": "Düşey kurp",
       "row": 1153
      },
      {
       "kod": "EĞY-12",
       "ad": "Çukur düşey kurbu",
       "aciklama": "",
-      "grup": "",
+      "grup": "Düşey kurp",
       "row": 1154
      },
      {
       "kod": "EĞY-13",
       "ad": "Görüşü etkileyen dikey geometri",
       "aciklama": "",
-      "grup": "",
+      "grup": "Düşey kurp",
       "row": 1155
      },
      {
       "kod": "EĞY-14",
       "ad": "Diğer",
       "aciklama": "",
-      "grup": "",
+      "grup": "Diğer",
       "row": 1156
      },
      {
       "kod": "EĞY-15",
       "ad": "Belirlenemedi",
       "aciklama": "",
-      "grup": "",
+      "grup": "Diğer",
       "row": 1157
-     },
-     {
-      "kod": "",
-      "ad": "Eğim sınıfı yanında ölçülen gerçek eğim oranı (%) ayrıca kaydedilmelidir.",
-      "aciklama": "",
-      "grup": "",
-      "row": 1158
      }
     ],
     "somutTespitler": [
@@ -27025,7 +27010,13 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "sinif",
+      "metin": "Eğim sınıfı yanında ölçülen gerçek eğim oranı (%) ayrıca kaydedilmelidir."
+     }
+    ],
+    "kademeli": "Eğim yönü"
    },
    "tamamlayicilar": [
     {
@@ -27044,6 +27035,15 @@
      ]
     }
    ],
+   "kosul": {
+    "ebeveyn": "yol-elemanlari.karakteristik-yol-yapisi",
+    "siniflar": [
+     "Eğimli yol"
+    ],
+    "hepsi": [
+     "Birleşik karakteristik yapı"
+    ]
+   },
    "libraryRowCount": 21
   },
   {
@@ -27873,6 +27873,15 @@
      ]
     }
    ],
+   "kosul": {
+    "ebeveyn": "yol-elemanlari.karakteristik-yol-yapisi",
+    "siniflar": [
+     "Işıklı kontrol"
+    ],
+    "hepsi": [
+     "Birleşik karakteristik yapı"
+    ]
+   },
    "libraryRowCount": 22
   },
   {
@@ -28289,126 +28298,126 @@
       "kod": "VRJ-01",
       "ad": "Sağa viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Viraj yönü",
       "row": 1223
      },
      {
       "kod": "VRJ-02",
       "ad": "Sola viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Viraj yönü",
       "row": 1224
      },
      {
       "kod": "VRJ-03",
       "ad": "Geniş yarıçaplı viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Yarıçap",
       "row": 1225
      },
      {
       "kod": "VRJ-04",
       "ad": "Dar yarıçaplı viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Yarıçap",
       "row": 1226
      },
      {
       "kod": "VRJ-05",
       "ad": "Viraj giriş alanı",
       "aciklama": "",
-      "grup": "",
+      "grup": "Viraj bölümü",
       "row": 1227
      },
      {
       "kod": "VRJ-06",
       "ad": "Viraj orta bölümü",
       "aciklama": "",
-      "grup": "",
+      "grup": "Viraj bölümü",
       "row": 1228
      },
      {
       "kod": "VRJ-07",
       "ad": "Viraj çıkış alanı",
       "aciklama": "",
-      "grup": "",
+      "grup": "Viraj bölümü",
       "row": 1229
      },
      {
       "kod": "VRJ-08",
       "ad": "Ardışık viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Ardışık viraj",
       "row": 1230
      },
      {
       "kod": "VRJ-09",
       "ad": "Ters yönlü ardışık viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Ardışık viraj",
       "row": 1231
      },
      {
       "kod": "VRJ-10",
       "ad": "Deverli viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Dever / eğim",
       "row": 1232
      },
      {
       "kod": "VRJ-11",
       "ad": "Yetersiz/uygunsuz deverli viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Dever / eğim",
       "row": 1233
      },
      {
       "kod": "VRJ-12",
       "ad": "Ters deverli viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Dever / eğim",
       "row": 1234
      },
      {
       "kod": "VRJ-13",
       "ad": "Eğimli viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Dever / eğim",
       "row": 1235
      },
      {
       "kod": "VRJ-14",
       "ad": "Görüşü açık viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Görüş",
       "row": 1236
      },
      {
       "kod": "VRJ-15",
       "ad": "Görüşü kısmen sınırlı viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Görüş",
       "row": 1237
      },
      {
       "kod": "VRJ-16",
       "ad": "Görüşü engellenmiş viraj",
       "aciklama": "",
-      "grup": "",
+      "grup": "Görüş",
       "row": 1238
      },
      {
       "kod": "VRJ-17",
       "ad": "Diğer",
       "aciklama": "",
-      "grup": "",
+      "grup": "Diğer",
       "row": 1239
      },
      {
       "kod": "VRJ-18",
       "ad": "Belirlenemedi",
       "aciklama": "",
-      "grup": "",
+      "grup": "Diğer",
       "row": 1240
      }
     ],
@@ -28709,7 +28718,8 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [],
+    "kademeli": "Viraj özelliği"
    },
    "tamamlayicilar": [
     {
@@ -28735,6 +28745,15 @@
      ]
     }
    ],
+   "kosul": {
+    "ebeveyn": "yol-elemanlari.karakteristik-yol-yapisi",
+    "siniflar": [
+     "Viraj"
+    ],
+    "hepsi": [
+     "Birleşik karakteristik yapı"
+    ]
+   },
    "libraryRowCount": 26
   },
   {
@@ -29472,6 +29491,15 @@
      ]
     }
    ],
+   "kosul": {
+    "ebeveyn": "yol-elemanlari.karakteristik-yol-yapisi",
+    "siniflar": [
+     "Diğer"
+    ],
+    "hepsi": [
+     "Birleşik karakteristik yapı"
+    ]
+   },
    "libraryRowCount": 20
   },
   {
@@ -34120,12 +34148,6 @@
     "nedensellikBagi": "",
     "dereceler": [
      {
-      "ad": "Nedensellik Derecesi",
-      "teknikTanim": "Kaza Oluşumu Bakımından",
-      "uygulama": "Sonuç Şiddeti Bakımından",
-      "row": 1543
-     },
-     {
       "ad": "Bağ yok",
       "teknikTanim": "Yol kenarı unsuru ilk olayın oluşumuna etkili değil",
       "uygulama": "Sonucun ağırlaşmasına etkisi yok",
@@ -34855,12 +34877,6 @@
     "nedensellikTanimi": "Olay yeri değişikliğine ilişkin nedensellik, kazanın meydana gelmesinden sonra olay yerindeki araç, iz, parça, yol, çevre veya diğer fiziksel bulgunun ilk durumundan farklılaşmaya başladığı anda başlar; bulgunun taşınması, bozulması, silinmesi, temizlenmesi, onarılması, çevresel etkilerle değişmesi veya başka bir duruma dönüşmesi süresince devam eder. Değişiklik sonucunda bulgunun özgün olay konumunu veya fiziksel özelliğini temsil etme gücü azalabilir, ortadan kalkabilir ya da yeni bir fiziksel durum oluşabilir. Değişiklik sürecinin tamamlanmasıyla değişime ilişkin fiziksel süreç sona erer; ancak meydana gelen değişikliğin delilin güvenilirliği ve olayın yeniden kurulabilirliği üzerindeki etkisi teknik inceleme boyunca devam eder.",
     "nedensellikBagi": "",
     "dereceler": [
-     {
-      "ad": "Nedensellik Derecesi",
-      "teknikTanim": "Teknik Anlam",
-      "uygulama": "Olay Yeri Değişikliği Bakımından",
-      "row": 1583
-     },
      {
       "ad": "Bağ yok",
       "teknikTanim": "Değişikliğin teknik incelemeye etkisi bulunmuyor",

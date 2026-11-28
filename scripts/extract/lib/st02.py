@@ -432,7 +432,7 @@ class St02Parser:
                 if "...." in ad or GROUP_RE.match(ad) or CODE_RE.match(ad) or (ad and len(ad) > 45 and len(dereceler) >= 4):
                     extra_rows = rows[i:]
                     break
-                if not ad or len(ad) > 45:
+                if not ad or len(ad) > 45 or ad in SUBHEADER_WORDS or ad.rstrip().endswith(":"):  # tablo başlığı / not satırı derece değildir
                     continue
                 dereceler.append(OrderedDict(ad=ad, teknikTanim=v.get(cols[1], "") if len(cols) > 1 else "", uygulama=v.get(cols[2], "") if len(cols) > 2 else "", row=r))
             # Derece sütunlarının altına yazılmış ek sınıf alt tabloları (ör. 5.27 "5.3 — Özel Risk Özelliği")

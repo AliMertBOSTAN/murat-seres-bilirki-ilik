@@ -1735,12 +1735,6 @@
       "teknikTanim": "Mevcut veriler yeterli değil",
       "uygulama": "Araç kimliği veya eşleştirme güvenilir biçimde yapılamıyor",
       "row": 1788
-     },
-     {
-      "ad": "İnceleme açıklaması:",
-      "teknikTanim": "",
-      "uygulama": "",
-      "row": 1789
      }
     ],
     "uygulamaBasligi": "Marka – Renk – Tip Bakımından",
@@ -9333,12 +9327,6 @@
     "nedensellikTanimi": "Zorunlu trafik sigortasının bulunması, bulunmaması veya olay tarihinde geçerli olup olmaması tek başına kazanın fiziksel oluşumuna ya da sonuç şiddetine ilişkin nedensellik başlatmaz; ancak sigorta ilişkisinin kurulmasıyla araç, sigortalı/işleten, poliçe dönemi ve ilgili kayıtlar arasında doğrulanabilir bir veri bağlantısı oluşur ve bu bağlantı sigorta kayıtları ile hasar dosyalarının incelenmesi süresince devam eder. İnceleme sırasında önceki hasar, onarım, parça değişimi, ekspertiz, fotoğraf veya başka bir teknik veri ortaya çıkması hâlinde sigorta kaydına ilişkin inceleme ilişkisi yeni bir teknik delilin doğmasına dönüşür; ortaya çıkan delilin kaza mekanizmasıyla bağlantısı ise sigorta bölümünde değil, ilgili araç sistemi veya teknik inceleme alanında başlangıç, devam, değişim ve bitiş sınırları belirlenerek ayrıca değerlendirilir.",
     "nedensellikBagi": "",
     "dereceler": [
-     {
-      "ad": "Nedensellik Derecesi",
-      "teknikTanim": "Teknik Anlam",
-      "uygulama": "Zorunlu Trafik Sigortası Bakımından",
-      "row": 2143
-     },
      {
       "ad": "Bağ yok",
       "teknikTanim": "Sigorta bilgisinden olay mekanizmasına ilişkin teknik veri doğmuyor",

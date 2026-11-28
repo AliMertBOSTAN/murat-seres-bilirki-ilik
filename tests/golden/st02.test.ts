@@ -77,8 +77,9 @@ describe('ST-02 içerik bütünlüğü (Tanım 40 satırlık bloklar)', () => {
   it('94 etken: 45 yol elemanı (2.1–2.34) + 49 araç (4.2–4.33); 92 tam (ST.02 SERESLER BİLİRKİŞİLİK.xlsx numaraları)', () => {
     expect(st02.filter((f) => f.group === 'yol-elemanlari').length).toBe(45)
     expect(st02.filter((f) => f.group === 'arac-st02').length).toBe(49)
-    // 2.2 Saat/Dakika: ST.02'de karşılığı yok, v2 içeriği (eksik blok) korundu; 2.23.3 Düz Yol: "7. İnceleme durumu" bölümü yok
-    expect(st02.filter((f) => f.draft).map((f) => f.displayCode)).toEqual(['2.2.', '2.23.3.'])
+    // 2.2 Saat/Dakika: ST.02'de karşılığı yok, v2 içeriği (eksik blok) korundu. 2.23.3 Düz Yol ("7. İnceleme durumu" bölümü yok)
+    // artık 2.23.1 seçimine bağlı ayrıntı kartı olarak kullanılır (taslak değil)
+    expect(st02.filter((f) => f.draft).map((f) => f.displayCode)).toEqual(['2.2.'])
     for (const f of st02.filter((f) => !f.draft)) {
       expect(f.st02!.tanim.length).toBeGreaterThan(40)
       expect(f.st02!.dereceler.length).toBeGreaterThanOrEqual(4)
@@ -96,17 +97,41 @@ describe('ST-02 içerik bütünlüğü (Tanım 40 satırlık bloklar)', () => {
     const c = normalizeCase(JSON.parse(JSON.stringify(SAMPLE_CASE)))
     const a = evaluateAll(c, DEFAULT_SETTINGS)
     const ye = [...a.values()].filter((k) => k.def.group === 'yol-elemanlari')
-    expect(ye.length).toBe(44) // 43 tam ST-02 + v1 2.2 Saat/Dakika
+    // 44 tam ST-02 + v1 2.2 Saat/Dakika − 5 seçime bağlı ayrıntı kartı (örnekte 2.23.1 Karakteristik yol yapısı seçilmemiş)
+    expect(ye.length).toBe(40)
     expect(ye.filter((k) => k.def.template !== 'st02').map((k) => k.def.id)).toEqual(['yol-cevre.saat-dakika'])
     expect(GROUP_META.some((g) => g.group === 'yol-cevre')).toBe(false)
     const b = evaluateAll(c, { ...DEFAULT_SETTINGS, showLegacy: true })
-    expect([...b.values()].filter((k) => k.def.id.startsWith('yol-cevre.')).length).toBe(28) // 31 v1 kartı, 3'ü taslak
+    // tamamlayıcıya taşınan v1 kartları anahtar açıkken de yalnız kendi kaydı varsa görünür (tekrar eden "Düz Yol" yok)
+    expect([...b.values()].filter((k) => k.def.id.startsWith('yol-cevre.') && k.def.birlesikHedef && !c.factorEntries.some((e) => e.factorId === k.def.id)).length).toBe(0)
     // tamamlayıcı: 2.1 Gün durumu "Gündüz" → eski şablonun seçenek metni
     const gun = defById.get('yol-elemanlari.gun-durumu')!
     expect(gun.tamamlayicilar?.[0].id).toBe('yol-cevre.gun-durumu')
     const r = evaluateFactor(gun, { factorId: gun.id, entityIndex: null, st02: { sinif: 'Gündüz', derece: 'Bağ yok' } }, ctx)
     expect(r.st02!.tamamlayici?.[0].aciklama).toMatch(/^Gündüzleri görüş mesafesi/)
     expect(defById.get('yol-elemanlari.yolun-tipi')!.displayCode).toBe('2.5.1.')
+  })
+})
+
+describe('Seçime bağlı ayrıntı kartları (2.23.1 Karakteristik yol yapısı)', () => {
+  const yap = (sinif: string) => {
+    const c = normalizeCase(JSON.parse(JSON.stringify(SAMPLE_CASE)))
+    c.factorEntries = c.factorEntries.filter((e) => e.factorId !== 'yol-elemanlari.karakteristik-yol-yapisi')
+    if (sinif) c.factorEntries.push({ factorId: 'yol-elemanlari.karakteristik-yol-yapisi', entityIndex: null, st02: { sinif, derece: 'Bağ yok' } })
+    return [...evaluateAll(c, DEFAULT_SETTINGS).keys()].map((k) => k.split('#')[0]).filter((id) => /duz-yol|egimli-yol|virajli-yol|isikli-kontrollu|diger-karakteristik/.test(id))
+  }
+  it('seçim yoksa ayrıntı kartı açılmaz; Düz yol → yalnız 2.23.3; Eğimli yol → yalnız 2.23.4; Birleşik → hepsi', () => {
+    expect(yap('')).toEqual([])
+    expect(yap('Düz yol')).toEqual(['yol-elemanlari.duz-yol'])
+    expect(yap('Eğimli yol')).toEqual(['yol-elemanlari.egimli-yol'])
+    expect(yap('Viraj')).toEqual(['yol-elemanlari.virajli-yol'])
+    expect(yap('Birleşik karakteristik yapı').length).toBe(5)
+  })
+  it('Eğimli yol kademeli: önce eğim yönü (Çıkış / İniş / …), sonra sınıf', () => {
+    const st = defById.get('yol-elemanlari.egimli-yol')!.st02!
+    expect(st.kademeli).toBe('Eğim yönü')
+    expect(st.siniflar.filter((s) => s.grup === 'İniş').map((s) => s.ad)).toEqual(['Hafif iniş', 'İniş', 'Dik iniş'])
+    expect(st.siniflar.some((s) => s.ad.length > 60)).toBe(false) // not satırı sınıf değil
   })
 })
 

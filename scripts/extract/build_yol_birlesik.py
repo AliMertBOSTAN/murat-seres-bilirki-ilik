@@ -30,6 +30,20 @@ ESLEME = {
     "isikli-kontrol": "isikli-kontrollu-yol-alan", "egimli-yol": "egimli-yol", "diger": "diger-karakteristik-yol-yapisi",
 }
 SAAT_V1, SAAT_ST02 = "saat-dakika", "saat-dakika"
+
+# Seçime göre ilerleyen kartlar: 2.23.1 Karakteristik Yol Yapısı üst seçimdir; ayrıntı kartları yalnız ilgili sınıf
+# seçildiğinde açılır (Excel v1'de de 2.22 Yolun Özelliği altında 2.22.2 Viraj / 2.22.3 Düz Yol / 2.22.5 Eğimli Yol alt maddeleriydi).
+EBEVEYN = "karakteristik-yol-yapisi"
+HEPSI = ["Birleşik karakteristik yapı"]
+KOSULLU = {"duz-yol": ["Düz yol"], "egimli-yol": ["Eğimli yol"], "virajli-yol": ["Viraj"], "isikli-kontrollu-yol-alan": ["Işıklı kontrol"],
+           "diger-karakteristik-yol-yapisi": ["Diğer"]}
+# Kademeli sınıf seçimi: önce grup (ör. eğim yönü), sonra sınıf. (desen, grup adı) — ilk eşleşen.
+KADEMELI = {
+    "egimli-yol": ("Eğim yönü", [(r"çıkış", "Çıkış"), (r"iniş", "İniş"), (r"kurbu|dikey geometri", "Düşey kurp"), (r"başlangıç|bitiş|değişim|değişken", "Eğim geçişi"), (r".", "Diğer")]),
+    "virajli-yol": ("Viraj özelliği", [(r"^(sağa|sola) viraj", "Viraj yönü"), (r"yarıçap", "Yarıçap"), (r"giriş|orta|çıkış", "Viraj bölümü"), (r"ardışık", "Ardışık viraj"),
+                                        (r"dever|eğimli", "Dever / eğim"), (r"görüş", "Görüş"), (r".", "Diğer")]),
+    "duz-yol": ("Düz yol özelliği", [(r"yatay|eğimli", "Eğim durumu"), (r"uzun|kısa", "Uzunluk"), (r"öncesi|sonrası|yaklaşım", "Konum"), (r"görüş", "Görüş"), (r".", "Diğer")]),
+}
 YOLUN_TIPI = ("yolun-tipi", "2.5.1")
 
 
@@ -113,6 +127,28 @@ def apply(factors_by_group, note, inconsistency):
         f["birlesikHedef"] = hedef["id"]
         after.setdefault(hedef["id"], []).append(f)
         rep["tamamlanan"].append((hedef["id"], f["id"]))
+    # Seçime bağlı ayrıntı kartları ve kademeli sınıflar
+    ebeveyn = by.get(EBEVEYN)
+    for suf, siniflar in KOSULLU.items():
+        f = by.get(suf)
+        if not f or not ebeveyn:
+            continue
+        f["kosul"] = OrderedDict(ebeveyn=ebeveyn["id"], siniflar=siniflar, hepsi=HEPSI)
+        if f.get("draft"):  # 2.23.3 Düz Yol: Excel'de "7. İnceleme durumu" yok; seçime bağlı kart olarak yine de kullanılır
+            f["draft"], f["showInReport"] = False, True
+    for suf, (etiket, kurallar) in KADEMELI.items():
+        f = by.get(suf)
+        if not f or not f.get("st02"):
+            continue
+        st = f["st02"]
+        notlar = [s for s in st["siniflar"] if not s.get("kod") and len(s.get("ad", "")) > 60]  # tabloya karışmış not satırı
+        st["siniflar"] = [s for s in st["siniflar"] if s not in notlar]
+        st.setdefault("ekMetinler", []).extend(OrderedDict(bolum="sinif", metin=n["ad"]) for n in notlar)
+        for s_ in st["siniflar"]:
+            ad = (s_.get("ad") or "").replace("İ", "i").replace("I", "ı").lower()  # Türkçe küçük harf (İ → i, I → ı)
+            s_["grup"] = next(g for rx, g in kurallar if re.search(rx, ad))
+        st["kademeli"] = etiket
+        f["options"] = [o for o in f.get("options", []) if len(o.get("label", "")) <= 60]
     # 3.3 Yolun Tipi → 2.5.1
     yt = by.get(YOLUN_TIPI[0])
     if yt and not yt["displayCode"].startswith("2."):

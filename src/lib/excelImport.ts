@@ -3,16 +3,27 @@ import { EXCEL_MAP, EXCEL_MAP_V2, CONTENT_VERSION } from '@/content'
 import { newCase, normalizeCase, type CaseData } from '@/model/case'
 import { setPath } from '@/engine/path'
 import type { FactorEntry } from '@/engine/types'
+import { isVeriSablonu, sheetsToCase } from '@/lib/veriSablonu'
+import { effectiveFactors } from '@/engine/selectors'
+import { useSettingsStore } from '@/store/settingsStore'
 
 type Sheet = Record<string, { v?: unknown; w?: string }>
 const cellVal = (ws: Sheet | undefined, addr: string): unknown => { const c = ws?.[addr]; if (!c) return undefined; return c.v instanceof Date ? c.v.toISOString().slice(0, 10) : c.v }
 const colShift = (col: string, by: number) => { let n = 0; for (const ch of col) n = n * 26 + (ch.charCodeAt(0) - 64); n += by; let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26) } return s }
 
-export interface ImportReport { warnings: string[]; fields: number; entries: number }
+export interface ImportReport { warnings: string[]; fields: number; entries: number; normatif?: number }
 
 export async function importFromExcel(file: File, settingsHash: string): Promise<{ caseData: CaseData; report: ImportReport }> {
   const XLSX = await import('xlsx')
   const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true })
+  // SERES veri şablonu (Bilgi!A1 işareti): dosyanın tamamı (alanlar, varlıklar, tüm kartlar, normatif)
+  if (isVeriSablonu(wb)) {
+    const settings = useSettingsStore.getState().settings
+    const defs = effectiveFactors({ ...settings, showLegacy: true })
+    const r = sheetsToCase(XLSX, wb, settingsHash, defs, settings.normatifOverrides)
+    r.caseData.title = r.caseData.title === 'Excel veri şablonu' ? `Excel içe aktarma: ${file.name}` : r.caseData.title
+    return r
+  }
   const probe = String(cellVal(wb.Sheets['Grş 1'] as Sheet | undefined, 'B27') ?? '')
   if (/^\s*1\.1[-\s]/.test(probe)) return importV2(wb, file, settingsHash)
   return importV1(wb, file, settingsHash)

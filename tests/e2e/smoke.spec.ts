@@ -109,7 +109,7 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
 })
 
 test.describe('v1 şablonu anahtarı (yönetici)', () => {
-  test('Yol ve Çevre tek bölümde: eski adres yönlenir, v1 kartlar varsayılan gizli, anahtarla ST-02 karşılıklarının altında görünür', async ({ page }) => {
+  test('Yol ve Çevre tek bölümde: eski adres yönlenir; eski kartlar tekrar etmez (metinleri ST-02 kartında tamamlayıcı)', async ({ page }) => {
     await login(page, 'admin', 'seres')
     await page.goto('/analiz/yol-cevre')
     await page.waitForURL(/\/analiz\/yol-elemanlari$/)
@@ -119,7 +119,9 @@ test.describe('v1 şablonu anahtarı (yönetici)', () => {
     await page.goto('/ayarlar/genel')
     await page.getByText('Eski şablon (v1) kartlarını ve alanlarını göster', { exact: false }).click()
     await page.goto('/analiz/yol-elemanlari')
-    await expect(page.locator('[id="kart-yol-cevre.gun-durumu-0"]')).toBeAttached()
+    // Anahtar açıkken de içeriği tamamlayıcıya taşınmış eski kart ayrıca görünmez (kendi kaydı yoksa) — tek Gün Durumu kartı
+    await expect(page.locator('[id="kart-yol-cevre.gun-durumu-0"]')).toHaveCount(0)
+    await expect(page.locator('[id="kart-yol-elemanlari.gun-durumu-0"]').getByText('Tamamlayıcı açıklama')).toBeAttached()
   })
 })
 

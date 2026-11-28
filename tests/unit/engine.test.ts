@@ -113,7 +113,7 @@ describe('Bağımlılık grafiği', () => {
 })
 
 describe('Kütüphane bütünlüğü', () => {
-  it('v1: 178 etken (105 canlı) + ST-02: 94 etken (92 canlı; v2 84 + ST.02 kitabından 10 yeni); kimlikler benzersiz', () => {
+  it('v1: 178 etken (105 canlı) + ST-02: 94 etken (93 canlı; v2 84 + ST.02 kitabından 10 yeni); kimlikler benzersiz', () => {
     expect(ALL_FACTORS.length).toBeGreaterThanOrEqual(170 + 84)
     expect(new Set(ALL_FACTORS.map((f) => f.id)).size).toBe(ALL_FACTORS.length)
     const v1 = ALL_FACTORS.filter((f) => f.template !== 'st02')
@@ -122,7 +122,7 @@ describe('Kütüphane bütünlüğü', () => {
     for (const f of live) expect(f.libraryRowCount ?? 0).toBeGreaterThan(0)
     const st02 = ALL_FACTORS.filter((f) => f.template === 'st02')
     expect(st02.length).toBe(94)
-    expect(st02.filter((f) => !f.draft).length).toBe(92)
+    expect(st02.filter((f) => !f.draft).length).toBe(93) // 2.23.3 Düz Yol seçime bağlı kart olarak etkin
     expect(v1.filter((f) => f.group === 'yol-cevre').every((f) => f.legacy)).toBe(true)
   })
 })

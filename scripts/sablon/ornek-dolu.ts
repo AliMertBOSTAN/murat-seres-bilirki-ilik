@@ -1,0 +1,144 @@
+/**
+ * SERES veri şablonu örnekleri: tamamen dolu örnek dosya + boş şablon.
+ *   npx vite-node scripts/sablon/ornek-dolu.ts            (ardından: python3 scripts/sablon/bicimle.py)
+ * Çıktı: ornek-dosyalar/SERES_ornek_dolu.xlsx, ornek-dosyalar/SERES_veri_sablonu_bos.xlsx
+ * Değerler içerikten (alan seçenekleri, listeler, kart sınıfları, normatif listeler) seçilir; serbest metinler kurgusaldır.
+ */
+import { mkdirSync, writeFileSync } from 'node:fs'
+import * as XLSX from 'xlsx'
+import { listItems, effectiveProfiles } from '@/content'
+import { DEFAULT_SETTINGS } from '@/store/settingsStore'
+import { effectiveFactors, evaluateAll } from '@/engine/selectors'
+import { newCase, normalizeCase, type CaseData, type EntityKind } from '@/model/case'
+import { setPath } from '@/engine/path'
+import { INCELEME_DURUMLARI, type FactorEntry } from '@/engine/types'
+import { NORMATIF, type NormatifVeri, type NormatifKayit, type NormatifCevap } from '@/engine/normatif'
+import { caseToSheets, dosyaAlanlari, varlikAlanlari, VARLIK_SAYFALARI } from '@/lib/veriSablonu'
+import ankara from '@data/reference/mahalle/ankara.json'
+
+const OUT = 'ornek-dosyalar'
+const ADET: Record<EntityKind, number> = { araclar: 3, suruculer: 3, yayalar: 2, yolcular: 2 }
+const h = (s: string) => { let x = 7; for (const ch of s) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return x }
+/** Seçenek listesinden kararlı ama alan/varlık başına değişen seçim (başlık/boş satırlar atlanır). */
+const sec = (opts: string[], key: string, i = 0) => { const o = opts.filter((x) => x.trim() && !/:\s*$/.test(x) && !/^-+$/.test(x)); return o.length ? o[(h(key) + i * 3) % o.length] : '' }
+
+const ISIM = ['Ahmet Yılmaz', 'Ayşe Demir', 'Mehmet Kaya', 'Fatma Çelik', 'Mustafa Şahin', 'Zeynep Arslan', 'Emre Koç', 'Elif Aydın', 'Burak Öztürk', 'Selin Kılıç']
+const MAH = (ankara as { ilceler: Record<string, string[]> }).ilceler['Çankaya'] ?? ['Kızılay Mahallesi']
+
+const TARAF: Record<string, string> = {
+  'DOSYA NO': '2025/418 ESAS', 'MÜŞTEKİ/MAĞDUR': ISIM[1], '/KATILAN': ISIM[3], 'VEKİLİ': 'Av. Kerem Güneş', 'SANIK': ISIM[0], 'SANIK VEKİLİ': 'Av. Deniz Ural',
+  'SUÇ TARİHİ': '2025-06-14', 'GÖREVLENDİRME': 'Ankara 12. Asliye Ceza Mahkemesi', 'TARİHİ': '2025-07-02', 'VERİLEN SÜRE': '30 gün', 'KEŞİF TARİHİ': '2025-07-10', 'RAPOR TARİHİ': '2025-07-28',
+}
+const SABIT: Record<string, unknown> = {
+  title: 'Örnek dolu dosya — SERES veri şablonu', 'dosya.firma': 'SERESLER BİLİRKİŞİLİK', 'dosya.raporTuru': 'BİLİRKİŞİ RAPORUDUR', 'dosya.il': 'Ankara', 'dosya.ilce': 'Çankaya',
+  'dosya.mahalle': MAH[3] ?? MAH[0], 'kazaYeri.mahalle': MAH[3] ?? MAH[0], 'dosya.mahkemeNo': 2, 'dosya.dosyaNo': '2025/418 ESAS', 'dosya.dosyaTuru': 'ceza',
+  'bilirkisi.uzmanlik': 'Trafik Kazaları ve Kusur Tespiti', 'bilirkisi.sicilNo': 'BLK-06-2741',
+  'gorevlendirme.konu': 'Kavşakta meydana gelen iki araçlı yaralamalı trafik kazasında tarafların kusur durumunun tespiti',
+  'gorevlendirme.sorular': '1) Kazanın oluş şekli nedir? 2) Tarafların kusur oranları nedir? 3) Kazayı önleme imkânı var mıdır?',
+  // Seçime bağlı ayrıntı kartlarının (2.23.3 Düz / 2.23.4 Eğimli / 2.23.6 Virajlı …) hepsi açık ve dolu olsun
+  'guzergah.yatayDikey': 'Birleşik karakteristik yapı',
+  'kazaYeri.tarih': '2025-06-14', 'kazaYeri.saat': '18:35', 'kazaYeri.adres': 'Atatürk Bulvarı No: 120', 'kazaYeri.istikametinden': 'Kızılay', 'kazaYeri.istikametine': 'Ulus',
+  'kazaYeri.onunde': 'Opera Meydanı', 'kazaYeri.tamAdres': 'Atatürk Bulvarı No: 120, Çankaya / Ankara', 'istatistik.saatler.olay': '18:35', 'istatistik.saatler.incelemeBaslama': '19:20',
+  'istatistik.saatler.ambulans': '18:52', 'kazaYeri.azamiHiz': 50, 'kazaYeri.azamiHizOnerisi': 40, 'kazaYeri.konum.lat': 39.9255, 'kazaYeri.konum.lon': 32.8597,
+}
+function varlikMetni(path: string, label: string, i: number, kind: EntityKind): unknown {
+  const p = path.split('[].')[1]
+  const k = ISIM[(i * 2 + VARLIK_SAYFALARI.findIndex((v) => v.kind === kind) * 3) % ISIM.length]
+  const map: Record<string, unknown> = {
+    adi: k, adSoyad: k, tckn: String(10000000146 + i * 1111 + h(kind) % 1000), dogumTarihi: ['1984-03-12', '1991-11-05', '1976-07-21'][i % 3], cinsiyet: i % 2 ? 'Kadın' : 'Erkek',
+    boy: [178, 165, 182][i % 3], kilo: [82, 61, 90][i % 3], tenGozRengi: ['Buğday / Kahverengi', 'Beyaz / Yeşil', 'Esmer / Siyah'][i % 3], belgeDurumu: ['Var — B sınıfı', 'Var — B, C sınıfı', 'Var — A2, B sınıfı'][i % 3],
+    belgeIlcesi: ['Çankaya', 'Keçiören', 'Yenimahalle'][i % 3], belgeNo: `06-${384920 + i * 77}`, frenSistemleri: 'Hidrolik çift devreli, ABS',
+    kazaSonucu: ['Yaralı', 'Hafif yaralı'][i % 2], kurallar: 'Yaya geçidini kullanmadı', kazaOncesiHareket: 'Yolun karşısına geçiyordu', giysi: 'Koyu renk giysi, yansıtıcı yok',
+    alkol: '0,00 promil', kusurlar: 'Kontrolsüz karşıya geçiş', meslek: ['Öğretmen', 'Öğrenci'][i % 2], aractaYer: ['Ön yolcu koltuğu', 'Arka sağ koltuk'][i % 2], guvenlikEkipmani: ['Emniyet kemeri takılı', 'Emniyet kemeri takılı değil'][i % 2],
+  }
+  return map[p] ?? `Örnek: ${label.replace(/^[\d.\- ]+/, '')} (${i + 1})`
+}
+
+function doldur(): CaseData {
+  const c = newCase('2.0.0', 'paket') as unknown as Record<string, unknown>
+  for (const f of dosyaAlanlari()) {
+    let v: unknown = SABIT[f.path]
+    if (v === undefined && f.path.startsWith('taraflar.')) v = TARAF[f.label.trim()] ?? `Örnek ${f.label}`
+    if (v === undefined && f.options.length) v = sec(f.options, f.path)
+    if (v === undefined && f.path === 'bilirkisi.ad') v = sec(listItems('bil-list-c2-c6724'), 'personel') || 'Örnek Bilirkişi'
+    if (v === undefined && f.path === 'dosya.mahkemeAdi') v = listItems('mahkeme').find((m) => /ASLİYE CEZA/i.test(m)) ?? 'ASLİYE CEZA MAHKEMESİ' // dosya türü ceza
+    if (v === undefined) v = `Örnek: ${f.label.replace(/^[\d.\- ]+/, '')}`
+    setPath(c, f.path, v)
+  }
+  for (const vs of VARLIK_SAYFALARI) {
+    const arr: Record<string, unknown>[] = Array.from({ length: ADET[vs.kind] }, () => ({}))
+    for (const f of varlikAlanlari(vs.kind)) arr.forEach((ent, i) => setPath(ent, f.path.split('[].')[1], f.options.length ? sec(f.options, f.path, i) : varlikMetni(f.path, f.label, i, vs.kind)))
+    c[vs.kind] = arr
+  }
+  const cd = normalizeCase(c as unknown as CaseData)
+  // Kartlar: etkin (taslak olmayan) kartlar; derece / inceleme durumu dağıtılarak karışık sonuçlar
+  const defs = effectiveFactors(DEFAULT_SETTINGS).filter((d) => !d.draft)
+  const profiller = effectiveProfiles(DEFAULT_SETTINGS)
+  /** Kartın kural profilinde tanımlı (boş olmayan) inceleme durumları — "kural tanımsız" sonuç üretmesin */
+  const tanimli = (profil: string) => INCELEME_DURUMLARI.filter((x) => { const m = profiller.get(profil)?.mapping; return m && m[x] !== undefined && m[x] !== '' })
+  const sorumlu = listItems('sorumlu'), hakim = listItems('hakim-savci-tespit'), yontem = listItems('tespit-yontemi'), dogrulama = listItems('tespit-dogrulama')
+  const entries: FactorEntry[] = []
+  defs.forEach((d, n) => {
+    const kind = d.perEntity ? VARLIK_SAYFALARI.find((v) => v.factorKind === d.perEntity)!.kind : null
+    const adet = kind ? ADET[kind] : 1
+    for (let i = 0; i < adet; i++) {
+      const idx = kind ? i : null
+      const ortak = { muteala: `${d.title.replace(/^[\d. ]+/, '')} yönünden yapılan incelemede dosya kapsamındaki deliller değerlendirilmiştir${kind ? ` (${i + 1}. ${kind === 'araclar' ? 'araç' : kind === 'suruculer' ? 'sürücü' : kind === 'yayalar' ? 'yaya' : 'yolcu'})` : ''}.`,
+        sorumlu: sec(sorumlu, d.id, i) || null, hakimSavciTespit: sec(hakim, d.id, i) || null }
+      if (d.template === 'st02' && d.st02) {
+        const st = d.st02
+        const dereceler = st.dereceler.map((x) => x.ad)
+        const vs = d.valueSource as { kind: string }
+        entries.push({ factorId: d.id, entityIndex: idx, incelemeDurumu: '', tespit: { yontemler: [], puanlar: [] }, ...ortak,
+          st02: { derece: dereceler[(n + i) % dereceler.length] ?? 'Bağ yok', sinif: vs.kind === 'input' ? undefined : sec(st.siniflar.map((s) => s.ad || s.kod), d.id, i),
+            incelemeDurumu: st.incelemeDurumlari[(n + i) % Math.max(1, st.incelemeDurumlari.length)]?.metin ?? '',
+            somutTespitler: st.somutTespitler.slice((n + i) % Math.max(1, st.somutTespitler.length)).slice(0, 2).map((x) => x.metin).filter(Boolean),
+            tedbirler: st.tedbirler.filter((x) => x.metin).slice(0, 1).map((x) => x.metin), delilKodlari: st.delilKodlama.slice(0, 2).map((x) => x.kod || x.alan).filter(Boolean) } })
+      } else {
+        const vs = d.valueSource as { kind: string }
+        const secenek = tanimli(d.statusProfile).length ? tanimli(d.statusProfile) : INCELEME_DURUMLARI
+        const e: FactorEntry = { factorId: d.id, entityIndex: idx, incelemeDurumu: secenek[(n + i) % secenek.length], ...ortak,
+          tespit: { yontemler: [sec(yontem, d.id, i), sec(yontem, d.id, i + 1)].filter((x, j, a) => x && a.indexOf(x) === j), delilKodu: `D-${String(100 + n).padStart(3, '0')}`, puanlar: [], dogrulama: sec(dogrulama, d.id, i) || null } }
+        if (vs.kind === 'cardSelect') e.selectedValue = sec(d.options.map((o) => o.label.trim()), d.id, i) || undefined
+        entries.push(e)
+      }
+    }
+  })
+  cd.factorEntries = entries
+  // Normatif: tüm listeler, tüm maddeler cevaplı
+  const DONGU: NormatifCevap[] = ['Evet', 'Hayır', 'Evet', 'Belirsiz', 'Hayır', 'Aranmadı']
+  const kayit = (listeId: string, n: number, extra: Partial<NormatifKayit> = {}): NormatifKayit => {
+    const l = NORMATIF.listeler.find((x) => x.id === listeId)!
+    const cevaplar: Record<string, NormatifCevap> = {}, seviyeler: Record<string, number> = {}
+    l.maddeler.filter((m) => !m.baslik).forEach((m, j) => { cevaplar[m.key] = DONGU[(j + n) % DONGU.length]; if (l.tur === 'olcekli') seviyeler[m.key] = ((j + n) % 5) + 1 })
+    return { cevaplar, ...(l.tur === 'olcekli' ? { seviyeler } : {}), ...(l.kd ? { kd: NORMATIF.kusurDegerleri[(n * 5 + 4) % NORMATIF.kusurDegerleri.length] } : {}),
+      mutalaa: `${l.ad} yönünden yapılan değerlendirmede kurala aykırı hareketler yukarıda gösterilmiştir.`, ...extra }
+  }
+  const veri = (ids: string[], n: number, extra: (id: string) => Partial<NormatifKayit> = () => ({})): NormatifVeri => ({ listeler: ids, kayit: Object.fromEntries(ids.map((id) => [id, kayit(id, n, extra(id))])) })
+  const surucuSet = [['srnk-4', 'prkn'], ['srnk-2', 'mtsklt-hareket', 'mtsklt-ekipman'], ['srnk-1', 'srnk-5']]
+  cd.suruculer.forEach((s, i) => { (s as Record<string, unknown>).normatif = veri(surucuSet[i % 3], i, (id) => (id.startsWith('mtsklt') || id === 'prkn' ? { hiz: [30, 60, 95][i % 3] } : {})) })
+  cd.yayalar.forEach((y, i) => { (y as Record<string, unknown>).normatif = veri(['yynk'], i) })
+  cd.yolcular.forEach((y, i) => { (y as Record<string, unknown>).normatif = veri(['ylc'], i) })
+  cd.normatif = veri(NORMATIF.listeler.filter((l) => l.kapsam === 'dosya').map((l) => l.id), 0, () => ({ sorumluKurum: 'Çankaya Belediyesi' }))
+  cd.rapor = { bolumler: {}, haricKartlar: [] }
+  return cd
+}
+
+function yaz(file: string, c: CaseData) {
+  const defs = effectiveFactors(DEFAULT_SETTINGS).filter((d) => !d.draft)
+  const wb = XLSX.utils.book_new()
+  for (const [name, aoa] of Object.entries(caseToSheets(c, defs))) XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), name)
+  writeFileSync(file, XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }))
+}
+
+mkdirSync(OUT, { recursive: true })
+const dolu = doldur()
+yaz(`${OUT}/SERES_ornek_dolu.xlsx`, dolu)
+const bos = normalizeCase({ ...newCase('2.0.0', 'paket'), title: 'Boş SERES veri şablonu', araclar: [{}, {}, {}], suruculer: [{}, {}, {}], yayalar: [{}], yolcular: [{}] } as CaseData)
+yaz(`${OUT}/SERES_veri_sablonu_bos.xlsx`, bos)
+const sonuc = evaluateAll(dolu, DEFAULT_SETTINGS)
+const dur: Record<string, number> = {}
+for (const k of sonuc.values()) { const d = k.result.durum || '(boş)'; dur[d] = (dur[d] ?? 0) + 1 }
+console.log(`dolu: ${dolu.factorEntries.length} kart girişi, ${dolu.araclar.length} araç / ${dolu.suruculer.length} sürücü / ${dolu.yayalar.length} yaya / ${dolu.yolcular.length} yolcu`)
+console.log('durum dağılımı:', JSON.stringify(dur))
+if (process.env.DEBUG_TANIMSIZ) for (const k of sonuc.values()) if (!k.result.durumDefined) console.log('TANIMSIZ', k.def.id, k.def.template, k.def.statusProfile, JSON.stringify(k.result.incelemeDurumu))
