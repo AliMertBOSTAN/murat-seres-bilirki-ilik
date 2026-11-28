@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import type { ModuleDefinition, ModuleManifest } from '../types'
 import { solarPosition, glareForVehicle, raporCumlesi, type ThetaBand } from './solar'
 import { useCaseStore } from '@/store/caseStore'
@@ -39,26 +39,8 @@ export const manifest: ModuleManifest = {
   goldenTests: 'tests/golden/gunes.test.ts',
 }
 
-export interface GunesCompute { ok: boolean; reason?: string; sun?: ReturnType<typeof solarPosition>; araclar: { index: number; heading: number | undefined; g?: ReturnType<typeof glareForVehicle>; cumle?: string }[] }
-
-export function computeGunes(caseData: ReturnType<typeof useCaseStore.getState>['caseData'], settings: ReturnType<typeof useSettingsStore.getState>['settings']): GunesCompute {
-  const m = (caseData.modules['gunes-etkenligi'] ?? {}) as { utcOfset?: number; konum?: { lat?: number; lon?: number } }
-  const date = String(caseData.kazaYeri.tarih ?? '').slice(0, 10)
-  const time = String(caseData.kazaYeri.saat ?? '').slice(0, 5)
-  const konum = m.konum?.lat !== undefined ? m.konum : caseData.kazaYeri.konum
-  if (!date || !time) return { ok: false, reason: 'Kaza tarihi ve saati (Grş 1!D27, D29) gerekli.', araclar: [] }
-  if (!konum || konum.lat === undefined || konum.lon === undefined) return { ok: false, reason: 'Konum (enlem/boylam) gerekli — haritadan seçin veya elle girin.', araclar: [] }
-  const sun = solarPosition({ date, time, utcOffset: m.utcOfset ?? settings.gunes.varsayilanUtcOfset, lat: Number(konum.lat), lon: Number(konum.lon) })
-  const bands = settings.gunes.thetaBands as ThetaBand[]
-  const araclar = caseData.araclar.map((a, i) => {
-    const heading = parseNumberTR(a.seyirYonu)
-    if (heading === undefined) return { index: i, heading }
-    const s = caseData.suruculer[i] ?? {}
-    const g = glareForVehicle(sun, { heading, pitch: parseNumberTR(s.bakisEgimi) ?? settings.gunes.varsayilanPitch, hizKmS: parseNumberTR(a.hiz) ?? 50, reaksiyonS: parseNumberTR(s.reaksiyonSuresi) ?? settings.gunes.varsayilanReaksiyon }, bands, { pitch: settings.gunes.varsayilanPitch, hiz: 50, reaksiyon: settings.gunes.varsayilanReaksiyon })
-    return { index: i, heading, g, cumle: raporCumlesi(sun, g) }
-  })
-  return { ok: true, sun, araclar }
-}
+export { computeGunes, type GunesCompute } from './compute'
+import { computeGunes } from './compute'
 
 const f1 = (x: number | undefined) => (x === undefined ? '—' : formatNumberTR(x, 2))
 
@@ -71,7 +53,7 @@ function GunesPage() {
   const tab = alt ?? 'model'
   const res = useMemo(() => computeGunes(c, settings), [c, settings])
   const m = (c.modules['gunes-etkenligi'] ?? {}) as { utcOfset?: number; konum?: { lat?: number; lon?: number } }
-  const konum = (m.konum?.lat !== undefined ? m.konum : c.kazaYeri.konum) ?? undefined
+  const konum = (c.kazaYeri.konum?.lat !== undefined ? c.kazaYeri.konum : m.konum) ?? undefined
   const [showExcelBug, setShowExcelBug] = useState(false)
   const tabs = manifest.pages.map((p) => ({ id: p.route.split('/').pop() === 'gunes' ? 'model' : p.route.split('/').pop()!, label: p.title }))
   const cnt = content as { model: { baslik: string; aciklama: string; kullanim: string[]; notlarKaynak: string }; kurumsalModel: string[]; hesapSatirlari: { row: number; cells: Record<string, unknown>; formulas: Record<string, string> }[]; siniflandirma: { row: number; cells: Record<string, unknown> }[] }
@@ -106,6 +88,7 @@ function GunesPage() {
                 <Field label="Enlem (°)"><TextInput value={konum?.lat ?? ''} onChange={(v) => setField('kazaYeri.konum', { lat: parseNumberTR(v) ?? 0, lon: konum?.lon ?? 0 })} placeholder="40,0806" /></Field>
                 <Field label="Boylam (°)"><TextInput value={konum?.lon ?? ''} onChange={(v) => setField('kazaYeri.konum', { lat: konum?.lat ?? 0, lon: parseNumberTR(v) ?? 0 })} placeholder="29,5097" /></Field>
               </div>
+              <div className="rounded-lg bg-camgobegi-100/60 px-3 py-2 text-xs text-lacivert">Tarih, saat, konum ve araçlar <b>Veri Girişi</b>'nden gelir; burada değiştirilen değer Veri Girişi'nde de değişir. Araç sayısı: <b>{c.araclar.length}</b> (Veri Girişi › Araçlar). <Link className="underline" to="/dosya/veri#gunes-konum">Konumu Veri Girişi'nde düzenle</Link> · <Link className="underline" to="/dosya/veri#gunes-arac">Araç seyir bilgisi</Link></div>
               <div className="etiket">Araçlar (heading / hız / sürücü reaksiyon / pitch)</div>
               {c.araclar.map((a, i) => (
                 <div key={i} className="grid grid-cols-5 items-end gap-2 rounded-lg bg-krem p-2 text-xs">

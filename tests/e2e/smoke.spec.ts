@@ -141,6 +141,38 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await expect(page.getByText('Etkin frenleme izi (tek evre)')).toBeVisible()
   })
 
+  test('menüde "Zaman–Mesafe Analizi (geliştiriliyor)" yok; eski adres Görüş – Fren İzi – Hız bölümüne gider', async ({ page }) => {
+    await page.goto('/dosya/giris')
+    await expect(page.locator('aside nav').getByText(/Zaman–Mesafe/)).toHaveCount(0)
+    await page.goto('/modul/zaman-mesafe')
+    await expect(page).toHaveURL(/\/analiz\/yer-istatistik/)
+    await expect(page.getByText('Modül geliştiriliyor')).toHaveCount(0)
+  })
+
+  test("Güneş Etkenliği verisini Veri Girişi'nden alır: konum (1. Kaza Yer ve Zamanı), araç sayısı ve seyir yönü (Araçlar)", async ({ page }) => {
+    await page.goto('/dosya/giris')
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
+    await page.getByRole('tab', { name: /1\. Kaza Yer ve Zamanı/ }).click()
+    const k = page.locator('#gunes-konum')
+    await k.getByLabel('Enlem').fill('40,1')
+    await k.getByLabel('Boylam').fill('32,4')
+    await expect(k.getByText(/Güneş: elevasyon/)).toBeVisible()
+    const aracSekmesi = page.getByRole('tab', { name: /5\. Araçlar/ })
+    const aracSayisi = Number((await aracSekmesi.innerText()).match(/(\d+)\s*$/)?.[1])
+    expect(aracSayisi).toBeGreaterThan(0)
+    await aracSekmesi.click()
+    const a = page.locator('#gunes-arac')
+    await a.getByLabel('Seyir yönü').fill('45')
+    await expect(a.getByText(/θ .*K = /)).toBeVisible()
+    await page.locator('aside nav').getByRole('link', { name: /Güneş Etkenliği/ }).click()
+    await page.getByRole('tab', { name: 'Vaka Girişi' }).click()
+    await expect(page.getByText(new RegExp(`Araç sayısı: ${aracSayisi}`))).toBeVisible() // Veri Girişi › Araçlar ile aynı
+    await page.getByRole('tab', { name: 'Hesap' }).click()
+    await expect(page.getByText('1. Araç')).toBeVisible()
+    await expect(page.getByText(/heading yok/)).toHaveCount(0)
+  })
+
   test('sonuç, rapor önizleme ve güneş modülü açılır', async ({ page }) => {
     await page.goto('/dosya/giris')
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()

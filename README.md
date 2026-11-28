@@ -109,6 +109,13 @@ Yönetici, **Ayarlar › Kullanıcılar** sekmesinden test kullanıcısı (kulla
 - Parola düz metin saklanmaz (PBKDF2-SHA256, tuzlu); sonradan görüntülenemez. Silinen kullanıcının açık oturumu bir sonraki denetimde (açılış / sekmeye dönüş) kapanır.
 - Uç noktalar: `POST /api/auth-login`, `GET /api/auth-me`, `GET|POST|DELETE /api/users`, `POST /api/usage`. Ortak çekirdek `netlify/functions/_usersCore.ts` (yerel `npm run dev` aynı kodu kullanır). Statik önizlemede (`npm run preview`) kullanıcı deposu yoktur.
 
+## Güneş Etkenliği — Veri Girişi bağlantısı
+
+Güneş modülü verisini Veri Girişi'nden alır (tek kaynak; modül sayfasında değiştirilen değer Veri Girişi'nde de değişir):
+- **1. Kaza Yer ve Zamanı › Kaza yeri konumu**: enlem / boylam (`kazaYeri.konum`), harita ve "İl / ilçe merkezine git" (yalnız il ve ilçe adı OpenStreetMap Nominatim'e gönderilir; sonuç yaklaşıktır, kaza noktası haritadan seçilir). Tarih ve saat de bu sekmeden.
+- **Araçlar › seyir bilgisi**: seyir yönü (°) ve hız (`araclar[i].seyirYonu`, `araclar[i].hiz`); araç sayısı Veri Girişi'ndeki araçlar kadardır. Haritadaki oklar seyir yönünü değiştirir.
+- Veri şablonunda konum Dosya sayfasında, seyir yönü / hız Araçlar sayfasında. Hesap `src/modules/gunes-etkenligi/compute.ts`.
+
 ## Görüş Mesafesi – Fren İzi – Hız modülü
 
 Kaynak `Gorus_Mesafesi_Fren_Izi_Hiz_Analiz_Sistemi.xlsx` (içerik: `scripts/extract/build_gorus_fren_hiz.py` → `content/modules/gorus-fren-hiz/content.json`; `build:content` adım [6b]).

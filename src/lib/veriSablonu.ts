@@ -65,7 +65,10 @@ export function varlikAlanlari(kind: EntityKind): { path: string; label: string;
     return { path: f.path, label: f.label, listKey: opts.length ? (f.listId ?? `alan:${f.path}`) : null, options: opts }
   })
   // Görüş – Fren izi – Hız modülü (ölçüm girdileri + detay inceleme kayıtları)
-  const modul = kind === 'suruculer' ? GFH_SABLON_ALANLARI.map((f) => ({ path: f.path, label: f.label, listKey: f.options ? `alan:${f.path}` : null, options: f.options ?? [] })) : []
+  const modul = kind === 'suruculer' ? GFH_SABLON_ALANLARI.map((f) => ({ path: f.path, label: f.label, listKey: f.options ? `alan:${f.path}` : null, options: f.options ?? [] }))
+    // Güneş Etkenliği: aracın seyir yönü ve hızı
+    : kind === 'araclar' ? [{ path: 'araclar[].seyirYonu', label: 'Güneş Etkenliği · Seyir yönü (°; 0 = K, 90 = D)', listKey: null, options: [] }, { path: 'araclar[].hiz', label: 'Güneş Etkenliği · Aracın hızı (km/sa)', listKey: null, options: [] }].filter((f) => !temel.some((t) => t.path === f.path))
+    : []
   return [...temel, ...modul]
 }
 

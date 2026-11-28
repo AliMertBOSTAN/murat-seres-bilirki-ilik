@@ -45,6 +45,8 @@ export const router = createBrowserRouter([
       { path: 'modul/kacinma', element: <ModulePage module={MODULE_BY_ID.get('kacinma-mutalaa')} /> },
       { path: 'modul/gunes', element: <ModulePage module={MODULE_BY_ID.get('gunes-etkenligi')} /> },
       { path: 'modul/gunes/:alt', element: <ModulePage module={MODULE_BY_ID.get('gunes-etkenligi')} /> },
+      // eski bağlantı: Zaman–Mesafe Analizi → Görüş – Fren İzi – Hız (1. Kazanın Yeri sayfası)
+      { path: 'modul/zaman-mesafe', element: <Navigate to="/analiz/yer-istatistik#gfh" replace /> },
       { path: 'modul/:id', element: <ModuleRoute /> },
       { path: 'bag-haritasi', element: <BagHaritasiPage /> },
       { path: 'rapor/onizleme', element: <RaporOnizlemePage /> },

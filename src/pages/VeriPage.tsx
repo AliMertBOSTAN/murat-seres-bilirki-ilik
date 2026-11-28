@@ -11,6 +11,7 @@ import { kosulSecimEslesir } from '@/engine/selectors'
 import { isaretlenebilir } from '@/engine/etkili'
 import { EtkiliIsaret } from '@/components/EtkiliUyari'
 import { GfhVeriGirisi } from '@/modules/gorus-fren-hiz/ui'
+import { GunesAracGirisi, GunesKonumGirisi } from '@/modules/gunes-etkenligi/VeriGirisi'
 import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
 import { getPath } from '@/engine/path'
 import { weekdayTR, formatDateTR, formatTimeTR } from '@/engine/excel-compat'
@@ -60,6 +61,11 @@ export function VeriPage() {
     if (!h) return
     const base = h.replace(/^alan-/, '').replace(/\[\d+\]/, '[]')
     // Görüş – Fren izi – Hız modül alanları Sürücüler sekmesindedir
+    if (h === 'gunes-konum' || h === 'gunes-arac') {
+      setTab(h === 'gunes-konum' ? 'yer-zaman' : 'araclar')
+      setTimeout(() => document.getElementById(h)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
+      return
+    }
     if (h === 'gfh-veri' || base.startsWith('suruculer[].gfh.')) {
       setTab('suruculer')
       const mm = /\[(\d+)\]/.exec(h)
@@ -172,6 +178,8 @@ export function VeriPage() {
               {rows.filter((f) => f.kind !== 'header' && f.path).map((f) => <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
             </div>
             {tab === 'suruculer' && <GfhVeriGirisi idx={idx} />}
+            {tab === 'yer-zaman' && <GunesKonumGirisi />}
+            {tab === 'araclar' && <GunesAracGirisi idx={idx} />}
             {tab === 'yer-zaman' && (
               <div className="mt-5">
                 <div className="etiket mb-2">Yer bilgisi — Tanım!K52:K54 ek alanları</div>

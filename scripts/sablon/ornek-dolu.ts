@@ -145,7 +145,7 @@ function doldur(): CaseData {
   })
   cd.suruculer.forEach((s, i) => { (s as Record<string, unknown>).gfh = { ...gfhGirdi[i % 3], inceleme: gfhInceleme(i % 3) } })
   // μ tablosunun satır / sütununu belirleyen alanlar: araç cinsi (5.1) ve yol yüzeyi (3.5) / hava durumu (2.3)
-  cd.araclar.forEach((a, i) => { (a as Record<string, unknown>).cinsi = ['Otomobil', 'Kamyon', 'Motosiklet'][i % 3] })
+  cd.araclar.forEach((a, i) => { Object.assign(a as Record<string, unknown>, { cinsi: ['Otomobil', 'Kamyon', 'Motosiklet'][i % 3], seyirYonu: [265, 85, 180][i % 3], hiz: [62, 48, 35][i % 3] }) }) // seyir yönü / hız: Güneş Etkenliği
   cd.yolCevre.yolYuzeyi = 'Islak'; cd.yolCevre.havaDurumu = 'Yağmur'
   // Veri girişinde "etkili olabilir" işaretleri (kartlarda / bölüm sayfalarında uyarı)
   cd.etkili = ['yolCevre.gunDurumu', 'yolCevre.havaDurumu', 'suruculer[0].alkol', 'suruculer[2].gfh.gorusMesafesi', 'suruculer[1].psikoFizikselSuphe', 'araclar[0].cinsi', 'yayalar[1].kazaSonucu']

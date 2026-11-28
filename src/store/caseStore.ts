@@ -49,6 +49,8 @@ function sampleCase(): CaseData {
   s.dosya.dosyaTuru = (s.dosya.dosyaTuru as typeof s.dosya.dosyaTuru) ?? 'ceza'
   s.dosya.mahkemeNo = typeof s.dosya.mahkemeNo === 'number' ? s.dosya.mahkemeNo : 1
   s.dosya.dosyaNo = s.dosya.dosyaNo || '2025/216 ESAS'
+  // Güneş Etkenliği örneği: Excel'de seyir yönü / hız yok — örnek değerler (konum aşağıda Ayaş için atanır)
+  s.araclar.forEach((a, i) => { if (a.seyirYonu === undefined) a.seyirYonu = [270, 90, 180][i % 3]; if (a.hiz === undefined) a.hiz = [60, 45, 30][i % 3] })
   // Görüş – Fren izi – Hız: Excel'in kendi örnek satırları ('Sürücü Analizi' 5–6) ilk sürücülere
   GFH.ornekSatirlar.forEach((r, i) => {
     while (s.suruculer.length <= i) s.suruculer.push({})

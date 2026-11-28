@@ -33,6 +33,7 @@ export function KonumSecici({ konum, headings, sunAzimuth, onKonum, onHeading }:
     })
     if (sunAzimuth !== undefined) L.polyline([p, dest(sunAzimuth, 200)], { color: '#f59e0b', weight: 2, dashArray: '6 6' }).addTo(g).bindTooltip(`Güneş azimut ${sunAzimuth.toFixed(1)}°`)
     if (m.getZoom() < 10) m.setView(p, 15)
+    else if (!m.getBounds().contains(p)) m.setView(p, Math.max(m.getZoom(), 13))
   }, [konum, headings, sunAzimuth])
   return <div ref={ref} className="h-80 w-full rounded-lg border border-krem-200" />
 }

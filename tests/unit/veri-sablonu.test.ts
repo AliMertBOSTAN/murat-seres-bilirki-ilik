@@ -104,6 +104,16 @@ describe('SERES veri şablonu', () => {
     expect((c.suruculer[1].gfh as { inceleme: Record<string, string> }).inceleme.frenIziNitelik).toBe('Kesintili / kısmi iz')
   })
 
+  it('Güneş Etkenliği verisi Veri Girişi alanlarından: konum (Dosya) + araç sayısı, seyir yönü, hız (Araçlar)', async () => {
+    const { computeGunes } = await import('@/modules/gunes-etkenligi/compute')
+    expect(c.kazaYeri.konum).toEqual({ lat: 39.9255, lon: 32.8597 })
+    expect(c.araclar.map((a) => [a.seyirYonu, a.hiz])).toEqual([[265, 62], [85, 48], [180, 35]])
+    const r = computeGunes(c, DEFAULT_SETTINGS)
+    expect(r.ok).toBe(true)
+    expect(r.araclar.length).toBe(3)
+    expect(r.araclar.every((a) => a.g)).toBe(true)
+  })
+
   it('boş şablon da tanınır; içe aktarınca boş dosya olur', () => {
     const b = oku('ornek-dosyalar/SERES_veri_sablonu_bos.xlsx')
     expect(isVeriSablonu(b)).toBe(true)

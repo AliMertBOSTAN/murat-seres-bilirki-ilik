@@ -15,7 +15,7 @@ export const MODULE_DEFS: ModuleDefinition[] = [
   gorusFrenHizModule,
   skeleton('istatistik-risk', 'İstatistik ve Risk Modülü', 'Yol kesimi, nüfus ve taşıt verilerinden risk ve olası sıklık değerlendirmesi (bağımsız eklenti olarak).'),
   skeleton('ayna', 'Ayna Görüş Analizi', 'Araç aynalarının görüş alanı ve kör nokta değerlendirmesi.'),
-  skeleton('zaman-mesafe', 'Zaman–Mesafe Analizi', 'Araçların zaman–mesafe diyagramı, görüş mesafesi ve reaksiyon süresi hesapları.'),
+  // Zaman–Mesafe Analizi kaldırıldı: görüş mesafesi, tepki ve durma mesafesi hesapları Görüş – Fren İzi – Hız modülünde (1. Kazanın Yeri sayfası)
   skeleton('sorumluluk', 'Sorumluluk Puanlaması', 'Sürücü, araç sahibi ve kurumlar için temel kusur puanlaması.'),
   skeleton('kavsak', 'Kavşak Analizi', 'Kavşak geometrisi, geçiş önceliği ve sinyalizasyon değerlendirmesi.'),
   skeleton('iz-analizi', 'İz Analizi', 'Araç yükü, lastik, kayma, sürüklenme ve fren izleri ile ölü/yaralıya ait izlerin değerlendirilmesi.'),
