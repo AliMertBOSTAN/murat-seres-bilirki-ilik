@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ALL_FACTORS, STATUS_PROFILE_BY_ID, SAMPLE_CASE_V1 as SAMPLE_CASE, EXCEL_MAP, CONSTANTS, CONTENT_VERSION } from '../../src/content'
+import { FACTOR_BY_ID, ALL_FACTORS, STATUS_PROFILE_BY_ID, SAMPLE_CASE_V1 as SAMPLE_CASE, EXCEL_MAP, CONSTANTS, CONTENT_VERSION } from '../../src/content'
 import { evaluateFactor } from '../../src/engine/factor'
 import { buildSummary } from '../../src/engine/summary'
 import { weekdayTR, eqTR, concatenate } from '../../src/engine/excel-compat'
@@ -61,7 +61,9 @@ describe('Etken kartları — Excel kayıtlı değerleri (tüm rapor sayfaları)
       // Ek dosya bayrağı (V başlık satırı) — formüllü ise
       if (def.ekDosya.kind === 'rule' && hasCell(card.sheet, `V${card.titleRow}`)) {
         const expF = normText(cached(card.sheet, `V${card.titleRow}`))
-        if (!expF.startsWith('#')) expect(r.ekDosyaBayragi).toBe(expF)
+        // Birleşik bölümde v1 Saat/Dakika (Excel 1.4.) 2.2 numarasını taşır
+        const beklenen = def.id === 'yol-cevre.saat-dakika' ? expF.replace(/^1\.4\./, '2.2.') : expF
+        if (!expF.startsWith('#')) expect(r.ekDosyaBayragi).toBe(beklenen)
       }
       // Açıklama / Nedensellik / Sorun
       for (const [key, got] of [['aciklama', r.aciklama], ['nedensellik', r.nedensellik], ['sorun', r.sorunAciklama]] as const) {
@@ -76,7 +78,8 @@ describe('Etken kartları — Excel kayıtlı değerleri (tüm rapor sayfaları)
 })
 
 describe('Sayfa 3 örnek beklentileri (§11.1)', () => {
-  const byTitle = (t: string) => ALL_FACTORS.find((f) => f.sourceRef.sheet === '3' && f.title.replace(/\s+/g, ' ').startsWith(t))!
+  // Birleşik bölümde v1 "1.4. SAAT/DAKİKA" kartı 2.2 olarak yer alır (kimlik yol-cevre.saat-dakika aynı)
+  const byTitle = (t: string) => (t === '1.4. SAAT/DAKİKA' ? FACTOR_BY_ID.get('yol-cevre.saat-dakika') : ALL_FACTORS.find((f) => f.sourceRef.sheet === '3' && f.title.replace(/\s+/g, ' ').startsWith(t)))!
   const ev = (t: string) => evaluateFactor(byTitle(t), entryById.get(byTitle(t).id), ctx)
   it('durumlar', () => {
     expect(ev('1.4. SAAT/DAKİKA').durum).toBe('İNCELENMELİ')
@@ -112,11 +115,13 @@ describe('sonuç1', () => {
       const entry = entryById.get(def.id)
       return { def, result: evaluateFactor(def, entry, ctx), muteala: String(entry?.excelMuteala ?? '') }
     })
-    const s = buildSummary(results, ['yol-cevre'])
+    // v1 '3' sayfası kartları artık birleşik "2. Yol ve Çevre Elemanları" bölümünde (group yol-elemanlari)
+    const s = buildSummary(results, ['yol-elemanlari'])
     expect(s.count).toBe(cached('sonuç1', 'A1'))
     expect(s.count).toBe(10)
     const titles = s.rows.map((r) => r.title.trim())
-    for (let i = 4; i <= 13; i++) expect(titles).toContain(normText(cached('sonuç1', `B${i}`)).trim())
+    const yeniAd = (t: string) => (t.startsWith('1.4. SAAT/DAKİKA') ? '2.2 SAAT/DAKİKA' : t) // birleşik bölüm numarası
+    for (let i = 4; i <= 13; i++) expect(titles).toContain(yeniAd(normText(cached('sonuç1', `B${i}`)).trim()))
     const gun = s.rows.find((r) => r.title.startsWith('2.1'))!
     expect(gun.durum).toBe('ETKEN'); expect(gun.muteala).toBe('murat rasim seres')
     expect(s.rows.find((r) => r.title.startsWith('2.22.3'))!.muteala).toBe('sakıncası yok')

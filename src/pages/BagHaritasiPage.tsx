@@ -43,7 +43,7 @@ export function BagHaritasiPage() {
       <Tabs tabs={[{ id: 'harita', label: 'Bağ Haritası' }, { id: 'kontroller', label: 'Kontroller', count: checks.length + registry.length }]} value={tab} onChange={setTab} />
       {tab === 'harita' && (
         <div className="mt-4">
-          <div className="mb-2 seg">{['yol-elemanlari', 'arac', 'arac-st02', 'surucu', 'yolcu', 'yaya', ...(settings.showLegacy ? ['yol-cevre'] : [])].map((g) => <button key={g} aria-pressed={group === g} onClick={() => setGroup(g)}>{g}</button>)}</div>
+          <div className="mb-2 seg">{['yol-elemanlari', 'arac-st02', 'arac', 'surucu', 'yolcu', 'yaya'].map((g) => <button key={g} aria-pressed={group === g} onClick={() => setGroup(g)}>{g}</button>)}</div>
           <div className="kart h-[70vh] overflow-hidden">
             <ReactFlow nodes={nodes} edges={edges} fitView minZoom={0.1} nodesDraggable={false}><Background color="#e8dfd0" /><Controls /><MiniMap pannable zoomable /></ReactFlow>
           </div>

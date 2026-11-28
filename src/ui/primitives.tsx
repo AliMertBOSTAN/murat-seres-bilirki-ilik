@@ -60,8 +60,9 @@ export function Segmented<T extends string>({ options, value, onChange, labels, 
 
 export function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label?: ReactNode }) {
   return (
-    <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
-      <span role="switch" aria-checked={checked} tabIndex={0} onClick={() => onChange(!checked)} onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); onChange(!checked) } }}
+    // Etiketin tamamı tıklanabilir (yalnız küçük düğme değil); klavye: Boşluk / Enter
+    <label className="inline-flex cursor-pointer items-center gap-2 text-sm" onClick={(e) => { e.preventDefault(); onChange(!checked) }}>
+      <span role="switch" aria-checked={checked} tabIndex={0} onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); onChange(!checked) } }}
         className={cn('relative h-5 w-9 rounded-full transition-colors', checked ? 'bg-camgobegi' : 'bg-krem-200')}>
         <span className={cn('absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-4.5' : 'translate-x-0.5')} />
       </span>

@@ -9,7 +9,7 @@
  *   V{t}     ek dosya bayrağı                 → durum ETKEN/İNCELENMELİ ise başlık
  *   F{t+16} / F{t+18} / F{t+20}               → somut tespit / inceleme durumu / tedbir (liste seçimleri)
  */
-import type { FactorDef, FactorEntry, FactorResult, ProvenanceStep, St02Content, St02Entry } from './types'
+import type { FactorDef, FactorEntry, FactorResult, ProvenanceStep, St02Content, St02Entry, TamamlayiciEslesme } from './types'
 import { DEFAULT_ENGINE_SETTINGS } from './types'
 import type { EvalContext } from './factor'
 import { eqTR, excelText } from './excel-compat'
@@ -107,12 +107,22 @@ export function evaluateSt02(def: FactorDef, entry: FactorEntry | undefined, ctx
   const deliller = delilListesi(e).map((v) => { const hit = st.delilKodlama.find((d) => (d.kod && eqTR(d.kod, v)) || eqTR(d.alan, v)); return hit ? `${hit.kod || hit.alan}${hit.kod && hit.alan ? ` (${hit.alan}${hit.kaynak ? ` · ${hit.kaynak}` : ''})` : ''}` : v })
   prov.push({ step: 'Kütüphane', detail: `İçerik v${ctx.contentVersion ?? '2.0.0'} › ${def.id} (${def.sourceRef.library.sheet ?? "Tanım"}!${def.sourceRef.library.cell ?? "?"})`, source: `${def.sourceRef.library.sheet}!${def.sourceRef.library.cell}` })
 
+  // Birleşik bölüm: eski şablonun (v1 Yol ve Çevre) seçilen sınıfa ait metinleri
+  const yalin = (t: unknown) => norm(t).replace(/^\s*\d+[.)]?\s*/, '')
+  const tamamlayici: TamamlayiciEslesme[] = []
+  for (const t of def.tamamlayicilar ?? []) {
+    const hit = t.secenekler.find((o) => eqTR(yalin(o.ad), yalin(sinif?.ad ?? sinifKey)) || eqTR(yalin(o.ad), yalin(sinifKey)) || (input !== '' && eqTR(yalin(o.ad), yalin(input))))
+    const m: TamamlayiciEslesme = { baslik: t.baslik, kaynak: t.kaynak, ad: hit?.ad ?? '', ...t.genel, ...(hit ? { aciklama: hit.aciklama, nedensellik: hit.nedensellik, sorun: hit.sorun, sonuc: hit.sonuc } : {}) }
+    if (m.aciklama || m.nedensellik || m.sorun || m.sonuc) { tamamlayici.push(m); prov.push({ step: 'Tamamlayıcı (eski şablon)', detail: `${t.baslik}${hit ? ` › "${hit.ad}"` : ' › etken düzeyi metin'}`, source: t.kaynak }) }
+  }
+
   const st02 = {
     derece, teknikTanim: d?.teknikTanim ?? '', uygulama: d?.uygulama ?? '',
     sinifKod: sinif?.kod ?? '', sinifAd: sinif?.ad ?? (sinifKey || ''), sinifAciklama: sinifAciklamasi(st, sinif, sinifKey),
     somutTespit: somutlar.map((x) => x.metin).join('; '), somutKod: somutlar.map((x) => x.kod).filter(Boolean).join(', '), incelemeDurumu: inc?.metin ?? norm(e.incelemeDurumu), incelemeKod: inc?.kod ?? '',
     tedbir: tedbirler.map((x) => x.metin).join('; '), tedbirKod: tedbirler.map((x) => x.kod).filter(Boolean).join(', '),
     delilKodlari: deliller.join('; '),
+    ...(tamamlayici.length ? { tamamlayici } : {}),
   }
   const extra: { label: string; text: string }[] = []
   if (somutlar.length) extra.push({ label: somutlar.length > 1 ? '6. Somut tespitler' : '6. Somut tespit', text: somutlar.map((x) => `${x.kod ? x.kod + ' — ' : ''}${x.metin}`).join('; ') })

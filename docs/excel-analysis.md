@@ -168,37 +168,6 @@ graph LR
 
 | Grup | Kart | Değer kaynağı | Metin düzeyi | Durum profili | Excel |
 |---|---|---|---|---|---|
-| yol-cevre | `yol-cevre.gun-durumu` 2.1.  GÜN DURUMU | yolCevre.gunDurumu | option | yol-cevre | 3!B9 ← Tanım!B377 |
-| yol-cevre | `yol-cevre.saat-dakika` 1.4. SAAT/DAKİKA | kazaYeri.saat | factor | yol-cevre | 3!B19 ← Tanım!B386 |
-| yol-cevre | `yol-cevre.hava-durumu` 2.3. HAVA DURUMU | yolCevre.havaDurumu | mixed | yol-cevre | 3!B29 ← Tanım!B393 |
-| yol-cevre | `yol-cevre.yolun-sinifi` 2.4. YOLUN SINIFI | yolCevre.yolSinifi | mixed | yol-cevre | 3!B39 ← Tanım!B411 |
-| yol-cevre | `yol-cevre.yolun-akis-yonu` 2.5  YOLUN AKIŞ YÖNÜ | cardSelect | factor | yol-cevre | 3!B51 ← Tanım!B430 |
-| yol-cevre | `yol-cevre.yolun-kaplama-tipi` 2.6  YOLUN KAPLAMA TİPİ | cardSelect | mixed | yol-cevre | 3!B61 ← Tanım!B436 |
-| yol-cevre | `yol-cevre.yolun-yuzeyi` 2.7 Yolun Yüzeyi | cardSelect | option | yol-cevre | 3!B72 ← Tanım!B444 |
-| yol-cevre | `yol-cevre.kazaya-etki-eden-yol-yuzey-hatalari` 2.8  KAZAYA ETKİ EDEN YOL YÜZEY HATALARI | cardSelect | option | yol-cevre | 3!B82 ← Tanım!B456 |
-| yol-cevre | `yol-cevre.kazanin-meydana-geldigi-yerin-konumu` 2.9  KAZANIN MEYDANA GELDİĞİ YERİN KONUMU | cardSelect | mixed | yol-cevre | 3!B92 ← Tanım!B466 |
-| yol-cevre | `yol-cevre.yolun-cevre-ozelligi` 2.10  YOLUN ÇEVRE ÖZELLİĞİ | cardSelect | option | yol-cevre | 3!B102 ← Tanım!B478 |
-| yol-cevre | `yol-cevre.serit-cizgisi` 2.11.1 Şerit Çizgisi | cardSelect | factor | yol-cevre | 3!B116 ← Tanım!B493 |
-| yol-cevre | `yol-cevre.yol-elemanlari` 2.13  yol elemanları | cardSelect | option | yol-cevre | 3!B133 ← Tanım!B521 |
-| yol-cevre | `yol-cevre.kaza-yeri-yatay-dikey-egimi` 2.14  KAZA YERİ YATAY DİKEY EĞİMİ | cardSelect | factor | yol-cevre | 3!B143 ← Tanım!B563 |
-| yol-cevre | `yol-cevre.kaza-yeri-isaretleme` 2.14.1  KAZA YERİ İŞARETLEME | cardSelect | factor | yol-cevre | 3!B153 ← Tanım!B570 |
-| yol-cevre | `yol-cevre.isikli-sesli-uyarilar` 2.15  IŞIKLI SESLİ UYARILAR | cardSelect | factor | yol-cevre | 3!B164 ← Tanım!B583 |
-| yol-cevre | `yol-cevre.kor-nokta-ve-gorus-engelleri` 2.16  KÖR NOKTA VE GÖRÜŞ ENGELLERİ | cardSelect | factor | yol-cevre | 3!B175 ← Tanım!B595 |
-| yol-cevre | `yol-cevre.yolda-calisma` 2.17  YOLDA ÇALIŞMA | cardSelect | factor | yol-cevre | 3!B185 ← Tanım!B606 |
-| yol-cevre | `yol-cevre.yolda-calisma-isaretleme-durumu` 2.18.  YOLDA ÇALIŞMA İŞARETLEME DURUMU | cardSelect | factor | yol-cevre | 3!B195 ← Tanım!B615 |
-| yol-cevre | `yol-cevre.gecit-ozellikleri` 2.19  GEÇİT ÖZELLİKLERİ | cardSelect | factor | yol-cevre | 3!B205 ← Tanım!B627 |
-| yol-cevre | `yol-cevre.aydinlatma-durumu` 2.20  AYDINLATMA DURUMU | cardSelect | factor | yol-cevre | 3!B215 ← Tanım!B637 |
-| yol-cevre | `yol-cevre.cevre-ve-diger-ozellikler` 2.21  ÇEVRE VE DİĞER ÖZELLİKLER | cardSelect | factor | yol-cevre | 3!B225 ← Tanım!B650 |
-| yol-cevre | `yol-cevre.yolun-ozelligi` 2.22  YOLUN ÖZELLİĞİ | cardSelect | factor | yol-cevre | 3!B235 ← Tanım!B664 |
-| yol-cevre | `yol-cevre.viraj` 2.22.2 Viraj | cardSelect | factor | yol-cevre | 3!B244 ← Tanım!B673 |
-| yol-cevre | `yol-cevre.duz-yol` 2.22.3. Düz Yol | cardSelect | factor | yol-cevre | 3!B253 ← Tanım!B675 |
-| yol-cevre | `yol-cevre.isikli-kontrol` 2.22.4  Işıklı Kontrol | cardSelect | factor | yol-cevre | 3!B263 ← Tanım!B677 |
-| yol-cevre | `yol-cevre.egimli-yol` 2.22.5  Eğimli Yol | cardSelect | factor | yol-cevre | 3!B272 ← Tanım!B679 |
-| yol-cevre | `yol-cevre.yaya-gecidi` 2.22.5  Yaya Geçidi | cardSelect | factor | yol-cevre | 3!B281 ← Tanım!B681 |
-| yol-cevre | `yol-cevre.diger` Diğer: ........................................ | cardSelect | factor | yol-cevre | 3!B290 ← Tanım!B683 |
-| yol-cevre | `yol-cevre.yolun-serit-sayisi` 2.11  YOLUN ŞERİT SAYISI | cardSelect | factor | yol-cevre | (taslak) ← Tanım!B491 |
-| yol-cevre | `yol-cevre.yolun-platformu` 2.12  YOLUN PLATFORMU | cardSelect | factor | yol-cevre | (taslak) ← Tanım!B516 |
-| yol-cevre | `yol-cevre.yolun-yapi-ozelligi` 2.22  YOLUN YAPI ÖZELLİĞİ | cardSelect | factor | yol-cevre | (taslak) ← Tanım!B672 |
 | arac | `arac.arac-cinsi` 4.2. Araç Cinsi | araclar[0].cinsi | factor | arac | 4!B11 ← Tanım!B954 |
 | arac | `arac.modeli-motor-gucu` 4.3.  Modeli - motor gücü | araclar[0].motorGucu | factor | arac | 4!B21 ← Tanım!B960 |
 | arac | `arac.markasi-rengi-tipi-kg` 4.4.1. Markası / Rengi/ Tipi/kg | araclar[0].ilkDarbeBolumu | factor | arac | 4!B31 ← Tanım!B967 |
@@ -347,39 +316,70 @@ graph LR
 | kaza-nedeni | `kaza-nedeni.kaza-icin-tedbir-alinabilirmi` 11.5. Kaza için tedbir alınabilirmi | cardSelect | factor | kisi | (taslak) ← Tanım!B1743 |
 | kaza-nedeni | `kaza-nedeni.kazanin-ozelligi` 11.6. kazanın Özelliği | cardSelect | factor | kisi | (taslak) ← Tanım!B1746 |
 | yol-elemanlari | `yol-elemanlari.gun-durumu` 2.1 GÜN DURUMU | yolCevre.gunDurumu | factor | st02 | 3.!B8 ← vtbn1!C43 |
+| yol-elemanlari | `yol-cevre.gun-durumu` 2.1.  GÜN DURUMU | yolCevre.gunDurumu | option | yol-cevre | 3!B9 ← Tanım!B377 |
+| yol-elemanlari | `yol-cevre.saat-dakika` 2.2 SAAT/DAKİKA | kazaYeri.saat | factor | yol-cevre | 3!B19 ← Tanım!B386 |
 | yol-elemanlari | `yol-elemanlari.saat-dakika` 2.2 SAAT/DAKİKA | kazaYeri.saat | factor | st02 | 3.!B38 ← Tanım!C130 |
 | yol-elemanlari | `yol-elemanlari.hava-durumu` 2.3 HAVA DURUMU | yolCevre.havaDurumu | factor | st02 | 3.!B68 ← vtbn1!C70 |
+| yol-elemanlari | `yol-cevre.hava-durumu` 2.3. HAVA DURUMU | yolCevre.havaDurumu | mixed | yol-cevre | 3!B29 ← Tanım!B393 |
 | yol-elemanlari | `yol-elemanlari.yolun-sinifi` 2.4 YOLUN SINIFI | yolCevre.yolSinifi | factor | st02 | 3.!B98 ← vtbn1!C110 |
+| yol-elemanlari | `yol-cevre.yolun-sinifi` 2.4. YOLUN SINIFI | yolCevre.yolSinifi | mixed | yol-cevre | 3!B39 ← Tanım!B411 |
 | yol-elemanlari | `yol-elemanlari.yolun-akis-yonu` 2.5 YOLUN AKIŞ YÖNÜ | yolCevre.akisYonu | factor | st02 | 3.!B128 ← vtbn1!C140 |
-| yol-elemanlari | `yol-elemanlari.yolun-tipi` 3.3 YOLUN TİPİ | yolCevre.yolTipi | factor | st02 | 3.!B158 ← Tanım!C290 |
+| yol-elemanlari | `yol-cevre.yolun-akis-yonu` 2.5  YOLUN AKIŞ YÖNÜ | cardSelect | factor | yol-cevre | 3!B51 ← Tanım!B430 |
+| yol-elemanlari | `yol-elemanlari.yolun-tipi` 2.5.1 YOLUN TİPİ | yolCevre.yolTipi | factor | st02 | 3.!B158 ← Tanım!C290 |
 | yol-elemanlari | `yol-elemanlari.yolun-kaplama-cinsi` 2.6 YOLUN KAPLAMA CİNSİ | yolCevre.kaplamaTipi | factor | st02 | 3.!B188 ← vtbn1!C180 |
+| yol-elemanlari | `yol-cevre.yolun-kaplama-tipi` 2.6  YOLUN KAPLAMA TİPİ | cardSelect | mixed | yol-cevre | 3!B61 ← Tanım!B436 |
 | yol-elemanlari | `yol-elemanlari.yolun-yuzeyi` 2.7 YOLUN YÜZEYİ | yolCevre.yolYuzeyi | factor | st02 | 3.!B218 ← vtbn1!C220 |
+| yol-elemanlari | `yol-cevre.yolun-yuzeyi` 2.7 Yolun Yüzeyi | cardSelect | option | yol-cevre | 3!B72 ← Tanım!B444 |
 | yol-elemanlari | `yol-elemanlari.kazaya-etki-eden-yol-yuzey-hatalari` 2.8 KAZAYA ETKİ EDEN YOL YÜZEY HATALARI | yolCevre.yolYuzeyHatalari | factor | st02 | (Tanım bloğu) ← vtbn1!C260 |
+| yol-elemanlari | `yol-cevre.kazaya-etki-eden-yol-yuzey-hatalari` 2.8  KAZAYA ETKİ EDEN YOL YÜZEY HATALARI | cardSelect | option | yol-cevre | 3!B82 ← Tanım!B456 |
 | yol-elemanlari | `yol-elemanlari.kazanin-meydana-geldigi-yerin-konumu` 2.9 KAZANIN MEYDANA GELDİĞİ YERİN KONUMU | yolCevre.yerinKonumu | factor | st02 | (Tanım bloğu) ← vtbn1!C300 |
+| yol-elemanlari | `yol-cevre.kazanin-meydana-geldigi-yerin-konumu` 2.9  KAZANIN MEYDANA GELDİĞİ YERİN KONUMU | cardSelect | mixed | yol-cevre | 3!B92 ← Tanım!B466 |
 | yol-elemanlari | `yol-elemanlari.yolun-cevre-ozelligi` 2.10 YOLUN ÇEVRE ÖZELLİĞİ | yolCevre.cevreOzelligi | factor | st02 | (Tanım bloğu) ← vtbn1!C340 |
+| yol-elemanlari | `yol-cevre.yolun-cevre-ozelligi` 2.10  YOLUN ÇEVRE ÖZELLİĞİ | cardSelect | option | yol-cevre | 3!B102 ← Tanım!B478 |
 | yol-elemanlari | `yol-elemanlari.yolun-serit-sayisi` 2.11 YOLUN ŞERİT SAYISI | yolCevre.seritSayisi | factor | st02 | (Tanım bloğu) ← vtbn1!C380 |
+| yol-elemanlari | `yol-cevre.yolun-serit-sayisi` 2.11  YOLUN ŞERİT SAYISI | cardSelect | factor | yol-cevre | (taslak) ← Tanım!B491 |
 | yol-elemanlari | `yol-elemanlari.yolun-serit-cizgisi` 2.11.1 YOLUN ŞERİT ÇİZGİSİ | yolEkipman.yolSeritCizgisi | factor | st02 | (Tanım bloğu) ← vtbn1!C420 |
+| yol-elemanlari | `yol-cevre.serit-cizgisi` 2.11.1 Şerit Çizgisi | cardSelect | factor | yol-cevre | 3!B116 ← Tanım!B493 |
 | yol-elemanlari | `yol-elemanlari.yolun-platformu` 2.12 YOLUN PLATFORMU | yolCevre.platform | factor | st02 | (Tanım bloğu) ← vtbn1!C460 |
+| yol-elemanlari | `yol-cevre.yolun-platformu` 2.12  YOLUN PLATFORMU | cardSelect | factor | yol-cevre | (taslak) ← Tanım!B516 |
 | yol-elemanlari | `yol-elemanlari.yol-elemanlari` 2.13 YOL ELEMANLARI | yolCevre.yolElemanlari | factor | st02 | (Tanım bloğu) ← vtbn1!C500 |
+| yol-elemanlari | `yol-cevre.yol-elemanlari` 2.13  yol elemanları | cardSelect | option | yol-cevre | 3!B133 ← Tanım!B521 |
 | yol-elemanlari | `yol-elemanlari.yolun-yatay-egimi` 2.14.1 YOLUN YATAY EĞİMİ | guzergah.yatay | factor | st02 | (Tanım bloğu) ← vtbn1!C540 |
 | yol-elemanlari | `yol-elemanlari.yolun-dikey-egimi` 2.14.2 YOLUN DİKEY EĞİMİ | guzergah.dikey | factor | st02 | (Tanım bloğu) ← vtbn1!C580 |
 | yol-elemanlari | `yol-elemanlari.kaza-yeri-isaretleme` 2.15 KAZA YERİ İŞARETLEME | yolCevre.kazaYeriIsaretleme | factor | st02 | (Tanım bloğu) ← vtbn1!C620 |
+| yol-elemanlari | `yol-cevre.kaza-yeri-isaretleme` 2.14.1  KAZA YERİ İŞARETLEME | cardSelect | factor | yol-cevre | 3!B153 ← Tanım!B570 |
 | yol-elemanlari | `yol-elemanlari.isikli-ve-sesli-uyarilar` 2.16 IŞIKLI VE SESLİ UYARILAR | yolCevre.isikliSesliUyari | factor | st02 | (Tanım bloğu) ← vtbn1!C660 |
+| yol-elemanlari | `yol-cevre.isikli-sesli-uyarilar` 2.15  IŞIKLI SESLİ UYARILAR | cardSelect | factor | yol-cevre | 3!B164 ← Tanım!B583 |
 | yol-elemanlari | `yol-elemanlari.kor-nokta-ve-gorus-engelleri` 2.17 KÖR NOKTA VE GÖRÜŞ ENGELLERİ | yolCevre.korNokta | factor | st02 | (Tanım bloğu) ← vtbn1!C700 |
+| yol-elemanlari | `yol-cevre.kor-nokta-ve-gorus-engelleri` 2.16  KÖR NOKTA VE GÖRÜŞ ENGELLERİ | cardSelect | factor | yol-cevre | 3!B175 ← Tanım!B595 |
 | yol-elemanlari | `yol-elemanlari.yolda-calisma` 2.18 YOLDA ÇALIŞMA | yolCevre.yoldaCalisma | factor | st02 | (Tanım bloğu) ← vtbn1!C740 |
+| yol-elemanlari | `yol-cevre.yolda-calisma` 2.17  YOLDA ÇALIŞMA | cardSelect | factor | yol-cevre | 3!B185 ← Tanım!B606 |
 | yol-elemanlari | `yol-elemanlari.yolda-calisma-isaretleme` 2.18.1 YOLDA ÇALIŞMA İŞARETLEME | yolCevre.yoldaCalismaIsaretleme | factor | st02 | (Tanım bloğu) ← vtbn1!C780 |
+| yol-elemanlari | `yol-cevre.yolda-calisma-isaretleme-durumu` 2.18.  YOLDA ÇALIŞMA İŞARETLEME DURUMU | cardSelect | factor | yol-cevre | 3!B195 ← Tanım!B615 |
 | yol-elemanlari | `yol-elemanlari.gecitler` 2.19 GEÇİTLER | yolCevre.gecitOzellikleri | factor | st02 | (Tanım bloğu) ← vtbn1!C820 |
+| yol-elemanlari | `yol-cevre.gecit-ozellikleri` 2.19  GEÇİT ÖZELLİKLERİ | cardSelect | factor | yol-cevre | 3!B205 ← Tanım!B627 |
+| yol-elemanlari | `yol-cevre.yaya-gecidi` 2.22.5  Yaya Geçidi | cardSelect | factor | yol-cevre | 3!B281 ← Tanım!B681 |
 | yol-elemanlari | `yol-elemanlari.yolda-aydinlatma-durumu` 2.20 YOLDA AYDINLATMA DURUMU | yolCevre.aydinlatma | factor | st02 | (Tanım bloğu) ← vtbn1!C860 |
+| yol-elemanlari | `yol-cevre.aydinlatma-durumu` 2.20  AYDINLATMA DURUMU | cardSelect | factor | yol-cevre | 3!B215 ← Tanım!B637 |
 | yol-elemanlari | `yol-elemanlari.cevre-ve-diger-ozellikler` 2.21 ÇEVRE VE DİĞER ÖZELLİKLER | yolCevre.cevreDiger | factor | st02 | (Tanım bloğu) ← vtbn1!C900 |
+| yol-elemanlari | `yol-cevre.cevre-ve-diger-ozellikler` 2.21  ÇEVRE VE DİĞER ÖZELLİKLER | cardSelect | factor | yol-cevre | 3!B225 ← Tanım!B650 |
 | yol-elemanlari | `yol-elemanlari.yolun-yuzeyi-2` 2.22 YOLUN YÜZEYİ | yolCevre.yolunOzelligi | factor | st02 | (Tanım bloğu) ← vtbn1!C940 |
+| yol-elemanlari | `yol-cevre.yolun-ozelligi` 2.22  YOLUN ÖZELLİĞİ | cardSelect | factor | yol-cevre | 3!B235 ← Tanım!B664 |
 | yol-elemanlari | `yol-elemanlari.yolun-yapi-ozelligi` 2.23 YOLUN YAPI ÖZELLİĞİ | yolCevre.yolunYapiOzelligi | factor | st02 | (Tanım bloğu) ← vtbn1!C980 |
+| yol-elemanlari | `yol-cevre.yolun-yapi-ozelligi` 2.22  YOLUN YAPI ÖZELLİĞİ | cardSelect | factor | yol-cevre | (taslak) ← Tanım!B672 |
 | yol-elemanlari | `yol-elemanlari.karakteristik-yol-yapisi` 2.23.1 KARAKTERİSTİK YOL YAPISI | guzergah.yatayDikey | factor | st02 | (Tanım bloğu) ← vtbn1!C1020 |
+| yol-elemanlari | `yol-cevre.kaza-yeri-yatay-dikey-egimi` 2.14  KAZA YERİ YATAY DİKEY EĞİMİ | cardSelect | factor | yol-cevre | 3!B143 ← Tanım!B563 |
 | yol-elemanlari | `yol-elemanlari.yolun-kesitsel-yapisal-duzeni` 2.23.2 YOLUN KESİTSEL / YAPISAL DÜZENİ | yolCevre.kesitselDuzen | factor | st02 | (Tanım bloğu) ← vtbn1!C1060 |
 | yol-elemanlari | `yol-elemanlari.duz-yol` 2.23.3 DÜZ YOL | yolCevre.duzYol | factor | st02 | (Tanım bloğu) ← vtbn1!C1100 |
+| yol-elemanlari | `yol-cevre.duz-yol` 2.22.3. Düz Yol | cardSelect | factor | yol-cevre | 3!B253 ← Tanım!B675 |
 | yol-elemanlari | `yol-elemanlari.egimli-yol` 2.23.4 EĞİMLİ YOL | yolCevre.egimliYol | factor | st02 | (Tanım bloğu) ← vtbn1!C1140 |
+| yol-elemanlari | `yol-cevre.egimli-yol` 2.22.5  Eğimli Yol | cardSelect | factor | yol-cevre | 3!B272 ← Tanım!B679 |
 | yol-elemanlari | `yol-elemanlari.isikli-kontrollu-yol-alan` 2.23.5 IŞIKLI KONTROLLÜ YOL / ALAN | yolCevre.isikliKontrolluAlan | factor | st02 | (Tanım bloğu) ← vtbn1!C1180 |
+| yol-elemanlari | `yol-cevre.isikli-kontrol` 2.22.4  Işıklı Kontrol | cardSelect | factor | yol-cevre | 3!B263 ← Tanım!B677 |
 | yol-elemanlari | `yol-elemanlari.virajli-yol` 2.23.6 VİRAJLI YOL | yolCevre.virajliYol | factor | st02 | (Tanım bloğu) ← vtbn1!C1220 |
+| yol-elemanlari | `yol-cevre.viraj` 2.22.2 Viraj | cardSelect | factor | yol-cevre | 3!B244 ← Tanım!B673 |
 | yol-elemanlari | `yol-elemanlari.diger-karakteristik-yol-yapisi` 2.23.7 DİĞER KARAKTERİSTİK YOL YAPISI | yolCevre.digerKarakteristik | factor | st02 | (Tanım bloğu) ← vtbn1!C1260 |
+| yol-elemanlari | `yol-cevre.diger` Diğer: ........................................ | cardSelect | factor | yol-cevre | 3!B290 ← Tanım!B683 |
 | yol-elemanlari | `yol-elemanlari.hiz-siniri-ve-hiz-rejimi` 2.24 HIZ SINIRI VE HIZ REJİMİ | yolCevre.hizRejimi | factor | st02 | (Tanım bloğu) ← vtbn1!C1300 |
 | yol-elemanlari | `yol-elemanlari.trafik-isaret-levhalari` 2.25 TRAFİK İŞARET LEVHALARI | yolEkipman.trafikIsaretLevhasi | factor | st02 | (Tanım bloğu) ← vtbn1!C1340 |
 | yol-elemanlari | `yol-elemanlari.dur-cizgisi-yol-ver-cizgisi-diger-yatay-isaretlemeler` 2.26 DUR ÇİZGİSİ – YOL VER ÇİZGİSİ – DİĞER YATAY İŞARETLEMELER | yolEkipman.yatayIsaretleme | factor | st02 | (Tanım bloğu) ← vtbn1!C1380 |
@@ -441,7 +441,7 @@ graph LR
 | arac-st02 | `arac-st02.arac-camlari-ve-gorus-yuzeyleri-incelemesi` 4.32 ARAÇ CAMLARI VE GÖRÜŞ YÜZEYLERİ İNCELEMESİ | cardSelect | factor | st02 | (Tanım bloğu) ← Sayfa3!B1 |
 | arac-st02 | `arac-st02.korna-ve-sesli-ikaz-sistemi-incelemesi` 4.33 KORNA VE SESLİ İKAZ SİSTEMİ İNCELEMESİ | cardSelect | factor | st02 | (Tanım bloğu) ← Sayfa4!B1 |
 
-Toplam kart: **272** (ST-02 yol: 45, ST-02 araç: 49; v1 — 3: 31, 4: 50, 5: 22, 6: 15, 9Y: 22).
+Toplam kart: **272** (ST-02 yol: 76, ST-02 araç: 49; v1 — 3: 0, 4: 50, 5: 22, 6: 15, 9Y: 22).
 Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullanılmayan ve taslak olarak taşınan: **73**.
 
 ## 6. Durum kural profilleri (V sütunu IF zincirlerinden)
@@ -788,6 +788,7 @@ Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullan�
 - [ST.02] 3: 2.1 GÜN DURUMU vtbn1'de zaten var; belge sayfası atlandı.
 - [ST.02] Sayfa13: 2.1 GÜN DURUMU vtbn1'de zaten var; belge sayfası atlandı.
 - [ST.02] güncellenen 82, eklenen 10, karşılıksız 2, legacy v1 araç kartı 39.
+- [Yol birleşik] 30 ST-02 kartına v1 tamamlayıcısı eklendi; v1 Saat/Dakika 2.2 olarak taşındı; eşleşmeyen 0.
 - [normatif] pyxlsb2 kurulu değil; mevcut normatif.json korundu (pip install pyxlsb2).
 - [referans] kaynak: v1 (Tanım!G:AA, AG:AI, AT:BX, BY:CN, CU:CZ, DD:DI); v2 farkları: ['il→ilçe: Afyonkarahisar (18→15)', 'mahalle satırı 33523→33510 (boş/kaymış satır: 12)', "KGM 4097→4096; eksik kesim: ['625-03.0', '010-22.7', '885-01.1', '885-01.2', '885-01.3']", "ilçe nüfusu 973→972; eksik: [('ANKARA', 'KALECİK')]", 'il istatistik 82→81 (DS:EH bloğu kaymış)']
 - [yerleşim] data/source/turkiye-il-ilce-mahalle-koy.json: 81 il, 973 ilçe, 74389 mahalle/köy (boş/tek harf atılan: 46); Excel ilçe adı çözümlenemeyen: ['Antalya/Antalya Merkez', 'Aydın/Aydın Merkez', 'Balıkesir/Balıkesir Merkez', 'Denizli/Denizli Merkez', 'Diyarbakır/Diyarbakır Merkez', 'Erzurum/Erzurum Merkez', 'Eskişehir/Eskişehir Merkez', 'Hatay/Hatay Merkez', 'Mersin/Mersin Merkez', 'Kocaeli/Kocaeli Merkez', 'Malatya/Malatya Merkez', 'Manisa/Manisa Merkez', 'Kahramanmaraş/Kahramanmaraş Merkez', 'Mardin/Mardin Merkez', 'Muğla/Muğla Merkez', 'Ordu/Ordu Merkez', 'Sakarya/Sakarya Merkez', 'Samsun/Samsun Merkez', 'Tekirdağ/Tekirdağ Merkez', 'Trabzon/Trabzon Merkez', 'Şanlıurfa/Şanlıurfa Merkez', 'Van/Van Merkez']; ilçe nüfusu olmayan: yok

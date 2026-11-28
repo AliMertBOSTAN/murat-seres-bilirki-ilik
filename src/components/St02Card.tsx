@@ -161,6 +161,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
             <div><span className="etiket">Sorumlu Tespiti</span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>
             <div><span className="etiket">Hâkim / Savcı Tespit</span><Select options={hakimList} value={entry?.hakimSavciTespit ?? ''} onChange={(v) => patch({ hakimSavciTespit: v })} className="!text-xs" /></div>
           </div>
+          {def.tamamlayicilar?.length ? <Tamamlayicilar def={def} eslesen={r.tamamlayici ?? []} /> : null}
           {(st.ekTablolar?.length || st.ekMetinler?.length) ? <KontrolTablolari st={st} /> : null}
           {(st.sonuc || st.sorumlular || st.tespitYontemi) && (
             <details className="rounded-lg bg-krem/60 px-3 py-2 text-xs"><summary className="cursor-pointer font-semibold text-lacivert">Blok notları: sonuç, sorumlular, tespit yöntemi</summary>
@@ -196,6 +197,34 @@ function KodluSecim({ label, items, value, onChange, source }: { label: string; 
       {items.length > 0 ? (
         <ComboInput options={options} value={curLabel} onChange={(v) => { const hit = items.find((i) => `${i.kod ? i.kod + ' — ' : ''}${i.metin}` === v); onChange(hit ? hit.metin : v) }} placeholder="Listeden seçin veya yazın" className="!text-xs" />
       ) : <p className="text-[11px] text-gri">Bu blokta liste yok.</p>}
+    </div>
+  )
+}
+
+/** Birleşik bölüm: eski "Yol ve Çevre" kartlarının metinleri. Seçilen sınıfa karşılık gelen metin doğrudan, tümü açılır listede. */
+function Tamamlayicilar({ def, eslesen }: { def: FactorDef; eslesen: NonNullable<NonNullable<FactorResult['st02']>['tamamlayici']> }) {
+  return (
+    <div className="rounded-lg border border-altin/50 bg-altin-100/40 px-3 py-2 text-xs">
+      <div className="font-semibold text-lacivert">Tamamlayıcı açıklama <span className="font-normal text-gri">(eski Yol ve Çevre şablonundan)</span></div>
+      {eslesen.length ? eslesen.map((t, i) => (
+        <div key={i} className="mt-1 space-y-0.5">
+          <div className="text-gri">{t.baslik}{t.ad ? ` › ${t.ad}` : ''}</div>
+          {t.aciklama && <p>{t.aciklama}</p>}
+          {t.nedensellik && <p><b>Nedensellik:</b> {t.nedensellik}</p>}
+          {t.sorun && <p><b>Sorun:</b> {t.sorun}</p>}
+          {t.sonuc && <p><b>Sonuç:</b> {t.sonuc}</p>}
+        </div>
+      )) : <p className="mt-1 text-gri">Seçilen sınıf için eski şablonda ayrı metin yok; tüm metinler aşağıda.</p>}
+      <details className="mt-1"><summary className="cursor-pointer text-camgobegi">Tüm eski şablon metinleri</summary>
+        {(def.tamamlayicilar ?? []).map((t) => (
+          <div key={t.id} className="mt-2">
+            <div className="font-semibold">{t.baslik} <span className="font-mono text-[10px] font-normal text-gri">{t.kaynak}</span></div>
+            {t.secenekler.map((o) => <p key={o.ad} className="mt-0.5"><b>{o.ad}:</b> {[o.aciklama, o.nedensellik && `Nedensellik: ${o.nedensellik}`, o.sorun && `Sorun: ${o.sorun}`].filter(Boolean).join(' ')}</p>)}
+            {Object.entries(t.genel).map(([k, v]) => <p key={k} className="mt-0.5"><b>{k}:</b> {v}</p>)}
+            {t.kosullu.map((k, i) => <p key={i} className="mt-0.5"><span className="text-gri">{k.alan} · {k.kosul}:</span> {k.metin}</p>)}
+          </div>
+        ))}
+      </details>
     </div>
   )
 }

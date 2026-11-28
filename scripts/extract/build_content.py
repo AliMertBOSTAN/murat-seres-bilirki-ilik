@@ -28,6 +28,7 @@ from openpyxl.utils import column_index_from_string as col_idx, get_column_lette
 import build_v2  # noqa: E402
 import build_yerlesim  # noqa: E402
 import build_st02_guncelleme  # noqa: E402
+import build_yol_birlesik  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 V1 = Book(os.path.join(ROOT, "scripts/extract/out/core-v1"))  # arşiv: 10 Ekim 2026 sürümü
@@ -763,6 +764,8 @@ def main():
         print("  ✓ docs/st02-guncelleme.auto.md")
     for g, fs in st02_groups.items():
         factors_by_group[g] = fs
+    print("[1f] Yol Elemanları + Yol ve Çevre → tek bölüm (2. Yol ve Çevre Elemanları)")
+    build_yol_birlesik.apply(factors_by_group, note, inconsistency)
     # Menü/rapor numarası kart kodlarının ilk hanesidir (ST.02: 1.x yer-zaman, 2.x yol, 4.x araç, 5.x sürücü, 8.x yolcu, 9.x yaya).
     # ST-02 araç (4.x) ana bölümdür; v1 '4' sayfasında karşılığı olmayan kartlar onun ardında "Araç — Ek Tespitler" olarak kalır.
     order = ["yer-zaman", "yol-elemanlari", "yol-cevre", "arac-st02", "arac", "dorse", "surucu", "yolcu", "yaya", "iz", "olu-yarali", "kaza-nedeni", "diger"]
@@ -780,7 +783,7 @@ def main():
         index.append({"group": g, "file": f"{g}.json", "count": len(fs), "drafts": sum(1 for f in fs if f["draft"]), "template": fs[0].get("template", "v1"), "legacy": all(f.get("legacy") for f in fs),
                       "sheet": {"yol-elemanlari": "3.", "arac-st02": "vtbn1" if ST02 is not None else "Tanım", "yol-cevre": "3", "arac": "4", "surucu": "5", "yolcu": "6", "yaya": "9Y"}.get(g, "Tanım"), "perEntity": fs[0].get("perEntity")})
     out("content/core/factors/index.json", {"version": CONTENT_VERSION, "groups": index,
-                                            "groupTitles": {"yer-zaman": "1. Kazanın Yeri ve Zamanı", **({"yol-elemanlari": "2. Yol Elemanları", "arac": "Araç — Ek Tespitler", "arac-st02": "4. Araç"} if ST02 is not None else {"yol-elemanlari": "3. Yol Elemanları (ST-02)", "arac": "4. Araç", "arac-st02": "5. Araç (ST-02)"}), "yol-cevre": "Yol ve Çevre (eski şablon)", "dorse": "4.35 Dorse", "surucu": "5. Sürücü",
+                                            "groupTitles": {"yer-zaman": "1. Kazanın Yeri ve Zamanı", **({"yol-elemanlari": build_yol_birlesik.TITLE, "arac": "Araç — Ek Tespitler", "arac-st02": "4. Araç"} if ST02 is not None else {"yol-elemanlari": "3. Yol Elemanları (ST-02)", "arac": "4. Araç", "arac-st02": "5. Araç (ST-02)"}), "yol-cevre": "Yol ve Çevre (eski şablon)", "dorse": "4.35 Dorse", "surucu": "5. Sürücü",
                                                             "yolcu": "8. Yolcu", "yaya": "9. Yaya", "iz": "6–7. İzler", "olu-yarali": "10. Ölü-Yaralıya Ait İzler", "kaza-nedeni": "11. Kaza Nedeni Mütalaası", "diger": "Diğer"},
                                             "excel": {"v2": "EĞİTİM 001.xlsx (25.10.2026)", "v1": "docs/excel-arsiv/EGITIM_001_v1.xlsx (10.10.2026)", **({"st02": "ST.02 SERESLER BİLİRKİŞİLİK.xlsx (28.11.2026) — ST-02 içeriği"} if ST02 is not None else {})}})
     profiles.append(st02_profile)
@@ -799,7 +802,7 @@ def main():
     ref_counts = (yer[0], yer[2]) + tuple(ref_counts[2:])
     print("[4] Bilgi bankası / meta / hukuki metin / delil kodları / sabitler / renkler (v1 arşivi + v2 güncellemeleri)")
     build_knowledge()
-    all_st02 = [f for g in ("yol-elemanlari", "arac-st02") for f in factors_by_group.get(g, [])]
+    all_st02 = [f for g in ("yol-elemanlari", "arac-st02") for f in factors_by_group.get(g, []) if f.get("template") == "st02"]
     build_v2.build_knowledge_v2(V1, V2, out, note, inconsistency, all_st02)
     print("[5] Excel haritaları, örnek dosyalar, giriş alanları, altın beklentiler")
     out("content/core/excel-map.json", {"version": CONTENT_VERSION, "format": "v1", "giris": GIRIS_CELLS, "grs1": {str(k): {"path": v[0], "kind": v[1]} for k, v in GRS1_ROWS.items()}, "cards": card_map,

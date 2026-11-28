@@ -4,21 +4,11 @@
   {
    "group": "yol-elemanlari",
    "file": "yol-elemanlari.json",
-   "count": 45,
-   "drafts": 2,
+   "count": 76,
+   "drafts": 5,
    "template": "st02",
    "legacy": false,
    "sheet": "3.",
-   "perEntity": null
-  },
-  {
-   "group": "yol-cevre",
-   "file": "yol-cevre.json",
-   "count": 31,
-   "drafts": 3,
-   "template": "v1",
-   "legacy": true,
-   "sheet": "3",
    "perEntity": null
   },
   {
@@ -114,7 +104,7 @@
  ],
  "groupTitles": {
   "yer-zaman": "1. Kazanın Yeri ve Zamanı",
-  "yol-elemanlari": "2. Yol Elemanları",
+  "yol-elemanlari": "2. Yol ve Çevre Elemanları",
   "arac": "Araç — Ek Tespitler",
   "arac-st02": "4. Araç",
   "yol-cevre": "Yol ve Çevre (eski şablon)",

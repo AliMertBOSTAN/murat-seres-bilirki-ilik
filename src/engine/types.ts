@@ -83,7 +83,17 @@ export interface St02Content {
 /** somutTespitler: birden çok tespit (liste öğeleri + elle eklenenler); somutTespit eski tek değer (Excel F{t+16}) — geriye uyumluluk için "; " ile birleştirilmiş kopyası tutulur. */
 /** tedbirler / delilKodlari: çoklu seçim (liste + elle); tedbir eski tek değer (Excel F{t+20}) birleştirilmiş kopya. ornekGizli: 9. Örnek uygulama bloğu bilirkişi tarafından kaldırıldı. */
 export interface St02Entry { derece?: string; sinif?: string; somutTespit?: string; somutTespitler?: string[]; incelemeDurumu?: string; tedbir?: string; tedbirler?: string[]; delilKodlari?: string[]; ornekGizli?: boolean }
-export interface St02Result { derece: string; teknikTanim: string; uygulama: string; sinifKod: string; sinifAd: string; sinifAciklama: string; somutTespit: string; somutKod: string; incelemeDurumu: string; incelemeKod: string; tedbir: string; tedbirKod: string; delilKodlari: string }
+export interface St02Result { derece: string; teknikTanim: string; uygulama: string; sinifKod: string; sinifAd: string; sinifAciklama: string; somutTespit: string; somutKod: string; incelemeDurumu: string; incelemeKod: string; tedbir: string; tedbirKod: string; delilKodlari: string ; tamamlayici?: TamamlayiciEslesme[] }
+
+/** Birleşik bölümde (2. Yol ve Çevre Elemanları) eski şablon (v1 Yol ve Çevre) kartının ST-02 kartına eklenen metinleri. */
+export interface Tamamlayici {
+  id: string; baslik: string; kaynak: string; aranan: string
+  secenekler: { ad: string; aciklama?: string; nedensellik?: string; sorun?: string; sonuc?: string }[]
+  genel: Record<string, string>
+  kosullu: { alan: string; kosul: string; metin: string }[]
+}
+/** Seçilen sınıfa karşılık gelen tamamlayıcı metin (kart ve rapor). */
+export interface TamamlayiciEslesme { baslik: string; kaynak: string; ad: string; aciklama?: string; nedensellik?: string; sorun?: string; sonuc?: string }
 
 export interface FactorDef {
   id: string
@@ -93,6 +103,10 @@ export interface FactorDef {
   /** Yeni Excel'de yerini ST-02 kartlarına bırakan v1 kartı (Ayarlar › "v1 şablonu kartlarını göster"). */
   legacy?: boolean
   st02?: St02Content
+  /** Birleşik bölüm: eski şablon kartlarının tamamlayıcı metinleri (yalnız ST-02 kartlarında). */
+  tamamlayicilar?: Tamamlayici[]
+  /** Eski şablon kartı: birleşik bölümdeki ST-02 karşılığı. */
+  birlesikHedef?: string
   displayCode: string
   title: string
   subTitle: string

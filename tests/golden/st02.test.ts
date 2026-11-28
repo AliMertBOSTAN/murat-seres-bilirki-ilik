@@ -92,13 +92,21 @@ describe('ST-02 içerik bütünlüğü (Tanım 40 satırlık bloklar)', () => {
     expect(defById.get('arac-st02.arac-cinsi')!.perEntity).toBe('arac')
     expect(defById.get('arac-st02.arac-cinsi')!.st02!.siniflar[0]).toMatchObject({ kod: 'ARC-01', ad: 'Otomobil' })
   })
-  it('v1 "Yol ve Çevre" kartları legacy: varsayılan ayarlarda değerlendirilmez, anahtarla gelir', () => {
+  it('Yol Elemanları + Yol ve Çevre tek bölüm: v1 kartlar tamamlayıcı, yalnız Saat/Dakika görünür kart; anahtarla v1 kartlar gelir', () => {
     const c = normalizeCase(JSON.parse(JSON.stringify(SAMPLE_CASE)))
     const a = evaluateAll(c, DEFAULT_SETTINGS)
-    expect([...a.values()].some((k) => k.def.group === 'yol-cevre')).toBe(false)
-    expect([...a.values()].filter((k) => k.def.group === 'yol-elemanlari').length).toBe(43)
+    const ye = [...a.values()].filter((k) => k.def.group === 'yol-elemanlari')
+    expect(ye.length).toBe(44) // 43 tam ST-02 + v1 2.2 Saat/Dakika
+    expect(ye.filter((k) => k.def.template !== 'st02').map((k) => k.def.id)).toEqual(['yol-cevre.saat-dakika'])
+    expect(GROUP_META.some((g) => g.group === 'yol-cevre')).toBe(false)
     const b = evaluateAll(c, { ...DEFAULT_SETTINGS, showLegacy: true })
-    expect([...b.values()].some((k) => k.def.group === 'yol-cevre')).toBe(true)
+    expect([...b.values()].filter((k) => k.def.id.startsWith('yol-cevre.')).length).toBe(28) // 31 v1 kartı, 3'ü taslak
+    // tamamlayıcı: 2.1 Gün durumu "Gündüz" → eski şablonun seçenek metni
+    const gun = defById.get('yol-elemanlari.gun-durumu')!
+    expect(gun.tamamlayicilar?.[0].id).toBe('yol-cevre.gun-durumu')
+    const r = evaluateFactor(gun, { factorId: gun.id, entityIndex: null, st02: { sinif: 'Gündüz', derece: 'Bağ yok' } }, ctx)
+    expect(r.st02!.tamamlayici?.[0].aciklama).toMatch(/^Gündüzleri görüş mesafesi/)
+    expect(defById.get('yol-elemanlari.yolun-tipi')!.displayCode).toBe('2.5.1.')
   })
 })
 
@@ -136,7 +144,6 @@ describe('Grş 1 v2 giriş alanları (Bil List) ve listeler', () => {
   })
   it('grup meta: yol-elemanlari sayfa 3., arac-st02 henüz Tanım', () => {
     expect(GROUP_META.find((g) => g.group === 'yol-elemanlari')).toMatchObject({ template: 'st02', sheet: '3.', legacy: false })
-    expect(GROUP_META.find((g) => g.group === 'yol-cevre')).toMatchObject({ template: 'v1', legacy: true })
     expect(GROUP_META.find((g) => g.group === 'arac-st02')).toMatchObject({ template: 'st02', perEntity: 'arac' })
   })
 })

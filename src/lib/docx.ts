@@ -7,9 +7,22 @@ import { CONTENT_VERSION, PARTY_LABELS } from '@/content'
 import { keyOf, groupTitle } from '@/engine/selectors'
 import { formatDateTR } from '@/engine/excel-compat'
 
-/** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil) ve hariç tutulan kart anahtarları. */
-export interface RaporSecimi { bolumler: Record<string, boolean>; haricKartlar: Set<string> }
+/** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil), hariç tutulan kart anahtarları ve hariç tutulan durumlar. */
+export interface RaporSecimi { bolumler: Record<string, boolean>; haricKartlar: Set<string>; haricDurumlar?: Set<string> }
 export const bolumDahil = (bolumler: Record<string, boolean>, id: string) => bolumler[id] !== false
+
+/** Rapor durum filtresi kategorileri (kartın hesaplanan durumu → kategori). */
+export const DURUM_KATEGORILERI = [
+  { id: 'ETKEN', label: 'ETKEN' }, { id: 'İNCELENMELİ', label: 'İNCELENMELİ' }, { id: 'ETKEN DEĞİL', label: 'ETKEN DEĞİL' },
+  { id: 'diger', label: 'Diğer (özel istemli vb.)' }, { id: 'bos', label: 'Durumu boş / tanımsız' },
+] as const
+export function durumKategori(durum: string | undefined, defined = true): string {
+  const d = String(durum ?? '').trim().toLocaleUpperCase('tr-TR')
+  if (!d || !defined) return 'bos'
+  if (d === 'ETKEN' || d === 'İNCELENMELİ' || d === 'ETKEN DEĞİL') return d
+  return 'diger'
+}
+export const durumDahil = (haric: Set<string> | undefined, durum: string | undefined, defined = true) => !haric?.has(durumKategori(durum, defined))
 
 const cell = (t: string, bold = false, width?: number) => new TableCell({ width: width ? { size: width, type: WidthType.PERCENTAGE } : undefined, children: [new Paragraph({ children: [new TextRun({ text: t, bold, font: 'Times New Roman', size: 20 })] })] })
 const p = (t: string, opts: { bold?: boolean; align?: (typeof AlignmentType)[keyof typeof AlignmentType]; size?: number } = {}) => new Paragraph({ alignment: opts.align, children: [new TextRun({ text: t, bold: opts.bold, font: 'Times New Roman', size: opts.size ?? 22 })] })
@@ -35,7 +48,7 @@ export async function exportDocx(c: CaseData, _titles: string[], summary: { rows
   for (const k of all.values()) {
     if (k.def.draft && !settings.reportShowDrafts) continue
     // Rapor içeriği seçimi: bölüm kapalıysa veya kart hariç tutulduysa atla
-    if (!dahil(k.def.group) || secim.haricKartlar.has(keyOf(k.def.id, k.entityIndex))) continue
+    if (!dahil(k.def.group) || secim.haricKartlar.has(keyOf(k.def.id, k.entityIndex)) || !durumDahil(secim.haricDurumlar, k.result.durum, k.result.durumDefined)) continue
     if (k.def.group !== lastGroup) { children.push(new Paragraph({ text: groupTitle(settings, k.def.group), heading: HeadingLevel.HEADING_1 })); lastGroup = k.def.group }
     const r = k.result, e = k.entry
     children.push(new Paragraph({ text: `${k.def.title}${k.entityIndex !== null ? ` (#${k.entityIndex + 1})` : ''}`, heading: HeadingLevel.HEADING_2 }))
@@ -44,6 +57,7 @@ export async function exportDocx(c: CaseData, _titles: string[], summary: { rows
       ['5. Durum sınıflandırması', [r.valueText, r.st02.sinifAciklama].filter(Boolean).join(' — ')],
       ['4. Nedensellik derecesi', [r.st02.derece, r.st02.teknikTanim, r.st02.uygulama].filter(Boolean).join(' · ')], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'],
       ['6. Somut tespit', [r.st02.somutKod, r.st02.somutTespit].filter(Boolean).join(' — ')], ['7. İnceleme durumu', [r.st02.incelemeKod, r.st02.incelemeDurumu].filter(Boolean).join(' — ')], ['8. Tedbir alma durumu', [r.st02.tedbirKod, r.st02.tedbir].filter(Boolean).join(' — ')], ['Delil kodları', r.st02.delilKodlari],
+      ...(r.st02.tamamlayici ?? []).map((t): [string, string] => [`Tamamlayıcı (${t.baslik}${t.ad ? ` — ${t.ad}` : ''})`, [t.aciklama, t.nedensellik, t.sorun, t.sonuc].filter(Boolean).join(' ')]),
       ['Mütalaa', e?.muteala ?? ''], ['Sorumlu', [e?.sorumlu, e?.hakimSavciTespit].filter(Boolean).join(' · ')], ['Ek dosya', r.ekDosyaBayragi],
     ] : [[k.def.subTitle || 'Değer', r.valueText], ['İnceleme Durumu', r.incelemeDurumu], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'], ['Kazada Durumu', r.kazadaDurumu], ['Açıklama', r.aciklama], ['Nedensellik', r.nedensellik], ['Müteala', e?.muteala ?? ''], ['Sorun açıklama', r.sorunAciklama],
       ['Tespit Yöntemi', [(e?.tespit?.yontemler ?? []).filter(Boolean).join(', '), e?.tespit?.delilKodu ? `Delil Kodu ${e.tespit.delilKodu}` : '', e?.tespit?.dogrulama ?? ''].filter(Boolean).join(' · ')], ['Sorumlu', [e?.sorumlu, e?.hakimSavciTespit].filter(Boolean).join(' · ')]]

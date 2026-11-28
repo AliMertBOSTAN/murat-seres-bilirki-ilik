@@ -18,12 +18,12 @@ export function kisaBaslik(title: string): string {
   return cased.length > 34 ? cased.slice(0, 32) + '…' : cased
 }
 
-/** Sayfa sırası (Excel): '3.' ST-02 → sonuç1 → 4 → 5 (ST-02 araç) → 5 → 6 → 9Y → 19. */
-const AKIS = ['yol-elemanlari', 'yol-cevre', 'arac', 'arac-st02', 'surucu', 'yolcu', 'yaya']
+/** Sayfa sırası: 2. Yol ve Çevre Elemanları → Sonuç → 4. Araç → Araç — Ek Tespitler → 5. Sürücü → 8. Yolcu → 9. Yaya. */
+const AKIS = ['yol-elemanlari', 'arac-st02', 'arac', 'surucu', 'yolcu', 'yaya']
 function nextOf(group: string, showLegacy: boolean): { to: string; label: string } | undefined {
   const i = AKIS.indexOf(group)
   if (i < 0) return undefined
-  if (group === 'yol-elemanlari' || (group === 'yol-cevre')) return { to: '/sonuc', label: 'Sonuç' }
+  if (group === 'yol-elemanlari') return { to: '/sonuc', label: 'Sonuç' }
   for (const g of AKIS.slice(i + 1)) {
     const m = GROUP_META_BY_ID.get(g)
     if (!m || m.count === m.drafts || (m.legacy && !showLegacy)) continue
@@ -35,7 +35,7 @@ function nextOf(group: string, showLegacy: boolean): { to: string; label: string
 export function FactorGroupPage({ group: groupProp }: { group?: string }) {
   const params = useParams()
   const navigate = useNavigate()
-  const group = groupProp ?? params.group ?? 'yol-cevre'
+  const group = groupProp ?? params.group ?? 'yol-elemanlari'
   const c = useCaseStore((s) => s.caseData)
   const addEntity = useCaseStore((s) => s.addEntity)
   const settings = useSettingsStore((s) => s.settings)
@@ -77,7 +77,7 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
       <PageHeader sheet={meta?.sheet ?? 'Tanım'} title={groupTitle(settings, group)} next={nextOf(group, settings.showLegacy)}
         subtitle={meta?.template === 'st02'
           ? `${defs.length} ST-02 kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. İçerik bilgi bankası bloklarından; durum nedensellik derecesine göre ('3.'!V formülü).${meta.sheet !== '3.' ? " Bu grup için '3.' sayfasında henüz kart yok; Excel'de hazırlanıyor." : ''}`
-          : `${defs.length} etken kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. Her kart tek şablondan, kütüphane verisiyle üretilir.${group === 'yol-cevre' ? " Bu grup v1 şablonudur; yeni Excel'de yerini '3.' ST-02 sayfasına bıraktı." : ''}`}
+          : `${defs.length} etken kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. Her kart tek şablondan, kütüphane verisiyle üretilir.`}
         actions={<>
           <div className="seg">{(['hepsi', 'ETKEN', 'İNCELENMELİ', 'bos'] as const).map((f) => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'hepsi' ? `Hepsi ${cards.length}` : f === 'bos' ? `Boş ${stats.bos}` : `${f} ${f === 'ETKEN' ? stats.etken : stats.inc}`}</button>)}</div>
           <Toggle checked={compact} onChange={setCompact} label={<span className="text-xs">Sıkışık</span>} />

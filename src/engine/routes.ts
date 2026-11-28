@@ -2,7 +2,7 @@
 import { GROUP_META_BY_ID } from '@/content'
 import { useSettingsStore } from '@/store/settingsStore'
 
-const FIXED: Record<string, string> = { 'yol-cevre': '/analiz/yol-cevre', arac: '/analiz/arac', surucu: '/analiz/surucu', yolcu: '/analiz/yolcu', yaya: '/analiz/yaya', 'yol-elemanlari': '/analiz/yol-elemanlari' }
+const FIXED: Record<string, string> = { 'yol-cevre': '/analiz/yol-elemanlari', arac: '/analiz/arac', surucu: '/analiz/surucu', yolcu: '/analiz/yolcu', yaya: '/analiz/yaya', 'yol-elemanlari': '/analiz/yol-elemanlari' }
 
 export function groupBase(group: string): string {
   return FIXED[group] ?? `/analiz/grup/${group}`

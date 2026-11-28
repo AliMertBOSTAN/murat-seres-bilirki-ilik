@@ -28,9 +28,11 @@ export function findEntry(entries: FactorEntry[], factorId: string, entityIndex:
 }
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined
-function schedulePersist(c: CaseData) {
+/** 400 ms sonra dosyanın güncel hâlini kaydeder. Argüman yok sayılır: immer taslağı (draft) set() bitince geçersiz
+ *  olduğundan zamanlayıcıda o nesneye değil deponun o anki hâline bakılır (aksi hâlde kayıt sessizce başarısız olur). */
+function schedulePersist(_c?: CaseData) {
   clearTimeout(saveTimer)
-  saveTimer = setTimeout(() => { void saveCase(c) }, 400)
+  saveTimer = setTimeout(() => { void saveCase(useCaseStore.getState().caseData) }, 400)
 }
 
 function sampleCase(): CaseData {
@@ -94,9 +96,9 @@ export const useCaseStore = create<CaseStore>()(
       schedulePersist(st.caseData as CaseData)
     }),
     setModuleData: (moduleId, data) => set((st) => { st.caseData.modules[moduleId] = data; schedulePersist(st.caseData as CaseData) }),
-    loadCase: (c) => set((st) => { st.caseData = normalizeCase(c); localStorage.setItem('seres-last-case', c.id); void saveCase(st.caseData as CaseData) }),
-    loadSample: () => set((st) => { st.caseData = sampleCase(); localStorage.setItem('seres-last-case', st.caseData.id); void saveCase(st.caseData as CaseData) }),
-    newCase: () => set((st) => { st.caseData = newCase(CONTENT_VERSION, useSettingsStore.getState().settings.lastHash); st.caseData.id = newId(); localStorage.setItem('seres-last-case', st.caseData.id); void saveCase(st.caseData as CaseData) }),
+    loadCase: (c) => set((st) => { st.caseData = normalizeCase(c); localStorage.setItem('seres-last-case', c.id); schedulePersist() }),
+    loadSample: () => set((st) => { st.caseData = sampleCase(); localStorage.setItem('seres-last-case', st.caseData.id); schedulePersist() }),
+    newCase: () => set((st) => { st.caseData = newCase(CONTENT_VERSION, useSettingsStore.getState().settings.lastHash); st.caseData.id = newId(); localStorage.setItem('seres-last-case', st.caseData.id); schedulePersist() }),
     setTitle: (t) => set((st) => { st.caseData.title = t; schedulePersist(st.caseData as CaseData) }),
   })),
 )

@@ -121,8 +121,8 @@ function Genel({ settings, update }: P) {
       <div className="kart space-y-3 p-4">
         <h3 className="font-semibold text-lacivert">Görünüm</h3>
         <Toggle checked={settings.showDrafts} onChange={(v) => update({ showDrafts: v })} label="Taslak etken gruplarını (6., 7., 10., 11., dorse, 8.11+, 9.9+) navigasyonda göster" />
-        <Toggle checked={settings.showLegacy} onChange={(v) => update({ showLegacy: v })} label="v1 şablonu kartlarını ve alanlarını göster (eski sayfa 3 'Yol ve Çevre' kartları, plaka/model yılı gibi eski Grş 1 alanları)" />
-        <p className="text-[11px] text-gri">Yeni Excel'de (25.10.2026) sayfa 3, ST-02 şablonlu '3.' sayfasıyla değişti; eski kartlar silinmez, bu anahtarla görünür.</p>
+        <Toggle checked={settings.showLegacy} onChange={(v) => update({ showLegacy: v })} label="Eski şablon (v1) kartlarını ve alanlarını göster: birleşik bölümde ST-02 karşılıklarının altında eski Yol ve Çevre kartları, 4 sayfası araç kartları, plaka/model yılı gibi eski Grş 1 alanları" />
+        <p className="text-[11px] text-gri">"Yol Elemanları" ve eski "Yol ve Çevre" tek bölümdür (2. Yol ve Çevre Elemanları): eski kartların metinleri ST-02 kartlarında "tamamlayıcı açıklama" olarak görünür; kartların kendisi yalnız bu anahtarla açılır.</p>
         <Toggle checked={settings.showExcelRefs} onChange={(v) => update({ showExcelRefs: v })} label="Excel kaynak izlerini göster (sayfa adları, hücre referansları)" />
         <p className="text-[11px] text-gri">Numaralandırma şeması ayrı sekmede; düzeltme anahtarları Katsayılar ve Tutarsızlık Raporu sekmelerinde.</p>
       </div>
@@ -144,7 +144,7 @@ const REHBER: { alan: string; ne: string; etki: string; yer: string[] }[] = [
   { alan: 'Ek dosya kodu / metni / gizleme kuralı', ne: 'Kart üst şeridindeki "📎 Ek dosya hazırla" rozetinin metni ve hangi durumlarda gizleneceği; koşulun baktığı alan (İnceleme Durumu / Sorumlu / Değer).', etki: 'Kart üst şerit rozeti ve Ekler alanına bağlantı.', yer: ['Kart'] },
   { alan: 'Durum profili', ne: 'İnceleme Durumu → ETKEN / ETKEN DEĞİL / İNCELENMELİ eşlemesi (Kural Profilleri sekmesi).', etki: 'Kart durum çipi, rapor durumu; ETKEN ve İNCELENMELİ sayaçlarını belirler.', yer: ['Kart', 'Rapor', 'Sonuç özeti'] },
   { alan: 'Varlık türü', ne: 'Kartın hangi varlık (araç, sürücü, yolcu, yaya) için tekrarlandığı.', etki: 'Her varlık için ayrı kart ve rapor sayfası; menü sekmeleri (1. Araç, 2. Araç…).', yer: ['Kart', 'Rapor', 'Menü'] },
-  { alan: 'Grup / Sıra', ne: 'Etkenin bölümü (2. Yol ve Çevre, 4. Araç…) ve grup içindeki sırası.', etki: 'Grup sayfasındaki kart sırası, rapor bölümü ve sırası.', yer: ['Kart', 'Rapor', 'Menü'] },
+  { alan: 'Grup / Sıra', ne: 'Etkenin bölümü (2. Yol ve Çevre Elemanları, 4. Araç…) ve grup içindeki sırası.', etki: 'Grup sayfasındaki kart sırası, rapor bölümü ve sırası.', yer: ['Kart', 'Rapor', 'Menü'] },
   { alan: 'Raporda göster', ne: 'Kart rapor ve DOCX çıktısına girer mi.', etki: 'Rapor Önizleme ve DOCX; kapalıysa kart yalnız analiz ekranında kalır.', yer: ['Rapor', 'DOCX'] },
   { alan: 'Taslak', ne: 'Excel rapor sayfalarında olmayan kütüphane başlığı.', etki: 'Yalnız "Taslakları göster" açıkken menü ve analizde; "Taslak kartları raporda göster" açıkken raporda.', yer: ['Menü', 'Kart', 'Rapor'] },
 ]
@@ -379,7 +379,7 @@ function EtkenEditoru({ settings, update }: P) {
                 <div><dt className="text-gri">Varlık türü</dt><dd className="font-medium">{eff.perEntity ? `Her ${eff.perEntity} için ayrı kart` : 'Tek kart (dosya düzeyi)'}</dd></div>
                 <div><dt className="text-gri">Öneri üreten modüller</dt><dd className="font-medium">{hooks.length ? hooks.map((m) => `${m.manifest.name}${settings.enabledModules.includes(m.manifest.id) ? '' : ' (kapalı)'}`).join(', ') : '—'}</dd></div>
                 <div><dt className="text-gri">Rapor bölümü</dt><dd className="font-medium">{groupTitle(settings, eff.group)} · {eff.showInReport ? 'raporda' : 'raporda gizli'}{eff.draft ? ' · taslak' : ''}</dd></div>
-                <div className="sm:col-span-2"><dt className="text-gri">Sonuç özeti</dt><dd className="font-medium">{settings.summaryScope === 'excel' && eff.group !== 'yol-cevre' ? 'Excel kapsamı (yalnız 2. Yol ve Çevre) dışında — sayılmaz.' : `Sayılır; profil ${profile?.id ?? '?'}: ${sayilanlar.join(', ') || 'hiçbir durum ETKEN/İNCELENMELİ vermez'}`}</dd></div>
+                <div className="sm:col-span-2"><dt className="text-gri">Sonuç özeti</dt><dd className="font-medium">{settings.summaryScope === 'excel' && eff.group !== 'yol-elemanlari' ? 'Excel kapsamı (yalnız 2. Yol ve Çevre) dışında — sayılmaz.' : `Sayılır; profil ${profile?.id ?? '?'}: ${sayilanlar.join(', ') || 'hiçbir durum ETKEN/İNCELENMELİ vermez'}`}</dd></div>
               </dl>
             </div>
 

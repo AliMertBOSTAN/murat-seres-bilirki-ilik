@@ -31,7 +31,8 @@ export const router = createBrowserRouter([
       { path: 'rapor/aciklamalar', element: <AciklamalarPage /> },
       { path: 'analiz/yer-istatistik', element: <YerIstatistikPage /> },
       { path: 'analiz/yol-elemanlari', element: <GroupRoute group="yol-elemanlari" /> },
-      { path: 'analiz/yol-cevre', element: <GroupRoute group="yol-cevre" /> },
+      // Eski "Yol ve Çevre" bölümü 2. Yol ve Çevre Elemanları ile birleşti
+      { path: 'analiz/yol-cevre', element: <Navigate to="/analiz/yol-elemanlari" replace /> },
       { path: 'sonuc', element: <SonucPage /> },
       { path: 'analiz/arac/:n', element: <GroupRoute group="arac" /> },
       { path: 'analiz/surucu/:n', element: <GroupRoute group="surucu" /> },

@@ -14,7 +14,7 @@ import { legalParagraphs, legalVariant } from './AciklamalarPage'
 import { ENTITY_KIND_BY_FACTOR, ENTITY_KINDS, type CaseData } from '@/model/case'
 import { MODULE_DEFS } from '@/modules/registry'
 import type { ModuleDefinition } from '@/modules/types'
-import { exportDocx, bolumDahil } from '@/lib/docx'
+import { exportDocx, bolumDahil, DURUM_KATEGORILERI, durumKategori } from '@/lib/docx'
 import { NormatifRaporBlok, normatifRaporVar } from '@/components/NormatifPanel'
 import type { EvaluatedCard } from '@/engine/selectors'
 
@@ -53,13 +53,18 @@ export function RaporOnizlemePage() {
   const bolumler = c.rapor?.bolumler ?? {}
   const haric = useMemo(() => new Set(c.rapor?.haricKartlar ?? []), [c.rapor?.haricKartlar])
   const dahil = (id: string) => bolumDahil(bolumler, id)
-  const kartDahil = (k: EvaluatedCard) => !haric.has(keyOf(k.def.id, k.entityIndex))
+  const haricDurum = useMemo(() => new Set(c.rapor?.haricDurumlar ?? []), [c.rapor?.haricDurumlar])
+  /** Kart durum filtresiyle mi dışarıda? (tek tek seçimden bağımsız; durum değişince kendiliğinden girer/çıkar) */
+  const durumDisi = (k: EvaluatedCard) => haricDurum.has(durumKategori(k.result.durum, k.result.durumDefined))
+  const kartDahil = (k: EvaluatedCard) => !haric.has(keyOf(k.def.id, k.entityIndex)) && !durumDisi(k)
+  const toggleDurum = (id: string, on: boolean) => { const next = new Set(haricDurum); if (on) next.delete(id); else next.add(id); setField('rapor.haricDurumlar', [...next]) }
+  const yalnizDurum = (id: string) => setField('rapor.haricDurumlar', DURUM_KATEGORILERI.map((d) => d.id).filter((x) => x !== id))
   const etkinModuller = MODULE_DEFS.filter((m) => settings.enabledModules.includes(m.manifest.id) && m.ReportSection && m.manifest.reportSections?.length)
   const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), 'sonuc']
   const tumKartAnahtarlari = groups.flatMap((x) => x.cards.map((k) => keyOf(k.def.id, k.entityIndex)))
   const setHaric = (next: Set<string>) => setField('rapor.haricKartlar', [...next])
   const toggleKart = (k: EvaluatedCard, on: boolean) => { const next = new Set(haric); const key = keyOf(k.def.id, k.entityIndex); if (on) next.delete(key); else next.add(key); setHaric(next) }
-  const tumunuSec = () => setFields({ 'rapor.bolumler': {}, 'rapor.haricKartlar': [] })
+  const tumunuSec = () => setFields({ 'rapor.bolumler': {}, 'rapor.haricKartlar': [], 'rapor.haricDurumlar': [] })
   const hicbiriniSecme = () => setFields({ 'rapor.bolumler': Object.fromEntries(tumBolumIdleri.map((id) => [id, false])), 'rapor.haricKartlar': tumKartAnahtarlari })
 
   const pages: { title: string; logo?: string; body: React.ReactNode }[] = []
@@ -141,7 +146,7 @@ export function RaporOnizlemePage() {
   return (
     <div>
       <PageHeader title="Rapor Önizleme — A4 Belge Modu" subtitle={`${pages.length} sayfa. Excel sayfa sırası: Kapak → Taraflar → 1. → 2. → 3. (ST-02) → 4 → 5 → 6 → 9Y → modüller → Sonuç.`}
-        actions={<><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" onClick={() => void exportDocx(c, pages.map((p) => p.title), summary, all, settings, { bolumler, haricKartlar: haric })}>DOCX</button><button className="btn-primary" onClick={() => window.print()}>PDF / Yazdır</button></>} />
+        actions={<><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" onClick={() => void exportDocx(c, pages.map((p) => p.title), summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum })}>DOCX</button><button className="btn-primary" onClick={() => window.print()}>PDF / Yazdır</button></>} />
       <div className="no-print -mt-3 mb-4 flex flex-wrap items-center gap-2">
         {eksikler.length ? <Badge tone={hataSayisi ? 'kirmizi' : 'altin'} title={`${hataSayisi} zorunlu, ${eksikler.length - hataSayisi} öneri`}>{eksikler.length} eksik alan</Badge> : <Badge tone="yesil">Tüm alanlar dolu</Badge>}
         {eksikler.length > 0 && <button className="text-xs text-lacivert underline-offset-2 hover:underline" onClick={() => setPanel('eksikler')}>Eksikleri gör</button>}
@@ -156,6 +161,7 @@ export function RaporOnizlemePage() {
                 <span className="etiket">Rapor İçeriği</span>
                 <span className="flex gap-1"><button className="btn-outline !px-2 !py-0.5 text-[11px]" onClick={tumunuSec}>Tümünü seç</button><button className="btn-outline !px-2 !py-0.5 text-[11px]" onClick={hicbiriniSecme}>Hiçbirini seçme</button></span>
               </div>
+              <DurumFiltresi cards={groups.flatMap((x) => x.cards)} haric={haricDurum} onToggle={toggleDurum} onYalniz={yalnizDurum} onHepsi={() => setField('rapor.haricDurumlar', [])} />
               <ul className="space-y-1 text-sm">
                 {SABIT_BOLUMLER.map((b) => <li key={b.id}><BolumKutusu checked={dahil(b.id)} onChange={(v) => setField(`rapor.bolumler.${b.id}`, v)} label={b.label} /></li>)}
                 {order.map((g) => {
@@ -164,7 +170,7 @@ export function RaporOnizlemePage() {
                   if (!grp && !moduller.length) return null
                   return (
                     <li key={g} className="space-y-1">
-                      {grp && <GrupSecimi g={g} cards={grp.cards} dahil={dahil(g)} onGrup={(v) => setField(`rapor.bolumler.${g}`, v)} kartDahil={kartDahil} onKart={toggleKart} />}
+                      {grp && <GrupSecimi g={g} cards={grp.cards} dahil={dahil(g)} onGrup={(v) => setField(`rapor.bolumler.${g}`, v)} kartDahil={kartDahil} durumDisi={durumDisi} onKart={toggleKart} />}
                       {moduller.map((m) => <BolumKutusu key={m.manifest.id} checked={dahil(modulBolumId(m))} onChange={(v) => setField(`rapor.bolumler.${modulBolumId(m)}`, v)} label={<span>{m.manifest.reportSections![0].title} <Badge tone="cam" className="ml-1">modül</Badge></span>} />)}
                     </li>
                   )
@@ -280,6 +286,7 @@ function St02Blok({ k, kisa, showProv, vurgula }: { k: EvaluatedCard; kisa: bool
         {!kisa && <>
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">7. İnceleme durumu</td><td className="border-t border-black px-2 py-0.5">{[s.incelemeKod, s.incelemeDurumu].filter(Boolean).join(' — ')}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">8. Tedbir alma durumu</td><td className="border-t border-black px-2 py-0.5">{[s.tedbirKod, s.tedbir].filter(Boolean).join(' — ')}</td></tr>
           {s.delilKodlari && <Row l="Delil kodları" v={s.delilKodlari} />}
+          {(s.tamamlayici ?? []).map((t, i) => <Row key={`tm${i}`} l={`Tamamlayıcı açıklama${t.ad ? ` (${t.ad})` : ''}`} v={<>{t.aciklama && <p>{t.aciklama}</p>}{t.nedensellik && <p><b>Nedensellik:</b> {t.nedensellik}</p>}{t.sorun && <p><b>Sorun:</b> {t.sorun}</p>}{t.sonuc && <p><b>Sonuç:</b> {t.sonuc}</p>}</>} />)}
           {e?.muteala && <Row l="Mütalaa" v={<span className="whitespace-pre-wrap">{e.muteala}</span>} />}
           {vurgula && mutealaBos && <Row l="Mütalaa" v="— doldurulmadı —" cls={eksikSinif} />}
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">Sorumlu Tespiti</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Hâkim / Savcı Tespit</td><td className="border-t border-black px-2 py-0.5">{e?.hakimSavciTespit}</td></tr>
@@ -294,8 +301,37 @@ function BolumKutusu({ checked, onChange, label }: { checked: boolean; onChange:
   return <label className="flex items-start gap-2 rounded px-1 py-0.5 hover:bg-krem"><input type="checkbox" className="mt-1" checked={checked} onChange={(e) => onChange(e.target.checked)} /><span className={cn(!checked && 'text-gri line-through')}>{label}</span></label>
 }
 
+const DURUM_RENK: Record<string, string> = { ETKEN: 'bg-red-600', 'İNCELENMELİ': 'bg-sky-500', 'ETKEN DEĞİL': 'bg-emerald-600', diger: 'bg-amber-500', bos: 'bg-gray-300' }
+function DurumNokta({ durum, defined }: { durum: string; defined: boolean }) {
+  return <span className={cn('mr-1 inline-block h-2 w-2 rounded-full align-middle', DURUM_RENK[durumKategori(durum, defined)])} title={durum || 'durum yok'} />
+}
+
+/** Durum filtresi: işareti kaldırılan durumdaki kartlar raporda, DOCX'te ve yazdırmada yer almaz (Dosya ile saklanır). */
+function DurumFiltresi({ cards, haric, onToggle, onYalniz, onHepsi }: { cards: EvaluatedCard[]; haric: Set<string>; onToggle: (id: string, on: boolean) => void; onYalniz: (id: string) => void; onHepsi: () => void }) {
+  const sayi = (id: string) => cards.filter((k) => durumKategori(k.result.durum, k.result.durumDefined) === id).length
+  return (
+    <div role="group" aria-label="Durum filtresi" className="mb-3 rounded-lg border border-krem-200 bg-white/70 p-2">
+      <div className="mb-1 flex items-center justify-between"><span className="etiket">Durum filtresi</span>{haric.size > 0 && <button className="text-[11px] text-camgobegi hover:underline" onClick={onHepsi}>tümü</button>}</div>
+      <ul className="space-y-0.5 text-xs">
+        {DURUM_KATEGORILERI.map((d) => (
+          <li key={d.id} className="flex items-center gap-2">
+            <label className="flex flex-1 cursor-pointer items-center gap-2">
+              <input type="checkbox" checked={!haric.has(d.id)} onChange={(e) => onToggle(d.id, e.target.checked)} />
+              <span className={cn('inline-block h-2 w-2 rounded-full', DURUM_RENK[d.id])} />
+              <span className={haric.has(d.id) ? 'text-gri line-through' : ''}>{d.label}</span>
+            </label>
+            <span className="font-mono text-[11px] text-gri">{sayi(d.id)}</span>
+            <button className="text-[10px] text-camgobegi hover:underline" onClick={() => onYalniz(d.id)} title={`Yalnız ${d.label} kartlarını rapora al`}>yalnız</button>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 text-[10px] text-gri">Filtre kartın güncel durumuna göre çalışır: durum değişirse kart kendiliğinden girer/çıkar.</p>
+    </div>
+  )
+}
+
 /** Etken grubu: grup onay kutusu + açılır kart listesi (varlık başına). */
-function GrupSecimi({ g, cards, dahil, onGrup, kartDahil, onKart }: { g: string; cards: EvaluatedCard[]; dahil: boolean; onGrup: (v: boolean) => void; kartDahil: (k: EvaluatedCard) => boolean; onKart: (k: EvaluatedCard, on: boolean) => void }) {
+function GrupSecimi({ g, cards, dahil, onGrup, kartDahil, durumDisi, onKart }: { g: string; cards: EvaluatedCard[]; dahil: boolean; onGrup: (v: boolean) => void; kartDahil: (k: EvaluatedCard) => boolean; durumDisi: (k: EvaluatedCard) => boolean; onKart: (k: EvaluatedCard, on: boolean) => void }) {
   const secili = cards.filter(kartDahil).length
   const settings = useSettingsStore((s) => s.settings)
   return (
@@ -308,7 +344,7 @@ function GrupSecimi({ g, cards, dahil, onGrup, kartDahil, onKart }: { g: string;
       <ul className="ml-6 mt-1 space-y-0.5 border-l border-krem-200 pl-2 text-xs">
         {cards.map((k) => {
           const ek = ENTITY_KINDS.find((e) => e.factorKind === k.def.perEntity)
-          return <li key={keyOf(k.def.id, k.entityIndex)}><BolumKutusu checked={dahil && kartDahil(k)} onChange={(v) => onKart(k, v)} label={<>{k.def.displayCode && <span className="font-mono text-gri">{k.def.displayCode} </span>}{k.def.title}{k.entityIndex !== null && <span className="text-gri"> — {ek?.singular} {k.entityIndex + 1}</span>}</>} /></li>
+          return <li key={keyOf(k.def.id, k.entityIndex)} className={durumDisi(k) ? 'opacity-50' : undefined} title={durumDisi(k) ? `Durum filtresiyle hariç (${k.result.durum || 'boş'})` : undefined}><BolumKutusu checked={dahil && kartDahil(k)} onChange={(v) => !durumDisi(k) && onKart(k, v)} label={<><DurumNokta durum={k.result.durum} defined={k.result.durumDefined} />{k.def.displayCode && <span className="font-mono text-gri">{k.def.displayCode} </span>}{k.def.title}{k.entityIndex !== null && <span className="text-gri"> — {ek?.singular} {k.entityIndex + 1}</span>}</>} /></li>
         })}
       </ul>
     </details>

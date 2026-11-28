@@ -25,7 +25,7 @@ export interface Settings {
   engine: EngineSettings
   summaryScope: 'excel' | 'all'
   showDrafts: boolean
-  /** v1 şablonu kartlarını (eski sayfa 3 "2. Yol ve Çevre") navigasyon ve raporda göster. Yeni Excel'de bu sayfa ST-02 '3.' sayfasıyla değişti. */
+  /** Eski şablon (v1) kartlarını göster: birleşik "2. Yol ve Çevre Elemanları" bölümünde ST-02 karşılıklarının ardında eski Yol ve Çevre kartları, ST-02 karşılığı olan '4' sayfası araç kartları. */
   showLegacy: boolean
   showExcelRefs: boolean
   entityLimit: number

@@ -49,9 +49,9 @@ export function AppShell() {
   }, [])
 
   const KIND: Record<string, 'araclar' | 'suruculer' | 'yolcular' | 'yayalar'> = { arac: 'araclar', surucu: 'suruculer', yolcu: 'yolcular', yaya: 'yayalar' }
-  // Rapor sırası: Açıklamalar → 1. Yer-zaman → 2. Yol Elemanları → Sonuç → 4. Araç (+ ek tespitler) → 5 → 8 → 9; eski "Yol ve Çevre" yalnız anahtarla.
+  // Rapor sırası: Açıklamalar → 1. Yer-zaman → 2. Yol ve Çevre Elemanları (eski Yol ve Çevre ile birleşik) → Sonuç → 4. Araç (+ ek tespitler) → 5 → 8 → 9.
   // Menü numarası = kart kodlarının ilk hanesi (1.x yer-zaman, 2.x yol, 4.x araç, 5.x sürücü, 8.x yolcu, 9.x yaya); numarasızlar ek bölümdür.
-  const SIRA = ['yol-elemanlari', 'yol-cevre', 'sonuc', 'arac-st02', 'arac', 'surucu', 'yolcu', 'yaya']
+  const SIRA = ['yol-elemanlari', 'sonuc', 'arac-st02', 'arac', 'surucu', 'yolcu', 'yaya']
   const TEKIL: Record<string, string> = { araclar: 'araç', suruculer: 'sürücü', yolcular: 'yolcu', yayalar: 'yaya' }
   const groupItem = (g: string): NavItem | null => {
     const meta = GROUP_META.find((x) => x.group === g)
