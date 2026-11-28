@@ -9,6 +9,7 @@
  */
 import content from '@content/modules/gorus-fren-hiz/content.json'
 import { parseNumberTR } from '@/engine/excel-compat'
+import { MU_VARSAYILAN, muBelirle, type MuSonuc, type MuTablosu } from './mu'
 
 export const GFH = content as unknown as GfhContent
 export interface GfhSutun { sutun: string; key: string; label: string; labelSatirli: string; birim: string | null; tur: 'olcum' | 'parametre' | 'hesap'; yorum: string | null; kaynak: string; sinir?: { min: number | null; max: number | null; operator: string | null; kaynak: string }; excelFormul?: string; varsayilan?: number }
@@ -70,29 +71,38 @@ export function kontrolSatiri(hiz: number, p: { mu: number; tepkiSuresi: number;
   return { hiz, hizMs, tepkiSuresi: p.tepkiSuresi, tepkiMesafesi, etkinYavaslama, frenMesafesi, durmaMesafesi, marj: p.gorusMesafesi - durmaMesafesi }
 }
 
-export interface GfhAyar { mu: number; tepkiSuresi: number; egim: number; g: number; kontrolGorus: number; kontrolHizlar: number[] }
+/** `mu`: tablo değeri belirlenemezse kullanılan yedek; asıl μ `muTablosu`ndan (araç grubu × yüzey koşulu). */
+export interface GfhAyar { mu: number; tepkiSuresi: number; egim: number; g: number; kontrolGorus: number; kontrolHizlar: number[]; muTablosu: MuTablosu }
 export const GFH_VARSAYILAN: GfhAyar = {
   mu: SUTUN.get('mu')!.varsayilan ?? 0.6, tepkiSuresi: SUTUN.get('tepkiSuresi')!.varsayilan ?? 1.5, egim: SUTUN.get('egim')!.varsayilan ?? 0,
-  g: GFH.g, kontrolGorus: GFH.kontrolTablosu.gorusMesafesi, kontrolHizlar: GFH.kontrolTablosu.hizlar,
+  g: GFH.g, kontrolGorus: GFH.kontrolTablosu.gorusMesafesi, kontrolHizlar: GFH.kontrolTablosu.hizlar, muTablosu: MU_VARSAYILAN,
 }
 
 export interface Uyari { tur: 'uyari' | 'bilgi'; metin: string; aciklamaNo?: number }
 export interface SurucuAnalizi {
   index: number; veriVar: boolean; girdi: Girdi
-  kaynak: Partial<Record<GirdiKey, 'girildi' | 'varsayilan' | 'surucu'>>
+  kaynak: Partial<Record<GirdiKey, 'girildi' | 'varsayilan' | 'surucu' | 'tablo'>>
   sonuc: Sonuc; uyarilar: Uyari[]
+  /** μ'nün nasıl belirlendiği (araç grubu × yüzey koşulu) */
+  muBilgi: MuSonuc
 }
+/** Dosya düzeyindeki bağlam: azami hız, sürücünün aracı (sürücü i ↔ araç i), yol yüzeyi, hava durumu. */
+export interface GfhOrtam { azamiHiz?: unknown; aracCinsi?: unknown; yolYuzeyi?: unknown; havaDurumu?: unknown }
 
 const fmt = (v: number, d = 2) => v.toLocaleString('tr-TR', { maximumFractionDigits: d })
 
 /** Sürücü verisinden (suruculer[i].gfh) girdiyi çözümler, Excel hesabını yapar, uyarıları ekler. */
-export function cozumle(surucu: Record<string, unknown> | undefined, index: number, ayar: GfhAyar, azamiHiz?: unknown): SurucuAnalizi {
+export function cozumle(surucu: Record<string, unknown> | undefined, index: number, ayar: GfhAyar, ortam: GfhOrtam = {}): SurucuAnalizi {
+  const azamiHiz = ortam.azamiHiz
+  // μ veri girişinde yazılmaz: araç grubu × yüzey koşulu tablosundan (Ayarlar › Katsayılar)
+  const muBilgi = muBelirle(ayar.muTablosu ?? MU_VARSAYILAN, ortam)
   const raw = ((surucu?.gfh ?? {}) as Record<string, unknown>)
   const girdi: Girdi = {}
   const kaynak: SurucuAnalizi['kaynak'] = {}
   const uyarilar: Uyari[] = []
   for (const s of GIRDI_SUTUNLARI) {
     const k = s.key as GirdiKey
+    if (k === 'mu') { girdi.mu = muBilgi.mu ?? ayar.mu; kaynak.mu = muBilgi.mu !== null ? 'tablo' : 'varsayilan'; continue }
     const v = parseNumberTR(raw[k])
     if (v !== undefined) { girdi[k] = v; kaynak[k] = 'girildi'; continue }
     if (s.tur === 'parametre') {
@@ -110,8 +120,10 @@ export function cozumle(surucu: Record<string, unknown> | undefined, index: numb
       uyarilar.push({ tur: 'uyari', metin: `${s.label}: ${fmt(v)} Excel'in izin verdiği aralığın dışında (${s.sinir.min ?? '−∞'} – ${s.sinir.max ?? '∞'}).` })
   }
   const sonuc = hesapla(girdi, ayar.g)
-  if (!veriVar) return { index, veriVar, girdi, kaynak, sonuc, uyarilar }
-  const varsayilan = (['mu', 'tepkiSuresi', 'egim'] as const).filter((k) => kaynak[k] === 'varsayilan')
+  if (!veriVar) return { index, veriVar, girdi, kaynak, sonuc, uyarilar, muBilgi }
+  if (muBilgi.mu !== null) uyarilar.push({ tur: 'bilgi', aciklamaNo: 3, metin: `Sürtünme katsayısı μ = ${fmt(muBilgi.mu)} sistemce belirlendi: ${muBilgi.aciklama}${ayar.muTablosu?.taslak ? ' — tablo taslak (literatür), Ayarlar › Katsayılar\'dan doğrulanmalı' : ''}.` })
+  else uyarilar.push({ tur: 'uyari', aciklamaNo: 3, metin: `Sürtünme katsayısı tablodan belirlenemedi (${muBilgi.eksik.join('; ')}); yedek değer μ = ${fmt(ayar.mu)} kullanıldı.` })
+  const varsayilan = (['tepkiSuresi', 'egim'] as const).filter((k) => kaynak[k] === 'varsayilan')
   if (varsayilan.length) uyarilar.push({ tur: 'bilgi', aciklamaNo: 3, metin: `Varsayılan parametre kullanıldı: ${varsayilan.map((k) => `${SUTUN.get(k)!.label} = ${fmt(girdi[k]!)}`).join(', ')}. Dayanağı ayrıca kaydedilmelidir.` })
   if (kaynak.tepkiSuresi === 'surucu') uyarilar.push({ tur: 'bilgi', metin: `Tepki süresi sürücünün reaksiyon süresinden alındı (${fmt(girdi.tepkiSuresi!)} sn; Güneş modülüyle ortak).` })
   if (girdi.kameraMesafe === undefined && girdi.kameraSure !== undefined && girdi.kameraSure !== 0)
@@ -129,9 +141,11 @@ export function cozumle(surucu: Record<string, unknown> | undefined, index: numb
     const asan = hizlar.filter(([a, v]) => a !== 'görüşe göre azami' && (v as number) > limit)
     if (asan.length) uyarilar.push({ tur: 'bilgi', metin: `Kaza yeri azami hızı ${fmt(limit, 0)} km/sa (Veri Girişi): ${asan.map(([a, v]) => `${a} hızı ${fmt(v as number, 1)}`).join(', ')} km/sa bu sınırın üzerinde. (Ek bilgi; Excel ön değerlendirmesinde yoktur.)` })
   }
-  return { index, veriVar, girdi, kaynak, sonuc, uyarilar }
+  return { index, veriVar, girdi, kaynak, sonuc, uyarilar, muBilgi }
 }
 
-export const cozumleHepsi = (suruculer: Record<string, unknown>[], ayar: GfhAyar, azamiHiz?: unknown) => suruculer.map((s, i) => cozumle(s, i, ayar, azamiHiz))
+/** Dosyadaki tüm sürücüler (sürücü i'nin aracı araclar[i]). */
+export const cozumleHepsi = (c: { suruculer: Record<string, unknown>[]; araclar: Record<string, unknown>[]; kazaYeri: Record<string, unknown>; yolCevre: Record<string, unknown> }, ayar: GfhAyar) =>
+  c.suruculer.map((s, i) => cozumle(s, i, ayar, { azamiHiz: c.kazaYeri.azamiHiz, aracCinsi: c.araclar[i]?.cinsi, yolYuzeyi: c.yolCevre.yolYuzeyi, havaDurumu: c.yolCevre.havaDurumu }))
 
 export const sayi = (v: Hucre | number | undefined, d = 2) => (v === '' || v === undefined ? '—' : v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }))

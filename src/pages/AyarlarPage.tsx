@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { GFH, GFH_VARSAYILAN } from '@/modules/gorus-fren-hiz/compute'
+import { MuTablosuEditor } from './ayarlar/MuTablosuEditor'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useSettingsStore, DEFAULT_SETTINGS, type Settings, type EvidenceOverrides, type CustomGroup } from '@/store/settingsStore'
 import { ALL_FACTORS, FACTOR_BY_ID, LISTS, STATUS_PROFILES, STATUS_PROFILE_BY_ID, STATUS_INPUTS, CONSTANTS, EVIDENCE_CODES, LEGAL_TEXTS, REPORT_META, CONTENT_VERSION, effectiveEvidenceCodes, packageEvidenceCodes, evidenceGroupOf, effectiveProfileList, type EvidenceCode } from '@/content'
@@ -637,13 +638,14 @@ function Katsayilar({ settings, update }: P) {
       <div className="kart p-4 lg:col-span-2"><h3 className="mb-1 font-semibold text-lacivert">Görüş – Fren izi – Hız modülü — varsayılanlar</h3>
         <p className="mb-2 text-xs text-gri">Veri Girişi'nde boş bırakılan sarı (parametre) hücrelerde ve Hız Kontrol Tablosu'nda kullanılır. Paket değerleri {GFH.kaynak} dosyasından: μ {GFH_VARSAYILAN.mu} · tepki {GFH_VARSAYILAN.tepkiSuresi} sn · eğim %{GFH_VARSAYILAN.egim} · g {GFH_VARSAYILAN.g} · kontrol görüşü {GFH_VARSAYILAN.kontrolGorus} m.</p>
         <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {([['mu', 'Sürtünme katsayısı μ', '0.01'], ['tepkiSuresi', 'Tepki süresi (sn)', '0.1'], ['egim', 'Yol eğimi (%)', '0.5'], ['g', 'Yerçekimi g (m/sn²)', '0.01'], ['kontrolGorus', 'Kontrol tablosu görüş (m)', '1']] as const).map(([k, l, st]) => (
+          {([['mu', 'Yedek μ (tablodan belirlenemezse)', '0.01'], ['tepkiSuresi', 'Tepki süresi (sn)', '0.1'], ['egim', 'Yol eğimi (%)', '0.5'], ['g', 'Yerçekimi g (m/sn²)', '0.01'], ['kontrolGorus', 'Kontrol tablosu görüş (m)', '1']] as const).map(([k, l, st]) => (
             <Field key={k} label={l}><TextInput type="number" step={st} value={settings.gfh[k]} onChange={(v) => update({ gfh: { ...settings.gfh, [k]: Number(v) } })} className={settings.gfh[k] !== GFH_VARSAYILAN[k] ? 'bg-altin-100' : ''} /></Field>
           ))}
           <Field label="Kontrol tablosu hızları (km/sa)"><TextInput value={settings.gfh.kontrolHizlar.join(', ')} onChange={(v) => { const a = v.split(/[;,\s]+/).map(Number).filter((x) => Number.isFinite(x) && x > 0); if (a.length) update({ gfh: { ...settings.gfh, kontrolHizlar: a } }) }} /></Field>
         </div>
-        <button className="btn-ghost mt-2 !py-0.5 text-xs" onClick={() => update({ gfh: GFH_VARSAYILAN })}>Paket değerlerine dön</button>
+        <button className="btn-ghost mt-2 !py-0.5 text-xs" onClick={() => update({ gfh: { ...GFH_VARSAYILAN, muTablosu: settings.gfh.muTablosu } })}>Paket değerlerine dön</button>
       </div>
+      <MuTablosuEditor settings={settings} update={update} />
       <div className="kart p-4 lg:col-span-2"><h3 className="mb-2 font-semibold text-lacivert">Güneş modülü — θ bantları ve varsayılanlar</h3>
         <div className="grid gap-3 sm:grid-cols-3">
           <Field label="Varsayılan reaksiyon süresi t (s)"><TextInput type="number" step="0.1" value={g.varsayilanReaksiyon} onChange={(v) => update({ gunes: { ...g, varsayilanReaksiyon: Number(v) } })} /></Field>

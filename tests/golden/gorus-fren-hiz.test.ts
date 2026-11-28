@@ -37,11 +37,24 @@ describe('Hız Kontrol Tablosu (Excel birebir, varsayılan parametrelerle)', () 
 })
 
 describe('Uygulama katmanı (cozumle)', () => {
-  it('boş parametre varsayılanla dolar (Excel sarı hücreleri gibi); sonuç Excel 1. satırla aynı', () => {
+  it('μ tablodan belirlenemezse yedek değer (Excel varsayılanı 0,6) ve uyarı; sonuç Excel 1. satırla aynı', () => {
     const a = cozumle({ gfh: { gorusMesafesi: '50', frenIzi: '12', kameraMesafe: '7,5', kameraSure: '3,6' } }, 0, GFH_VARSAYILAN)
     expect(a.kaynak).toMatchObject({ mu: 'varsayilan', tepkiSuresi: 'varsayilan', egim: 'varsayilan', gorusMesafesi: 'girildi' })
     expect(a.sonuc.gorusAzamiHiz).toBeCloseTo(61.15915321032223, 9)
-    expect(a.uyarilar.some((u) => u.aciklamaNo === 3)).toBe(true)
+    expect(a.uyarilar.some((u) => /tablodan belirlenemedi/.test(u.metin))).toBe(true)
+  })
+  it('μ sistemce belirlenir: araç cinsi × 3.5 yol yüzeyi; yüzey boşsa 2.3 hava durumu; elle yazılan μ yok sayılır', () => {
+    const o = cozumle({ gfh: { gorusMesafesi: 50, mu: 0.95 } }, 0, GFH_VARSAYILAN, { aracCinsi: 'Otomobil', yolYuzeyi: '1. Kuru', havaDurumu: 'Yağmur' })
+    expect(o.girdi.mu).toBe(0.7); expect(o.kaynak.mu).toBe('tablo')
+    expect(o.muBilgi.aciklama).toMatch(/Otomobil.*Kuru.*3\.5 Yol yüzeyi/)
+    const k = cozumle({ gfh: { gorusMesafesi: 50 } }, 0, GFH_VARSAYILAN, { aracCinsi: 'Kamyon', havaDurumu: 'Yağmur' })
+    expect(k.girdi.mu).toBe(0.4); expect(k.muBilgi.kosulKaynak).toBe('hava')
+    const d = cozumle({ gfh: { gorusMesafesi: 50 } }, 0, GFH_VARSAYILAN, { aracCinsi: 'Diğer', yolYuzeyi: 'Islak' })
+    expect(d.girdi.mu).toBe(0.6); expect(d.muBilgi.eksik.join()).toMatch(/Diğer/)
+  })
+  it('Ayarlar tablosundaki değer kullanılır', () => {
+    const ayar = { ...GFH_VARSAYILAN, muTablosu: { ...GFH_VARSAYILAN.muTablosu, gruplar: GFH_VARSAYILAN.muTablosu.gruplar.map((g) => (g.id === 'otomobil' ? { ...g, degerler: { ...g.degerler, islak: 0.55 } } : g)) } }
+    expect(cozumle({ gfh: { gorusMesafesi: 50 } }, 0, ayar, { aracCinsi: 'Taksi', yolYuzeyi: 'Islak' }).girdi.mu).toBe(0.55)
   })
   it('veri yoksa analiz yok; tepki süresi sürücü reaksiyon süresinden alınabilir', () => {
     expect(cozumle({}, 0, GFH_VARSAYILAN).veriVar).toBe(false)
@@ -52,12 +65,13 @@ describe('Uygulama katmanı (cozumle)', () => {
     const a = cozumle({ gfh: { gorusMesafesi: 50, kameraSure: 2 } }, 0, GFH_VARSAYILAN)
     expect(a.sonuc.kameraHiz).toBe(0)
     expect(a.uyarilar.map((u) => u.metin).join(' ')).toMatch(/#50/)
-    const b = cozumle({ gfh: { gorusMesafesi: 50, mu: 0.1, egim: -20, kameraMesafe: 10, kameraSure: 1 } }, 0, GFH_VARSAYILAN)
+    const b = cozumle({ gfh: { gorusMesafesi: 50, egim: -20, kameraMesafe: 10, kameraSure: 1 } }, 0, GFH_VARSAYILAN, { aracCinsi: 'Motosiklet', yolYuzeyi: 'Buzlu' })
+    expect(b.girdi.mu).toBe(0.05)
     expect(b.sonuc.etkinYavaslama).toBe(0.01)
     expect(b.uyarilar.map((u) => u.metin).join(' ')).toMatch(/#52/)
   })
   it('azami hız aşımı yalnız bilgi olarak eklenir', () => {
-    const a = cozumle({ gfh: { gorusMesafesi: 60, kameraMesafe: 20, kameraSure: 1 } }, 0, GFH_VARSAYILAN, 50)
+    const a = cozumle({ gfh: { gorusMesafesi: 60, kameraMesafe: 20, kameraSure: 1 } }, 0, GFH_VARSAYILAN, { azamiHiz: 50 })
     expect(a.sonuc.kameraHiz).toBeCloseTo(72, 9)
     expect(a.uyarilar.some((u) => /azami hızı 50/.test(u.metin))).toBe(true)
   })

@@ -113,6 +113,7 @@ Yönetici, **Ayarlar › Kullanıcılar** sekmesinden test kullanıcısı (kulla
 
 Kaynak `Gorus_Mesafesi_Fren_Izi_Hiz_Analiz_Sistemi.xlsx` (içerik: `scripts/extract/build_gorus_fren_hiz.py` → `content/modules/gorus-fren-hiz/content.json`; `build:content` adım [6b]).
 - **Girdiler**: Veri Girişi › Sürücüler › sürücü başına görüş mesafesi, fren izi, kamera mesafesi / zaman aralığı (mavi) ve μ, tepki süresi, eğim (sarı; boşsa Ayarlar › Katsayılar varsayılanı, tepki süresi sürücünün reaksiyon süresi girilmişse ondan).
+- **Sürtünme katsayısı μ sistemce belirlenir** (veri girişinde yazılmaz): sürücünün aracının cinsi (5.1; sürücü i ↔ araç i) → araç grubu satırı, 3.5 Yol yüzeyi (boşsa 2.3 Hava durumu) → yüzey koşulu sütunu. Tablo Ayarlar › Katsayılar › "Sürtünme katsayısı μ" (araç grupları, araç cinsi atamaları, yüzey / hava eşlemeleri, değerler). Paket değerleri literatür taslağıdır; Karayolları tablosuyla doğrulanınca "Değerler doğrulandı" işaretlenir. Eşlenemeyen durumda yedek μ ve uyarı. Kod: `src/modules/gorus-fren-hiz/mu.ts`.
 - **Sonuç ve detay inceleme**: 1. Kazanın Yeri, Zamanı ve İstatistik sayfası (ve Modüller › Görüş – Fren İzi – Hız): Açıklamalar (11 madde), Excel tablosu (I–Q birebir), sürücü başına dayanak / doğrulama kayıtları, Hız Kontrol Tablosu.
 - **Rapor**: "1. Kazanın Yeri ve Zamanı"nın ardından modül bölümü. Ayarlar › Modüller'den kapatılabilir. Excel'e özgü durumlar tutarsızlık #50–54.
 - Altın test `tests/golden/gorus-fren-hiz.test.ts` (Excel önbellek değerleri).

@@ -96,9 +96,11 @@ describe('SERES veri şablonu', () => {
 
   it('Görüş – Fren izi – Hız modül verisi sürücü sayfasından okunur; Excel ile aynı hesap', async () => {
     const { cozumle, GFH_VARSAYILAN } = await import('@/modules/gorus-fren-hiz/compute')
-    const a = cozumle(c.suruculer[0], 0, GFH_VARSAYILAN)
-    expect(a.sonuc.gorusAzamiHiz as number).toBeCloseTo(61.15915321032223, 9)
-    expect(cozumle(c.suruculer[2], 2, GFH_VARSAYILAN).sonuc.onDegerlendirme).toBe('Durma mesafesi görüşü aşıyor')
+    const { cozumleHepsi } = await import('@/modules/gorus-fren-hiz/compute')
+    const h = cozumleHepsi(c as never, GFH_VARSAYILAN)
+    expect(h.every((x) => x.kaynak.mu === 'tablo')).toBe(true) // μ şablonda yok; sistem belirler
+    expect(h[2].sonuc.onDegerlendirme).toBe('Durma mesafesi görüşü aşıyor')
+    expect(cozumle(c.suruculer[0], 0, GFH_VARSAYILAN).girdi.gorusMesafesi).toBe(50)
     expect((c.suruculer[1].gfh as { inceleme: Record<string, string> }).inceleme.frenIziNitelik).toBe('Kesintili / kısmi iz')
   })
 

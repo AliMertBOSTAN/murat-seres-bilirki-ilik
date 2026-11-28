@@ -22,7 +22,7 @@ export function useGfhAcik() {
 export function useGfhAnaliz(): SurucuAnalizi[] {
   const c = useCaseStore((s) => s.caseData)
   const ayar = useSettingsStore((s) => s.settings.gfh)
-  return useMemo(() => cozumleHepsi(c.suruculer as Record<string, unknown>[], ayar, c.kazaYeri.azamiHiz), [c.suruculer, c.kazaYeri.azamiHiz, ayar])
+  return useMemo(() => cozumleHepsi(c as never, ayar), [c, ayar])
 }
 
 /** Veri Girişi › Sürücüler: seçili sürücünün ölçüm ve parametre girdileri (Excel mavi / sarı hücreler). */
@@ -33,7 +33,7 @@ export function GfhVeriGirisi({ idx }: { idx: number }) {
   const ayar = useSettingsStore((s) => s.settings.gfh)
   const analiz = useGfhAnaliz()[idx]
   if (!acik) return null
-  const vars: Record<string, number> = { mu: ayar.mu, tepkiSuresi: ayar.tepkiSuresi, egim: ayar.egim }
+  const vars: Record<string, number> = { tepkiSuresi: ayar.tepkiSuresi, egim: ayar.egim }
   return (
     <section id="gfh-veri" className="mt-6 rounded-lg border border-camgobegi/40 bg-white p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -60,6 +60,7 @@ export function GfhVeriGirisi({ idx }: { idx: number }) {
           )
         })}
       </div>
+      <MuKutusu a={analiz} idx={idx} />
       {analiz?.veriVar && (
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
           {(['kameraHiz', 'frenIziHiz', 'gorusAzamiHiz'] as const).map((k) => <span key={k} className="rounded bg-[#F2F2F2] px-2 py-1">{CIKTI_SUTUNLARI.find((s) => s.key === k)!.label}: <b>{sayi(analiz.sonuc[k], 1)}</b></span>)}
@@ -67,6 +68,20 @@ export function GfhVeriGirisi({ idx }: { idx: number }) {
         </div>
       )}
     </section>
+  )
+}
+
+/** Veri Girişi: μ yazılmaz, sistemin belirlediği değer ve dayanağı gösterilir. */
+function MuKutusu({ a, idx }: { a: SurucuAnalizi | undefined; idx: number }) {
+  const tablo = useSettingsStore((s) => s.settings.gfh.muTablosu)
+  if (!a) return null
+  const m = a.muBilgi
+  return (
+    <div data-mu className={`mt-3 rounded-lg border px-3 py-2 text-xs ${m.mu !== null ? 'border-[#e5d7a8] bg-[#FFF2CC]/60' : 'border-amber-300 bg-amber-50 text-amber-900'}`}>
+      <b>Sürtünme katsayısı μ (sistem): {m.mu !== null ? m.mu.toLocaleString('tr-TR') : `belirlenemedi — yedek ${a.girdi.mu?.toLocaleString('tr-TR')}`}</b>
+      {m.mu !== null ? <span> · {m.aciklama}</span> : <span> · {m.eksik.join('; ')}</span>}
+      <div className="mt-0.5 text-[11px] text-gri">Veri girişinde yazılmaz: {idx + 1}. aracın cinsi (5.1) ve 3.5 Yol yüzeyi (boşsa 2.3 Hava durumu) ile Ayarlar › Katsayılar tablosundan belirlenir.{tablo?.taslak ? ' Tablo şu an literatür değerli taslaktır.' : ''}</div>
+    </div>
   )
 }
 
@@ -93,13 +108,13 @@ export function GfhTablo({ analiz, c, yazdir = false }: { analiz: SurucuAnalizi[
           {satir.map((a) => (
             <tr key={a.index}>
               <td className={`${td} whitespace-nowrap font-semibold`}>{a.index + 1}. Sürücü{surucuAdi(c, a.index) ? <div className="font-normal">{surucuAdi(c, a.index)}</div> : null}</td>
-              {GIRDI_SUTUNLARI.map((s) => { const v = a.girdi[s.key as keyof typeof a.girdi]; return <td key={s.key} className={`${td} text-right ${yazdir ? '' : TON[s.tur]}`}>{v === undefined ? '' : sayi(v)}{a.kaynak[s.key as keyof typeof a.kaynak] === 'varsayilan' ? '*' : ''}</td> })}
+              {GIRDI_SUTUNLARI.map((s) => { const v = a.girdi[s.key as keyof typeof a.girdi]; return <td key={s.key} className={`${td} text-right ${yazdir ? '' : TON[s.tur]}`}>{v === undefined ? '' : sayi(v)}{a.kaynak[s.key as keyof typeof a.kaynak] === 'varsayilan' ? '*' : a.kaynak[s.key as keyof typeof a.kaynak] === 'tablo' ? '†' : ''}</td> })}
               {CIKTI_SUTUNLARI.map((s) => { const v = a.sonuc[s.key as keyof typeof a.sonuc]; return <td key={s.key} className={`${td} ${typeof v === 'string' && s.key === 'onDegerlendirme' ? '' : 'text-right'} ${s.key === 'gorusMarji' ? marjTon(v as Hucre) : yazdir ? '' : TON.hesap}`}>{s.key === 'onDegerlendirme' ? String(v) : sayi(v as Hucre)}</td> })}
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="mt-1 text-[10px] text-gri">* varsayılan parametre (Ayarlar › Katsayılar). Hesaplar {GFH.kaynak} › Sürücü Analizi formülleriyle birebir.</p>
+      <p className="mt-1 text-[10px] text-gri">† μ sistemce belirlendi (araç cinsi × yol yüzeyi / hava durumu tablosu) · * varsayılan parametre (Ayarlar › Katsayılar). Hesaplar {GFH.kaynak} › Sürücü Analizi formülleriyle birebir.</p>
     </div>
   )
 }
@@ -196,7 +211,7 @@ const incelemeVar = (c: CaseData, i: number) => GFH_INCELEME_ALANLARI.some((f) =
 
 /** Rapor bölümü (A4): sonuç tablosu + sürücü başına inceleme kayıtları ve uyarılar. */
 export function GfhReportSection({ caseData: c, settings }: { caseData: CaseData; settings: Settings }) {
-  const analiz = cozumleHepsi(c.suruculer as Record<string, unknown>[], settings.gfh, c.kazaYeri.azamiHiz)
+  const analiz = cozumleHepsi(c as never, settings.gfh)
   const idx = analiz.filter((a) => a.veriVar || incelemeVar(c, a.index))
   return (
     <div className="text-[11px]">

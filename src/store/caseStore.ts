@@ -52,7 +52,8 @@ function sampleCase(): CaseData {
   // Görüş – Fren izi – Hız: Excel'in kendi örnek satırları ('Sürücü Analizi' 5–6) ilk sürücülere
   GFH.ornekSatirlar.forEach((r, i) => {
     while (s.suruculer.length <= i) s.suruculer.push({})
-    const g = Object.fromEntries(Object.entries(r.girdi).filter(([, v]) => v !== null && v !== undefined))
+    // μ alınmaz: sistem araç cinsi × yol yüzeyinden belirler
+    const g = Object.fromEntries(Object.entries(r.girdi).filter(([k, v]) => k !== 'mu' && v !== null && v !== undefined))
     ;(s.suruculer[i] as Record<string, unknown>).gfh = { ...((s.suruculer[i] as Record<string, unknown>).gfh as object ?? {}), ...g }
   })
   s.kazaYeri.tarih = String(s.kazaYeri.tarih ?? '').slice(0, 10)

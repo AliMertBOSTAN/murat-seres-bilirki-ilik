@@ -126,12 +126,13 @@ function doldur(): CaseData {
   cd.yolcular.forEach((y, i) => { (y as Record<string, unknown>).normatif = veri(['ylc'], i) })
   // Görüş – Fren izi – Hız: 1.–2. sürücü Excel örnek satırları (Sürücü Analizi 5–6), 3. sürücü yokuş aşağı, durma mesafesi görüşü aşan örnek
   const gfhGirdi = [
-    { gorusMesafesi: 50, frenIzi: 12, mu: 0.6, tepkiSuresi: 1.5, egim: 0, kameraMesafe: 7.5, kameraSure: 3.6 },
-    { gorusMesafesi: 60, frenIzi: 10, mu: 0.6, tepkiSuresi: 1.5, egim: 0, kameraMesafe: 8.5, kameraSure: 4.11 },
-    { gorusMesafesi: 35, frenIzi: 28, mu: 0.45, tepkiSuresi: 1.2, egim: -4, kameraMesafe: 18, kameraSure: 0.9 },
+    // μ yazılmaz: sistem araç cinsi × yol yüzeyinden belirler (Islak: otomobil 0,50 · kamyon 0,40 · motosiklet 0,40)
+    { gorusMesafesi: 50, frenIzi: 12, tepkiSuresi: 1.5, egim: 0, kameraMesafe: 7.5, kameraSure: 3.6 },
+    { gorusMesafesi: 60, frenIzi: 10, tepkiSuresi: 1.5, egim: 0, kameraMesafe: 8.5, kameraSure: 4.11 },
+    { gorusMesafesi: 35, frenIzi: 28, tepkiSuresi: 1.2, egim: -4, kameraMesafe: 18, kameraSure: 0.9 },
   ]
   const gfhInceleme = (i: number) => ({
-    muDayanak: ['Kuru asfalt; yüzey kaplaması 2.6 kartında', 'Kuru asfalt; keşifte yüzey yeni', 'Islak asfalt; olay saatinde yağış (hava durumu)'][i],
+    muDayanak: ['Islak asfalt; lastik diş derinliği yeterli', 'Islak asfalt; ağır vasıta, yüklü', 'Islak asfalt; motosiklet, ABS yok'][i],
     tepkiDayanak: ['Genel kabul 1,5 sn (beklenmeyen tehlike)', 'Genel kabul 1,5 sn', 'Tehlike önceden görülebilir: 1,2 sn'][i],
     egimDayanak: ['Keşifte dijital eğim ölçer: %0', 'Proje profili: düz kesim', 'Keşif ölçümü: %4 yokuş aşağı (iniş)'][i],
     gorusOlcum: ['Olay yerinde algılama mesafesi ölçüldü', 'Kamera / görüntüden belirlendi', 'Keşif / deneme sürüşüyle'][i],
@@ -143,6 +144,9 @@ function doldur(): CaseData {
     degerlendirme: ['Durma mesafesi görüş içinde; algılama ve müdahale olanağı birlikte değerlendirildi', 'Ölçüm verileri sınırlı güvenilirliktedir; sonuç teknik inceleme amaçlıdır', 'Durma mesafesi görüşü aşıyor; tek başına kusur sonucu oluşturmaz, çarpışma geometrisi ayrıca incelendi'][i],
   })
   cd.suruculer.forEach((s, i) => { (s as Record<string, unknown>).gfh = { ...gfhGirdi[i % 3], inceleme: gfhInceleme(i % 3) } })
+  // μ tablosunun satır / sütununu belirleyen alanlar: araç cinsi (5.1) ve yol yüzeyi (3.5) / hava durumu (2.3)
+  cd.araclar.forEach((a, i) => { (a as Record<string, unknown>).cinsi = ['Otomobil', 'Kamyon', 'Motosiklet'][i % 3] })
+  cd.yolCevre.yolYuzeyi = 'Islak'; cd.yolCevre.havaDurumu = 'Yağmur'
   // Veri girişinde "etkili olabilir" işaretleri (kartlarda / bölüm sayfalarında uyarı)
   cd.etkili = ['yolCevre.gunDurumu', 'yolCevre.havaDurumu', 'suruculer[0].alkol', 'suruculer[2].gfh.gorusMesafesi', 'suruculer[1].psikoFizikselSuphe', 'araclar[0].cinsi', 'yayalar[1].kazaSonucu']
   cd.normatif = veri(NORMATIF.listeler.filter((l) => l.kapsam === 'dosya').map((l) => l.id), 0, (id) => ({ sorumluKurum: 'Çankaya Belediyesi', ...(NORMATIF.listeler.find((l) => l.id === id)!.bant.tur === 'hiz' ? { hiz: 50 } : {}) }))

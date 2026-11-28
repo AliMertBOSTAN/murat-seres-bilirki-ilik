@@ -14,14 +14,15 @@ export const GFH_MODUL_ID = 'gorus-fren-hiz'
 export const GFH_KISA = 'Görüş – Fren İzi – Hız'
 
 export interface GfhGirdiAlani { key: string; path: string; label: string; birim: string | null; tur: 'olcum' | 'parametre'; min: number | null; max: number | null }
-export const GFH_GIRDI_ALANLARI: GfhGirdiAlani[] = SUTUNLAR.filter((s) => s.tur !== 'hesap').map((s) => ({
+/** μ (sürtünme katsayısı) burada yok: sistem araç cinsi × yol yüzeyi / hava durumundan belirler (mu.ts). */
+export const GFH_GIRDI_ALANLARI: GfhGirdiAlani[] = SUTUNLAR.filter((s) => s.tur !== 'hesap' && s.key !== 'mu').map((s) => ({
   key: s.key, path: `suruculer[].gfh.${s.key}`, label: s.label, birim: s.birim, tur: s.tur as 'olcum' | 'parametre', min: s.sinir?.min ?? null, max: s.sinir?.max ?? null,
 }))
 
 export interface GfhIncelemeAlani { key: string; path: string; label: string; aciklama: number[]; tur: 'metin' | 'secim'; secenekler?: string[]; ipucu?: string }
 /** Açıklamalar sayfasındaki maddelere göre doldurulacak dayanak / doğrulama kayıtları. */
 export const GFH_INCELEME_ALANLARI: GfhIncelemeAlani[] = ([
-  { key: 'muDayanak', label: 'Sürtünme katsayısı μ — dayanağı', aciklama: [3, 5], tur: 'metin', ipucu: 'Yüzey türü / durumu, ölçüm veya kaynak tablo' },
+  { key: 'muDayanak', label: 'Sürtünme katsayısı μ — değerlendirme', aciklama: [3, 5], tur: 'metin', ipucu: 'μ sistemce belirlenir (araç cinsi × yol yüzeyi / hava); yüzey, lastik, ABS gözlemleri' },
   { key: 'tepkiDayanak', label: 'Tepki süresi — dayanağı', aciklama: [3], tur: 'metin', ipucu: 'Kabul edilen süre ve gerekçesi' },
   { key: 'egimDayanak', label: 'Yol eğimi — dayanağı ve yönü', aciklama: [3, 7], tur: 'metin', ipucu: 'Ölçüm yöntemi; + yokuş yukarı, − yokuş aşağı' },
   { key: 'gorusOlcum', label: 'Görüş mesafesi — nasıl belirlendi', aciklama: [6], tur: 'secim', secenekler: ['Olay yerinde algılama mesafesi ölçüldü', 'Kamera / görüntüden belirlendi', 'Kroki ve ölçekli plandan', 'Keşif / deneme sürüşüyle', 'Meteorolojik görüş (algılama mesafesi değil)', 'Belirlenemedi'] },

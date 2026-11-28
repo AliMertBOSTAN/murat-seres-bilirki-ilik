@@ -89,7 +89,7 @@ export function mergeSettings(partial: Partial<Settings> | null | undefined): Se
     engine: { ...DEFAULT_SETTINGS.engine, ...(p.engine ?? {}) },
     duzeltmeler: { ...DEFAULT_SETTINGS.duzeltmeler, ...(p.duzeltmeler ?? {}) },
     gunes: { ...DEFAULT_SETTINGS.gunes, ...(p.gunes ?? {}) },
-    gfh: { ...DEFAULT_SETTINGS.gfh, ...(p.gfh ?? {}) },
+    gfh: { ...DEFAULT_SETTINGS.gfh, ...(p.gfh ?? {}), muTablosu: p.gfh?.muTablosu ?? DEFAULT_SETTINGS.gfh.muTablosu },
     // Yeni eklenen modüller: kayıtlı ayar onları hiç görmediyse aç
     enabledModules: [...(p.enabledModules ?? DEFAULT_SETTINGS.enabledModules), ...VARSAYILAN_MODULLER.filter((m) => p.enabledModules && !(p.knownModules ?? ESKI_MODULLER).includes(m) && !p.enabledModules.includes(m))],
     knownModules: [...VARSAYILAN_MODULLER],
