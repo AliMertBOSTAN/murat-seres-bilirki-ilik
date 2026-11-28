@@ -10,8 +10,10 @@ import { FactorGroupPage } from '@/pages/FactorGroupPage'
 import { SonucPage } from '@/pages/SonucPage'
 import { MODULE_BY_ID } from '@/modules/registry'
 import { ModulePage } from '@/pages/ModulePage'
+import { HataSayfasi } from '@/layout/HataSayfasi'
+import { parcaHatasi, surumYenile } from '@/lib/surumYenile'
 
-const L = (f: () => Promise<Record<string, ComponentType>>, name: string) => { const C = lazy(() => f().then((m) => ({ default: m[name] }))); return () => <Suspense fallback={<div className="p-8 text-sm text-gri">Yükleniyor…</div>}><C /></Suspense> }
+const L = (f: () => Promise<Record<string, ComponentType>>, name: string) => { const C = lazy(() => f().then((m) => ({ default: m[name] })).catch((e) => { if (parcaHatasi(e) && surumYenile()) return new Promise<never>(() => {}); throw e })); return () => <Suspense fallback={<div className="p-8 text-sm text-gri">Yükleniyor…</div>}><C /></Suspense> }
 const YerIstatistikPage = L(() => import('@/pages/YerIstatistikPage'), 'YerIstatistikPage')
 const BagHaritasiPage = L(() => import('@/pages/BagHaritasiPage'), 'BagHaritasiPage')
 const RaporOnizlemePage = L(() => import('@/pages/RaporOnizlemePage'), 'RaporOnizlemePage')
@@ -21,9 +23,9 @@ function GroupRoute({ group }: { group: string }) { return <FactorGroupPage grou
 function ModuleRoute() { const { id } = useParams(); const m = MODULE_BY_ID.get(id ?? ''); return <ModulePage module={m} /> }
 
 export const router = createBrowserRouter([
-  { path: '/giris', element: <LoginPage /> },
+  { path: '/giris', element: <LoginPage />, errorElement: <HataSayfasi /> },
   {
-    path: '/', element: <RequireAuth><AppShell /></RequireAuth>,
+    path: '/', element: <RequireAuth><AppShell /></RequireAuth>, errorElement: <HataSayfasi />,
     children: [
       { index: true, element: <Navigate to="/dosya/giris" replace /> },
       { path: 'dosya/giris', element: <GirisPage /> },

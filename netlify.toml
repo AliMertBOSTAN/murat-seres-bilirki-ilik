@@ -11,10 +11,23 @@
   to = "/.netlify/functions/:splat"
   status = 200
 
+# Var olmayan parça dosyası (eski sürüm) HTML değil gerçek 404 dönsün; istemci sayfayı yeniler
+[[redirects]]
+  from = "/assets/*"
+  to = "/404.html"
+  status = 404
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Ana sayfa her açılışta yeniden doğrulanır (yeni sürüm hemen gelsin)
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
 
 [[headers]]
   for = "/assets/*"
