@@ -91,6 +91,16 @@ describe('Uygulama zinciri (sorumlulukHesapla)', () => {
     r = sorumlulukHesapla(c, DEFAULT_SETTINGS)
     expect(r.sonOranTamam).toBe(false); expect(r.uyarilar.join()).toMatch(/%100/)
   })
+  it('kaldırılan taraf değerlendirmeye ve orana girmez, listede geri eklenebilir olarak durur', () => {
+    const c = dosya()
+    ;(c.modules.sorumluluk as { cikarilanlar?: string[] }).cikarilanlar = ['kurum-1']
+    const r = sorumlulukHesapla(c, DEFAULT_SETTINGS)
+    expect(r.taraflar.map((t) => t.key)).toEqual(['surucu-0', 'surucu-1', 'kurum-0'])
+    expect(r.cikarilanlar).toEqual([{ key: 'kurum-1', ad: 'Müteahhit', altBilgi: 'Sorumlu kurum / zilyet' }])
+    expect(r.taraflar.reduce((a, t) => a + t.hesaplananOran, 0)).toBeCloseTo(100, 9)
+    expect(c.modules['kacinma-mutalaa']).toMatchObject({ kurumlar: [{ kurum: 'Belediye' }, { kurum: 'Müteahhit' }] }) // dosyadaki kayıt durur
+  })
+
   it('kaçınma temel puanı boşsa sürücünün normatif toplamı kullanılır', () => {
     const c = dosya()
     ;(c.modules['kacinma-mutalaa'] as { suruculer: Record<string, unknown>[] }).suruculer[0].temelKusurPuani = undefined

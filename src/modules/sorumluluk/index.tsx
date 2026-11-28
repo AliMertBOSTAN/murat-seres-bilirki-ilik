@@ -116,7 +116,21 @@ function SorumlulukPage() {
     dahil.forEach((t, i) => { taraflar[t.key] = { ...(taraflar[t.key] ?? {}), oran: y[i] } })
     kaydet({ taraflar })
   }
-  const ekle = (tur: EkTaraf['tur']) => kaydet({ ekTaraflar: [...(veri.ekTaraflar ?? []), { id: Date.now().toString(36), ad: '', tur }] })
+  const ekle = (tur: EkTaraf['tur']) => { const id = Date.now().toString(36); kaydet({ ekTaraflar: [...(veri.ekTaraflar ?? []), { id, ad: '', tur }] }); setAcik(`ek-${id}`) }
+  /** Ek taraf silinir; sürücü / kurum / yaya yalnız değerlendirmeden çıkarılır (dosyadaki kayıt durur, geri eklenebilir). */
+  const kaldir = (t: Taraf) => {
+    if (t.tur === 'ek') {
+      if (!confirm(`"${t.ad}" tarafı ve girdileri silinsin mi?`)) return
+      const taraflar = { ...(veri.taraflar ?? {}) }; delete taraflar[t.key]
+      kaydet({ ekTaraflar: (veri.ekTaraflar ?? []).filter((x) => `ek-${x.id}` !== t.key), taraflar })
+    } else kaydet({ cikarilanlar: [...(veri.cikarilanlar ?? []), t.key] })
+    if (acik === t.key) setAcik(null)
+  }
+  const geriEkle = (key: string) => { kaydet({ cikarilanlar: (veri.cikarilanlar ?? []).filter((k) => k !== key) }); setAcik(key) }
+  const tarafSecenekleri = [
+    ...r.cikarilanlar.map((x) => ({ value: `geri:${x.key}`, label: `↩ Geri ekle: ${x.ad} (${x.altBilgi})` })),
+    { value: 'kurum', label: '+ Yeni kurum / kuruluş' }, { value: 'yaya', label: '+ Yeni yaya' }, { value: 'yolcu', label: '+ Yeni yolcu' }, { value: 'diger', label: '+ Diğer taraf' },
+  ]
   const siddetSecenek = SR.siddet.etiketler.map((e, i) => ({ value: String(i + 1), label: `${i + 1} — ${e}` }))
 
   return (
@@ -136,13 +150,13 @@ function SorumlulukPage() {
           <h3 className="font-semibold text-lacivert">{SR.kanaat.baslik} — taraflar ve oranlar</h3>
           <div className="flex flex-wrap gap-2">
             <button className="btn-outline !py-1 text-xs" onClick={aktarHesaplanan} disabled={!r.taraflar.some((t) => t.hesaplananOran > 0)}>Hesaplanan oranları bilirkişi oranına aktar</button>
-            <Select className="!w-auto !py-1 !text-xs" value="" onChange={(v) => v && ekle(v as EkTaraf['tur'])} placeholder="+ Taraf ekle" options={[{ value: 'kurum', label: 'Kurum / kuruluş' }, { value: 'yaya', label: 'Yaya' }, { value: 'yolcu', label: 'Yolcu' }, { value: 'diger', label: 'Diğer' }]} />
+            <Select className="!w-auto !py-1 !text-xs" value="" onChange={(v) => { if (!v) return; if (v.startsWith('geri:')) geriEkle(v.slice(5)); else ekle(v as EkTaraf['tur']) }} placeholder="+ Taraf ekle" options={tarafSecenekleri} aria-label="Taraf ekle" />
           </div>
         </div>
         {!r.taraflar.length ? <p className="text-sm text-gri">Taraf yok: Veri Girişi'nde sürücü ekleyin, Kazadan Kaçınma modülünde sorumlu kurum tanımlayın ya da "+ Taraf ekle".</p> : (
           <table className="w-full text-xs" aria-label="Sorumluluk tablosu">
             <thead><tr className="text-left text-gri [&>th]:px-1.5 [&>th]:py-1">
-              <th>Taraf</th><th className="text-right">N</th><th className="text-right">S</th><th className="text-right">KD</th><th className="text-right">Suçun nevi</th><th className="text-right">Ç</th><th className="text-right">W</th><th className="text-right">Kanaat puanı</th><th className="text-right">Şiddet</th><th className="text-right">Hesaplanan %</th><th>Hesaplanan durum</th><th className="text-right">Bilirkişi %</th><th>Son durum</th>
+              <th>Taraf</th><th className="text-right">N</th><th className="text-right">S</th><th className="text-right">KD</th><th className="text-right">Suçun nevi</th><th className="text-right">Ç</th><th className="text-right">W</th><th className="text-right">Kanaat puanı</th><th className="text-right">Şiddet</th><th className="text-right">Hesaplanan %</th><th>Hesaplanan durum</th><th className="text-right">Bilirkişi %</th><th>Son durum</th><th />
             </tr></thead>
             <tbody>
               {r.taraflar.map((t) => (
@@ -158,21 +172,23 @@ function SorumlulukPage() {
                   <td><Badge tone={ETIKET_TON[t.etiket] ?? 'altin'}>{t.etiket}</Badge></td>
                   <td className="text-right"><input type="number" min={0} max={100} step={1} className="input !w-16 !px-1 !py-0.5 text-right !text-xs" value={t.girdi.oran ?? ''} disabled={!t.dahil} onChange={(e) => tarafKaydet(t.key, { oran: e.target.value === '' ? null : Number(e.target.value) })} aria-label={`${t.ad} bilirkişi oranı`} /></td>
                   <td>{r.sonOranTamam ? <Badge tone={ETIKET_TON[t.sonEtiket] ?? 'altin'}>{t.sonEtiket}</Badge> : <span className="text-[10px] text-gri">—</span>}</td>
+                  <td className="text-right"><button type="button" className="btn-ghost !px-1.5 !py-0 text-sm text-red-700" title={t.tur === 'ek' ? 'Tarafı sil' : 'Değerlendirmeden kaldır (dosyadaki kayıt durur; "+ Taraf ekle" ile geri eklenir)'} aria-label={`${t.ad} tarafını kaldır`} onClick={() => kaldir(t)}>×</button></td>
                 </tr>
               ))}
-              <tr className="border-t-2 border-lacivert/30 font-semibold [&>td]:px-1.5 [&>td]:py-1"><td colSpan={9}>Toplam</td><td className="text-right">%{f(r.taraflar.reduce((a, t) => a + (t.dahil ? t.hesaplananOran : 0), 0))}</td><td /><td className={`text-right ${r.sonOranToplam !== null && !r.sonOranTamam ? 'text-red-700' : ''}`}>{r.sonOranToplam === null ? '—' : `%${f(r.sonOranToplam)}`}</td><td /></tr>
+              <tr className="border-t-2 border-lacivert/30 font-semibold [&>td]:px-1.5 [&>td]:py-1"><td colSpan={9}>Toplam</td><td className="text-right">%{f(r.taraflar.reduce((a, t) => a + (t.dahil ? t.hesaplananOran : 0), 0))}</td><td /><td className={`text-right ${r.sonOranToplam !== null && !r.sonOranTamam ? 'text-red-700' : ''}`}>{r.sonOranToplam === null ? '—' : `%${f(r.sonOranToplam)}`}</td><td /><td /></tr>
             </tbody>
           </table>
         )}
         <p className="mt-2 text-[11px] text-gri">Hesaplanan oran {r.agirlikli ? 'şiddet ağırlıklı (kanaat puanı × şiddet; KNAT tablo 3)' : 'şiddet ağırlıksız (KNAT tablo 2)'}. Kanaat puanı = S·(1 + KD·Ç) − S·W/100 (KD yoksa S·(1 − W/100)). Durum sıraya göre verilir (en büyük ASLİ KUSUR). Bilirkişi oranları %100'e tamamlanınca son durum bu oranlara göre belirlenir ve raporda kullanılır.</p>
         {r.uyarilar.map((u, i) => <p key={i} className="mt-1 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-900">⚠ {u}</p>)}
+        {r.cikarilanlar.length > 0 && <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-gri" data-cikarilanlar>Değerlendirmeden kaldırılan: {r.cikarilanlar.map((x) => <button key={x.key} type="button" className="rounded-full bg-krem px-2 py-0.5 text-lacivert hover:bg-camgobegi-100" title="Geri ekle" onClick={() => geriEkle(x.key)}>↩ {x.ad}</button>)}</p>}
       </section>
 
       {r.taraflar.filter((t) => t.key === acik).map((t) => (
         <section key={t.key} className="kart mb-4 p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-semibold text-lacivert">{t.ad} <span className="text-xs font-normal text-gri">{t.altBilgi}</span></h3>
-            {t.tur === 'ek' && <button className="btn-ghost !py-0.5 text-xs text-red-700" onClick={() => { kaydet({ ekTaraflar: (veri.ekTaraflar ?? []).filter((x) => `ek-${x.id}` !== t.key) }); setAcik(null) }}>Tarafı kaldır</button>}
+            <button className="btn-ghost !py-0.5 text-xs text-red-700" onClick={() => kaldir(t)}>{t.tur === 'ek' ? 'Tarafı sil' : 'Değerlendirmeden kaldır'}</button>
           </div>
           <TarafDetay t={t} />
         </section>

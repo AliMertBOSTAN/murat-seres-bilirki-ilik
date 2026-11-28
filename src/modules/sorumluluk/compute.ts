@@ -42,7 +42,8 @@ export interface TarafGirdi {
   S?: number | null; muteala?: string; dahil?: boolean
 }
 export interface EkTaraf { id: string; ad: string; tur: 'kurum' | 'yaya' | 'yolcu' | 'diger' }
-export interface SorumlulukVeri { taraflar?: Record<string, TarafGirdi>; ekTaraflar?: EkTaraf[]; ulkeSiddet?: number | null; olusumSiddet?: number | null; genelMuteala?: string; raporaEkle?: boolean }
+/** cikarilanlar: değerlendirmeden kaldırılan otomatik tarafların anahtarları (sürücü / kurum / yaya dosyadan silinmez). */
+export interface SorumlulukVeri { taraflar?: Record<string, TarafGirdi>; ekTaraflar?: EkTaraf[]; cikarilanlar?: string[]; ulkeSiddet?: number | null; olusumSiddet?: number | null; genelMuteala?: string; raporaEkle?: boolean }
 
 const num = (v: unknown): number | null => { if (v === null || v === undefined || v === '') return null; const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null }
 const topla = (a: (number | null | undefined)[]) => a.reduce<number>((t, x) => t + (num(x) ?? 0), 0)
@@ -108,7 +109,7 @@ export interface Taraf {
   hesaplananOran: number; etiket: string; sonOran: number | null; sonEtiket: string
   dahil: boolean; uyarilar: string[]; girdi: TarafGirdi
 }
-export interface SorumlulukSonuc { taraflar: Taraf[]; agirlikli: boolean; sonOranToplam: number | null; sonOranTamam: boolean; uyarilar: string[]; ulkeEtiket: string; olusumEtiket: string; karsilastirma: string }
+export interface SorumlulukSonuc { taraflar: Taraf[]; cikarilanlar: { key: string; ad: string; altBilgi: string }[]; agirlikli: boolean; sonOranToplam: number | null; sonOranTamam: boolean; uyarilar: string[]; ulkeEtiket: string; olusumEtiket: string; karsilastirma: string }
 
 export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSonuc {
   const ayar = settings.sorumluluk ?? SORUMLULUK_VARSAYILAN
@@ -157,7 +158,10 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
       uyarilar: num(girdi.S) === null ? ['Puan (S) girilmemiş.'] : [], girdi })
   })
 
-  const tam = ham.map((t) => {
+  // Değerlendirmeden kaldırılan otomatik taraflar (geri eklenebilir)
+  const cikSet = new Set(veri.cikarilanlar ?? [])
+  const cikarilanlar = ham.filter((t) => cikSet.has(t.key)).map((t) => ({ key: t.key, ad: t.ad, altBilgi: t.altBilgi }))
+  const tam = ham.filter((t) => !cikSet.has(t.key)).map((t) => {
     const sn = doluMu(t.girdi.sucunNevi ?? []) ? topla(t.girdi.sucunNevi ?? []) : null
     const kh = doluMu(Object.values(t.girdi.kazaHareketi ?? {})) ? topla(Object.values(t.girdi.kazaHareketi ?? {})) : null
     const carpan = ayar.carpanKullan ? carpanHesapla(sn, kh, ayar.carpanKatsayisi) : 0
@@ -183,5 +187,5 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
   const sE = (v: unknown) => { const n = num(v); return n !== null && n >= 1 && n <= 5 ? SR.siddet.etiketler[n - 1] : '' }
   const u = num(veri.ulkeSiddet), o = num(veri.olusumSiddet)
   const karsilastirma = u === null || o === null ? '' : u === o ? SR.siddet.karsilastirma[0] : u > o ? SR.siddet.karsilastirma[1] : SR.siddet.karsilastirma[2]
-  return { taraflar, agirlikli, sonOranToplam, sonOranTamam, uyarilar, ulkeEtiket: sE(u), olusumEtiket: sE(o), karsilastirma }
+  return { taraflar, cikarilanlar, agirlikli, sonOranToplam, sonOranTamam, uyarilar, ulkeEtiket: sE(u), olusumEtiket: sE(o), karsilastirma }
 }
