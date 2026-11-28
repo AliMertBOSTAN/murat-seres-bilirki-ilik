@@ -18,6 +18,10 @@ import re
 from collections import OrderedDict
 from openpyxl.utils import column_index_from_string as col_idx, get_column_letter as col_letter
 
+_A1 = re.compile(r"^([A-Z]{1,3})(\d+)$")
+def split_row(a1): return int(_A1.match(a1).group(2))
+def split_col(a1): return _A1.match(a1).group(1)
+
 BLOCK_START, BLOCK_STRIDE = 90, 40
 CARD_START, CARD_STRIDE = 8, 30
 MAX_COL = col_idx("AA")  # AB+ sütunları çoğunlukla A..Z'nin kopyası
@@ -32,7 +36,7 @@ SECTION_PATTERNS = [
     ("inceleme", re.compile(r"^7\.\s*İNCELEME DURUMU")),
     ("delil", re.compile(r"^8\.\s*İNCELEME ALANI DELİL")),
     ("ornek", re.compile(r"^9\.\s*ÖRNEK UYGULAMA")),
-    ("tedbir", re.compile(r"^(8|10)\.\s*(TEDBİR ALMA DURUMU|ALINABİLECEK TEDBİR)")),
+    ("tedbir", re.compile(r"^(8|10)\.\s*(TEDBİR ALMA DURUMU|ALINABİLECEK TEDBİR|[Tt]edbir al[ıi]nma durumu|TEDBİR ALINMA DURUMU)")),
 ]
 CODE_RE = re.compile(r"^(?:[A-ZÇĞİÖŞÜ]{1,5}[-.])+(?:[A-ZÇĞİÖŞÜ]{1,6}|[A-ZÇĞİÖŞÜ]{1,5}\d{1,3}|\d{1,3}(?:[.-]\d{1,3})?)$|^D-\d{3}(?:\s*/\s*[A-ZÇĞİÖŞÜ]{2,5}-\d{2})?$")
 NUMBERED_RE = re.compile(r"^\s*\d{1,2}\.\s+\S")
@@ -67,16 +71,27 @@ def parse_code_prefix(title: str):
 
 
 class St02Parser:
-    def __init__(self, book):
+    def __init__(self, book, sheet="Tanım", wide=False):
         self.book = book
-        self.T = book["Tanım"]
+        self.T = book[sheet]
+        self.sheet = sheet
         self.warnings = []
+        # wide: ST.02 kitabı (vtbn1) — bölümler AA'nın ötesine taşar, 5. bölüm yan yana alt tablolardan oluşur,
+        # bloklara kontrol tabloları eklenmiştir. v2 (Tanım) çıktısı değişmesin diye yalnız açıkça istenince etkin.
+        self.wide = wide
+        self.max_col = col_idx("AZ") if wide else MAX_COL
+        # Blok uzunlukları (base → satır sayısı). Boşsa her blok BLOCK_STRIDE (40) satırdır.
+        self.strides = {}
+
+    def _end(self, base):
+        return base + self.strides.get(base, BLOCK_STRIDE) - 1
 
     # -------- yardımcılar
     def cell(self, col, row):
         return _s(self.T.val(f"{col}{row}"))
 
-    def row_cells(self, row, c0=1, c1=MAX_COL):
+    def row_cells(self, row, c0=1, c1=None):
+        c1 = c1 or self.max_col
         return {col: _s(v if not isinstance(v, dict) else v.get("cached", v.get("v"))) for col, v in ((c, self.T.val(f"{c}{row}")) for c in (col_letter(i) for i in range(c0, c1 + 1))) if _s(v if not isinstance(v, dict) else "")}
 
     # -------- blok envanteri
@@ -90,11 +105,22 @@ class St02Parser:
             r += BLOCK_STRIDE
         return bases
 
+    def block_bases_dynamic(self, max_len=45):
+        """Blokları içerikten bulur: "1. TANIM" başlığının bir üst satırı blok başıdır. Blok, bir sonrakinin başına
+        kadar sürer (en çok `max_len` satır). Sabit 40 satırlık ızgaradan kaymış kitaplar için (ör. ST.02 / vtbn1)."""
+        rx = re.compile(r"^1\.\s*TANIM")
+        rows = sorted({split_row(a1) for a1, c in self.T.cells.items() if rx.match(_s(c.get("cached") if "f" in c else c.get("v"))) and col_idx(split_col(a1)) <= MAX_COL})
+        bases = [r - 1 for r in rows]
+        for i, b in enumerate(bases):
+            nxt = bases[i + 1] if i + 1 < len(bases) else b + BLOCK_STRIDE
+            self.strides[b] = max(10, min(max_len, nxt - b))
+        return bases
+
     def find_headers(self, base):
         """Bölüm başlıkları → {key: (col, row)} (A..AA içinde, en soldaki eşleşme)."""
         found = {}
         for rr in (base, base + 1, base + 2, base + 3):
-            for ci in range(2, MAX_COL + 1):
+            for ci in range(2, self.max_col + 1):
                 if rr == base and ci == 3:
                     continue  # başlık hücresi
                 txt = self.cell(col_letter(ci), rr)
@@ -105,7 +131,7 @@ class St02Parser:
                         found[key] = (ci, rr)
         if "sinif" not in found:  # "5.1 — Poliçe Durumu" gibi alt grup başlığı 5. bölümün yerine yazılmış olabilir
             for rr in (base, base + 1, base + 2):
-                for ci in range(2, MAX_COL + 1):
+                for ci in range(2, self.max_col + 1):
                     txt = self.cell(col_letter(ci), rr)
                     if txt and GROUP_RE.match(txt) and txt.startswith("5.") and "sinif" not in found:
                         found["sinif"] = (ci, rr)
@@ -116,7 +142,7 @@ class St02Parser:
         order = sorted(headers.items(), key=lambda kv: kv[1][0])
         bounds = {}
         for i, (key, (ci, rr)) in enumerate(order):
-            nxt = order[i + 1][1][0] if i + 1 < len(order) else MAX_COL + 1
+            nxt = order[i + 1][1][0] if i + 1 < len(order) else self.max_col + 1
             bounds[key] = (ci, max(ci, nxt - 1), rr)
         return bounds
 
@@ -125,7 +151,7 @@ class St02Parser:
 
     def table(self, c0, c1, hr, base):
         """Bölüm tablosu: alt başlık satırı + veri satırları (boş satır serisiyle biter)."""
-        end = base + BLOCK_STRIDE - 1
+        end = self._end(base)
         rows = []
         empty_run = 0
         for r in range(hr + 1, end + 1):
@@ -217,14 +243,89 @@ class St02Parser:
         meta = {"cols": cols, "kodCol": kod, "adCol": ad, "aciklamaCol": aciklama, "subHeader": sub, "headerRow": hr}
         return items, sub, meta
 
+    # -------- geniş düzen (ST.02 / vtbn1): yan yana alt tablolar + kontrol tabloları
+    def parse_wide_section(self, key, bounds, base):
+        """Bölümdeki "Kod" sütunlarıyla başlayan alt tabloları (5.1, 5.2 … yan yana) ve kod içermeyen kontrol tablolarını
+        ("Sağ–Sol Karşılaştırma", "Arıza–Hasar Ayrımı" …) ayrı ayrı okur. Dönüş: (maddeler, kontrol tabloları)."""
+        if key not in bounds:
+            return [], []
+        c0, c1, hr = bounds[key]
+        sub_r = hr + 1
+        end = self._end(base)
+        sub = {ci: self.cell(col_letter(ci), sub_r) for ci in range(c0, c1 + 1)}
+        head = {ci: self.cell(col_letter(ci), hr) for ci in range(c0, c1 + 1)}
+        kod_cols = [ci for ci, t in sub.items() if t in ("Kod", "kod")]
+        if not kod_cols:
+            items, _, _ = self.parse_list_section(key, bounds, base)
+            return items, []
+        # Segmentler: her "Kod" sütunu bir alt tablo başlatır; başlık satırında yeni bir başlık görülünce ya da alt başlık
+        # boşalınca biter. Kalan, alt başlığı dolu sütun kümeleri kontrol tablosudur.
+        segs, covered = [], set()
+        for k in kod_cols:
+            cols = [k]
+            ci = k + 1
+            while ci <= c1 and sub.get(ci) and sub.get(ci) not in ("Kod", "kod") and (ci == k + 1 or not head.get(ci)):
+                cols.append(ci); ci += 1
+            grup = next((head[c] for c in (k, k + 1) if head.get(c) and GROUP_RE.match(head[c])), "")
+            segs.append((cols, grup)); covered.update(cols)
+        aux_specs, cur = [], []
+        for ci in range(c0, c1 + 1):
+            if ci in covered or not sub.get(ci):
+                if cur: aux_specs.append(cur); cur = []
+                continue
+            if cur and head.get(ci):
+                aux_specs.append(cur); cur = []
+            cur.append(ci)
+        if cur: aux_specs.append(cur)
+
+        def rows_of(cols):
+            out, empty = [], 0
+            for r in range(sub_r + 1, end + 1):
+                vals = [self.cell(col_letter(c), r) for c in cols]
+                if not any(vals):
+                    empty += 1
+                    if empty >= 2 and out: break
+                    continue
+                empty = 0
+                out.append((r, vals))
+            return out
+
+        items = []
+        for cols, grup in segs:
+            g = grup
+            for r, vals in rows_of(cols):
+                kv, rest = vals[0], [v for v in vals[1:]]
+                first = kv or next((v for v in rest if v), "")
+                if GROUP_RE.match(first):
+                    g = first; continue
+                if all((v in SUBHEADER_WORDS) or not v for v in vals):
+                    continue
+                if not CODE_RE.match(kv) and items and not any(rest):
+                    continue
+                item = OrderedDict(row=r)
+                if kv: item["kod"] = kv
+                if len(rest) > 0 and rest[0]: item["ad"] = rest[0]
+                if len(rest) > 1 and rest[1]: item["aciklama"] = rest[1]
+                if g: item["grup"] = g
+                if "ad" not in item and "kod" in item and not CODE_RE.match(kv):
+                    item["ad"] = item.pop("kod")
+                items.append(item)
+        aux = []
+        for cols in aux_specs:
+            baslik = head.get(cols[0]) or ""
+            rows = [[v for v in vals] for _, vals in rows_of(cols)]
+            if rows:
+                aux.append(OrderedDict(bolum=key, baslik=baslik, sutunlar=[sub[c] for c in cols], satirlar=rows))
+        return items, aux
+
     # -------- blok
     def parse_block(self, base):
-        title = self.cell("C", base)
+        title = self.cell("C", base) or self.cell("B", base)
         title_f = self.T.formula(f"C{base}") or ""
         headers = self.find_headers(base)
         bounds = self.section_bounds(headers)
         out = OrderedDict(base=base, title=title, titleFormula=title_f, code=parse_code_prefix(title), headers={k: f"{col_letter(c)}{r}" for k, (c, r) in headers.items()})
-        end = base + BLOCK_STRIDE - 1
+        end = self._end(base)
 
         # Tüm hücreler (eksiksiz taşıma) + işaretli metinler
         library_rows = []
@@ -236,7 +337,7 @@ class St02Parser:
             if cells:
                 library_rows.append({"row": r, "cells": cells})
             for col, v in cells.items():
-                if col_idx(col) > MAX_COL + 4:
+                if col_idx(col) > self.max_col + 4:
                     continue
                 t = _s(v)
                 for name, rx in MARKERS:
@@ -346,6 +447,9 @@ class St02Parser:
 
         # 5..9 + tedbir
         siniflar, sub5, meta5 = self.parse_list_section("sinif", bounds, base)
+        ek_tablolar = []
+        if self.wide:
+            siniflar, aux = self.parse_wide_section("sinif", bounds, base); ek_tablolar += aux
         if siniflar and not any("aciklama" in s for s in siniflar) and g_notlar and len(g_notlar) >= len(siniflar) - 1:
             # 3.1: açıklamalar G sütununda, sınıflar K/L'de aynı satırlarda
             by_row = {n["row"]: n["metin"] for n in g_notlar}
@@ -356,12 +460,19 @@ class St02Parser:
         out["siniflar"], out["sinifMeta"] = siniflar, meta5
         out["somutTespitler"], _, out["somutMeta"] = self.parse_list_section("somut", bounds, base)
         out["incelemeDurumlari"], _, out["incelemeMeta"] = self.parse_list_section("inceleme", bounds, base)
+        if self.wide:
+            out["somutTespitler"], aux = self.parse_wide_section("somut", bounds, base); ek_tablolar += aux
+            out["incelemeDurumlari"], aux = self.parse_wide_section("inceleme", bounds, base); ek_tablolar += aux
         delil, _, dmeta = self.parse_list_section("delil", bounds, base)
         out["delilKodlama"] = [OrderedDict(alan=d.get("ad", ""), kod=d.get("kod", ""), kaynak=(d.get("aciklama") or next(iter(d.get("diger", {}).values()), "")), row=d["row"]) for d in delil]
         ornek, _, _ = self.parse_list_section("ornek", bounds, base)
         out["ornekUygulama"] = [OrderedDict(alan=o.get("ad", "") or o.get("kod", ""), kayit=(o.get("aciklama") or next(iter(o.get("diger", {}).values()), "")), row=o["row"]) for o in ornek]
         tedbir, _, tmeta = self.parse_list_section("tedbir", bounds, base)
+        if self.wide:
+            tedbir, aux = self.parse_wide_section("tedbir", bounds, base); ek_tablolar += aux
         out["tedbirler"], out["tedbirMeta"] = tedbir, tmeta
+        if self.wide:
+            out["ekTablolar"] = ek_tablolar
 
         # Serbest metinler
         out["sonuc"], out["sorumlular"], out["tespitYontemi"] = texts.get("sonuc", ""), texts.get("sorumlular", ""), texts.get("tespitYontemi", "")

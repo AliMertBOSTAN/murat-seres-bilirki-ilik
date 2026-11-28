@@ -42,9 +42,9 @@ export function GirisPage() {
         <div className="grid items-center gap-6 bg-gradient-to-br from-kagit via-krem to-altin-100/60 p-8 md:grid-cols-[auto_1fr_auto]">
           <img src="/brand/logo.jpg" alt="ST Bilirkişilik — Adaletin Güvencesi" className="h-44 w-auto object-contain drop-shadow" />
           <div className="text-center">
-            <ComboInput options={listItems('firma')} value={c.dosya.firma ?? ''} onChange={(v) => setField('dosya.firma', v)} className="!border-0 !bg-transparent text-center !font-display !text-3xl !font-semibold !text-lacivert !shadow-none" aria-label="Kurum / firma" />
+            <ComboInput options={listItems('firma', settings.listOverrides)} value={c.dosya.firma ?? ''} onChange={(v) => setField('dosya.firma', v)} className="!border-0 !bg-transparent text-center !font-display !text-3xl !font-semibold !text-lacivert !shadow-none" aria-label="Kurum / firma" />
             <div className="hr-altin my-2" />
-            <Select options={listItems('rapor-turu')} value={c.dosya.raporTuru ?? ''} onChange={(v) => setField('dosya.raporTuru', v)} className="!border-0 !bg-transparent text-center !font-display !text-xl !text-bronz !shadow-none" aria-label="Rapor türü" />
+            <Select options={listItems('rapor-turu', settings.listOverrides)} value={c.dosya.raporTuru ?? ''} onChange={(v) => setField('dosya.raporTuru', v)} className="!border-0 !bg-transparent text-center !font-display !text-xl !text-bronz !shadow-none" aria-label="Rapor türü" />
             <div className="mt-3 text-xs text-gri">Dok.No {meta.dokNo} · Rev. {meta.revizyonNo}</div>
           </div>
           <img src="/brand/tubir.png" alt="TÜBİR" className="h-28 w-auto object-contain" />
@@ -56,20 +56,20 @@ export function GirisPage() {
           <h2 className="mb-4 text-xl font-semibold text-lacivert">Dosya kimliği</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Dosya başlığı (uygulama içi)"><TextInput value={c.title} onChange={setTitle} /></Field>
-            <Field label="Personel adı (bilirkişi)" source="Giriş!M7 ← 'Bil List'!C2:C4" hint="Grş 1!D19 bu alandan beslenir (=Giriş!M7): bilirkişi adı boşsa personel adı kullanılır."><ComboInput options={listItems('personel')} value={c.dosya.personel ?? ''} onChange={(v) => setField('dosya.personel', v)} /></Field>
+            <Field label="Personel adı (bilirkişi)" source="Giriş!M7 ← 'Bil List'!C2:C4" hint="Grş 1!D19 bu alandan beslenir (=Giriş!M7): bilirkişi adı boşsa personel adı kullanılır."><ComboInput options={listItems('personel', settings.listOverrides)} value={c.dosya.personel ?? ''} onChange={(v) => setField('dosya.personel', v)} /></Field>
             <Field label="İl" source={`Giriş!M8 ← Tanım!DS4:DS85 (liste: güncel il/ilçe/mahalle verisi ${IL_ILCE_VERSION})`}><Select options={ILLER} value={c.dosya.il ?? ''} onChange={(v) => setField('dosya.il', v)} /></Field>
             <Field label="İlçe (bağımlı)" source="Giriş!M9 ← Tanım!BX3:BX150 (liste: güncel 973 ilçe; nüfus eşlemesi il+ilçe)"><Select options={getIlceler(c.dosya.il)} value={c.dosya.ilce ?? ''} onChange={(v) => setField('dosya.ilce', v)} disabled={!c.dosya.il} /></Field>
             <Field label="Mahalle / köy (bağımlı)" source="Giriş!M10 ← Tanım!BZ3:BZ200 (liste: güncel mahalle/köy/mezra verisi)" hint={mahalleler.length ? `${mahalleler.length} kayıt (mahalle, köy, mezra); listede yoksa elle yazılabilir` : c.dosya.ilce ? 'Bu ilçe için mahalle verisi yok; elle yazın.' : undefined}><ComboInput options={mahalleler} value={c.dosya.mahalle ?? ''} onChange={(v) => setField('dosya.mahalle', v)} disabled={!c.dosya.ilce} /></Field>
             <div className="grid grid-cols-[88px_1fr] gap-2">
               <Field label="Mahkeme no" source="Giriş!M11"><TextInput type="number" min={1} value={c.dosya.mahkemeNo ?? ''} onChange={(v) => setField('dosya.mahkemeNo', v === '' ? null : Number(v))} /></Field>
-              <Field label="Mahkeme" source="Giriş!N11 ← Tanım!C41:C55"><Select options={listItems('mahkeme')} value={c.dosya.mahkemeAdi ?? ''} onChange={(v) => setField('dosya.mahkemeAdi', v)} /></Field>
+              <Field label="Mahkeme" source="Giriş!N11 ← Tanım!C41:C55"><Select options={listItems('mahkeme', settings.listOverrides)} value={c.dosya.mahkemeAdi ?? ''} onChange={(v) => setField('dosya.mahkemeAdi', v)} /></Field>
             </div>
             <Field label="Dosya türü (taraf etiket seti)" source="'Grş 1'!B1 ← Tanım!C64:F79" hint="Yeni Excel'de dosya türü Grş 1!B1'e ayrıldı (1 Ceza, 2 Hukuk, 3 Savcılık, 4 İcra); Giriş!M11 yalnız mahkeme numarası (tutarsızlık #4 çözüldü).">
               <Select options={sets.map((s) => ({ value: s.id, label: s.title }))} value={c.dosya.dosyaTuru ?? 'ceza'} onChange={(v) => setField('dosya.dosyaTuru', v as DosyaTuru)} placeholder="Dosya türü" />
             </Field>
             <Field label="Dosya no" source="Giriş!M12"><TextInput value={c.dosya.dosyaNo ?? ''} onChange={(v) => setField('dosya.dosyaNo', v)} placeholder="2025/216 ESAS" /></Field>
             <Field label="Suçun konusu" source="Giriş!M13 ← 'Bil List'!Y1:Y39" hint="Yeni Excel'in hiyerarşik suç listesi (1. Kişilere karşı … 5. Diğer). Başlık satırları da seçilebilir.">
-              <Select options={listItems('suc-turu').map((s) => ({ value: s, label: /^\d\./.test(s) ? `▸ ${s}` : `   ${s}` }))} value={c.dosya.suc ?? ''} onChange={(v) => setField('dosya.suc', v)} />
+              <Select options={listItems('suc-turu', settings.listOverrides).map((s) => ({ value: s, label: /^\d\./.test(s) ? `▸ ${s}` : `   ${s}` }))} value={c.dosya.suc ?? ''} onChange={(v) => setField('dosya.suc', v)} />
             </Field>
           </div>
           <div className="mt-4 rounded-lg bg-krem p-3 text-sm">

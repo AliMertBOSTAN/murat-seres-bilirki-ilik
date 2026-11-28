@@ -37,16 +37,16 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
   const inputPath = isInput && vs.path ? vs.path.replace('[]', `[${entityIndex ?? 0}]`) : null
   const valueOptions = useMemo(() => {
     // Ayarlarda değer kaynağı listesi (valueSource.listId) seçilmişse önce o kullanılır.
-    if (vs.listId) return settings.listOverrides[vs.listId] ?? listItems(vs.listId)
+    if (vs.listId) return listItems(vs.listId, settings.listOverrides)
     const fromOptions = def.options.filter((o) => !/[:：]\s*$/.test(o.label) && o.label.trim() !== def.subTitle.trim()).map((o) => o.label.trim())
     if (fromOptions.length) return Array.from(new Set(fromOptions))
     const lid = def.sourceRef.sheet ? listIdForCell(def.sourceRef.sheet, `E${(def.sourceRef.statusRow ?? 0) - 1}`) : undefined
-    return listItems(lid)
+    return listItems(lid, settings.listOverrides)
   }, [def, vs.listId, settings.listOverrides])
-  const yontemList = listItems('tespit-yontemi')
-  const sorumluList = listItems('sorumlu')
-  const hakimList = listItems('hakim-savci-tespit')
-  const dogrulamaList = listItems('tespit-dogrulama')
+  const yontemList = listItems('tespit-yontemi', settings.listOverrides)
+  const sorumluList = listItems('sorumlu', settings.listOverrides)
+  const hakimList = listItems('hakim-savci-tespit', settings.listOverrides)
+  const dogrulamaList = listItems('tespit-dogrulama', settings.listOverrides)
   // Delil kodları: paket + Ayarlar › Delil Kodları katmanı (eklenen/düzenlenen/gizlenen).
   const delilList = useMemo(() => effectiveEvidenceCodes(settings).map((c) => ({ value: c.kod, label: c.ad ? `${c.kod} — ${c.ad}` : c.kod })), [settings])
   const warnings: string[] = []

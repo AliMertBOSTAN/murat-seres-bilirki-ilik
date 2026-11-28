@@ -69,6 +69,17 @@ Akış: `src/store/authStore.ts` → `loginRequest()` (`src/lib/central.ts`) ön
 
 > Bu kapı bir demo mekanizmasıdır; üretimde Netlify Identity / OIDC önerilir (ADR-004).
 
+## Yönetici ayarlarının yayını (tüm tarayıcılar)
+
+Ayar katmanları: **paket varsayılanı** (Excel'den üretilen `content/`) → **merkezi yayın** (herkes) → **taslak** (yalnız yöneticinin tarayıcısı).
+
+- Yöneticinin Ayarlar'da yaptığı her değişiklik önce taslaktır; menünün altında "Yayınlanmamış ayar değişikliği var" görünür.
+- **Ayarlar › Yayın**: değişiklikler madde madde listelenir, her birine gerekçe yazılabilir; zorunlu yayın notuyla **Yayınla** merkezi depoya yazar (Netlify'da Blobs `settings`, yerelde `.local-data/settings/`). Her yayın tam anlık görüntü olarak `history/` altında da saklanır.
+- Tüm kullanıcılar açılışta, sekmeye dönüşte ve 5 dakikada bir yayımlı sürümü okur (`src/lib/centralSync.ts`). Taslağı olan yöneticinin taslağı ezilmez.
+- İki yönetici aynı anda yayınlarsa ikinci yayın 409 (çakışma) alır: "taslağı at, merkezdekini al" ya da bilinçli "üzerine yaz".
+- Yerelde `npm run dev`, Netlify Functions'ın yerel karşılığını (`scripts/dev-api.ts`) çalıştırır; parolalar `.env` › `ADMIN_PASSCODE` / `USER_PASSCODE`, yoksa demo parolaları. `vite preview` statik olduğundan yayın orada çalışmaz.
+- Yayın Excel'i ya da `content/` JSON dosyalarını değiştirmez; ayarlar çalışma anında paket içeriğinin üstüne biner. Kalıcı paket değişikliği için Excel güncellenip `npm run extract && npm run build:content` çalıştırılır.
+
 ## Yeni modül ekleme
 
 1. `src/modules/<id>/index.tsx` içinde `ModuleManifest` (inputs/outputs/pages/hooks/reportSections) ve `ModuleDefinition` (Page, isteğe bağlı `suggest`, `ReportSection`) tanımlayın.

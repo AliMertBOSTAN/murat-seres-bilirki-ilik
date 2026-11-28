@@ -20,5 +20,10 @@ export async function verifyToken(secret: string, token: string | null): Promise
   if (!ok) return false
   try { const p = JSON.parse(new TextDecoder().decode(unb64(payload))) as { exp: number }; return p.exp > Date.now() } catch { return false }
 }
+/** İmzası ayrıca doğrulanmış bir token'ın yükü (role, username, exp). */
+export function tokenPayload(token: string | null): { sub?: string; role?: string; username?: string; exp?: number } | null {
+  if (!token) return null
+  try { return JSON.parse(new TextDecoder().decode(unb64(token.split('.')[0]))) } catch { return null }
+}
 export const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
 export const bearer = (req: Request) => (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '') || null

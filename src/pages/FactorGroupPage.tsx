@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { GROUP_TITLES, GROUP_META_BY_ID, GROUP_META } from '@/content'
 import { groupBase } from '@/engine/routes'
-import { useAllResults, keyOf, effectiveFactors } from '@/engine/selectors'
+import { useAllResults, keyOf, effectiveFactors, groupTitle } from '@/engine/selectors'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { FactorCard } from '@/components/FactorCard'
@@ -40,7 +40,8 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
   const settings = useSettingsStore((s) => s.settings)
   const all = useAllResults()
   const defs = useMemo(() => effectiveFactors(settings).filter((d) => d.group === group && (!d.draft || settings.showDrafts)), [group, settings])
-  const meta = GROUP_META_BY_ID.get(group) ?? GROUP_META[0]
+  const custom = settings.customGroups.find((g) => g.id === group)
+  const meta = GROUP_META_BY_ID.get(group) ?? (custom ? { group, file: '', count: 0, drafts: 0, template: 'v1' as const, legacy: false, sheet: 'Yönetici bölümü', perEntity: custom.perEntity } : GROUP_META[0])
   const perEntity = defs.find((d) => d.perEntity)?.perEntity ?? meta?.perEntity ?? null
   const kind = perEntity ? (ENTITY_KIND_BY_FACTOR[perEntity] as EntityKind) : null
   const count = kind ? Math.max(1, c[kind].length) : 1
@@ -72,9 +73,9 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
 
   return (
     <div className="mx-auto max-w-7xl">
-      <PageHeader sheet={meta?.sheet ?? 'Tanım'} title={GROUP_TITLES[group] ?? group} next={nextOf(group, settings.showLegacy)}
+      <PageHeader sheet={meta?.sheet ?? 'Tanım'} title={groupTitle(settings, group)} next={nextOf(group, settings.showLegacy)}
         subtitle={meta?.template === 'st02'
-          ? `${defs.length} ST-02 kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. İçerik Tanım'daki 40 satırlık bloklardan; durum nedensellik derecesine göre ('3.'!V formülü).${meta.sheet === 'Tanım' ? " Bu grup için '3.' sayfasında henüz kart yok; Excel'de hazırlanıyor." : ''}`
+          ? `${defs.length} ST-02 kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. İçerik bilgi bankası bloklarından; durum nedensellik derecesine göre ('3.'!V formülü).${meta.sheet !== '3.' ? " Bu grup için '3.' sayfasında henüz kart yok; Excel'de hazırlanıyor." : ''}`
           : `${defs.length} etken kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. Her kart tek şablondan, kütüphane verisiyle üretilir.${group === 'yol-cevre' ? " Bu grup v1 şablonudur; yeni Excel'de yerini '3.' ST-02 sayfasına bıraktı." : ''}`}
         actions={<>
           <div className="seg">{(['hepsi', 'ETKEN', 'İNCELENMELİ', 'bos'] as const).map((f) => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'hepsi' ? `Hepsi ${cards.length}` : f === 'bos' ? `Boş ${stats.bos}` : `${f} ${f === 'ETKEN' ? stats.etken : stats.inc}`}</button>)}</div>

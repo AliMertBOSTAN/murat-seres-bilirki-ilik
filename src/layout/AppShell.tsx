@@ -11,6 +11,7 @@ import { MODULES } from '@/modules/registry'
 import { cn } from '@/ui/cn'
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { listCases, loadCaseById } from '@/store/db'
+import { syncFromCentral } from '@/lib/centralSync'
 
 interface NavItem { to: string; label: string; sheet?: string; badge?: string }
 interface NavGroup { title: string; items: NavItem[] }
@@ -26,6 +27,17 @@ export function AppShell() {
   const isAdmin = user?.role === 'admin'
   const [navOpen, setNavOpen] = useState(false)
   const [warn, setWarn] = useState<string | null>(null)
+  const sync = useSettingsStore((s) => s.sync)
+
+  // Merkezi (yayımlı) ayarlar: açılışta, sekmeye dönüşte ve 5 dakikada bir okunur; yönetici yayınlayınca tüm tarayıcılar güncellenir.
+  useEffect(() => {
+    void syncFromCentral()
+    const onFocus = () => { if (document.visibilityState === 'visible') void syncFromCentral() }
+    document.addEventListener('visibilitychange', onFocus)
+    window.addEventListener('focus', onFocus)
+    const t = setInterval(() => void syncFromCentral(), 5 * 60 * 1000)
+    return () => { document.removeEventListener('visibilitychange', onFocus); window.removeEventListener('focus', onFocus); clearInterval(t) }
+  }, [])
 
   useEffect(() => { setNavOpen(false) }, [loc.pathname])
   // Yetki yönlendirmesinden gelen kısa uyarı (RequireAdmin → state.warn)
@@ -45,12 +57,14 @@ export function AppShell() {
     if (meta.legacy && !settings.showLegacy) return null
     const kind = meta.perEntity ? KIND[meta.perEntity] : null
     const base = groupBase(g)
-    return { to: kind ? `${base}/1` : base, label: `${GROUP_TITLES[g] ?? g}${kind ? ` (${Math.max(1, c[kind].length)})` : ''}`, sheet: meta.sheet, badge: meta.template === 'st02' && meta.sheet === 'Tanım' ? 'hazırlanıyor' : undefined }
+    return { to: kind ? `${base}/1` : base, label: `${GROUP_TITLES[g] ?? g}${kind ? ` (${Math.max(1, c[kind].length)})` : ''}`, sheet: meta.sheet, badge: meta.template === 'st02' && meta.sheet !== '3.' ? 'hazırlanıyor' : undefined }
   }
   const raporItems: NavItem[] = [
     { to: '/rapor/aciklamalar', label: '1. Açıklamalar', sheet: '1.' },
     { to: '/analiz/yer-istatistik', label: '2. Yer, Zaman ve İstatistik', sheet: '2.' },
     ...SIRA.map((g) => (g === 'sonuc' ? { to: '/sonuc', label: 'Sonuç Özeti', sheet: 'sonuç1' } : groupItem(g))).filter((x): x is NavItem => !!x),
+    // Yöneticinin bilgi bankasına eklediği bölümler (Ayarlar › Bilgi Bankası › Bölümler)
+    ...settings.customGroups.map((g): NavItem => { const kind = g.perEntity ? KIND[g.perEntity] : null; return { to: kind ? `/analiz/grup/${g.id}/1` : `/analiz/grup/${g.id}`, label: `${g.title}${kind ? ` (${Math.max(1, c[kind].length)})` : ''}`, badge: 'yeni' } }),
   ]
   const taslakGruplar = GROUP_META.filter((g) => g.count === g.drafts).map((g) => g.group)
   const groups: NavGroup[] = [
@@ -87,7 +101,11 @@ export function AppShell() {
             </div>
           ))}
         </nav>
-        <div className="border-t border-white/10 px-4 py-3 text-[10px] text-white/70">İçerik v{c.contentVersion} · ayar #{settings.lastHash}</div>
+        <div className="border-t border-white/10 px-4 py-3 text-[10px] text-white/70">
+          İçerik v{c.contentVersion} · ayar v{settings.version} #{settings.lastHash}
+          {isAdmin && sync.dirty && <NavLink to="/ayarlar/yayin" className="mt-1 block rounded bg-altin/20 px-2 py-1 text-altin hover:bg-altin/30">● Yayınlanmamış ayar değişikliği var</NavLink>}
+          {!sync.dirty && sync.publishedHash && <span className="block">Merkezle eşit{sync.publishedBy ? ` · yayınlayan ${sync.publishedBy}` : ''}</span>}
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">

@@ -27,12 +27,16 @@ from openpyxl.utils import column_index_from_string as col_idx, get_column_lette
 
 import build_v2  # noqa: E402
 import build_yerlesim  # noqa: E402
+import build_st02_guncelleme  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 V1 = Book(os.path.join(ROOT, "scripts/extract/out/core-v1"))  # arşiv: 10 Ekim 2026 sürümü
 V2 = Book(os.path.join(ROOT, "scripts/extract/out/core"))     # güncel: 25 Ekim 2026 sürümü
 CORE = V1  # v1 üreticileri (kartlar 3/4/5/6/9Y, eski kütüphane, hukuki metin, delil kodları, sabitler) arşivden okur
 GUNES = Book(os.path.join(ROOT, "scripts/extract/out/gunes"))
+# ST.02 SERESLER BİLİRKİŞİLİK.xlsx (28.11.2026): güncel ST-02 içeriği (vtbn1 + belge düzenli sayfalar). Yoksa v2 içeriği kullanılır.
+_ST02_DIR = os.path.join(ROOT, "scripts/extract/out/st02")
+ST02 = Book(_ST02_DIR) if os.path.isdir(os.path.join(_ST02_DIR, "sheets")) else None
 CONTENT_VERSION = "2.0.0"
 REPORT = {"notes": [], "inconsistencies": []}
 
@@ -752,6 +756,11 @@ def main():
     out("content/core/lists/index.json", {"version": CONTENT_VERSION, "lists": lists, "usage": usage, "remap": remap})
     print("[1c] ST-02 etkenleri (Tanım 40 satırlık bloklar + '3.' sayfası)")
     st02_groups, st02_profile, st02_card_map, st02_entries, st02_inventory, st02_cards = build_v2.build_st02(V2, out, note, inconsistency, usage)
+    if ST02 is not None:
+        print("[1d] ST-02 güncellemesi (ST.02 SERESLER BİLİRKİŞİLİK.xlsx › vtbn1 + belge düzenli sayfalar)")
+        st02_rep = build_st02_guncelleme.apply(st02_groups, factors_by_group, ST02, note, inconsistency)
+        build_st02_guncelleme.write_report(os.path.join(ROOT, "docs/st02-guncelleme.auto.md"), st02_rep)
+        print("  ✓ docs/st02-guncelleme.auto.md")
     for g, fs in st02_groups.items():
         factors_by_group[g] = fs
     order = ["yer-zaman", "yol-elemanlari", "yol-cevre", "arac", "arac-st02", "dorse", "surucu", "yolcu", "yaya", "iz", "olu-yarali", "kaza-nedeni", "diger"]
@@ -766,12 +775,12 @@ def main():
         for f in fs:
             f2 = OrderedDict(f); f2["libraryRowCount"] = len(f.get("libraryRows", [])); f2.pop("libraryRows", None); slim.append(f2)
         out(f"content/core/factors/{g}.json", {"group": g, "version": CONTENT_VERSION, "factors": slim})
-        index.append({"group": g, "file": f"{g}.json", "count": len(fs), "drafts": sum(1 for f in fs if f["draft"]), "template": fs[0].get("template", "v1"), "legacy": bool(fs[0].get("legacy")),
-                      "sheet": {"yol-elemanlari": "3.", "arac-st02": "Tanım", "yol-cevre": "3", "arac": "4", "surucu": "5", "yolcu": "6", "yaya": "9Y"}.get(g, "Tanım"), "perEntity": fs[0].get("perEntity")})
+        index.append({"group": g, "file": f"{g}.json", "count": len(fs), "drafts": sum(1 for f in fs if f["draft"]), "template": fs[0].get("template", "v1"), "legacy": all(f.get("legacy") for f in fs),
+                      "sheet": {"yol-elemanlari": "3.", "arac-st02": "vtbn1" if ST02 is not None else "Tanım", "yol-cevre": "3", "arac": "4", "surucu": "5", "yolcu": "6", "yaya": "9Y"}.get(g, "Tanım"), "perEntity": fs[0].get("perEntity")})
     out("content/core/factors/index.json", {"version": CONTENT_VERSION, "groups": index,
-                                            "groupTitles": {"yer-zaman": "1. Kazanın Yeri ve Zamanı", "yol-elemanlari": "3. Yol Elemanları (ST-02)", "yol-cevre": "2. Yol ve Çevre (v1 şablonu)", "arac": "4. Araç", "arac-st02": "5. Araç (ST-02)", "dorse": "4.35 Dorse", "surucu": "5. Sürücü",
+                                            "groupTitles": {"yer-zaman": "1. Kazanın Yeri ve Zamanı", **({"yol-elemanlari": "2. Yol Elemanları (ST-02)", "arac": "4. Araç (v1 şablonu)", "arac-st02": "4. Araç (ST-02)"} if ST02 is not None else {"yol-elemanlari": "3. Yol Elemanları (ST-02)", "arac": "4. Araç", "arac-st02": "5. Araç (ST-02)"}), "yol-cevre": "2. Yol ve Çevre (v1 şablonu)", "dorse": "4.35 Dorse", "surucu": "5. Sürücü",
                                                             "yolcu": "8. Yolcu", "yaya": "9. Yaya", "iz": "6–7. İzler", "olu-yarali": "10. Ölü-Yaralıya Ait İzler", "kaza-nedeni": "11. Kaza Nedeni Mütalaası", "diger": "Diğer"},
-                                            "excel": {"v2": "EĞİTİM 001.xlsx (25.10.2026)", "v1": "docs/excel-arsiv/EGITIM_001_v1.xlsx (10.10.2026)"}})
+                                            "excel": {"v2": "EĞİTİM 001.xlsx (25.10.2026)", "v1": "docs/excel-arsiv/EGITIM_001_v1.xlsx (10.10.2026)", **({"st02": "ST.02 SERESLER BİLİRKİŞİLİK.xlsx (28.11.2026) — ST-02 içeriği"} if ST02 is not None else {})}})
     profiles.append(st02_profile)
     out("content/core/rules/status-profiles.json", {"version": CONTENT_VERSION, "excelCompatible": True, "profiles": profiles,
                                                     "inputs": ["", "Yeterli", "Yetersiz", "Var", "Yok", "Yapıldı", "Aranmadı", "Belirsiz", "Davranış"],

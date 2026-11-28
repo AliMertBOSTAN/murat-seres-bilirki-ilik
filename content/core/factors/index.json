@@ -4,7 +4,7 @@
   {
    "group": "yol-elemanlari",
    "file": "yol-elemanlari.json",
-   "count": 44,
+   "count": 45,
    "drafts": 2,
    "template": "st02",
    "legacy": false,
@@ -34,11 +34,11 @@
   {
    "group": "arac-st02",
    "file": "arac-st02.json",
-   "count": 40,
+   "count": 49,
    "drafts": 0,
    "template": "st02",
    "legacy": false,
-   "sheet": "Tanım",
+   "sheet": "vtbn1",
    "perEntity": "arac"
   },
   {
@@ -114,10 +114,10 @@
  ],
  "groupTitles": {
   "yer-zaman": "1. Kazanın Yeri ve Zamanı",
-  "yol-elemanlari": "3. Yol Elemanları (ST-02)",
+  "yol-elemanlari": "2. Yol Elemanları (ST-02)",
+  "arac": "4. Araç (v1 şablonu)",
+  "arac-st02": "4. Araç (ST-02)",
   "yol-cevre": "2. Yol ve Çevre (v1 şablonu)",
-  "arac": "4. Araç",
-  "arac-st02": "5. Araç (ST-02)",
   "dorse": "4.35 Dorse",
   "surucu": "5. Sürücü",
   "yolcu": "8. Yolcu",
@@ -129,6 +129,7 @@
  },
  "excel": {
   "v2": "EĞİTİM 001.xlsx (25.10.2026)",
-  "v1": "docs/excel-arsiv/EGITIM_001_v1.xlsx (10.10.2026)"
+  "v1": "docs/excel-arsiv/EGITIM_001_v1.xlsx (10.10.2026)",
+  "st02": "ST.02 SERESLER BİLİRKİŞİLİK.xlsx (28.11.2026) — ST-02 içeriği"
  }
 }

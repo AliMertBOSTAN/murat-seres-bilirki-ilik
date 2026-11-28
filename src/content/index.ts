@@ -78,8 +78,11 @@ export function listIdForCell(sheet: string, cell: string): string | undefined {
 
 function colIndex(c: string): number { let n = 0; for (const ch of c) n = n * 26 + (ch.charCodeAt(0) - 64); return n }
 
-export function listItems(listId: string | undefined): string[] {
+export function listItems(listId: string | undefined, overrides?: Record<string, string[]>): string[] {
   if (!listId) return []
+  const ov = overrides?.[listId]
+  // Yönetici listesi: her satır bir öğe; boş satırlar ve baş/son boşluklar atılır.
+  if (ov) return ov.map((x) => String(x).trim()).filter(Boolean)
   return (LISTS[listId]?.items ?? []).map(String)
 }
 

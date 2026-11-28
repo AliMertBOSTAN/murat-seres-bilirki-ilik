@@ -20,7 +20,6 @@ const FIELDS = INPUT_FIELDS.grs1 as FieldDef[]
 const LEGACY = INPUT_FIELDS.legacy as LegacyDef[]
 const SECTIONS = INPUT_FIELDS.sections as { id: string; title: string; excelHeader: string; rows: number[] }[]
 const YER_ZAMAN_EK = INPUT_FIELDS.yerZamanEkEtiketleri as Record<string, string>
-const INCELEME = listItems('inceleme-durumu')
 /** Birden fazla kişi girilebilen taraf etiketleri */
 const TARAF_RE = /MAĞDUR|KATILAN|VEKİL|SANIK|DAVACI|DAVALI|ŞÜPHELİ|ALACAKLI|BORÇLU/i
 const SECTION_KIND: Record<string, EntityKind | undefined> = { suruculer: 'suruculer', araclar: 'araclar', yayalar: 'yayalar', yolcular: 'yolcular' }
@@ -98,14 +97,14 @@ export function VeriPage() {
     if (f.kind === 'mirror') return <Field label={label} source={source} hint="1.3 Saat/Dakika alanından gelir (Excel'de aynı değer iki satırda)."><div className="input bg-krem">{formatTimeTR(c.kazaYeri.saat) || '—'}</div></Field>
     if (path === 'dosya.il') return <Field label={label} source={source}><Select options={ILLER} value={c.dosya.il ?? ''} onChange={(v) => setField('dosya.il', v)} /></Field>
     if (path === 'dosya.ilce') return <Field label={label} source={source}><Select options={getIlceler(c.dosya.il)} value={c.dosya.ilce ?? ''} onChange={(v) => setField('dosya.ilce', v)} /></Field>
-    if (path === 'bilirkisi.ad') return <Field label={label} source={source} hint="Excel: =Giriş!M7 (personel adı). Boş bırakılırsa personel adı kullanılır."><ComboInput options={listItems('personel')} value={value ?? ''} onChange={set} placeholder={c.dosya.personel ?? ''} /></Field>
+    if (path === 'bilirkisi.ad') return <Field label={label} source={source} hint="Excel: =Giriş!M7 (personel adı). Boş bırakılırsa personel adı kullanılır."><ComboInput options={listItems('personel', settings.listOverrides)} value={value ?? ''} onChange={set} placeholder={c.dosya.personel ?? ''} /></Field>
     if (path === 'kazaYeri.tarih') return <Field label={label} source={source} hint={formatDateTR(c.kazaYeri.tarih)}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
     if (path === 'kazaYeri.saat' || /^istatistik\.saatler\./.test(path)) return <Field label={label} source={source}><TextInput type="time" value={String(value ?? '').slice(0, 5)} onChange={set} /></Field>
     if (/dogumTarihi|Bitis$|fenniMuayene/i.test(path)) return <Field label={label} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
-    const options = f.listId ? (settings.listOverrides[f.listId] ?? listItems(f.listId)) : (f.options ?? f.localOptions ?? [])
+    const options = f.listId ? (listItems(f.listId, settings.listOverrides)) : (f.options ?? f.localOptions ?? [])
     const st02 = f.st02FactorId ? FACTOR_BY_ID.get(f.st02FactorId) : undefined
     const hint = st02 ? <span>ST-02 kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{st02.title}</a></span> : undefined
-    if (f.listId === 'inceleme-durumu' || f.listId === 'tanim-d23-d32' || f.listId === 'tanim-d23-d30') return <Field label={label} source={source} hint={hint}><Segmented options={INCELEME} value={String(value ?? '')} onChange={set} size="xs" /></Field>
+    if (f.listId === 'inceleme-durumu' || f.listId === 'tanim-d23-d32' || f.listId === 'tanim-d23-d30') return <Field label={label} source={source} hint={hint}><Segmented options={listItems('inceleme-durumu', settings.listOverrides)} value={String(value ?? '')} onChange={set} size="xs" /></Field>
     if (options.length > 0) return <Field label={label} source={`${source}${f.listId ? ' ← ' + f.listId : st02 ? ' ← Tanım bloğu' : ''}`} hint={hint}><ComboInput options={options} value={value ?? ''} onChange={set} /></Field>
     return <Field label={label} source={source} hint={hint}><TextInput value={value ?? ''} onChange={set} type={/modelYili|motorGucu|hiz$|frenUzunlugu|azamiHiz|daireNo|yolcuAdedi|belgeNo|boy$|kilo$/i.test(path) ? 'number' : 'text'} /></Field>
   }

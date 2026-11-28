@@ -209,20 +209,20 @@ Toplam 84 blok, 82 tam. Durum kuralı (`'3.'!V10`): `{"": "", "Belirlenemedi": "
 | 44 | yol-cevre | 2.1-GÜN DURUMU | `yolCevre.gunDurumu` | sayfa6-l43-l51 | yol-elemanlari.gun-durumu |
 | 45 | yol-cevre | 2.2-SAAT/DAKİKA | `kazaYeri.saat` | 1 seçenek (blok) | yol-elemanlari.saat-dakika |
 | 46 | yol-cevre | 2.3-HAVA DURUMU | `yolCevre.havaDurumu` | 15 seçenek (blok) | yol-elemanlari.hava-durumu |
-| 47 | yol-cevre | 3.1-YOLUN SINIFI | `yolCevre.yolSinifi` | 16 seçenek (blok) | yol-elemanlari.yolun-sinifi |
+| 47 | yol-cevre | 3.1-YOLUN SINIFI | `yolCevre.yolSinifi` | 14 seçenek (blok) | yol-elemanlari.yolun-sinifi |
 | 48 | yol-cevre | 3.2-YOLUN AKIŞ YÖNÜ | `yolCevre.akisYonu` | 9 seçenek (blok) | yol-elemanlari.yolun-akis-yonu |
 | 49 | yol-cevre | 3.3-YOLUN TİPİ | `yolCevre.yolTipi` | 16 seçenek (blok) | yol-elemanlari.yolun-tipi |
 | 50 | yol-cevre | 3.4-YOLUN KAPLAMA CİNSİ | `yolCevre.kaplamaTipi` | 10 seçenek (blok) | yol-elemanlari.yolun-kaplama-cinsi |
 | 51 | yol-cevre | 3.5-YOLUN YÜZEYİ | `yolCevre.yolYuzeyi` | 14 seçenek (blok) | yol-elemanlari.yolun-yuzeyi |
 | 52 | yol-cevre | 3.6-KAZAYA ETKİ EDEN YOL YÜZEY HATALARI | `yolCevre.yolYuzeyHatalari` | 14 seçenek (blok) | yol-elemanlari.kazaya-etki-eden-yol-yuzey-hatalari |
 | 53 | yol-cevre | 3.7-KAZANIN MEYDANA GELDİĞİ YERİN KONUMU | `yolCevre.yerinKonumu` | 24 seçenek (blok) | yol-elemanlari.kazanin-meydana-geldigi-yerin-konumu |
-| 54 | yol-cevre | 3.8-YOLUN ÇEVRE ÖZELLİĞİ | `yolCevre.cevreOzelligi` | 24 seçenek (blok) | yol-elemanlari.yolun-cevre-ozelligi |
+| 54 | yol-cevre | 3.8-YOLUN ÇEVRE ÖZELLİĞİ | `yolCevre.cevreOzelligi` | 18 seçenek (blok) | yol-elemanlari.yolun-cevre-ozelligi |
 | 55 | yol-cevre | 3.9-YOLUN ŞERİT SAYISI | `yolCevre.seritSayisi` | 17 seçenek (blok) | yol-elemanlari.yolun-serit-sayisi |
 | 56 | yol-cevre | 3.10-YOLUN ŞERİT ÇİZGİSİ | `yolEkipman.yolSeritCizgisi` | 17 seçenek (blok) | yol-elemanlari.yolun-serit-cizgisi |
 | 57 | yol-cevre | 3.11-YOLUN PLATFORMU | `yolCevre.platform` | 15 seçenek (blok) | yol-elemanlari.yolun-platformu |
 | 58 | yol-cevre | 3.12-YOL ELEMANLARI | `yolCevre.yolElemanlari` | 20 seçenek (blok) | yol-elemanlari.yol-elemanlari |
 | 59 | yol-cevre | 3.13-YOLUN YATAY EĞİMİ | `guzergah.yatay` | 14 seçenek (blok) | yol-elemanlari.yolun-yatay-egimi |
-| 60 | yol-cevre | 3.14- YOLUN DİKEY EĞİMİ | `guzergah.dikey` | 16 seçenek (blok) | yol-elemanlari.yolun-dikey-egimi |
+| 60 | yol-cevre | 3.14- YOLUN DİKEY EĞİMİ | `guzergah.dikey` | 15 seçenek (blok) | yol-elemanlari.yolun-dikey-egimi |
 | 61 | yol-cevre | 3.15- KAZA YERİ İŞARETLEME | `yolCevre.kazaYeriIsaretleme` | 14 seçenek (blok) | yol-elemanlari.kaza-yeri-isaretleme |
 | 62 | yol-cevre | 3.16- IŞIKLI VE SESLİ UYARILAR | `yolCevre.isikliSesliUyari` | 19 seçenek (blok) | yol-elemanlari.isikli-ve-sesli-uyarilar |
 | 63 | yol-cevre | 3.17-KÖR NOKTA VE GÖRÜŞ ENGELLERİ | `yolCevre.korNokta` | 18 seçenek (blok) | yol-elemanlari.kor-nokta-ve-gorus-engelleri |
@@ -233,22 +233,22 @@ Toplam 84 blok, 82 tam. Durum kuralı (`'3.'!V10`): `{"": "", "Belirlenemedi": "
 | 68 | yol-cevre | 3.22-ÇEVRE VE DİĞER ÖZELLİKLER | `yolCevre.cevreDiger` | 22 seçenek (blok) | yol-elemanlari.cevre-ve-diger-ozellikler |
 | 69 | yol-cevre | 3.23-YOLUN YÜZEYİ | `yolCevre.yolunOzelligi` | 14 seçenek (blok) | yol-elemanlari.yolun-yuzeyi-2 |
 | 70 | yol-cevre | 3.24-YOLUN YAPI ÖZELLİĞİ | `yolCevre.yolunYapiOzelligi` | 20 seçenek (blok) | yol-elemanlari.yolun-yapi-ozelligi |
-| 71 | yol-cevre | 3.25- KARAKTERİSTİK YOL YAPISI | `guzergah.yatayDikey` | 11 seçenek (blok) | yol-elemanlari.karakteristik-yol-yapisi |
+| 71 | yol-cevre | 3.25- KARAKTERİSTİK YOL YAPISI | `guzergah.yatayDikey` | 8 seçenek (blok) | yol-elemanlari.karakteristik-yol-yapisi |
 | 72 | yol-cevre | 3.26- YOLUN KESİTSEL / YAPISAL DÜZENİ | `yolCevre.kesitselDuzen` | 21 seçenek (blok) | yol-elemanlari.yolun-kesitsel-yapisal-duzeni |
 | 73 | yol-cevre | 3.27-DÜZ YOL | `yolCevre.duzYol` | 14 seçenek (blok) | yol-elemanlari.duz-yol |
-| 74 | yol-cevre | 3.28-EĞİMLİ YOL | `yolCevre.egimliYol` | 18 seçenek (blok) | yol-elemanlari.egimli-yol |
+| 74 | yol-cevre | 3.28-EĞİMLİ YOL | `yolCevre.egimliYol` | 16 seçenek (blok) | yol-elemanlari.egimli-yol |
 | 75 | yol-cevre | 3.29- IŞIKLI KONTROLLÜ YOL / ALAN | `yolCevre.isikliKontrolluAlan` | 17 seçenek (blok) | yol-elemanlari.isikli-kontrollu-yol-alan |
-| 76 | yol-cevre | 3.30-VİRAJLI YOL | `yolCevre.virajliYol` | 23 seçenek (blok) | yol-elemanlari.virajli-yol |
-| 77 | yol-cevre | 3.31-DİĞER KARAKTERİSTİK YOL YAPISI | `yolCevre.digerKarakteristik` | 13 seçenek (blok) | yol-elemanlari.diger-karakteristik-yol-yapisi |
-| 78 | yol-cevre | 3.32-HIZ SINIRI VE HIZ REJİMİ | `yolCevre.hizRejimi` | 19 seçenek (blok) | yol-elemanlari.hiz-siniri-ve-hiz-rejimi |
+| 76 | yol-cevre | 3.30-VİRAJLI YOL | `yolCevre.virajliYol` | 18 seçenek (blok) | yol-elemanlari.virajli-yol |
+| 77 | yol-cevre | 3.31-DİĞER KARAKTERİSTİK YOL YAPISI | `yolCevre.digerKarakteristik` | 12 seçenek (blok) | yol-elemanlari.diger-karakteristik-yol-yapisi |
+| 78 | yol-cevre | 3.32-HIZ SINIRI VE HIZ REJİMİ | `yolCevre.hizRejimi` | 15 seçenek (blok) | yol-elemanlari.hiz-siniri-ve-hiz-rejimi |
 | 79 | yol-cevre | 3.33-TRAFİK İŞARET LEVHALARI | `yolEkipman.trafikIsaretLevhasi` | 19 seçenek (blok) | yol-elemanlari.trafik-isaret-levhalari |
 | 80 | yol-cevre | 3.34-DUR ÇİZGİSİ – YOL VER ÇİZGİSİ – DİĞER YATAY İŞARETLEMELER | `yolEkipman.yatayIsaretleme` | 19 seçenek (blok) | yol-elemanlari.dur-cizgisi-yol-ver-cizgisi-diger-yatay-isaretlemeler |
 | 81 | yol-cevre | 3.35-KAVŞAK YAPISI VE KAVŞAK KONTROLÜ | `yolCevre.kavsak` | 19 seçenek (blok) | yol-elemanlari.kavsak-yapisi-ve-kavsak-kontrolu |
-| 82 | yol-cevre | 3.36- GÖRÜŞ MESAFESİ VE GÖRÜLEBİLİRLİK ALANI | `yolCevre.gorusMesafesi` | 21 seçenek (blok) | yol-elemanlari.gorus-mesafesi-ve-gorulebilirlik-alani |
+| 82 | yol-cevre | 3.36- GÖRÜŞ MESAFESİ VE GÖRÜLEBİLİRLİK ALANI | `yolCevre.gorusMesafesi` | 17 seçenek (blok) | yol-elemanlari.gorus-mesafesi-ve-gorulebilirlik-alani |
 | 83 | yol-cevre | 3.37- DRENAJ VE SU TAHLİYESİ | `yolCevre.drenaj` | 20 seçenek (blok) | yol-elemanlari.drenaj-ve-su-tahliyesi |
 | 84 | yol-cevre | 3.38-YOL KENARI GÜVENLİK ALANI | `yolCevre.yolKenariGuvenlik` | 21 seçenek (blok) | yol-elemanlari.yol-kenari-guvenlik-alani |
 | 85 | yol-cevre | 3.39-GEÇİCİ / SONRADAN DEĞİŞEN OLAY YERİ DURUMU | `yolCevre.geciciDurum` | 18 seçenek (blok) | yol-elemanlari.gecici-sonradan-degisen-olay-yeri-durumu |
-| 86 | yol-cevre | 3.40-OLAY YERİ ÖLÇÜ VE REFERANS SİSTEMİ | `yolCevre.olcuReferans` | 23 seçenek (blok) | yol-elemanlari.olay-yeri-olcu-ve-referans-sistemi |
+| 86 | yol-cevre | 3.40-OLAY YERİ ÖLÇÜ VE REFERANS SİSTEMİ | `yolCevre.olcuReferans` | 18 seçenek (blok) | yol-elemanlari.olay-yeri-olcu-ve-referans-sistemi |
 | 87 | yol-cevre | 3.41-KAZA MAHALLİ VERİ YETERLİLİĞİ VE REKONSTRÜKSİYON SINIRI | `yolCevre.veriYeterliligi` | 17 seçenek (blok) | yol-elemanlari.kaza-mahalli-veri-yeterliligi-ve-rekonstruksiyon-siniri |
 | 90 | suruculer | 4.1-ADI SOYADI | `suruculer[].adi` | — | — |
 | 91 | suruculer | 4.2-VATANDAŞLIK NUMARASI | `suruculer[].tckn` | — | — |
@@ -270,18 +270,18 @@ Toplam 84 blok, 82 tam. Durum kuralı (`'3.'!V10`): `{"": "", "Belirlenemedi": "
 | 107 | suruculer | 4.18-SÜRÜCÜ ÖZEL TERTİBATLAR | `suruculer[].ozelTertibat` | bil-list-ab8-ab60 | — |
 | 108 | suruculer | 4.19-SÜRÜCÜ EĞİTİMİ | `suruculer[].egitim` | bil-list-aa8-aa13 | — |
 | 109 | suruculer | 4.20-SÜRÜCÜNÜN MESLEĞİ | `suruculer[].meslek` | bil-list-aa14-aa33 | — |
-| 116 | araclar | 5.1-ARAÇ CİNSİ | `araclar[].cinsi` | 28 seçenek (blok) | arac-st02.arac-cinsi |
-| 117 | araclar | 5.2-MOTOR GÜCÜ | `araclar[].motorGucu` | 22 seçenek (blok) | arac-st02.motor-gucu |
-| 118 | araclar | 5.3-ARACIN MARKA – RENK – TİP BİLGİLERİ | `araclar[].markaRenkTip` | 24 seçenek (blok) | arac-st02.aracin-marka-renk-tip-bilgileri |
-| 119 | araclar | 5.4-ARACIN KULLANIM AMACI | `araclar[].kullanimAmaci` | 33 seçenek (blok) | arac-st02.aracin-kullanim-amaci |
+| 116 | araclar | 5.1-ARAÇ CİNSİ | `araclar[].cinsi` | 26 seçenek (blok) | arac-st02.arac-cinsi |
+| 117 | araclar | 5.2-MOTOR GÜCÜ | `araclar[].motorGucu` | 17 seçenek (blok) | arac-st02.motor-gucu |
+| 118 | araclar | 5.3-ARACIN MARKA – RENK – TİP BİLGİLERİ | `araclar[].markaRenkTip` | 19 seçenek (blok) | arac-st02.aracin-marka-renk-tip-bilgileri |
+| 119 | araclar | 5.4-ARACIN KULLANIM AMACI | `araclar[].kullanimAmaci` | 25 seçenek (blok) | arac-st02.aracin-kullanim-amaci |
 | 120 | araclar | 5.5- ARACIN FENNİ MUAYENESİ | `araclar[].fenniMuayeneBitis` | 14 seçenek (blok) | arac-st02.aracin-fenni-muayenesi |
-| 121 | araclar | 5.6-TAŞIT SAHİBİ | `araclar[].sahibi` | 31 seçenek (blok) | arac-st02.tasit-sahibi |
-| 122 | araclar | 5.7-ARACIN EMNİYET KEMERİ | `araclar[].emniyetKemeri` | 26 seçenek (blok) | arac-st02.aracin-emniyet-kemeri |
-| 123 | araclar | 5.8-YOLCU ADEDİ | `araclar[].yolcuAdedi` | 27 seçenek (blok) | arac-st02.yolcu-adedi |
+| 121 | araclar | 5.6-TAŞIT SAHİBİ | `araclar[].sahibi` | 22 seçenek (blok) | arac-st02.tasit-sahibi |
+| 122 | araclar | 5.7-ARACIN EMNİYET KEMERİ | `araclar[].emniyetKemeri` | 19 seçenek (blok) | arac-st02.aracin-emniyet-kemeri |
+| 123 | araclar | 5.8-YOLCU ADEDİ | `araclar[].yolcuAdedi` | 14 seçenek (blok) | arac-st02.yolcu-adedi |
 | 124 | araclar | 5.9-ARACA AİT ÖZEL TERTİBATLAR | `araclar[].ozelTertibat` | 35 seçenek (blok) | arac-st02.araca-ait-ozel-tertibatlar |
-| 125 | araclar | 5.10-ARACIN İSTİHAP HADDİ | `araclar[].istihapAsimi` | 28 seçenek (blok) | arac-st02.aracin-istihap-haddi |
+| 125 | araclar | 5.10-ARACIN İSTİHAP HADDİ | `araclar[].istihapAsimi` | 15 seçenek (blok) | arac-st02.aracin-istihap-haddi |
 | 126 | araclar | 5.11-GABARİ VE YÜKLEME | `araclar[].gabariYukleme` | 25 seçenek (blok) | arac-st02.gabari-ve-yukleme |
-| 127 | araclar | 5.12- ZORUNLU TRAFİK SİGORTASI | `araclar[].zorunluTrafikSigortasi` | 15 seçenek (blok) | arac-st02.zorunlu-trafik-sigortasi |
+| 127 | araclar | 5.12- ZORUNLU TRAFİK SİGORTASI | `araclar[].zorunluTrafikSigortasi` | 25 seçenek (blok) | arac-st02.zorunlu-trafik-sigortasi |
 | 128 | araclar | 5.13-KASKO SİGORTASI | `araclar[].kasko` | 25 seçenek (blok) | arac-st02.kasko-sigortasi |
 | 129 | araclar | 5.14-İHTİYARİ MALİ SORUMLULUK SİGORTASI | `araclar[].ihtiyariMaliSorumluluk` | 23 seçenek (blok) | arac-st02.ihtiyari-mali-sorumluluk-sigortasi |
 | 130 | araclar | 5.15- ZORUNLU KOLTUK FERDİ KAZA SİGORTASI | `araclar[].koltukFerdiKaza` | 25 seçenek (blok) | arac-st02.zorunlu-koltuk-ferdi-kaza-sigortasi |
@@ -289,26 +289,26 @@ Toplam 84 blok, 82 tam. Durum kuralı (`'3.'!V10`): `{"": "", "Belirlenemedi": "
 | 132 | araclar | 5.17-TEHLİKELİ MADDE VE ÖZEL YÜK SİGORTALARI | `araclar[].tehlikeliMaddeSigortasi` | 29 seçenek (blok) | arac-st02.tehlikeli-madde-ve-ozel-yuk-sigortalari |
 | 133 | araclar | 5.18-YEŞİL KART SİGORTASI | `araclar[].yesilKart` | 25 seçenek (blok) | arac-st02.yesil-kart-sigortasi |
 | 134 | araclar | 5.19-SINIR SİGORTASI | `araclar[].sinirSigortasi` | 24 seçenek (blok) | arac-st02.sinir-sigortasi |
-| 135 | araclar | 5.20- GÜVENCE HESABI | `araclar[].guvenceHesabi` | 31 seçenek (blok) | arac-st02.guvence-hesabi |
-| 136 | araclar | 5.21-SİGORTA HASAR VE EKSPERTİZ KAYITLARI | `araclar[].hasarEkspertizKayitlari` | 27 seçenek (blok) | arac-st02.sigorta-hasar-ve-ekspertiz-kayitlari |
-| 137 | araclar | 5.22-SİGORTA ONARIM VE PARÇA DEĞİŞİM GEÇMİŞİ | `araclar[].onarimGecmisi` | 35 seçenek (blok) | arac-st02.sigorta-onarim-ve-parca-degisim-gecmisi |
+| 135 | araclar | 5.20- GÜVENCE HESABI | `araclar[].guvenceHesabi` | 30 seçenek (blok) | arac-st02.guvence-hesabi |
+| 136 | araclar | 5.21-SİGORTA HASAR VE EKSPERTİZ KAYITLARI | `araclar[].hasarEkspertizKayitlari` | 26 seçenek (blok) | arac-st02.sigorta-hasar-ve-ekspertiz-kayitlari |
+| 137 | araclar | 5.22-SİGORTA ONARIM VE PARÇA DEĞİŞİM GEÇMİŞİ | `araclar[].onarimGecmisi` | 34 seçenek (blok) | arac-st02.sigorta-onarim-ve-parca-degisim-gecmisi |
 | 138 | araclar | 5.23-SİGORTA KAYNAKLI ARAÇ TEKNİK GEÇMİŞİ VE KRONOLOJİK İZLEME | `araclar[].teknikGecmis` | 19 seçenek (blok) | arac-st02.sigorta-kaynakli-arac-teknik-gecmisi-ve-kronolojik-izleme |
-| 139 | araclar | 5.24-SİGORTA KAYITLARINDA TEKNİK VERİ ÇELİŞKİLERİ VE DOĞRULAMA | `araclar[].veriCeliskileri` | 29 seçenek (blok) | arac-st02.sigorta-kayitlarinda-teknik-veri-celiskileri-ve-dogrulama |
-| 140 | araclar | 5.25-SİGORTA KAYITLARINDAN ELDE EDİLEN TEKNİK BULGULARIN İLGİLİ İNCELEME ALANLARINA AKTARILMASI | `araclar[].bulgularAktarimi` | 28 seçenek (blok) | arac-st02.sigorta-kayitlarindan-elde-edilen-teknik-bulgularin-ilgili-inceleme-alanlarina-aktarilmasi |
-| 141 | araclar | 5.26- YÜKÜN DEĞERİ | `araclar[].yukDegeri` | 24 seçenek (blok) | arac-st02.yukun-degeri |
+| 139 | araclar | 5.24-SİGORTA KAYITLARINDA TEKNİK VERİ ÇELİŞKİLERİ VE DOĞRULAMA | `araclar[].veriCeliskileri` | 28 seçenek (blok) | arac-st02.sigorta-kayitlarinda-teknik-veri-celiskileri-ve-dogrulama |
+| 140 | araclar | 5.25-SİGORTA KAYITLARINDAN ELDE EDİLEN TEKNİK BULGULARIN İLGİLİ İNCELEME ALANLARINA AKTARILMASI | `araclar[].bulgularAktarimi` | 27 seçenek (blok) | arac-st02.sigorta-kayitlarindan-elde-edilen-teknik-bulgularin-ilgili-inceleme-alanlarina-aktarilmasi |
+| 141 | araclar | 5.26- YÜKÜN DEĞERİ | `araclar[].yukDegeri` | 36 seçenek (blok) | arac-st02.yukun-degeri |
 | 142 | araclar | 5.27-YÜKÜN CİNSİ | `araclar[].yukCinsi` | 50 seçenek (blok) | arac-st02.yukun-cinsi |
-| 143 | araclar | 5.28-YÜKÜN SON HALİ | `araclar[].yukSonHali` | 51 seçenek (blok) | arac-st02.yukun-son-hali |
-| 144 | araclar | 5.29-ARACIN AVADANLIKLARI | `araclar[].avadanlik` | 27 seçenek (blok) | arac-st02.aracin-avadanliklari |
-| 145 | araclar | 5.30-ARACIN YETKİ BELGESİ | `araclar[].yetkiBelgesi` | 39 seçenek (blok) | arac-st02.aracin-yetki-belgesi |
+| 143 | araclar | 5.28-YÜKÜN SON HALİ | `araclar[].yukSonHali` | 49 seçenek (blok) | arac-st02.yukun-son-hali |
+| 144 | araclar | 5.29-ARACIN AVADANLIKLARI | `araclar[].avadanlik` | 46 seçenek (blok) | arac-st02.aracin-avadanliklari |
+| 145 | araclar | 5.30-ARACIN YETKİ BELGESİ | `araclar[].yetkiBelgesi` | 25 seçenek (blok) | arac-st02.aracin-yetki-belgesi |
 | 146 | araclar | 5.31-RESMÎ VE TİCARİ ARAÇ BAKIMI | `araclar[].bakim` | 42 seçenek (blok) | arac-st02.resm-ve-ticari-arac-bakimi |
-| 147 | araclar | 5.32-SERVİS ARAÇLARI REHBER İNCELEMESİ | `araclar[].servisRehber` | 30 seçenek (blok) | arac-st02.servis-araclari-rehber-incelemesi |
+| 147 | araclar | 5.32-SERVİS ARAÇLARI REHBER İNCELEMESİ | `araclar[].servisRehber` | 39 seçenek (blok) | arac-st02.servis-araclari-rehber-incelemesi |
 | 148 | araclar | 5.33-ESKORTLUK HİZMETİ İNCELEMESİ | `araclar[].eskortluk` | 36 seçenek (blok) | arac-st02.eskortluk-hizmeti-incelemesi |
-| 149 | araclar | 5.34-ARAÇ FAR VE SİS AYDINLATMA SİSTEMLERİ | `araclar[].farSisAydinlatma` | 48 seçenek (blok) | arac-st02.arac-far-ve-sis-aydinlatma-sistemleri |
-| 150 | araclar | 5.35-ARAÇ PARK VE FREN LAMBALARI | `araclar[].parkFrenLambalari` | 29 seçenek (blok) | arac-st02.arac-park-ve-fren-lambalari |
+| 149 | araclar | 5.34-ARAÇ FAR VE SİS AYDINLATMA SİSTEMLERİ | `araclar[].farSisAydinlatma` | 60 seçenek (blok) | arac-st02.arac-far-ve-sis-aydinlatma-sistemleri |
+| 150 | araclar | 5.35-ARAÇ PARK VE FREN LAMBALARI | `araclar[].parkFrenLambalari` | 44 seçenek (blok) | arac-st02.arac-park-ve-fren-lambalari |
 | 151 | araclar | 5.36-ARAÇ SİNYAL LAMBALARI | `araclar[].sinyalLambalari` | 50 seçenek (blok) | arac-st02.arac-sinyal-lambalari |
-| 152 | araclar | 5.37-ARAÇ CAM FİLMLERİ | `araclar[].camFilmi` | 50 seçenek (blok) | arac-st02.arac-cam-filmleri |
+| 152 | araclar | 5.37-ARAÇ CAM FİLMLERİ | `araclar[].camFilmi` | 49 seçenek (blok) | arac-st02.arac-cam-filmleri |
 | 153 | araclar | 5.38-ARAÇ AMORTİSÖR VE MAKAS ARIZALARI | `araclar[].amortisorMakas` | 55 seçenek (blok) | arac-st02.arac-amortisor-ve-makas-arizalari |
-| 154 | araclar | 5.39- DİREKSİYON, ROT VE ROTİL ARIZALARI | `araclar[].direksiyonRot` | 53 seçenek (blok) | arac-st02.direksiyon-rot-ve-rotil-arizalari |
+| 154 | araclar | 5.39- DİREKSİYON, ROT VE ROTİL ARIZALARI | `araclar[].direksiyonRot` | 54 seçenek (blok) | arac-st02.direksiyon-rot-ve-rotil-arizalari |
 | 155 | araclar | 5.40-ARAÇ FREN SİSTEMLERİ | `araclar[].frenSistemleri` | — | — |
 | 162 | yayalar | 6.1-ADI SOYADI | `yayalar[].adSoyad` | — | — |
 | 163 | yayalar | 6.2-VATANDAŞLIK NUMARASI | `yayalar[].tckn` | — | — |

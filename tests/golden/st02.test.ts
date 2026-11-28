@@ -7,6 +7,7 @@ import { DEFAULT_SETTINGS } from '../../src/store/settingsStore'
 import { normalizeCase } from '../../src/model/case'
 import type { FactorEntry } from '../../src/engine/types'
 import { cachedV2, hasCellV2, normText } from './helpers'
+import { findSinif } from '../../src/engine/st02'
 import ilIlce from '../../data/reference/il-ilce.json'
 import ankara from '../../data/reference/mahalle/ankara.json'
 
@@ -47,9 +48,11 @@ describe("ST-02 kartları — '3.' sayfası kayıtlı değerleri (hizalı 8 kart
       // Ek dosya bayrağı (V{t})
       const expF = normText(cachedV2('3.', card.cells.ekDosya))
       if (hasCellV2('3.', card.cells.ekDosya)) expect(r.ekDosyaBayragi).toBe(expF)
-      // Sınıf açıklaması (F{t+13} VLOOKUP) — #N/A olmayanlar
+      // Sınıf açıklaması (F{t+13} VLOOKUP) — #N/A olmayanlar. ST.02 kitabında sınıf listesi değişen kartlarda
+      // (2.4–2.7: "1 Cadde" → "YOL-01.01 Otoyol" …) Excel örnek değeri artık listede yoktur; o kartlarda yalnız durum/derece karşılaştırılır.
       const expS = normText(cachedV2('3.', card.cells.sinifAciklama))
-      if (hasCellV2('3.', card.cells.sinifAciklama) && expS && !expS.startsWith('#')) expect(r.st02!.sinifAciklama).toBe(expS)
+      const sinifHala = findSinif(def.st02!, entry?.st02?.sinif ?? entry?.selectedValue)
+      if (sinifHala && hasCellV2('3.', card.cells.sinifAciklama) && expS && !expS.startsWith('#')) expect(r.st02!.sinifAciklama).toBe(expS)
       // Derece örnekteki V{t+5} ile aynı
       expect(r.st02!.derece).toBe(normText(entry?.st02?.derece))
     })
@@ -71,10 +74,11 @@ describe("ST-02 kartları — '3.' sayfası kayıtlı değerleri (hizalı 8 kart
 
 describe('ST-02 içerik bütünlüğü (Tanım 40 satırlık bloklar)', () => {
   const st02 = ALL_FACTORS.filter((f) => f.template === 'st02')
-  it('84 blok: 44 yol elemanı (2.1–3.41) + 40 araç (5.1–5.40); 82 tam', () => {
-    expect(st02.filter((f) => f.group === 'yol-elemanlari').length).toBe(44)
-    expect(st02.filter((f) => f.group === 'arac-st02').length).toBe(40)
-    expect(st02.filter((f) => f.draft).map((f) => f.displayCode)).toEqual(['2.2.', '3.27.'])
+  it('94 etken: 45 yol elemanı (2.1–2.34) + 49 araç (4.2–4.33); 92 tam (ST.02 SERESLER BİLİRKİŞİLİK.xlsx numaraları)', () => {
+    expect(st02.filter((f) => f.group === 'yol-elemanlari').length).toBe(45)
+    expect(st02.filter((f) => f.group === 'arac-st02').length).toBe(49)
+    // 2.2 Saat/Dakika: ST.02'de karşılığı yok, v2 içeriği (eksik blok) korundu; 2.23.3 Düz Yol: "7. İnceleme durumu" bölümü yok
+    expect(st02.filter((f) => f.draft).map((f) => f.displayCode)).toEqual(['2.2.', '2.23.3.'])
     for (const f of st02.filter((f) => !f.draft)) {
       expect(f.st02!.tanim.length).toBeGreaterThan(40)
       expect(f.st02!.dereceler.length).toBeGreaterThanOrEqual(4)
@@ -92,7 +96,7 @@ describe('ST-02 içerik bütünlüğü (Tanım 40 satırlık bloklar)', () => {
     const c = normalizeCase(JSON.parse(JSON.stringify(SAMPLE_CASE)))
     const a = evaluateAll(c, DEFAULT_SETTINGS)
     expect([...a.values()].some((k) => k.def.group === 'yol-cevre')).toBe(false)
-    expect([...a.values()].filter((k) => k.def.group === 'yol-elemanlari').length).toBe(42)
+    expect([...a.values()].filter((k) => k.def.group === 'yol-elemanlari').length).toBe(43)
     const b = evaluateAll(c, { ...DEFAULT_SETTINGS, showLegacy: true })
     expect([...b.values()].some((k) => k.def.group === 'yol-cevre')).toBe(true)
   })
@@ -146,10 +150,11 @@ describe('ST-02 çoklu seçimler (6. somut tespit, 8. tedbir, delil kodları)', 
     const entry = { factorId: def.id, entityIndex: null, st02: { derece: 'Bağ yok', somutTespitler: ['Olay anındaki gün durumu tespit edildi', 'Sokak lambası arızalı'], tedbirler: ['Güneş gözlüğü', 'Özel tertibat', 'Far ayarı'], delilKodlari: ['TUT-01', 'KMR-02', 'D-099 — ek kamera'] } } as never
     const r = evaluateSt02(def, entry, ctx).st02!
     expect(r.somutTespit).toBe('Olay anındaki gün durumu tespit edildi; Sokak lambası arızalı'); expect(r.somutKod).toBe('ST-GÜN')
-    expect(r.tedbir).toBe('Güneş gözlüğü; Özel tertibat; Far ayarı'); expect(r.tedbirKod).toBe('ST.TBR03, ST.TBR01')
+    // ST.02 kitabında 2.1 tedbir listesi: ST.TBR01 Güneş gözlüğü, ST.TBR02 Araç siperliği ("Özel tertibat" ve "Aranmadı" kaldırıldı → elle girilen sayılır)
+    expect(r.tedbir).toBe('Güneş gözlüğü; Özel tertibat; Far ayarı'); expect(r.tedbirKod).toBe('ST.TBR01')
     expect(r.delilKodlari).toBe('TUT-01 (Olay tarihi ve saati · Olay tutanağı); KMR-02 (Yapay aydınlatma durumu · Kamera görüntüsü); D-099 — ek kamera')
     // eski tek değerli kayıt: liste yoksa string tek öğe
     const r2 = evaluateSt02(def, { factorId: def.id, entityIndex: null, st02: { derece: 'Bağ yok', somutTespit: 'ST-GÜN', tedbir: 'Aranmadı' } } as never, ctx).st02!
-    expect(r2.somutTespit).toBe('Olay anındaki gün durumu tespit edildi'); expect(r2.tedbir).toBe('Aranmadı'); expect(r2.tedbirKod).toBe('ST.TBR02'); expect(r2.delilKodlari).toBe('')
+    expect(r2.somutTespit).toBe('Olay anındaki gün durumu tespit edildi'); expect(r2.tedbir).toBe('Aranmadı'); expect(r2.tedbirKod).toBe(''); expect(r2.delilKodlari).toBe('')
   })
 })

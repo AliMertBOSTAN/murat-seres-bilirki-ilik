@@ -3,7 +3,11 @@ import { persist } from 'zustand/middleware'
 import type { EngineSettings, FactorDef } from '@/engine/types'
 import { CONTENT_VERSION } from '@/content'
 
-export interface SettingsVersion { version: string; note: string; at: string; hash: string }
+/** Bir yayın kaydı. `changes`: o yayında değişen alanlar ve yöneticinin her biri için yazdığı not. */
+export interface SettingsVersion { version: string; note: string; at: string; hash: string; by?: string; changes?: { key: string; label: string; kind: string; not?: string }[] }
+
+/** Yöneticinin eklediği bölüm (etken grubu). Paket gruplarının ardından menüde ve raporda yer alır. */
+export interface CustomGroup { id: string; title: string; perEntity: 'arac' | 'surucu' | 'yolcu' | 'yaya' | null; note?: string }
 
 /** Delil kodu geçersiz kılmaları: paket kodlarının üstüne eklenen / düzenlenen / gizlenen kodlar. */
 export interface EvidenceOverrides {
@@ -35,6 +39,13 @@ export interface Settings {
   reportMetaOverrides: Record<string, string>
   evidenceOverrides: EvidenceOverrides
   profileOverrides: Record<string, ProfileOverride>
+  /** Bilgi bankasına yönetici tarafından eklenen etkenler (tam tanım; düzenlemeleri contentOverrides üzerinden). */
+  customFactors: FactorDef[]
+  /** Bilgi bankasından kaldırılan paket etkenleri (geri getirilebilir; eski dosyalardaki girişler silinmez). */
+  removedFactors: string[]
+  customGroups: CustomGroup[]
+  /** Yayınlanmamış değişikliklere yöneticinin yazdığı açıklamalar (anahtar: settingsDiff değişiklik anahtarı). Yayında geçmişe taşınır. */
+  changeNotes: Record<string, string>
   version: string
   history: SettingsVersion[]
   lastHash: string
@@ -50,6 +61,7 @@ export const DEFAULT_SETTINGS: Settings = {
   contentOverrides: {}, listOverrides: {}, textOverrides: {}, reportMetaOverrides: {},
   evidenceOverrides: { added: [], edited: {}, removed: [] },
   profileOverrides: {},
+  customFactors: [], removedFactors: [], customGroups: [], changeNotes: {},
   version: `${CONTENT_VERSION}`, history: [{ version: CONTENT_VERSION, note: 'Paketle gelen varsayılan içerik (EĞİTİM 001 v2 + v1 arşivi)', at: '2026-10-25T00:00:00Z', hash: 'paket' }], lastHash: 'paket',
 }
 
@@ -64,12 +76,13 @@ export function mergeSettings(partial: Partial<Settings> | null | undefined): Se
     contentOverrides: p.contentOverrides ?? {}, listOverrides: p.listOverrides ?? {}, textOverrides: p.textOverrides ?? {}, reportMetaOverrides: p.reportMetaOverrides ?? {},
     evidenceOverrides: { added: p.evidenceOverrides?.added ?? [], edited: p.evidenceOverrides?.edited ?? {}, removed: p.evidenceOverrides?.removed ?? [] },
     profileOverrides: p.profileOverrides ?? {},
+    customFactors: p.customFactors ?? [], removedFactors: p.removedFactors ?? [], customGroups: p.customGroups ?? [], changeNotes: p.changeNotes ?? {},
     history: p.history ?? DEFAULT_SETTINGS.history,
   }
 }
 
 export async function hashSettings(s: Settings): Promise<string> {
-  const { history: _h, lastHash: _l, ...rest } = s
+  const { history: _h, lastHash: _l, changeNotes: _n, ...rest } = s
   const text = JSON.stringify(rest)
   if (typeof crypto !== 'undefined' && crypto.subtle) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
@@ -79,11 +92,32 @@ export async function hashSettings(s: Settings): Promise<string> {
   return (h >>> 0).toString(16)
 }
 
+/** Merkezle eşitleme durumu (hash'e girmez). `base`: en son alınan/yayınlanan merkezi ayar — taslak farkı buna göre hesaplanır. */
+export interface SyncState {
+  /** Merkezde yayımlı sürümün hash'i (taslağın dayandığı sürüm). null: merkez henüz hiç okunmadı / boş. */
+  publishedHash: string | null
+  publishedAt: string | null
+  publishedBy: string | null
+  /** Yayınlanmamış yerel değişiklik var mı (yalnız yönetici düzenleyebilir). */
+  dirty: boolean
+  /** Taslak varken merkezde başka bir yayın görüldü. */
+  centralAhead: { version?: string; hash?: string; publishedAt?: string; publishedBy?: string } | null
+  lastCheck: string | null
+  base: Settings | null
+}
+const INITIAL_SYNC: SyncState = { publishedHash: null, publishedAt: null, publishedBy: null, dirty: false, centralAhead: null, lastCheck: null, base: null }
+
 interface SettingsStore {
   settings: Settings
   adminToken: string | null
+  sync: SyncState
   update: (patch: Partial<Settings> | ((s: Settings) => Partial<Settings>)) => void
-  commitVersion: (note: string) => Promise<string>
+  /** Yeni sürüm numarası + hash + geçmiş kaydı üretir (durumu değiştirmez); yayın başarılı olunca `applyPublished` ile yazılır. */
+  prepareVersion: (note: string, by: string, changes: SettingsVersion['changes']) => Promise<Settings>
+  applyPublished: (s: Settings, meta: { publishedAt?: string; publishedBy?: string }) => void
+  /** Merkezden gelen ayarı uygular (taslak silinir). */
+  applyCentral: (s: Settings, meta: { publishedAt?: string; publishedBy?: string }) => void
+  setSync: (patch: Partial<SyncState>) => void
   reset: () => void
   setAdminToken: (t: string | null) => void
   importSettings: (s: Settings) => void
@@ -94,25 +128,34 @@ export const useSettingsStore = create<SettingsStore>()(
     (set, get) => ({
       settings: DEFAULT_SETTINGS,
       adminToken: null,
-      update: (patch) => set((st) => ({ settings: { ...st.settings, ...(typeof patch === 'function' ? patch(st.settings) : patch) } })),
-      commitVersion: async (note) => {
+      sync: INITIAL_SYNC,
+      update: (patch) => set((st) => ({ settings: { ...st.settings, ...(typeof patch === 'function' ? patch(st.settings) : patch) }, sync: { ...st.sync, dirty: true } })),
+      prepareVersion: async (note, by, changes) => {
         const s = get().settings
         const [maj, min, pat] = s.version.split('.').map(Number)
         const version = `${maj}.${min}.${(pat || 0) + 1}`
-        const next = { ...s, version }
+        const next = { ...s, version, changeNotes: {} }
         const hash = await hashSettings(next)
-        set({ settings: { ...next, lastHash: hash, history: [...s.history, { version, note, at: new Date().toISOString(), hash }] } })
-        return hash
+        return { ...next, lastHash: hash, history: [...s.history, { version, note, at: new Date().toISOString(), hash, by, changes }] }
       },
-      reset: () => set({ settings: DEFAULT_SETTINGS }),
+      applyPublished: (s, meta) => set((st) => ({ settings: s, sync: { ...st.sync, publishedHash: s.lastHash, publishedAt: meta.publishedAt ?? new Date().toISOString(), publishedBy: meta.publishedBy ?? null, dirty: false, centralAhead: null, base: s } })),
+      applyCentral: (s, meta) => {
+        const merged = mergeSettings(s)
+        set((st) => ({ settings: merged, sync: { ...st.sync, publishedHash: merged.lastHash, publishedAt: meta.publishedAt ?? null, publishedBy: meta.publishedBy ?? null, dirty: false, centralAhead: null, lastCheck: new Date().toISOString(), base: merged } }))
+      },
+      setSync: (patch) => set((st) => ({ sync: { ...st.sync, ...patch } })),
+      reset: () => set((st) => ({ settings: { ...DEFAULT_SETTINGS, version: st.settings.version, history: st.settings.history, lastHash: st.settings.lastHash }, sync: { ...st.sync, dirty: true } })),
       setAdminToken: (t) => set({ adminToken: t }),
-      importSettings: (s) => set({ settings: mergeSettings(s) }),
+      importSettings: (s) => set((st) => ({ settings: { ...mergeSettings(s), version: st.settings.version, history: st.settings.history, lastHash: st.settings.lastHash }, sync: { ...st.sync, dirty: true } })),
     }),
     {
       name: 'seres-settings',
-      partialize: (s) => ({ settings: s.settings }),
+      partialize: (s) => ({ settings: s.settings, sync: s.sync }),
       // Eski sürümden kalan kayıtlarda eksik alanlar DEFAULT_SETTINGS'ten tamamlanır.
-      merge: (persisted, current) => ({ ...current, settings: mergeSettings((persisted as Partial<SettingsStore> | undefined)?.settings) }),
+      merge: (persisted, current) => {
+        const p = persisted as Partial<SettingsStore> | undefined
+        return { ...current, settings: mergeSettings(p?.settings), sync: { ...INITIAL_SYNC, ...(p?.sync ?? {}), centralAhead: null } }
+      },
     },
   ),
 )

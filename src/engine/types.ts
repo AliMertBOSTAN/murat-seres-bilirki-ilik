@@ -74,6 +74,10 @@ export interface St02Content {
   somutTespitler: St02Kodlu[]; incelemeDurumlari: St02Kodlu[]; tedbirler: St02Kodlu[]
   delilKodlama: { alan: string; kod: string; kaynak: string; row: number }[]; ornekUygulama: { alan: string; kayit: string; row: number }[]
   sonuc: string; sorumlular: string; tespitYontemi: string; ekDosyaMetinleri: Record<string, string>; headers: Record<string, string>; tamlik: Record<string, boolean>
+  /** ST.02 kitabındaki kontrol tabloları (ör. "Sağ–Sol Karşılaştırma", "Kaza Öncesi–Olay–Kaza Sonrası Ayrımı"); bilirkişiye rehber, '........' doldurulacak alan. */
+  ekTablolar?: { bolum: string; baslik: string; sutunlar: string[]; satirlar: string[][] }[]
+  /** Bölümlere ait açıklama paragrafları (ör. "Kritik soru", nedensellik zincirleri). */
+  ekMetinler?: { bolum: string; metin: string }[]
 }
 /** Bilirkişinin ST-02 kartındaki seçimleri (Excel '3.' sayfası: V{t+5}, B{t+15}, F{t+16}, F{t+18}, F{t+20}). */
 /** somutTespitler: birden çok tespit (liste öğeleri + elle eklenenler); somutTespit eski tek değer (Excel F{t+16}) — geriye uyumluluk için "; " ile birleştirilmiş kopyası tutulur. */

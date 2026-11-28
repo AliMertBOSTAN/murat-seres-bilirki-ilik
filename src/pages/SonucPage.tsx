@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useAllResults, useSummary } from '@/engine/selectors'
+import { useAllResults, useSummary, groupTitle } from '@/engine/selectors'
 import { useSettingsStore } from '@/store/settingsStore'
-import { GROUP_TITLES } from '@/content'
 import { PageHeader, Segmented, Toggle } from '@/ui/primitives'
 import { StatusChip } from '@/ui/StatusChip'
 import { cardRoute } from '@/engine/routes'
@@ -38,7 +37,7 @@ export function SonucPage() {
           <tbody>
             {shown.map((r) => (
               <tr key={`${r.factorId}-${r.entityIndex ?? 0}`} className="border-t border-krem-200 hover:bg-krem/50">
-                <td className="px-4 py-2 text-xs text-gri">{GROUP_TITLES[r.group] ?? r.group}</td>
+                <td className="px-4 py-2 text-xs text-gri">{groupTitle(settings, r.group)}</td>
                 <td className="px-4 py-2"><Link className="text-lacivert hover:underline" to={cardRoute(r.group, r.factorId, r.entityIndex)}>{r.title}</Link>{r.entityIndex !== null && r.entityIndex !== undefined && <span className="ml-1 text-xs text-gri">#{r.entityIndex + 1}</span>}</td>
                 <td className="px-4 py-2"><StatusChip value={r.durum} size="sm" /></td>
                 <td className="px-4 py-2 text-xs text-gri">{r.muteala || '—'}</td>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useSettingsStore, DEFAULT_SETTINGS, type Settings, type EvidenceOverrides } from '@/store/settingsStore'
-import { ALL_FACTORS, FACTOR_BY_ID, GROUP_TITLES, GROUP_ORDER, LISTS, STATUS_PROFILES, STATUS_PROFILE_BY_ID, STATUS_INPUTS, CONSTANTS, EVIDENCE_CODES, LEGAL_TEXTS, REPORT_META, CONTENT_VERSION, effectiveEvidenceCodes, packageEvidenceCodes, evidenceGroupOf, effectiveProfileList, type EvidenceCode } from '@/content'
+import { useSettingsStore, DEFAULT_SETTINGS, type Settings, type EvidenceOverrides, type CustomGroup } from '@/store/settingsStore'
+import { ALL_FACTORS, FACTOR_BY_ID, LISTS, STATUS_PROFILES, STATUS_PROFILE_BY_ID, STATUS_INPUTS, CONSTANTS, EVIDENCE_CODES, LEGAL_TEXTS, REPORT_META, CONTENT_VERSION, effectiveEvidenceCodes, packageEvidenceCodes, evidenceGroupOf, effectiveProfileList, type EvidenceCode } from '@/content'
 import { MODULES, MODULE_DEFS, validateRegistry } from '@/modules/registry'
 import { INCONSISTENCIES } from '@/data/inconsistencies'
 import { PageHeader, Tabs, Field, TextInput, TextArea, Toggle, Badge, Select, Segmented } from '@/ui/primitives'
@@ -10,14 +10,17 @@ import { download } from '@/lib/io'
 import { INCELEME_DURUMLARI, type FactorDef } from '@/engine/types'
 import { countsForSummary } from '@/engine/status'
 import { PACKAGE_ORDER } from '@/engine/selectors'
-import { adminLogin, pullCentralSettings, pushCentralSettings } from '@/lib/central'
+import { adminLogin } from '@/lib/central'
+import { effectiveFactors, effectiveGroups, groupTitle } from '@/engine/selectors'
+import { blankFactor, copyFactor, newGroupId, withOptionTables, withoutOption } from '@/lib/newFactor'
+import { YayinPanel, usePendingChanges, setChangeNote } from '@/pages/ayarlar/YayinPanel'
 import { useAuthStore } from '@/store/authStore'
 import inputFields from '@content/core/input-fields.json'
 
 const INPUT_LABELS: Record<string, string> = Object.fromEntries((inputFields.grs1 as { path: string; label: string }[]).map((f) => [f.path, f.label]))
 
 const SECTIONS = [
-  { id: 'genel', label: 'Genel' }, { id: 'bilgi-bankasi', label: 'Bilgi Bankası' }, { id: 'listeler', label: 'Listeler' }, { id: 'kurallar', label: 'Kural Profilleri' }, { id: 'katsayilar', label: 'Katsayılar ve Sabitler' },
+  { id: 'yayin', label: 'Yayın' }, { id: 'genel', label: 'Genel' }, { id: 'bilgi-bankasi', label: 'Bilgi Bankası' }, { id: 'listeler', label: 'Listeler' }, { id: 'kurallar', label: 'Kural Profilleri' }, { id: 'katsayilar', label: 'Katsayılar ve Sabitler' },
   { id: 'referans', label: 'Referans Veriler' }, { id: 'delil', label: 'Delil Kodları' }, { id: 'hukuki', label: 'Hukuki Metinler' }, { id: 'meta', label: 'Rapor Meta ve Kimlik' },
   { id: 'numaralandirma', label: 'Numaralandırma' }, { id: 'moduller', label: 'Modüller' }, { id: 'surum', label: 'Sürüm Geçmişi' }, { id: 'tutarsizlik', label: 'Tutarsızlık Raporu' },
 ] as const
@@ -26,9 +29,10 @@ type SectionId = (typeof SECTIONS)[number]['id']
 export function AyarlarPage() {
   const { section } = useParams()
   const navigate = useNavigate()
-  const { settings, update, commitVersion, reset, adminToken, setAdminToken, importSettings } = useSettingsStore()
+  const { settings, update, reset, adminToken, setAdminToken, importSettings } = useSettingsStore()
+  const sync = useSettingsStore((s) => s.sync)
+  const pending = usePendingChanges()
   const [pass, setPass] = useState('')
-  const [note, setNote] = useState('')
   const [msg, setMsg] = useState<string | null>(null)
   const tab = (SECTIONS.find((s) => s.id === section)?.id ?? 'bilgi-bankasi') as SectionId
   // Yönetici rolüyle oturum açılmışsa parola ekranı atlanır; adminToken oturum token'ından beslenir.
@@ -51,25 +55,22 @@ export function AyarlarPage() {
     )
   }
 
-  const save = async () => { const h = await commitVersion(note || 'Ayar güncellemesi'); setNote(''); setMsg(`Sürüm kaydedildi: v${useSettingsStore.getState().settings.version} #${h}`) }
-  const push = async () => { const ok = await pushCentralSettings(settings, token); setMsg(ok ? 'Merkezi ayarlar (Netlify Blobs) güncellendi.' : 'Merkezi kayıt başarısız (çevrimdışı veya yetkisiz).') }
-  const pull = async () => { const s = await pullCentralSettings(); if (s) { importSettings(s); setMsg('Merkezi ayarlar alındı.') } else setMsg('Merkezi ayar bulunamadı.') }
-
   return (
     <div className="mx-auto max-w-7xl">
-      <PageHeader title="Ayarlar — Yönetici Paneli" subtitle={`İçerik v${CONTENT_VERSION} · ayar sürümü v${settings.version} · hash #${settings.lastHash}. Üç katman: paket varsayılanı → merkezi (Netlify Blobs) → yerel.`}
+      <PageHeader title="Ayarlar — Yönetici Paneli" subtitle={`İçerik v${CONTENT_VERSION} · ayar v${settings.version} #${settings.lastHash}. Katmanlar: paket varsayılanı → merkezi yayın (tüm kullanıcılar) → bu tarayıcıdaki taslak.`}
         actions={<>
-          <TextInput value={note} onChange={setNote} placeholder="Değişiklik notu" className="!w-56" />
-          <button className="btn-primary" onClick={() => void save()}>Sürüm kaydet</button>
-          <button className="btn-outline" onClick={() => void push()}>Merkeze gönder</button>
-          <button className="btn-outline" onClick={() => void pull()}>Merkezden al</button>
-          <button className="btn-ghost" onClick={() => download('seres-ayarlar.json', new Blob([JSON.stringify(settings, null, 1)], { type: 'application/json' }))}>Dışa aktar</button>
-          <label className="btn-ghost cursor-pointer">İçe aktar<input type="file" accept=".json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void f.text().then((t) => { try { importSettings(JSON.parse(t)); setMsg('Ayarlar içe aktarıldı.') } catch { setMsg('Geçersiz dosya.') } }) }} /></label>
+          {pending.length
+            ? <button className="btn-primary" onClick={() => navigate('/ayarlar/yayin')}>Yayınla ({pending.length})</button>
+            : <Badge tone="yesil" title={sync.publishedAt ? new Date(sync.publishedAt).toLocaleString('tr-TR') : undefined}>{sync.publishedHash ? 'Yayındakiyle aynı' : 'Taslak yok'}</Badge>}
+          <button className="btn-ghost" onClick={() => download(`seres-ayarlar-v${settings.version}.json`, new Blob([JSON.stringify(settings, null, 1)], { type: 'application/json' }))}>Dışa aktar</button>
+          <label className="btn-ghost cursor-pointer" title="Yedekten geri yükler; yayınlanana kadar taslak olarak kalır">İçe aktar<input type="file" accept=".json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void f.text().then((t) => { try { importSettings(JSON.parse(t)); setMsg('Ayarlar içe aktarıldı (taslak). Herkese uygulamak için Yayın sekmesinden yayınlayın.') } catch { setMsg('Geçersiz dosya.') } }) }} /></label>
           <button className="btn-ghost text-xs" onClick={() => setAdminToken(null)}>Çıkış</button>
         </>} />
+      {sync.centralAhead && <div className="mb-3 rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-sm">Merkezde daha yeni bir yayın var (v{sync.centralAhead.version}{sync.centralAhead.publishedBy ? `, ${sync.centralAhead.publishedBy}` : ''}). <button className="underline" onClick={() => navigate('/ayarlar/yayin')}>Yayın sekmesinde</button> taslağınızı atıp güncel sürümü alabilir ya da üzerine yazabilirsiniz.</div>}
       {msg && <div className="mb-3 rounded-lg bg-camgobegi-100 px-3 py-2 text-sm text-lacivert">{msg}</div>}
       <Tabs tabs={SECTIONS.map((s) => ({ id: s.id, label: s.label }))} value={tab} onChange={(t) => navigate(`/ayarlar/${t}`)} />
       <div className="mt-4">
+        {tab === 'yayin' && <YayinPanel token={token} username={authUser?.username ?? 'admin'} />}
         {tab === 'genel' && <Genel settings={settings} update={update} />}
         {tab === 'bilgi-bankasi' && <BilgiBankasi settings={settings} update={update} />}
         {tab === 'listeler' && <Listeler settings={settings} update={update} />}
@@ -162,11 +163,14 @@ function buildChangeLog(settings: Settings, update: P['update']): LogRow[] {
   const lt = LEGAL_TEXTS as { blocks: { paragraphs: string[] }[] }
   const meta = REPORT_META as unknown as Record<string, string>
   for (const [id, ov] of Object.entries(settings.contentOverrides)) {
-    const base = FACTOR_BY_ID.get(id) as unknown as Record<string, unknown> | undefined
+    const base = (FACTOR_BY_ID.get(id) ?? settings.customFactors.find((f) => f.id === id)) as unknown as Record<string, unknown> | undefined
     for (const key of Object.keys(ov)) {
       rows.push({ kaynak: 'Etken', alan: `${id} › ${key}`, eski: short(base?.[key]), yeni: short((ov as Record<string, unknown>)[key]), undo: () => update((s) => { const o = { ...s.contentOverrides }; const f = { ...o[id] } as Record<string, unknown>; delete f[key]; if (Object.keys(f).length) o[id] = f as Partial<FactorDef>; else delete o[id]; return { contentOverrides: o } }) })
     }
   }
+  for (const f of settings.customFactors) rows.push({ kaynak: 'Yeni etken', alan: `${groupTitle(settings, f.group)} › ${f.title}`, eski: '—', yeni: 'eklendi', undo: () => update((s) => { const o = { ...s.contentOverrides }; delete o[f.id]; return { customFactors: s.customFactors.filter((x) => x.id !== f.id), contentOverrides: o } }) })
+  for (const id of settings.removedFactors) rows.push({ kaynak: 'Kaldırılan etken', alan: FACTOR_BY_ID.get(id)?.title ?? id, eski: 'bilgi bankasında', yeni: 'kaldırıldı', undo: () => update((s) => ({ removedFactors: s.removedFactors.filter((x) => x !== id) })) })
+  for (const g of settings.customGroups) rows.push({ kaynak: 'Yeni bölüm', alan: g.title, eski: '—', yeni: 'eklendi', undo: () => update((s) => ({ customGroups: s.customGroups.filter((x) => x.id !== g.id) })) })
   for (const [id, items] of Object.entries(settings.listOverrides)) {
     rows.push({ kaynak: 'Liste', alan: id, eski: short(LISTS[id]?.items.map(String).join(' | ')), yeni: short(items.join(' | ')), undo: () => update((s) => { const o = { ...s.listOverrides }; delete o[id]; return { listOverrides: o } }) })
   }
@@ -196,13 +200,13 @@ function buildChangeLog(settings: Settings, update: P['update']): LogRow[] {
 }
 
 function BilgiBankasi({ settings, update }: P) {
-  const [sub, setSub] = useState<'editor' | 'gunluk'>('editor')
+  const [sub, setSub] = useState<'editor' | 'bolumler' | 'gunluk'>('editor')
   const [rehber, setRehber] = useState(false)
   const log = useMemo(() => buildChangeLog(settings, update), [settings, update])
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Segmented options={['editor', 'gunluk'] as const} value={sub} onChange={(v) => v && setSub(v)} labels={{ editor: 'Etken editörü', gunluk: `Değişiklik günlüğü (${log.length})` }} />
+        <Segmented options={['editor', 'bolumler', 'gunluk'] as const} value={sub} onChange={(v) => v && setSub(v)} labels={{ editor: 'Etken editörü', bolumler: `Bölümler (${effectiveGroups(settings).length})`, gunluk: `Değişiklik günlüğü (${log.length})` }} />
         <button className="btn-outline !py-1 text-xs" onClick={() => setRehber((v) => !v)}>{rehber ? 'Rehberi kapat' : 'Rehber: alanlar ve etkileri'}</button>
       </div>
       {rehber && (
@@ -212,7 +216,7 @@ function BilgiBankasi({ settings, update }: P) {
           </tbody></table>
         </div>
       )}
-      {sub === 'editor' ? <EtkenEditoru settings={settings} update={update} /> : <DegisiklikGunlugu rows={log} />}
+      {sub === 'editor' ? <EtkenEditoru settings={settings} update={update} /> : sub === 'bolumler' ? <Bolumler settings={settings} update={update} /> : <DegisiklikGunlugu rows={log} />}
     </div>
   )
 }
@@ -241,7 +245,9 @@ function St02Editor({ eff, setOv }: { eff: FactorDef; setOv: (p: Partial<FactorD
   const addItem = <K extends 'dereceler' | 'siniflar' | 'somutTespitler' | 'incelemeDurumlari' | 'tedbirler' | 'delilKodlama'>(key: K, blank: St02[K][number]) => set({ [key]: [...(st[key] as unknown[]), { ...(blank as object), row: 0 }] } as Partial<St02>)
   const delItem = (key: 'dereceler' | 'siniflar' | 'somutTespitler' | 'incelemeDurumlari' | 'tedbirler' | 'delilKodlama', i: number) => set({ [key]: (st[key] as unknown[]).filter((_, j) => j !== i) } as Partial<St02>)
   const inp = 'input !px-1.5 !py-0.5 !text-xs'
-  const Liste = ({ title, keyName, cols, blank, hint }: { title: string; keyName: 'somutTespitler' | 'incelemeDurumlari' | 'tedbirler'; cols: [string, string]; blank: { kod: string; metin: string }; hint?: string }) => (
+  // Not: bileşen değil düz fonksiyon olarak çağrılır ({liste(…)}). <Liste/> biçimi her tuş vuruşunda yeni bir bileşen türü
+  // üretip tabloyu yeniden kurar ve yazılan kutudan odak kaçar.
+  const liste = ({ title, keyName, cols, blank, hint }: { title: string; keyName: 'somutTespitler' | 'incelemeDurumlari' | 'tedbirler'; cols: [string, string]; blank: { kod: string; metin: string }; hint?: string }) => (
     <div>
       <div className="etiket mb-1">{title} <span className="font-normal normal-case tracking-normal text-gri">({st[keyName].length}){hint ? ` · ${hint}` : ''}</span></div>
       <div className="scroll-thin max-h-56 overflow-y-auto rounded border border-krem-200">
@@ -255,7 +261,7 @@ function St02Editor({ eff, setOv }: { eff: FactorDef; setOv: (p: Partial<FactorD
   return (
     <div className="space-y-4">
       <div className="rounded-lg border border-camgobegi/40 bg-camgobegi-100/60 p-3 text-xs">
-        <b>ST-02 bloğu</b> (Tanım!{eff.sourceRef.library.cell}, 40 satır). Buradaki değişiklikler yerel katmana yazılır ve "Sürüm kaydet" ile hash alır; Excel'e geri yazılmaz. Durum kuralı Kural Profilleri › <code>st02</code>.
+        <b>ST-02 bloğu</b> ({eff.sourceRef.library.sheet}!{eff.sourceRef.library.cell}). Buradaki değişiklikler önce taslaktır; <b>Yayın</b> sekmesinden yayınlanınca herkes için geçerli olur. Excel'e geri yazılmaz. Durum kuralı Kural Profilleri › <code>st02</code>.
       </div>
       <Field label="1. Tanım"><TextArea value={st.tanim} onChange={(v) => set({ tanim: v })} /></Field>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -283,9 +289,9 @@ function St02Editor({ eff, setOv }: { eff: FactorDef; setOv: (p: Partial<FactorD
         <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => setOv({ st02: { ...st, siniflar: [...st.siniflar, { kod: '', ad: 'Yeni sınıf', aciklama: '', grup: '', row: 0 }] }, options: [...eff.options, { label: 'Yeni sınıf' }] })}>+ Sınıf</button>
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
-        <Liste title="6. Somut tespitler" keyName="somutTespitler" cols={['Kod', 'Tespit']} blank={{ kod: '', metin: '' }} />
-        <Liste title="7. İnceleme durumu" keyName="incelemeDurumlari" cols={['Kod', 'Durum']} blank={{ kod: '', metin: '' }} />
-        <Liste title="8. Tedbir alma durumu" keyName="tedbirler" cols={['Kod', 'Tedbir']} blank={{ kod: '', metin: '' }} />
+        {liste({ title: '6. Somut tespitler', keyName: 'somutTespitler', cols: ['Kod', 'Tespit'], blank: { kod: '', metin: '' } })}
+        {liste({ title: '7. İnceleme durumu', keyName: 'incelemeDurumlari', cols: ['Kod', 'Durum'], blank: { kod: '', metin: '' } })}
+        {liste({ title: '8. Tedbir alma durumu', keyName: 'tedbirler', cols: ['Kod', 'Tedbir'], blank: { kod: '', metin: '' } })}
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         <Field label="Sonuç"><TextArea value={st.sonuc} onChange={(v) => set({ sonuc: v })} className="!min-h-[48px]" /></Field>
@@ -309,18 +315,35 @@ function EtkenEditoru({ settings, update }: P) {
   const [q, setQ] = useState('')
   const [group, setGroup] = useState<string>('yol-elemanlari')
   const [sel, setSel] = useState<string | null>(null)
-  const factors = useMemo(() => ALL_FACTORS.filter((f) => f.group === group && (!q || f.title.toLocaleLowerCase('tr-TR').includes(q.toLocaleLowerCase('tr-TR')))), [group, q])
-  const def = sel ? ALL_FACTORS.find((f) => f.id === sel) : null
+  const [yeni, setYeni] = useState(false)
+  const groups = effectiveGroups(settings)
+  const removed = useMemo(() => new Set(settings.removedFactors), [settings.removedFactors])
+  const pool = useMemo(() => [...ALL_FACTORS, ...settings.customFactors], [settings.customFactors])
+  const isCustom = (id: string) => settings.customFactors.some((f) => f.id === id)
+  const factors = useMemo(() => pool.filter((f) => (settings.contentOverrides[f.id]?.group ?? f.group) === group && (!q || (settings.contentOverrides[f.id]?.title ?? f.title).toLocaleLowerCase('tr-TR').includes(q.toLocaleLowerCase('tr-TR')))), [pool, group, q, settings.contentOverrides])
+  const def = sel ? pool.find((f) => f.id === sel) : null
   const ov = (sel && settings.contentOverrides[sel]) || {}
   const eff = def ? ({ ...def, ...ov } as FactorDef) : null
   const profiles = effectiveProfileList(settings)
   const setOv = (patch: Partial<FactorDef>) => sel && update((s) => ({ contentOverrides: { ...s.contentOverrides, [sel]: { ...s.contentOverrides[sel], ...patch } } }))
+  const noteKey = sel ? (isCustom(sel) ? `customFactors.${sel}` : `contentOverrides.${sel}`) : ''
+  const removeFactor = (id: string) => {
+    if (isCustom(id)) {
+      if (!confirm('Bu yeni etken silinsin mi? Yayınlandıktan sonra kartı hiçbir dosyada görünmez (dosyalardaki girişler silinmez).')) return
+      update((s) => { const o = { ...s.contentOverrides }; delete o[id]; return { customFactors: s.customFactors.filter((f) => f.id !== id), contentOverrides: o } })
+      setSel(null)
+    } else if (confirm('Bu etken bilgi bankasından kaldırılsın mı? Kart menüde, analizde ve raporda görünmez; istediğiniz zaman "Geri getir" ile döner. Mevcut dosyalardaki girişler korunur.')) {
+      update((s) => ({ removedFactors: [...new Set([...s.removedFactors, id])] }))
+    }
+  }
   const setText = (key: string, text: string) => eff && setOv({ fields: { ...eff.fields, [key]: { ...(eff.fields as Record<string, { kind: string }>)[key], kind: 'text', text } } as FactorDef['fields'] })
   const toggleAll = (on: boolean) => update((s) => ({ contentOverrides: { ...s.contentOverrides, ...Object.fromEntries(ALL_FACTORS.filter((f) => f.draft).map((f) => [f.id, { ...s.contentOverrides[f.id], showInReport: on }])) }, showDrafts: on }))
   const vs = eff ? (eff.valueSource as { kind: string; path?: string; cell?: string; listId?: string }) : null
   const hideWhen = eff?.ekDosya.hideWhen ?? []
   const toggleHide = (d: string) => eff && setOv({ ekDosya: { ...eff.ekDosya, hideWhen: hideWhen.includes(d) ? hideWhen.filter((x) => x !== d) : [...hideWhen, d] } })
   const kazadaOn = eff?.kazadaDurumu.branches?.[0]?.on === 'value' || eff?.kazadaDurumu.branches?.[0]?.on === 'input' ? 'value' : 'incelemeDurumu'
+  const optText = (k: 'aciklama' | 'nedensellik', label: string) => { const f = eff?.fields[k] as { kind: string; table?: { key: string; text: string }[] } | undefined; return f?.kind === 'option' ? (f.table?.find((r) => r.key.trim().toLocaleUpperCase('tr-TR') === label.trim().toLocaleUpperCase('tr-TR'))?.text ?? '') : '' }
+  const setOpt = (i: number, patch: Partial<FactorDef['options'][number]>) => { if (!eff) return; const op = [...eff.options]; op[i] = { ...op[i], ...patch }; setOv(withOptionTables(eff, eff.options, op)) }
   const hooks = eff ? MODULE_DEFS.filter((m) => m.manifest.hooks?.some((h) => h.targetFactorId === eff.id)) : []
   const profile = eff ? profiles.find((p) => p.id === (settings.engine.statusProfileOverride ?? eff.statusProfile)) ?? profiles.find((p) => p.id === eff.statusProfile) : undefined
   const sayilanlar = profile ? Object.entries(profile.mapping).filter(([, v]) => countsForSummary(v)).map(([k, v]) => `${k || '(boş)'} → ${v}`) : []
@@ -328,16 +351,23 @@ function EtkenEditoru({ settings, update }: P) {
     <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
       <aside className="kart p-3">
         <TextInput value={q} onChange={setQ} placeholder="Etken ara…" className="mb-2" />
-        <Select options={GROUP_ORDER.map((g) => ({ value: g, label: GROUP_TITLES[g] ?? g }))} value={group} onChange={setGroup} placeholder="Grup" className="mb-2" />
+        <Select options={groups.map((g) => ({ value: g.group, label: `${g.title}${g.custom ? ' (yeni bölüm)' : ''}` }))} value={group} onChange={setGroup} placeholder="Grup" className="mb-2" />
+        <button className="btn-primary mb-2 w-full !py-1 text-xs" onClick={() => setYeni((v) => !v)}>{yeni ? 'Vazgeç' : '+ Bu bölüme yeni etken'}</button>
+        {yeni && <YeniEtken settings={settings} update={update} group={group} kaynak={eff} onDone={(id) => { setYeni(false); if (id) setSel(id) }} />}
         <div className="mb-2 flex gap-2 text-xs"><button className="btn-outline !py-0.5" onClick={() => toggleAll(true)}>Tüm taslakları aç</button><button className="btn-ghost !py-0.5" onClick={() => toggleAll(false)}>Kapat</button></div>
         <ul className="scroll-thin max-h-[60vh] space-y-0.5 overflow-y-auto text-sm">
-          {factors.map((f) => <li key={f.id}><button onClick={() => setSel(f.id)} className={`w-full rounded px-2 py-1 text-left ${sel === f.id ? 'bg-camgobegi-100' : 'hover:bg-krem'}`}><span className="font-mono text-[10px] text-camgobegi">{f.displayCode}</span> {f.title.replace(/^\s*[\d.]+\s*/, '').slice(0, 40)} {f.draft && <Badge tone="altin">taslak</Badge>} {settings.contentOverrides[f.id] && <Badge tone="cam">düzenli</Badge>}</button></li>)}
+          {factors.map((f) => <li key={f.id}><button onClick={() => setSel(f.id)} className={`w-full rounded px-2 py-1 text-left ${sel === f.id ? 'bg-camgobegi-100' : 'hover:bg-krem'}`}><span className="font-mono text-[10px] text-camgobegi">{settings.contentOverrides[f.id]?.displayCode ?? f.displayCode}</span> {(settings.contentOverrides[f.id]?.title ?? f.title).replace(/^\s*[\d.]+\s*/, '').slice(0, 40)} {f.draft && <Badge tone="altin">taslak</Badge>} {isCustom(f.id) && <Badge tone="yesil">yeni</Badge>} {removed.has(f.id) && <Badge tone="kirmizi">kaldırıldı</Badge>} {settings.contentOverrides[f.id] && <Badge tone="cam">düzenli</Badge>}</button></li>)}
+          {!factors.length && <li className="px-2 py-1 text-xs text-gri">Bu bölümde etken yok.</li>}
         </ul>
       </aside>
       <section className="kart p-4">
         {!eff || !vs ? <p className="text-sm text-gri">Soldan bir etken seçin. Her metin alanı düzenlenebilir; değişiklikler yerel katmana yazılır, "Sürüm kaydet" ile hash alır.</p> : (
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-lg font-semibold text-lacivert">{eff.title}</h3><div className="flex items-center gap-3"><Toggle checked={eff.showInReport} onChange={(v) => setOv({ showInReport: v })} label="Raporda göster" /><Toggle checked={eff.draft} onChange={(v) => setOv({ draft: v })} label="Taslak" /><Badge tone="gri">{eff.sourceRef.library.sheet}!{eff.sourceRef.library.cell}</Badge>{settings.contentOverrides[eff.id] && <button className="btn-ghost !py-0.5 text-xs" onClick={() => update((s) => { const o = { ...s.contentOverrides }; delete o[eff.id]; return { contentOverrides: o } })}>Varsayılana dön</button>}</div></div>
+            <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-lg font-semibold text-lacivert">{eff.title}</h3><div className="flex items-center gap-3"><Toggle checked={eff.showInReport} onChange={(v) => setOv({ showInReport: v })} label="Raporda göster" /><Toggle checked={eff.draft} onChange={(v) => setOv({ draft: v })} label="Taslak" />{eff.sourceRef.library.sheet ? <Badge tone="gri">{eff.sourceRef.library.sheet}!{eff.sourceRef.library.cell}</Badge> : <Badge tone="yesil">yönetici etkeni</Badge>}{settings.contentOverrides[eff.id] && <button className="btn-ghost !py-0.5 text-xs" onClick={() => update((s) => { const o = { ...s.contentOverrides }; delete o[eff.id]; return { contentOverrides: o } })}>{isCustom(eff.id) ? 'Düzenlemeleri geri al' : 'Varsayılana dön'}</button>}
+              {removed.has(eff.id) ? <button className="btn-outline !py-0.5 text-xs" onClick={() => update((s) => ({ removedFactors: s.removedFactors.filter((x) => x !== eff.id) }))}>Geri getir</button>
+                : <button className="btn-ghost !py-0.5 text-xs text-red-700" onClick={() => removeFactor(eff.id)}>{isCustom(eff.id) ? 'Etkeni sil' : 'Bilgi bankasından kaldır'}</button>}</div></div>
+            {removed.has(eff.id) && <div className="rounded-lg border border-red-200 bg-red-50 p-2 text-xs text-red-800">Bu etken kaldırıldı: menüde, analizde ve raporda görünmez. Yayınlanınca tüm kullanıcılar için geçerli olur.</div>}
+            <Field label="Bu etkendeki değişikliğin açıklaması" hint="Yayın sekmesinde ve sürüm geçmişinde bu etkenin satırına not olarak düşer."><TextInput value={settings.changeNotes[noteKey] ?? ''} onChange={(v) => setChangeNote(noteKey, v)} placeholder="ör. Açıklama metni yeni yönetmeliğe göre güncellendi" /></Field>
 
             {/* Etki alanı */}
             <div className="rounded-lg border border-camgobegi/40 bg-camgobegi-100/60 p-3 text-xs">
@@ -346,7 +376,7 @@ function EtkenEditoru({ settings, update }: P) {
                 <div><dt className="text-gri">Değer kaynağı</dt><dd className="font-medium">{vs.kind === 'input' ? `Veri Girişi › ${INPUT_LABELS[vs.path ?? ''] ?? vs.path}${settings.showExcelRefs && vs.cell ? ` (${vs.cell})` : ''}` : vs.kind === 'cardSelect' ? `Kart seçimi${vs.listId ? ` · liste: ${vs.listId}` : ` · ${eff.options.length} seçenek`}` : vs.kind === 'card' ? 'Alt başlık' : vs.kind}</dd></div>
                 <div><dt className="text-gri">Varlık türü</dt><dd className="font-medium">{eff.perEntity ? `Her ${eff.perEntity} için ayrı kart` : 'Tek kart (dosya düzeyi)'}</dd></div>
                 <div><dt className="text-gri">Öneri üreten modüller</dt><dd className="font-medium">{hooks.length ? hooks.map((m) => `${m.manifest.name}${settings.enabledModules.includes(m.manifest.id) ? '' : ' (kapalı)'}`).join(', ') : '—'}</dd></div>
-                <div><dt className="text-gri">Rapor bölümü</dt><dd className="font-medium">{GROUP_TITLES[eff.group] ?? eff.group} · {eff.showInReport ? 'raporda' : 'raporda gizli'}{eff.draft ? ' · taslak' : ''}</dd></div>
+                <div><dt className="text-gri">Rapor bölümü</dt><dd className="font-medium">{groupTitle(settings, eff.group)} · {eff.showInReport ? 'raporda' : 'raporda gizli'}{eff.draft ? ' · taslak' : ''}</dd></div>
                 <div className="sm:col-span-2"><dt className="text-gri">Sonuç özeti</dt><dd className="font-medium">{settings.summaryScope === 'excel' && eff.group !== 'yol-cevre' ? 'Excel kapsamı (yalnız 2. Yol ve Çevre) dışında — sayılmaz.' : `Sayılır; profil ${profile?.id ?? '?'}: ${sayilanlar.join(', ') || 'hiçbir durum ETKEN/İNCELENMELİ vermez'}`}</dd></div>
               </dl>
             </div>
@@ -356,7 +386,7 @@ function EtkenEditoru({ settings, update }: P) {
               <Field label="Alt başlık"><TextInput value={eff.subTitle} onChange={(v) => setOv({ subTitle: v })} /></Field>
               <Field label="Görünen numara"><TextInput value={eff.displayCode} onChange={(v) => setOv({ displayCode: v })} /></Field>
               <Field label="Durum profili"><Select options={profiles.map((p) => p.id)} value={eff.statusProfile} onChange={(v) => v && setOv({ statusProfile: v })} /></Field>
-              <Field label="Grup"><Select options={GROUP_ORDER.map((g) => ({ value: g, label: GROUP_TITLES[g] ?? g }))} value={eff.group} onChange={(v) => v && setOv({ group: v })} /></Field>
+              <Field label="Grup / bölüm"><Select options={groups.map((g) => ({ value: g.group, label: g.title }))} value={eff.group} onChange={(v) => v && setOv({ group: v })} /></Field>
               <Field label="Sıra (grup içi)" hint={`Paket sırası: ${PACKAGE_ORDER.get(eff.id) ?? '—'}. Boş bırakılırsa paket sırası; ondalık (ör. 2.5) araya sokar.`}><TextInput type="number" step="0.5" value={eff.order ?? ''} onChange={(v) => { if (v === '') { const o = { ...ov } as Partial<FactorDef>; delete o.order; update((s) => ({ contentOverrides: { ...s.contentOverrides, [eff.id]: o } })) } else setOv({ order: Number(v) }) }} /></Field>
               <Field label="Varlık türü"><Select options={[{ value: 'arac', label: 'Araç' }, { value: 'surucu', label: 'Sürücü' }, { value: 'yolcu', label: 'Yolcu' }, { value: 'yaya', label: 'Yaya' }]} value={eff.perEntity ?? ''} onChange={(v) => setOv({ perEntity: (v || null) as FactorDef['perEntity'] })} placeholder="yok (tek kart)" /></Field>
               <Field label={`Değer kaynağı: ${vs.kind === 'input' ? 'Veri Girişi alanı' : 'kart seçimi'}`} hint={vs.kind === 'cardSelect' ? 'Liste seçilirse kart seçenekleri bu listeden gelir; boşsa etkenin kendi seçenekleri.' : `Alan: ${vs.path ?? '—'}`}>
@@ -395,17 +425,99 @@ function EtkenEditoru({ settings, update }: P) {
             <div>
               <div className="etiket mb-1">Seçenekler ({eff.options.length})</div>
               <div className="scroll-thin max-h-72 overflow-y-auto rounded border border-krem-200">
-                <table className="w-full text-xs"><thead className="bg-krem"><tr><th className="px-2 py-1 text-left">Seçenek</th><th className="px-2 py-1 text-left">Açıklama</th><th className="px-2 py-1 text-left">Nedensellik</th></tr></thead><tbody>
-                  {eff.options.map((o, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="px-2 py-1"><TextInput value={o.label} onChange={(v) => { const op = [...eff.options]; op[i] = { ...o, label: v }; setOv({ options: op }) }} className="!py-0.5 !text-xs" /></td><td className="px-2 py-1"><TextArea value={o.aciklama ?? ''} onChange={(v) => { const op = [...eff.options]; op[i] = { ...o, aciklama: v }; setOv({ options: op }) }} className="!min-h-[40px] !py-0.5 !text-xs" /></td><td className="px-2 py-1"><TextArea value={o.nedensellik ?? ''} onChange={(v) => { const op = [...eff.options]; op[i] = { ...o, nedensellik: v }; setOv({ options: op }) }} className="!min-h-[40px] !py-0.5 !text-xs" /></td></tr>)}
+                <table className="w-full text-xs"><thead className="bg-krem"><tr><th className="px-2 py-1 text-left">Seçenek</th><th className="px-2 py-1 text-left">Açıklama</th><th className="px-2 py-1 text-left">Nedensellik</th><th className="w-8" /></tr></thead><tbody>
+                  {eff.options.map((o, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="px-2 py-1"><TextInput value={o.label} onChange={(v) => setOpt(i, { label: v })} className="!py-0.5 !text-xs" /></td><td className="px-2 py-1"><TextArea value={o.aciklama ?? optText('aciklama', o.label)} onChange={(v) => setOpt(i, { aciklama: v })} className="!min-h-[40px] !py-0.5 !text-xs" /></td><td className="px-2 py-1"><TextArea value={o.nedensellik ?? optText('nedensellik', o.label)} onChange={(v) => setOpt(i, { nedensellik: v })} className="!min-h-[40px] !py-0.5 !text-xs" /></td><td className="p-1"><button className="text-gri hover:text-red-600" title="Seçeneği sil" onClick={() => setOv(withoutOption(eff, i))}>✕</button></td></tr>)}
                 </tbody></table>
               </div>
-              <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => setOv({ options: [...eff.options, { label: 'Yeni seçenek' }] })}>+ Seçenek</button>
-              <p className="mt-1 text-[10px] text-gri">Not: Seçenek metinleri kart motorunda VLOOKUP tablosundan (fields.*.table) okunur; burada düzenlenen seçenekler yeni paket sürümünde tabloya işlenir.</p>
+              <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => setOv(withOptionTables(eff, eff.options, [...eff.options, { label: `Yeni seçenek ${eff.options.length + 1}` }]))}>+ Seçenek</button>
+              <p className="mt-1 text-[10px] text-gri">Seçenek adı ve metinleri kartın seçim kutusuna ve seçeneğe özel Açıklama / Nedensellik tablosuna (VLOOKUP) birlikte işlenir; yayınlanınca tüm dosyalarda geçerli olur.</p>
             </div>
             </>)}
           </div>
         )}
       </section>
+    </div>
+  )
+}
+
+/* ───────────── Yeni etken: boş kart ya da mevcut etkenden kopya ───────────── */
+
+function YeniEtken({ settings, update, group, kaynak, onDone }: P & { group: string; kaynak: FactorDef | null; onDone: (id: string | null) => void }) {
+  const [title, setTitle] = useState('')
+  const [mode, setMode] = useState<'bos' | 'kopya'>('bos')
+  const [err, setErr] = useState<string | null>(null)
+  const g = effectiveGroups(settings).find((x) => x.group === group)
+  const sablon = effectiveFactors(settings).find((f) => f.group === group) ?? null
+  const create = () => {
+    const t = title.trim()
+    if (!t) { setErr('Başlık zorunludur.'); return }
+    if (mode === 'kopya' && !kaynak) { setErr('Kopyalamak için önce listeden bir etken seçin.'); return }
+    const perEntity = g?.perEntity ?? null
+    const def = mode === 'kopya' && kaynak ? copyFactor(kaynak, { group, title: t, perEntity }) : blankFactor({ group, title: t, perEntity, template: sablon ?? undefined, st02: g?.template === 'st02' })
+    update((s) => ({ customFactors: [...s.customFactors, def] }))
+    onDone(def.id)
+  }
+  return (
+    <div className="mb-3 space-y-2 rounded-lg border border-camgobegi/40 bg-camgobegi-100/50 p-2 text-xs">
+      <Field label="Başlık (ör. 3.38 YOL AYDINLATMASI)"><TextInput value={title} onChange={setTitle} autoFocus /></Field>
+      <Segmented options={['bos', 'kopya'] as const} value={mode} onChange={(v) => v && setMode(v)} labels={{ bos: g?.template === 'st02' ? 'Boş ST-02 kartı' : 'Boş kart', kopya: 'Seçili etkenden kopyala' }} size="xs" />
+      <p className="text-[10px] text-gri">{mode === 'kopya' ? (kaynak ? `Kaynak: ${kaynak.title} — tüm metinleri, seçenekleri ve kuralıyla kopyalanır.` : 'Önce listeden kopyalanacak etkeni seçin.') : g?.template === 'st02' ? 'Nedensellik dereceleri ve inceleme durumları bölümün ilk kartından alınır; tanım, sınıflar ve tespitler boş başlar.' : 'Kart üstünde seçim kutusu olan, seçeneğe özel Açıklama/Nedensellik metinli boş kart.'}</p>
+      <div className="flex items-center gap-2"><button className="btn-primary !py-0.5 text-xs" onClick={create}>Ekle</button><button className="btn-ghost !py-0.5 text-xs" onClick={() => onDone(null)}>Vazgeç</button>{err && <span className="text-red-700">{err}</span>}</div>
+    </div>
+  )
+}
+
+/* ───────────── Bölümler: paket bölümleri + yöneticinin eklediği bölümler ───────────── */
+
+function Bolumler({ settings, update }: P) {
+  const groups = effectiveGroups(settings)
+  const eff = useMemo(() => effectiveFactors({ ...settings, showLegacy: true }), [settings])
+  const count = (g: string) => eff.filter((f) => f.group === g).length
+  const [form, setForm] = useState<{ title: string; perEntity: string }>({ title: '', perEntity: '' })
+  const [err, setErr] = useState<string | null>(null)
+  const add = () => {
+    const title = form.title.trim()
+    if (!title) { setErr('Bölüm adı zorunludur.'); return }
+    if (groups.some((g) => g.title.toLocaleLowerCase('tr-TR') === title.toLocaleLowerCase('tr-TR'))) { setErr('Bu adla bir bölüm zaten var.'); return }
+    setErr(null)
+    update((s) => ({ customGroups: [...s.customGroups, { id: newGroupId(title), title, perEntity: (form.perEntity || null) as CustomGroup['perEntity'] }] }))
+    setForm({ title: '', perEntity: '' })
+  }
+  const setGroup = (id: string, patch: Partial<CustomGroup>) => update((s) => ({ customGroups: s.customGroups.map((g) => (g.id === id ? { ...g, ...patch } : g)) }))
+  const del = (id: string) => {
+    if (count(id)) { setErr('Bölümde etken var. Önce etkenleri silin ya da Etken editöründen başka bölüme taşıyın.'); return }
+    if (confirm('Bölüm silinsin mi?')) update((s) => ({ customGroups: s.customGroups.filter((g) => g.id !== id) }))
+  }
+  const ENT = [{ value: '', label: 'Tek kart (dosya düzeyi)' }, { value: 'arac', label: 'Her araç için' }, { value: 'surucu', label: 'Her sürücü için' }, { value: 'yolcu', label: 'Her yolcu için' }, { value: 'yaya', label: 'Her yaya için' }]
+  return (
+    <div className="space-y-4">
+      <div className="kart p-4">
+        <h3 className="mb-2 font-semibold text-lacivert">Yeni bölüm ekle</h3>
+        <div className="grid gap-2 sm:grid-cols-[1fr_220px_auto]">
+          <Field label="Bölüm adı"><TextInput value={form.title} onChange={(v) => setForm({ ...form, title: v })} placeholder="ör. 12. Altyapı ve Bakım" /></Field>
+          <Field label="Kart tekrarı"><Select options={ENT} value={form.perEntity} onChange={(v) => setForm({ ...form, perEntity: v })} placeholder="Tek kart (dosya düzeyi)" /></Field>
+          <div className="flex items-end"><button className="btn-primary" onClick={add}>Ekle</button></div>
+        </div>
+        {err && <p className="mt-2 text-xs text-red-700">{err}</p>}
+        <p className="mt-2 text-[11px] text-gri">Yeni bölüm menüde "Rapor" başlığı altında, raporda paket bölümlerinden sonra yer alır. Etkenleri <b>Etken editörü</b>nde bu bölümü seçip "+ Bu bölüme yeni etken" ile ekleyin.</p>
+      </div>
+      <div className="kart overflow-hidden">
+        <table className="w-full text-xs"><thead className="bg-krem text-left uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">Bölüm</th><th className="px-3 py-2">Tür</th><th className="px-3 py-2">Kart tekrarı</th><th className="px-3 py-2 text-right">Etken</th><th className="px-3 py-2"></th></tr></thead><tbody>
+          {groups.map((g) => {
+            const cg = settings.customGroups.find((x) => x.id === g.group)
+            return (
+              <tr key={g.group} className="border-t border-krem-200 align-top">
+                <td className="px-3 py-1.5">{cg ? <TextInput value={cg.title} onChange={(v) => setGroup(cg.id, { title: v })} className="!py-0.5 !text-xs" /> : <span className="font-medium text-lacivert">{g.title}</span>}<div className="font-mono text-[10px] text-gri">{g.group}</div></td>
+                <td className="px-3 py-1.5">{cg ? <Badge tone="yesil">yönetici</Badge> : <Badge tone="gri">paket{g.legacy ? ' · v1' : ''}</Badge>}</td>
+                <td className="px-3 py-1.5">{cg ? <Select options={ENT} value={cg.perEntity ?? ''} onChange={(v) => setGroup(cg.id, { perEntity: (v || null) as CustomGroup['perEntity'] })} placeholder="Tek kart (dosya düzeyi)" className="!py-0.5 !text-xs" /> : (ENT.find((e) => e.value === (g.perEntity ?? ''))?.label)}</td>
+                <td className="px-3 py-1.5 text-right font-mono">{count(g.group)}</td>
+                <td className="px-3 py-1.5 text-right">{cg && <button className="btn-ghost !py-0.5 text-xs text-red-700" onClick={() => del(cg.id)}>Sil</button>}</td>
+              </tr>
+            )
+          })}
+        </tbody></table>
+      </div>
+      <p className="text-[11px] text-gri">Paket bölümleri Excel'den gelir ve silinemez; içlerindeki etkenler tek tek "Bilgi bankasından kaldır" ile gizlenebilir.</p>
     </div>
   )
 }
@@ -667,12 +779,53 @@ function Meta({ settings, update }: P) {
   )
 }
 
+/**
+ * Numaralandırma: kartların başlığı önündeki görünen numaralar ("3.3.", "4.12."). Etkenin kimliği (ID) değişmez;
+ * dosyalar ID'ye bağlıdır, numara yalnız görünümdür (kart başlığı, menü şeridi, rapor ve DOCX başlıkları).
+ */
 function Numaralandirma({ settings, update }: P) {
+  const groups = effectiveGroups(settings)
+  const [group, setGroup] = useState<string>('')
+  const eff = useMemo(() => effectiveFactors(settings).filter((f) => !f.draft || settings.showDrafts), [settings])
+  const pkg = useMemo(() => new Map([...ALL_FACTORS, ...settings.customFactors].map((f) => [f.id, f.displayCode])), [settings.customFactors])
+  const dup = useMemo(() => { const m = new Map<string, number>(); for (const f of eff) { const k = `${f.group}|${(f.displayCode ?? '').trim()}`; if (f.displayCode?.trim()) m.set(k, (m.get(k) ?? 0) + 1) } return m }, [eff])
+  const rows = eff.filter((f) => !group || f.group === group)
+  const dupCount = [...dup.values()].filter((n) => n > 1).length
+  const setCode = (id: string, v: string) => update((s) => {
+    const o = { ...s.contentOverrides }
+    const cur = { ...o[id] } as Partial<FactorDef>
+    if (v === (pkg.get(id) ?? '')) delete cur.displayCode; else cur.displayCode = v
+    if (Object.keys(cur).length) o[id] = cur; else delete o[id]
+    return { contentOverrides: o }
+  })
   return (
-    <div className="kart p-4">
-      <Segmented options={['v1', 'v2', 'ozel'] as const} value={settings.numberingScheme} onChange={(v) => v && update({ numberingScheme: v })} labels={{ v1: 'v1 — Tanım (araç 4.x, sürücü 5.x)', v2: 'v2 — BİLGİ HESAP (sürücü 4.x, araç 5.x)', ozel: 'Özel (Bilgi Bankası › görünen numara)' }} />
-      <p className="mt-3 text-sm text-gri">Her etkenin değişmez ID'si vardır (ör. <code>yol-cevre.hava-durumu</code>). Görünen numara şemadan üretilir. Excel'deki tutarsızlıklar: iki "2.22", iki "2.22.5", 9Y'de "4.3", sürücü kartlarında numarasız 18 başlık (tutarsızlık #9).</p>
-      <table className="mt-3 w-full text-xs"><thead className="text-left text-gri"><tr><th>ID</th><th>v1 (Tanım)</th><th>Başlık</th></tr></thead><tbody>{ALL_FACTORS.filter((f) => !f.draft).slice(0, 120).map((f) => <tr key={f.id} className="border-t border-krem-200"><td className="py-0.5 font-mono">{f.id}</td><td className="py-0.5 font-mono">{settings.contentOverrides[f.id]?.displayCode ?? f.displayCode ?? '—'}</td><td className="py-0.5">{f.title}</td></tr>)}</tbody></table>
+    <div className="space-y-3">
+      <div className="kart space-y-2 p-4 text-sm">
+        <p>Her etkenin değişmez bir <b>kimliği</b> (ör. <code>yol-elemanlari.yolun-tipi</code>) ve ekranda görünen bir <b>numarası</b> (ör. <code>3.3.</code>) vardır. Dosyalar kimliğe bağlıdır; numarayı değiştirmek mevcut dosyaları bozmaz, yalnız kart başlığındaki, menü şeridindeki, rapor ve DOCX başlıklarındaki numarayı değiştirir.</p>
+        <p className="text-xs text-gri">Excel'deki numara sorunları (aynı bölümde iki "2.22", 9Y'de "4.3", sürücü kartlarında numarasız başlıklar — tutarsızlık #9) burada düzeltilebilir. Aynı bölümde tekrar eden numaralar kırmızıyla işaretlenir. Kartların sırası numaradan değil, Etken editöründeki "Sıra" alanından gelir.</p>
+      </div>
+      <div className="kart overflow-hidden">
+        <div className="flex flex-wrap items-center gap-2 bg-krem px-3 py-2">
+          <Select options={groups.map((g) => ({ value: g.group, label: g.title }))} value={group} onChange={setGroup} placeholder="— tüm bölümler —" className="!w-72 !py-1 !text-xs" />
+          {dupCount > 0 ? <Badge tone="kirmizi">{dupCount} tekrar eden numara</Badge> : <Badge tone="yesil">tekrar eden numara yok</Badge>}
+          <span className="text-xs text-gri">{rows.length} etken</span>
+        </div>
+        <div className="scroll-thin max-h-[65vh] overflow-y-auto">
+          <table className="w-full text-xs"><thead className="sticky top-0 bg-white text-left text-gri"><tr><th className="px-3 py-1">Bölüm</th><th className="w-28 px-3 py-1">Paket no</th><th className="w-36 px-3 py-1">Görünen no</th><th className="px-3 py-1">Başlık</th><th className="px-3 py-1">Kimlik (ID)</th></tr></thead><tbody>
+            {rows.map((f) => {
+              const isDup = (dup.get(`${f.group}|${(f.displayCode ?? '').trim()}`) ?? 0) > 1
+              const changed = settings.contentOverrides[f.id]?.displayCode !== undefined
+              return <tr key={f.id} className="border-t border-krem-200">
+                <td className="px-3 py-0.5 text-gri">{groupTitle(settings, f.group)}</td>
+                <td className="px-3 py-0.5 font-mono text-gri">{pkg.get(f.id) || '—'}</td>
+                <td className={`px-3 py-0.5 ${isDup ? 'bg-red-50' : changed ? 'bg-altin-100' : ''}`}><input className="input !px-1.5 !py-0.5 font-mono !text-xs" value={f.displayCode ?? ''} onChange={(e) => setCode(f.id, e.target.value)} /></td>
+                <td className="px-3 py-0.5">{f.title}</td>
+                <td className="px-3 py-0.5 font-mono text-[10px] text-gri">{f.id}</td>
+              </tr>
+            })}
+          </tbody></table>
+        </div>
+      </div>
     </div>
   )
 }
@@ -717,9 +870,9 @@ function Surum({ settings, reset }: { settings: Settings; reset: () => void }) {
   }, [a, b, settings.history])
   return (
     <div className="space-y-3">
-      <div className="kart p-4"><table className="w-full text-sm"><thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th>Sürüm</th><th>Hash</th><th>Tarih</th><th>Not</th></tr></thead><tbody>{[...settings.history].reverse().map((h) => <tr key={h.version + h.hash} className="border-t border-krem-200"><td className="py-1 font-mono">v{h.version}</td><td className="py-1 font-mono text-xs">#{h.hash}</td><td className="py-1 text-xs">{new Date(h.at).toLocaleString('tr-TR')}</td><td className="py-1">{h.note}</td></tr>)}</tbody></table></div>
+      <div className="kart p-4"><table className="w-full text-sm"><thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th>Sürüm</th><th>Hash</th><th>Tarih</th><th>Yayınlayan</th><th>Not ve değişiklikler</th></tr></thead><tbody>{[...settings.history].reverse().map((h) => <tr key={h.version + h.hash} className="border-t border-krem-200 align-top"><td className="py-1 font-mono">v{h.version}</td><td className="py-1 font-mono text-xs">#{h.hash}</td><td className="py-1 text-xs">{new Date(h.at).toLocaleString('tr-TR')}</td><td className="py-1 text-xs">{h.by ?? '—'}</td><td className="py-1"><div>{h.note}</div>{h.changes?.length ? <details className="mt-0.5 text-xs"><summary className="cursor-pointer text-gri">{h.changes.length} değişiklik</summary><ul className="mt-1 space-y-0.5">{h.changes.map((c) => <li key={c.key}><Badge tone={c.kind === 'eklendi' ? 'yesil' : c.kind === 'kaldırıldı' ? 'kirmizi' : 'altin'}>{c.kind}</Badge> {c.label}{c.not ? <span className="text-gri"> — {c.not}</span> : null}</li>)}</ul></details> : null}</td></tr>)}</tbody></table></div>
       <div className="kart flex flex-wrap items-center gap-3 p-4 text-sm"><span className="etiket">Fark</span><Select options={settings.history.map((h) => h.version)} value={a} onChange={setA} placeholder="eski" className="!w-32" /><span>→</span><Select options={settings.history.map((h) => h.version)} value={b} onChange={setB} placeholder="yeni" className="!w-32" />{diff && <span className="text-xs text-gri">{diff}</span>}</div>
-      <div className="kart p-4 text-sm"><p className="text-gri">Her dosya oluşturulduğu andaki ayar hash'ini dondurur; eski dosya kendi sürümüyle gösterilir ve "yeni sürüme yükselt" seçeneği sunar (Giriş sayfası sürüm kutusu).</p><button className="btn-ghost mt-2 text-red-700" onClick={() => { if (confirm('Tüm yerel ayar geçersiz kılmaları silinsin mi?')) reset() }}>Yerel ayarları paket varsayılanına döndür</button></div>
+      <div className="kart p-4 text-sm"><p className="text-gri">Her dosya oluşturulduğu andaki ayar hash'ini dondurur; eski dosya kendi sürümüyle gösterilir ve "yeni sürüme yükselt" seçeneği sunar (Giriş sayfası sürüm kutusu).</p><button className="btn-ghost mt-2 text-red-700" onClick={() => { if (confirm('Tüm ayar geçersiz kılmaları (etken düzenlemeleri, listeler, yeni etkenler…) taslakta silinsin mi? Yayınlayana kadar yalnız bu tarayıcıyı etkiler.')) reset() }}>Tüm ayarları paket varsayılanına döndür (taslak)</button></div>
     </div>
   )
 }

@@ -44,7 +44,8 @@ export function runConsistencyChecks(c: CaseData, all: Map<string, EvaluatedCard
     const vs = k.def.valueSource as { kind: string }
     if (vs.kind === 'input' && !k.result.valueText && k.result.incelemeDurumu && !eqTR(k.result.incelemeDurumu, 'Aranmadı')) out.push({ kind: 'eksik', level: 'uyari', message: `${k.def.title}: ${k.def.template === 'st02' ? 'Nedensellik derecesi' : 'İnceleme Durumu'} seçilmiş ama Grş 1 değeri boş.`, link: `/dosya/veri#${(vs as { path?: string }).path ?? ''}` })
   }
-  for (const e of c.factorEntries) if (!FACTOR_BY_ID.has(e.factorId)) out.push({ kind: 'kopuk', level: 'hata', message: `Dosya kütüphanede olmayan bir etkene bağlı: ${e.factorId} (#REF benzeri).` })
+  const customIds = new Set((settings.customFactors ?? []).map((f) => f.id))
+  for (const e of c.factorEntries) if (!FACTOR_BY_ID.has(e.factorId) && !customIds.has(e.factorId)) out.push({ kind: 'kopuk', level: 'hata', message: `Dosya kütüphanede olmayan bir etkene bağlı: ${e.factorId} (#REF benzeri).` })
   if (settings.enabledModules.includes('gunes-etkenligi')) {
     const saatKart = [...all.values()].find((k) => k.def.id === 'yol-elemanlari.saat-dakika') ?? [...all.values()].find((k) => k.def.id === 'yol-cevre.saat-dakika')
     const hava = String(c.yolCevre.havaDurumu ?? '')

@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
-import { useAllResults, useSummary, keyOf } from '@/engine/selectors'
-import { GROUP_TITLES, PARTY_LABELS, CONTENT_VERSION, GROUP_META, INPUT_FIELDS } from '@/content'
+import { useAllResults, useSummary, keyOf, groupTitle } from '@/engine/selectors'
+import { PARTY_LABELS, CONTENT_VERSION, GROUP_META, INPUT_FIELDS } from '@/content'
 import { cardRoute } from '@/engine/routes'
 import { ReportHeader, ReportFooter } from '@/components/ReportHeader'
 import { PageHeader, Toggle, Tabs, Badge } from '@/ui/primitives'
@@ -36,6 +36,7 @@ export function RaporOnizlemePage() {
   const setField = useCaseStore((s) => s.setField)
   const setFields = useCaseStore((s) => s.setFields)
   const settings = useSettingsStore((s) => s.settings)
+  const order = useMemo(() => [...ORDER, ...settings.customGroups.map((g) => g.id).filter((g) => !ORDER.includes(g))], [settings.customGroups])
   const all = useAllResults()
   const summary = useSummary()
   const [showProv, setShowProv] = useState(false)
@@ -43,7 +44,7 @@ export function RaporOnizlemePage() {
   const [panel, setPanel] = useState<'icerik' | 'eksikler'>('icerik')
   const generatedAt = useMemo(() => new Date().toISOString(), [])
   const labelSet = (PARTY_LABELS as { sets: { id: string; labels: string[] }[] }).sets.find((s) => s.id === (c.dosya.dosyaTuru ?? 'ceza'))!
-  const groups = ORDER.map((g) => ({ g, cards: [...all.values()].filter((k) => k.def.group === g && (settings.reportShowDrafts || !k.def.draft) && k.def.showInReport !== false || (k.def.group === g && settings.reportShowDrafts && k.def.draft)) })).filter((x) => x.cards.length)
+  const groups = order.map((g) => ({ g, cards: [...all.values()].filter((k) => k.def.group === g && (settings.reportShowDrafts || !k.def.draft) && k.def.showInReport !== false || (k.def.group === g && settings.reportShowDrafts && k.def.draft)) })).filter((x) => x.cards.length)
   const visible = (k: EvaluatedCard) => settings.reportAranmadi === 'gizle' ? !eqTR(k.result.incelemeDurumu, 'Aranmadı') : true
   const title = [c.dosya.mahkemeNo, c.dosya.mahkemeAdi, c.dosya.raporTuru].filter(Boolean).join(' ')
 
@@ -87,7 +88,7 @@ export function RaporOnizlemePage() {
     </tbody></table>) })
   // Kart grupları (grup sırası ORDER; modül bölümleri ilgili grubun ardına gelir)
   const raporKartlari: EvaluatedCard[] = []
-  for (const g of ORDER) {
+  for (const g of order) {
     const grp = groups.find((x) => x.g === g)
     if (grp && dahil(g)) {
       const cards = grp.cards
@@ -99,7 +100,7 @@ export function RaporOnizlemePage() {
         const list = cards.filter((k) => (k.entityIndex ?? 0) === (idx ?? 0) && visible(k) && kartDahil(k))
         raporKartlari.push(...list)
         for (let i = 0; i < list.length; i += 3) {
-          pages.push({ title: `${GROUP_TITLES[g]}${idx !== null ? ` — ${ek?.singular} ${idx + 1}` : ''}`, logo: LOGO[g], body: (
+          pages.push({ title: `${groupTitle(settings, g)}${idx !== null ? ` — ${ek?.singular} ${idx + 1}` : ''}`, logo: LOGO[g], body: (
             <div className="text-[11px]">
               {i === 0 && <h2 className="my-2 text-center text-sm font-bold">{title}{idx !== null ? ` — ${(ek?.singular ?? '').toLocaleUpperCase('tr-TR')} ${idx + 1}` : ''}</h2>}
               {list.slice(i, i + 3).map((k) => <KartBlok key={k.def.id} k={k} kisa={settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı')} showProv={showProv} vurgula={vurgula} />)}
@@ -149,7 +150,7 @@ export function RaporOnizlemePage() {
               </div>
               <ul className="space-y-1 text-sm">
                 {SABIT_BOLUMLER.map((b) => <li key={b.id}><BolumKutusu checked={dahil(b.id)} onChange={(v) => setField(`rapor.bolumler.${b.id}`, v)} label={b.label} /></li>)}
-                {ORDER.map((g) => {
+                {order.map((g) => {
                   const grp = groups.find((x) => x.g === g)
                   const moduller = etkinModuller.filter((m) => m.manifest.reportSections?.some((s) => s.after === g))
                   if (!grp && !moduller.length) return null
@@ -288,11 +289,12 @@ function BolumKutusu({ checked, onChange, label }: { checked: boolean; onChange:
 /** Etken grubu: grup onay kutusu + açılır kart listesi (varlık başına). */
 function GrupSecimi({ g, cards, dahil, onGrup, kartDahil, onKart }: { g: string; cards: EvaluatedCard[]; dahil: boolean; onGrup: (v: boolean) => void; kartDahil: (k: EvaluatedCard) => boolean; onKart: (k: EvaluatedCard, on: boolean) => void }) {
   const secili = cards.filter(kartDahil).length
+  const settings = useSettingsStore((s) => s.settings)
   return (
     <details className="group">
       <summary className="flex cursor-pointer items-start gap-2 rounded px-1 py-0.5 hover:bg-krem [&::-webkit-details-marker]:hidden">
         <input type="checkbox" className="mt-1" checked={dahil} onChange={(e) => onGrup(e.target.checked)} onClick={(e) => e.stopPropagation()} />
-        <span className={cn('flex-1', !dahil && 'text-gri line-through')}>{GROUP_TITLES[g] ?? g}</span>
+        <span className={cn('flex-1', !dahil && 'text-gri line-through')}>{groupTitle(settings, g)}</span>
         <span className="text-[11px] text-gri">{secili}/{cards.length} <span className="inline-block transition-transform group-open:rotate-90">▸</span></span>
       </summary>
       <ul className="ml-6 mt-1 space-y-0.5 border-l border-krem-200 pl-2 text-xs">

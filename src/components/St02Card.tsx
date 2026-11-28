@@ -39,9 +39,9 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
   const vs = def.valueSource as { kind: string; path?: string; cell?: string }
   const inputPath = vs.kind === 'input' && vs.path ? vs.path.replace('[]', `[${entityIndex ?? 0}]`) : null
   const sinifOptions = useMemo(() => st.siniflar.map((s) => ({ value: s.ad || s.kod, label: `${s.kod ? s.kod + ' — ' : ''}${s.ad}${s.grup ? `  (${s.grup})` : ''}` })), [st])
-  const dereceler = st.dereceler.length >= 4 ? st.dereceler.map((d) => d.ad) : listItems('st02-derece')
-  const sorumluList = listItems('sorumlu')
-  const hakimList = listItems('hakim-savci-tespit')
+  const dereceler = st.dereceler.length >= 4 ? st.dereceler.map((d) => d.ad) : listItems('st02-derece', settings.listOverrides)
+  const sorumluList = listItems('sorumlu', settings.listOverrides)
+  const hakimList = listItems('hakim-savci-tespit', settings.listOverrides)
   const code = def.displayCode || ''
   const t = def.sourceRef.titleRow
   const src = (col: string, off: number) => (settings.showExcelRefs && def.sourceRef.sheet && t ? `${def.sourceRef.sheet}!${col}${t + off}` : undefined)
@@ -57,7 +57,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
             <h3 className="truncate text-lg font-semibold text-lacivert" title={def.title}>{def.title.replace(/^\s*[\d.]+\s*/, '')}</h3>
             <Badge tone="cam" title="SERES TEKNİK ST-02 şablonu (Tanım 40 satırlık blok)">ST-02</Badge>
             {def.draft && <Badge tone="altin" title="Tanım bloğu eksik (derece/sınıf listesi tamamlanmamış)">taslak</Badge>}
-            {!def.sourceRef.sheet && !def.draft && <Badge tone="gri" title="'3.' sayfasında bu blok için henüz hizalı kart yok; içerik Tanım bloğundan">yalnız Tanım</Badge>}
+            {!def.sourceRef.sheet && !def.draft && <Badge tone="gri" title="'3.' sayfasında bu blok için henüz kart yok; içerik bilgi bankası bloğundan">yalnız bilgi bankası</Badge>}
             {def.perEntity && <Badge tone="gri">{def.perEntity} {(entityIndex ?? 0) + 1}</Badge>}
           </div>
           {st.aranan && <p className="mt-0.5 truncate text-xs text-gri" title={st.aranan}>{st.aranan}</p>}
@@ -72,7 +72,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           {/* 1. TANIM */}
           <div>
             <button className="flex w-full items-center justify-between text-left" onClick={() => setOpenTanim((v) => !v)}>
-              <span className="etiket">1. Tanım <span className="ml-1 font-normal normal-case tracking-normal text-gri">(Tanım bloğu C{def.sourceRef.block})</span></span>
+              <span className="etiket">1. Tanım {settings.showExcelRefs && <span className="ml-1 font-normal normal-case tracking-normal text-gri">({def.sourceRef.library.sheet}!{def.sourceRef.library.cell})</span>}</span>
               <span className="text-xs text-gri">{openTanim ? '▾' : '▸'}</span>
             </button>
             {openTanim && (
@@ -161,6 +161,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
             <div><span className="etiket">Sorumlu Tespiti</span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>
             <div><span className="etiket">Hâkim / Savcı Tespit</span><Select options={hakimList} value={entry?.hakimSavciTespit ?? ''} onChange={(v) => patch({ hakimSavciTespit: v })} className="!text-xs" /></div>
           </div>
+          {(st.ekTablolar?.length || st.ekMetinler?.length) ? <KontrolTablolari st={st} /> : null}
           {(st.sonuc || st.sorumlular || st.tespitYontemi) && (
             <details className="rounded-lg bg-krem/60 px-3 py-2 text-xs"><summary className="cursor-pointer font-semibold text-lacivert">Blok notları: sonuç, sorumlular, tespit yöntemi</summary>
               {st.sonuc && <p className="mt-1">{st.sonuc}</p>}{st.sorumlular && <p className="mt-1">{st.sorumlular}</p>}{st.tespitYontemi && <p className="mt-1">{st.tespitYontemi}</p>}
@@ -168,14 +169,14 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           )}
           <Ekler def={def} entityIndex={entityIndex} entry={entry} />
           <div className="text-[10px] text-gri">
-            {settings.showExcelRefs ? <>Kaynak: Tanım!{def.sourceRef.library.cell} bloğu{def.sourceRef.sheet ? ` · '3.' satır ${def.sourceRef.titleRow}` : ' · \'3.\' sayfasında kart yok (hizasız)'} · profil <b>{def.statusProfile}</b></> : <>Bilgi bankası: {def.id} · profil <b>{def.statusProfile}</b></>}
+            {settings.showExcelRefs ? <>Kaynak: {def.sourceRef.library.sheet}!{def.sourceRef.library.cell}{def.sourceRef.sheet ? ` · '3.' satır ${def.sourceRef.titleRow}` : ' · \'3.\' sayfasında kart yok'} · profil <b>{def.statusProfile}</b></> : <>Bilgi bankası: {def.id} · profil <b>{def.statusProfile}</b></>}
             {(def.libraryRowCount ?? 0) > 0 && <button className="ml-2 text-camgobegi hover:underline" onClick={openLibrary}>blok satırları ({def.libraryRowCount})</button>}
           </div>
         </div>
       </div>
 
       <Drawer open={why} onClose={() => setWhy(false)} title={`Neden? — ${def.title}`}><ProvenancePanel def={def} result={result} /></Drawer>
-      <Drawer open={openLib} onClose={() => setOpenLib(false)} title={`Tanım bloğu — ${def.sourceRef.library.cell} (40 satır)`} width="lg">
+      <Drawer open={openLib} onClose={() => setOpenLib(false)} title={`Kaynak blok — ${def.sourceRef.library.sheet}!${def.sourceRef.library.cell}`} width="lg">
         <table className="w-full text-xs"><tbody>
           {(libRows ?? []).map((row) => <tr key={row.row} className="border-b border-krem-200 align-top"><td className="py-1 pr-2 font-mono text-gri">{row.row}</td><td className="py-1">{Object.entries(row.cells).map(([c, v]) => <div key={c}><span className="font-mono text-camgobegi">{c}</span> {String(v)}</div>)}</td></tr>)}
         </tbody></table>
@@ -196,6 +197,31 @@ function KodluSecim({ label, items, value, onChange, source }: { label: string; 
         <ComboInput options={options} value={curLabel} onChange={(v) => { const hit = items.find((i) => `${i.kod ? i.kod + ' — ' : ''}${i.metin}` === v); onChange(hit ? hit.metin : v) }} placeholder="Listeden seçin veya yazın" className="!text-xs" />
       ) : <p className="text-[11px] text-gri">Bu blokta liste yok.</p>}
     </div>
+  )
+}
+
+const BOLUM_ADI: Record<string, string> = { adet: '2. Kaç nedenselliği var', nedTanim: '3. Nedensellik tanımı', derece: '4. Nedensellik derecesi', sinif: '5. Durum sınıflandırması', somut: '6. Somut tespitler', inceleme: '7. İnceleme durumu', delil: '8. Delil kodlaması', ornek: '9. Örnek uygulama', tedbir: 'Tedbir alma durumu' }
+
+/** ST.02 kontrol tabloları ve bölüm notları: bilirkişiye rehber (Excel'deki '........' alanları raporda doldurulur). */
+function KontrolTablolari({ st }: { st: NonNullable<FactorDef['st02']> }) {
+  const tablolar = st.ekTablolar ?? []
+  const metinler = st.ekMetinler ?? []
+  return (
+    <details className="rounded-lg border border-camgobegi/30 bg-camgobegi-100/40 px-3 py-2 text-xs">
+      <summary className="cursor-pointer font-semibold text-lacivert">Kontrol tabloları ve notlar ({tablolar.length} tablo{metinler.length ? `, ${metinler.length} not` : ''})</summary>
+      <div className="mt-2 space-y-3">
+        {tablolar.map((t, i) => (
+          <div key={i}>
+            <div className="mb-1 font-semibold text-lacivert">{t.baslik || 'Kontrol tablosu'} <span className="font-normal text-gri">· {BOLUM_ADI[t.bolum] ?? t.bolum}</span></div>
+            <div className="scroll-thin overflow-x-auto"><table className="w-full border-collapse text-[11px]"><thead><tr>{t.sutunlar.map((c, j) => <th key={j} className="border border-krem-200 bg-white px-1.5 py-0.5 text-left font-semibold">{c}</th>)}</tr></thead>
+              <tbody>{t.satirlar.map((r, j) => <tr key={j}>{t.sutunlar.map((_, k) => <td key={k} className="border border-krem-200 bg-white/70 px-1.5 py-0.5 align-top">{/^\.{3,}$/.test(r[k] ?? '') ? <span className="text-gri">……</span> : r[k] ?? ''}</td>)}</tr>)}</tbody></table></div>
+          </div>
+        ))}
+        {metinler.length > 0 && (
+          <div className="space-y-1">{metinler.map((m, i) => <p key={i} className="whitespace-pre-line"><span className="text-gri">{BOLUM_ADI[m.bolum] ?? m.bolum}: </span>{m.metin}</p>)}</div>
+        )}
+      </div>
+    </details>
   )
 }
 

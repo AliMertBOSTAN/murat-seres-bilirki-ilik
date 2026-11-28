@@ -105,7 +105,7 @@ export function evaluateSt02(def: FactorDef, entry: FactorEntry | undefined, ctx
   const inc = findKodlu(st.incelemeDurumlari, e.incelemeDurumu)
   const tedbirler = tedbirListesi(e).map((v) => { const hit = findKodlu(st.tedbirler, v); return { kod: hit?.kod ?? '', metin: hit?.metin ?? v } })
   const deliller = delilListesi(e).map((v) => { const hit = st.delilKodlama.find((d) => (d.kod && eqTR(d.kod, v)) || eqTR(d.alan, v)); return hit ? `${hit.kod || hit.alan}${hit.kod && hit.alan ? ` (${hit.alan}${hit.kaynak ? ` · ${hit.kaynak}` : ''})` : ''}` : v })
-  prov.push({ step: 'Kütüphane', detail: `İçerik v${ctx.contentVersion ?? '2.0.0'} › ${def.id} (Tanım bloğu C${def.sourceRef.block ?? '?'})`, source: `${def.sourceRef.library.sheet}!${def.sourceRef.library.cell}` })
+  prov.push({ step: 'Kütüphane', detail: `İçerik v${ctx.contentVersion ?? '2.0.0'} › ${def.id} (${def.sourceRef.library.sheet ?? "Tanım"}!${def.sourceRef.library.cell ?? "?"})`, source: `${def.sourceRef.library.sheet}!${def.sourceRef.library.cell}` })
 
   const st02 = {
     derece, teknikTanim: d?.teknikTanim ?? '', uygulama: d?.uygulama ?? '',

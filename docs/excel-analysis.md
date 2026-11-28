@@ -346,92 +346,102 @@ graph LR
 | kaza-nedeni | `kaza-nedeni.kazanin-temel-nedeni` 11.4. Kazanın Temel Nedeni | cardSelect | factor | kisi | (taslak) ← Tanım!B1740 |
 | kaza-nedeni | `kaza-nedeni.kaza-icin-tedbir-alinabilirmi` 11.5. Kaza için tedbir alınabilirmi | cardSelect | factor | kisi | (taslak) ← Tanım!B1743 |
 | kaza-nedeni | `kaza-nedeni.kazanin-ozelligi` 11.6. kazanın Özelliği | cardSelect | factor | kisi | (taslak) ← Tanım!B1746 |
-| yol-elemanlari | `yol-elemanlari.gun-durumu` 2.1 GÜN DURUMU | yolCevre.gunDurumu | factor | st02 | 3.!B8 ← Tanım!C90 |
+| yol-elemanlari | `yol-elemanlari.gun-durumu` 2.1 GÜN DURUMU | yolCevre.gunDurumu | factor | st02 | 3.!B8 ← vtbn1!C43 |
 | yol-elemanlari | `yol-elemanlari.saat-dakika` 2.2 SAAT/DAKİKA | kazaYeri.saat | factor | st02 | 3.!B38 ← Tanım!C130 |
-| yol-elemanlari | `yol-elemanlari.hava-durumu` 2.3 HAVA DURUMU | yolCevre.havaDurumu | factor | st02 | 3.!B68 ← Tanım!C170 |
-| yol-elemanlari | `yol-elemanlari.yolun-sinifi` 3.1 YOLUN SINIFI | yolCevre.yolSinifi | factor | st02 | 3.!B98 ← Tanım!C210 |
-| yol-elemanlari | `yol-elemanlari.yolun-akis-yonu` 3.2 YOLUN AKIŞ YÖNÜ | yolCevre.akisYonu | factor | st02 | 3.!B128 ← Tanım!C250 |
+| yol-elemanlari | `yol-elemanlari.hava-durumu` 2.3 HAVA DURUMU | yolCevre.havaDurumu | factor | st02 | 3.!B68 ← vtbn1!C70 |
+| yol-elemanlari | `yol-elemanlari.yolun-sinifi` 2.4 YOLUN SINIFI | yolCevre.yolSinifi | factor | st02 | 3.!B98 ← vtbn1!C110 |
+| yol-elemanlari | `yol-elemanlari.yolun-akis-yonu` 2.5 YOLUN AKIŞ YÖNÜ | yolCevre.akisYonu | factor | st02 | 3.!B128 ← vtbn1!C140 |
 | yol-elemanlari | `yol-elemanlari.yolun-tipi` 3.3 YOLUN TİPİ | yolCevre.yolTipi | factor | st02 | 3.!B158 ← Tanım!C290 |
-| yol-elemanlari | `yol-elemanlari.yolun-kaplama-cinsi` 3.4 YOLUN KAPLAMA CİNSİ | yolCevre.kaplamaTipi | factor | st02 | 3.!B188 ← Tanım!C330 |
-| yol-elemanlari | `yol-elemanlari.yolun-yuzeyi` 3.5 YOLUN YÜZEYİ | yolCevre.yolYuzeyi | factor | st02 | 3.!B218 ← Tanım!C370 |
-| yol-elemanlari | `yol-elemanlari.kazaya-etki-eden-yol-yuzey-hatalari` 3.6 KAZAYA ETKİ EDEN YOL YÜZEY HATALARI | yolCevre.yolYuzeyHatalari | factor | st02 | (Tanım bloğu) ← Tanım!C410 |
-| yol-elemanlari | `yol-elemanlari.kazanin-meydana-geldigi-yerin-konumu` 3.7 KAZANIN MEYDANA GELDİĞİ YERİN KONUMU | yolCevre.yerinKonumu | factor | st02 | (Tanım bloğu) ← Tanım!C450 |
-| yol-elemanlari | `yol-elemanlari.yolun-cevre-ozelligi` 3.8 YOLUN ÇEVRE ÖZELLİĞİ | yolCevre.cevreOzelligi | factor | st02 | (Tanım bloğu) ← Tanım!C490 |
-| yol-elemanlari | `yol-elemanlari.yolun-serit-sayisi` 3.9 YOLUN ŞERİT SAYISI | yolCevre.seritSayisi | factor | st02 | (Tanım bloğu) ← Tanım!C530 |
-| yol-elemanlari | `yol-elemanlari.yolun-serit-cizgisi` 3.10 YOLUN ŞERİT ÇİZGİSİ | yolEkipman.yolSeritCizgisi | factor | st02 | (Tanım bloğu) ← Tanım!C570 |
-| yol-elemanlari | `yol-elemanlari.yolun-platformu` 3.11 YOLUN PLATFORMU | yolCevre.platform | factor | st02 | (Tanım bloğu) ← Tanım!C610 |
-| yol-elemanlari | `yol-elemanlari.yol-elemanlari` 3.12 YOL ELEMANLARI | yolCevre.yolElemanlari | factor | st02 | (Tanım bloğu) ← Tanım!C650 |
-| yol-elemanlari | `yol-elemanlari.yolun-yatay-egimi` 3.13 YOLUN YATAY EĞİMİ | guzergah.yatay | factor | st02 | (Tanım bloğu) ← Tanım!C690 |
-| yol-elemanlari | `yol-elemanlari.yolun-dikey-egimi` 3.14 YOLUN DİKEY EĞİMİ | guzergah.dikey | factor | st02 | (Tanım bloğu) ← Tanım!C730 |
-| yol-elemanlari | `yol-elemanlari.kaza-yeri-isaretleme` 3.15 KAZA YERİ İŞARETLEME | yolCevre.kazaYeriIsaretleme | factor | st02 | (Tanım bloğu) ← Tanım!C770 |
-| yol-elemanlari | `yol-elemanlari.isikli-ve-sesli-uyarilar` 3.16 IŞIKLI VE SESLİ UYARILAR | yolCevre.isikliSesliUyari | factor | st02 | (Tanım bloğu) ← Tanım!C810 |
-| yol-elemanlari | `yol-elemanlari.kor-nokta-ve-gorus-engelleri` 3.17 KÖR NOKTA VE GÖRÜŞ ENGELLERİ | yolCevre.korNokta | factor | st02 | (Tanım bloğu) ← Tanım!C850 |
-| yol-elemanlari | `yol-elemanlari.yolda-calisma` 3.18 YOLDA ÇALIŞMA | yolCevre.yoldaCalisma | factor | st02 | (Tanım bloğu) ← Tanım!C890 |
-| yol-elemanlari | `yol-elemanlari.yolda-calisma-isaretleme` 3.19 YOLDA ÇALIŞMA İŞARETLEME | yolCevre.yoldaCalismaIsaretleme | factor | st02 | (Tanım bloğu) ← Tanım!C930 |
-| yol-elemanlari | `yol-elemanlari.gecitler` 3.20 GEÇİTLER | yolCevre.gecitOzellikleri | factor | st02 | (Tanım bloğu) ← Tanım!C970 |
-| yol-elemanlari | `yol-elemanlari.yolda-aydinlatma-durumu` 3.21 YOLDA AYDINLATMA DURUMU | yolCevre.aydinlatma | factor | st02 | (Tanım bloğu) ← Tanım!C1010 |
-| yol-elemanlari | `yol-elemanlari.cevre-ve-diger-ozellikler` 3.22 ÇEVRE VE DİĞER ÖZELLİKLER | yolCevre.cevreDiger | factor | st02 | (Tanım bloğu) ← Tanım!C1050 |
-| yol-elemanlari | `yol-elemanlari.yolun-yuzeyi-2` 3.23 YOLUN YÜZEYİ | yolCevre.yolunOzelligi | factor | st02 | (Tanım bloğu) ← Tanım!C1090 |
-| yol-elemanlari | `yol-elemanlari.yolun-yapi-ozelligi` 3.24 YOLUN YAPI ÖZELLİĞİ | yolCevre.yolunYapiOzelligi | factor | st02 | (Tanım bloğu) ← Tanım!C1130 |
-| yol-elemanlari | `yol-elemanlari.karakteristik-yol-yapisi` 3.25 KARAKTERİSTİK YOL YAPISI | guzergah.yatayDikey | factor | st02 | (Tanım bloğu) ← Tanım!C1170 |
-| yol-elemanlari | `yol-elemanlari.yolun-kesitsel-yapisal-duzeni` 3.26 YOLUN KESİTSEL / YAPISAL DÜZENİ | yolCevre.kesitselDuzen | factor | st02 | (Tanım bloğu) ← Tanım!C1210 |
-| yol-elemanlari | `yol-elemanlari.duz-yol` 3.27 DÜZ YOL | yolCevre.duzYol | factor | st02 | (Tanım bloğu) ← Tanım!C1250 |
-| yol-elemanlari | `yol-elemanlari.egimli-yol` 3.28 EĞİMLİ YOL | yolCevre.egimliYol | factor | st02 | (Tanım bloğu) ← Tanım!C1290 |
-| yol-elemanlari | `yol-elemanlari.isikli-kontrollu-yol-alan` 3.29 IŞIKLI KONTROLLÜ YOL / ALAN | yolCevre.isikliKontrolluAlan | factor | st02 | (Tanım bloğu) ← Tanım!C1330 |
-| yol-elemanlari | `yol-elemanlari.virajli-yol` 3.30 VİRAJLI YOL | yolCevre.virajliYol | factor | st02 | (Tanım bloğu) ← Tanım!C1370 |
-| yol-elemanlari | `yol-elemanlari.diger-karakteristik-yol-yapisi` 3.31 DİĞER KARAKTERİSTİK YOL YAPISI | yolCevre.digerKarakteristik | factor | st02 | (Tanım bloğu) ← Tanım!C1410 |
-| yol-elemanlari | `yol-elemanlari.hiz-siniri-ve-hiz-rejimi` 3.32 HIZ SINIRI VE HIZ REJİMİ | yolCevre.hizRejimi | factor | st02 | (Tanım bloğu) ← Tanım!C1450 |
-| yol-elemanlari | `yol-elemanlari.trafik-isaret-levhalari` 3.33 TRAFİK İŞARET LEVHALARI | yolEkipman.trafikIsaretLevhasi | factor | st02 | (Tanım bloğu) ← Tanım!C1490 |
-| yol-elemanlari | `yol-elemanlari.dur-cizgisi-yol-ver-cizgisi-diger-yatay-isaretlemeler` 3.34 DUR ÇİZGİSİ – YOL VER ÇİZGİSİ – DİĞER YATAY İŞARETLEMELER | yolEkipman.yatayIsaretleme | factor | st02 | (Tanım bloğu) ← Tanım!C1530 |
-| yol-elemanlari | `yol-elemanlari.kavsak-yapisi-ve-kavsak-kontrolu` 3.35 KAVŞAK YAPISI VE KAVŞAK KONTROLÜ | yolCevre.kavsak | factor | st02 | (Tanım bloğu) ← Tanım!C1570 |
-| yol-elemanlari | `yol-elemanlari.gorus-mesafesi-ve-gorulebilirlik-alani` 3.36 GÖRÜŞ MESAFESİ VE GÖRÜLEBİLİRLİK ALANI | yolCevre.gorusMesafesi | factor | st02 | (Tanım bloğu) ← Tanım!C1610 |
-| yol-elemanlari | `yol-elemanlari.drenaj-ve-su-tahliyesi` 3.37 DRENAJ VE SU TAHLİYESİ | yolCevre.drenaj | factor | st02 | (Tanım bloğu) ← Tanım!C1650 |
-| yol-elemanlari | `yol-elemanlari.yol-kenari-guvenlik-alani` 3.38 YOL KENARI GÜVENLİK ALANI | yolCevre.yolKenariGuvenlik | factor | st02 | (Tanım bloğu) ← Tanım!C1690 |
-| yol-elemanlari | `yol-elemanlari.gecici-sonradan-degisen-olay-yeri-durumu` 3.39 GEÇİCİ / SONRADAN DEĞİŞEN OLAY YERİ DURUMU | yolCevre.geciciDurum | factor | st02 | (Tanım bloğu) ← Tanım!C1730 |
-| yol-elemanlari | `yol-elemanlari.olay-yeri-olcu-ve-referans-sistemi` 3.40 OLAY YERİ ÖLÇÜ VE REFERANS SİSTEMİ | yolCevre.olcuReferans | factor | st02 | (Tanım bloğu) ← Tanım!C1770 |
-| yol-elemanlari | `yol-elemanlari.kaza-mahalli-veri-yeterliligi-ve-rekonstruksiyon-siniri` 3.41 KAZA MAHALLİ VERİ YETERLİLİĞİ VE REKONSTRÜKSİYON SINIRI | yolCevre.veriYeterliligi | factor | st02 | (Tanım bloğu) ← Tanım!C1810 |
-| arac-st02 | `arac-st02.arac-cinsi` 5.1 ARAÇ CİNSİ | araclar[].cinsi | factor | st02 | (Tanım bloğu) ← Tanım!C1850 |
-| arac-st02 | `arac-st02.motor-gucu` 5.2 MOTOR GÜCÜ | araclar[].motorGucu | factor | st02 | (Tanım bloğu) ← Tanım!C1890 |
-| arac-st02 | `arac-st02.aracin-marka-renk-tip-bilgileri` 5.3 ARACIN MARKA – RENK – TİP BİLGİLERİ | araclar[].markaRenkTip | factor | st02 | (Tanım bloğu) ← Tanım!C1930 |
-| arac-st02 | `arac-st02.aracin-kullanim-amaci` 5.4 ARACIN KULLANIM AMACI | araclar[].kullanimAmaci | factor | st02 | (Tanım bloğu) ← Tanım!C1970 |
-| arac-st02 | `arac-st02.aracin-fenni-muayenesi` 5.5 ARACIN FENNİ MUAYENESİ | araclar[].fenniMuayeneBitis | factor | st02 | (Tanım bloğu) ← Tanım!C2010 |
-| arac-st02 | `arac-st02.tasit-sahibi` 5.6 TAŞIT SAHİBİ | araclar[].sahibi | factor | st02 | (Tanım bloğu) ← Tanım!C2050 |
-| arac-st02 | `arac-st02.aracin-emniyet-kemeri` 5.7 ARACIN EMNİYET KEMERİ | araclar[].emniyetKemeri | factor | st02 | (Tanım bloğu) ← Tanım!C2090 |
-| arac-st02 | `arac-st02.yolcu-adedi` 5.8 YOLCU ADEDİ | araclar[].yolcuAdedi | factor | st02 | (Tanım bloğu) ← Tanım!C2130 |
-| arac-st02 | `arac-st02.araca-ait-ozel-tertibatlar` 5.9 ARACA AİT ÖZEL TERTİBATLAR | araclar[].ozelTertibat | factor | st02 | (Tanım bloğu) ← Tanım!C2170 |
-| arac-st02 | `arac-st02.aracin-istihap-haddi` 5.10 ARACIN İSTİHAP HADDİ | araclar[].istihapAsimi | factor | st02 | (Tanım bloğu) ← Tanım!C2210 |
-| arac-st02 | `arac-st02.gabari-ve-yukleme` 5.11 GABARİ VE YÜKLEME | araclar[].gabariYukleme | factor | st02 | (Tanım bloğu) ← Tanım!C2250 |
-| arac-st02 | `arac-st02.zorunlu-trafik-sigortasi` 5.12 ZORUNLU TRAFİK SİGORTASI | araclar[].zorunluTrafikSigortasi | factor | st02 | (Tanım bloğu) ← Tanım!C2290 |
-| arac-st02 | `arac-st02.kasko-sigortasi` 5.13 KASKO SİGORTASI | araclar[].kasko | factor | st02 | (Tanım bloğu) ← Tanım!C2330 |
-| arac-st02 | `arac-st02.ihtiyari-mali-sorumluluk-sigortasi` 5.14 İHTİYARİ MALİ SORUMLULUK SİGORTASI | araclar[].ihtiyariMaliSorumluluk | factor | st02 | (Tanım bloğu) ← Tanım!C2370 |
-| arac-st02 | `arac-st02.zorunlu-koltuk-ferdi-kaza-sigortasi` 5.15 ZORUNLU KOLTUK FERDİ KAZA SİGORTASI | araclar[].koltukFerdiKaza | factor | st02 | (Tanım bloğu) ← Tanım!C2410 |
-| arac-st02 | `arac-st02.tasimacilik-ve-yuk-sigortalari` 5.16 TAŞIMACILIK VE YÜK SİGORTALARI | araclar[].tasimacilikYukSigortasi | factor | st02 | (Tanım bloğu) ← Tanım!C2450 |
-| arac-st02 | `arac-st02.tehlikeli-madde-ve-ozel-yuk-sigortalari` 5.17 TEHLİKELİ MADDE VE ÖZEL YÜK SİGORTALARI | araclar[].tehlikeliMaddeSigortasi | factor | st02 | (Tanım bloğu) ← Tanım!C2490 |
-| arac-st02 | `arac-st02.yesil-kart-sigortasi` 5.18 YEŞİL KART SİGORTASI | araclar[].yesilKart | factor | st02 | (Tanım bloğu) ← Tanım!C2530 |
-| arac-st02 | `arac-st02.sinir-sigortasi` 5.19 SINIR SİGORTASI | araclar[].sinirSigortasi | factor | st02 | (Tanım bloğu) ← Tanım!C2570 |
-| arac-st02 | `arac-st02.guvence-hesabi` 5.20 GÜVENCE HESABI | araclar[].guvenceHesabi | factor | st02 | (Tanım bloğu) ← Tanım!C2610 |
-| arac-st02 | `arac-st02.sigorta-hasar-ve-ekspertiz-kayitlari` 5.21 SİGORTA HASAR VE EKSPERTİZ KAYITLARI | araclar[].hasarEkspertizKayitlari | factor | st02 | (Tanım bloğu) ← Tanım!C2650 |
-| arac-st02 | `arac-st02.sigorta-onarim-ve-parca-degisim-gecmisi` 5.22 SİGORTA ONARIM VE PARÇA DEĞİŞİM GEÇMİŞİ | araclar[].onarimGecmisi | factor | st02 | (Tanım bloğu) ← Tanım!C2690 |
-| arac-st02 | `arac-st02.sigorta-kaynakli-arac-teknik-gecmisi-ve-kronolojik-izleme` 5.23 SİGORTA KAYNAKLI ARAÇ TEKNİK GEÇMİŞİ VE KRONOLOJİK İZLEME | araclar[].teknikGecmis | factor | st02 | (Tanım bloğu) ← Tanım!C2730 |
-| arac-st02 | `arac-st02.sigorta-kayitlarinda-teknik-veri-celiskileri-ve-dogrulama` 5.24 SİGORTA KAYITLARINDA TEKNİK VERİ ÇELİŞKİLERİ VE DOĞRULAMA | araclar[].veriCeliskileri | factor | st02 | (Tanım bloğu) ← Tanım!C2770 |
-| arac-st02 | `arac-st02.sigorta-kayitlarindan-elde-edilen-teknik-bulgularin-ilgili-inceleme-alanlarina-aktarilmasi` 5.25 SİGORTA KAYITLARINDAN ELDE EDİLEN TEKNİK BULGULARIN İLGİLİ İNCELEME ALANLARINA AKTARILMASI | araclar[].bulgularAktarimi | factor | st02 | (Tanım bloğu) ← Tanım!C2810 |
-| arac-st02 | `arac-st02.yukun-degeri` 5.26 YÜKÜN DEĞERİ | araclar[].yukDegeri | factor | st02 | (Tanım bloğu) ← Tanım!C2850 |
-| arac-st02 | `arac-st02.yukun-cinsi` 5.27 YÜKÜN CİNSİ | araclar[].yukCinsi | factor | st02 | (Tanım bloğu) ← Tanım!C2890 |
-| arac-st02 | `arac-st02.yukun-son-hali` 5.28 YÜKÜN SON HALİ | araclar[].yukSonHali | factor | st02 | (Tanım bloğu) ← Tanım!C2930 |
-| arac-st02 | `arac-st02.aracin-avadanliklari` 5.29 ARACIN AVADANLIKLARI | araclar[].avadanlik | factor | st02 | (Tanım bloğu) ← Tanım!C2970 |
-| arac-st02 | `arac-st02.aracin-yetki-belgesi` 5.30 ARACIN YETKİ BELGESİ | araclar[].yetkiBelgesi | factor | st02 | (Tanım bloğu) ← Tanım!C3010 |
-| arac-st02 | `arac-st02.resm-ve-ticari-arac-bakimi` 5.31 RESMÎ VE TİCARİ ARAÇ BAKIMI | araclar[].bakim | factor | st02 | (Tanım bloğu) ← Tanım!C3050 |
-| arac-st02 | `arac-st02.servis-araclari-rehber-incelemesi` 5.32 SERVİS ARAÇLARI REHBER İNCELEMESİ | araclar[].servisRehber | factor | st02 | (Tanım bloğu) ← Tanım!C3090 |
-| arac-st02 | `arac-st02.eskortluk-hizmeti-incelemesi` 5.33 ESKORTLUK HİZMETİ İNCELEMESİ | araclar[].eskortluk | factor | st02 | (Tanım bloğu) ← Tanım!C3130 |
-| arac-st02 | `arac-st02.arac-far-ve-sis-aydinlatma-sistemleri` 5.34 ARAÇ FAR VE SİS AYDINLATMA SİSTEMLERİ | araclar[].farSisAydinlatma | factor | st02 | (Tanım bloğu) ← Tanım!C3170 |
-| arac-st02 | `arac-st02.arac-park-ve-fren-lambalari` 5.35 ARAÇ PARK VE FREN LAMBALARI | araclar[].parkFrenLambalari | factor | st02 | (Tanım bloğu) ← Tanım!C3210 |
-| arac-st02 | `arac-st02.arac-sinyal-lambalari` 5.36 ARAÇ SİNYAL LAMBALARI | araclar[].sinyalLambalari | factor | st02 | (Tanım bloğu) ← Tanım!C3250 |
-| arac-st02 | `arac-st02.arac-cam-filmleri` 5.37 ARAÇ CAM FİLMLERİ | araclar[].camFilmi | factor | st02 | (Tanım bloğu) ← Tanım!C3290 |
-| arac-st02 | `arac-st02.arac-amortisor-ve-makas-arizalari` 5.38 ARAÇ AMORTİSÖR VE MAKAS ARIZALARI | araclar[].amortisorMakas | factor | st02 | (Tanım bloğu) ← Tanım!C3330 |
-| arac-st02 | `arac-st02.direksiyon-rot-ve-rotil-arizalari` 5.39 DİREKSİYON, ROT VE ROTİL ARIZALARI | araclar[].direksiyonRot | factor | st02 | (Tanım bloğu) ← Tanım!C3370 |
-| arac-st02 | `arac-st02.arac-fren-sistemleri` 4.26 ARAÇ FREN SİSTEMLERİ | cardSelect | factor | st02 | (Tanım bloğu) ← Tanım!C3410 |
+| yol-elemanlari | `yol-elemanlari.yolun-kaplama-cinsi` 2.6 YOLUN KAPLAMA CİNSİ | yolCevre.kaplamaTipi | factor | st02 | 3.!B188 ← vtbn1!C180 |
+| yol-elemanlari | `yol-elemanlari.yolun-yuzeyi` 2.7 YOLUN YÜZEYİ | yolCevre.yolYuzeyi | factor | st02 | 3.!B218 ← vtbn1!C220 |
+| yol-elemanlari | `yol-elemanlari.kazaya-etki-eden-yol-yuzey-hatalari` 2.8 KAZAYA ETKİ EDEN YOL YÜZEY HATALARI | yolCevre.yolYuzeyHatalari | factor | st02 | (Tanım bloğu) ← vtbn1!C260 |
+| yol-elemanlari | `yol-elemanlari.kazanin-meydana-geldigi-yerin-konumu` 2.9 KAZANIN MEYDANA GELDİĞİ YERİN KONUMU | yolCevre.yerinKonumu | factor | st02 | (Tanım bloğu) ← vtbn1!C300 |
+| yol-elemanlari | `yol-elemanlari.yolun-cevre-ozelligi` 2.10 YOLUN ÇEVRE ÖZELLİĞİ | yolCevre.cevreOzelligi | factor | st02 | (Tanım bloğu) ← vtbn1!C340 |
+| yol-elemanlari | `yol-elemanlari.yolun-serit-sayisi` 2.11 YOLUN ŞERİT SAYISI | yolCevre.seritSayisi | factor | st02 | (Tanım bloğu) ← vtbn1!C380 |
+| yol-elemanlari | `yol-elemanlari.yolun-serit-cizgisi` 2.11.1 YOLUN ŞERİT ÇİZGİSİ | yolEkipman.yolSeritCizgisi | factor | st02 | (Tanım bloğu) ← vtbn1!C420 |
+| yol-elemanlari | `yol-elemanlari.yolun-platformu` 2.12 YOLUN PLATFORMU | yolCevre.platform | factor | st02 | (Tanım bloğu) ← vtbn1!C460 |
+| yol-elemanlari | `yol-elemanlari.yol-elemanlari` 2.13 YOL ELEMANLARI | yolCevre.yolElemanlari | factor | st02 | (Tanım bloğu) ← vtbn1!C500 |
+| yol-elemanlari | `yol-elemanlari.yolun-yatay-egimi` 2.14.1 YOLUN YATAY EĞİMİ | guzergah.yatay | factor | st02 | (Tanım bloğu) ← vtbn1!C540 |
+| yol-elemanlari | `yol-elemanlari.yolun-dikey-egimi` 2.14.2 YOLUN DİKEY EĞİMİ | guzergah.dikey | factor | st02 | (Tanım bloğu) ← vtbn1!C580 |
+| yol-elemanlari | `yol-elemanlari.kaza-yeri-isaretleme` 2.15 KAZA YERİ İŞARETLEME | yolCevre.kazaYeriIsaretleme | factor | st02 | (Tanım bloğu) ← vtbn1!C620 |
+| yol-elemanlari | `yol-elemanlari.isikli-ve-sesli-uyarilar` 2.16 IŞIKLI VE SESLİ UYARILAR | yolCevre.isikliSesliUyari | factor | st02 | (Tanım bloğu) ← vtbn1!C660 |
+| yol-elemanlari | `yol-elemanlari.kor-nokta-ve-gorus-engelleri` 2.17 KÖR NOKTA VE GÖRÜŞ ENGELLERİ | yolCevre.korNokta | factor | st02 | (Tanım bloğu) ← vtbn1!C700 |
+| yol-elemanlari | `yol-elemanlari.yolda-calisma` 2.18 YOLDA ÇALIŞMA | yolCevre.yoldaCalisma | factor | st02 | (Tanım bloğu) ← vtbn1!C740 |
+| yol-elemanlari | `yol-elemanlari.yolda-calisma-isaretleme` 2.18.1 YOLDA ÇALIŞMA İŞARETLEME | yolCevre.yoldaCalismaIsaretleme | factor | st02 | (Tanım bloğu) ← vtbn1!C780 |
+| yol-elemanlari | `yol-elemanlari.gecitler` 2.19 GEÇİTLER | yolCevre.gecitOzellikleri | factor | st02 | (Tanım bloğu) ← vtbn1!C820 |
+| yol-elemanlari | `yol-elemanlari.yolda-aydinlatma-durumu` 2.20 YOLDA AYDINLATMA DURUMU | yolCevre.aydinlatma | factor | st02 | (Tanım bloğu) ← vtbn1!C860 |
+| yol-elemanlari | `yol-elemanlari.cevre-ve-diger-ozellikler` 2.21 ÇEVRE VE DİĞER ÖZELLİKLER | yolCevre.cevreDiger | factor | st02 | (Tanım bloğu) ← vtbn1!C900 |
+| yol-elemanlari | `yol-elemanlari.yolun-yuzeyi-2` 2.22 YOLUN YÜZEYİ | yolCevre.yolunOzelligi | factor | st02 | (Tanım bloğu) ← vtbn1!C940 |
+| yol-elemanlari | `yol-elemanlari.yolun-yapi-ozelligi` 2.23 YOLUN YAPI ÖZELLİĞİ | yolCevre.yolunYapiOzelligi | factor | st02 | (Tanım bloğu) ← vtbn1!C980 |
+| yol-elemanlari | `yol-elemanlari.karakteristik-yol-yapisi` 2.23.1 KARAKTERİSTİK YOL YAPISI | guzergah.yatayDikey | factor | st02 | (Tanım bloğu) ← vtbn1!C1020 |
+| yol-elemanlari | `yol-elemanlari.yolun-kesitsel-yapisal-duzeni` 2.23.2 YOLUN KESİTSEL / YAPISAL DÜZENİ | yolCevre.kesitselDuzen | factor | st02 | (Tanım bloğu) ← vtbn1!C1060 |
+| yol-elemanlari | `yol-elemanlari.duz-yol` 2.23.3 DÜZ YOL | yolCevre.duzYol | factor | st02 | (Tanım bloğu) ← vtbn1!C1100 |
+| yol-elemanlari | `yol-elemanlari.egimli-yol` 2.23.4 EĞİMLİ YOL | yolCevre.egimliYol | factor | st02 | (Tanım bloğu) ← vtbn1!C1140 |
+| yol-elemanlari | `yol-elemanlari.isikli-kontrollu-yol-alan` 2.23.5 IŞIKLI KONTROLLÜ YOL / ALAN | yolCevre.isikliKontrolluAlan | factor | st02 | (Tanım bloğu) ← vtbn1!C1180 |
+| yol-elemanlari | `yol-elemanlari.virajli-yol` 2.23.6 VİRAJLI YOL | yolCevre.virajliYol | factor | st02 | (Tanım bloğu) ← vtbn1!C1220 |
+| yol-elemanlari | `yol-elemanlari.diger-karakteristik-yol-yapisi` 2.23.7 DİĞER KARAKTERİSTİK YOL YAPISI | yolCevre.digerKarakteristik | factor | st02 | (Tanım bloğu) ← vtbn1!C1260 |
+| yol-elemanlari | `yol-elemanlari.hiz-siniri-ve-hiz-rejimi` 2.24 HIZ SINIRI VE HIZ REJİMİ | yolCevre.hizRejimi | factor | st02 | (Tanım bloğu) ← vtbn1!C1300 |
+| yol-elemanlari | `yol-elemanlari.trafik-isaret-levhalari` 2.25 TRAFİK İŞARET LEVHALARI | yolEkipman.trafikIsaretLevhasi | factor | st02 | (Tanım bloğu) ← vtbn1!C1340 |
+| yol-elemanlari | `yol-elemanlari.dur-cizgisi-yol-ver-cizgisi-diger-yatay-isaretlemeler` 2.26 DUR ÇİZGİSİ – YOL VER ÇİZGİSİ – DİĞER YATAY İŞARETLEMELER | yolEkipman.yatayIsaretleme | factor | st02 | (Tanım bloğu) ← vtbn1!C1380 |
+| yol-elemanlari | `yol-elemanlari.kavsak-yapisi-ve-kavsak-kontrolu` 2.27 KAVŞAK YAPISI VE KAVŞAK KONTROLÜ | yolCevre.kavsak | factor | st02 | (Tanım bloğu) ← vtbn1!C1420 |
+| yol-elemanlari | `yol-elemanlari.gorus-mesafesi-ve-gorulebilirlik-alani` 2.28 GÖRÜŞ MESAFESİ VE GÖRÜLEBİLİRLİK ALANI | yolCevre.gorusMesafesi | factor | st02 | (Tanım bloğu) ← vtbn1!C1460 |
+| yol-elemanlari | `yol-elemanlari.drenaj-ve-su-tahliyesi` 2.29 DRENAJ VE SU TAHLİYESİ | yolCevre.drenaj | factor | st02 | (Tanım bloğu) ← vtbn1!C1500 |
+| yol-elemanlari | `yol-elemanlari.yol-kenari-guvenlik-alani` 2.30 YOL KENARI GÜVENLİK ALANI | yolCevre.yolKenariGuvenlik | factor | st02 | (Tanım bloğu) ← vtbn1!C1540 |
+| yol-elemanlari | `yol-elemanlari.gecici-sonradan-degisen-olay-yeri-durumu` 2.31 GEÇİCİ / SONRADAN DEĞİŞEN OLAY YERİ DURUMU | yolCevre.geciciDurum | factor | st02 | (Tanım bloğu) ← vtbn1!C1580 |
+| yol-elemanlari | `yol-elemanlari.olay-yeri-olcu-ve-referans-sistemi` 2.32 OLAY YERİ ÖLÇÜ VE REFERANS SİSTEMİ | yolCevre.olcuReferans | factor | st02 | (Tanım bloğu) ← vtbn1!C1620 |
+| yol-elemanlari | `yol-elemanlari.kaza-mahalli-veri-yeterliligi-ve-rekonstruksiyon-siniri` 2.33 KAZA MAHALLİ VERİ YETERLİLİĞİ VE REKONSTRÜKSİYON SINIRI | yolCevre.veriYeterliligi | factor | st02 | (Tanım bloğu) ← vtbn1!C1660 |
+| yol-elemanlari | `yol-elemanlari.kaza-mahalli-kapanis-kontrollu-ceklisti` 2.34 KAZA MAHALLİ KAPANIŞ KONTROLLÜ ÇEKLİSTİ | cardSelect | factor | st02 | (Tanım bloğu) ← çeklist1!B1 |
+| arac-st02 | `arac-st02.arac-cinsi` 4.2 ARAÇ CİNSİ | araclar[].cinsi | factor | st02 | (Tanım bloğu) ← vtbn1!C1700 |
+| arac-st02 | `arac-st02.motor-gucu` 4.3 MOTOR GÜCÜ | araclar[].motorGucu | factor | st02 | (Tanım bloğu) ← vtbn1!C1740 |
+| arac-st02 | `arac-st02.aracin-marka-renk-tip-bilgileri` 4.4 ARACIN MARKA – RENK – TİP BİLGİLERİ | araclar[].markaRenkTip | factor | st02 | (Tanım bloğu) ← vtbn1!C1780 |
+| arac-st02 | `arac-st02.aracin-kullanim-amaci` 4.5 ARACIN KULLANIM AMACI | araclar[].kullanimAmaci | factor | st02 | (Tanım bloğu) ← vtbn1!C1820 |
+| arac-st02 | `arac-st02.aracin-fenni-muayenesi` 4.6 ARACIN FENNİ MUAYENESİ | araclar[].fenniMuayeneBitis | factor | st02 | (Tanım bloğu) ← vtbn1!C1860 |
+| arac-st02 | `arac-st02.tasit-sahibi` 4.7 TAŞIT SAHİBİ | araclar[].sahibi | factor | st02 | (Tanım bloğu) ← vtbn1!C1900 |
+| arac-st02 | `arac-st02.aracin-emniyet-kemeri` 4.8 ARACIN EMNİYET KEMERİ | araclar[].emniyetKemeri | factor | st02 | (Tanım bloğu) ← vtbn1!C1940 |
+| arac-st02 | `arac-st02.yolcu-adedi` 4.9 YOLCU ADEDİ | araclar[].yolcuAdedi | factor | st02 | (Tanım bloğu) ← vtbn1!C1980 |
+| arac-st02 | `arac-st02.araca-ait-ozel-tertibatlar` 4.10 ARACA AİT ÖZEL TERTİBATLAR | araclar[].ozelTertibat | factor | st02 | (Tanım bloğu) ← vtbn1!C2020 |
+| arac-st02 | `arac-st02.aracin-istihap-haddi` 4.11 ARACIN İSTİHAP HADDİ | araclar[].istihapAsimi | factor | st02 | (Tanım bloğu) ← vtbn1!C2060 |
+| arac-st02 | `arac-st02.gabari-ve-yukleme` 4.12 GABARİ VE YÜKLEME | araclar[].gabariYukleme | factor | st02 | (Tanım bloğu) ← vtbn1!C2100 |
+| arac-st02 | `arac-st02.zorunlu-trafik-sigortasi` 4.13.1 ZORUNLU TRAFİK SİGORTASI | araclar[].zorunluTrafikSigortasi | factor | st02 | (Tanım bloğu) ← vtbn1!C2140 |
+| arac-st02 | `arac-st02.kasko-sigortasi` 4.13.2 KASKO SİGORTASI | araclar[].kasko | factor | st02 | (Tanım bloğu) ← vtbn1!C2180 |
+| arac-st02 | `arac-st02.ihtiyari-mali-sorumluluk-sigortasi` 4.13.3 İHTİYARİ MALİ SORUMLULUK SİGORTASI | araclar[].ihtiyariMaliSorumluluk | factor | st02 | (Tanım bloğu) ← vtbn1!C2220 |
+| arac-st02 | `arac-st02.zorunlu-koltuk-ferdi-kaza-sigortasi` 4.13.4 ZORUNLU KOLTUK FERDİ KAZA SİGORTASI | araclar[].koltukFerdiKaza | factor | st02 | (Tanım bloğu) ← vtbn1!C2260 |
+| arac-st02 | `arac-st02.tasimacilik-ve-yuk-sigortalari` 4.13.5 TAŞIMACILIK VE YÜK SİGORTALARI | araclar[].tasimacilikYukSigortasi | factor | st02 | (Tanım bloğu) ← vtbn1!C2300 |
+| arac-st02 | `arac-st02.tehlikeli-madde-ve-ozel-yuk-sigortalari` 4.13.6 TEHLİKELİ MADDE VE ÖZEL YÜK SİGORTALARI | araclar[].tehlikeliMaddeSigortasi | factor | st02 | (Tanım bloğu) ← vtbn1!C2340 |
+| arac-st02 | `arac-st02.yesil-kart-sigortasi` 4.13.7 YEŞİL KART SİGORTASI | araclar[].yesilKart | factor | st02 | (Tanım bloğu) ← vtbn1!C2380 |
+| arac-st02 | `arac-st02.sinir-sigortasi` 4.13.8 SINIR SİGORTASI | araclar[].sinirSigortasi | factor | st02 | (Tanım bloğu) ← vtbn1!C2420 |
+| arac-st02 | `arac-st02.guvence-hesabi` 4.13.9 GÜVENCE HESABI | araclar[].guvenceHesabi | factor | st02 | (Tanım bloğu) ← vtbn1!C2450 |
+| arac-st02 | `arac-st02.sigorta-hasar-ve-ekspertiz-kayitlari` 4.13.10 SİGORTA HASAR VE EKSPERTİZ KAYITLARI | araclar[].hasarEkspertizKayitlari | factor | st02 | (Tanım bloğu) ← vtbn1!C2480 |
+| arac-st02 | `arac-st02.sigorta-onarim-ve-parca-degisim-gecmisi` 4.13.11 SİGORTA ONARIM VE PARÇA DEĞİŞİM GEÇMİŞİ | araclar[].onarimGecmisi | factor | st02 | (Tanım bloğu) ← vtbn1!C2520 |
+| arac-st02 | `arac-st02.sigorta-kaynakli-arac-teknik-gecmisi-ve-kronolojik-izleme` 4.13.12 SİGORTA KAYNAKLI ARAÇ TEKNİK GEÇMİŞİ VE KRONOLOJİK İZLEME | araclar[].teknikGecmis | factor | st02 | (Tanım bloğu) ← vtbn1!C2560 |
+| arac-st02 | `arac-st02.sigorta-kayitlarinda-teknik-veri-celiskileri-ve-dogrulama` 4.13.13 SİGORTA KAYITLARINDA TEKNİK VERİ ÇELİŞKİLERİ VE DOĞRULAMA | araclar[].veriCeliskileri | factor | st02 | (Tanım bloğu) ← vtbn1!C2600 |
+| arac-st02 | `arac-st02.sigorta-kayitlarindan-elde-edilen-teknik-bulgularin-ilgili-inceleme-alanlarina-aktarilmasi` 4.13.14 SİGORTA KAYITLARINDAN ELDE EDİLEN TEKNİK BULGULARIN İLGİLİ İNCELEME ALANLARINA AKTARILMASI | araclar[].bulgularAktarimi | factor | st02 | (Tanım bloğu) ← vtbn1!C2640 |
+| arac-st02 | `arac-st02.yukun-degeri` 4.15 YÜKÜN DEĞERİ | araclar[].yukDegeri | factor | st02 | (Tanım bloğu) ← vtbn1!C2680 |
+| arac-st02 | `arac-st02.yukun-cinsi` 4.15.2 YÜKÜN CİNSİ | araclar[].yukCinsi | factor | st02 | (Tanım bloğu) ← vtbn1!C2720 |
+| arac-st02 | `arac-st02.yukun-son-hali` 4.15.3 YÜKÜN SON HALİ | araclar[].yukSonHali | factor | st02 | (Tanım bloğu) ← vtbn1!C2760 |
+| arac-st02 | `arac-st02.aracin-avadanliklari` 4.16 ARACIN AVADANLIKLARI | araclar[].avadanlik | factor | st02 | (Tanım bloğu) ← vtbn1!C2800 |
+| arac-st02 | `arac-st02.aracin-yetki-belgesi` 4.17 ARACIN YETKİ BELGESİ | araclar[].yetkiBelgesi | factor | st02 | (Tanım bloğu) ← vtbn1!C2840 |
+| arac-st02 | `arac-st02.resm-ve-ticari-arac-bakimi` 4.18 RESMÎ VE TİCARİ ARAÇ BAKIMI | araclar[].bakim | factor | st02 | (Tanım bloğu) ← vtbn1!C2880 |
+| arac-st02 | `arac-st02.servis-araclari-rehber-incelemesi` 4.19 SERVİS ARAÇLARI REHBER İNCELEMESİ | araclar[].servisRehber | factor | st02 | (Tanım bloğu) ← vtbn1!C2920 |
+| arac-st02 | `arac-st02.eskortluk-hizmeti-incelemesi` 4.20 ESKORTLUK HİZMETİ İNCELEMESİ | araclar[].eskortluk | factor | st02 | (Tanım bloğu) ← vtbn1!C2960 |
+| arac-st02 | `arac-st02.arac-far-ve-sis-aydinlatma-sistemleri` 4.21 ARAÇ FAR VE SİS AYDINLATMA SİSTEMLERİ | araclar[].farSisAydinlatma | factor | st02 | (Tanım bloğu) ← vtbn1!C3000 |
+| arac-st02 | `arac-st02.arac-park-ve-fren-lambalari` 4.22 ARAÇ PARK VE FREN LAMBALARI | araclar[].parkFrenLambalari | factor | st02 | (Tanım bloğu) ← vtbn1!C3040 |
+| arac-st02 | `arac-st02.arac-sinyal-lambalari` 4.23 ARAÇ SİNYAL LAMBALARI | araclar[].sinyalLambalari | factor | st02 | (Tanım bloğu) ← vtbn1!C3080 |
+| arac-st02 | `arac-st02.arac-cam-filmleri` 4.24 ARAÇ CAM FİLMLERİ | araclar[].camFilmi | factor | st02 | (Tanım bloğu) ← vtbn1!C3120 |
+| arac-st02 | `arac-st02.arac-amortisor-ve-makas-arizalari` 4.25 ARAÇ AMORTİSÖR VE MAKAS ARIZALARI | araclar[].amortisorMakas | factor | st02 | (Tanım bloğu) ← vtbn1!B3160 |
+| arac-st02 | `arac-st02.direksiyon-rot-ve-rotil-arizalari` 4.25.1 DİREKSİYON, ROT VE ROTİL ARIZALARI | araclar[].direksiyonRot | factor | st02 | (Tanım bloğu) ← vtbn1!B3201 |
+| arac-st02 | `arac-st02.arac-fren-sistemleri` 4.26 ARAÇ FREN SİSTEMLERİ | cardSelect | factor | st02 | (Tanım bloğu) ← vtbn1!B3240 |
+| arac-st02 | `arac-st02.motor-ve-diferansiyel-arizalari` 4.27 MOTOR VE DİFERANSİYEL ARIZALARI | cardSelect | factor | st02 | (Tanım bloğu) ← vtbn1!B3280 |
+| arac-st02 | `arac-st02.sanziman-hidrolik-ve-saft-arizalari` 4.27.1 ŞANZIMAN, HİDROLİK VE ŞAFT ARIZALARI | cardSelect | factor | st02 | (Tanım bloğu) ← Sayfa9!B1 |
+| arac-st02 | `arac-st02.elektrik-ve-elektronik-donanima-bagli-arizalar` 4.27.2 ELEKTRİK VE ELEKTRONİK DONANIMA BAĞLI ARIZALAR | cardSelect | factor | st02 | (Tanım bloğu) ← Sayfa2!B1 |
+| arac-st02 | `arac-st02.arac-ilk-inceleme-ve-kritik-gosterge-tespitleri` 4.28 ARAÇ İLK İNCELEME VE KRİTİK GÖSTERGE TESPİTLERİ | cardSelect | factor | st02 | (Tanım bloğu) ← Sayfa1!B1 |
+| arac-st02 | `arac-st02.arac-aynalari-ve-dolayli-gorus-sistemleri` 4.29 ARAÇ AYNALARI VE DOLAYLI GÖRÜŞ SİSTEMLERİ | cardSelect | factor | st02 | (Tanım bloğu) ← Sayfa10!B1 |
+| arac-st02 | `arac-st02.arac-cam-silecek-ve-cam-yikama-sistemleri` 4.30 ARAÇ CAM SİLECEK VE CAM YIKAMA SİSTEMLERİ | cardSelect | factor | st02 | (Tanım bloğu) ← Sayfa11!B1 |
+| arac-st02 | `arac-st02.lastik-ve-jant-incelemesi` 4.31 LASTİK VE JANT İNCELEMESİ | cardSelect | factor | st02 | (Tanım bloğu) ← Sayfa12!B1 |
+| arac-st02 | `arac-st02.arac-camlari-ve-gorus-yuzeyleri-incelemesi` 4.32 ARAÇ CAMLARI VE GÖRÜŞ YÜZEYLERİ İNCELEMESİ | cardSelect | factor | st02 | (Tanım bloğu) ← Sayfa3!B1 |
+| arac-st02 | `arac-st02.korna-ve-sesli-ikaz-sistemi-incelemesi` 4.33 KORNA VE SESLİ İKAZ SİSTEMİ İNCELEMESİ | cardSelect | factor | st02 | (Tanım bloğu) ← Sayfa4!B1 |
 
-Toplam kart: **262** (ST-02 yol: 44, ST-02 araç: 40; v1 — 3: 31, 4: 50, 5: 22, 6: 15, 9Y: 22).
+Toplam kart: **272** (ST-02 yol: 45, ST-02 araç: 49; v1 — 3: 31, 4: 50, 5: 22, 6: 15, 9Y: 22).
 Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullanılmayan ve taslak olarak taşınan: **73**.
 
 ## 6. Durum kural profilleri (V sütunu IF zincirlerinden)
@@ -774,5 +784,9 @@ Tanım kütüphanesinde numaralı başlık: **230**; rapor sayfalarında kullan�
 - [3] ekDosya koşulu Sorumlu satırına bakıyor: 3!V175 → E183
 - [listeler] v1 DV 112, v2 DV 165, birleşik 261; adlandırılmış taşıma: inceleme-durumu→excel-dv, hakim-savci-tespit→excel-dv, sorumlu→excel-dv, tespit-yontemi→v1-arşiv, tespit-dogrulama→v1-arşiv, delil-kodu→v1-arşiv, skala-5→otomatik, gun-skala→v1-arşiv, siklik→otomatik, yol-kesim→otomatik, mahkeme→excel-dv, rapor-turu→otomatik, firma→v1-arşiv, personel→excel-dv, suc-turu→excel-dv, il→v1-arşiv (v2 bozuk), inceleme-turu→v1-arşiv, gorevlendirme-dayanagi→v1-arşiv
 - [ST-02] 84 Tanım bloğu, 82 tam; '3.' sayfasında 45 kart, 8 hizalı.
+- [ST.02] vtbn1: 83 blok; belge düzenli 11 sayfa (çeklist1, 3, Sayfa13, Sayfa9, Sayfa2, Sayfa1, Sayfa10, Sayfa11, Sayfa12, Sayfa3, Sayfa4).
+- [ST.02] 3: 2.1 GÜN DURUMU vtbn1'de zaten var; belge sayfası atlandı.
+- [ST.02] Sayfa13: 2.1 GÜN DURUMU vtbn1'de zaten var; belge sayfası atlandı.
+- [ST.02] güncellenen 82, eklenen 10, karşılıksız 2, legacy v1 araç kartı 39.
 - [referans] kaynak: v1 (Tanım!G:AA, AG:AI, AT:BX, BY:CN, CU:CZ, DD:DI); v2 farkları: ['il→ilçe: Afyonkarahisar (18→15)', 'mahalle satırı 33523→33510 (boş/kaymış satır: 12)', "KGM 4097→4096; eksik kesim: ['625-03.0', '010-22.7', '885-01.1', '885-01.2', '885-01.3']", "ilçe nüfusu 973→972; eksik: [('ANKARA', 'KALECİK')]", 'il istatistik 82→81 (DS:EH bloğu kaymış)']
 - [yerleşim] data/source/turkiye-il-ilce-mahalle-koy.json: 81 il, 973 ilçe, 74389 mahalle/köy (boş/tek harf atılan: 46); Excel ilçe adı çözümlenemeyen: ['Antalya/Antalya Merkez', 'Aydın/Aydın Merkez', 'Balıkesir/Balıkesir Merkez', 'Denizli/Denizli Merkez', 'Diyarbakır/Diyarbakır Merkez', 'Erzurum/Erzurum Merkez', 'Eskişehir/Eskişehir Merkez', 'Hatay/Hatay Merkez', 'Mersin/Mersin Merkez', 'Kocaeli/Kocaeli Merkez', 'Malatya/Malatya Merkez', 'Manisa/Manisa Merkez', 'Kahramanmaraş/Kahramanmaraş Merkez', 'Mardin/Mardin Merkez', 'Muğla/Muğla Merkez', 'Ordu/Ordu Merkez', 'Sakarya/Sakarya Merkez', 'Samsun/Samsun Merkez', 'Tekirdağ/Tekirdağ Merkez', 'Trabzon/Trabzon Merkez', 'Şanlıurfa/Şanlıurfa Merkez', 'Van/Van Merkez']; ilçe nüfusu olmayan: yok

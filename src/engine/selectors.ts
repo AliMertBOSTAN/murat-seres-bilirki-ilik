@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { ALL_FACTORS, GROUP_ORDER, CONTENT_VERSION, effectiveProfiles } from '@/content'
+import { ALL_FACTORS, GROUP_ORDER, GROUP_META, GROUP_TITLES, CONTENT_VERSION, effectiveProfiles, listItems } from '@/content'
 import type { CaseData } from '@/model/case'
 import { ENTITY_KIND_BY_FACTOR } from '@/model/case'
 import type { FactorDef, FactorEntry, FactorResult } from './types'
@@ -20,13 +20,41 @@ export const PACKAGE_ORDER: Map<string, number> = (() => {
   return m
 })()
 
-/** Ayarlardaki içerik geçersiz kılmalarını uygular; grup sırası GROUP_ORDER, grup içi sıra `order` (yoksa paket sırası). */
+/** Ayarlardaki içerik geçersiz kılmalarını uygular; grup sırası GROUP_ORDER (+ yönetici bölümleri), grup içi sıra `order` (yoksa paket sırası).
+ *  Kaldırılan paket etkenleri atlanır; yöneticinin eklediği etkenler (customFactors) kendi grubunun sonuna eklenir. */
 export function effectiveFactors(settings: Settings): FactorDef[] {
   const ov = settings.contentOverrides
-  const list = ALL_FACTORS.filter((f) => settings.showLegacy || !f.legacy).map((f, i) => ({ def: (ov[f.id] ? ({ ...f, ...ov[f.id] } as FactorDef) : f), i }))
-  const gi = (g: string) => { const k = GROUP_ORDER.indexOf(g); return k < 0 ? GROUP_ORDER.length : k }
-  const ord = (d: FactorDef) => (typeof d.order === 'number' && Number.isFinite(d.order) ? d.order : (PACKAGE_ORDER.get(d.id) ?? 0))
+  const removed = new Set(settings.removedFactors ?? [])
+  const custom = settings.customFactors ?? []
+  const base = [...ALL_FACTORS.filter((f) => !removed.has(f.id) && (settings.showLegacy || !f.legacy)), ...custom.filter((f) => !removed.has(f.id))]
+  const list = base.map((f, i) => ({ def: (ov[f.id] ? ({ ...f, ...ov[f.id] } as FactorDef) : f), i }))
+  const order = groupOrder(settings)
+  const gi = (g: string) => { const k = order.indexOf(g); return k < 0 ? order.length : k }
+  const ord = (d: FactorDef) => (typeof d.order === 'number' && Number.isFinite(d.order) ? d.order : (PACKAGE_ORDER.get(d.id) ?? 1000))
   return list.sort((a, b) => gi(a.def.group) - gi(b.def.group) || ord(a.def) - ord(b.def) || a.i - b.i).map((x) => x.def)
+}
+
+/** Paket grupları + yöneticinin eklediği bölümler (sırayla). */
+export function groupOrder(settings: Pick<Settings, 'customGroups'>): string[] {
+  return [...GROUP_ORDER, ...(settings.customGroups ?? []).map((g) => g.id).filter((id) => !GROUP_ORDER.includes(id))]
+}
+
+export interface GroupInfo { group: string; title: string; perEntity: 'arac' | 'surucu' | 'yolcu' | 'yaya' | null; custom: boolean; template: 'v1' | 'st02'; legacy: boolean; sheet: string }
+/** Menü, rapor ve Ayarlar için tüm bölümler. */
+export function effectiveGroups(settings: Pick<Settings, 'customGroups'>): GroupInfo[] {
+  return [
+    ...GROUP_META.map((g) => ({ group: g.group, title: GROUP_TITLES[g.group] ?? g.group, perEntity: g.perEntity, custom: false, template: g.template, legacy: g.legacy, sheet: g.sheet })),
+    ...(settings.customGroups ?? []).filter((g) => !GROUP_ORDER.includes(g.id)).map((g) => ({ group: g.id, title: g.title, perEntity: g.perEntity, custom: true, template: 'v1' as const, legacy: false, sheet: '' })),
+  ]
+}
+export function groupTitle(settings: Pick<Settings, 'customGroups'>, g: string): string {
+  return GROUP_TITLES[g] ?? settings.customGroups?.find((x) => x.id === g)?.title ?? g
+}
+
+/** Yönetici listesiyle birleşmiş liste öğeleri (bileşenler için). */
+export function useListItems(listId: string | undefined): string[] {
+  const ov = useSettingsStore((s) => s.settings.listOverrides)
+  return useMemo(() => listItems(listId, ov), [listId, ov])
 }
 
 export function evaluateAll(caseData: CaseData, settings: Settings): Map<string, EvaluatedCard> {

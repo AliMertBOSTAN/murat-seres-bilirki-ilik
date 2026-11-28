@@ -22,7 +22,7 @@ export function YerIstatistikPage() {
   const saat = (ist.saatler ?? {}) as Record<string, string>
   const res: IstatistikResult | null = useMemo(() => ref ? computeIstatistik({ il: c.dosya.il, ilce: c.dosya.ilce, yolKesimNo: ist.yolKesimNo as string, yon: Number(ist.yon) || 0, hareket: Number(ist.hareket) || 0, yayaKatsayi: Number(ist.yayaKatsayi) || 0, aracKatsayi: Number(ist.aracKatsayi) || 0, siklikArac: ist.siklikArac as string, siklikYaya: ist.siklikYaya as string, siklikAracCarpan: Number(ist.siklikAracCarpan) || 0, siklikYayaCarpan: Number(ist.siklikYayaCarpan) || 0 }, ref,
     { sabit1: C.oranSabitleri.sabit1_D23, sabit2: C.oranSabitleri.sabit2_G23, sabit3: C.oranSabitleri.sabit3_K23, sabit4: C.oranSabitleri.sabit4_O23, riskKatsayisi: C.riskKatsayisi_AC12, siklikTablosu: C.siklikTablosu, siklikEslemesi: C.siklikEslemesi_AD14, duzeltilmisSiklik: settings.duzeltmeler.siklikEslemesi }) : null, [c, ref, settings.duzeltmeler.siklikEslemesi, ist])
-  const kesimler = useMemo(() => ref ? ref.kgm.filter((k) => k.key).map((k) => k.key as string) : listItems('yol-kesim'), [ref])
+  const kesimler = useMemo(() => ref ? ref.kgm.filter((k) => k.key).map((k) => k.key as string) : listItems('yol-kesim', settings.listOverrides), [ref, settings.listOverrides])
   const blocks = (ISTATISTIK_METINLERI as { blocks: { title: string; cell: string; items: { text: string; weight?: number }[] }[] }).blocks
   const secimler = (ist.metinSecimleri ?? {}) as Record<string, string[]>
   const toggle = (blockTitle: string, text: string) => { const cur = secimler[blockTitle] ?? []; setField(`istatistik.metinSecimleri.${blockTitle.replace(/[.\[\]]/g, '')}`, cur.includes(text) ? cur.filter((t) => t !== text) : [...cur, text]) }

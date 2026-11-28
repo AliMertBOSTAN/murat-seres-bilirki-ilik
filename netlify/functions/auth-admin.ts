@@ -6,5 +6,5 @@ export default async (req: Request) => {
   if (!secret) return json({ error: 'ADMIN_PASSCODE tanımlı değil' }, 500)
   const { passcode } = (await req.json().catch(() => ({}))) as { passcode?: string }
   if (!passcode || passcode !== secret) return json({ error: 'Parola hatalı' }, 401)
-  return json({ token: await issueToken(secret), expiresIn: 7200 })
+  return json({ token: await issueToken(secret, 2 * 60 * 60 * 1000, { role: 'admin', username: 'admin' }), expiresIn: 7200 })
 }

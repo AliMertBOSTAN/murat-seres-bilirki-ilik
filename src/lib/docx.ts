@@ -3,8 +3,8 @@ import type { CaseData } from '@/model/case'
 import type { EvaluatedCard } from '@/engine/selectors'
 import type { Settings } from '@/store/settingsStore'
 import { download } from './io'
-import { GROUP_TITLES, CONTENT_VERSION, PARTY_LABELS } from '@/content'
-import { keyOf } from '@/engine/selectors'
+import { CONTENT_VERSION, PARTY_LABELS } from '@/content'
+import { keyOf, groupTitle } from '@/engine/selectors'
 import { formatDateTR } from '@/engine/excel-compat'
 
 /** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil) ve hariç tutulan kart anahtarları. */
@@ -36,7 +36,7 @@ export async function exportDocx(c: CaseData, _titles: string[], summary: { rows
     if (k.def.draft && !settings.reportShowDrafts) continue
     // Rapor içeriği seçimi: bölüm kapalıysa veya kart hariç tutulduysa atla
     if (!dahil(k.def.group) || secim.haricKartlar.has(keyOf(k.def.id, k.entityIndex))) continue
-    if (k.def.group !== lastGroup) { children.push(new Paragraph({ text: GROUP_TITLES[k.def.group] ?? k.def.group, heading: HeadingLevel.HEADING_1 })); lastGroup = k.def.group }
+    if (k.def.group !== lastGroup) { children.push(new Paragraph({ text: groupTitle(settings, k.def.group), heading: HeadingLevel.HEADING_1 })); lastGroup = k.def.group }
     const r = k.result, e = k.entry
     children.push(new Paragraph({ text: `${k.def.title}${k.entityIndex !== null ? ` (#${k.entityIndex + 1})` : ''}`, heading: HeadingLevel.HEADING_2 }))
     const rows: [string, string][] = r.st02 ? [

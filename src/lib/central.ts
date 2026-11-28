@@ -13,12 +13,45 @@ export async function adminLogin(passcode: string): Promise<string | null> {
   return passcode === 'seres' ? `local.${Date.now()}` : null
 }
 
+export interface CentralSnapshot { settings: Settings | null; publishedAt?: string; publishedBy?: string }
+
+/** Merkezi (yayımlı) ayarı okur. `null`: merkez erişilemiyor (statik önizleme / çevrimdışı); `{settings:null}`: henüz yayın yok. */
+export async function pullCentral(): Promise<CentralSnapshot | null> {
+  try {
+    const r = await fetch(`${base}/settings-get`, { cache: 'no-store' })
+    if (!r.ok || !(r.headers.get('content-type') ?? '').includes('application/json')) return null
+    const j = (await r.json()) as { settings?: Settings | null; publishedAt?: string; publishedBy?: string; error?: string }
+    if (j.error && !j.settings) return null
+    return { settings: j.settings ?? null, publishedAt: j.publishedAt, publishedBy: j.publishedBy }
+  } catch { return null }
+}
+
+/** Geriye uyumluluk: yalnız ayar nesnesi. */
 export async function pullCentralSettings(): Promise<Settings | null> {
-  try { const r = await fetch(`${base}/settings-get`); if (!r.ok) return null; const j = (await r.json()) as { settings?: Settings }; return j.settings ?? null } catch { return null }
+  return (await pullCentral())?.settings ?? null
+}
+
+export type PushResult =
+  | { ok: true; publishedAt?: string; publishedBy?: string }
+  | { ok: false; reason: 'conflict'; current?: { version?: string; hash?: string; publishedAt?: string; publishedBy?: string } }
+  | { ok: false; reason: 'yetki' | 'cevrimdisi' | 'hata'; message: string }
+
+/** Yayınlar. `baseHash`: taslağın dayandığı merkezi sürüm; merkez o arada değiştiyse 409 (conflict) döner. */
+export async function pushCentral(s: Settings, token: string, baseHash: string | null, force = false): Promise<PushResult> {
+  try {
+    const r = await fetch(`${base}/settings-put`, { method: 'PUT', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ settings: s, baseHash: baseHash ?? undefined, force }) })
+    const isJson = (r.headers.get('content-type') ?? '').includes('application/json')
+    const j = isJson ? ((await r.json()) as { error?: string; publishedAt?: string; publishedBy?: string; current?: { version?: string; hash?: string; publishedAt?: string; publishedBy?: string } }) : {}
+    if (r.ok && isJson) return { ok: true, publishedAt: j.publishedAt, publishedBy: j.publishedBy }
+    if (r.status === 409) return { ok: false, reason: 'conflict', current: j.current }
+    if (r.status === 401 || r.status === 403) return { ok: false, reason: 'yetki', message: `${j.error ?? 'Yetkisiz'} — yönetici olarak yeniden giriş yapın.` }
+    if (!isJson) return { ok: false, reason: 'cevrimdisi', message: 'Merkezi depo bu ortamda yok (statik önizleme). `npm run dev`, `netlify dev` ya da Netlify üzerinde çalıştırın.' }
+    return { ok: false, reason: 'hata', message: j.error ?? `HTTP ${r.status}` }
+  } catch { return { ok: false, reason: 'cevrimdisi', message: 'Sunucuya ulaşılamadı.' } }
 }
 
 export async function pushCentralSettings(s: Settings, token: string): Promise<boolean> {
-  try { const r = await fetch(`${base}/settings-put`, { method: 'PUT', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ settings: s }) }); return r.ok } catch { return false }
+  return (await pushCentral(s, token, null, true)).ok
 }
 
 /* ---------------- Kullanıcı girişi (iki rollü demo kapısı) ---------------- */

@@ -647,7 +647,7 @@ def build_knowledge_v2(V1, V2, out, note, inconsistency, st02_factors):
                 for part in re.split(r"\s*;\s*", k):
                     part = part.strip()
                     if part and part not in st_codes:
-                        st_codes[part] = {"kod": part, "ad": clean(it.get("ad") or it.get("metin") or it.get("alan")), "kaynak": f"Tanım!satır {it.get('row')}", "etken": f["id"], "tur": kind}
+                        st_codes[part] = {"kod": part, "ad": clean(it.get("ad") or it.get("metin") or it.get("alan")), "kaynak": f"{(f.get('sourceRef') or {}).get('library', {}).get('sheet') or 'Tanım'}!satır {it.get('row')}", "etken": f["id"], "tur": kind}
     ev["st02Codes"] = list(st_codes.values())
     ev["note"] = (ev.get("note") or "") + " v2: Tanım!C2000:E2080 merkezi liste ve Sayfa5 eşlemesi yeni Excel'de yok (v1 arşivi); ST-02 blok kodları st02Codes altında."
     out("content/core/evidence-codes.json", ev)
