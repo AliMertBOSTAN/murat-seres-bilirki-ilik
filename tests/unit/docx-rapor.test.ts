@@ -37,7 +37,7 @@ function ozet(c: CaseData, s: Settings) {
   const sm = buildSummary([...all.values()].map((k) => ({ def: k.def, result: k.result, muteala: String(k.entry?.muteala ?? '') })))
   return { all, summary: { ...sm, etken: sm.rows.filter((r) => r.durum === 'ETKEN').length, incelenmeli: sm.rows.filter((r) => r.durum === 'İNCELENMELİ').length } }
 }
-const metin = (b: DocxBlok): string => b.tur === 'bosluk' ? '' : b.tur === 'tablo' ? [...(b.basliklar ?? []), ...b.satirlar.flat()].join(' | ') : typeof b.metin === 'string' ? b.metin : b.metin.map((m) => m.metin).join('')
+const metin = (b: DocxBlok): string => b.tur === 'bosluk' ? '' : b.tur === 'gorseller' ? b.ogeler.map((o) => o.etiket).join(' | ') : b.tur === 'tablo' ? [...(b.basliklar ?? []), ...b.satirlar.flat()].join(' | ') : typeof b.metin === 'string' ? b.metin : b.metin.map((m) => m.metin).join('')
 const basliklar = (m: DocxBlok[]) => m.filter((b) => b.tur === 'baslik').map(metin)
 
 describe('DOCX raporu: A4 önizlemedeki bölümler', () => {

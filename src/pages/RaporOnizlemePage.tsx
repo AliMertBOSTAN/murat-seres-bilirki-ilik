@@ -16,7 +16,10 @@ import { formatDateTR, parseNumberTR, eqTR } from '@/engine/excel-compat'
 import { legalParagraphs, legalVariant } from './AciklamalarPage'
 import { ENTITY_KINDS, type CaseData } from '@/model/case'
 import type { ModuleDefinition } from '@/modules/types'
-import { bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, raporModulleri, raporSirasi, raporGruplari, raporPlani, tarafSatirlari, yerZamanSatirlari } from '@/lib/rapor'
+import { bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, raporModulleri, raporSirasi, raporGruplari, raporPlani, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, type RaporEkOgesi } from '@/lib/rapor'
+import { useEkUrl } from '@/components/EkListesi'
+import { boyutMetni } from '@/lib/ekler'
+import { raporGorselleri } from '@/lib/ekDepo'
 import { NormatifRaporBlok } from '@/components/NormatifPanel'
 import type { EvaluatedCard } from '@/engine/selectors'
 
@@ -94,7 +97,7 @@ export function RaporOnizlemePage() {
   const toggleDurum = (id: string, on: boolean) => { const next = new Set(haricDurum); if (on) next.delete(id); else next.add(id); setField('rapor.haricDurumlar', [...next]) }
   const yalnizDurum = (id: string) => setField('rapor.haricDurumlar', DURUM_KATEGORILERI.map((d) => d.id).filter((x) => x !== id))
   const etkinModuller = raporModulleri(settings)
-  const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), 'sonuc']
+  const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, 'sonuc']
   const tumKartAnahtarlari = groups.flatMap((x) => x.cards.map((k) => keyOf(k.def.id, k.entityIndex)))
   const setHaric = (next: Set<string>) => setField('rapor.haricKartlar', [...next])
   const toggleKart = (k: EvaluatedCard, on: boolean) => { const next = new Set(haric); const key = keyOf(k.def.id, k.entityIndex); if (on) next.delete(key); else next.add(key); setHaric(next) }
@@ -105,6 +108,10 @@ export function RaporOnizlemePage() {
 
   const plan = raporPlani(c, settings, all, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum })
   const raporKartlari: EvaluatedCard[] = plan.flatMap((b) => b.tur === 'kartlar' ? b.list : [])
+  // Ekler — Fotoğraflar: seçim panelinde kutu yalnız rapora eklenecek ek varken; kartlarda "Ek: Fotoğraf n"
+  const ekBolumu = plan.find((b): b is Extract<typeof b, { tur: 'ekler' }> => b.tur === 'ekler')
+  const ekAdayVar = raporEkleri(c, raporKartlari).ogeler.length > 0
+  const fotoNo = (k: EvaluatedCard) => ekBolumu?.kartFoto[keyOf(k.def.id, k.entityIndex)]
   for (const b of plan) {
     // Kapak
     if (b.tur === 'kapak') pages.push({ title: 'Kapak', body: (
@@ -137,11 +144,24 @@ export function RaporOnizlemePage() {
         pages.push({ title: `${groupTitle(settings, g)}${idx !== null ? ` — ${ek?.singular} ${idx + 1}` : ''}`, logo: LOGO[g], body: (
           <div className="text-[11px]">
             {i === 0 && <h2 className="my-2 text-center text-sm font-bold">{title}{idx !== null ? ` — ${(ek?.singular ?? '').toLocaleUpperCase('tr-TR')} ${idx + 1}` : ''}</h2>}
-            {list.slice(i, i + 3).map((k) => <KartBlok key={k.def.id} k={k} kisa={settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı')} showProv={showProv} vurgula={vurgula} />)}
+            {list.slice(i, i + 3).map((k) => <KartBlok key={k.def.id} k={k} kisa={settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı')} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo(k)} />)}
           </div>) })
       }
     }
     // Normatif kurallar: sürücü / yaya / yolcu kartlarının ardından; yol ve çevre (dosya) 2. Yol Elemanları'nın ardından
+    // Ekler — Fotoğraflar: sayfa başına 4 görsel (2 × 2); diğer dosyalar son sayfada adıyla
+    else if (b.tur === 'ekler') {
+      const foto = b.ogeler.filter((o) => o.no), diger = b.ogeler.filter((o) => !o.no)
+      const parca = Math.max(1, Math.ceil(foto.length / 4))
+      for (let i = 0; i < parca; i++) pages.push({ title: 'Ekler — Fotoğraflar', body: (
+        <div className="text-[11px]" data-testid="rapor-ekler">
+          {i === 0 && <h2 className="my-3 text-center text-base font-bold">EKLER — FOTOĞRAFLAR</h2>}
+          {foto.length > 0 && <div className="grid grid-cols-2 gap-4">{foto.slice(i * 4, i * 4 + 4).map((o) => <RaporFoto key={o.meta.id} caseId={c.id} o={o} />)}</div>}
+          {i === parca - 1 && diger.length > 0 && <div className="mt-4 break-inside-avoid"><div className="mb-1 font-bold">Diğer ekler</div><table className="w-full border-collapse"><thead><tr><th className="border border-black px-2 py-0.5 text-left">Ek</th><th className="border border-black px-2 py-0.5 text-left">Bölüm</th><th className="border border-black px-2 py-0.5 text-left">Açıklama</th></tr></thead><tbody>
+            {diger.map((o) => <tr key={o.meta.id}><td className="border border-black px-2 py-0.5">{o.meta.name} ({boyutMetni(o.meta.size)})</td><td className="border border-black px-2 py-0.5">{o.grup}</td><td className="border border-black px-2 py-0.5">{o.meta.aciklama}</td></tr>)}
+          </tbody></table></div>}
+        </div>) })
+    }
     else if (b.tur === 'normatif') pages.push({ title: b.kapsam === 'dosya' ? `${groupTitle(settings, b.g)} · Yol ve çevre normatif kuralları` : `${groupTitle(settings, b.g)} — ${b.ek?.singular} ${b.idx! + 1} · Normatif kurallar`, logo: LOGO[b.g], body: <NormatifRaporBlok kapsam={b.kapsam} veri={b.veri} yolHizi={(c.kazaYeri as Record<string, unknown>).azamiHiz} overrides={settings.normatifOverrides} /> })
   }
   // Sonuç
@@ -163,7 +183,7 @@ export function RaporOnizlemePage() {
   return (
     <div>
       <PageHeader title="Rapor Önizleme — A4 Belge Modu" subtitle={`${pages.length} sayfa. Excel sayfa sırası: Kapak → Taraflar → 1. → 2. → 3. (ST-02) → 4 → 5 → 6 → 9Y → modüller → Sonuç.`}
-        actions={<><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" disabled={!!engel} title={engel ?? undefined} onClick={() => void ciktiIzni('docx').then((ok) => { if (ok) return import('@/lib/docx').then((m) => m.exportDocx(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum })) })}>DOCX</button><button className="btn-primary" disabled={!!engel} title={engel ?? undefined} onClick={() => void yazdir()}>PDF / Yazdır</button></>} />
+        actions={<><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" disabled={!!engel} title={engel ?? undefined} onClick={() => void ciktiIzni('docx').then((ok) => { if (ok) return Promise.all([import('@/lib/docx'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportDocx(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller)) })}>DOCX</button><button className="btn-primary" disabled={!!engel} title={engel ?? undefined} onClick={() => void yazdir()}>PDF / Yazdır</button></>} />
       {(uyari ?? engel) && <div role="alert" data-testid="rapor-engel" className="no-print -mt-2 mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{uyari ?? engel}</div>}
       {!engel && typeof user?.kalanPdf === 'number' && <p className="no-print -mt-2 mb-3 text-xs text-gri">Kalan rapor çıktısı hakkı (PDF + DOCX): <b>{user.kalanPdf}</b>{user.pdfSiniri != null ? ` / ${user.pdfSiniri}` : ''}</p>}
       <div className="no-print -mt-3 mb-4 flex flex-wrap items-center gap-2">
@@ -196,6 +216,7 @@ export function RaporOnizlemePage() {
                   )
                 })}
                 {etkinModuller.filter((m) => m.manifest.reportSections?.some((x) => x.after === 'sonuc-oncesi')).map((m) => <li key={m.manifest.id}><BolumKutusu checked={dahil(modulBolumId(m)) && modulRapordaMi(c, m)} onChange={(v) => { setField(`rapor.bolumler.${modulBolumId(m)}`, v); if (m.manifest.id === 'sorumluluk') setField('modules.sorumluluk.raporaEkle', v) }} label={<span>{m.manifest.reportSections![0].title} <Badge tone="cam" className="ml-1">modül</Badge></span>} /></li>)}
+                {ekAdayVar && <li><BolumKutusu checked={dahil(EKLER_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${EKLER_BOLUMU.id}`, v)} label={EKLER_BOLUMU.label} /></li>}
                 <li><BolumKutusu checked={dahil('sonuc')} onChange={(v) => setField('rapor.bolumler.sonuc', v)} label="Sonuç ve imza" /></li>
               </ul>
               <p className="mt-3 text-[11px] text-gri">Seçimler Dosya ile birlikte saklanır; DOCX ve yazdırma aynı içeriği kullanır. Hariç tutulan kart: {haric.size}.</p>
@@ -287,7 +308,7 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
 }
 
 /** ST-02 kartının rapor bloğu ('3.' sayfası düzeni: 1. Tanım … 8. Tedbir, Mütalaa, Sorumlu). */
-function St02Blok({ k, kisa, showProv, vurgula }: { k: EvaluatedCard; kisa: boolean; showProv: boolean; vurgula: boolean }) {
+function St02Blok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; kisa: boolean; showProv: boolean; vurgula: boolean; fotoNo?: number[] }) {
   const r = k.result, d = k.def, e = k.entry, s = r.st02!
   const dereceBos = !s.derece
   const mutealaBos = (r.durum === 'ETKEN' || r.durum === 'İNCELENMELİ') && !e?.muteala
@@ -312,8 +333,22 @@ function St02Blok({ k, kisa, showProv, vurgula }: { k: EvaluatedCard; kisa: bool
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">Sorumlu Tespiti</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Hâkim / Savcı Tespit</td><td className="border-t border-black px-2 py-0.5">{e?.hakimSavciTespit}</td></tr>
         </>}
         {showProv && <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[9px] text-gray-600">{r.provenance.map((p) => `${p.step}: ${p.detail}${p.source ? ` [${p.source}]` : ''}`).join(' · ')}</td></tr>}
+        {fotoNo?.length ? <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[10px]">{fotoNoMetni(fotoNo)}</td></tr> : null}
       </tbody></table>
     </div>
+  )
+}
+
+/** Rapordaki ek görseli (A4 ızgarasında; içerik IndexedDB'den / gerekirse sunucudan) */
+function RaporFoto({ caseId, o }: { caseId: string; o: RaporEkOgesi }) {
+  const { url, durum } = useEkUrl(caseId, o.meta)
+  return (
+    <figure className="break-inside-avoid text-center">
+      <div className="flex h-[95mm] items-center justify-center border border-gray-300 bg-white">
+        {url ? <img src={url} alt={fotoEtiketi(o)} className="max-h-full max-w-full object-contain" /> : <span className="text-[10px] italic text-gray-500">{durum === 'yok' ? 'Görsel bu cihazda bulunamadı' : 'Yükleniyor…'}</span>}
+      </div>
+      <figcaption className="mt-1 text-[10px]">{fotoEtiketi(o)}</figcaption>
+    </figure>
   )
 }
 
@@ -371,9 +406,9 @@ function GrupSecimi({ g, cards, dahil, onGrup, kartDahil, durumDisi, onKart }: {
   )
 }
 
-function KartBlok({ k, kisa, showProv, vurgula }: { k: EvaluatedCard; kisa: boolean; showProv: boolean; vurgula: boolean }) {
+function KartBlok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; kisa: boolean; showProv: boolean; vurgula: boolean; fotoNo?: number[] }) {
   const r = k.result, d = k.def, e = k.entry
-  if (r.st02) return <St02Blok k={k} kisa={kisa} showProv={showProv} vurgula={vurgula} />
+  if (r.st02) return <St02Blok k={k} kisa={kisa} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo} />
   // Eksik alan vurgusu: ekranda sarı arka plan, yazdırmada arka plan kalkar ama metin kalır
   const incelemeBos = !r.incelemeDurumu
   const mutealaBos = (r.durum === 'ETKEN' || r.durum === 'İNCELENMELİ') && !e?.muteala
@@ -393,6 +428,7 @@ function KartBlok({ k, kisa, showProv, vurgula }: { k: EvaluatedCard; kisa: bool
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">Tespit Yöntemi</td><td className="border-t border-black px-2 py-0.5">{(e?.tespit?.yontemler ?? []).filter(Boolean).join(', ')} {e?.tespit?.delilKodu && <>· Delil Kodu <b>{e.tespit.delilKodu}</b></>} {e?.tespit?.puanlar?.filter((p) => p !== null && p !== undefined).length ? `· Puan ${e.tespit.puanlar.join('/')}` : ''} {e?.tespit?.dogrulama && `· ${e.tespit.dogrulama}`}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Sorumlu</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu} {e?.hakimSavciTespit && <span className="text-[10px]">· {e.hakimSavciTespit}</span>}</td></tr>
         </>}
         {showProv && <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[9px] text-gray-600">{r.provenance.map((p) => `${p.step}: ${p.detail}${p.source ? ` [${p.source}]` : ''}`).join(' · ')}</td></tr>}
+        {fotoNo?.length ? <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[10px]">{fotoNoMetni(fotoNo)}</td></tr> : null}
       </tbody></table>
     </div>
   )
