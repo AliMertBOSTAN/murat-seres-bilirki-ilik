@@ -10,6 +10,7 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { getPath } from '@/engine/path'
 import { Badge, Field, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
 import type { RaporBlok } from '@/modules/types'
+import { normatifOnerileri, type NormatifOneri } from '@/modules/normatifOneri'
 import { HIZ_BANTLARI, NORMATIF, hesaplaListe, listelerOf, normalizeVeri, seciliListeler, cevapVar, type ListeSonuc, type NormatifCevap, type NormatifKapsam, type NormatifKayit, type NormatifListe, type NormatifVeri } from '@/engine/normatif'
 
 const CEVAPLAR = ['Evet', 'Hayır', 'Belirsiz', 'Aranmadı'] as const
@@ -29,7 +30,18 @@ function Ozet({ r }: { r: ListeSonuc }) {
   )
 }
 
-function ListeBolumu({ liste, kayit, yolHizi, onChange, onRemove }: { liste: NormatifListe; kayit: NormatifKayit; yolHizi: unknown; onChange: (k: NormatifKayit) => void; onRemove?: () => void }) {
+/** Modül önerisi (ör. Kavşak Analizi): bilirkişi "Uygula" demeden cevaba yazılmaz. */
+function OneriCipi({ o, uygulandi, onUygula }: { o: NormatifOneri; uygulandi: boolean; onUygula: () => void }) {
+  return (
+    <div data-normatif-oneri className="mt-1 flex flex-wrap items-center gap-1 text-[10px]" title={o.gerekce}>
+      <span className="rounded-full border border-camgobegi/50 bg-camgobegi-100 px-1.5 py-0.5 text-lacivert">{o.kaynak} önerisi: <b>{o.cevap}</b></span>
+      {uygulandi ? <span className="text-green-700">✓</span> : <button type="button" className="btn-ghost !px-1 !py-0 text-[10px]" onClick={onUygula}>Uygula</button>}
+      <span className="basis-full text-gri">{o.gerekce}</span>
+    </div>
+  )
+}
+
+function ListeBolumu({ liste, kayit, yolHizi, onChange, onRemove, oneriler = {} }: { liste: NormatifListe; kayit: NormatifKayit; yolHizi: unknown; onChange: (k: NormatifKayit) => void; onRemove?: () => void; oneriler?: Record<string, NormatifOneri> }) {
   const showRefs = useSettingsStore((s) => s.settings.showExcelRefs)
   const r = hesaplaListe(liste, kayit, yolHizi)
   const set = (patch: Partial<NormatifKayit>) => onChange({ ...kayit, ...patch })
@@ -73,7 +85,8 @@ function ListeBolumu({ liste, kayit, yolHizi, onChange, onRemove }: { liste: Nor
                   <td className="w-8 px-2 py-1 font-mono text-[11px] text-gri">{m.no || ++sira}</td>
                   <td className="px-2 py-1 text-xs leading-snug">{m.metin}{m.aciklama && <span className="block text-[10px] text-gri">{m.aciklama}</span>}{showRefs && <span className="ml-1 font-mono text-[9px] text-gri">{m.kaynak}</span>}</td>
                   {liste.tur === 'olcekli' && <td className="w-32 px-2 py-1"><Select options={NORMATIF.seviyeler.map((s) => ({ value: String(s.deger), label: `${s.deger} — ${s.ad}` }))} value={String((kayit.seviyeler ?? {})[m.key] ?? '')} onChange={(v) => setSeviye(m.key, v)} placeholder="—" className="!py-0.5 !text-xs" /></td>}
-                  <td className="w-[19rem] px-2 py-1"><Segmented options={[...CEVAPLAR]} value={c} onChange={(v) => setCevap(m.key, v as NormatifCevap)} size="xs" /></td>
+                  <td className="w-[19rem] px-2 py-1"><Segmented options={[...CEVAPLAR]} value={c} onChange={(v) => setCevap(m.key, v as NormatifCevap)} size="xs" />
+                    {oneriler[m.key] && <OneriCipi o={oneriler[m.key]} uygulandi={c === oneriler[m.key].cevap} onUygula={() => setCevap(m.key, oneriler[m.key].cevap)} />}</td>
                   <td className="w-14 px-2 py-1 text-right font-mono text-xs">{r.puanlar[m.key] ? fmt(r.puanlar[m.key]) : ''}</td>
                 </tr>,
               ]
@@ -93,6 +106,8 @@ export function NormatifPanel({ kapsam, index }: { kapsam: NormatifKapsam; index
   const c = useCaseStore((s) => s.caseData)
   const setField = useCaseStore((s) => s.setField)
   const ov = useSettingsStore((s) => s.settings.normatifOverrides)
+  const settings = useSettingsStore((s) => s.settings)
+  const oneriler = useMemo(() => normatifOnerileri(c, settings, kapsam, index), [c, settings, kapsam, index])
   const [acik, setAcik] = useState(true)
   const yol = normatifYolu(kapsam, index)
   const veri = normalizeVeri(kapsam, getPath(c, yol))
@@ -124,7 +139,7 @@ export function NormatifPanel({ kapsam, index }: { kapsam: NormatifKapsam; index
           )}
           {!secili.length && <p className="rounded-lg bg-krem/60 p-3 text-sm text-gri">Olaya uyan kural listesini ekleyin{kapsam === 'surucu' ? ' (ör. Kavşaklarda sürücü normatif kuralları; motosiklet ya da park gerekiyorsa onları da)' : ''}.</p>}
           {secili.map((l) => (
-            <ListeBolumu key={l.id} liste={l} kayit={veri.kayit?.[l.id] ?? {}} yolHizi={yolHizi}
+            <ListeBolumu key={l.id} liste={l} kayit={veri.kayit?.[l.id] ?? {}} yolHizi={yolHizi} oneriler={oneriler[l.id]}
               onChange={(k) => save({ ...veri, listeler: veri.listeler ?? secili.map((x) => x.id), kayit: { ...(veri.kayit ?? {}), [l.id]: k } })}
               onRemove={tum.length > 1 ? () => save({ ...veri, listeler: (veri.listeler ?? []).filter((x) => x !== l.id) }) : undefined} />
           ))}

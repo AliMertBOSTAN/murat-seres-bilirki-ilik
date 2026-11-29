@@ -172,6 +172,25 @@ function doldur(): CaseData {
       x0Min: 5, x0Max: 7, y0Min: -3.5, y0Max: -2.5, vxMin: -25, vxMax: -15, veriKaynagi: 'Tanık / beyan', not: 'Motosiklet R46 kapsamı dışında; değerlendirme bilgi amaçlıdır.' },
   ]
   cd.araclar.forEach((a, i) => { (a as Record<string, unknown>).ayna = aynaOrnek[i % 3] })
+  // Kavşak Analizi: dört kollu ışıklı kavşak (Atatürk Bulvarı ana yol), 2. araç sarıda ikilem bölgesinde, kırmızıda giriş
+  cd.modules.kavsak = {
+    kollar: [
+      { ad: 'Atatürk Bulvarı (güney)', yon: 180, yolTuru: 'Ana yol (işaretle belirlenmiş)', bolunmus: 'Evet', kontrol: 'Işık', flasor: 'Sarı' },
+      { ad: 'Kumrular Caddesi (doğu)', yon: 90, yolTuru: 'Tali yol', bolunmus: 'Hayır', kontrol: 'Işık', flasor: 'Kırmızı' },
+      { ad: 'Atatürk Bulvarı (kuzey)', yon: 0, yolTuru: 'Ana yol (işaretle belirlenmiş)', bolunmus: 'Evet', kontrol: 'Işık', flasor: 'Sarı' },
+      { ad: 'Ziya Gökalp Caddesi (batı)', yon: 270, yolTuru: 'Tali yol', bolunmus: 'Hayır', kontrol: 'Işık', flasor: 'Kırmızı' },
+    ],
+    donel: 'Hayır', isikDurumu: 'Normal çalışıyor', tikaniklik: 'Hayır', anaYolSerit: 4, ciftKonum: 'Sağdan',
+    sinyal: { sari: 3, tumKirmizi: 1, W: 20, egim: 0, hiz: 50, kaynak: 'Belediye faz planı' },
+    inceleme: { olcumYontemi: 'Keşifte lazer metre ile ölçüldü; kroki ölçekli plana işlendi', gorusEngeli: 'Güneydoğu köşesinde reklam panosu; karar noktası kenar çizgisinden 4,4 m geride', sinyalKaynakNotu: 'Büyükşehir Belediyesi faz planı (sarı 3 s, tüm kırmızı 1 s); MOBESE kaydıyla doğrulandı', degerlendirme: 'Geçiş hakkı, görüş ve sinyal süreleri birlikte değerlendirildi' },
+  }
+  const kavsakArac = [
+    { kol: 1, hareket: 'Düz', isik: 'Yeşil', gorevliIsareti: 'Görevli yok', sariMesafe: 70, girisZamani: 0.5, gorusMesafesi: 40, ucgenGorus: 90, gecisUstunlugu: 'Hayır', rayli: 'Hayır' },
+    { kol: 2, hareket: 'Düz', isik: 'Sarı', gorevliIsareti: 'Görevli yok', sariMesafe: 44, girisZamani: 3.4, gorusMesafesi: 30, ucgenGorus: 60, gecisUstunlugu: 'Hayır', rayli: 'Hayır' },
+    { kol: 3, hareket: 'Sola dönüş', isik: 'Yeşil', gorevliIsareti: 'Görevli yok', sariMesafe: 25, girisZamani: 1.2, gorusMesafesi: 35, ucgenGorus: 75, gecisUstunlugu: 'Hayır', rayli: 'Hayır' },
+  ]
+  cd.araclar.forEach((a, i) => { (a as Record<string, unknown>).kavsak = kavsakArac[i % 3] })
+  cd.yayalar.forEach((y, i) => { (y as Record<string, unknown>).kavsak = { kol: [4, 2, 1][i % 3], isik: ['Yaya yeşil', 'Yaya kırmızı', 'Işık yok'][i % 3], gecitte: ['Evet', 'Hayır', 'Evet'][i % 3] } })
   // Veri girişinde "etkili olabilir" işaretleri (kartlarda / bölüm sayfalarında uyarı)
   cd.etkili = ['yolCevre.gunDurumu', 'yolCevre.havaDurumu', 'suruculer[0].alkol', 'suruculer[2].gfh.gorusMesafesi', 'suruculer[1].psikoFizikselSuphe', 'araclar[0].cinsi', 'yayalar[1].kazaSonucu']
   cd.normatif = veri(NORMATIF.listeler.filter((l) => l.kapsam === 'dosya').map((l) => l.id), 0, (id) => ({ sorumluKurum: 'Çankaya Belediyesi', ...(NORMATIF.listeler.find((l) => l.id === id)!.bant.tur === 'hiz' ? { hiz: 50 } : {}) }))

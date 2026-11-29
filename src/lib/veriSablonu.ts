@@ -21,6 +21,7 @@ import { getPath, setPath } from '@/engine/path'
 import { kosulSecimEslesir } from '@/engine/selectors'
 import { GFH_SABLON_ALANLARI } from '@/modules/gorus-fren-hiz/alanlar'
 import { AYNA_SABLON_ALANLARI } from '@/modules/ayna/alanlar'
+import { SABLON_KOL_SAYISI, kavsakDosyaSablonAlanlari, kavsakVarlikSablonAlanlari } from '@/modules/kavsak/alanlar'
 import { IZ_MODUL_ID, IZ_TURLERI, IZ_VARSAYILAN } from '@/modules/iz-analizi/ayar'
 import { IZ_ALANLARI, alanUygun, hucreOku, hucreYaz, secenekler, turOku } from '@/modules/iz-analizi/alanlar'
 import { izVerisi, type IzKaydi } from '@/modules/iz-analizi/compute'
@@ -45,7 +46,7 @@ const KAPSAM_KOD = Object.fromEntries(Object.entries(KAPSAM_ADI).map(([k, v]) =>
 const KAPSAM_VARLIK: Record<NormatifKapsam, EntityKind | null> = { surucu: 'suruculer', yaya: 'yayalar', yolcu: 'yolcular', dosya: null }
 
 /** Dosya sayfasındaki tekil alanlar: Giriş + Veri Girişi tekil alanları + şablonun ek alanları (tekilleştirilmiş). */
-export function dosyaAlanlari(): { path: string; bolum: string; label: string; listKey: string | null; options: string[] }[] {
+export function dosyaAlanlari(kolSayisi = SABLON_KOL_SAYISI): { path: string; bolum: string; label: string; listKey: string | null; options: string[] }[] {
   const seen = new Set<string>()
   const out: ReturnType<typeof dosyaAlanlari> = []
   const add = (path: string, bolum: string, label: string, listId: string | null, options: string[] | null) => {
@@ -65,6 +66,8 @@ export function dosyaAlanlari(): { path: string; bolum: string; label: string; l
   add('kazaYeri.azamiHizOnerisi', 'yer-zaman', 'Kaza yeri azami hız önerisi (km/s)', null, null)
   add('kazaYeri.konum.lat', 'yer-zaman', 'Konum — enlem', null, null)
   add('kazaYeri.konum.lon', 'yer-zaman', 'Konum — boylam', null, null)
+  // Kavşak Analizi: kollar (en az SABLON_KOL_SAYISI satır), kontrol, sinyal, inceleme kayıtları
+  for (const f of kavsakDosyaSablonAlanlari(kolSayisi)) add(f.path, 'yol-cevre', f.label, f.listId, f.options)
   // İstatistik ve Risk modülü: KGM kesimi (1. Kazanın Yeri sayfası) ve kesim kaza verisi
   add('istatistik.yolKesimNo', 'yer-zaman', `${IR_KISA} · KGM yol / kesim no (ör. 400-19.1)`, null, null)
   for (const a of IR_ALANLARI) add(a.path, 'yer-zaman', `${IR_KISA} · ${a.label}`, null, a.secenekler ?? null)
@@ -84,7 +87,9 @@ export function varlikAlanlari(kind: EntityKind): { path: string; label: string;
       // Ayna Görüş Analizi: geometri, ayna envanteri, hedef / manevra / konum
       .concat(AYNA_SABLON_ALANLARI.map((f) => ({ path: f.path, label: f.label, listKey: f.options ? `alan:${f.path}` : null, options: f.options ?? [] })))
     : []
-  return [...temel, ...modul]
+  // Kavşak Analizi: araç ve yaya alt alanları
+  const kavsak = kind === 'araclar' || kind === 'yayalar' ? kavsakVarlikSablonAlanlari(kind).map((f) => ({ path: f.path, label: f.label, listKey: f.options ? (f.listId ?? `alan:${f.path}`) : null, options: f.options ?? [] })) : []
+  return [...temel, ...modul, ...kavsak]
 }
 
 /** Sayılar Excel'e sayı olarak yazılır (Türkçe Excel'de 0,6 görünür ve hesaplanabilir); diğerleri metin. */
@@ -151,7 +156,8 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
     ['"—" o satırda uygulanmayan hücredir (ör. dosya düzeyindeki kartta Varlık No, Evet/Hayır listelerinde Seviye); içe aktarmada boş sayılır.'],
     ['Seçime bağlı kartlar ("Açılma Koşulu" dolu olanlar, ör. 2.23.3 Düz Yol) yalnız üst kartta ilgili seçim yapılınca rapora girer (2.23.1 Karakteristik yol yapısı: Düz yol / Eğimli yol / Viraj …).'],
     ['Normatif: bir sürücüye birden çok liste verilebilir; Cevap = Evet / Hayır / Belirsiz / Aranmadı; ölçekli listelerde Seviye 1 (Çok iyi) … 5 (Çok kötü).']]
-  sheets['Dosya'] = [['Alan Kodu', 'Bölüm', 'Alan', 'Değer', 'Liste'], ...dosyaAlanlari().map((f) => { reg(f.listKey, f.options); return [f.path, f.bolum, f.label, hucre(getPath(c, f.path)), f.listKey ?? SERBEST] })]
+  const kolSayisi = ((c.modules?.kavsak as { kollar?: unknown[] } | undefined)?.kollar ?? []).length
+  sheets['Dosya'] = [['Alan Kodu', 'Bölüm', 'Alan', 'Değer', 'Liste'], ...dosyaAlanlari(kolSayisi).map((f) => { reg(f.listKey, f.options); return [f.path, f.bolum, f.label, hucre(getPath(c, f.path)), f.listKey ?? SERBEST] })]
   for (const v of VARLIK_SAYFALARI) {
     const n = Math.max(3, c[v.kind]?.length ?? 0)
     sheets[v.sayfa] = [['Alan Kodu', 'Alan', 'Liste', ...Array.from({ length: n }, (_, i) => i + 1)],

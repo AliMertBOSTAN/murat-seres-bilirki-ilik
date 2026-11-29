@@ -4,6 +4,7 @@ import { kacinmaModule } from './kacinma-mutalaa'
 import { gorusFrenHizModule } from './gorus-fren-hiz'
 import { sorumlulukModule } from './sorumluluk'
 import { aynaModule } from './ayna'
+import { kavsakModule } from './kavsak'
 import { izAnaliziModule } from './iz-analizi'
 import { istatistikRiskModule } from './istatistik-risk'
 
@@ -21,7 +22,7 @@ export const MODULE_DEFS: ModuleDefinition[] = [
   aynaModule,
   // Zaman–Mesafe Analizi kaldırıldı: görüş mesafesi, tepki ve durma mesafesi hesapları Görüş – Fren İzi – Hız modülünde (1. Kazanın Yeri sayfası)
   sorumlulukModule,
-  skeleton('kavsak', 'Kavşak Analizi', 'Kavşak geometrisi, geçiş önceliği ve sinyalizasyon değerlendirmesi.'),
+  kavsakModule,
   izAnaliziModule,
 ]
 export const MODULES = MODULE_DEFS.map((m) => ({ ...m.manifest, status: m.manifest.status ?? 'hazir' }))

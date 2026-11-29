@@ -16,6 +16,7 @@ import { IZ_MODUL_ID } from '@/modules/iz-analizi/ayar'
 import { izVerisi } from '@/modules/iz-analizi/compute'
 import { GunesAracGirisi, GunesKonumGirisi } from '@/modules/gunes-etkenligi/VeriGirisi'
 import { AynaVeriGirisi } from '@/modules/ayna/ui'
+import { KavsakAracGirisi, KavsakDosyaGirisi, KavsakYayaGirisi } from '@/modules/kavsak/ui'
 import { IrVeriGirisi } from '@/modules/istatistik-risk/ui'
 import { haritaBaglantisi, konumOku } from '@/engine/konum'
 import { parseNumberTR } from '@/engine/excel-compat'
@@ -109,6 +110,14 @@ export function VeriPage() {
       const mm = /\[(\d+)\]/.exec(h)
       if (mm) setEntityIdx((p) => ({ ...p, araclar: +mm[1] }))
       setTimeout(() => document.getElementById(h === 'ayna-veri' ? 'ayna-veri' : `alan-${base}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
+      return
+    }
+    if (h === 'kavsak-veri' || h === 'kavsak-arac' || h === 'kavsak-yaya' || base.startsWith('modules.kavsak.') || base.startsWith('araclar[].kavsak.') || base.startsWith('yayalar[].kavsak.')) {
+      const hedef = h === 'kavsak-arac' || base.startsWith('araclar[]') ? 'araclar' : h === 'kavsak-yaya' || base.startsWith('yayalar[]') ? 'yayalar' : 'yol-cevre'
+      setTab(hedef)
+      const mm = /\[(\d+)\]/.exec(h)
+      if (mm && hedef !== 'yol-cevre') setEntityIdx((p) => ({ ...p, [hedef]: +mm[1] }))
+      setTimeout(() => document.getElementById(h.startsWith('kavsak-') ? h : `alan-${base}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
       return
     }
     if (h === 'gfh-veri' || base.startsWith('suruculer[].gfh.')) {
@@ -228,6 +237,9 @@ export function VeriPage() {
             {tab === 'yer-zaman' && <IrVeriGirisi />}
             {tab === 'araclar' && <GunesAracGirisi idx={idx} />}
             {tab === 'araclar' && <AynaVeriGirisi idx={idx} />}
+            {tab === 'araclar' && <KavsakAracGirisi idx={idx} />}
+            {tab === 'yayalar' && <KavsakYayaGirisi idx={idx} />}
+            {tab === 'yol-cevre' && <KavsakDosyaGirisi />}
             {tab === 'yer-zaman' && (
               <div className="mt-5">
                 <div className="etiket mb-2">Yer bilgisi — Tanım!K52:K54 ek alanları</div>
