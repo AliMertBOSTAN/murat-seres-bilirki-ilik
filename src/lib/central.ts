@@ -56,7 +56,7 @@ export async function pushCentralSettings(s: Settings, token: string): Promise<b
 
 /* ---------------- Kullanıcı girişi (iki rollü demo kapısı) ---------------- */
 export type UserRole = 'admin' | 'kullanici'
-export interface LoginResult { token: string; role: UserRole; username: string }
+export interface LoginResult { token: string; role: UserRole; username: string; rol?: KullaniciRolu; kalanPdf?: number | null }
 
 /** Çevrimdışı demo hesapları (Netlify Function erişilemezse). README › "Giriş ve roller". */
 export const DEMO_USERS: readonly { username: string; password: string; role: UserRole }[] = [
@@ -67,13 +67,14 @@ export const DEMO_USERS: readonly { username: string; password: string; role: Us
 /** Önce `POST /api/auth-login`; Function yoksa (ağ hatası, 404, JSON olmayan yanıt) DEMO_USERS ile çevrimdışı doğrulama. 401 ise fallback yapılmaz. */
 export async function loginRequest(username: string, password: string): Promise<LoginResult | null> {
   const uname = username.trim().toLowerCase()
+  sonGirisHatasi = null
   try {
     const r = await fetch(`${base}/auth-login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: uname, password, cihazId: cihazKimligi() }) })
     const isJson = (r.headers.get('content-type') ?? '').includes('application/json')
-    if (r.status === 401 && isJson) return null
+    if (r.status === 401 && isJson) { sonGirisHatasi = ((await r.json().catch(() => ({}))) as { error?: string }).error ?? null; return null }
     if (r.ok && isJson) {
       const j = (await r.json()) as Partial<LoginResult>
-      if (j.token && j.role && j.username) return { token: j.token, role: j.role, username: j.username }
+      if (j.token && j.role && j.username) return { token: j.token, role: j.role, username: j.username, rol: j.rol, kalanPdf: j.kalanPdf }
     }
   } catch { /* function yok (yerel statik önizleme) */ }
   const demo = DEMO_USERS.find((u) => u.username === uname && u.password === password)
@@ -90,10 +91,12 @@ export function cihazKimligi(): string | undefined {
   } catch { return undefined }
 }
 export interface GirisKaydi { at: string; ip: string | null; konum: string | null; cihaz: string; tarayici: string; cihazId: string | null }
-export interface KullaniciSatiri { username: string; rol: UserRole; yerlesik: boolean; createdAt: string | null; createdBy: string | null; note: string | null; lastLoginAt: string | null; pdfCount: number; lastPdfAt: string | null; girisler?: GirisKaydi[]; cihazSayisi?: number }
+export interface KullaniciSatiri { username: string; rol: UserRole; yerlesik: boolean; createdAt: string | null; createdBy: string | null; note: string | null; lastLoginAt: string | null; pdfCount: number; lastPdfAt: string | null; girisler?: GirisKaydi[]; cihazSayisi?: number
+  /** Sınırlar (eski sunucuda yok): yetki, son geçerli gün, kalan gün, PDF sınırı / kalan, pasif, DOCX sayısı */
+  yetki?: 'yonetici' | KullaniciRolu; bitis?: string | null; kalanGun?: number | null; pdfSiniri?: number | null; kalanPdf?: number | null; pasif?: boolean; docxCount?: number }
 export type KullaniciYaniti = { ok: true; users: KullaniciSatiri[] } | { ok: false; message: string; cevrimdisi?: boolean }
 
-async function kullaniciIstegi(method: 'GET' | 'POST' | 'DELETE', token: string, body?: unknown, query = ''): Promise<KullaniciYaniti> {
+async function kullaniciIstegi(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', token: string, body?: unknown, query = ''): Promise<KullaniciYaniti> {
   try {
     const r = await fetch(`${base}/users${query}`, { method, headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
     const isJson = (r.headers.get('content-type') ?? '').includes('application/json')
@@ -120,4 +123,44 @@ export async function oturumGecerli(token: string): Promise<boolean> {
     const isJson = (r.headers.get('content-type') ?? '').includes('application/json')
     return !(r.status === 401 && isJson)
   } catch { return true }
+}
+
+/* ---------------- Test kullanıcısı sınırları: süre, PDF sınırı, pasif, rol ---------------- */
+/** 'bilirkisi': tam kullanıcı · 'personel': veri girer, raporu yazdıramaz / dışa aktaramaz. */
+export type KullaniciRolu = 'bilirkisi' | 'personel'
+/** Yönetici düzenlemesi: `bitis` / `pdfSiniri` için null sınırı kaldırır. */
+export interface KullaniciSinirlari { bitis?: string | null; pdfSiniri?: number | null; pasif?: boolean; rol?: KullaniciRolu; note?: string }
+/** Son reddedilen girişin sunucu gerekçesi (ör. "Hesap pasif", "Hesabın süresi doldu"). */
+export let sonGirisHatasi: string | null = null
+export const kullaniciEkleSinirli = (token: string, username: string, password: string, s: KullaniciSinirlari) => kullaniciIstegi('POST', token, { username, password, ...s })
+export const kullaniciDuzenle = (token: string, username: string, d: KullaniciSinirlari & { yeniParola?: string; pdfSifirla?: boolean }) => kullaniciIstegi('PATCH', token, { username, ...d })
+
+export interface OturumBilgisi { rol: KullaniciRolu; kalanPdf: number | null; pdfSiniri: number | null; bitis: string | null; kalanGun: number | null }
+/** `auth-me`: `{gecerli:false, hata}` yalnız sunucu açıkça reddederse; sunucu yoksa `{gecerli:true}` (bilgi yok). */
+export async function oturumBilgisi(token: string): Promise<{ gecerli: boolean; hata?: string; bilgi?: OturumBilgisi }> {
+  if (token.startsWith('local.')) return { gecerli: true }
+  try {
+    const r = await fetch(`${base}/auth-me`, { headers: { authorization: `Bearer ${token}` }, cache: 'no-store' })
+    if (!(r.headers.get('content-type') ?? '').includes('application/json')) return { gecerli: true }
+    const j = (await r.json()) as Partial<OturumBilgisi> & { error?: string }
+    if (r.status === 401) return { gecerli: false, hata: j.error }
+    if (!r.ok) return { gecerli: true }
+    return { gecerli: true, bilgi: { rol: j.rol ?? 'bilirkisi', kalanPdf: j.kalanPdf ?? null, pdfSiniri: j.pdfSiniri ?? null, bitis: j.bitis ?? null, kalanGun: j.kalanGun ?? null } }
+  } catch { return { gecerli: true } }
+}
+
+/**
+ * Rapor çıktısı izni + sayaç (`POST /api/usage`). Sunucu reddederse (personel / PDF sınırı / pasif / süre) `{izin:false, mesaj}`.
+ * Sunucu yoksa (statik önizleme / çevrimdışı) izin verilir.
+ */
+export async function raporIzni(token: string, olay: 'pdf' | 'docx'): Promise<{ izin: boolean; mesaj?: string; kalanPdf?: number | null; oturumBitti?: boolean }> {
+  if (token.startsWith('local.')) return { izin: true }
+  try {
+    const r = await fetch(`${base}/usage`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ olay }), cache: 'no-store' })
+    if (!(r.headers.get('content-type') ?? '').includes('application/json')) return { izin: true }
+    const j = (await r.json()) as { error?: string; kalanPdf?: number | null }
+    if (r.ok) return { izin: true, kalanPdf: j.kalanPdf ?? null }
+    if (r.status === 401 || r.status === 403) return { izin: false, mesaj: j.error ?? 'Rapor çıktısı alma yetkiniz yok.', kalanPdf: j.kalanPdf ?? 0, oturumBitti: r.status === 401 }
+    return { izin: true }
+  } catch { return { izin: true } }
 }

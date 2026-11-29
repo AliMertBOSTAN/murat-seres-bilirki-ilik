@@ -272,3 +272,29 @@ test.describe('Rapor durum filtresi ve dosya kalıcılığı', () => {
     await expect(page.getByText(/^9 sayfa\./)).toBeVisible() // 2.1 kartının ETKEN durumu da kalıcı
   })
 })
+
+test.describe('Fotoğraf ve ekler', () => {
+  test.beforeEach(async ({ page }) => { await login(page) })
+  test('genel fotoğraf küçültülür, önizlenir ve rapora "EKLER — FOTOĞRAFLAR" bölümüyle girer', async ({ page }) => {
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await expect(page.getByText('ETKEN 0')).toBeVisible()
+    await page.getByRole('link', { name: /Fotoğraflar/ }).first().click()
+    await expect(page).toHaveURL(/\/dosya\/ekler$/)
+    // 1200×800 düz renkli PNG (tarayıcıda üretilir)
+    const png = await page.evaluate(async () => {
+      const c = document.createElement('canvas'); c.width = 2400; c.height = 1600
+      const g = c.getContext('2d')!; g.fillStyle = '#3a6ea5'; g.fillRect(0, 0, 2400, 1600)
+      const b: Blob = await new Promise((r) => c.toBlob((x) => r(x!), 'image/png'))
+      return Array.from(new Uint8Array(await b.arrayBuffer()))
+    })
+    await page.locator('input[type=file]').first().setInputFiles({ name: 'olay-yeri.png', mimeType: 'image/png', buffer: Buffer.from(png) })
+    const oge = page.getByTestId('ek-oge').first()
+    await expect(oge).toContainText('olay-yeri.png')
+    await expect(oge.locator('img')).toBeVisible()
+    await page.getByRole('link', { name: /Rapor Önizleme/ }).click()
+    const bolum = page.getByTestId('rapor-ekler')
+    await expect(bolum).toContainText('EKLER — FOTOĞRAFLAR')
+    await expect(bolum).toContainText('Fotoğraf 1 — Genel')
+    await expect(bolum.locator('img')).toBeVisible()
+  })
+})

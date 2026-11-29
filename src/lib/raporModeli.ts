@@ -1,0 +1,105 @@
+/**
+ * Raporun biçimden bağımsız içerik modeli (DOCX dışa aktarımı bunu Word öğelerine çevirir). Bölüm sırası ve seçimler
+ * A4 önizleme ile aynı plandan (raporPlani) gelir; modül bölümleri her modülün `raporModeli` işlevinden gelir.
+ */
+import type { CaseData } from '@/model/case'
+import type { Settings } from '@/store/settingsStore'
+import type { EvaluatedCard } from '@/engine/selectors'
+import type { RaporBlok } from '@/modules/types'
+import type { SummaryRow } from '@/engine/summary'
+import { groupTitle } from '@/engine/selectors'
+import { CONTENT_VERSION } from '@/content'
+import { eqTR, formatDateTR } from '@/engine/excel-compat'
+import { legalParagraphs, legalVariant } from '@/pages/AciklamalarPage'
+import { normatifRaporModeli } from '@/components/NormatifPanel'
+import { keyOf } from '@/engine/selectors'
+import { fotoEtiketi, fotoNoMetni, raporPlani, tarafSatirlari, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
+import { boyutMetni } from './ekler'
+
+/** DOCX için ek blok türleri: kapak satırı (ortalı) ve dipnot. Başlık düzeyi: 'baslik' = Başlık 1, 'altbaslik' = Başlık 2. */
+export type DocxBlok = RaporBlok | { tur: 'kapak'; metin: string; boyut: 'buyuk' | 'orta' | 'normal' } | { tur: 'bosluk' }
+  /** Fotoğraf ızgarası (satırda 2); içerik DOCX oluşturulurken önceden getirilmiş görsel haritasından (id → bayt) gelir */
+  | { tur: 'gorseller'; ogeler: { id: string; etiket: string; w?: number; h?: number }[] }
+export interface RaporOzeti { rows: Pick<SummaryRow, 'title' | 'durum' | 'muteala' | 'entityIndex'>[]; etken: number; incelenmeli: number; count?: number }
+
+/** Kart bloğu satırları ([etiket, değer]; boş değerler atlanır). kisa: Aranmadı kartı kısa gösterimi (Ayarlar). */
+export function kartSatirlari(k: EvaluatedCard, kisa = false): [string, string][] {
+  const r = k.result, e = k.entry
+  const sorumlu = [e?.sorumlu, e?.hakimSavciTespit].filter(Boolean).join(' · ')
+  const rows: [string, string, boolean?][] = r.st02 ? [
+    ['1. Tanım', r.aciklama, true], ['3. Nedensellik tanımı', r.nedensellik, true],
+    ['5. Durum sınıflandırması', [r.valueText, r.st02.sinifAciklama].filter(Boolean).join(' — ')],
+    ['4. Nedensellik derecesi', [r.st02.derece, r.st02.teknikTanim, r.st02.uygulama].filter(Boolean).join(' · ')], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'],
+    ['6. Somut tespit', [r.st02.somutKod, r.st02.somutTespit].filter(Boolean).join(' — ')], ['7. İnceleme durumu', [r.st02.incelemeKod, r.st02.incelemeDurumu].filter(Boolean).join(' — '), true], ['8. Tedbir alma durumu', [r.st02.tedbirKod, r.st02.tedbir].filter(Boolean).join(' — '), true], ['Delil kodları', r.st02.delilKodlari, true],
+    ...(r.st02.tamamlayici ?? []).map((t): [string, string, boolean] => [`Tamamlayıcı (${t.baslik}${t.ad ? ` — ${t.ad}` : ''})`, [t.aciklama, t.nedensellik, t.sorun, t.sonuc].filter(Boolean).join(' '), true]),
+    ['Mütalaa', e?.muteala ?? '', true], ['Sorumlu', sorumlu, true], ['Ek dosya', r.ekDosyaBayragi],
+  ] : [[k.def.subTitle || 'Değer', r.valueText], ['Kazada Durumu', r.kazadaDurumu], ['İnceleme Durumu', r.incelemeDurumu], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'], ['Açıklama', r.aciklama, true], ['Nedensellik', r.nedensellik, true], ['Müteala', e?.muteala ?? '', true], ['Sorun açıklama', r.sorunAciklama, true],
+    ['Tespit Yöntemi', [(e?.tespit?.yontemler ?? []).filter(Boolean).join(', '), e?.tespit?.delilKodu ? `Delil Kodu ${e.tespit.delilKodu}` : '', e?.tespit?.puanlar?.filter((p) => p !== null && p !== undefined).length ? `Puan ${e.tespit.puanlar.join('/')}` : '', e?.tespit?.dogrulama ?? ''].filter(Boolean).join(' · '), true], ['Sorumlu', sorumlu, true]]
+  return rows.filter(([, v, uzun]) => v && !(kisa && uzun)).map(([l, v]): [string, string] => [l, String(v)])
+}
+
+/** Raporun tüm içeriği, A4 önizlemedeki bölüm sırasıyla. */
+export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim: RaporSecimi = { bolumler: {}, haricKartlar: new Set() }, uretim = new Date()): DocxBlok[] {
+  const title = [c.dosya.mahkemeNo, c.dosya.mahkemeAdi, c.dosya.raporTuru].filter(Boolean).join(' ')
+  const out: DocxBlok[] = []
+  const yolHizi = (c.kazaYeri as Record<string, unknown>).azamiHiz
+  const plan = raporPlani(c, settings, all, secim)
+  const kartFoto = plan.find((b): b is Extract<RaporBolumu, { tur: 'ekler' }> => b.tur === 'ekler')?.kartFoto ?? {}
+  for (const b of plan) {
+    switch (b.tur) {
+      case 'kapak':
+        out.push({ tur: 'kapak', metin: String(c.dosya.firma ?? ''), boyut: 'buyuk' }, { tur: 'kapak', metin: String(c.dosya.raporTuru ?? ''), boyut: 'orta' }, { tur: 'kapak', metin: title, boyut: 'normal' },
+          { tur: 'kapak', metin: `Dosya No: ${c.dosya.dosyaNo || '—'}${c.dosya.suc ? ` · ${c.dosya.suc}` : ''}`, boyut: 'normal' },
+          { tur: 'kapak', metin: [[c.dosya.il, c.dosya.ilce, c.dosya.mahalle].filter(Boolean).join(' / '), formatDateTR(c.kazaYeri.tarih)].filter(Boolean).join(' · '), boyut: 'normal' }, { tur: 'bosluk' })
+        break
+      case 'taraflar': {
+        const rows = tarafSatirlari(c)
+        if (rows.length) out.push({ tur: 'baslik', metin: 'TARAFLAR VE GÖREVLENDİRME' }, ...(title ? [{ tur: 'paragraf' as const, metin: [{ metin: title, kalin: true }] }] : []), { tur: 'tablo', satirlar: rows, etiketSutunu: true })
+        break
+      }
+      case 'aciklamalar':
+        out.push({ tur: 'baslik', metin: 'AÇIKLAMALAR' }, ...legalParagraphs(legalVariant(c.dosya.raporTuru), settings.textOverrides).map((p): DocxBlok => ({ tur: 'paragraf', metin: p.trim() })))
+        break
+      case 'yer-zaman':
+        out.push({ tur: 'baslik', metin: '1. KAZANIN YERİ VE ZAMANI' }, { tur: 'tablo', satirlar: yerZamanSatirlari(c), etiketSutunu: true })
+        break
+      case 'modul': {
+        const blok = b.m.raporModeli?.(c, settings)
+        out.push(...(blok?.length ? blok : [{ tur: 'baslik' as const, metin: b.baslik.toLocaleUpperCase('tr-TR') }]))
+        break
+      }
+      case 'kartlar':
+        out.push({ tur: 'baslik', metin: `${groupTitle(settings, b.g)}${b.idx !== null ? ` — ${b.ek?.singular ?? ''} ${b.idx + 1}` : ''}` })
+        for (const k of b.list) {
+          out.push({ tur: 'altbaslik', metin: `${k.def.title}${k.entityIndex !== null ? ` (#${k.entityIndex + 1})` : ''}` })
+          const rows = kartSatirlari(k, settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı'))
+          if (rows.length) out.push({ tur: 'tablo', satirlar: rows, etiketSutunu: true })
+          const nolar = kartFoto[keyOf(k.def.id, k.entityIndex)]
+          if (nolar?.length) out.push({ tur: 'paragraf', kucuk: true, metin: fotoNoMetni(nolar) })
+        }
+        break
+      case 'normatif':
+        out.push({ tur: 'baslik', metin: b.kapsam === 'dosya' ? `${groupTitle(settings, b.g)} · Yol ve çevre normatif kuralları` : `${groupTitle(settings, b.g)} — ${b.ek?.singular ?? ''} ${b.idx! + 1} · Normatif kurallar` },
+          ...normatifRaporModeli(b.kapsam, b.veri, yolHizi, settings.normatifOverrides as Record<string, { ad?: string }> | undefined))
+        break
+      case 'ekler': {
+        out.push({ tur: 'baslik', metin: 'EKLER — FOTOĞRAFLAR' })
+        const foto = b.ogeler.filter((o) => o.no)
+        if (foto.length) out.push({ tur: 'gorseller', ogeler: foto.map((o) => ({ id: o.meta.id, etiket: fotoEtiketi(o), w: o.meta.w, h: o.meta.h })) })
+        const diger = b.ogeler.filter((o) => !o.no)
+        if (diger.length) out.push({ tur: 'altbaslik', metin: 'Diğer ekler' }, { tur: 'tablo', basliklar: ['Ek', 'Bölüm', 'Açıklama'], satirlar: diger.map((o) => [`${o.meta.name} (${boyutMetni(o.meta.size)})`, o.grup, o.meta.aciklama ?? '']) })
+        break
+      }
+      case 'sonuc':
+        out.push({ tur: 'baslik', metin: 'SONUÇ' },
+          { tur: 'paragraf', metin: [{ metin: 'Yapılan incelemede ' }, { metin: String(summary.etken), kalin: true }, { metin: ' etken, ' }, { metin: String(summary.incelenmeli), kalin: true }, { metin: ` incelenmeli başlık tespit edilmiştir (toplam ${summary.count ?? summary.rows.length}).` }] },
+          { tur: 'tablo', basliklar: ['Başlık', 'Durum', 'Müteala'], satirlar: summary.rows.map((r) => [`${r.title}${r.entityIndex !== null && r.entityIndex !== undefined ? ` (#${r.entityIndex + 1})` : ''}`, r.durum, r.muteala]) },
+          { tur: 'bosluk' },
+          { tur: 'tablo', satirlar: [[c.bilirkisi.ad || 'Bilirkişi', 'İmza'], [`${c.bilirkisi.uzmanlik ?? ''} · Sicil ${c.bilirkisi.sicilNo ?? ''}`, '']] },
+          { tur: 'paragraf', kucuk: true, metin: `Bu rapor SERESLER BİLİRKİŞİLİK sistemi ile üretilmiştir. İçerik v${CONTENT_VERSION} · Ayar sürümü ${settings.version} (#${c.settingsVersionHash || settings.lastHash}) · Üretim zamanı ${uretim.toLocaleString('tr-TR')}.` })
+        break
+    }
+  }
+  if (!out.some((b) => b.tur === 'baslik' && b.metin === 'SONUÇ')) out.push({ tur: 'bosluk' }, { tur: 'paragraf', kucuk: true, metin: `İçerik v${CONTENT_VERSION} · Ayar sürümü ${settings.version} (#${c.settingsVersionHash || settings.lastHash}) · ${uretim.toLocaleString('tr-TR')}` })
+  return out
+}

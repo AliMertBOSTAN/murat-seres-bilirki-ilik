@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
+import * as merkez from '@/lib/central'
 import { Field, TextInput } from '@/ui/primitives'
 
 /** Tam ekran giriş kapısı: krem zemin, ortada kart, SB logosu üstte, TÜBİR altta. */
@@ -12,6 +13,7 @@ export function LoginPage() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
+  const cikisNedeni = useAuthStore((s) => s.cikisNedeni)
   const [err, setErr] = useState<string | null>(null)
   const from = (loc.state as { from?: string } | null)?.from
   const target = from && from !== '/giris' ? from : '/dosya/giris'
@@ -25,7 +27,8 @@ export function LoginPage() {
     const ok = await login(username, password)
     setBusy(false)
     if (ok) navigate(target, { replace: true })
-    else setErr('Kullanıcı adı veya parola hatalı.')
+    // Sunucu gerekçesi: "Hesap pasif", "Hesabın süresi doldu" ya da parola hatası
+    else setErr(merkez.sonGirisHatasi ?? 'Kullanıcı adı veya parola hatalı.')
   }
 
   return (
@@ -44,6 +47,7 @@ export function LoginPage() {
           <form className="space-y-4 px-8 py-6" onSubmit={(e) => void submit(e)} noValidate>
             <Field label="Kullanıcı adı"><TextInput name="username" autoComplete="username" autoFocus value={username} onChange={setUsername} placeholder="admin · bilirkisi" /></Field>
             <Field label="Parola"><TextInput name="password" type="password" autoComplete="current-password" value={password} onChange={setPassword} /></Field>
+            {!err && cikisNedeni && <p role="status" className="rounded-md bg-altin-100 px-3 py-2 text-sm text-bronz">Oturum kapatıldı: {cikisNedeni}</p>}
             {err && <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{err}</p>}
             <button type="submit" className="btn-primary w-full justify-center" disabled={busy}>{busy ? 'Doğrulanıyor…' : 'Giriş'}</button>
             <p className="text-center text-[11px] text-gri">Demo hesapları: admin / seres · bilirkisi / seres123</p>

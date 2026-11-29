@@ -9,6 +9,7 @@ import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { getPath } from '@/engine/path'
 import { Badge, Field, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
+import type { RaporBlok } from '@/modules/types'
 import { HIZ_BANTLARI, NORMATIF, hesaplaListe, listelerOf, normalizeVeri, seciliListeler, cevapVar, type ListeSonuc, type NormatifCevap, type NormatifKapsam, type NormatifKayit, type NormatifListe, type NormatifVeri } from '@/engine/normatif'
 
 const CEVAPLAR = ['Evet', 'Hayır', 'Belirsiz', 'Aranmadı'] as const
@@ -137,6 +138,25 @@ export function NormatifPanel({ kapsam, index }: { kapsam: NormatifKapsam; index
 
 export function normatifRaporVar(kapsam: NormatifKapsam, v: unknown): boolean {
   return cevapVar(normalizeVeri(kapsam, v))
+}
+
+/** Normatif kurallar rapor bloğunun biçimden bağımsız modeli (DOCX): NormatifRaporBlok ile aynı içerik. */
+export function normatifRaporModeli(kapsam: NormatifKapsam, veri: unknown, yolHizi?: unknown, overrides?: Record<string, { ad?: string }>): RaporBlok[] {
+  const v = normalizeVeri(kapsam, veri)
+  const out: RaporBlok[] = []
+  for (const l of seciliListeler(kapsam, v, overrides as never).filter((l) => Object.values(v.kayit?.[l.id]?.cevaplar ?? {}).some(Boolean))) {
+    const k = v.kayit?.[l.id] ?? {}
+    const r = hesaplaListe(l, k, yolHizi)
+    const rows = l.maddeler.filter((m) => !m.baslik && (k.cevaplar ?? {})[m.key])
+    out.push({ tur: 'altbaslik', metin: `${l.baslik ? `${l.baslik} — ` : ''}${l.ad}` })
+    if (k.sorumluKurum) out.push({ tur: 'paragraf', metin: [{ metin: 'Sorumlu kurum: ' }, { metin: String(k.sorumluKurum), kalin: true }] })
+    out.push({ tur: 'tablo', basliklar: ['Normatif kural', ...(l.tur === 'olcekli' ? ['Seviye'] : []), 'Cevap', 'Puan'],
+      satirlar: rows.map((m) => [m.metin, ...(l.tur === 'olcekli' ? [NORMATIF.seviyeler.find((s) => s.deger === (k.seviyeler ?? {})[m.key])?.ad ?? ''] : []), String((k.cevaplar ?? {})[m.key] ?? ''), r.puanlar[m.key] ? fmt(r.puanlar[m.key]) : '']) })
+    out.push({ tur: 'paragraf', metin: [{ metin: 'İşlem yapılan madde: ' }, { metin: String(r.islem), kalin: true }, { metin: ' · Kurala aykırı: ' }, { metin: String(r.aykiri), kalin: true }, { metin: ' · Kurala uyma: ' }, { metin: String(r.uyma), kalin: true },
+      { metin: `${l.bant.tur === 'hiz' ? ` · Hız bandı: ${HIZ_BANTLARI[r.band]} km/s` : ''}${r.kd !== null ? ` · ${l.kd?.etiket ?? 'Kusur değeri'}: ${fmt(r.kd)}` : ''} · ` }, { metin: `Toplam ceza: ${fmt(r.toplam)}`, kalin: true }] })
+    if (k.mutalaa) out.push({ tur: 'paragraf', metin: [{ metin: 'Mütalaa:', kalin: true }, { metin: ` ${k.mutalaa}` }] })
+  }
+  return out
 }
 
 export function NormatifRaporBlok({ kapsam, veri, yolHizi, overrides }: { kapsam: NormatifKapsam; veri: unknown; yolHizi?: unknown; overrides?: Record<string, { ad?: string }> }) {

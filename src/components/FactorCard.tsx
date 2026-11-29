@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom'
 import type { FactorDef, FactorEntry, FactorResult } from '@/engine/types'
 import { INCELEME_DURUMLARI } from '@/engine/types'
 import { listItems, listIdForCell, effectiveEvidenceCodes, loadLibraryRows } from '@/content'
-import { useCaseStore } from '@/store/caseStore'
+import { findEntry, useCaseStore } from '@/store/caseStore'
+import type { EkMeta } from '@/model/ek'
+import { EkListesi } from './EkListesi'
 import { useSettingsStore } from '@/store/settingsStore'
 import { StatusChip } from '@/ui/StatusChip'
 import { Badge, ComboInput, Drawer, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
@@ -188,28 +190,16 @@ function TextBlock({ label, text, auto }: { label: string; text: string; auto?: 
   )
 }
 
+/** Kartın ekleri (FactorEntry.ekler): fotoğraf, kroki, tutanak… Rapora eklenen görseller EKLER — FOTOĞRAFLAR bölümünde. */
 export function Ekler({ def, entityIndex, entry }: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined }) {
   const updateEntry = useCaseStore((s) => s.updateEntry)
-  const ekler = entry?.ekler ?? []
-  const add = async (files: FileList | null) => {
-    if (!files) return
-    const { db } = await import('@/store/db')
-    const caseId = useCaseStore.getState().caseData.id
-    const next = [...ekler]
-    for (const f of Array.from(files)) {
-      const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
-      try { await db.blobs.put({ id, caseId, name: f.name, type: f.type, size: f.size, blob: f }) } catch { /* yok say */ }
-      next.push({ id, name: f.name, type: f.type, size: f.size })
-    }
-    updateEntry(def.id, entityIndex, { ekler: next })
+  const guncelle = (f: (onceki: EkMeta[]) => EkMeta[]) => {
+    const cur = findEntry(useCaseStore.getState().caseData.factorEntries, def.id, entityIndex)?.ekler ?? []
+    updateEntry(def.id, entityIndex, { ekler: f(cur) })
   }
   return (
-    <div id={`ekler-${def.id}-${entityIndex ?? 0}`} className="rounded-lg border border-dashed border-krem-200 p-3">
-      <div className="flex items-center justify-between"><span className="etiket">Ekler / kanıt</span><label className="btn-ghost !py-0.5 text-xs cursor-pointer">+ Dosya<input type="file" multiple className="hidden" onChange={(e) => void add(e.target.files)} /></label></div>
-      {ekler.length === 0 ? <p className="text-[11px] text-gri">Fotoğraf, kroki, tutanak… (Excel'deki "Ek dosya hazırla" karşılığı)</p> : (
-        <ul className="mt-1 space-y-0.5 text-xs">{ekler.map((e) => <li key={e.id} className="flex justify-between"><span className="truncate">📄 {e.name}</span><button className="text-gri hover:text-red-600" onClick={() => updateEntry(def.id, entityIndex, { ekler: ekler.filter((x) => x.id !== e.id) })}>sil</button></li>)}</ul>
-      )}
+    <div id={`ekler-${def.id}-${entityIndex ?? 0}`}>
+      <EkListesi ekler={entry?.ekler ?? []} guncelle={guncelle} baslik="Ekler / kanıt" bosMetin={'Fotoğraf, kroki, tutanak… (Excel\'deki "Ek dosya hazırla" karşılığı). Görseller küçültülür; rapora ekle işaretliyse raporda gösterilir.'} />
     </div>
   )
 }
-

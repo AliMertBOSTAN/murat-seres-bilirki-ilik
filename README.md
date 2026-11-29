@@ -42,7 +42,7 @@ Betikler metinleri elle kopyalamaz; her alan Excel hücre referansıyla taşın�
 | `content/core/` | Etken kütüphanesi: ST-02 (84 blok: 44 yol elemanı + 40 araç) ve v1 (178 etken: 105 canlı + 73 taslak; yol-cevre grubu legacy), listeler (261), kural profilleri (+`st02`), delil kodları, hukuki metinler, rapor meta, sabitler, örnek dosyalar (v2/v1), giriş alanları (v2/v1), Excel hücre haritaları (v1/v2) |
 | `docs/excel-arsiv/` | Önceki Excel sürümü (v1, 10.10.2026) — `npm run extract` ikinci kaynak olarak okur |
 | `content/modules/` | Modül içerikleri (güneş) |
-| `data/reference/` | İl/ilçe (81 il, 973 ilçe) ve mahalle/köy/mezra (74.389, il başına parça) **güncel yerleşim listesinden** (`data/source/turkiye-il-ilce-mahalle-koy.json` → `scripts/extract/build_yerlesim.py`); il istatistikleri, ilçe nüfusu (2023, 973 ilçenin tamamı eşleşir), KGM trafik sayımı (4.097 kesim) Excel v1 arşivinden. Excel'in eski il→ilçe listesi `il-ilce-excel-v1.json` (arşiv) |
+| `data/reference/` | İl/ilçe (81 il, 973 ilçe) ve mahalle/köy/mezra (74.389, il başına parça) **güncel yerleşim listesinden** (`data/source/turkiye-il-ilce-mahalle-koy.json` → `scripts/extract/build_yerlesim.py`); il istatistikleri, ilçe nüfusu (2023, 973 ilçenin tamamı eşleşir), KGM trafik sayımı (4.097 kesim) Excel v1 arşivinden. Excel'in eski il→ilçe listesi `il-ilce-excel-v1.json` (arşiv). İl / ilçe merkez koordinatları `ilce-koordinat.json` (Wikidata, CC0; `/usr/bin/python3 scripts/extract/build_ilce_koordinat.py`) |
 | `src/engine/` | Excel uyumluluk yardımcıları, kart motoru (v1 `factor.ts` + ST-02 `st02.ts`), durum kuralları, istatistik, seçiciler, rotalar, bağımlılık grafiği, kontroller |
 | `src/modules/` | Modül sözleşmesi, kayıt defteri, Güneş ve Kaçınma modülleri, iskelet modüller |
 | `src/pages/`, `src/components/` | Rotalar ve Etken Kartı / provenance bileşenleri |
@@ -109,6 +109,29 @@ Yönetici, **Ayarlar › Kullanıcılar** sekmesinden test kullanıcısı (kulla
 - Parola düz metin saklanmaz (PBKDF2-SHA256, tuzlu); sonradan görüntülenemez. Silinen kullanıcının açık oturumu bir sonraki denetimde (açılış / sekmeye dönüş) kapanır.
 - Uç noktalar: `POST /api/auth-login`, `GET /api/auth-me`, `GET|POST|DELETE /api/users`, `POST /api/usage`. Ortak çekirdek `netlify/functions/_usersCore.ts` (yerel `npm run dev` aynı kodu kullanır). Statik önizlemede (`npm run preview`) kullanıcı deposu yoktur.
 
+## Kaza dosyaları sunucuda (kullanıcıya özel eşitleme ve yedek)
+
+Dosyalar önce tarayıcıda (IndexedDB) kaydedilir; oturum gerçek bir sunucu hesabıyla açıksa (~3 sn sonra) kullanıcının kendi sunucu alanına da yüklenir (Netlify Blobs `cases`, güçlü tutarlılık; yerelde `.local-data/cases/`). Böylece tarayıcı temizlense ya da bilgisayar değişse de dosyalar kaybolmaz.
+
+- **Giriş › Kayıtlı dosyalar**: her dosyada rozet — ☁ eşitlendi · ⟳ bekliyor · ⚠ çakışma · yalnız bu cihazda ("yükle") · yalnız sunucuda ("indir"; açınca indirilir) · sunucuda daha yeni ("güncelle"). "Son sunucu yedeği" zamanı; yedeği olmayan dosya ya da 24 saatten eski yüklenmemiş değişiklik varsa uyarı.
+- **Çakışma** (dosya iki cihazda değişti): bu cihazdaki / sunucudaki / ikisi de (bu cihazdaki ayrı kopya olur). Sunucu her kayda kendi zamanını (`updatedAt`) verir; istemci dayandığı sürümü (`baseUpdatedAt`) gönderir, uyuşmazsa 409.
+- **Silme**: bu cihazdan silerken sunucu yedeğinin de silinip silinmeyeceği sorulur. Sunucudan silinen dosya **Çöp kutusu**'nda 30 gün kalır (geri al / kalıcı sil).
+- **Çevrimdışı**: bekleyen yüklemeler tarayıcıda (`localStorage › seres-esitleme:<kullanıcı>`) tutulur, bağlantı gelince artan aralıklarla yüklenir. Sunucu yoksa (statik önizleme, çevrimdışı demo girişi) uygulama eskisi gibi yalnız yerel çalışır ("çevrimdışı" notu).
+- **Tümünü JSON olarak indir**: bu tarayıcıdaki tüm dosyalar tek JSON dizisi; "İçe aktar" ile geri yüklenir (bu cihazdaki daha yeni dosya ezilmez).
+- **Gizlilik**: dosyalar kişisel veri içerir; yalnız sahibi okur/yazar (anahtarlar `u/<kullanıcı>/…`). Yönetici içerik göremez, yalnız kullanıcı başına dosya sayısını alabilir (`GET /api/cases?ozet=1`). İçerik loglanmaz. Örnek dosya ve bu tarayıcıda başka kullanıcının kaydettiği dosyalar yüklenmez. Silinen test kullanıcısının dosyaları depoda kalır ama erişilemez.
+- Sınır: dosya başına 5 MB (JSON). Ek içerikleri (fotoğraf, PDF) ayrı uç noktayla yedeklenir — aşağıdaki "Fotoğraflar ve ekler".
+
+## Fotoğraflar ve ekler
+
+Excel'deki "Resimler Dosyasına Git" köprüsünün (yerel .docx) karşılığı (`docs/acik-sorular.md` #19).
+
+- **Nerede**: dosya düzeyi ekler (olay yeri fotoğrafları, kroki, tutanak) menüde **Dosya › Fotoğraflar · Kroki · Ekler** (`/dosya/ekler`; Veri Girişi başlığında da bağlantı var) — `CaseData.ekler`. Karta özgü ekler her kartın **Ekler / kanıt** alanında — `FactorEntry.ekler`. İkisi aynı bileşeni kullanır (`src/components/EkListesi.tsx`): küçük resimler, büyük önizleme (← → / Esc), açıklama, "rapora ekle", sil; dosyalar sürükle-bırak ile de eklenir.
+- **Yükleme** (`src/lib/ekler.ts`): JPEG / PNG / WebP (ve tarayıcı açabiliyorsa HEIC) tarayıcıda küçültülür: uzun kenar en çok 1600 px, JPEG kalite 0,82, beyaz zemin, EXIF / konum bilgisi atılır; özgün ad korunur. PDF ve diğer dosyalar olduğu gibi saklanır (dosya başına 10 MB; ham görsel 40 MB). Açılamayan HEIC için Türkçe uyarı verilir. Küçük resimler kayıtlı (küçültülmüş) görselden anında üretilir.
+- **Saklama**: içerik IndexedDB `blobs` tablosunda (ek kimliğiyle), üst veri (`{ id, name, type, size, aciklama?, raporaEkle?, w?, h? }`) dosyanın içinde. Excel şablonu (veri şablonu) ekleri taşımaz; alanların hepsi isteğe bağlıdır.
+- **Rapor** (`src/lib/rapor.ts › raporEkleri`, A4 önizleme ve DOCX aynı plan): **EKLER — FOTOĞRAFLAR** bölümü imzalı **Sonuç'tan hemen önce** yer alır (imza ekleri de kapsasın; "EK-1" olarak sona koymak yerine). Rapora eklenecek en az bir ek varsa Rapor İçeriği panelinde kutusu görünür ve varsayılan açıktır. Önce genel ekler, sonra rapordaki kartların ekleri (kart sırasıyla; rapordan çıkarılan kartın ekleri girmez). Görseller 1'den numaralanır, 2'li ızgarada (A4 sayfasında 4) "Fotoğraf n — <kart başlığı / Genel> — açıklama" alt yazısıyla; kartın rapor bloğunun altına "Ek: Fotoğraf n" satırı eklenir. Görsel olmayan ekler "Diğer ekler" tablosunda adıyla. DOCX'te görseller `ImageRun` ile gömülür (hücre kutusu 280×260 px'e sığdırılır, satır bölünmez); baytlar dışa aktarmadan önce IndexedDB'den (gerekirse sunucudan) okunup oluşturucuya harita olarak verilir (`buildDocxChildren(…, gorseller)`).
+- **Sunucu yedeği** (`/api/case-files`, `netlify/functions/_caseFilesCore.ts`; Netlify Blobs `cases`, anahtar `u/<kullanıcı>/f/<dosya>/<ek>`; yerelde `.local-data/cases/u/…/f/` altında `.bin`): `PUT ?caseId=&id=` ham gövde · `GET ?caseId=&id=` · `DELETE ?caseId=&id=` · `DELETE ?caseId=` (dosyanın tüm ekleri). Yalnız sahibinin oturumu; ek başına 5 MB (aşan ek yalnız bu cihazda kalır, ⚠ rozeti). Sunulan tür görsel/PDF dışında `application/octet-stream`, her zaman `attachment` + `nosniff`. İstemci (`src/lib/ekDepo.ts`): dosya eşitlenebiliyorsa (kaza dosyası eşitlemesiyle aynı kural) ek ~2 sn sonra yüklenir; yüklenmemiş ekler IndexedDB'de işaretsiz kalır ve çevrimdışıyken artan aralıklarla yeniden denenir. Silinen ek sunucudan da silinir; dosya çöp kutusundan kalıcı silinince tüm ekleri de silinir (30 gün sonunda kendiliğinden temizlenen çöp kutusu kayıtlarının ekleri şimdilik depoda kalır). Başka cihazdan gelen dosyada yerelde olmayan ek, gösterileceği / rapora gireceği an indirilir. İçerik loglanmaz.
+- Uç nokta: `GET /api/cases` (liste) · `GET ?id=` · `PUT {case, baseUpdatedAt}` · `DELETE ?id=` (çöp) / `&kalici=1` · `POST ?id=&islem=geriYukle`. Çekirdek `netlify/functions/_casesCore.ts`, istemci `src/lib/caseSync.ts` (+ saf mantık `caseSyncMerge.ts`), test `tests/unit/cases-sync.test.ts`.
+
 ## Sorumluluk Puanlaması modülü
 
 Kaynak `Trafik Kazası Bilirkişiliği 001.xlsb` (TKSR · SKKİ · KŞDZ · KNAT; Excel analizi `docs/sorumluluk-puanlamasi.md`, metinler `scripts/extract/build_sorumluluk.py` → `content/modules/sorumluluk/content.json`).
@@ -121,7 +144,7 @@ Zincir: **normatif kurallar** (sürücü sayfası; N) → **Kazadan Kaçınma** 
 ## Güneş Etkenliği — Veri Girişi bağlantısı
 
 Güneş modülü verisini Veri Girişi'nden alır (tek kaynak; modül sayfasında değiştirilen değer Veri Girişi'nde de değişir):
-- **1. Kaza Yer ve Zamanı › Kaza yeri konumu**: enlem / boylam (`kazaYeri.konum`), harita ve "İl / ilçe merkezine git" (yalnız il ve ilçe adı OpenStreetMap Nominatim'e gönderilir; sonuç yaklaşıktır, kaza noktası haritadan seçilir). Tarih ve saat de bu sekmeden.
+- **1. Kaza Yer ve Zamanı › Kaza yeri konumu**: enlem / boylam (`kazaYeri.konum`), harita ve "İl / ilçe merkezine git" (önce yerel il / ilçe merkez tablosu `data/reference/ilce-koordinat.json` — dış istek yok; ilçe tabloda yoksa yalnız il ve ilçe adı OpenStreetMap Nominatim'e gönderilir; sonuç yaklaşıktır, kaza noktası haritadan seçilir). Konum boşken harita il / ilçe merkezinden açılır. Tarih ve saat de bu sekmeden.
 - **Araçlar › seyir bilgisi**: seyir yönü (°) ve hız (`araclar[i].seyirYonu`, `araclar[i].hiz`); araç sayısı Veri Girişi'ndeki araçlar kadardır. Haritadaki oklar seyir yönünü değiştirir.
 - Veri şablonunda konum Dosya sayfasında, seyir yönü / hız Araçlar sayfasında. Hesap `src/modules/gunes-etkenligi/compute.ts`.
 

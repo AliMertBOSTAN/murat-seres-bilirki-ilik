@@ -6,12 +6,26 @@
  *   Test kullanıcısı "kullanici" rolündedir; token USER_PASSCODE ile imzalanır, yükünde `test: true` bulunur.
  * - Sayaç: rapor önizlemede PDF / yazdırma her açıldığında kullanıcının `pdfCount` değeri bir artar.
  * - Silinen test kullanıcısının oturumu, istemcinin düzenli `auth-me` denetiminde kapanır.
+ * - Sınırlar (yönetici; hepsi isteğe bağlı, alanı olmayan eski kayıt = sınırsız, aktif, rol 'bilirkisi'):
+ *   `bitis` (YYYY-MM-DD, o gün dahil, Türkiye saati) · `pdfSiniri` (en çok rapor çıktısı: PDF + DOCX) ·
+ *   `pasif` (giriş ve oturum kapalı) · `rol` ('bilirkisi' tam kullanıcı; 'personel' veri girer, rapor yazdıramaz / dışa aktaramaz).
+ *   Süresi dolan / pasifleştirilen kullanıcının `auth-me` denetimi 401 döner → açık oturum kapanır.
  */
 import { bearer, issueToken, json, tokenPayload, verifyToken } from './_auth.ts'
 import type { KV } from './_settingsCore.ts'
 
-export interface TestUser { username: string; salt: string; hash: string; createdAt: string; createdBy: string; note?: string; lastLoginAt?: string }
-export interface Stat { pdfCount: number; lastPdfAt?: string }
+export type KullaniciRolu = 'bilirkisi' | 'personel'
+export interface TestUser {
+  username: string; salt: string; hash: string; createdAt: string; createdBy: string; note?: string; lastLoginAt?: string
+  /** Son geçerli gün (YYYY-MM-DD, dahil). Yoksa süresiz. */
+  bitis?: string
+  /** En çok rapor çıktısı (PDF + DOCX). Yoksa sınırsız. */
+  pdfSiniri?: number
+  pasif?: boolean
+  /** Yoksa 'bilirkisi'. */
+  rol?: KullaniciRolu
+}
+export interface Stat { pdfCount: number; lastPdfAt?: string; docxCount?: number }
 /** Bir giriş kaydı. MAC adresi tarayıcıdan alınamaz; cihaz, tarayıcıda saklanan rastgele cihaz kimliğiyle ayırt edilir. */
 export interface Giris { at: string; ip: string | null; konum: string | null; cihaz: string; tarayici: string; cihazId: string | null }
 interface Doc { users: TestUser[]; stats: Record<string, Stat>; girisler: Record<string, Giris[]> }
@@ -42,6 +56,50 @@ const ITER = 100_000
 const enc = new TextEncoder()
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('')
 
+const ROLLER: readonly KullaniciRolu[] = ['bilirkisi', 'personel']
+const TARIH = /^\d{4}-\d{2}-\d{2}$/
+const GUN = 86_400_000
+/** `bitis` gününün sonu (Türkiye saati, UTC+3). */
+const bitisAni = (bitis: string) => Date.parse(`${bitis}T23:59:59.999+03:00`)
+/** Kalan gün (bugün son gün ise 1); süresizse null, dolduysa 0. */
+export function kalanGun(u: Pick<TestUser, 'bitis'>, simdi = Date.now()): number | null {
+  if (!u.bitis) return null
+  return Math.max(0, Math.ceil((bitisAni(u.bitis) - simdi) / GUN))
+}
+/** Kullanılan rapor çıktısı (PDF + DOCX). */
+const kullanilan = (st?: Stat) => (st?.pdfCount ?? 0) + (st?.docxCount ?? 0)
+/** Kalan rapor hakkı; sınırsızsa null. */
+export function kalanPdf(u: Pick<TestUser, 'pdfSiniri'> | undefined, st?: Stat): number | null {
+  return typeof u?.pdfSiniri === 'number' ? Math.max(0, u.pdfSiniri - kullanilan(st)) : null
+}
+/** Hesap kullanılabilir mi? Değilse Türkçe gerekçe. */
+export function hesapEngeli(u: TestUser, simdi = Date.now()): string | null {
+  if (u.pasif) return 'Hesap pasif. Yöneticiyle görüşün.'
+  if (u.bitis && simdi > bitisAni(u.bitis)) return 'Hesabın süresi doldu. Yöneticiyle görüşün.'
+  return null
+}
+const engelKodu = (u: TestUser) => (u.pasif ? 'pasif' : 'suresi-doldu')
+
+/** Yönetici gövdesindeki sınır alanlarını uygular; `null`/'' sınırı kaldırır. Hata → Türkçe ileti. */
+function sinirlariUygula(u: TestUser, b: Record<string, unknown>): string | null {
+  if (b.bitis !== undefined) {
+    if (b.bitis === null || b.bitis === '') delete u.bitis
+    else if (typeof b.bitis === 'string' && TARIH.test(b.bitis) && !Number.isNaN(bitisAni(b.bitis))) u.bitis = b.bitis
+    else return 'Geçerlilik tarihi YYYY-AA-GG biçiminde olmalı.'
+  }
+  if (b.pdfSiniri !== undefined) {
+    if (b.pdfSiniri === null || b.pdfSiniri === '') delete u.pdfSiniri
+    else { const n = Number(b.pdfSiniri); if (!Number.isInteger(n) || n < 0 || n > 100_000) return 'PDF sınırı 0 ya da pozitif tam sayı olmalı.'; u.pdfSiniri = n }
+  }
+  if (b.pasif !== undefined) { if (b.pasif === true) u.pasif = true; else delete u.pasif }
+  if (b.rol !== undefined) {
+    if (!ROLLER.includes(b.rol as KullaniciRolu)) return 'Rol "bilirkisi" ya da "personel" olmalı.'
+    u.rol = b.rol as KullaniciRolu
+  }
+  if (b.note !== undefined) { const n = String(b.note ?? '').trim().slice(0, 200); if (n) u.note = n; else delete u.note }
+  return null
+}
+
 async function ozet(password: string, salt: string): Promise<string> {
   const k = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits'])
   return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: ITER }, k, 256))
@@ -61,8 +119,8 @@ async function oku(kv: KV): Promise<Doc> {
 
 export interface Secrets { admin?: string; user?: string }
 
-/** Token'ı doğrular (yönetici ya da kullanıcı sırrıyla imzalı olabilir). */
-async function oturum(req: Request, s: Secrets): Promise<{ username: string; role: string; test?: boolean } | null> {
+/** Token'ı doğrular (yönetici ya da kullanıcı sırrıyla imzalı olabilir). Diğer çekirdekler de kullanır (_casesCore). */
+export async function oturum(req: Request, s: Secrets): Promise<{ username: string; role: string; test?: boolean } | null> {
   const t = bearer(req)
   const ok = (s.admin && (await verifyToken(s.admin, t))) || (s.user && (await verifyToken(s.user, t)))
   if (!ok) return null
@@ -96,42 +154,82 @@ export async function handleLogin(req: Request, kv: KV, s: Secrets, ist: Istemci
   const doc = await oku(kv)
   const u = doc.users.find((x) => x.username === uname)
   if (!u || !esit(await ozet(password, u.salt), u.hash)) return json({ error: 'Kullanıcı adı veya parola hatalı' }, 401)
+  const engel = hesapEngeli(u)
+  if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
   u.lastLoginAt = new Date().toISOString()
   girisKaydet(doc, uname, req, ist, cihazId)
   await kv.set('doc', doc)
-  const token = await issueToken(s.user, 12 * 60 * 60 * 1000, { sub: 'kullanici', role: 'kullanici', username: uname, test: true })
-  return json({ token, role: 'kullanici', username: uname, test: true, expiresIn: 43200 })
+  const rol = u.rol ?? 'bilirkisi'
+  const token = await issueToken(s.user, 12 * 60 * 60 * 1000, { sub: 'kullanici', role: 'kullanici', username: uname, test: true, rol })
+  return json({ token, role: 'kullanici', username: uname, test: true, rol, kalanPdf: kalanPdf(u, doc.stats[uname]), pdfSiniri: u.pdfSiniri ?? null, bitis: u.bitis ?? null, expiresIn: 43200 })
 }
 
-/** GET /api/auth-me — oturum hâlâ geçerli mi (silinen test kullanıcısı → 401). */
+/**
+ * GET /api/auth-me — oturum hâlâ geçerli mi (silinen / pasif / süresi dolmuş test kullanıcısı → 401).
+ * Yanıt güncel sınırları da taşır: `rol`, `kalanPdf` (null = sınırsız), `pdfSiniri`, `pdfCount`, `bitis`, `kalanGun`.
+ */
 export async function handleMe(req: Request, kv: KV, s: Secrets): Promise<Response> {
   const o = await oturum(req, s)
   if (!o) return json({ error: 'Yetkisiz' }, 401)
-  if (o.test && !(await oku(kv)).users.some((u) => u.username === o.username)) return json({ error: 'Kullanıcı silinmiş' }, 401)
-  return json({ ok: true, username: o.username, role: o.role })
+  if (!o.test) return json({ ok: true, username: o.username, role: o.role, rol: 'bilirkisi', kalanPdf: null, pdfSiniri: null, bitis: null, kalanGun: null })
+  const doc = await oku(kv)
+  const u = doc.users.find((x) => x.username === o.username)
+  if (!u) return json({ error: 'Kullanıcı silinmiş' }, 401)
+  const engel = hesapEngeli(u)
+  if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
+  const st = doc.stats[o.username]
+  return json({ ok: true, username: o.username, role: o.role, rol: u.rol ?? 'bilirkisi', kalanPdf: kalanPdf(u, st), pdfSiniri: u.pdfSiniri ?? null, pdfCount: kullanilan(st), bitis: u.bitis ?? null, kalanGun: kalanGun(u) })
 }
 
-/** /api/users — GET liste, POST ekle {username,password,note}, DELETE ?username= (yalnız yönetici). */
+/**
+ * /api/users (yalnız yönetici) — GET liste · POST ekle {username,password,note?,bitis?,pdfSiniri?,pasif?,rol?} ·
+ * PATCH düzenle {username, bitis?, pdfSiniri?, pasif?, rol?, note?, yeniParola?, pdfSifirla?} · DELETE ?username=
+ * `bitis` / `pdfSiniri` için null ya da '' sınırı kaldırır.
+ */
 export async function handleUsers(req: Request, kv: KV, s: Secrets): Promise<Response> {
   const by = await yonetici(req, s)
   if (!by) return json({ error: 'Yalnız yönetici' }, 401)
   const doc = await oku(kv)
   const satir = (username: string, rol: string, yerlesik: boolean, u?: TestUser) => ({
     username, rol, yerlesik, createdAt: u?.createdAt ?? null, createdBy: u?.createdBy ?? null, note: u?.note ?? null, lastLoginAt: u?.lastLoginAt ?? null,
-    pdfCount: doc.stats[username]?.pdfCount ?? 0, lastPdfAt: doc.stats[username]?.lastPdfAt ?? null,
+    pdfCount: doc.stats[username]?.pdfCount ?? 0, lastPdfAt: doc.stats[username]?.lastPdfAt ?? null, docxCount: doc.stats[username]?.docxCount ?? 0,
+    yetki: rol === 'admin' ? 'yonetici' : (u?.rol ?? 'bilirkisi'), bitis: u?.bitis ?? null, kalanGun: u ? kalanGun(u) : null,
+    pdfSiniri: u?.pdfSiniri ?? null, kalanPdf: u ? kalanPdf(u, doc.stats[username]) : null, pasif: !!u?.pasif,
     girisler: doc.girisler[username] ?? [],
     cihazSayisi: new Set((doc.girisler[username] ?? []).map((g) => g.cihazId ?? `${g.cihaz}|${g.tarayici}|${g.ip}`)).size,
   })
   const liste = () => json({ users: [...YERLESIK.map((n) => satir(n, ROLE[n], true)), ...doc.users.map((u) => satir(u.username, 'kullanici', false, u))] })
   if (req.method === 'GET') return liste()
   if (req.method === 'POST') {
-    const b = (await req.json().catch(() => ({}))) as { username?: string; password?: string; note?: string }
+    const b = (await req.json().catch(() => ({}))) as { username?: string; password?: string } & Record<string, unknown>
     const uname = (b.username ?? '').trim().toLowerCase()
     if (!KULLANICI_ADI.test(uname)) return json({ error: 'Kullanıcı adı 3–32 karakter olmalı: küçük harf, rakam, nokta, tire, alt çizgi (Türkçe karakter yok).' }, 400)
     if ((YERLESIK as readonly string[]).includes(uname) || doc.users.some((u) => u.username === uname)) return json({ error: `"${uname}" zaten var.` }, 409)
     if (!b.password || b.password.length < 6) return json({ error: 'Parola en az 6 karakter olmalı.' }, 400)
     const salt = hex(crypto.getRandomValues(new Uint8Array(16)).buffer)
-    doc.users.push({ username: uname, salt, hash: await ozet(b.password, salt), createdAt: new Date().toISOString(), createdBy: by, note: (b.note ?? '').trim().slice(0, 200) || undefined })
+    const yeni: TestUser = { username: uname, salt, hash: await ozet(b.password, salt), createdAt: new Date().toISOString(), createdBy: by }
+    const hata = sinirlariUygula(yeni, { bitis: b.bitis, pdfSiniri: b.pdfSiniri, pasif: b.pasif, rol: b.rol, note: b.note ?? '' })
+    if (hata) return json({ error: hata }, 400)
+    doc.users.push(yeni)
+    await kv.set('doc', doc)
+    return liste()
+  }
+  if (req.method === 'PATCH') {
+    const b = (await req.json().catch(() => ({}))) as { username?: string; yeniParola?: unknown; pdfSifirla?: unknown } & Record<string, unknown>
+    const uname = (b.username ?? '').trim().toLowerCase()
+    if ((YERLESIK as readonly string[]).includes(uname)) return json({ error: 'Yerleşik hesaplar düzenlenemez / sınırlanamaz.' }, 400)
+    const u = doc.users.find((x) => x.username === uname)
+    if (!u) return json({ error: 'Kullanıcı yok.' }, 404)
+    const kopya: TestUser = { ...u }
+    const hata = sinirlariUygula(kopya, { bitis: b.bitis, pdfSiniri: b.pdfSiniri, pasif: b.pasif, rol: b.rol, note: b.note })
+    if (hata) return json({ error: hata }, 400)
+    if (b.yeniParola !== undefined && b.yeniParola !== null && b.yeniParola !== '') {
+      if (typeof b.yeniParola !== 'string' || b.yeniParola.length < 6) return json({ error: 'Parola en az 6 karakter olmalı.' }, 400)
+      kopya.salt = hex(crypto.getRandomValues(new Uint8Array(16)).buffer)
+      kopya.hash = await ozet(b.yeniParola, kopya.salt)
+    }
+    doc.users = doc.users.map((x) => (x.username === uname ? kopya : x))
+    if (b.pdfSifirla === true) doc.stats[uname] = { ...doc.stats[uname], pdfCount: 0, docxCount: 0 }
     await kv.set('doc', doc)
     return liste()
   }
@@ -147,17 +245,41 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets): Promise<Res
   return json({ error: 'Desteklenmeyen yöntem' }, 405)
 }
 
-/** POST /api/usage {olay:'pdf'} — oturumdaki kullanıcının PDF sayacını artırır. */
+/**
+ * POST /api/usage {olay:'pdf'|'docx'} — rapor çıktısı izni + sayaç. Test kullanıcısında önce denetlenir:
+ * pasif / süresi dolmuş → 401; rol 'personel' ya da PDF sınırı dolmuş → 403 (sayaç artmaz). Yanıtta `kalanPdf` (null = sınırsız).
+ */
 export async function handleUsage(req: Request, kv: KV, s: Secrets): Promise<Response> {
   if (req.method !== 'POST') return json({ error: 'POST bekleniyor' }, 405)
   const o = await oturum(req, s)
   if (!o) return json({ error: 'Yetkisiz' }, 401)
   const b = (await req.json().catch(() => ({}))) as { olay?: string }
-  if (b.olay !== 'pdf') return json({ error: 'Bilinmeyen olay' }, 400)
+  if (b.olay !== 'pdf' && b.olay !== 'docx') return json({ error: 'Bilinmeyen olay' }, 400)
   const doc = await oku(kv)
-  if (o.test && !doc.users.some((u) => u.username === o.username)) return json({ error: 'Kullanıcı silinmiş' }, 401)
+  const u = o.test ? doc.users.find((x) => x.username === o.username) : undefined
+  if (o.test && !u) return json({ error: 'Kullanıcı silinmiş' }, 401)
+  if (u) {
+    const engel = hesapEngeli(u)
+    if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
+    if ((u.rol ?? 'bilirkisi') === 'personel') return json({ error: 'Personel rolü raporu yazdıramaz / dışa aktaramaz.', kod: 'personel', kalanPdf: 0 }, 403)
+    if (kalanPdf(u, doc.stats[o.username]) === 0) return json({ error: `PDF sınırına ulaşıldı (${u.pdfSiniri} rapor). Yöneticiyle görüşün.`, kod: 'sinir', kalanPdf: 0 }, 403)
+  }
   const st = doc.stats[o.username] ?? { pdfCount: 0 }
-  doc.stats[o.username] = { pdfCount: st.pdfCount + 1, lastPdfAt: new Date().toISOString() }
+  doc.stats[o.username] = b.olay === 'pdf'
+    ? { ...st, pdfCount: st.pdfCount + 1, lastPdfAt: new Date().toISOString() }
+    : { ...st, docxCount: (st.docxCount ?? 0) + 1 }
   await kv.set('doc', doc)
-  return json({ ok: true, pdfCount: doc.stats[o.username].pdfCount })
+  return json({ ok: true, pdfCount: doc.stats[o.username].pdfCount, docxCount: doc.stats[o.username].docxCount ?? 0, kalanPdf: kalanPdf(u, doc.stats[o.username]) })
+}
+
+/** Geçerli oturum + silinmiş test kullanıcısı denetimi (kullanıcı deposu verilirse). Diğer çekirdekler için (_casesCore). */
+export async function aktifOturum(req: Request, s: Secrets, usersKv?: KV): Promise<{ username: string; role: string; test?: boolean } | null> {
+  // Bozuk biçimli token (base64 değil) verifyToken'da istisna atar → yetkisiz say
+  const o = await oturum(req, s).catch(() => null)
+  if (!o) return null
+  if (o.test && usersKv) {
+    const u = (await oku(usersKv)).users.find((x) => x.username === o.username)
+    if (!u || hesapEngeli(u)) return null // silinmiş, pasif ya da süresi dolmuş test kullanıcısı
+  }
+  return o
 }
