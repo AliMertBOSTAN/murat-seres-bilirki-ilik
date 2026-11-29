@@ -43,13 +43,16 @@ export const SABIT_BOLUMLER: { id: string; label: string }[] = [
   { id: 'kapak', label: 'Kapak' }, { id: 'taraflar', label: 'Taraflar ve Görevlendirme' }, { id: 'aciklamalar', label: 'Açıklamalar' }, { id: 'yer-zaman', label: '1. Kazanın Yeri ve Zamanı' },
 ]
 export const modulBolumId = (m: ModuleDefinition) => `modul-${m.manifest.id}`
-/** Modül bölümünün rapordaki yeri (`after`). Rapor planında olmayan bir bölüm / gruba bağlıysa Sonuç öncesine düşer. */
+/** Sorumluluk bölümü yalnız bilirkişi modülde "Rapora ekle" dediyse girer */
+export const modulRapordaMi = (c: CaseData, m: ModuleDefinition) => m.manifest.id !== 'sorumluluk' || !!(c.modules.sorumluluk as { raporaEkle?: boolean } | undefined)?.raporaEkle
+/**
+ * Modül bölümünün yerleştiği yer: 'yer-zaman', bir grup kimliği ya da 'sonuc-oncesi'. Bildirilen grup rapor sırasında
+ * yoksa (ör. kaldırılmış bölüm) bölüm kaybolmasın diye 'sonuc-oncesi'ne düşer. Grup taslak / boş olsa da sırada olduğu için yeri korunur.
+ */
 export function modulYeri(m: ModuleDefinition, order: string[]): string {
   const after = m.manifest.reportSections?.[0]?.after ?? 'sonuc-oncesi'
   return after === 'yer-zaman' || after === 'sonuc-oncesi' || order.includes(after) ? after : 'sonuc-oncesi'
 }
-/** Sorumluluk bölümü yalnız bilirkişi modülde "Rapora ekle" dediyse girer */
-export const modulRapordaMi = (c: CaseData, m: ModuleDefinition) => m.manifest.id !== 'sorumluluk' || !!(c.modules.sorumluluk as { raporaEkle?: boolean } | undefined)?.raporaEkle
 /** Ayarlarda açık ve rapor bölümü olan modüller (kayıt defteri sırası). */
 export const raporModulleri = (settings: Pick<Settings, 'enabledModules'>) => MODULE_DEFS.filter((m) => settings.enabledModules.includes(m.manifest.id) && m.ReportSection && m.manifest.reportSections?.length)
 

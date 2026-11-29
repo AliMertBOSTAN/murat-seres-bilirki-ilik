@@ -114,6 +114,10 @@ describe('rapor', () => {
     expect(t).toContain('AYNA VE DOĞRUDAN GÖRÜŞ ANALİZİ')
     expect(t).toContain('R46 asgari görüş alanı dışında geçen süre')
   })
+  it('rapordaMi: yalnız en az bir araçta hedef / manevra verisi varsa', () => {
+    expect(aynaModule.rapordaMi!(newCase('2.0.0', 'paket'), settings)).toBe(false)
+    expect(aynaModule.rapordaMi!(vaka(), settings)).toBe(true)
+  })
   it('veri yoksa kısa paragraf', () => {
     expect(metin(newCase('2.0.0', 'paket'))).toMatch(/girilmemiştir/)
   })

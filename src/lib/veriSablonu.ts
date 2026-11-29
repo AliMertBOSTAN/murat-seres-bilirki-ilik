@@ -12,6 +12,7 @@
  *                   Tespit Yöntemleri | Tespit Delil Kodu | Tespit Doğrulama
  *   Normatif        Kapsam | Varlık No | Liste Kimliği | Liste | Madde Anahtarı | Madde | Cevap | Seviye
  *   Normatif Ayar   Kapsam | Varlık No | Liste Kimliği | Liste | Kusur Değeri | Hız | Sorumlu Kurum | Mütalaa
+ *   İzler           Kayıt Kimliği | Kayıt No | İz Türü | İzin sahibi | … (İz Analizi modülü; satır başına bir iz, uygulanmayan hücre "—")
  *   Listeler        her sütun bir seçenek listesi (başlık = Dosya/varlık sayfalarındaki "Liste" değeri)
  * Çoklu değerler " ; " ile ayrılır. Boş hücre "girilmedi" demektir.
  */
@@ -20,6 +21,9 @@ import { getPath, setPath } from '@/engine/path'
 import { kosulSecimEslesir } from '@/engine/selectors'
 import { GFH_SABLON_ALANLARI } from '@/modules/gorus-fren-hiz/alanlar'
 import { AYNA_SABLON_ALANLARI } from '@/modules/ayna/alanlar'
+import { IZ_MODUL_ID, IZ_TURLERI, IZ_VARSAYILAN } from '@/modules/iz-analizi/ayar'
+import { IZ_ALANLARI, alanUygun, hucreOku, hucreYaz, secenekler, turOku } from '@/modules/iz-analizi/alanlar'
+import { izVerisi, type IzKaydi } from '@/modules/iz-analizi/compute'
 import { IR_ALANLARI, IR_KISA, IR_SAYI_YOLLARI } from '@/modules/istatistik-risk/alanlar'
 import { ETKILI_NOTU, isaretlenebilir, kodluEtiket, sablonYolu } from '@/engine/etkili'
 import { newCase, normalizeCase, type CaseData, type EntityKind } from '@/model/case'
@@ -96,6 +100,9 @@ function kosulMetni(d: FactorDef, defs: FactorDef[]): string {
 }
 
 export const UYGULANMAZ = '—'
+export const IZ_SUTUN_TUR = 'İz Türü'
+/** İzler sayfası sütun başlığı (birimli) */
+export const izSutunu = (a: (typeof IZ_ALANLARI)[number]) => `${a.label}${a.birim ? ` (${a.birim})` : ''}`
 /** "Liste" sütununda: alan seçenek listesine bağlı değil (serbest metin). */
 const SERBEST = 'serbest metin'
 
@@ -174,6 +181,12 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
     const m = /\[(\d+)\]/.exec(p)
     return [sablonYolu(p), m ? Number(m[1]) + 1 : UYGULANMAZ, kodluEtiket(p), ETKILI_NOTU]
   })]
+  // İz Analizi: satır başına bir iz kaydı
+  const izAyar = IZ_VARSAYILAN
+  reg(`iz:${IZ_SUTUN_TUR}`, IZ_TURLERI.map((t) => izAyar.etiketler.turler[t]))
+  for (const a of IZ_ALANLARI) if (a.tip === 'secim') reg(`iz:${izSutunu(a)}`, secenekler(a, izAyar).map(([, l]) => l))
+  sheets['İzler'] = [['Kayıt Kimliği', 'Kayıt No', IZ_SUTUN_TUR, ...IZ_ALANLARI.map(izSutunu)],
+    ...izVerisi(c).izler.map((k, i) => [k.id, i + 1, izAyar.etiketler.turler[k.tur] ?? k.tur, ...IZ_ALANLARI.map((a) => (alanUygun(a, k.tur) ? hucreYaz(k, a, izAyar) : UYGULANMAZ))])]
   // Listeler: sütun başına bir liste
   const keys = [...listeler.keys()]
   const max = Math.max(0, ...keys.map((k) => listeler.get(k)!.length))
@@ -332,6 +345,20 @@ export function sheetsToCase(XLSX: typeof import('xlsx'), wb: { Sheets: Record<s
     if (!etkili.includes(yol)) etkili.push(yol)
   }
   if (etkili.length) c.etkili = etkili
+  // İz Analizi kayıtları
+  const izler: IzKaydi[] = []
+  for (const r of rowsOf(XLSX, wb.Sheets['İzler'] as WS)) {
+    const tur = turOku(r[IZ_SUTUN_TUR], IZ_VARSAYILAN)
+    if (!tur) { if (str(r[IZ_SUTUN_TUR]).trim()) warnings.push(`İzler: tanınmayan iz türü "${str(r[IZ_SUTUN_TUR])}"`); continue }
+    const k = { id: str(r['Kayıt Kimliği']).trim() || `iz-${izler.length + 1}`, tur, sahipTur: 'belirsiz' } as IzKaydi
+    for (const a of IZ_ALANLARI) {
+      if (!alanUygun(a, tur)) continue
+      const v = hucreOku(r[izSutunu(a)], a, IZ_VARSAYILAN)
+      if (v !== undefined) (k as unknown as Record<string, unknown>)[a.key] = v
+    }
+    izler.push(k)
+  }
+  if (izler.length) c.modules[IZ_MODUL_ID] = { izler }
   if (!c.title || c.title === 'Yeni dosya') c.title = 'Excel veri şablonu'
   return { caseData: normalizeCase(c), report: { warnings, fields, entries: entries.length, normatif } }
 }

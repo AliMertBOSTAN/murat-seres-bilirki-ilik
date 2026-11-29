@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { GFH, GFH_VARSAYILAN } from '@/modules/gorus-fren-hiz/compute'
 import { MuTablosuEditor } from './ayarlar/MuTablosuEditor'
 import { AynaAyarEditor } from './ayarlar/AynaAyarEditor'
+import { IzAyarEditor } from './ayarlar/IzAyarEditor'
 import { IstatistikRiskEditor } from './ayarlar/IstatistikRiskEditor'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useSettingsStore, DEFAULT_SETTINGS, type Settings, type EvidenceOverrides, type CustomGroup } from '@/store/settingsStore'
@@ -649,6 +650,7 @@ function Katsayilar({ settings, update }: P) {
       </div>
       <MuTablosuEditor settings={settings} update={update} />
       <AynaAyarEditor settings={settings} update={update} />
+      <IzAyarEditor settings={settings} update={update} />
       <IstatistikRiskEditor settings={settings} update={update} />
       <div className="kart p-4 lg:col-span-2" id="sorumluluk-ayar"><h3 className="mb-1 font-semibold text-lacivert">Sorumluluk Puanlaması — hesap anahtarları (KNAT)</h3>
         <p className="mb-2 text-xs text-gri">Excel KNAT sayfasındaki anahtarlar. Kanaat puanı = S·(1 + KD·Ç) − S·W/100; Ç = ORTALAMA(suçun nevi, kaza hareketleri) × katsayı. Son oranı her zaman bilirkişi verir.</p>
