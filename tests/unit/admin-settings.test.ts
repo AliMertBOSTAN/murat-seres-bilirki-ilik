@@ -120,8 +120,8 @@ describe('Yeni modül geçişi (knownModules)', () => {
   it('eski kayıtlı ayarlarda Görüş–Fren–Hız açılır; kapatılmış eski modül kapalı kalır; sonradan kapatılan yeni modül kapalı kalır', async () => {
     const { mergeSettings } = await import('@/store/settingsStore')
     const eski = mergeSettings({ enabledModules: ['kacinma-mutalaa'] } as never)
-    expect(eski.enabledModules).toEqual(['kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'kavsak'])
-    const kapali = mergeSettings({ enabledModules: ['kacinma-mutalaa'], knownModules: ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'kavsak'] } as never)
+    expect(eski.enabledModules).toEqual(['kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'istatistik-risk', 'kavsak'])
+    const kapali = mergeSettings({ enabledModules: ['kacinma-mutalaa'], knownModules: ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'istatistik-risk', 'kavsak'] } as never)
     expect(kapali.enabledModules).toEqual(['kacinma-mutalaa'])
     expect(mergeSettings({ gfh: { mu: 0.7 } } as never).gfh).toMatchObject({ mu: 0.7, tepkiSuresi: 1.5, kontrolGorus: 50 })
   })

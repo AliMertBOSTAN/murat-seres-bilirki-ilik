@@ -80,6 +80,10 @@ describe('Kavşak Analizi — rapor modeli', () => {
     expect(i).toBeGreaterThan(0)
     const onceki = plan.slice(0, i).filter((p) => p.tur === 'kartlar').map((p) => (p as { g: string }).g)
     expect(onceki).toContain('yol-elemanlari')
+    // kavşak verisi yoksa bölüm rapora girmez (rapordaMi)
+    const bos = { ...c, modules: {}, araclar: c.araclar.map(({ kavsak: _k, ...a }) => a) }
+    const plan2 = raporPlani(bos, DEFAULT_SETTINGS, evaluateAll(bos, DEFAULT_SETTINGS), { bolumler: {}, haricKartlar: new Set() })
+    expect(plan2.some((p) => p.tur === 'modul' && p.m.manifest.id === 'kavsak')).toBe(false)
   })
 })
 

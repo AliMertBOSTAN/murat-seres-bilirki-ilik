@@ -125,7 +125,7 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
   const kartDahil = (k: EvaluatedCard) => !secim.haricKartlar.has(keyOf(k.def.id, k.entityIndex)) && durumDahil(secim.haricDurumlar, k.result.durum, k.result.durumDefined)
   const moduller = raporModulleri(settings)
   const modul = (m: ModuleDefinition): RaporBolumu => ({ tur: 'modul', m, baslik: m.manifest.reportSections![0].title })
-  const modulSonra = (after: string) => moduller.filter((m) => m.manifest.reportSections?.some((s) => s.after === after) && dahil(modulBolumId(m)))
+  const modulSonra = (after: string) => moduller.filter((m) => m.manifest.reportSections?.some((s) => s.after === after) && dahil(modulBolumId(m)) && (m.rapordaMi?.(c, settings) ?? true))
   const out: RaporBolumu[] = []
   if (dahil('kapak')) out.push({ tur: 'kapak' })
   if (dahil('taraflar')) out.push({ tur: 'taraflar' })
@@ -158,7 +158,7 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
   }
   // Bağlı olduğu bölüm (grup) bulunamayan modül bölümleri sonuçtan önceye düşer
   const bilinen = new Set(['yer-zaman', 'sonuc-oncesi', ...order])
-  out.push(...moduller.filter((m) => m.manifest.reportSections?.some((s) => !bilinen.has(s.after)) && dahil(modulBolumId(m))).map(modul))
+  out.push(...moduller.filter((m) => m.manifest.reportSections?.some((s) => !bilinen.has(s.after)) && dahil(modulBolumId(m)) && (m.rapordaMi?.(c, settings) ?? true)).map(modul))
   // Sonuçtan önce gelen modül bölümleri (ör. Sorumluluk ve Kusur Oranları — yalnız modülde "Rapora ekle" açıksa)
   out.push(...modulSonra('sonuc-oncesi').filter((m) => modulRapordaMi(c, m)).map(modul))
   // Ekler — Fotoğraflar: imzalı Sonuç'tan önce (imza tüm ekleri kapsar); rapora eklenecek ek yoksa bölüm yok

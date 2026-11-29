@@ -2,6 +2,7 @@ import type { ModuleDefinition, ModuleManifest } from '../types'
 import { KAVSAK_MODUL_ID } from './alanlar'
 import { KAVSAK_HEDEFLERI, kavsakOnerisi } from './oneri'
 import { kavsakRaporModeli } from './rapor'
+import { kavsakHesapla } from './compute'
 import { KavsakReportSection, KavsakSayfasi } from './ui'
 
 export const manifest: ModuleManifest = {
@@ -38,5 +39,7 @@ function Page() {
 
 export const kavsakModule: ModuleDefinition = {
   manifest, Page, ReportSection: KavsakReportSection, raporModeli: kavsakRaporModeli,
+  /** Kavşak verisi girilmemiş dosyada bölüm rapora girmez */
+  rapordaMi: (c, s) => kavsakHesapla(c, s).veriVar,
   suggest: ({ caseData, settings, def }) => kavsakOnerisi(caseData, settings, def),
 }
