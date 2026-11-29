@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import { ilceMerkezi } from '@/engine/ilceKoordinat'
 
-/** Leaflet + OSM: tıklayarak konum, sürükleyerek araç yönü (ok) seçimi. */
-export function KonumSecici({ konum, headings, sunAzimuth, onKonum, onHeading }: { konum?: { lat: number; lon: number }; headings: (number | undefined)[]; sunAzimuth?: number; onKonum: (lat: number, lon: number) => void; onHeading: (i: number, h: number) => void }) {
+/** Leaflet + OSM: tıklayarak konum, sürükleyerek araç yönü (ok) seçimi. Konum boşsa harita il / ilçe merkezinden (yerel tablo) açılır. */
+export function KonumSecici({ konum, headings, sunAzimuth, onKonum, onHeading, il, ilce }: { konum?: { lat: number; lon: number }; headings: (number | undefined)[]; sunAzimuth?: number; onKonum: (lat: number, lon: number) => void; onHeading: (i: number, h: number) => void; il?: string; ilce?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const map = useRef<L.Map | null>(null)
   const layer = useRef<L.LayerGroup | null>(null)
@@ -16,6 +17,14 @@ export function KonumSecici({ konum, headings, sunAzimuth, onKonum, onHeading }:
     return () => { map.current?.remove(); map.current = null }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+  // Konum yokken başlangıç merkezi: il / ilçe merkezi (yerel tablo, dış servis yok)
+  const bos = !konum
+  useEffect(() => {
+    if (!bos || !il) return
+    let iptal = false
+    void ilceMerkezi(il, ilce).then((m) => { if (!iptal && m && map.current) map.current.setView([m.lat, m.lon], m.duzey === 'ilce' ? 12 : 10) }).catch(() => undefined)
+    return () => { iptal = true }
+  }, [bos, il, ilce])
   useEffect(() => {
     const m = map.current, g = layer.current
     if (!m || !g) return

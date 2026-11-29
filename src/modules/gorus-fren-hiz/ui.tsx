@@ -10,10 +10,10 @@ import { Badge, Field, Select, TextArea, TextInput } from '@/ui/primitives'
 import { EtkiliIsaret } from '@/components/EtkiliUyari'
 import { CIKTI_SUTUNLARI, GFH, GIRDI_SUTUNLARI, cozumleHepsi, kontrolSatiri, sayi, type Hucre, type SurucuAnalizi } from './compute'
 import { GFH_GIRDI_ALANLARI, GFH_INCELEME_ALANLARI, GFH_MODUL_ID } from './alanlar'
+import { GFH_RAPOR_BASLIK, GFH_RAPOR_BOS, GFH_TABLO_NOTU, gfhBosMetni, gfhCiktiMetni, gfhDipnot, gfhGirdiMetni, gfhIncelemeSatirlari, gfhSurucuBasligi, incelemeVar, surucuAdi } from './rapor'
 
 const TON = { olcum: '!bg-[#D9EAF7]', parametre: '!bg-[#FFF2CC]', hesap: '!bg-[#F2F2F2]' } as const
 const marjTon = (v: Hucre) => (v === '' ? '' : v < 0 ? 'bg-[#FCE4D6] text-red-800' : 'bg-[#E2F0D9] text-green-900')
-const surucuAdi = (c: CaseData, i: number) => String((c.suruculer[i] as Record<string, unknown> | undefined)?.adi ?? '').trim()
 
 export function useGfhAcik() {
   return useSettingsStore((s) => s.settings.enabledModules.includes(GFH_MODUL_ID))
@@ -99,7 +99,7 @@ export function GfhTablo({ analiz, c, yazdir = false }: { analiz: SurucuAnalizi[
   const satir = analiz.filter((a) => a.veriVar)
   const th = yazdir ? 'border border-black px-1 py-0.5 text-left align-bottom' : 'border border-krem-200 bg-lacivert px-1.5 py-1 text-left align-bottom text-[10px] font-semibold text-white'
   const td = yazdir ? 'border border-black px-1 py-0.5' : 'border border-krem-200 px-1.5 py-1'
-  if (!satir.length) return <p className="text-sm text-gri">Henüz ölçüm girilmedi (Veri Girişi › Sürücüler › {GFH.baslik.split('|').pop()?.trim()}).</p>
+  if (!satir.length) return <p className="text-sm text-gri">{gfhBosMetni()}</p>
   return (
     <div className="overflow-x-auto">
       <table className={`w-full border-collapse ${yazdir ? 'text-[8.5px]' : 'text-[11px]'}`}>
@@ -108,13 +108,13 @@ export function GfhTablo({ analiz, c, yazdir = false }: { analiz: SurucuAnalizi[
           {satir.map((a) => (
             <tr key={a.index}>
               <td className={`${td} whitespace-nowrap font-semibold`}>{a.index + 1}. Sürücü{surucuAdi(c, a.index) ? <div className="font-normal">{surucuAdi(c, a.index)}</div> : null}</td>
-              {GIRDI_SUTUNLARI.map((s) => { const v = a.girdi[s.key as keyof typeof a.girdi]; return <td key={s.key} className={`${td} text-right ${yazdir ? '' : TON[s.tur]}`}>{v === undefined ? '' : sayi(v)}{a.kaynak[s.key as keyof typeof a.kaynak] === 'varsayilan' ? '*' : a.kaynak[s.key as keyof typeof a.kaynak] === 'tablo' ? '†' : ''}</td> })}
-              {CIKTI_SUTUNLARI.map((s) => { const v = a.sonuc[s.key as keyof typeof a.sonuc]; return <td key={s.key} className={`${td} ${typeof v === 'string' && s.key === 'onDegerlendirme' ? '' : 'text-right'} ${s.key === 'gorusMarji' ? marjTon(v as Hucre) : yazdir ? '' : TON.hesap}`}>{s.key === 'onDegerlendirme' ? String(v) : sayi(v as Hucre)}</td> })}
+              {GIRDI_SUTUNLARI.map((s) => <td key={s.key} className={`${td} text-right ${yazdir ? '' : TON[s.tur]}`}>{gfhGirdiMetni(a, s.key)}</td>)}
+              {CIKTI_SUTUNLARI.map((s) => { const v = a.sonuc[s.key as keyof typeof a.sonuc]; return <td key={s.key} className={`${td} ${typeof v === 'string' && s.key === 'onDegerlendirme' ? '' : 'text-right'} ${s.key === 'gorusMarji' ? marjTon(v as Hucre) : yazdir ? '' : TON.hesap}`}>{gfhCiktiMetni(a, s.key)}</td> })}
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="mt-1 text-[10px] text-gri">† μ sistemce belirlendi (araç cinsi × yol yüzeyi / hava durumu tablosu) · * varsayılan parametre (Ayarlar › Katsayılar). Hesaplar {GFH.kaynak} › Sürücü Analizi formülleriyle birebir.</p>
+      <p className="mt-1 text-[10px] text-gri">{GFH_TABLO_NOTU}</p>
     </div>
   )
 }
@@ -207,28 +207,26 @@ export function GfhDetay() {
   )
 }
 
-const incelemeVar = (c: CaseData, i: number) => GFH_INCELEME_ALANLARI.some((f) => String(getPath(c, f.path.replace('[]', `[${i}]`)) ?? '').trim())
-
 /** Rapor bölümü (A4): sonuç tablosu + sürücü başına inceleme kayıtları ve uyarılar. */
 export function GfhReportSection({ caseData: c, settings }: { caseData: CaseData; settings: Settings }) {
   const analiz = cozumleHepsi(c as never, settings.gfh)
   const idx = analiz.filter((a) => a.veriVar || incelemeVar(c, a.index))
   return (
     <div className="text-[11px]">
-      <h2 className="my-2 text-center text-sm font-bold">GÖRÜŞ MESAFESİ – FREN İZİ – HIZ ANALİZİ</h2>
-      {!idx.length ? <p>Bu dosyada görüş mesafesi, fren izi veya kamera ölçümü girilmemiştir.</p> : <>
+      <h2 className="my-2 text-center text-sm font-bold">{GFH_RAPOR_BASLIK}</h2>
+      {!idx.length ? <p>{GFH_RAPOR_BOS}</p> : <>
         <GfhTablo analiz={analiz} c={c} yazdir />
         {idx.map((a) => (
           <div key={a.index} className="mt-2">
-            <div className="font-bold">{a.index + 1}. Sürücü{surucuAdi(c, a.index) ? ` — ${surucuAdi(c, a.index)}` : ''}{a.veriVar ? `: ${a.sonuc.onDegerlendirme}` : ''}</div>
+            <div className="font-bold">{gfhSurucuBasligi(c, a)}</div>
             <table className="w-full border-collapse"><tbody>
-              {GFH_INCELEME_ALANLARI.map((f) => { const v = String(getPath(c, f.path.replace('[]', `[${a.index}]`)) ?? '').trim(); return v ? <tr key={f.key}><td className="w-1/3 border border-black px-1 py-0.5 align-top font-semibold">{f.label}</td><td className="border border-black px-1 py-0.5 whitespace-pre-wrap">{v}</td></tr> : null })}
+              {gfhIncelemeSatirlari(c, a.index).map(([l, v]) => <tr key={l}><td className="w-1/3 border border-black px-1 py-0.5 align-top font-semibold">{l}</td><td className="border border-black px-1 py-0.5 whitespace-pre-wrap">{v}</td></tr>)}
             </tbody></table>
             {a.uyarilar.filter((u) => u.tur === 'uyari').map((u, i) => <div key={i} className="mt-0.5 italic">Not: {u.metin}</div>)}
           </div>
         ))}
       </>}
-      <p className="mt-2 text-[9px] italic">{GFH.aciklamalar.find((x) => x.no === 11)?.metin}</p>
+      <p className="mt-2 text-[9px] italic">{gfhDipnot()}</p>
     </div>
   )
 }

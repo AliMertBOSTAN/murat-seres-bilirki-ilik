@@ -1,0 +1,168 @@
+/**
+ * Rapor planı: hangi bölüm, hangi sırada, hangi koşulla raporda yer alır. A4 önizleme / PDF (RaporOnizlemePage) ve
+ * DOCX (lib/docx) aynı planı kullanır; böylece iki çıktı bölüm sırası ve seçimler açısından birebir aynıdır.
+ * Bu dosya `docx` kütüphanesini içe aktarmaz (DOCX dışa aktarımı tıklanınca dinamik yüklenir).
+ */
+import type { CaseData } from '@/model/case'
+import type { Settings } from '@/store/settingsStore'
+import type { EvaluatedCard } from '@/engine/selectors'
+import type { ModuleDefinition } from '@/modules/types'
+import { keyOf } from '@/engine/selectors'
+import { GROUP_META, INPUT_FIELDS, PARTY_LABELS } from '@/content'
+import { ENTITY_KIND_BY_FACTOR, ENTITY_KINDS } from '@/model/case'
+import { MODULE_DEFS } from '@/modules/registry'
+import { konumMetni } from '@/engine/konum'
+import { eqTR, formatDateTR, formatTimeTR, weekdayTR } from '@/engine/excel-compat'
+import { normatifRaporVar } from '@/components/NormatifPanel'
+import type { EkMeta } from '@/model/ek'
+import { gorselMi, rapordaMi } from './ekler'
+
+/** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil), hariç tutulan kart anahtarları ve hariç tutulan durumlar. */
+export interface RaporSecimi { bolumler: Record<string, boolean>; haricKartlar: Set<string>; haricDurumlar?: Set<string> }
+export const bolumDahil = (bolumler: Record<string, boolean>, id: string) => bolumler[id] !== false
+
+/** Rapor durum filtresi kategorileri (kartın hesaplanan durumu → kategori). */
+export const DURUM_KATEGORILERI = [
+  { id: 'ETKEN', label: 'ETKEN' }, { id: 'İNCELENMELİ', label: 'İNCELENMELİ' }, { id: 'ETKEN DEĞİL', label: 'ETKEN DEĞİL' },
+  { id: 'diger', label: 'Diğer (özel istemli vb.)' }, { id: 'bos', label: 'Durumu boş / tanımsız' },
+] as const
+export function durumKategori(durum: string | undefined, defined = true): string {
+  const d = String(durum ?? '').trim().toLocaleUpperCase('tr-TR')
+  if (!d || !defined) return 'bos'
+  if (d === 'ETKEN' || d === 'İNCELENMELİ' || d === 'ETKEN DEĞİL') return d
+  return 'diger'
+}
+export const durumDahil = (haric: Set<string> | undefined, durum: string | undefined, defined = true) => !haric?.has(durumKategori(durum, defined))
+
+/** Rapor bölüm sırası = Excel sayfa sırası ('3.' ST-02 → v1 3 → 4 → ST-02 araç → 5 → 6 → 9Y → taslak gruplar). */
+export const RAPOR_SIRASI = ['yol-elemanlari', 'yol-cevre', 'arac-st02', 'arac', 'surucu', 'yolcu', 'yaya', ...GROUP_META.map((g) => g.group).filter((g) => !['yer-zaman', 'yol-elemanlari', 'yol-cevre', 'arac', 'arac-st02', 'surucu', 'yolcu', 'yaya'].includes(g))]
+export const raporSirasi = (settings: Pick<Settings, 'customGroups'>) => [...RAPOR_SIRASI, ...settings.customGroups.map((g) => g.id).filter((g) => !RAPOR_SIRASI.includes(g))]
+
+/** Sabit rapor bölümleri (etken grupları ve modül bölümleri dinamik eklenir). */
+export const SABIT_BOLUMLER: { id: string; label: string }[] = [
+  { id: 'kapak', label: 'Kapak' }, { id: 'taraflar', label: 'Taraflar ve Görevlendirme' }, { id: 'aciklamalar', label: 'Açıklamalar' }, { id: 'yer-zaman', label: '1. Kazanın Yeri ve Zamanı' },
+]
+export const modulBolumId = (m: ModuleDefinition) => `modul-${m.manifest.id}`
+/** Sorumluluk bölümü yalnız bilirkişi modülde "Rapora ekle" dediyse girer */
+export const modulRapordaMi = (c: CaseData, m: ModuleDefinition) => m.manifest.id !== 'sorumluluk' || !!(c.modules.sorumluluk as { raporaEkle?: boolean } | undefined)?.raporaEkle
+/** Ayarlarda açık ve rapor bölümü olan modüller (kayıt defteri sırası). */
+export const raporModulleri = (settings: Pick<Settings, 'enabledModules'>) => MODULE_DEFS.filter((m) => settings.enabledModules.includes(m.manifest.id) && m.ReportSection && m.manifest.reportSections?.length)
+
+/** Rapora girebilecek kartlar, grup başına (raporSirasi sırasıyla; boş gruplar yok). */
+export function raporGruplari(all: Map<string, EvaluatedCard>, settings: Settings, order = raporSirasi(settings)) {
+  return order.map((g) => ({ g, cards: [...all.values()].filter((k) => k.def.group === g && (settings.reportShowDrafts || !k.def.draft) && k.def.showInReport !== false || (k.def.group === g && settings.reportShowDrafts && k.def.draft)) })).filter((x) => x.cards.length)
+}
+
+const YER_ZAMAN_LABEL: Record<string, string> = Object.fromEntries((INPUT_FIELDS.grs1 as { path: string; label: string; section: string }[]).filter((f) => f.section === 'yer-zaman').map((f) => [f.path, f.label]))
+const bos = (v: unknown) => v === null || v === undefined || String(v).trim() === ''
+/** 1. Kazanın Yeri ve Zamanı tablosu: [etiket, değer] (ilk 7 satır boş da olsa yazılır; konum ve sonrakiler doluysa). */
+export function yerZamanSatirlari(c: CaseData): [string, string][] {
+  return ([['kazaYeri.tarih', formatDateTR(c.kazaYeri.tarih)], ['kazaYeri.haftaninGunu', weekdayTR(c.kazaYeri.tarih)], ['kazaYeri.saat', formatTimeTR(c.kazaYeri.saat)], ['dosya.il', c.dosya.il], ['dosya.ilce', c.dosya.ilce], ['kazaYeri.mahalle', c.dosya.mahalle || c.kazaYeri.mahalle], ['kazaYeri.adres', c.kazaYeri.adres], ['kazaYeri.konum', konumMetni(c.kazaYeri.konum)], ['kazaYeri.daireNo', c.kazaYeri.daireNo], ['kazaYeri.istikametinden', c.kazaYeri.istikametinden], ['kazaYeri.istikametine', c.kazaYeri.istikametine], ['kazaYeri.onunde', c.kazaYeri.onunde]] as [string, unknown][])
+    .filter(([p, v], i) => (i < 7 && p !== 'kazaYeri.konum') || !bos(v))
+    .map(([p, v]): [string, string] => [p === 'kazaYeri.konum' ? 'KONUM (ENLEM / BOYLAM)' : (YER_ZAMAN_LABEL[p] ?? p), String(v ?? '')])
+}
+
+/** Taraflar ve Görevlendirme tablosu: [etiket, değer] (dosya türüne göre taraf etiketleri; ek taraflar numaralı). */
+export function tarafSatirlari(c: CaseData): [string, string][] {
+  const sets = (PARTY_LABELS as { sets: { id: string; labels: string[] }[] }).sets
+  const labels = (sets.find((s) => s.id === (c.dosya.dosyaTuru ?? 'ceza')) ?? sets[0]).labels
+  const out: [string, string][] = labels.slice(0, 12).flatMap((l, i) => {
+    const vals = [c.taraflar[`slot${i + 1}`], ...((c.taraflar[`slot${i + 1}_ek`] as string[] | undefined) ?? [])].filter((x) => x !== undefined && x !== null && String(x).trim() !== '')
+    return vals.map((x, j): [string, string] => [vals.length > 1 ? `${l} ${j + 1}` : l, /TARİH/i.test(l) ? formatDateTR(String(x)) || String(x) : String(x)])
+  })
+  for (const [l, v] of [['Bilirkişi Ad Soyadı', c.bilirkisi.ad], ['Uzmanlık Alanı', c.bilirkisi.uzmanlik], ['Bilirkişi Sicil No', c.bilirkisi.sicilNo], ['İnceleme Türü', c.gorevlendirme.incelemeTuru], ['Görevlendirme / Talep Dayanağı', c.gorevlendirme.dayanak], ['İnceleme Konusu', c.gorevlendirme.konu], ['Bilirkişiye Yöneltilen Sorular', c.gorevlendirme.sorular]] as [string, unknown][]) if (v) out.push([l, String(v)])
+  return out
+}
+
+export type EntityTanim = (typeof ENTITY_KINDS)[number]
+export type RaporBolumu =
+  | { tur: 'kapak' } | { tur: 'taraflar' } | { tur: 'aciklamalar' } | { tur: 'yer-zaman' }
+  | { tur: 'modul'; m: ModuleDefinition; baslik: string }
+  /** Bir grubun (varlık başına) rapora alınan kartları; list boş değildir */
+  | { tur: 'kartlar'; g: string; idx: number | null; ek: EntityTanim | undefined; list: EvaluatedCard[] }
+  | { tur: 'normatif'; g: string; idx: number | null; ek: EntityTanim | undefined; kapsam: 'surucu' | 'yaya' | 'yolcu' | 'dosya'; veri: unknown }
+  /** EKLER — FOTOĞRAFLAR (Sonuç'tan hemen önce). kartFoto: kart anahtarı → o kartın fotoğraf numaraları ("Ek: Fotoğraf n") */
+  | { tur: 'ekler'; ogeler: RaporEkOgesi[]; kartFoto: Record<string, number[]> }
+  | { tur: 'sonuc' }
+
+/** Rapora giren ek: görsellerde `no` (Fotoğraf n) vardır; diğer dosyalar yalnız adıyla listelenir. */
+export interface RaporEkOgesi { meta: EkMeta; grup: string; no?: number; kart?: string }
+export const EKLER_BOLUMU = { id: 'ekler', label: 'Ekler — Fotoğraflar' }
+export const GENEL_EK_GRUBU = 'Genel'
+export const kartEkBasligi = (k: EvaluatedCard) => `${k.def.title}${k.entityIndex !== null ? ` (#${k.entityIndex + 1})` : ''}`
+/** "Fotoğraf n — <kart başlığı / Genel> — açıklama" */
+export const fotoEtiketi = (o: RaporEkOgesi) => [`Fotoğraf ${o.no}`, o.grup, o.meta.aciklama?.trim()].filter(Boolean).join(' — ')
+export const fotoNoMetni = (nolar: number[]) => `Ek: Fotoğraf ${nolar.join(', ')}`
+
+/**
+ * Rapora eklenecek ekler: önce dosya düzeyi (Genel: olay yeri, kroki, tutanak), sonra rapordaki kartların ekleri
+ * (kart sırasıyla). Yalnız "rapora ekle" işaretli olanlar (görsellerde varsayılan açık). Görseller 1'den numaralanır.
+ */
+export function raporEkleri(c: CaseData, kartlar: EvaluatedCard[]): { ogeler: RaporEkOgesi[]; kartFoto: Record<string, number[]> } {
+  const ham: RaporEkOgesi[] = [
+    ...(c.ekler ?? []).filter(rapordaMi).map((meta) => ({ meta, grup: GENEL_EK_GRUBU })),
+    ...kartlar.flatMap((k) => (k.entry?.ekler ?? []).filter(rapordaMi).map((meta) => ({ meta, grup: kartEkBasligi(k), kart: keyOf(k.def.id, k.entityIndex) }))),
+  ]
+  let n = 0
+  const kartFoto: Record<string, number[]> = {}
+  const ogeler = ham.map((o) => {
+    if (!gorselMi(o.meta.type, o.meta.name)) return o
+    const no = ++n
+    if (o.kart) (kartFoto[o.kart] ??= []).push(no)
+    return { ...o, no }
+  })
+  return { ogeler, kartFoto }
+}
+/** Rapor seçim panelinde Ekler kutusu gösterilsin mi (rapora eklenecek en az bir ek var mı) */
+export const rapordaEkVar = (c: CaseData, kartlar: EvaluatedCard[]) => raporEkleri(c, kartlar).ogeler.length > 0
+
+/** Raporun bölüm planı (sıra ve dahil olma koşulları). */
+export function raporPlani(c: CaseData, settings: Settings, all: Map<string, EvaluatedCard>, secim: RaporSecimi): RaporBolumu[] {
+  const dahil = (id: string) => bolumDahil(secim.bolumler, id)
+  const order = raporSirasi(settings)
+  const groups = raporGruplari(all, settings, order)
+  const visible = (k: EvaluatedCard) => settings.reportAranmadi === 'gizle' ? !eqTR(k.result.incelemeDurumu, 'Aranmadı') : true
+  const kartDahil = (k: EvaluatedCard) => !secim.haricKartlar.has(keyOf(k.def.id, k.entityIndex)) && durumDahil(secim.haricDurumlar, k.result.durum, k.result.durumDefined)
+  const moduller = raporModulleri(settings)
+  const modul = (m: ModuleDefinition): RaporBolumu => ({ tur: 'modul', m, baslik: m.manifest.reportSections![0].title })
+  const modulSonra = (after: string) => moduller.filter((m) => m.manifest.reportSections?.some((s) => s.after === after) && dahil(modulBolumId(m)))
+  const out: RaporBolumu[] = []
+  if (dahil('kapak')) out.push({ tur: 'kapak' })
+  if (dahil('taraflar')) out.push({ tur: 'taraflar' })
+  if (dahil('aciklamalar')) out.push({ tur: 'aciklamalar' })
+  if (dahil('yer-zaman')) out.push({ tur: 'yer-zaman' })
+  // 1. bölüme bağlı modüller (ör. Görüş – Fren izi – Hız)
+  out.push(...modulSonra('yer-zaman').map(modul))
+  // Kart grupları (grup sırası; modül bölümleri ilgili grubun ardına gelir)
+  for (const g of order) {
+    const grp = groups.find((x) => x.g === g)
+    if (grp && dahil(g)) {
+      const cards = grp.cards
+      const perEntity = cards[0]?.def.perEntity
+      const kind = perEntity ? ENTITY_KIND_BY_FACTOR[perEntity] : null
+      const ek = ENTITY_KINDS.find((e) => e.kind === kind)
+      const idxs = kind ? Array.from(new Set(cards.map((k) => k.entityIndex ?? 0))) : [null]
+      for (const idx of idxs) {
+        const list = cards.filter((k) => (k.entityIndex ?? 0) === (idx ?? 0) && visible(k) && kartDahil(k))
+        if (list.length) out.push({ tur: 'kartlar', g, idx, ek, list })
+        // Normatif kurallar (SRNK / YYNK01): ilgili sürücü / yayanın kartlarının ardından
+        if ((g === 'surucu' || g === 'yaya' || g === 'yolcu') && idx !== null) {
+          const ent = (g === 'surucu' ? c.suruculer : g === 'yaya' ? c.yayalar : c.yolcular)[idx] as Record<string, unknown> | undefined
+          if (ent && normatifRaporVar(g, ent.normatif)) out.push({ tur: 'normatif', g, idx, ek, kapsam: g, veri: ent.normatif })
+        }
+      }
+    }
+    // Yol ve çevre normatif kuralları (dosya düzeyi): 2. Yol Elemanları'nın ardından
+    if (g === 'yol-elemanlari' && dahil(g) && normatifRaporVar('dosya', c.normatif)) out.push({ tur: 'normatif', g, idx: null, ek: undefined, kapsam: 'dosya', veri: c.normatif })
+    out.push(...modulSonra(g).map(modul))
+  }
+  // Sonuçtan önce gelen modül bölümleri (ör. Sorumluluk ve Kusur Oranları — yalnız modülde "Rapora ekle" açıksa)
+  out.push(...modulSonra('sonuc-oncesi').filter((m) => modulRapordaMi(c, m)).map(modul))
+  // Ekler — Fotoğraflar: imzalı Sonuç'tan önce (imza tüm ekleri kapsar); rapora eklenecek ek yoksa bölüm yok
+  if (dahil(EKLER_BOLUMU.id)) {
+    const ek = raporEkleri(c, out.flatMap((b) => (b.tur === 'kartlar' ? b.list : [])))
+    if (ek.ogeler.length) out.push({ tur: 'ekler', ...ek })
+  }
+  if (dahil('sonuc')) out.push({ tur: 'sonuc' })
+  return out
+}

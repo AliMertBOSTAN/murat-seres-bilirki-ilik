@@ -12,7 +12,9 @@ import { cn } from '@/ui/cn'
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { listCases, loadCaseById } from '@/store/db'
 import { syncFromCentral } from '@/lib/centralSync'
-import { oturumGecerli } from '@/lib/central'
+import { oturumBilgisi } from '@/lib/central'
+import { esitlemeyiBaslat } from '@/lib/caseSync'
+import { ekEsitlemesiniBaslat } from '@/lib/ekDepo'
 
 interface NavItem { to: string; label: string; sheet?: string; badge?: string }
 interface NavGroup { title: string; items: NavItem[] }
@@ -32,7 +34,14 @@ export function AppShell() {
 
   // Merkezi (yayımlı) ayarlar: açılışta, sekmeye dönüşte ve 5 dakikada bir okunur; yönetici yayınlayınca tüm tarayıcılar güncellenir.
   useEffect(() => {
-    const denetle = () => { const u = useAuthStore.getState().user; if (u) void oturumGecerli(u.token).then((ok) => { if (!ok) useAuthStore.getState().logout() }) }
+    // Oturum denetimi: silinen / pasif / süresi dolmuş test kullanıcısı çıkarılır; güncel rol ve PDF hakkı oturuma işlenir.
+    const denetle = () => {
+      const u = useAuthStore.getState().user
+      if (u) void oturumBilgisi(u.token).then((r) => {
+        if (!r.gecerli) useAuthStore.getState().logout(r.hata ?? 'Oturum sona erdi.')
+        else if (r.bilgi) useAuthStore.getState().sinirlariGuncelle(r.bilgi)
+      })
+    }
     void syncFromCentral(); denetle()
     const onFocus = () => { if (document.visibilityState === 'visible') { void syncFromCentral(); denetle() } }
     document.addEventListener('visibilitychange', onFocus)
@@ -41,6 +50,10 @@ export function AppShell() {
     return () => { document.removeEventListener('visibilitychange', onFocus); window.removeEventListener('focus', onFocus); clearInterval(t) }
   }, [])
 
+  // Kaza dosyalarının kullanıcıya özel sunucu eşitlemesi (sunucu yoksa sessizce yalnız yerel)
+  useEffect(() => esitlemeyiBaslat(), [])
+  // Ek içeriklerinin (fotoğraf, kroki, PDF) sunucu yedeği
+  useEffect(() => ekEsitlemesiniBaslat(), [])
   useEffect(() => { setNavOpen(false) }, [loc.pathname])
   // Yetki yönlendirmesinden gelen kısa uyarı (RequireAdmin → state.warn)
   useEffect(() => { const w = (loc.state as { warn?: string } | null)?.warn; if (w) { setWarn(w); const t = setTimeout(() => setWarn(null), 6000); return () => clearTimeout(t) } }, [loc.state])
@@ -72,7 +85,7 @@ export function AppShell() {
   ]
   const taslakGruplar = GROUP_META.filter((g) => g.count === g.drafts).map((g) => g.group)
   const groups: NavGroup[] = [
-    { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş · Kapak', sheet: 'Giriş' }, { to: '/dosya/veri', label: 'Veri Girişi', sheet: 'Grş 1 · Bil List' }] },
+    { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş · Kapak', sheet: 'Giriş' }, { to: '/dosya/veri', label: 'Veri Girişi', sheet: 'Grş 1 · Bil List' }, { to: '/dosya/ekler', label: 'Fotoğraflar · Kroki · Ekler' }] },
     { title: 'Rapor', items: raporItems },
     { title: 'Modüller', items: MODULES.map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: m.name, sheet: m.pages[0]?.sheetName, badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
     ...(settings.showDrafts ? [{ title: 'Taslak gruplar', items: taslakGruplar.map((g) => ({ to: `/analiz/grup/${g}`, label: GROUP_TITLES[g] ?? g, sheet: 'Tanım' })) }] : []),
@@ -131,7 +144,9 @@ export function AppShell() {
           {user && (
             <div className="flex items-center gap-2" data-testid="oturum" title={`Giriş: ${formatDateTR(user.loginAt.slice(0, 10))}`}>
               <span className="text-xs font-medium text-lacivert">{user.username}</span>
-              <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{isAdmin ? 'Yönetici' : 'Bilirkişi'}</span>
+              <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{isAdmin ? 'Yönetici' : user.rol === 'personel' ? 'Personel' : 'Bilirkişi'}</span>
+              {!isAdmin && typeof user.kalanPdf === 'number' && <span className={cn('text-[10px]', user.kalanPdf > 0 ? 'text-gri' : 'font-semibold text-red-700')} title="Kalan rapor çıktısı hakkı (PDF + DOCX)" data-testid="kalan-pdf">PDF {user.kalanPdf}</span>}
+              {!isAdmin && typeof user.kalanGun === 'number' && user.kalanGun <= 7 && <span className="text-[10px] text-amber-700" title={`Hesap son günü: ${user.bitis ?? ''}`}>{user.kalanGun} gün</span>}
               <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => { logout(); navigate('/giris', { replace: true }) }}>Çıkış</button>
             </div>
           )}

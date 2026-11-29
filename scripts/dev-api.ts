@@ -1,7 +1,9 @@
 /**
  * Yerel geliştirme API'si (yalnız `npm run dev`). Netlify Functions'ın yerel karşılığı:
  *   POST /api/auth-login, POST /api/auth-admin, GET /api/settings-get, PUT /api/settings-put,
- *   GET /api/auth-me, GET|POST|DELETE /api/users (test kullanıcıları), POST /api/usage (PDF sayacı)
+ *   GET /api/auth-me, GET|POST|DELETE /api/users (test kullanıcıları), POST /api/usage (PDF sayacı),
+ *   GET|PUT|DELETE|POST /api/cases (kullanıcıya özel kaza dosyaları; .local-data/cases/)
+ *   GET|PUT|DELETE /api/case-files (dosya ekleri, ikili; .local-data/cases/u/<kullanıcı>/f/)
  * Merkezi ayarlar `.local-data/settings/` altındaki JSON dosyalarında tutulur; böylece yerelde de
  * yönetici "Yayınla" dediğinde aynı makinedeki tüm tarayıcılar güncel ayarı alır.
  * Parolalar: .env › ADMIN_PASSCODE / USER_PASSCODE; tanımlı değilse demo parolaları (seres / seres123).
@@ -14,6 +16,10 @@ import { loadEnv } from 'vite'
 import { issueToken, json } from '../netlify/functions/_auth.ts'
 import { handleSettingsGet, handleSettingsPut, type KV } from '../netlify/functions/_settingsCore.ts'
 import { handleLogin, handleMe, handleUsage, handleUsers } from '../netlify/functions/_usersCore.ts'
+import { handleCases } from '../netlify/functions/_casesCore.ts'
+import { dirCasesKV } from './devCasesKV.ts'
+import { handleCaseFiles } from '../netlify/functions/_caseFilesCore.ts'
+import { dirFilesKV } from './devCaseFilesKV.ts'
 
 function fileKV(dir: string): KV {
   const file = (key: string) => path.join(dir, `${key.replace(/[^\w.-]+/g, '_')}.json`)
@@ -49,6 +55,8 @@ export function devApi(): Plugin {
       const kv = fileKV(path.join(server.config.root, '.local-data', 'settings'))
       const usersKv = fileKV(path.join(server.config.root, '.local-data', 'users'))
       const sirlar = { admin: ADMIN, user: USER }
+      const casesKv = dirCasesKV(path.join(server.config.root, '.local-data', 'cases'))
+      const filesKv = dirFilesKV(path.join(server.config.root, '.local-data', 'cases'))
       server.middlewares.use('/api', (req, res, next) => {
         const route = (req.url ?? '').split('?')[0].replace(/^\//, '')
         void (async () => {
@@ -59,6 +67,8 @@ export function devApi(): Plugin {
           if (route === 'auth-me') return send(res, await handleMe(request, usersKv, sirlar))
           if (route === 'users') return send(res, await handleUsers(request, usersKv, sirlar))
           if (route === 'usage') return send(res, await handleUsage(request, usersKv, sirlar))
+          if (route === 'cases') return send(res, await handleCases(request, casesKv, sirlar, usersKv))
+          if (route === 'case-files') return send(res, await handleCaseFiles(request, filesKv, sirlar, usersKv))
           if (route === 'auth-admin') {
             const body = (await request.json().catch(() => ({}))) as { passcode?: string }
             if (body.passcode !== ADMIN) return send(res, json({ error: 'Parola hatalı' }, 401))

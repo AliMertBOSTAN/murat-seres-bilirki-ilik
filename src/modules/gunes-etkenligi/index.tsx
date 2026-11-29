@@ -9,7 +9,7 @@ import { StatusChip } from '@/ui/StatusChip'
 import { parseNumberTR, formatNumberTR } from '@/engine/excel-compat'
 import content from '@content/modules/gunes-etkenligi/content.json'
 import { KonumSecici } from './KonumSecici'
-import { GunesReportSection } from './ReportSection'
+import { GunesReportSection, gunesRaporModeli } from './ReportSection'
 
 export const manifest: ModuleManifest = {
   id: 'gunes-etkenligi', name: 'Güneş Etkenliği (Solar Glare)', version: '1.0.0', kind: 'compute',
@@ -103,7 +103,7 @@ function GunesPage() {
             </div>
             <div>
               <div className="etiket mb-1">Konum ve yön (harita)</div>
-              <KonumSecici konum={konum as { lat: number; lon: number } | undefined} headings={c.araclar.map((a) => parseNumberTR(a.seyirYonu))} sunAzimuth={res.sun?.azimuth} onKonum={(lat, lon) => setField('kazaYeri.konum', { lat, lon })} onHeading={(i, h) => setField(`araclar[${i}].seyirYonu`, h)} />
+              <KonumSecici konum={konum as { lat: number; lon: number } | undefined} headings={c.araclar.map((a) => parseNumberTR(a.seyirYonu))} sunAzimuth={res.sun?.azimuth} il={c.dosya.il ? String(c.dosya.il) : undefined} ilce={c.dosya.ilce ? String(c.dosya.ilce) : undefined} onKonum={(lat, lon) => setField('kazaYeri.konum', { lat, lon })} onHeading={(i, h) => setField(`araclar[${i}].seyirYonu`, h)} />
             </div>
           </div>
         )}
@@ -156,6 +156,7 @@ export const gunesModule: ModuleDefinition = {
   manifest,
   Page: GunesPage,
   ReportSection: GunesReportSection,
+  raporModeli: gunesRaporModeli,
   suggest: ({ caseData, settings, entityIndex }) => {
     const r = computeGunes(caseData, settings)
     if (!r.ok || !r.sun) return null

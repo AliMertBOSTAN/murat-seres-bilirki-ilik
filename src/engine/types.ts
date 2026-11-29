@@ -1,4 +1,5 @@
 /** Faz 0 çıkarımının ürettiği içerik tipleri ve motor çıktıları. */
+import type { EkMeta } from '@/model/ek'
 
 export type IncelemeDurumu = '' | 'Yeterli' | 'Yetersiz' | 'Var' | 'Yok' | 'Yapıldı' | 'Aranmadı' | 'Belirsiz' | 'Davranış'
 export const INCELEME_DURUMLARI: IncelemeDurumu[] = ['Yeterli', 'Yetersiz', 'Var', 'Yok', 'Yapıldı', 'Aranmadı', 'Belirsiz', 'Davranış']
@@ -170,7 +171,7 @@ export interface FactorEntry {
   sorumlu?: string | null
   hakimSavciTespit?: string | null
   altSecim?: string | null
-  ekler?: { id: string; name: string; type: string; size: number }[]
+  ekler?: EkMeta[]
   moduleSuggestions?: { moduleId: string; version: string; appliedAt?: string; incelemeDurumu?: string; note?: string }[]
   excelMuteala?: string | null
   st02?: St02Entry

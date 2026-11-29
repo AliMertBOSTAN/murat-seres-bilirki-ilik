@@ -4,7 +4,7 @@
  * Yeni Excel'de bulunmayan v1 alanları (plaka, model yılı, oluş şekli…) "v1 alanları" anahtarıyla açılır; v1 kartları ve modüller bunları okumaya devam eder.
  */
 import { useEffect, useMemo, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { kosulSecimEslesir } from '@/engine/selectors'
@@ -181,7 +181,7 @@ export function VeriPage() {
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader sheet="Grş 1" title="Ana Veri Girişi" subtitle="Etiketler Excel'in 'Bil List' sayfasındaki numaralı şablondan (1.x yer-zaman, 2–3.x gün/hava/yol, 4.x sürücü, 5.x araç, 6.x yaya, 7.x yolcu). Taraf etiketleri dosya türüne göre değişir; varlık sayısı dinamiktir." next={{ to: '/rapor/aciklamalar', label: '1. Açıklamalar' }}
-        actions={<Toggle checked={showLegacy} onChange={(v) => update({ showLegacy: v })} label={<span className="text-xs" title="Yeni Excel'de bulunmayan v1 alanları (plaka, model yılı, oluş şekli…) ve v1 kartları">v1 alanları</span>} />} />
+        actions={<><Link to="/dosya/ekler" className="btn-outline !py-1 text-xs" title="Olay yeri fotoğrafları, kroki, tutanak">Fotoğraflar · Ekler{c.ekler?.length ? ` (${c.ekler.length})` : ''}</Link><Toggle checked={showLegacy} onChange={(v) => update({ showLegacy: v })} label={<span className="text-xs" title="Yeni Excel'de bulunmayan v1 alanları (plaka, model yılı, oluş şekli…) ve v1 kartları">v1 alanları</span>} /></>} />
       <Tabs tabs={SECTIONS.map((s) => ({ id: s.id, label: s.title, count: SECTION_KIND[s.id] ? c[SECTION_KIND[s.id]!].length : undefined }))} value={tab} onChange={setTab} />
       <div className="kart mt-4 p-5">
         {tab === 'taraflar' && <div className="mb-4 flex items-center gap-2 text-xs text-gri">Etiket seti: <Badge tone="altin">{labelSet.title}</Badge> <span>(Giriş sayfasındaki dosya türü · Excel: Grş 1!B1)</span></div>}

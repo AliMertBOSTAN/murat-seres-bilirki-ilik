@@ -4,6 +4,7 @@ import { BolumEtkiliOzet } from '@/components/EtkiliUyari'
 import { GFH } from './compute'
 import { GfhDetay, GfhReportSection } from './ui'
 import { GFH_GIRDI_ALANLARI, GFH_MODUL_ID } from './alanlar'
+import { gfhRaporModeli } from './rapor'
 
 export const manifest: ModuleManifest = {
   id: GFH_MODUL_ID, name: 'Görüş Mesafesi – Fren İzi – Hız', version: '1.0.0', kind: 'compute',
@@ -31,4 +32,4 @@ function Page() {
   )
 }
 
-export const gorusFrenHizModule: ModuleDefinition = { manifest, Page, ReportSection: GfhReportSection }
+export const gorusFrenHizModule: ModuleDefinition = { manifest, Page, ReportSection: GfhReportSection, raporModeli: gfhRaporModeli }
