@@ -14,6 +14,8 @@ import { MODULE_DEFS } from '@/modules/registry'
 import { konumMetni } from '@/engine/konum'
 import { eqTR, formatDateTR, formatTimeTR, weekdayTR } from '@/engine/excel-compat'
 import { normatifRaporVar } from '@/components/NormatifPanel'
+import type { EkMeta } from '@/model/ek'
+import { gorselMi, rapordaMi } from './ekler'
 
 /** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil), hariç tutulan kart anahtarları ve hariç tutulan durumlar. */
 export interface RaporSecimi { bolumler: Record<string, boolean>; haricKartlar: Set<string>; haricDurumlar?: Set<string> }
@@ -79,7 +81,40 @@ export type RaporBolumu =
   /** Bir grubun (varlık başına) rapora alınan kartları; list boş değildir */
   | { tur: 'kartlar'; g: string; idx: number | null; ek: EntityTanim | undefined; list: EvaluatedCard[] }
   | { tur: 'normatif'; g: string; idx: number | null; ek: EntityTanim | undefined; kapsam: 'surucu' | 'yaya' | 'yolcu' | 'dosya'; veri: unknown }
+  /** EKLER — FOTOĞRAFLAR (Sonuç'tan hemen önce). kartFoto: kart anahtarı → o kartın fotoğraf numaraları ("Ek: Fotoğraf n") */
+  | { tur: 'ekler'; ogeler: RaporEkOgesi[]; kartFoto: Record<string, number[]> }
   | { tur: 'sonuc' }
+
+/** Rapora giren ek: görsellerde `no` (Fotoğraf n) vardır; diğer dosyalar yalnız adıyla listelenir. */
+export interface RaporEkOgesi { meta: EkMeta; grup: string; no?: number; kart?: string }
+export const EKLER_BOLUMU = { id: 'ekler', label: 'Ekler — Fotoğraflar' }
+export const GENEL_EK_GRUBU = 'Genel'
+export const kartEkBasligi = (k: EvaluatedCard) => `${k.def.title}${k.entityIndex !== null ? ` (#${k.entityIndex + 1})` : ''}`
+/** "Fotoğraf n — <kart başlığı / Genel> — açıklama" */
+export const fotoEtiketi = (o: RaporEkOgesi) => [`Fotoğraf ${o.no}`, o.grup, o.meta.aciklama?.trim()].filter(Boolean).join(' — ')
+export const fotoNoMetni = (nolar: number[]) => `Ek: Fotoğraf ${nolar.join(', ')}`
+
+/**
+ * Rapora eklenecek ekler: önce dosya düzeyi (Genel: olay yeri, kroki, tutanak), sonra rapordaki kartların ekleri
+ * (kart sırasıyla). Yalnız "rapora ekle" işaretli olanlar (görsellerde varsayılan açık). Görseller 1'den numaralanır.
+ */
+export function raporEkleri(c: CaseData, kartlar: EvaluatedCard[]): { ogeler: RaporEkOgesi[]; kartFoto: Record<string, number[]> } {
+  const ham: RaporEkOgesi[] = [
+    ...(c.ekler ?? []).filter(rapordaMi).map((meta) => ({ meta, grup: GENEL_EK_GRUBU })),
+    ...kartlar.flatMap((k) => (k.entry?.ekler ?? []).filter(rapordaMi).map((meta) => ({ meta, grup: kartEkBasligi(k), kart: keyOf(k.def.id, k.entityIndex) }))),
+  ]
+  let n = 0
+  const kartFoto: Record<string, number[]> = {}
+  const ogeler = ham.map((o) => {
+    if (!gorselMi(o.meta.type, o.meta.name)) return o
+    const no = ++n
+    if (o.kart) (kartFoto[o.kart] ??= []).push(no)
+    return { ...o, no }
+  })
+  return { ogeler, kartFoto }
+}
+/** Rapor seçim panelinde Ekler kutusu gösterilsin mi (rapora eklenecek en az bir ek var mı) */
+export const rapordaEkVar = (c: CaseData, kartlar: EvaluatedCard[]) => raporEkleri(c, kartlar).ogeler.length > 0
 
 /** Raporun bölüm planı (sıra ve dahil olma koşulları). */
 export function raporPlani(c: CaseData, settings: Settings, all: Map<string, EvaluatedCard>, secim: RaporSecimi): RaporBolumu[] {
@@ -123,6 +158,11 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
   }
   // Sonuçtan önce gelen modül bölümleri (ör. Sorumluluk ve Kusur Oranları — yalnız modülde "Rapora ekle" açıksa)
   out.push(...modulSonra('sonuc-oncesi').filter((m) => modulRapordaMi(c, m)).map(modul))
+  // Ekler — Fotoğraflar: imzalı Sonuç'tan önce (imza tüm ekleri kapsar); rapora eklenecek ek yoksa bölüm yok
+  if (dahil(EKLER_BOLUMU.id)) {
+    const ek = raporEkleri(c, out.flatMap((b) => (b.tur === 'kartlar' ? b.list : [])))
+    if (ek.ogeler.length) out.push({ tur: 'ekler', ...ek })
+  }
   if (dahil('sonuc')) out.push({ tur: 'sonuc' })
   return out
 }

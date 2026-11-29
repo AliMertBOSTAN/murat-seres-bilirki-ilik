@@ -1,4 +1,5 @@
 import type { FactorEntry } from '@/engine/types'
+import type { EkMeta } from './ek'
 
 export type EntityKind = 'araclar' | 'suruculer' | 'yayalar' | 'yolcular'
 export type DosyaTuru = 'ceza' | 'hukuk' | 'savcilik' | 'icra'
@@ -27,7 +28,8 @@ export interface CaseData {
   istatistik: Record<string, unknown>
   modules: Record<string, unknown>
   factorEntries: FactorEntry[]
-  ekler?: { id: string; name: string; type: string; size: number; factorId?: string }[]
+  /** Dosya düzeyi ekler (olay yeri fotoğrafları, kroki, tutanak…) — Fotoğraflar / Ekler sayfası */
+  ekler?: EkMeta[]
   /** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil) ve hariç tutulan kart anahtarları (`${factorId}#${entityIndex ?? 0}`). */
   rapor?: RaporSecimi
   /** Veri girişinde "etkili olabilir" diye işaretlenen alanların somut yolları (ör. yolCevre.gunDurumu, suruculer[0].alkolDerecesi). */

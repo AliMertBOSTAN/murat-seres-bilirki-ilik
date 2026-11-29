@@ -14,6 +14,7 @@ import { listCases, loadCaseById } from '@/store/db'
 import { syncFromCentral } from '@/lib/centralSync'
 import { oturumBilgisi } from '@/lib/central'
 import { esitlemeyiBaslat } from '@/lib/caseSync'
+import { ekEsitlemesiniBaslat } from '@/lib/ekDepo'
 
 interface NavItem { to: string; label: string; sheet?: string; badge?: string }
 interface NavGroup { title: string; items: NavItem[] }
@@ -51,6 +52,8 @@ export function AppShell() {
 
   // Kaza dosyalarının kullanıcıya özel sunucu eşitlemesi (sunucu yoksa sessizce yalnız yerel)
   useEffect(() => esitlemeyiBaslat(), [])
+  // Ek içeriklerinin (fotoğraf, kroki, PDF) sunucu yedeği
+  useEffect(() => ekEsitlemesiniBaslat(), [])
   useEffect(() => { setNavOpen(false) }, [loc.pathname])
   // Yetki yönlendirmesinden gelen kısa uyarı (RequireAdmin → state.warn)
   useEffect(() => { const w = (loc.state as { warn?: string } | null)?.warn; if (w) { setWarn(w); const t = setTimeout(() => setWarn(null), 6000); return () => clearTimeout(t) } }, [loc.state])
@@ -82,7 +85,7 @@ export function AppShell() {
   ]
   const taslakGruplar = GROUP_META.filter((g) => g.count === g.drafts).map((g) => g.group)
   const groups: NavGroup[] = [
-    { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş · Kapak', sheet: 'Giriş' }, { to: '/dosya/veri', label: 'Veri Girişi', sheet: 'Grş 1 · Bil List' }] },
+    { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş · Kapak', sheet: 'Giriş' }, { to: '/dosya/veri', label: 'Veri Girişi', sheet: 'Grş 1 · Bil List' }, { to: '/dosya/ekler', label: 'Fotoğraflar · Kroki · Ekler' }] },
     { title: 'Rapor', items: raporItems },
     { title: 'Modüller', items: MODULES.map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: m.name, sheet: m.pages[0]?.sheetName, badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
     ...(settings.showDrafts ? [{ title: 'Taslak gruplar', items: taslakGruplar.map((g) => ({ to: `/analiz/grup/${g}`, label: GROUP_TITLES[g] ?? g, sheet: 'Tanım' })) }] : []),

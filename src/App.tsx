@@ -18,6 +18,7 @@ const YerIstatistikPage = L(() => import('@/pages/YerIstatistikPage'), 'YerIstat
 const BagHaritasiPage = L(() => import('@/pages/BagHaritasiPage'), 'BagHaritasiPage')
 const RaporOnizlemePage = L(() => import('@/pages/RaporOnizlemePage'), 'RaporOnizlemePage')
 const AyarlarPage = L(() => import('@/pages/AyarlarPage'), 'AyarlarPage')
+const EklerPage = L(() => import('@/pages/EklerPage'), 'EklerPage')
 
 function GroupRoute({ group }: { group: string }) { return <FactorGroupPage group={group} /> }
 function ModuleRoute() { const { id } = useParams(); const m = MODULE_BY_ID.get(id ?? ''); return <ModulePage module={m} /> }
@@ -30,6 +31,7 @@ export const router = createBrowserRouter([
       { index: true, element: <Navigate to="/dosya/giris" replace /> },
       { path: 'dosya/giris', element: <GirisPage /> },
       { path: 'dosya/veri', element: <VeriPage /> },
+      { path: 'dosya/ekler', element: <EklerPage /> },
       { path: 'rapor/aciklamalar', element: <AciklamalarPage /> },
       { path: 'analiz/yer-istatistik', element: <YerIstatistikPage /> },
       { path: 'analiz/yol-elemanlari', element: <GroupRoute group="yol-elemanlari" /> },

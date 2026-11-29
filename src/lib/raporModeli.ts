@@ -12,10 +12,14 @@ import { CONTENT_VERSION } from '@/content'
 import { eqTR, formatDateTR } from '@/engine/excel-compat'
 import { legalParagraphs, legalVariant } from '@/pages/AciklamalarPage'
 import { normatifRaporModeli } from '@/components/NormatifPanel'
-import { raporPlani, tarafSatirlari, yerZamanSatirlari, type RaporSecimi } from './rapor'
+import { keyOf } from '@/engine/selectors'
+import { fotoEtiketi, fotoNoMetni, raporPlani, tarafSatirlari, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
+import { boyutMetni } from './ekler'
 
 /** DOCX için ek blok türleri: kapak satırı (ortalı) ve dipnot. Başlık düzeyi: 'baslik' = Başlık 1, 'altbaslik' = Başlık 2. */
 export type DocxBlok = RaporBlok | { tur: 'kapak'; metin: string; boyut: 'buyuk' | 'orta' | 'normal' } | { tur: 'bosluk' }
+  /** Fotoğraf ızgarası (satırda 2); içerik DOCX oluşturulurken önceden getirilmiş görsel haritasından (id → bayt) gelir */
+  | { tur: 'gorseller'; ogeler: { id: string; etiket: string; w?: number; h?: number }[] }
 export interface RaporOzeti { rows: Pick<SummaryRow, 'title' | 'durum' | 'muteala' | 'entityIndex'>[]; etken: number; incelenmeli: number; count?: number }
 
 /** Kart bloğu satırları ([etiket, değer]; boş değerler atlanır). kisa: Aranmadı kartı kısa gösterimi (Ayarlar). */
@@ -39,7 +43,9 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
   const title = [c.dosya.mahkemeNo, c.dosya.mahkemeAdi, c.dosya.raporTuru].filter(Boolean).join(' ')
   const out: DocxBlok[] = []
   const yolHizi = (c.kazaYeri as Record<string, unknown>).azamiHiz
-  for (const b of raporPlani(c, settings, all, secim)) {
+  const plan = raporPlani(c, settings, all, secim)
+  const kartFoto = plan.find((b): b is Extract<RaporBolumu, { tur: 'ekler' }> => b.tur === 'ekler')?.kartFoto ?? {}
+  for (const b of plan) {
     switch (b.tur) {
       case 'kapak':
         out.push({ tur: 'kapak', metin: String(c.dosya.firma ?? ''), boyut: 'buyuk' }, { tur: 'kapak', metin: String(c.dosya.raporTuru ?? ''), boyut: 'orta' }, { tur: 'kapak', metin: title, boyut: 'normal' },
@@ -68,12 +74,22 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
           out.push({ tur: 'altbaslik', metin: `${k.def.title}${k.entityIndex !== null ? ` (#${k.entityIndex + 1})` : ''}` })
           const rows = kartSatirlari(k, settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı'))
           if (rows.length) out.push({ tur: 'tablo', satirlar: rows, etiketSutunu: true })
+          const nolar = kartFoto[keyOf(k.def.id, k.entityIndex)]
+          if (nolar?.length) out.push({ tur: 'paragraf', kucuk: true, metin: fotoNoMetni(nolar) })
         }
         break
       case 'normatif':
         out.push({ tur: 'baslik', metin: b.kapsam === 'dosya' ? `${groupTitle(settings, b.g)} · Yol ve çevre normatif kuralları` : `${groupTitle(settings, b.g)} — ${b.ek?.singular ?? ''} ${b.idx! + 1} · Normatif kurallar` },
           ...normatifRaporModeli(b.kapsam, b.veri, yolHizi, settings.normatifOverrides as Record<string, { ad?: string }> | undefined))
         break
+      case 'ekler': {
+        out.push({ tur: 'baslik', metin: 'EKLER — FOTOĞRAFLAR' })
+        const foto = b.ogeler.filter((o) => o.no)
+        if (foto.length) out.push({ tur: 'gorseller', ogeler: foto.map((o) => ({ id: o.meta.id, etiket: fotoEtiketi(o), w: o.meta.w, h: o.meta.h })) })
+        const diger = b.ogeler.filter((o) => !o.no)
+        if (diger.length) out.push({ tur: 'altbaslik', metin: 'Diğer ekler' }, { tur: 'tablo', basliklar: ['Ek', 'Bölüm', 'Açıklama'], satirlar: diger.map((o) => [`${o.meta.name} (${boyutMetni(o.meta.size)})`, o.grup, o.meta.aciklama ?? '']) })
+        break
+      }
       case 'sonuc':
         out.push({ tur: 'baslik', metin: 'SONUÇ' },
           { tur: 'paragraf', metin: [{ metin: 'Yapılan incelemede ' }, { metin: String(summary.etken), kalin: true }, { metin: ' etken, ' }, { metin: String(summary.incelenmeli), kalin: true }, { metin: ` incelenmeli başlık tespit edilmiştir (toplam ${summary.count ?? summary.rows.length}).` }] },
