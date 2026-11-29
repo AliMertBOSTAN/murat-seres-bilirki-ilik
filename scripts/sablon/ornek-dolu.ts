@@ -14,6 +14,7 @@ import { setPath } from '@/engine/path'
 import { INCELEME_DURUMLARI, type FactorEntry } from '@/engine/types'
 import { NORMATIF, type NormatifVeri, type NormatifKayit, type NormatifCevap } from '@/engine/normatif'
 import { caseToSheets, dosyaAlanlari, varlikAlanlari, VARLIK_SAYFALARI } from '@/lib/veriSablonu'
+import type { IzKaydi } from '@/modules/iz-analizi/compute'
 import ankara from '@data/reference/mahalle/ankara.json'
 
 const OUT = 'ornek-dosyalar'
@@ -175,6 +176,21 @@ function doldur(): CaseData {
   // Veri girişinde "etkili olabilir" işaretleri (kartlarda / bölüm sayfalarında uyarı)
   cd.etkili = ['yolCevre.gunDurumu', 'yolCevre.havaDurumu', 'suruculer[0].alkol', 'suruculer[2].gfh.gorusMesafesi', 'suruculer[1].psikoFizikselSuphe', 'araclar[0].cinsi', 'yayalar[1].kazaSonucu']
   cd.normatif = veri(NORMATIF.listeler.filter((l) => l.kapsam === 'dosya').map((l) => l.id), 0, (id) => ({ sorumluKurum: 'Çankaya Belediyesi', ...(NORMATIF.listeler.find((l) => l.id === id)!.bant.tur === 'hiz' ? { hiz: 50 } : {}) }))
+  // İz Analizi: her iz türünden bir kayıt; uygulanabilir tüm alanlar dolu (hesaplı türler literatür örnekleri S1–S6)
+  const kaynak = (i: number) => ({ kaynakBelge: ['Kroki', 'Kaza tespit tutanağı', 'Fotoğraf', 'Keşif', 'Bilirkişi ölçümü'][i % 5], kaynakRef: `Ek-${i + 1} / sayfa ${(i % 3) + 1}`, olcumYontemi: ['Şerit metre', 'Tekerlekli metre', 'Ölçekli kroki', 'Fotogrametri'][i % 4], guven: ['Yüksek', 'Orta', 'Düşük'][i % 3], poiMesafe: [3.2, 0.5, 6.8, 12.5, 1.4][i % 5], referans: ['ÇN', 'Sağ kenar çizgisi', 'Elektrik direği E-14'][i % 3], ekIds: [`ek-ornek-${i + 1}`], not: `Örnek iz kaydı ${i + 1}` })
+  const izler: IzKaydi[] = [
+    { id: 'iz-ornek-1', tur: 'savrulma', sahipTur: 'arac', sahipNo: 1, kiris: { deger: 20, min: 19.9, max: 20.1 }, ortaOrdinat: { deger: 1, min: 0.98, max: 1.02 }, izGenisligi: 1.5, izTarafi: 'dis', dever: 2, kirisBastan: 'evet', frenUygulaniyor: 'hayir', mu: { deger: 0.5 } },
+    { id: 'iz-ornek-2', tur: 'fren-bilesik', sahipTur: 'arac', sahipNo: 2, bolumler: [{ uzunluk: { deger: 12 }, kosulId: 'islak' }, { uzunluk: { deger: 8 }, mu: { deger: 0.4 } }], egim: -2, vSon: { deger: 0 }, vSonKaynak: 'Araç iz sonunda durdu (kroki)', mu: { deger: 0.45, min: 0.4, max: 0.5 } },
+    { id: 'iz-ornek-3', tur: 'fren-kesintili', sahipTur: 'arac', sahipNo: 2, bolumler: [{ uzunluk: { deger: 6 } }, { uzunluk: { deger: 2 }, frenVar: false }, { uzunluk: { deger: 7 } }], egim: 0, vSon: { min: 15, max: 20 }, vSonKaynak: 'Çarpma sonrası sürüklenmeden (4. kayıt)', mu: { deger: 0.4 } },
+    { id: 'iz-ornek-4', tur: 'abs', sahipTur: 'arac', sahipNo: 1, uzunluk: { deger: 18 }, egim: 0, vSon: { deger: 0 }, vSonKaynak: 'Durdu', mu: { deger: 0.5 }, izBaslangiciBelirsiz: 'hayir' },
+    { id: 'iz-ornek-5', tur: 'carpma-sonrasi', sahipTur: 'arac', sahipNo: 2, uzunluk: { deger: 15 }, fElle: { min: 0.25, max: 0.45 }, fGerekce: 'Araç dönerek durdu; tekerlekler serbest' },
+    { id: 'iz-ornek-6', tur: 'motosiklet-kayma', sahipTur: 'arac', sahipNo: 3, uzunluk: { deger: 25, min: 24.5, max: 25.5 }, motosikletTipi: 'genel', fElle: { min: 0.35, max: 0.61 }, fGerekce: 'Asfalt; Bartlett 2007 aralığı' },
+    { id: 'iz-ornek-7', tur: 'yaya-firlatma', sahipTur: 'yaya', sahipNo: 1, firlatma: { min: 19, max: 21 }, yayaZemin: 'asfalt', yayaMu: { min: 0.6, max: 0.7 }, carpismaTipi: 'sarma', yayaGrubu: 'yetiskin' },
+    { id: 'iz-ornek-8', tur: 'kazima', sahipTur: 'arac', sahipNo: 1, uzunluk: { deger: 0.6 } },
+    { id: 'iz-ornek-9', tur: 'dokuntu', sahipTur: 'belirsiz', sahipNo: 1 },
+    { id: 'iz-ornek-10', tur: 'kan-doku', sahipTur: 'yaya', sahipNo: 1 },
+  ].map((k, i) => ({ ...kaynak(i), ...k }) as IzKaydi)
+  cd.modules['iz-analizi'] = { izler }
   cd.rapor = { bolumler: {}, haricKartlar: [] }
   return cd
 }
