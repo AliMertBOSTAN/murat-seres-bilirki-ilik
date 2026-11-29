@@ -42,7 +42,7 @@ Betikler metinleri elle kopyalamaz; her alan Excel hücre referansıyla taşın�
 | `content/core/` | Etken kütüphanesi: ST-02 (84 blok: 44 yol elemanı + 40 araç) ve v1 (178 etken: 105 canlı + 73 taslak; yol-cevre grubu legacy), listeler (261), kural profilleri (+`st02`), delil kodları, hukuki metinler, rapor meta, sabitler, örnek dosyalar (v2/v1), giriş alanları (v2/v1), Excel hücre haritaları (v1/v2) |
 | `docs/excel-arsiv/` | Önceki Excel sürümü (v1, 10.10.2026) — `npm run extract` ikinci kaynak olarak okur |
 | `content/modules/` | Modül içerikleri (güneş) |
-| `data/reference/` | İl/ilçe (81 il, 973 ilçe) ve mahalle/köy/mezra (74.389, il başına parça) **güncel yerleşim listesinden** (`data/source/turkiye-il-ilce-mahalle-koy.json` → `scripts/extract/build_yerlesim.py`); il istatistikleri, ilçe nüfusu (2023, 973 ilçenin tamamı eşleşir), KGM trafik sayımı (4.097 kesim) Excel v1 arşivinden. Excel'in eski il→ilçe listesi `il-ilce-excel-v1.json` (arşiv) |
+| `data/reference/` | İl/ilçe (81 il, 973 ilçe) ve mahalle/köy/mezra (74.389, il başına parça) **güncel yerleşim listesinden** (`data/source/turkiye-il-ilce-mahalle-koy.json` → `scripts/extract/build_yerlesim.py`); il istatistikleri, ilçe nüfusu (2023, 973 ilçenin tamamı eşleşir), KGM trafik sayımı (4.097 kesim) Excel v1 arşivinden. Excel'in eski il→ilçe listesi `il-ilce-excel-v1.json` (arşiv). İl / ilçe merkez koordinatları `ilce-koordinat.json` (Wikidata, CC0; `/usr/bin/python3 scripts/extract/build_ilce_koordinat.py`) |
 | `src/engine/` | Excel uyumluluk yardımcıları, kart motoru (v1 `factor.ts` + ST-02 `st02.ts`), durum kuralları, istatistik, seçiciler, rotalar, bağımlılık grafiği, kontroller |
 | `src/modules/` | Modül sözleşmesi, kayıt defteri, Güneş ve Kaçınma modülleri, iskelet modüller |
 | `src/pages/`, `src/components/` | Rotalar ve Etken Kartı / provenance bileşenleri |
@@ -121,7 +121,7 @@ Zincir: **normatif kurallar** (sürücü sayfası; N) → **Kazadan Kaçınma** 
 ## Güneş Etkenliği — Veri Girişi bağlantısı
 
 Güneş modülü verisini Veri Girişi'nden alır (tek kaynak; modül sayfasında değiştirilen değer Veri Girişi'nde de değişir):
-- **1. Kaza Yer ve Zamanı › Kaza yeri konumu**: enlem / boylam (`kazaYeri.konum`), harita ve "İl / ilçe merkezine git" (yalnız il ve ilçe adı OpenStreetMap Nominatim'e gönderilir; sonuç yaklaşıktır, kaza noktası haritadan seçilir). Tarih ve saat de bu sekmeden.
+- **1. Kaza Yer ve Zamanı › Kaza yeri konumu**: enlem / boylam (`kazaYeri.konum`), harita ve "İl / ilçe merkezine git" (önce yerel il / ilçe merkez tablosu `data/reference/ilce-koordinat.json` — dış istek yok; ilçe tabloda yoksa yalnız il ve ilçe adı OpenStreetMap Nominatim'e gönderilir; sonuç yaklaşıktır, kaza noktası haritadan seçilir). Konum boşken harita il / ilçe merkezinden açılır. Tarih ve saat de bu sekmeden.
 - **Araçlar › seyir bilgisi**: seyir yönü (°) ve hız (`araclar[i].seyirYonu`, `araclar[i].hiz`); araç sayısı Veri Girişi'ndeki araçlar kadardır. Haritadaki oklar seyir yönünü değiştirir.
 - Veri şablonunda konum Dosya sayfasında, seyir yönü / hız Araçlar sayfasında. Hesap `src/modules/gunes-etkenligi/compute.ts`.
 
