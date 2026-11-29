@@ -3,7 +3,8 @@ import type { CaseData } from '@/model/case'
 
 /** `owner`: dosyayı bu tarayıcıda oluşturan / açan oturumdaki kullanıcı (sunucu eşitlemesi yalnız sahibininkini yükler). */
 export interface CaseRow { id: string; title: string; updatedAt: string; data: CaseData; owner?: string }
-export interface BlobRow { id: string; caseId: string; name: string; type: string; size: number; blob: Blob }
+/** Ek içeriği. `yedek`: sunucuya (/api/case-files) yükleyen kullanıcı; `yedekHata`: yüklenemez (ör. 'buyuk'). Dizinsiz alanlar, şema sürümü değişmez. */
+export interface BlobRow { id: string; caseId: string; name: string; type: string; size: number; blob: Blob; yedek?: string; yedekHata?: string }
 
 export const db = new Dexie('seres-bilirkisilik') as Dexie & { cases: EntityTable<CaseRow, 'id'>; blobs: EntityTable<BlobRow, 'id'> }
 db.version(1).stores({ cases: 'id, updatedAt', blobs: 'id, caseId' })

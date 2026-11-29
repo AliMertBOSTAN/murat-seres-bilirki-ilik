@@ -1,5 +1,5 @@
 /** Word (DOCX) dışa aktarımı. `docx` kütüphanesi büyük olduğundan bu dosya yalnız DOCX düğmesine basılınca dinamik yüklenir. */
-import { Document, Packer, Paragraph, Table, TableRow, TableCell, TextRun, HeadingLevel, WidthType, AlignmentType } from 'docx'
+import { Document, Packer, Paragraph, Table, TableRow, TableCell, TextRun, HeadingLevel, WidthType, AlignmentType, ImageRun, BorderStyle } from 'docx'
 import type { CaseData } from '@/model/case'
 import type { EvaluatedCard } from '@/engine/selectors'
 import type { Settings } from '@/store/settingsStore'
@@ -7,6 +7,7 @@ import type { RaporMetin } from '@/modules/types'
 import { download } from './io'
 import { raporModeli, type DocxBlok, type RaporOzeti } from './raporModeli'
 import type { RaporSecimi } from './rapor'
+import { gorselBilgisi, sigdir } from './ekler'
 
 // Eski içe aktarımlar için (saf yardımcılar artık lib/rapor'da)
 export { bolumDahil, DURUM_KATEGORILERI, durumKategori, durumDahil, type RaporSecimi } from './rapor'
@@ -15,10 +16,36 @@ const FONT = 'Times New Roman'
 const run = (m: RaporMetin, size: number, italik?: boolean) => new TextRun({ text: m.metin, bold: m.kalin, italics: m.italik || italik, font: FONT, size })
 const cell = (t: string, bold = false, width?: number) => new TableCell({ width: width ? { size: width, type: WidthType.PERCENTAGE } : undefined, children: String(t).split('\n').map((satir) => new Paragraph({ children: [new TextRun({ text: satir, bold, font: FONT, size: 20 })] })) })
 
-/** Model blokları → Word öğeleri. */
-export function docxOgeleri(bloklar: DocxBlok[]): (Paragraph | Table)[] {
+/** Ek görselleri: id → bayt (Dexie / sunucudan önceden getirilir; oluşturucu eşzamanlı ve test edilebilir kalır). */
+export type GorselHaritasi = Map<string, ArrayBuffer | Uint8Array>
+/** A4 (Word varsayılan 2,54 cm kenar boşluğu) içerik genişliği ≈ 602 px; iki sütunlu ızgarada hücre başına kutu */
+const FOTO_KUTU_W = 280, FOTO_KUTU_H = 260
+const KENARSIZ = { top: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }, bottom: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }, left: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }, right: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' } }
+
+function fotoHucresi(o: { id: string; etiket: string; w?: number; h?: number } | undefined, gorseller: GorselHaritasi | undefined): TableCell {
+  const govde: Paragraph[] = []
+  if (o) {
+    const ham = gorseller?.get(o.id)
+    const bytes = ham ? (ham instanceof Uint8Array ? ham : new Uint8Array(ham)) : undefined
+    const bilgi = bytes ? gorselBilgisi(bytes) : null
+    if (bytes && bilgi) {
+      const { w, h } = sigdir(bilgi.w || o.w, bilgi.h || o.h, FOTO_KUTU_W, FOTO_KUTU_H)
+      govde.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: bilgi.tur, data: bytes, transformation: { width: w, height: h }, altText: { name: o.etiket, description: o.etiket, title: o.etiket } })] }))
+    } else govde.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: bytes ? '(görsel biçimi Word\'e gömülemedi)' : '(görsel bu cihazda bulunamadı)', italics: true, font: FONT, size: 18 })] }))
+    govde.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: o.etiket, font: FONT, size: 18 })] }))
+  } else govde.push(new Paragraph({ children: [] }))
+  return new TableCell({ width: { size: 50, type: WidthType.PERCENTAGE }, borders: KENARSIZ, children: govde })
+}
+
+/** Model blokları → Word öğeleri. `gorseller`: ek görsellerinin baytları (yoksa yer tutucu metin yazılır). */
+export function docxOgeleri(bloklar: DocxBlok[], gorseller?: GorselHaritasi): (Paragraph | Table)[] {
   return bloklar.map((b) => {
     switch (b.tur) {
+      case 'gorseller': {
+        const rows: TableRow[] = []
+        for (let i = 0; i < b.ogeler.length; i += 2) rows.push(new TableRow({ cantSplit: true, children: [fotoHucresi(b.ogeler[i], gorseller), fotoHucresi(b.ogeler[i + 1], gorseller)] }))
+        return new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, borders: { ...KENARSIZ, insideHorizontal: KENARSIZ.top, insideVertical: KENARSIZ.top }, rows })
+      }
       case 'kapak': return new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: b.metin, bold: b.boyut === 'buyuk', font: FONT, size: b.boyut === 'buyuk' ? 32 : b.boyut === 'orta' ? 26 : 22 })] })
       case 'bosluk': return new Paragraph({ children: [] })
       case 'baslik': return new Paragraph({ text: b.metin, heading: HeadingLevel.HEADING_1 })
@@ -40,11 +67,11 @@ export function docxOgeleri(bloklar: DocxBlok[]): (Paragraph | Table)[] {
 }
 
 /** Belge gövdesi (test edilebilir): model + Word öğeleri. */
-export function buildDocxChildren(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim?: RaporSecimi) {
-  return docxOgeleri(raporModeli(c, summary, all, settings, secim))
+export function buildDocxChildren(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim?: RaporSecimi, gorseller?: GorselHaritasi) {
+  return docxOgeleri(raporModeli(c, summary, all, settings, secim), gorseller)
 }
 
-export async function exportDocx(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim: RaporSecimi = { bolumler: {}, haricKartlar: new Set() }) {
-  const doc = new Document({ sections: [{ children: buildDocxChildren(c, summary, all, settings, secim) }] })
+export async function exportDocx(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim: RaporSecimi = { bolumler: {}, haricKartlar: new Set() }, gorseller?: GorselHaritasi) {
+  const doc = new Document({ sections: [{ children: buildDocxChildren(c, summary, all, settings, secim, gorseller) }] })
   download(`${(c.dosya.dosyaNo || 'rapor').toString().replace(/[^\w.-]+/g, '_')}.docx`, await Packer.toBlob(doc))
 }

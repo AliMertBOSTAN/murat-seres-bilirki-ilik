@@ -8,7 +8,7 @@
  *   arada değiştiyse 409 → "çakışma" (kullanıcı: benimkini koru / sunucudakini al / ikisini de tut).
  * - Sunucu yoksa (statik önizleme, demo `local.` token'ı, ağ hatası) sessizce yalnız yerel çalışır.
  * - Örnek dosya ('ornek-excel') ve bu tarayıcıdaki başka kullanıcının dosyaları yüklenmez.
- * - Ekler (IndexedDB `blobs`) bu sürümde eşitlenmez (ileride /api/case-files).
+ * - Ek içerikleri (IndexedDB `blobs`) ayrı uç noktayla eşitlenir: lib/ekDepo (/api/case-files). Ek üst verisi dosyanın içindedir.
  * Dosya içeriği hiçbir yerde loglanmaz.
  */
 import { create } from 'zustand'
@@ -18,6 +18,7 @@ import { useAuthStore } from '@/store/authStore'
 import { getCaseRow, listCases, saveCase } from '@/store/db'
 import { download } from '@/lib/io'
 import { ozetHash, esitlenebilir, type DosyaEsitleme, type SunucuSatir } from './caseSyncMerge'
+import { sunucuEkleriniSil } from './ekDepo'
 
 const API = '/api/cases'
 /** Yerel dosya listesi toplu değişti (yedekten yükleme) — liste bileşeni yeniden okur. */
@@ -267,6 +268,7 @@ export async function geriYukle(id: string): Promise<CaseData | null> {
 export async function kaliciSil(id: string): Promise<boolean> {
   const r = await istek('DELETE', `?id=${encodeURIComponent(id)}&kalici=1`)
   if (!r || r.status !== 200) return false
+  sunucuEkleriniSil(id)
   await listeyiYenile()
   return true
 }
