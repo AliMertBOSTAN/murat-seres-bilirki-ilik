@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
-import { useAuthStore } from '@/store/authStore'
-import { pdfSayaci } from '@/lib/central'
+import { raporEngeli, useAuthStore } from '@/store/authStore'
+import { oturumBilgisi, raporIzni } from '@/lib/central'
 import { konumMetni, konumOku } from '@/engine/konum'
 import { useAllResults, useSummary, keyOf, groupTitle } from '@/engine/selectors'
 import { PARTY_LABELS, CONTENT_VERSION, GROUP_META, INPUT_FIELDS } from '@/content'
@@ -36,13 +36,47 @@ const bos = (v: unknown) => v === null || v === undefined || String(v).trim() ==
 interface Eksik { id: string; level: 'hata' | 'uyari'; label: string; to: string }
 
 export function RaporOnizlemePage() {
-  // PDF / yazdırma sayacı (Ayarlar › Kullanıcılar): düğme ya da Ctrl+P — her yazdırma penceresi bir kez sayılır
+  // Rapor çıktısı yetkisi (Ayarlar › Kullanıcılar): personel rolü ve PDF sınırı. Düğmeler önce sunucudan izin alır (sayaç orada artar);
+  // Ctrl+P engellenemez: sınır doluysa beforeprint'te gövdeye `yazdirma-engelli` eklenir, yazdırma CSS'i raporu gizleyip uyarı basar.
+  const user = useAuthStore((s) => s.user)
+  const engel = raporEngeli(user)
+  const [uyari, setUyari] = useState<string | null>(null)
+  const onayli = useRef(0)
+  useEffect(() => {
+    const u = useAuthStore.getState().user
+    if (u) void oturumBilgisi(u.token).then((r) => { if (r.gecerli && r.bilgi) useAuthStore.getState().sinirlariGuncelle(r.bilgi) })
+  }, [])
   useEffect(() => {
     let son = 0
-    const say = () => { const u = useAuthStore.getState().user; if (!u || Date.now() - son < 2000) return; son = Date.now(); void pdfSayaci(u.token) }
-    window.addEventListener('beforeprint', say)
-    return () => window.removeEventListener('beforeprint', say)
+    const once = () => {
+      const st = useAuthStore.getState()
+      const u = st.user
+      if (Date.now() - onayli.current < 5000) { onayli.current = 0; return } // düğmeyle izin alınmış, sayaç artmış
+      const e = raporEngeli(u)
+      if (e) { document.body.classList.add('yazdirma-engelli'); setUyari(e); return }
+      if (!u || Date.now() - son < 2000) return
+      son = Date.now()
+      // Ctrl+P: bekletilemez; sayılır, sunucu reddederse bir sonraki yazdırma engellenir
+      void raporIzni(u.token, 'pdf').then((r) => { if (r.kalanPdf !== undefined) st.sinirlariGuncelle({ kalanPdf: r.kalanPdf }); if (!r.izin) setUyari(r.mesaj ?? null) })
+    }
+    const sonra = () => document.body.classList.remove('yazdirma-engelli')
+    window.addEventListener('beforeprint', once)
+    window.addEventListener('afterprint', sonra)
+    return () => { window.removeEventListener('beforeprint', once); window.removeEventListener('afterprint', sonra); sonra() }
   }, [])
+  /** Düğmeyle çıktı: önce yerel engel, sonra sunucu izni (personel / sınır / pasif / süre). */
+  const ciktiIzni = async (olay: 'pdf' | 'docx'): Promise<boolean> => {
+    const st = useAuthStore.getState()
+    const e = raporEngeli(st.user)
+    if (e) { setUyari(e); return false }
+    if (!st.user) return true
+    const r = await raporIzni(st.user.token, olay)
+    if (r.kalanPdf !== undefined) st.sinirlariGuncelle({ kalanPdf: r.kalanPdf })
+    if (!r.izin) { setUyari(r.mesaj ?? 'Rapor çıktısı alınamadı.'); if (r.oturumBitti) st.logout(r.mesaj ?? null); return false }
+    setUyari(null)
+    return true
+  }
+  const yazdir = async () => { if (await ciktiIzni('pdf')) { onayli.current = Date.now(); window.print() } }
   const c = useCaseStore((s) => s.caseData)
   const setField = useCaseStore((s) => s.setField)
   const setFields = useCaseStore((s) => s.setFields)
@@ -168,7 +202,9 @@ export function RaporOnizlemePage() {
   return (
     <div>
       <PageHeader title="Rapor Önizleme — A4 Belge Modu" subtitle={`${pages.length} sayfa. Excel sayfa sırası: Kapak → Taraflar → 1. → 2. → 3. (ST-02) → 4 → 5 → 6 → 9Y → modüller → Sonuç.`}
-        actions={<><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" onClick={() => void exportDocx(c, pages.map((p) => p.title), summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum })}>DOCX</button><button className="btn-primary" onClick={() => window.print()}>PDF / Yazdır</button></>} />
+        actions={<><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" disabled={!!engel} title={engel ?? undefined} onClick={() => void ciktiIzni('docx').then((ok) => { if (ok) return exportDocx(c, pages.map((p) => p.title), summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }) })}>DOCX</button><button className="btn-primary" disabled={!!engel} title={engel ?? undefined} onClick={() => void yazdir()}>PDF / Yazdır</button></>} />
+      {(uyari ?? engel) && <div role="alert" data-testid="rapor-engel" className="no-print -mt-2 mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{uyari ?? engel}</div>}
+      {!engel && typeof user?.kalanPdf === 'number' && <p className="no-print -mt-2 mb-3 text-xs text-gri">Kalan rapor çıktısı hakkı (PDF + DOCX): <b>{user.kalanPdf}</b>{user.pdfSiniri != null ? ` / ${user.pdfSiniri}` : ''}</p>}
       <div className="no-print -mt-3 mb-4 flex flex-wrap items-center gap-2">
         {eksikler.length ? <Badge tone={hataSayisi ? 'kirmizi' : 'altin'} title={`${hataSayisi} zorunlu, ${eksikler.length - hataSayisi} öneri`}>{eksikler.length} eksik alan</Badge> : <Badge tone="yesil">Tüm alanlar dolu</Badge>}
         {eksikler.length > 0 && <button className="text-xs text-lacivert underline-offset-2 hover:underline" onClick={() => setPanel('eksikler')}>Eksikleri gör</button>}

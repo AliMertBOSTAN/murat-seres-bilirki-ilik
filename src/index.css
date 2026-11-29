@@ -56,6 +56,9 @@ h1, h2, h3 { @apply font-display; }
   .a4:last-child { page-break-after: auto; break-after: auto; }
   .a4 > .absolute { position: static !important; margin-top: 8mm; }
   .break-inside-avoid { break-inside: avoid; page-break-inside: avoid; }
+  /* Rapor çıktısı yetkisi yok (personel rolü / PDF sınırı doldu): Ctrl+P engellenemez, içerik gizlenir, yalnız uyarı basılır */
+  body.yazdirma-engelli #root { display: none !important; }
+  body.yazdirma-engelli::before { content: "Rapor yazdırma engellendi: bu hesabın rapor çıktısı alma yetkisi yok ya da PDF sınırı doldu. Yöneticiyle görüşün."; display: block; padding: 40mm 20mm; font: 14pt/1.5 sans-serif; text-align: center; color: #000; }
 }
 
 /* Form kontrolleri */
