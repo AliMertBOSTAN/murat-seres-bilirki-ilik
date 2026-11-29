@@ -3,6 +3,7 @@ import { gunesModule } from './gunes-etkenligi'
 import { kacinmaModule } from './kacinma-mutalaa'
 import { gorusFrenHizModule } from './gorus-fren-hiz'
 import { sorumlulukModule } from './sorumluluk'
+import { kavsakModule } from './kavsak'
 
 function skeleton(id: string, name: string, description: string, after = 'sonuc'): ModuleDefinition {
   const manifest: ModuleManifest = { id, name, version: '0.0.0', kind: 'compute', description, status: 'gelistiriliyor', inputs: [], outputs: [], pages: [{ route: `/modul/${id}`, title: name }], reportSections: [{ id, title: name, after }] }
@@ -18,7 +19,7 @@ export const MODULE_DEFS: ModuleDefinition[] = [
   skeleton('ayna', 'Ayna Görüş Analizi', 'Araç aynalarının görüş alanı ve kör nokta değerlendirmesi.'),
   // Zaman–Mesafe Analizi kaldırıldı: görüş mesafesi, tepki ve durma mesafesi hesapları Görüş – Fren İzi – Hız modülünde (1. Kazanın Yeri sayfası)
   sorumlulukModule,
-  skeleton('kavsak', 'Kavşak Analizi', 'Kavşak geometrisi, geçiş önceliği ve sinyalizasyon değerlendirmesi.'),
+  kavsakModule,
   skeleton('iz-analizi', 'İz Analizi', 'Araç yükü, lastik, kayma, sürüklenme ve fren izleri ile ölü/yaralıya ait izlerin değerlendirilmesi.'),
 ]
 export const MODULES = MODULE_DEFS.map((m) => ({ ...m.manifest, status: m.manifest.status ?? 'hazir' }))

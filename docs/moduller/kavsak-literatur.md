@@ -551,3 +551,28 @@ Editör: `src/pages/ayarlar/KavsakAyarEditor.tsx`. Tablolar, GFH'deki `MuTablosu
 | S-9 | `araclar[].kazaOncesiHareket` alanının liste kaynağı yanlış (meslek listesi). Düzeltilsin mi, yoksa kavşak "hareket" alanı onun yerine mi geçsin? | Kavşak alanı ayrı; v1 alanı tutarsızlık raporuna eklenir. |
 | S-10 | Green Book Case A tablosu ve Case F t_g değerleri birincil kaynaktan (Green Book 2018 basılı) doğrulanabilir mi? Kombine taşıt B1 için 11,5 s (AASHTO) mı, 9,5 s (NCHRP HFG 2025) mı? | 11,5 s; Case A yalnız bilgi. |
 | S-11 | Yargıtay karar tam metinleri (4. HD 04.02.2025 ve kavşak + 52/a tali kusur içtihadı) bilgi bankasına eklenecek mi? Rapor dipnotunda kullanılacak mı? | Doğrulanana kadar raporda içtihat atfı yok. |
+
+---
+
+## 10. Geçici kararlar (ürün sahibi / koordinatör, 29.11.2026) ve uygulama notları
+
+| # | Karar | Uygulama |
+|---|---|---|
+| S-1 | "Geçiş hakkı / önceliği" terimi; "geçiş üstünlüğü" yalnız md. 71 araçları | Arayüz, rapor ve kural etiketleri |
+| S-2 | KTK 84/h atfı rapor cümlesinde **varsayılan kapalı**; varsayılan cümle yalnız kural ve dayanağı söyler | `settings.kavsak.kusurAtfi` (Ayarlar › Katsayılar › Kavşak Analizi) |
+| S-3 | Sarı 3 s "varsayım" etiketiyle, ayarlanabilir | `sariVarsayilan`; girilmezse raporda "(girilmedi; varsayım)" |
+| S-4 | İki mercek (ITE konforlu yavaşlama / sürücünün tam fren durma mesafesi) yan yana; hiçbiri esas ilan edilmez | Modül sayfası ve rapor ikilem tablosu |
+| S-5 | Kol yönleri sayı (°) girişi + basit SVG kavşak önizlemesi; harita yok | `KavsakSvg` (Veri Girişi ve modül sayfası) |
+| S-6 | `normatifOneri` uzatma noktası: yalnız öneri çipi, bilirkişi "Uygula" demeden cevaba yazılmaz | `src/modules/normatifOneri.ts` (kaynak listesi) + `NormatifPanel` öneri çipi |
+| S-7 | Genel `ModuleSuggestion.st02` alanını Ayna modülü çalışması ekliyor | Kavşak önerileri yerel `KavsakSt02Oneri` tipiyle `st02Ekle` yardımcısı üzerinden taşınır (`oneri.ts`); `types.ts` ve `ModuleSuggestionStrip` değiştirilmedi. Öneri `incelemeDurumu` vermez (kart durumunu değiştirmez). |
+| S-8 | İŞRNK sinyalizasyon gerekliliği kapsam dışı (gelecek modül) | Tutarsızlık #65, açık soru #33 |
+| S-9 / srnk-4 #29 | Çekirdek / Excel içeriği düzeltilmez | Tutarsızlık #63, #64; açık sorular #30, #31 |
+| S-10 | B1 kombine taşıt t_g = 11,5 s (AASHTO 2018 Tablo 9-6) | `tg` tablosu ayardan düzenlenir |
+| S-11 | Doğrulanmamış Yargıtay atıfları rapora **asla** girmez (bu belgede kalır) | Rapor metinlerinde içtihat atfı yok; test bunu denetler |
+| Rapor yeri | `after: 'yol-elemanlari'`; bağlı olduğu bölüm bulunamayan modül bölümü sonuçtan önceye düşer | `src/lib/rapor.ts › raporPlani` |
+
+Uygulama notları:
+- Görüş: hız önce GFH kamera hızı, yoksa `araclar[].hiz`; durma mesafesi GFH `kontrolSatiri`, görüşe göre azami hız GFH `hesapla` ile (μ sistem tablosu, sürücü tepki süresi, eğim GFH girdisinden). Kavşak görüş mesafesi girilmezse GFH görüş mesafesi.
+- Taraf görüş mesafesi araç başına tek değerdir (iki taraflı kazalar için); çift başına görüş sonraki sürüme bırakıldı.
+- 2.25 / 2.26 kartlarına öneri bu sürümde yok ("gerekli ama yok" girdisi tanımlanmadı).
+- Sağdan gelen: kol yönü yoksa aracın Güneş modülü seyir yönü (`araclar[].seyirYonu`) kullanılır; ikisi de yoksa 1.–2. araç için `ciftKonum`.

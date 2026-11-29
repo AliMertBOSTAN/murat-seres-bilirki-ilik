@@ -156,6 +156,9 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
     if (g === 'yol-elemanlari' && dahil(g) && normatifRaporVar('dosya', c.normatif)) out.push({ tur: 'normatif', g, idx: null, ek: undefined, kapsam: 'dosya', veri: c.normatif })
     out.push(...modulSonra(g).map(modul))
   }
+  // Bağlı olduğu bölüm (grup) bulunamayan modül bölümleri sonuçtan önceye düşer
+  const bilinen = new Set(['yer-zaman', 'sonuc-oncesi', ...order])
+  out.push(...moduller.filter((m) => m.manifest.reportSections?.some((s) => !bilinen.has(s.after)) && dahil(modulBolumId(m))).map(modul))
   // Sonuçtan önce gelen modül bölümleri (ör. Sorumluluk ve Kusur Oranları — yalnız modülde "Rapora ekle" açıksa)
   out.push(...modulSonra('sonuc-oncesi').filter((m) => modulRapordaMi(c, m)).map(modul))
   // Ekler — Fotoğraflar: imzalı Sonuç'tan önce (imza tüm ekleri kapsar); rapora eklenecek ek yoksa bölüm yok
