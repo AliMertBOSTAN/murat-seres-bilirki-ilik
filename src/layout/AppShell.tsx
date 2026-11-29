@@ -13,6 +13,7 @@ import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { listCases, loadCaseById } from '@/store/db'
 import { syncFromCentral } from '@/lib/centralSync'
 import { oturumGecerli } from '@/lib/central'
+import { esitlemeyiBaslat } from '@/lib/caseSync'
 
 interface NavItem { to: string; label: string; sheet?: string; badge?: string }
 interface NavGroup { title: string; items: NavItem[] }
@@ -41,6 +42,8 @@ export function AppShell() {
     return () => { document.removeEventListener('visibilitychange', onFocus); window.removeEventListener('focus', onFocus); clearInterval(t) }
   }, [])
 
+  // Kaza dosyalarının kullanıcıya özel sunucu eşitlemesi (sunucu yoksa sessizce yalnız yerel)
+  useEffect(() => esitlemeyiBaslat(), [])
   useEffect(() => { setNavOpen(false) }, [loc.pathname])
   // Yetki yönlendirmesinden gelen kısa uyarı (RequireAdmin → state.warn)
   useEffect(() => { const w = (loc.state as { warn?: string } | null)?.warn; if (w) { setWarn(w); const t = setTimeout(() => setWarn(null), 6000); return () => clearTimeout(t) } }, [loc.state])

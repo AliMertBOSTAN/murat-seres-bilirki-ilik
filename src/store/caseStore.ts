@@ -8,6 +8,7 @@ import type { FactorEntry } from '@/engine/types'
 import { getPath, setPath } from '@/engine/path'
 import { CONTENT_VERSION, SAMPLE_CASE } from '@/content'
 import { saveCase } from './db'
+import { esitlemeSahibi, kaydedildi } from '@/lib/caseSync'
 import { useSettingsStore } from './settingsStore'
 
 interface CaseStore {
@@ -35,7 +36,8 @@ let saveTimer: ReturnType<typeof setTimeout> | undefined
  *  olduğundan zamanlayıcıda o nesneye değil deponun o anki hâline bakılır (aksi hâlde kayıt sessizce başarısız olur). */
 function schedulePersist(_c?: CaseData) {
   clearTimeout(saveTimer)
-  saveTimer = setTimeout(() => { void saveCase(useCaseStore.getState().caseData) }, 400)
+  // Yerel kayıttan sonra (oturum sunucuya bağlıysa) sunucu eşitleme kuyruğuna (src/lib/caseSync.ts)
+  saveTimer = setTimeout(() => { const c = useCaseStore.getState().caseData; void saveCase(c, esitlemeSahibi()).then(() => kaydedildi(c)).catch(() => {}) }, 400)
 }
 
 function sampleCase(): CaseData {

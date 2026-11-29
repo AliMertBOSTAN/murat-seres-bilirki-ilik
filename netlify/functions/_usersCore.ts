@@ -61,8 +61,8 @@ async function oku(kv: KV): Promise<Doc> {
 
 export interface Secrets { admin?: string; user?: string }
 
-/** Token'ı doğrular (yönetici ya da kullanıcı sırrıyla imzalı olabilir). */
-async function oturum(req: Request, s: Secrets): Promise<{ username: string; role: string; test?: boolean } | null> {
+/** Token'ı doğrular (yönetici ya da kullanıcı sırrıyla imzalı olabilir). Diğer çekirdekler de kullanır (_casesCore). */
+export async function oturum(req: Request, s: Secrets): Promise<{ username: string; role: string; test?: boolean } | null> {
   const t = bearer(req)
   const ok = (s.admin && (await verifyToken(s.admin, t))) || (s.user && (await verifyToken(s.user, t)))
   if (!ok) return null
@@ -160,4 +160,13 @@ export async function handleUsage(req: Request, kv: KV, s: Secrets): Promise<Res
   doc.stats[o.username] = { pdfCount: st.pdfCount + 1, lastPdfAt: new Date().toISOString() }
   await kv.set('doc', doc)
   return json({ ok: true, pdfCount: doc.stats[o.username].pdfCount })
+}
+
+/** Geçerli oturum + silinmiş test kullanıcısı denetimi (kullanıcı deposu verilirse). Diğer çekirdekler için (_casesCore). */
+export async function aktifOturum(req: Request, s: Secrets, usersKv?: KV): Promise<{ username: string; role: string; test?: boolean } | null> {
+  // Bozuk biçimli token (base64 değil) verifyToken'da istisna atar → yetkisiz say
+  const o = await oturum(req, s).catch(() => null)
+  if (!o) return null
+  if (o.test && usersKv && !(await oku(usersKv)).users.some((u) => u.username === o.username)) return null
+  return o
 }
