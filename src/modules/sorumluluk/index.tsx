@@ -6,7 +6,7 @@ import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { Badge, Field, PageHeader, Select, TextArea, TextInput, Toggle } from '@/ui/primitives'
 import { SR, sorumlulukHesapla, yuzdeYuvarla, type EkTaraf, type SorumlulukVeri, type Taraf, type TarafGirdi } from './compute'
-import { SorumlulukReportSection } from './ReportSection'
+import { SorumlulukReportSection, sorumlulukRaporModeli } from './ReportSection'
 
 export const manifest: ModuleManifest = {
   id: 'sorumluluk', name: 'Sorumluluk Puanlaması', version: '1.0.0', kind: 'compute',
@@ -204,4 +204,4 @@ function SorumlulukPage() {
   )
 }
 
-export const sorumlulukModule: ModuleDefinition = { manifest, Page: SorumlulukPage, ReportSection: SorumlulukReportSection }
+export const sorumlulukModule: ModuleDefinition = { manifest, Page: SorumlulukPage, ReportSection: SorumlulukReportSection, raporModeli: sorumlulukRaporModeli }
