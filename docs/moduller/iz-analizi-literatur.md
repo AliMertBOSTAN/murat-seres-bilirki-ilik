@@ -372,7 +372,7 @@ Aşağıdaki maddeler ürün sahibi kararına kadar **geçici karar**dır; ilgil
 | 10 DOCX | Mevcut `ModuleDefinition.raporModeli` altyapısı kullanıldı (yeniden kurulmadı). |
 | 11 Girdi yeri | İz kayıtları **Veri Girişi › İzler** sekmesinde; sonuçlar modül sayfasında (`/modul/iz-analizi`). Ekler kimlikle bağlanır (`src/model/ek.ts`: dosya ve kart ekleri). |
 | Taslak katsayı uyarısı | `settings.iz.taslak` açıkken modül sayfasında ve rapor dipnotunda "katsayılar doğrulanmamıştır" uyarısı. |
-| Rapor yeri | `after: 'iz'`; grup raporda yoksa / taslaksa da yeri korunur (rapor sırasında var). Bildirilen grup sırada hiç yoksa `sonuc-oncesi`ne düşer (`modulYeri`, `src/lib/rapor.ts`). Bölüm yalnız iz kaydı varsa girer (`raporaGirer`). |
+| Rapor yeri | `after: 'iz'`; grup raporda yoksa / taslaksa da yeri korunur (rapor sırasında var). Bildirilen grup sırada hiç yoksa `sonuc-oncesi`ne düşer (`modulYeri`, `src/lib/rapor.ts`). Bölüm yalnız iz kaydı varsa girer (`ModuleDefinition.rapordaMi`). |
 
 **Dosyalar:** `src/modules/iz-analizi/` (`ayar.ts` ayarlar ve varsayılanlar, `compute.ts` saf hesaplar, `alanlar.ts` alan listesi / Excel hücre dönüşümü, `rapor.ts` rapor modeli ve öneri metni, `ui.tsx`, `index.tsx`), `src/pages/ayarlar/IzAyarEditor.tsx`, Excel şablonunda "İzler" sayfası (`src/lib/veriSablonu.ts`, `scripts/sablon/`).
 **Testler:** `tests/golden/iz-analizi.test.ts` (S1–S6, GFH çapraz kontrol, ayar birleştirme), `tests/unit/iz-analizi.test.ts` (şablon gidiş-dönüş, rapor modeli ve yerleşim, öneri), `tests/e2e/smoke.spec.ts` › "İz Analizi".

@@ -264,12 +264,12 @@ test.describe('Rapor durum filtresi ve dosya kalıcılığı', () => {
     await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
     const f = page.getByRole('group', { name: 'Durum filtresi' })
     await f.locator('li').nth(0).getByRole('button', { name: 'yalnız' }).click()
-    await expect(page.getByText(/^9 sayfa\./)).toBeVisible() // kapak, taraflar, açıklamalar, yer-zaman, görüş–fren–hız modülü, 2.1 kartı, modüller, sonuç
+    await expect(page.getByText(/^10 sayfa\./)).toBeVisible() // kapak, taraflar, açıklamalar, yer-zaman, görüş–fren–hız, istatistik ve risk, 2.1 kartı, modüller, sonuç
     await expect(f.getByRole('checkbox').nth(2)).not.toBeChecked()
     await page.waitForTimeout(800) // dosya kaydı 400 ms gecikmeli
     await page.reload()
     await expect(page.getByRole('group', { name: 'Durum filtresi' }).getByRole('checkbox').nth(2)).not.toBeChecked()
-    await expect(page.getByText(/^9 sayfa\./)).toBeVisible() // 2.1 kartının ETKEN durumu da kalıcı
+    await expect(page.getByText(/^10 sayfa\./)).toBeVisible() // 2.1 kartının ETKEN durumu da kalıcı
   })
 })
 
@@ -329,5 +329,54 @@ test.describe('İz Analizi', () => {
     await expect(r).toContainText('İZ ANALİZİ VE İZLERDEN HIZ DEĞERLENDİRMESİ')
     await expect(r).toContainText('66,54')
     await expect(r).toContainText('6754 sayılı Bilirkişilik Kanunu')
+  })
+})
+
+test.describe('İstatistik ve Risk Modülü', () => {
+  test('kesim kaza verisi Veri Girişi\'nde; oran, KGM kritik değerleri ve sıklık modülde; rapora girer, risk matrisi yalnız açılınca', async ({ page }) => {
+    await login(page)
+    await page.goto('/dosya/giris')
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
+    await page.getByRole('tab', { name: /1\. Kaza Yer ve Zamanı/ }).click()
+    const blok = page.locator('#ir-veri')
+    // örnek dosya KGM kesimi 360-03.1 (YOGT 9 390, TAHMİN); kaza sayısı yokken yalnız referans beklenti
+    await expect(blok.locator('[data-ir-ozet]')).toContainText('YOGT: 9.390')
+    await blok.getByLabel('Kesimdeki ölümlü kaza sayısı').fill('1')
+    await blok.getByLabel('Kesimdeki yaralanmalı kaza sayısı').fill('5')
+    await blok.getByLabel('Dönem uzunluğu Y (yıl)').fill('3')
+    // E = 9 390 × 365 × 1 × 3 = 10 282 050 taşıt-km → R = 6 / 0,1028 = 58,35; R_c = 56,72; λ = 3,33, P = 0,121; T = 0,5 yıl
+    await expect(blok.locator('[data-ir-ozet]')).toContainText('Kaza oranı: 58,35')
+    await expect(blok.locator('[data-ir-ozet]')).toContainText('(6 Aylık)')
+    await page.locator('aside nav').getByRole('link', { name: /İstatistik ve Risk/ }).click()
+    await expect(page.locator('[data-ir-rqc="var"]')).toContainText('56,72')
+    await expect(page.locator('[data-ir-rqc="var"]')).toContainText('kritik değer aşılıyor')
+    await expect(page.locator('[data-ir-sonuc]')).toContainText('anlamlı değil')
+    await expect(page.locator('[data-ir-matris]')).toBeVisible()
+    await expect(page.getByText(/Puan 16/)).toBeVisible() // olasılık 4 (T ≤ 1 yıl) × şiddet 4 (YARALI)
+    await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
+    const bolum = page.locator('[data-ir-rapor-bolumu]')
+    await expect(bolum.getByText('KAZA YERİ İSTATİSTİĞİ VE RİSK DEĞERLENDİRMESİ')).toBeVisible()
+    await expect(bolum).toContainText('58,35 ölümlü-yaralanmalı')
+    await expect(bolum).toContainText('Sınırlama:')
+    await expect(bolum).not.toContainText('risk matrisinde')
+    await expect(bolum).not.toContainText('kara nokta')
+    await page.locator('aside nav').getByRole('link', { name: /İstatistik ve Risk/ }).click()
+    await page.getByText('Risk matrisini rapora ekle').click()
+    await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
+    await expect(page.locator('[data-ir-rapor-bolumu]')).toContainText('risk matrisinde olasılık düzeyi 4')
+  })
+
+  test('yönetici Ayarlar › Katsayılar\'da referans oranları ve rapor metinlerini düzenler', async ({ page }) => {
+    await login(page, 'admin', 'seres')
+    await page.goto('/ayarlar/katsayilar')
+    const k = page.locator('#istatistik-risk-ayar')
+    await expect(k.getByText('Referans kaza oranları (ÖY kaza / 10⁸ taşıt-km)')).toBeVisible()
+    await expect(k.getByLabel('Referans oran 1')).toHaveValue('32,39')
+    await expect(k.getByRole('button', { name: 'Tümünü varsayılana dön' })).toBeDisabled()
+    await k.getByLabel('Metin baslik').fill('KESİM İSTATİSTİĞİ')
+    await expect(k.getByRole('button', { name: 'Tümünü varsayılana dön' })).toBeEnabled()
+    await k.getByRole('button', { name: 'Tümünü varsayılana dön' }).click()
+    await expect(k.getByLabel('Metin baslik')).toHaveValue('KAZA YERİ İSTATİSTİĞİ VE RİSK DEĞERLENDİRMESİ')
   })
 })

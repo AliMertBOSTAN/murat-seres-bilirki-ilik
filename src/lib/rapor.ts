@@ -44,7 +44,7 @@ export const SABIT_BOLUMLER: { id: string; label: string }[] = [
 ]
 export const modulBolumId = (m: ModuleDefinition) => `modul-${m.manifest.id}`
 /** Sorumluluk bölümü yalnız bilirkişi modülde "Rapora ekle" dediyse girer */
-export const modulRapordaMi = (c: CaseData, m: ModuleDefinition) => (m.manifest.id !== 'sorumluluk' || !!(c.modules.sorumluluk as { raporaEkle?: boolean } | undefined)?.raporaEkle) && (m.raporaGirer?.(c) ?? true)
+export const modulRapordaMi = (c: CaseData, m: ModuleDefinition) => m.manifest.id !== 'sorumluluk' || !!(c.modules.sorumluluk as { raporaEkle?: boolean } | undefined)?.raporaEkle
 /**
  * Modül bölümünün yerleştiği yer: 'yer-zaman', bir grup kimliği ya da 'sonuc-oncesi'. Bildirilen grup rapor sırasında
  * yoksa (ör. kaldırılmış bölüm) bölüm kaybolmasın diye 'sonuc-oncesi'ne düşer. Grup taslak / boş olsa da sırada olduğu için yeri korunur.
@@ -133,7 +133,7 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
   const kartDahil = (k: EvaluatedCard) => !secim.haricKartlar.has(keyOf(k.def.id, k.entityIndex)) && durumDahil(secim.haricDurumlar, k.result.durum, k.result.durumDefined)
   const moduller = raporModulleri(settings)
   const modul = (m: ModuleDefinition): RaporBolumu => ({ tur: 'modul', m, baslik: m.manifest.reportSections![0].title })
-  const modulSonra = (after: string) => moduller.filter((m) => modulYeri(m, order) === after && dahil(modulBolumId(m)) && (after === 'sonuc-oncesi' || modulRapordaMi(c, m)))
+  const modulSonra = (after: string) => moduller.filter((m) => modulYeri(m, order) === after && dahil(modulBolumId(m)) && (m.rapordaMi?.(c, settings) ?? true))
   const out: RaporBolumu[] = []
   if (dahil('kapak')) out.push({ tur: 'kapak' })
   if (dahil('taraflar')) out.push({ tur: 'taraflar' })

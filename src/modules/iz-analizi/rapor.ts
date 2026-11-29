@@ -40,7 +40,7 @@ export function sonucCumlesi(s: IzSonuc): string {
 }
 
 /** İz Analizi raporda yer alır mı (en az bir iz kaydı) */
-export const izRaporaGirer = (c: CaseData) => izVerisi(c).izler.length > 0
+export const izRapordaMi = (c: CaseData) => izVerisi(c).izler.length > 0
 
 export function izRaporModeli(c: CaseData, settings: Settings): RaporBlok[] {
   const ayar = settings.iz, mt = settings.gfh.muTablosu

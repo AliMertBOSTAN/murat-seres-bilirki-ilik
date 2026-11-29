@@ -47,6 +47,6 @@ export interface ModuleDefinition {
   ReportSection?: ComponentType<{ caseData: CaseData; settings: Settings }>
   /** Aynı rapor bölümünün biçimden bağımsız modeli (DOCX). */
   raporModeli?: (caseData: CaseData, settings: Settings) => RaporBlok[]
-  /** Bölüm bu dosyada rapora girsin mi (ör. veri yoksa girmesin); tanımsızsa her zaman girer. */
-  raporaGirer?: (caseData: CaseData) => boolean
+  /** Bölüm bu dosyada rapora girer mi (yoksa her zaman). Ör. veri girilmemişse boş bölüm basılmaz. */
+  rapordaMi?: (caseData: CaseData, settings: Settings) => boolean
 }

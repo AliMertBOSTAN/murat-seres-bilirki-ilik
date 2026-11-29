@@ -42,7 +42,13 @@ const SABIT: Record<string, unknown> = {
   'guzergah.yatayDikey': 'Birleşik karakteristik yapı',
   'kazaYeri.tarih': '2025-06-14', 'kazaYeri.saat': '18:35', 'kazaYeri.adres': 'Atatürk Bulvarı No: 120', 'kazaYeri.istikametinden': 'Kızılay', 'kazaYeri.istikametine': 'Ulus',
   'kazaYeri.onunde': 'Opera Meydanı', 'kazaYeri.tamAdres': 'Atatürk Bulvarı No: 120, Çankaya / Ankara', 'istatistik.saatler.olay': '18:35', 'istatistik.saatler.incelemeBaslama': '19:20',
-  'istatistik.saatler.ambulans': '18:52', 'kazaYeri.azamiHiz': 50, 'kazaYeri.azamiHizOnerisi': 40, 'kazaYeri.konum.lat': 39.9255, 'kazaYeri.konum.lon': 32.8597,
+  'istatistik.saatler.ambulans': '18:52', 'kazaYeri.azamiHiz': 50,
+  // İstatistik ve Risk modülü: KGM kesimi ve kesim kaza verisi (kurgusal sayılar)
+  'istatistik.yolKesimNo': '750-09.0', 'istatistik.risk.kgmKaraNokta': 'Bilinmiyor', 'istatistik.risk.kgmKaraNoktaBelge': 'KGM 4. Bölge Müdürlüğüne yazı yazıldı, yanıt bekleniyor',
+  'istatistik.risk.donemBaslangic': '2022-01-01', 'istatistik.risk.donemBitis': '2024-12-31', 'istatistik.risk.yilSayisi': 3, 'istatistik.risk.analizUzunlukKm': 1,
+  'istatistik.risk.kazaOlumlu': 1, 'istatistik.risk.kazaYaralanmali': 7, 'istatistik.risk.kazaMaddi': 15, 'istatistik.risk.kazaVeriKaynagi': 'EGM / JGK yazısı',
+  'istatistik.risk.buKazaDahil': 'Hayır', 'istatistik.risk.yogtElle': 10221, 'istatistik.risk.yogtKaynagi': 'KGM trafik sayımı, kesim 750-09.0', 'istatistik.risk.ebKullan': 'Hayır',
+  'istatistik.risk.siddetElle': 4, 'istatistik.risk.degerlendirme': 'Kesim istatistiği bağlam bilgisi olarak değerlendirilmiştir.', 'kazaYeri.azamiHizOnerisi': 40, 'kazaYeri.konum.lat': 39.9255, 'kazaYeri.konum.lon': 32.8597,
 }
 function varlikMetni(path: string, label: string, i: number, kind: EntityKind): unknown {
   const p = path.split('[].')[1]

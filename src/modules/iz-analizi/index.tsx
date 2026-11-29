@@ -2,7 +2,7 @@ import type { ModuleDefinition, ModuleManifest } from '../types'
 import { PageHeader } from '@/ui/primitives'
 import { IZ_HOOK_KARTLARI, IZ_MODUL_ID, type IzTur } from './ayar'
 import { hizYaz, izAnalizi, izVerisi, oneriDurumu } from './compute'
-import { izRaporaGirer, izRaporModeli, oneriMetni } from './rapor'
+import { izRapordaMi, izRaporModeli, oneriMetni } from './rapor'
 import { IzReportSection, IzSonucPaneli } from './ui'
 import { turAdi } from './alanlar'
 
@@ -36,7 +36,7 @@ function Page() {
 }
 
 export const izAnaliziModule: ModuleDefinition = {
-  manifest, Page, ReportSection: IzReportSection, raporModeli: izRaporModeli, raporaGirer: izRaporaGirer,
+  manifest, Page, ReportSection: IzReportSection, raporModeli: izRaporModeli, rapordaMi: (c) => izRapordaMi(c),
   suggest: ({ caseData, settings, def, entityIndex }) => {
     // Taslak / gizli kartta öneri gösterilmez (kart durumu ve profil değişmez — açık soru)
     if (def.draft && !settings.showDrafts) return null
