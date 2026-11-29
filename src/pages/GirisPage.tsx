@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { useCaseStore } from '@/store/caseStore'
 import { listItems, PARTY_LABELS, REPORT_META } from '@/content'
 import { ILLER, IL_ILCE_VERSION, getIlceler, getMahalleler } from '@/data/reference'
-import { Field, Select, TextInput, ComboInput, PageHeader, Badge } from '@/ui/primitives'
+import { Field, Select, TextInput, ComboInput, PageHeader } from '@/ui/primitives'
 import type { DosyaTuru } from '@/model/case'
-import { listCases, deleteCase, loadCaseById } from '@/store/db'
 import { importCaseJson } from '@/lib/io'
+import { KayitliDosyalar } from '@/components/KayitliDosyalar'
+import { jsonYedeginiYukle } from '@/lib/caseSync'
 import { importFromExcel } from '@/lib/excelImport'
 import { exportVeriSablonu } from '@/lib/veriSablonu'
 import { effectiveFactors } from '@/engine/selectors'
@@ -20,9 +21,7 @@ export function GirisPage() {
   const loadCase = useCaseStore((s) => s.loadCase)
   const setTitle = useCaseStore((s) => s.setTitle)
   const [mahalleler, setMahalleler] = useState<string[]>([])
-  const [cases, setCases] = useState<{ id: string; title: string; updatedAt: string }[]>([])
   useEffect(() => { void getMahalleler(c.dosya.il, c.dosya.ilce).then(setMahalleler) }, [c.dosya.il, c.dosya.ilce])
-  useEffect(() => { void listCases().then((rows) => setCases(rows.map((r) => ({ id: r.id, title: r.title, updatedAt: r.updatedAt })))) }, [c.updatedAt])
   const settings = useSettingsStore((s) => s.settings)
   const setField2 = setField
   const [importMsg, setImportMsg] = useState<string | null>(null)
@@ -35,7 +34,7 @@ export function GirisPage() {
         actions={<>
           <button className="btn-primary" onClick={() => loadSample()} title="Excel v2 örnek verisini (Ankara / Ayaş / Şeyhmuhittin, 01.09.2025 17:45 …) tek tıkla yükle">★ Örnek dosyayı yükle</button>
           <button className="btn-outline" onClick={() => newCase()}>Yeni dosya</button>
-          <label className="btn-outline cursor-pointer">İçe aktar<input type="file" accept=".json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void importCaseJson(f).then((cc) => cc && loadCase(cc)) }} /></label>
+          <label className="btn-outline cursor-pointer" title="Tek dosya (.seres.json) ya da 'Tümünü JSON olarak indir' yedeği">İçe aktar<input type="file" accept=".json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void jsonYedeginiYukle(f).then((y) => y ? setImportMsg(`Yedekten ${y.eklenen} dosya alındı${y.atlanan ? `, ${y.atlanan} dosya atlandı (bu cihazdaki daha yeni ya da geçersiz)` : ''}.`) : importCaseJson(f).then((cc) => { if (cc) loadCase(cc) })) }} /></label>
           <label className="btn-outline cursor-pointer" title="SERES veri şablonu (dosyanın tamamı: alanlar, araç/sürücü/yaya/yolcu, tüm kartlar, normatif) ya da EĞİTİM 001.xlsx (v1/v2 düzeni; Giriş, Grş 1 ve 8 ST-02 kartı) — biçim otomatik tanınır">Excel'den içe aktar<input type="file" accept=".xlsx,.xlsm" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void importFromExcel(f, settings.lastHash).then(({ caseData, report }) => { loadCase(caseData); setImportMsg(`${report.fields} alan, ${report.entries} kart girişi${report.normatif ? `, ${report.normatif} normatif cevap` : ''} alındı.${report.warnings.length ? ' Uyarılar: ' + report.warnings.join(' ') : ''}`) }).catch((err) => setImportMsg(`Excel okunamadı: ${String(err)}`)) }} /></label>
           <button className="btn-outline" title="Bu dosyanın tamamını SERES veri şablonu olarak indirir; Excel'de düzenleyip 'Excel'den içe aktar' ile geri yükleyebilirsiniz" onClick={() => void exportVeriSablonu(c, effectiveFactors(settings).filter((d) => !d.draft || c.factorEntries.some((e) => e.factorId === d.id)), settings.normatifOverrides).then((b) => download(`${(c.title || 'dosya').replace(/[^\p{L}\p{N}]+/gu, '_')}.xlsx`, b))}>Excel'e aktar</button>
         </>} />
@@ -82,18 +81,7 @@ export function GirisPage() {
           </div>
         </section>
         <aside className="space-y-4">
-          <section className="kart p-4">
-            <h3 className="mb-2 text-base font-semibold text-lacivert">Kayıtlı dosyalar <Badge tone="gri">{cases.length}</Badge></h3>
-            <ul className="space-y-1 text-sm">
-              {cases.map((r) => (
-                <li key={r.id} className={`flex items-center justify-between rounded px-2 py-1 ${r.id === c.id ? 'bg-camgobegi-100' : 'hover:bg-krem'}`}>
-                  <button className="truncate text-left" onClick={() => { if (r.id !== c.id) void loadCaseById(r.id).then((cc) => cc && loadCase(cc)) }}>{r.title}<span className="block text-[10px] text-gri">{new Date(r.updatedAt).toLocaleString('tr-TR')}</span></button>
-                  {r.id !== c.id && <button className="text-[11px] text-gri hover:text-red-600" onClick={() => void deleteCase(r.id).then(() => setCases((x) => x.filter((y) => y.id !== r.id)))}>sil</button>}
-                </li>
-              ))}
-              {cases.length === 0 && <li className="text-gri">Henüz kayıt yok. Veriler tarayıcıda (IndexedDB) saklanır.</li>}
-            </ul>
-          </section>
+          <KayitliDosyalar />
           <section className="kart p-4 text-xs text-gri">
             <div className="etiket mb-1">Sürüm bilgisi</div>
             İçerik v{c.contentVersion} · Ayar hash <b>{c.settingsVersionHash}</b><br />Oluşturma {new Date(c.createdAt).toLocaleDateString('tr-TR')}

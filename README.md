@@ -109,6 +109,19 @@ Yönetici, **Ayarlar › Kullanıcılar** sekmesinden test kullanıcısı (kulla
 - Parola düz metin saklanmaz (PBKDF2-SHA256, tuzlu); sonradan görüntülenemez. Silinen kullanıcının açık oturumu bir sonraki denetimde (açılış / sekmeye dönüş) kapanır.
 - Uç noktalar: `POST /api/auth-login`, `GET /api/auth-me`, `GET|POST|DELETE /api/users`, `POST /api/usage`. Ortak çekirdek `netlify/functions/_usersCore.ts` (yerel `npm run dev` aynı kodu kullanır). Statik önizlemede (`npm run preview`) kullanıcı deposu yoktur.
 
+## Kaza dosyaları sunucuda (kullanıcıya özel eşitleme ve yedek)
+
+Dosyalar önce tarayıcıda (IndexedDB) kaydedilir; oturum gerçek bir sunucu hesabıyla açıksa (~3 sn sonra) kullanıcının kendi sunucu alanına da yüklenir (Netlify Blobs `cases`, güçlü tutarlılık; yerelde `.local-data/cases/`). Böylece tarayıcı temizlense ya da bilgisayar değişse de dosyalar kaybolmaz.
+
+- **Giriş › Kayıtlı dosyalar**: her dosyada rozet — ☁ eşitlendi · ⟳ bekliyor · ⚠ çakışma · yalnız bu cihazda ("yükle") · yalnız sunucuda ("indir"; açınca indirilir) · sunucuda daha yeni ("güncelle"). "Son sunucu yedeği" zamanı; yedeği olmayan dosya ya da 24 saatten eski yüklenmemiş değişiklik varsa uyarı.
+- **Çakışma** (dosya iki cihazda değişti): bu cihazdaki / sunucudaki / ikisi de (bu cihazdaki ayrı kopya olur). Sunucu her kayda kendi zamanını (`updatedAt`) verir; istemci dayandığı sürümü (`baseUpdatedAt`) gönderir, uyuşmazsa 409.
+- **Silme**: bu cihazdan silerken sunucu yedeğinin de silinip silinmeyeceği sorulur. Sunucudan silinen dosya **Çöp kutusu**'nda 30 gün kalır (geri al / kalıcı sil).
+- **Çevrimdışı**: bekleyen yüklemeler tarayıcıda (`localStorage › seres-esitleme:<kullanıcı>`) tutulur, bağlantı gelince artan aralıklarla yüklenir. Sunucu yoksa (statik önizleme, çevrimdışı demo girişi) uygulama eskisi gibi yalnız yerel çalışır ("çevrimdışı" notu).
+- **Tümünü JSON olarak indir**: bu tarayıcıdaki tüm dosyalar tek JSON dizisi; "İçe aktar" ile geri yüklenir (bu cihazdaki daha yeni dosya ezilmez).
+- **Gizlilik**: dosyalar kişisel veri içerir; yalnız sahibi okur/yazar (anahtarlar `u/<kullanıcı>/…`). Yönetici içerik göremez, yalnız kullanıcı başına dosya sayısını alabilir (`GET /api/cases?ozet=1`). İçerik loglanmaz. Örnek dosya ve bu tarayıcıda başka kullanıcının kaydettiği dosyalar yüklenmez. Silinen test kullanıcısının dosyaları depoda kalır ama erişilemez.
+- Sınır: dosya başına 5 MB (JSON). **Ekler (resimler) henüz eşitlenmez** — ileride `/api/case-files` (anahtar `u/<kullanıcı>/f/<dosya>/<ek>`) için ayrıldı.
+- Uç nokta: `GET /api/cases` (liste) · `GET ?id=` · `PUT {case, baseUpdatedAt}` · `DELETE ?id=` (çöp) / `&kalici=1` · `POST ?id=&islem=geriYukle`. Çekirdek `netlify/functions/_casesCore.ts`, istemci `src/lib/caseSync.ts` (+ saf mantık `caseSyncMerge.ts`), test `tests/unit/cases-sync.test.ts`.
+
 ## Sorumluluk Puanlaması modülü
 
 Kaynak `Trafik Kazası Bilirkişiliği 001.xlsb` (TKSR · SKKİ · KŞDZ · KNAT; Excel analizi `docs/sorumluluk-puanlamasi.md`, metinler `scripts/extract/build_sorumluluk.py` → `content/modules/sorumluluk/content.json`).
