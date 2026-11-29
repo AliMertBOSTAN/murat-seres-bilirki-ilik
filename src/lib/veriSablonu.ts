@@ -19,6 +19,7 @@ import { CONTENT_VERSION, INPUT_FIELDS, listItems } from '@/content'
 import { getPath, setPath } from '@/engine/path'
 import { kosulSecimEslesir } from '@/engine/selectors'
 import { GFH_SABLON_ALANLARI } from '@/modules/gorus-fren-hiz/alanlar'
+import { IR_ALANLARI, IR_KISA, IR_SAYI_YOLLARI } from '@/modules/istatistik-risk/alanlar'
 import { ETKILI_NOTU, isaretlenebilir, kodluEtiket, sablonYolu } from '@/engine/etkili'
 import { newCase, normalizeCase, type CaseData, type EntityKind } from '@/model/case'
 import type { FactorDef, FactorEntry } from '@/engine/types'
@@ -59,6 +60,9 @@ export function dosyaAlanlari(): { path: string; bolum: string; label: string; l
   add('kazaYeri.azamiHizOnerisi', 'yer-zaman', 'Kaza yeri azami hız önerisi (km/s)', null, null)
   add('kazaYeri.konum.lat', 'yer-zaman', 'Konum — enlem', null, null)
   add('kazaYeri.konum.lon', 'yer-zaman', 'Konum — boylam', null, null)
+  // İstatistik ve Risk modülü: KGM kesimi (1. Kazanın Yeri sayfası) ve kesim kaza verisi
+  add('istatistik.yolKesimNo', 'yer-zaman', `${IR_KISA} · KGM yol / kesim no (ör. 400-19.1)`, null, null)
+  for (const a of IR_ALANLARI) add(a.path, 'yer-zaman', `${IR_KISA} · ${a.label}`, null, a.secenekler ?? null)
   return out
 }
 
@@ -196,7 +200,7 @@ export function isVeriSablonu(wb: { Sheets: Record<string, unknown> }): boolean 
 const numOrStr = (path: string, v: unknown): unknown => {
   if (v === '' || v === undefined || v === null) return undefined
   if (v instanceof Date) return /saat/i.test(path) ? `${String(v.getUTCHours()).padStart(2, '0')}:${String(v.getUTCMinutes()).padStart(2, '0')}` : v.toISOString().slice(0, 10)
-  if (/^(dosya\.mahkemeNo|kazaYeri\.azamiHiz|kazaYeri\.azamiHizOnerisi|kazaYeri\.konum\.(lat|lon))$/.test(path)) { const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : v }
+  if (/^(dosya\.mahkemeNo|kazaYeri\.azamiHiz|kazaYeri\.azamiHizOnerisi|kazaYeri\.konum\.(lat|lon))$/.test(path) || IR_SAYI_YOLLARI.has(path)) { const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : v }
   return typeof v === 'number' ? v : String(v)
 }
 

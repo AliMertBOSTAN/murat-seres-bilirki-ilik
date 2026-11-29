@@ -1,6 +1,6 @@
 # İstatistik ve Risk Modülü (`istatistik-risk`) — literatür ve tasarım
 
-Durum: **AŞAMA 1. Yalnız tasarım belgesi.** Uygulama kodu yazılmadı. Ürün sahibinin onayı bekleniyor.
+Durum: **AŞAMA 2 — uygulandı** (modül 1.0.0). Tasarım onaylandı; açık sorular için verilen geçici kararlar §9'da işaretlidir, hepsi yönetici ayarıdır.
 Hazırlayan: modül ajanı · 29.11.2026
 
 Kısaltmalar: **ÖY** ölümlü-yaralanmalı kaza (fatal + injury, FI) · **MH** maddi hasarlı kaza (PDO) · **YOGT** yıllık ortalama günlük trafik (AADT) · **RQC** Oran–Kalite–Kontrol (Rate–Quality–Control) yöntemi · **EB** ampirik Bayes · **SPF** güvenlik performans fonksiyonu · **EPDO** eşdeğer maddi hasarlı kaza sayısı.
@@ -148,7 +148,7 @@ Konum: **Veri Girişi › 1. Kazanın Yeri ve Zamanı** bölümünde (`section: 
 | `kazaVeriKaynagi` | Kaza verisi kaynağı | seçim: EGM/JGK yazısı · KGM yazısı · Mahkeme dosyası · Diğer | — |
 | `yogtElle` | YOGT (elle; KGM kesimi yoksa veya güncel sayım varsa) | taşıt/gün | KGM kesiminden |
 | `yogtKaynagi` | YOGT kaynağı ve yılı | metin | "KGM trafik sayımı (yıl: …)" |
-| `bukazaDahil` | Bu kaza sayılara dahil mi? | evet/hayır | Evet (açık soru S3) |
+| `buKazaDahil` | Bu kaza sayılara dahil mi? | evet/hayır | **Hayır** (geçici karar S3) |
 | `ebKullan` | EB düzeltmesi uygulansın mı? | evet/hayır | ayar (Hayır) |
 | `degerlendirme` | Bilirkişi notu | metin | — |
 
@@ -329,21 +329,29 @@ Güneş modülü de `gun-durumu` ve `saat-dakika` kartlarına öneri veriyor. Ş
 
 ---
 
-## 9. Açık sorular (ürün sahibine)
+## 9. Açık sorular (ürün sahibine) ve geçici kararlar
 
-1. **S1 — Kaza verisinin kaynağı:** Bilirkişi kesim kaza sayılarını pratikte nereden alıyor? Seçenekler: EGM/JGK'ya müzekkere, KGM bölge yazısı, dosyadaki tutanaklar. Veri yoksa modül yalnız "referans beklenti" ile mi çalışsın (G3)?
-2. **S2 — Rk:** Sayfa 2'deki Rk'nin etiketi ile formülü uyuşmuyor. Modülün R'si sayfa 2'de "Rk (düzeltilmiş)" olarak da gösterilsin mi? Yoksa Excel uyumu için sayfa 2 hiç değişmesin mi?
-3. **S3 — Bu kaza dahil mi?** Kesimin kaza sayısına incelenen kaza dahil edilsin mi? Dahil edilmesi oranı yukarı çeker. Varsayılan "dahil" (resmî kayıtlar dahil eder).
-4. **S4 — Yol sınıfına göre referans oran:** KGM özetinde 10⁸ taşıt-km oranı yalnız ağ toplamı için var. Otoyol / devlet / il yolu için sınıf bazlı taşıt-km verisi (KGM Ulaşım İstatistikleri) ayrıca işlenip ayara girilsin mi? Bağlantı yolları uzunluğu nasıl ele alınsın?
-5. **S5 — Saat dağılımı:** TÜİK/KGM'nin saat aralığı tablosuna sahip misiniz (ör. TÜİK veri portalı tablo)? Yoksa saat endeksi devre dışı mı kalsın?
-6. **S6 — KGM sayım sınıfları:** `kgm-trafik-sayim.json › siniflar[0..4]` hangi taşıt sınıflarıdır? Kodda yalnız [4] = kamyon varsayılıyor. "HIZ %" sütunu sınırı aşan araç yüzdesi mi? Sayım yılı nedir?
-7. **S7 — Kritik değer formu:** KGM'nin bugün uyguladığı form ("+" süreklilik terimi, ortalama etkilenim) mi, SweRoad'un düzelttiği form ("−", kesime özgü etkilenim) mi kullanılsın? Varsayılan SweRoad/"−". α varsayılanı %5 (KGM) mi, %10 (SweRoad önerisi) mi? Belgedeki "α = %0,1 → 2,576" eşleşmesi tutarsız görünüyor (2,576 tek yönlü %0,5'e karşılık gelir). Seçenek listesinde "%0,5 → 2,576" yazılması önerilir.
-8. **S8 — Rapor yeri:** Bölüm "1. Kazanın Yeri"nden hemen sonra mı (GFH'den önce/sonra), yoksa "Sonuç" öncesinde ayrı bir "Ek: İstatistiksel Bağlam" olarak mı yer alsın?
-9. **S9 — Yargıtay emsali:** Kaza istatistiğinin bilirkişi raporunda kullanımına ilişkin bildiğiniz Yargıtay / BAM kararı var mı? Rapor şablonunun sınırlama paragrafına künye eklenebilir.
-10. **S10 — Risk matrisi:** 5×5 matris ve renk bantları (sayfa 2 ile aynı) kabul mü? Yoksa matris hiç gösterilmeyip yalnız sayısal sonuçlar mı raporlansın (Cox 2008 eleştirisi)?
-11. **S11 — EB:** Türkiye'ye kalibre bir SPF ve aşırı yayılım parametresi olmadığından EB varsayılan olarak kapalı tutuluyor. Kabul mü?
+Her madde için ürün sahibinin onay mesajındaki **geçici karar** uygulanmıştır; kesin karar verilince ayardan değiştirilebilir.
 
----
+1. **S1 — Kaza verisinin kaynağı:** Bilirkişi kesim kaza sayılarını pratikte nereden alıyor (EGM/JGK müzekkeresi, KGM bölge yazısı, dosyadaki tutanaklar)? — *Geçici karar:* Sayılar girilmemişse modül yalnız referans beklentiyle çalışır; oran, kritik değer ve Poisson "veri yok" gösterir. Hiçbir değer varsayılmaz (G3).
+2. **S2 — Rk:** Sayfa 2'deki Rk'nin etiketi ile formülü uyuşmuyor. — *Geçici karar:* Sayfa 2 Excel'e sadık kalır. Düzeltilmiş oran yalnız modülde verilir (tutarsızlık #6'ya atıfla).
+3. **S3 — Bu kaza dahil mi?** — *Geçici karar:* Varsayılan **dahil değil** (geçmiş dönem verisi). `istatistik.risk.buKazaDahil = Evet` ile eklenir; şiddete göre ölümlü, yaralanmalı veya maddi hasarlı sayısına bir eklenir.
+4. **S4 — Yol sınıfına göre referans oran.** — *Geçici karar:* Varsayılan tek satır (KGM ağ ortalaması 32,39). Tablo Ayarlar'dan düzenlenir; 3.1 Yolun sınıfı ile eşleşen satır kullanılır.
+5. **S5 — Saat dağılımı.** — *Geçici karar:* Tablo boş; arayüzde "kaynak yok" yazar. Yönetici satır ekleyebilir.
+6. **S6 — KGM sayım sınıfları:** `siniflar[0..4]` hangi taşıt sınıflarıdır, "HIZ %" ne anlama gelir, sayım hangi yıla ait? — *Açık.* Modül en yüksek V85'i "sınıf n" olarak gösterir.
+7. **S7 — Kritik değer formu.** — *Geçici karar:* Süreklilik işareti ayardan seçilir; varsayılan "−" (Stokes & Mutabazi 1996 / SweRoad). k = 1,645 (KGM uygulaması); seçenekler arasında %0,5 → 2,576 da var. Q_c "uyarlama — varsayım" etiketi taşır ve ayrı anahtarla (`qcKullan`) kapatılabilir.
+8. **S8 — Rapor yeri.** — *Geçici karar:* `after: 'yer-zaman'`; bölüm GFH'den sonra gelir. Kesim verisi girilmemişse bölüm rapora hiç girmez (`ModuleDefinition.rapordaMi`).
+9. **S9 — Yargıtay emsali.** — *Açık.*
+10. **S10 — Risk matrisi.** — *Geçici karar:* Matris modül sayfasında Cox (2008) uyarısıyla gösterilir. Rapora girmesi **varsayılan kapalı**; bilirkişi açarsa girer (`istatistik.risk.matrisRapora`).
+11. **S11 — EB.** — *Geçici karar:* Varsayılan kapalı. Tekrarlanma süresi T'nin dayanağı ekranda ve raporda açıkça yazılır: EB açıksa N_EB / Y, kesim sayısı varsa gözlenen n / Y, yoksa referans λ.
+
+### Uygulama notları (aşama 2)
+
+- Kod: `src/modules/istatistik-risk/` (`ayar.ts`, `compute.ts` saf hesaplar, `alanlar.ts`, `rapor.ts`, `ui.tsx`, `veri.ts`, `index.tsx`). Ayar editörü: `src/pages/ayarlar/IstatistikRiskEditor.tsx` (Ayarlar › Katsayılar ve Sabitler).
+- Ayarlar: `settings.istatistikRisk` (`mergeSettings` → `mergeIrAyar`). Modül `VARSAYILAN_MODULLER`'e eklendi: eski ayarlarda kendiliğinden açılır, yönetici kapattıysa kapalı kalır.
+- Referans veri (KGM sayımı 2,9 MB) dinamik yüklenir. Rapor modeli ve öneriler önbellekten okur; önbellek boşsa yalnız elle girilen YOGT kullanılır.
+- Öneriler: ST-02 kartlarında durum önerilmez (nedensellik derecesini bilirkişi seçer). v1 kartlarına ayardaki durum (varsayılan "Belirsiz" → İNCELENMELİ) önerilir. Profilde ETKEN'e eşlenen bir değer hiçbir zaman önerilmez.
+- Testler: `tests/golden/istatistik-risk.test.ts` (G1–G4), `tests/unit/istatistik-risk.test.ts` (ayar, rapor modeli ve planı, öneri, şablon gidiş-dönüş), `tests/e2e/smoke.spec.ts` › "İstatistik ve Risk Modülü".
 
 ## Kaynakça
 

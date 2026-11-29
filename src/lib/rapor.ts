@@ -125,7 +125,7 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
   const kartDahil = (k: EvaluatedCard) => !secim.haricKartlar.has(keyOf(k.def.id, k.entityIndex)) && durumDahil(secim.haricDurumlar, k.result.durum, k.result.durumDefined)
   const moduller = raporModulleri(settings)
   const modul = (m: ModuleDefinition): RaporBolumu => ({ tur: 'modul', m, baslik: m.manifest.reportSections![0].title })
-  const modulSonra = (after: string) => moduller.filter((m) => m.manifest.reportSections?.some((s) => s.after === after) && dahil(modulBolumId(m)))
+  const modulSonra = (after: string) => moduller.filter((m) => m.manifest.reportSections?.some((s) => s.after === after) && dahil(modulBolumId(m)) && (m.rapordaMi?.(c, settings) ?? true))
   const out: RaporBolumu[] = []
   if (dahil('kapak')) out.push({ tur: 'kapak' })
   if (dahil('taraflar')) out.push({ tur: 'taraflar' })

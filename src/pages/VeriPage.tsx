@@ -12,6 +12,7 @@ import { isaretlenebilir } from '@/engine/etkili'
 import { EtkiliIsaret } from '@/components/EtkiliUyari'
 import { GfhVeriGirisi } from '@/modules/gorus-fren-hiz/ui'
 import { GunesAracGirisi, GunesKonumGirisi } from '@/modules/gunes-etkenligi/VeriGirisi'
+import { IrVeriGirisi } from '@/modules/istatistik-risk/ui'
 import { haritaBaglantisi, konumOku } from '@/engine/konum'
 import { parseNumberTR } from '@/engine/excel-compat'
 import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
@@ -86,8 +87,8 @@ export function VeriPage() {
       setTimeout(() => document.getElementById('alan-kazaYeri.konum')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
       return
     }
-    if (h === 'gunes-konum' || h === 'gunes-arac') {
-      setTab(h === 'gunes-konum' ? 'yer-zaman' : 'araclar')
+    if (h === 'gunes-konum' || h === 'gunes-arac' || h === 'ir-veri' || base.startsWith('istatistik.risk.')) {
+      setTab(h === 'gunes-arac' ? 'araclar' : 'yer-zaman')
       setTimeout(() => document.getElementById(h)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
       return
     }
@@ -205,6 +206,7 @@ export function VeriPage() {
             </div>
             {tab === 'suruculer' && <GfhVeriGirisi idx={idx} />}
             {tab === 'yer-zaman' && <GunesKonumGirisi />}
+            {tab === 'yer-zaman' && <IrVeriGirisi />}
             {tab === 'araclar' && <GunesAracGirisi idx={idx} />}
             {tab === 'yer-zaman' && (
               <div className="mt-5">
