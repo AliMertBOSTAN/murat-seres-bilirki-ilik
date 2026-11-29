@@ -6,7 +6,7 @@
 export type TasarimTasiti = 'binek' | 'tek' | 'kombine'
 export type ManevraDurumu = 'B1' | 'B2' | 'B3' | 'C2'
 /** Kural motoru adımları (sıra kodda sabittir; etiket ve dayanak metni ayarlanabilir). */
-export const KURAL_IDLERI = ['gorevli', 'isik', 'isik-donus', 'levha', 'b1-gecis-ustunlugu', 'b2-rayli', 'b4-bolunmus', 'b5-tali', 'b6-donel', 'b7-mulk', 'b8-donus', 'c1-motorsuz', 'c2-traktor', 'c3-sagdan', 'yaya'] as const
+export const KURAL_IDLERI = ['gorevli', 'isik', 'isik-donus', 'levha', 'b1-gecis-ustunlugu', 'b2-rayli', 'b4-bolunmus', 'b5-tali', 'b6-donel', 'b7-mulk', 'b8-donus', 'c1-motorsuz', 'c2-traktor', 'c3-sagdan', 'yaya', 'yaya-uymayan'] as const
 export type KuralId = (typeof KURAL_IDLERI)[number]
 
 export interface KavsakAyar {
@@ -74,6 +74,7 @@ export const KAVSAK_VARSAYILAN: KavsakAyar = {
     'c2-traktor': { etiket: 'Traktör / iş makinesi — diğer motorlu araç', dayanak: 'Karayolları Trafik Yönetmeliği md. 109/c-2' },
     'c3-sagdan': { etiket: 'Sağdan gelen araç', dayanak: 'KTK md. 57/1-c-2' },
     yaya: { etiket: 'Kurala uygun geçen yaya', dayanak: 'Karayolları Trafik Yönetmeliği md. 109/c-4, d' },
+    'yaya-uymayan': { etiket: 'Yaya geçiş kuralına uymayan yaya (yaya kırmızısı / geçit dışı)', dayanak: 'KTK md. 68; Karayolları Trafik Yönetmeliği md. 109/c-4, d' },
   },
   etiketler: {
     belirlenemedi: 'Belirlenemedi',

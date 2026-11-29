@@ -2,8 +2,9 @@
  * Kavşak Analizi önerileri: ST-02 kartları (suggest) ve sürücü normatif kural maddeleri (öneri çipi).
  * Hiçbiri bilirkişi onayı olmadan yazılmaz.
  *
- * ST-02 alanları (sınıf / inceleme / somut tespit kodları) için genel `ModuleSuggestion.st02` alanı ayrı çalışmada
- * eklenecek; o zamana dek öneri yerel `KavsakSt02Oneri` tipiyle `st02Ekle` yardımcısı üzerinden taşınır.
+ * ST-02 alanları (sınıf / inceleme / somut tespit kodları) genel `ModuleSuggestion.st02` alanıyla taşınır; "Uygula"
+ * (engine/oneri.ts) kodları kartın listelerinden metne çevirip entry.st02'ye yazar. Kart tek durum sınıfı aldığından
+ * birden çok sınıf varsa ilki önerilir, diğerleri `sinifKodlari` olarak bilgi amaçlı ayrıca taşınır.
  */
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
@@ -16,8 +17,12 @@ import { KAVSAK_MODUL_ID } from './alanlar'
 
 /** ST-02 öneri içeriği (kodlar kartın kendi listelerinden). */
 export interface KavsakSt02Oneri { sinifKodlari?: string[]; incelemeKodu?: string; somutKodlari?: string[] }
-export type KavsakOnerisi = ModuleSuggestion & { st02?: KavsakSt02Oneri }
-export const st02Ekle = (s: ModuleSuggestion, st02: KavsakSt02Oneri): KavsakOnerisi => ({ ...s, st02 })
+export type KavsakOnerisi = ModuleSuggestion & { kavsakSt02?: KavsakSt02Oneri }
+export const st02Ekle = (s: ModuleSuggestion, k: KavsakSt02Oneri): KavsakOnerisi => ({
+  ...s,
+  st02: { sinif: k.sinifKodlari?.[0], incelemeKod: k.incelemeKodu, somutKodlar: k.somutKodlari?.length ? k.somutKodlari : undefined },
+  kavsakSt02: k,
+})
 
 export const KART_KAVSAK = 'yol-elemanlari.kavsak-yapisi-ve-kavsak-kontrolu'
 export const KART_ISIKLI = 'yol-elemanlari.isikli-kontrollu-yol-alan'
@@ -83,7 +88,7 @@ export function kavsakNormatifOnerileri(c: CaseData, settings: Settings, i: numb
     if (x.kural === 'b5-tali') ekle('srnk-4', '8', 'Hayır', neden)
     if (x.kural === 'b6-donel') ekle('srnk-4', '10', 'Hayır', neden)
     if (x.kural === 'levha') { ekle('srnk-5', '19', 'Hayır', neden); if (/Flaşör/i.test(String(v.isikDurumu ?? ''))) ekle('srnk-5', '20', 'Hayır', neden) }
-    if (!isikli && x.kural !== 'levha' && x.kural !== 'gorevli' && x.kural !== 'yaya') ekle('srnk-4', '11', 'Hayır', neden)
+    if (!isikli && x.kural !== 'levha' && x.kural !== 'gorevli' && x.kural !== 'yaya' && x.kural !== 'yaya-uymayan') ekle('srnk-4', '11', 'Hayır', neden)
     if (x.kural === 'c3-sagdan' && /Çalışmıyor/i.test(String(v.isikDurumu ?? ''))) ekle('srnk-5', '21', 'Hayır', neden)
     if (x.kural === 'isik' && a?.isik === 'yasak') ekle('srnk-4', '29', 'Evet', `${a.isikNot ?? 'Işık beyanı kırmızı'} — madde olumsuz kurgulu ("Kırmızı ışıkta geçmiş mi?"): Evet = ihlal (tutarsızlık #64).`)
   }

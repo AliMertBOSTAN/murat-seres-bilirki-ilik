@@ -97,6 +97,9 @@ describe('Ö-5 Kural motoru (KTK 47 → 57 / Yönetmelik 109)', () => {
   it('dönüş – doğru geçen (Yön. 109/b-8) ve yaya', () => {
     expect(t(A0({ hareket: 'Sağa dönüş' }), B1(), 'sol').kural).toBe('b8-donus')
     expect(gecisHakki(A0(), { ad: 'Y', tur: 'yaya', index: 0, kontrol: 'yok', yayaUygun: true }, null, KAVSAK_VARSAYILAN).hak).toBe('b')
+    // kurala uymayan yaya: hak araçta, kural etiketi bunu açıkça söyler ("Kurala uygun geçen yaya" yazmaz)
+    const u = gecisHakki(A0(), { ad: 'Y', tur: 'yaya', index: 0, kontrol: 'yok', yayaUygun: false }, null, KAVSAK_VARSAYILAN)
+    expect([u.hak, u.kural]).toEqual(['a', 'yaya-uymayan']); expect(u.etiket).toMatch(/uymayan/)
   })
 })
 

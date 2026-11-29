@@ -10,6 +10,7 @@ import { kavsakHesapla } from '@/modules/kavsak/compute'
 import { kavsakRaporModeli } from '@/modules/kavsak/rapor'
 import { KART_GORUS, KART_ISIKLI, KART_KAVSAK, kavsakNormatifOnerileri, kavsakOnerisi } from '@/modules/kavsak/oneri'
 import { normatifOnerileri } from '@/modules/normatifOneri'
+import { oneriYamasi } from '@/engine/oneri'
 import { raporPlani } from '@/lib/rapor'
 import { FACTOR_BY_ID } from '@/content'
 import type { RaporBlok } from '@/modules/types'
@@ -89,10 +90,18 @@ describe('Kavşak Analizi — rapor modeli', () => {
 
 describe('Kavşak Analizi — öneriler', () => {
   it('2.27 kartına öneri: hak belirlendi, kodlar kartın listelerinden', () => {
-    const o = kavsakOnerisi(c, DEFAULT_SETTINGS, FACTOR_BY_ID.get(KART_KAVSAK)!)!
-    expect(o.st02!.incelemeKodu).toBe('İNC-KVŞ-09')
-    expect(o.st02!.sinifKodlari).toEqual(expect.arrayContaining(['KVŞ-02', 'KVŞ-10']))
-    expect(o.st02!.somutKodlari).toEqual(expect.arrayContaining(['ST-KVŞ-09', 'ST-KVŞ-12']))
+    const def = FACTOR_BY_ID.get(KART_KAVSAK)!
+    const o = kavsakOnerisi(c, DEFAULT_SETTINGS, def)!
+    expect(o.kavsakSt02!.incelemeKodu).toBe('İNC-KVŞ-09')
+    expect(o.kavsakSt02!.sinifKodlari).toEqual(expect.arrayContaining(['KVŞ-02', 'KVŞ-10']))
+    expect(o.kavsakSt02!.somutKodlari).toEqual(expect.arrayContaining(['ST-KVŞ-09', 'ST-KVŞ-12']))
+    // genel ModuleSuggestion.st02 alanı: "Uygula" kodları kartın metinlerine çevirip entry.st02'ye yazar
+    expect(o.st02).toMatchObject({ sinif: o.kavsakSt02!.sinifKodlari![0], incelemeKod: 'İNC-KVŞ-09' })
+    const yama = oneriYamasi(def, undefined, o)
+    expect(yama.st02?.incelemeDurumu).toBe(def.st02!.incelemeDurumlari.find((x) => x.kod === 'İNC-KVŞ-09')!.metin)
+    expect(yama.st02?.sinif).toBe(def.st02!.siniflar.find((x) => x.kod === o.kavsakSt02!.sinifKodlari![0])!.ad)
+    expect(yama.st02?.somutTespitler).toEqual(expect.arrayContaining([def.st02!.somutTespitler.find((x) => x.kod === 'ST-KVŞ-09')!.metin]))
+    expect(yama).not.toHaveProperty('incelemeDurumu') // üst düzey v1 alanına yazılmaz
     expect(o.incelemeDurumu).toBeUndefined() // kartın durumunu değiştirmez
   })
   it('2.23.5 ve 2.17 kartlarına öneri', () => {

@@ -120,7 +120,7 @@ export function gecisHakki(A: Taraf, B: Taraf, konumBA: Konum, ayar: Pick<Kavsak
     const [arac, yaya, yayaTaraf] = A.tur === 'yaya' ? [B, A, 'a' as const] : [A, B, 'b' as const]
     const aracTaraf = yayaTaraf === 'a' ? 'b' : 'a'
     if (yaya.yayaUygun === true) return out(yayaTaraf, 'yaya', arac.isik === 'yasak' ? ['Araç tarafı ışık beyanına göre kırmızıda.'] : [])
-    if (yaya.yayaUygun === false) return out(aracTaraf, 'yaya', ['Yaya kurala uygun geçmiyordu (yaya kırmızısı veya geçit dışı); yaya kuralları ayrıca değerlendirilmelidir (KTK md. 68).'])
+    if (yaya.yayaUygun === false) return out(aracTaraf, 'yaya-uymayan', ['Yaya kurala uygun geçmiyordu (yaya kırmızısı veya geçit dışı); yaya kuralları ayrıca değerlendirilmelidir (KTK md. 68).'])
     return out(null, null, ['Yayanın geçiş durumu (ışık / geçit) girilmedi.'])
   }
   // 1) Görevli
