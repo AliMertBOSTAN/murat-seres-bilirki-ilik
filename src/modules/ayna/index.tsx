@@ -110,5 +110,7 @@ export function aynaOnerisi(caseData: CaseData, settings: Settings, defId: strin
 
 export const aynaModule: ModuleDefinition = {
   manifest, Page, ReportSection: AynaReportSection, raporModeli: aynaRaporModeli,
+  /** Hiçbir araçta hedef / manevra verisi yoksa bölüm rapora girmez */
+  rapordaMi: (c, s) => analizEt(c, s).some((a) => a.veriVar),
   suggest: ({ caseData, settings, def, entityIndex }) => aynaOnerisi(caseData, settings, def.id, entityIndex),
 }
