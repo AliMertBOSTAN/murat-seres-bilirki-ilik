@@ -154,7 +154,7 @@ function SorumlulukPage() {
           </div>
         </div>
         {!r.taraflar.length ? <p className="text-sm text-gri">Taraf yok: Veri Girişi'nde sürücü ekleyin, Kazadan Kaçınma modülünde sorumlu kurum tanımlayın ya da "+ Taraf ekle".</p> : (
-          <table className="w-full text-xs" aria-label="Sorumluluk tablosu">
+          <div className="tablo-kap"><table className="w-full text-xs" aria-label="Sorumluluk tablosu">
             <thead><tr className="text-left text-gri [&>th]:px-1.5 [&>th]:py-1">
               <th>Taraf</th><th className="text-right">N</th><th className="text-right">S</th><th className="text-right">KD</th><th className="text-right">Suçun nevi</th><th className="text-right">Ç</th><th className="text-right">W</th><th className="text-right">Kanaat puanı</th><th className="text-right">Şiddet</th><th className="text-right">Hesaplanan %</th><th>Hesaplanan durum</th><th className="text-right">Bilirkişi %</th><th>Son durum</th><th />
             </tr></thead>
@@ -177,7 +177,7 @@ function SorumlulukPage() {
               ))}
               <tr className="border-t-2 border-lacivert/30 font-semibold [&>td]:px-1.5 [&>td]:py-1"><td colSpan={9}>Toplam</td><td className="text-right">%{f(r.taraflar.reduce((a, t) => a + (t.dahil ? t.hesaplananOran : 0), 0))}</td><td /><td className={`text-right ${r.sonOranToplam !== null && !r.sonOranTamam ? 'text-red-700' : ''}`}>{r.sonOranToplam === null ? '—' : `%${f(r.sonOranToplam)}`}</td><td /><td /></tr>
             </tbody>
-          </table>
+          </table></div>
         )}
         <p className="mt-2 text-[11px] text-gri">Hesaplanan oran {r.agirlikli ? 'şiddet ağırlıklı (kanaat puanı × şiddet; KNAT tablo 3)' : 'şiddet ağırlıksız (KNAT tablo 2)'}. Kanaat puanı = S·(1 + KD·Ç) − S·W/100 (KD yoksa S·(1 − W/100)). Durum sıraya göre verilir (en büyük ASLİ KUSUR). Bilirkişi oranları %100'e tamamlanınca son durum bu oranlara göre belirlenir ve raporda kullanılır.</p>
         {r.uyarilar.map((u, i) => <p key={i} className="mt-1 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-900">⚠ {u}</p>)}

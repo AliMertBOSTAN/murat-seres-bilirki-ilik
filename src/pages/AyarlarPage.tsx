@@ -221,9 +221,9 @@ function BilgiBankasi({ settings, update }: P) {
       </div>
       {rehber && (
         <div className="kart overflow-hidden">
-          <table className="w-full text-xs"><thead className="bg-krem text-left uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">Alan</th><th className="px-3 py-2">Ne</th><th className="px-3 py-2">Neyi etkiler</th><th className="px-3 py-2">Nerede görünür</th></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead className="bg-krem text-left uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">Alan</th><th className="px-3 py-2">Ne</th><th className="px-3 py-2">Neyi etkiler</th><th className="px-3 py-2">Nerede görünür</th></tr></thead><tbody>
             {REHBER.map((r) => <tr key={r.alan} className="border-t border-krem-200 align-top"><td className="px-3 py-2 font-medium text-lacivert">{r.alan}</td><td className="px-3 py-2 text-gri">{r.ne}</td><td className="px-3 py-2">{r.etki}</td><td className="px-3 py-2"><div className="flex flex-wrap gap-1">{r.yer.map((y) => <Badge key={y} tone={y === 'Kart' ? 'cam' : y === 'Rapor' || y === 'DOCX' ? 'lacivert' : y === 'Sonuç özeti' ? 'altin' : 'gri'}>{y}</Badge>)}</div></td></tr>)}
-          </tbody></table>
+          </tbody></table></div>
         </div>
       )}
       {sub === 'editor' ? <EtkenEditoru settings={settings} update={update} /> : sub === 'bolumler' ? <Bolumler settings={settings} update={update} /> : sub === 'normatif' ? <NormatifEditor settings={settings} update={update} /> : <DegisiklikGunlugu rows={log} />}
@@ -235,9 +235,9 @@ function DegisiklikGunlugu({ rows }: { rows: LogRow[] }) {
   if (!rows.length) return <div className="kart p-6 text-sm text-gri">Yerel katmanda değişiklik yok; tüm alanlar paket varsayılanında.</div>
   return (
     <div className="kart overflow-hidden">
-      <table className="w-full text-xs"><thead className="bg-krem text-left uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">Kaynak</th><th className="px-3 py-2">Alan</th><th className="px-3 py-2">Varsayılan</th><th className="px-3 py-2">Yeni değer</th><th className="px-3 py-2"></th></tr></thead><tbody>
+      <div className="tablo-kap"><table className="w-full text-xs"><thead className="bg-krem text-left uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">Kaynak</th><th className="px-3 py-2">Alan</th><th className="px-3 py-2">Varsayılan</th><th className="px-3 py-2">Yeni değer</th><th className="px-3 py-2"></th></tr></thead><tbody>
         {rows.map((r, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="px-3 py-1.5"><Badge tone="gri">{r.kaynak}</Badge></td><td className="px-3 py-1.5 font-mono">{r.alan}</td><td className="px-3 py-1.5 text-gri">{r.eski}</td><td className="px-3 py-1.5 text-lacivert">{r.yeni}</td><td className="px-3 py-1.5 text-right"><button className="btn-ghost !py-0.5 text-xs" onClick={r.undo}>Geri al</button></td></tr>)}
-      </tbody></table>
+      </tbody></table></div>
     </div>
   )
 }
@@ -261,9 +261,9 @@ function St02Editor({ eff, setOv }: { eff: FactorDef; setOv: (p: Partial<FactorD
     <div>
       <div className="etiket mb-1">{title} <span className="font-normal normal-case tracking-normal text-gri">({st[keyName].length}){hint ? ` · ${hint}` : ''}</span></div>
       <div className="scroll-thin max-h-56 overflow-y-auto rounded border border-krem-200">
-        <table className="w-full text-xs"><thead className="bg-krem"><tr><th className="w-32 px-2 py-1 text-left">{cols[0]}</th><th className="px-2 py-1 text-left">{cols[1]}</th><th className="w-8" /></tr></thead><tbody>
+        <div className="tablo-kap"><table className="w-full text-xs"><thead className="bg-krem"><tr><th className="w-32 px-2 py-1 text-left">{cols[0]}</th><th className="px-2 py-1 text-left">{cols[1]}</th><th className="w-8" /></tr></thead><tbody>
           {st[keyName].map((x, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="p-1"><input className={inp} value={x.kod} onChange={(e) => setItem(keyName, i, { kod: e.target.value } as never)} /></td><td className="p-1"><input className={inp} value={x.metin} onChange={(e) => setItem(keyName, i, { metin: e.target.value } as never)} /></td><td className="p-1"><button className="text-gri hover:text-red-600" title="Sil" onClick={() => delItem(keyName, i)}>✕</button></td></tr>)}
-        </tbody></table>
+        </tbody></table></div>
       </div>
       <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => addItem(keyName, blank as never)}>+ Satır</button>
     </div>
@@ -283,18 +283,18 @@ function St02Editor({ eff, setOv }: { eff: FactorDef; setOv: (p: Partial<FactorD
       <div>
         <div className="etiket mb-1">4. Nedensellik derecesi <span className="font-normal normal-case tracking-normal text-gri">({st.dereceler.length}) · derece adları kural profilinin anahtarlarıdır</span></div>
         <div className="scroll-thin max-h-72 overflow-y-auto rounded border border-krem-200">
-          <table className="w-full text-xs"><thead className="bg-krem"><tr><th className="w-40 px-2 py-1 text-left">Derece</th><th className="px-2 py-1 text-left">Teknik tanım</th><th className="px-2 py-1 text-left">{st.uygulamaBasligi || 'Uygulama'}</th><th className="w-8" /></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead className="bg-krem"><tr><th className="w-40 px-2 py-1 text-left">Derece</th><th className="px-2 py-1 text-left">Teknik tanım</th><th className="px-2 py-1 text-left">{st.uygulamaBasligi || 'Uygulama'}</th><th className="w-8" /></tr></thead><tbody>
             {st.dereceler.map((d, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="p-1"><input className={inp} value={d.ad} onChange={(e) => setItem('dereceler', i, { ad: e.target.value })} /></td><td className="p-1"><textarea className={inp + ' min-h-[40px] w-full'} value={d.teknikTanim} onChange={(e) => setItem('dereceler', i, { teknikTanim: e.target.value })} /></td><td className="p-1"><textarea className={inp + ' min-h-[40px] w-full'} value={d.uygulama} onChange={(e) => setItem('dereceler', i, { uygulama: e.target.value })} /></td><td className="p-1"><button className="text-gri hover:text-red-600" title="Sil" onClick={() => delItem('dereceler', i)}>✕</button></td></tr>)}
-          </tbody></table>
+          </tbody></table></div>
         </div>
         <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => addItem('dereceler', { ad: '', teknikTanim: '', uygulama: '', row: 0 })}>+ Derece</button>
       </div>
       <div>
         <div className="etiket mb-1">5. Durum sınıflandırması <span className="font-normal normal-case tracking-normal text-gri">({st.siniflar.length}) · Veri Girişi seçenekleri ve kart sınıf listesi buradan gelir</span></div>
         <div className="scroll-thin max-h-80 overflow-y-auto rounded border border-krem-200">
-          <table className="w-full text-xs"><thead className="bg-krem"><tr><th className="w-28 px-2 py-1 text-left">Kod</th><th className="w-48 px-2 py-1 text-left">Ad</th><th className="px-2 py-1 text-left">Açıklama</th><th className="w-28 px-2 py-1 text-left">Grup</th><th className="w-8" /></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead className="bg-krem"><tr><th className="w-28 px-2 py-1 text-left">Kod</th><th className="w-48 px-2 py-1 text-left">Ad</th><th className="px-2 py-1 text-left">Açıklama</th><th className="w-28 px-2 py-1 text-left">Grup</th><th className="w-8" /></tr></thead><tbody>
             {st.siniflar.map((x, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="p-1"><input className={inp} value={x.kod} onChange={(e) => setItem('siniflar', i, { kod: e.target.value })} /></td><td className="p-1"><input className={inp} value={x.ad} onChange={(e) => setItem('siniflar', i, { ad: e.target.value })} /></td><td className="p-1"><textarea className={inp + ' min-h-[40px] w-full'} value={x.aciklama} onChange={(e) => setItem('siniflar', i, { aciklama: e.target.value })} /></td><td className="p-1"><input className={inp} value={x.grup} onChange={(e) => setItem('siniflar', i, { grup: e.target.value })} /></td><td className="p-1"><button className="text-gri hover:text-red-600" title="Sil" onClick={() => delItem('siniflar', i)}>✕</button></td></tr>)}
-          </tbody></table>
+          </tbody></table></div>
         </div>
         <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => setOv({ st02: { ...st, siniflar: [...st.siniflar, { kod: '', ad: 'Yeni sınıf', aciklama: '', grup: '', row: 0 }] }, options: [...eff.options, { label: 'Yeni sınıf' }] })}>+ Sınıf</button>
       </div>
@@ -311,9 +311,9 @@ function St02Editor({ eff, setOv }: { eff: FactorDef; setOv: (p: Partial<FactorD
       <div>
         <div className="etiket mb-1">8. İnceleme alanı delil kodlaması <span className="font-normal normal-case tracking-normal text-gri">({st.delilKodlama.length}) · rehber</span></div>
         <div className="scroll-thin max-h-56 overflow-y-auto rounded border border-krem-200">
-          <table className="w-full text-xs"><thead className="bg-krem"><tr><th className="px-2 py-1 text-left">İnceleme alanı</th><th className="w-36 px-2 py-1 text-left">Delil kodu</th><th className="px-2 py-1 text-left">Kaynak</th><th className="w-8" /></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead className="bg-krem"><tr><th className="px-2 py-1 text-left">İnceleme alanı</th><th className="w-36 px-2 py-1 text-left">Delil kodu</th><th className="px-2 py-1 text-left">Kaynak</th><th className="w-8" /></tr></thead><tbody>
             {st.delilKodlama.map((x, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="p-1"><input className={inp} value={x.alan} onChange={(e) => setItem('delilKodlama', i, { alan: e.target.value })} /></td><td className="p-1"><input className={inp} value={x.kod} onChange={(e) => setItem('delilKodlama', i, { kod: e.target.value })} /></td><td className="p-1"><input className={inp} value={x.kaynak} onChange={(e) => setItem('delilKodlama', i, { kaynak: e.target.value })} /></td><td className="p-1"><button className="text-gri hover:text-red-600" title="Sil" onClick={() => delItem('delilKodlama', i)}>✕</button></td></tr>)}
-          </tbody></table>
+          </tbody></table></div>
         </div>
         <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => addItem('delilKodlama', { alan: '', kod: '', kaynak: '', row: 0 })}>+ Satır</button>
       </div>
@@ -435,9 +435,9 @@ function EtkenEditoru({ settings, update }: P) {
             <div>
               <div className="etiket mb-1">Seçenekler ({eff.options.length})</div>
               <div className="scroll-thin max-h-72 overflow-y-auto rounded border border-krem-200">
-                <table className="w-full text-xs"><thead className="bg-krem"><tr><th className="px-2 py-1 text-left">Seçenek</th><th className="px-2 py-1 text-left">Açıklama</th><th className="px-2 py-1 text-left">Nedensellik</th><th className="w-8" /></tr></thead><tbody>
+                <div className="tablo-kap"><table className="w-full text-xs"><thead className="bg-krem"><tr><th className="px-2 py-1 text-left">Seçenek</th><th className="px-2 py-1 text-left">Açıklama</th><th className="px-2 py-1 text-left">Nedensellik</th><th className="w-8" /></tr></thead><tbody>
                   {eff.options.map((o, i) => <tr key={i} className="border-t border-krem-200 align-top"><td className="px-2 py-1"><TextInput value={o.label} onChange={(v) => setOpt(i, { label: v })} className="!py-0.5 !text-xs" /></td><td className="px-2 py-1"><TextArea value={o.aciklama ?? optText('aciklama', o.label)} onChange={(v) => setOpt(i, { aciklama: v })} className="!min-h-[40px] !py-0.5 !text-xs" /></td><td className="px-2 py-1"><TextArea value={o.nedensellik ?? optText('nedensellik', o.label)} onChange={(v) => setOpt(i, { nedensellik: v })} className="!min-h-[40px] !py-0.5 !text-xs" /></td><td className="p-1"><button className="text-gri hover:text-red-600" title="Seçeneği sil" onClick={() => setOv(withoutOption(eff, i))}>✕</button></td></tr>)}
-                </tbody></table>
+                </tbody></table></div>
               </div>
               <button className="btn-ghost mt-1 !py-0.5 text-xs" onClick={() => setOv(withOptionTables(eff, eff.options, [...eff.options, { label: `Yeni seçenek ${eff.options.length + 1}` }]))}>+ Seçenek</button>
               <p className="mt-1 text-[10px] text-gri">Seçenek adı ve metinleri kartın seçim kutusuna ve seçeneğe özel Açıklama / Nedensellik tablosuna (VLOOKUP) birlikte işlenir; yayınlanınca tüm dosyalarda geçerli olur.</p>
@@ -512,7 +512,7 @@ function Bolumler({ settings, update }: P) {
         <p className="mt-2 text-[11px] text-gri">Yeni bölüm menüde "Rapor" başlığı altında, raporda paket bölümlerinden sonra yer alır. Etkenleri <b>Etken editörü</b>nde bu bölümü seçip "+ Bu bölüme yeni etken" ile ekleyin.</p>
       </div>
       <div className="kart overflow-hidden">
-        <table className="w-full text-xs"><thead className="bg-krem text-left uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">Bölüm</th><th className="px-3 py-2">Tür</th><th className="px-3 py-2">Kart tekrarı</th><th className="px-3 py-2 text-right">Etken</th><th className="px-3 py-2"></th></tr></thead><tbody>
+        <div className="tablo-kap"><table className="w-full text-xs"><thead className="bg-krem text-left uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">Bölüm</th><th className="px-3 py-2">Tür</th><th className="px-3 py-2">Kart tekrarı</th><th className="px-3 py-2 text-right">Etken</th><th className="px-3 py-2"></th></tr></thead><tbody>
           {groups.map((g) => {
             const cg = settings.customGroups.find((x) => x.id === g.group)
             return (
@@ -525,7 +525,7 @@ function Bolumler({ settings, update }: P) {
               </tr>
             )
           })}
-        </tbody></table>
+        </tbody></table></div>
       </div>
       <p className="text-[11px] text-gri">Paket bölümleri Excel'den gelir ve silinemez; içlerindeki etkenler tek tek "Bilgi bankasından kaldır" ile gizlenebilir.</p>
     </div>
@@ -592,7 +592,7 @@ function Kurallar({ settings, update }: P) {
                   {ov && <button className="btn-ghost !py-0.5 text-xs text-red-700" onClick={() => { if (isNew ? confirm(`"${p.id}" profili silinsin mi? Bu profili kullanan etkenler kendi paket profiline düşer.`) : true) resetProfile(p.id) }}>{isNew ? 'Profili sil' : 'Varsayılana dön'}</button>}
                 </div>
               </div>
-              <table className="w-full text-xs"><tbody>
+              <div className="tablo-kap"><table className="w-full text-xs"><tbody>
                 {STATUS_INPUTS.map((k) => {
                   const v = p.mapping[k]
                   const cur = v === undefined ? 'FALSE' : v
@@ -601,7 +601,7 @@ function Kurallar({ settings, update }: P) {
                   return <tr key={k} className="border-t border-krem-200"><td className="py-1 pr-2">{k || '(boş)'}</td><td className={`py-1 ${changed ? 'bg-altin-100' : ''}`}><select className="input !py-0.5 !text-xs" value={cur} onChange={(e) => setCell(p.id, k, e.target.value)}>{outputs.map((o) => <option key={o} value={o}>{o === 'FALSE' ? '⚠ tanımsız' : o || '""'}</option>)}</select></td><td className="py-1 pl-2">{v !== undefined && v !== 'FALSE' && v !== '' ? <StatusChip value={v} size="sm" /> : v === '' ? <Badge tone="gri">""</Badge> : <Badge tone="altin">tanımsız</Badge>}</td></tr>
                 })}
                 <tr className="border-t border-krem-200"><td className="py-1 pr-2 text-gri">aksi (diğer)</td><td className={`py-1 ${base && (ov?.else ?? base.else) !== base.else ? 'bg-altin-100' : ''}`}><select className="input !py-0.5 !text-xs" value={p.else ?? 'FALSE'} onChange={(e) => setElse(p.id, e.target.value)}>{outputs.map((o) => <option key={o} value={o}>{o === 'FALSE' ? '⚠ tanımsız (Excel FALSE)' : o || '""'}</option>)}</select></td><td></td></tr>
-              </tbody></table>
+              </tbody></table></div>
               {p.excelFormula && <pre className="mt-2 whitespace-pre-wrap break-all rounded bg-krem p-2 font-mono text-[9px] text-gri">={p.excelFormula}</pre>}
             </div>
           )
@@ -619,16 +619,16 @@ function Katsayilar({ settings, update }: P) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">Sayfa 2 — oran sabitleri ve risk</h3>
-        <table className="w-full text-xs"><tbody>{Object.entries(c.oranSabitleri).map(([k, v]) => <tr key={k} className="border-t border-krem-200"><td className="py-1">{k}</td><td className="py-1 text-right font-mono">{v.toLocaleString('tr-TR')}</td></tr>)}<tr className="border-t border-krem-200"><td className="py-1">Risk katsayısı AC12</td><td className="py-1 text-right font-mono">{c.riskKatsayisi_AC12}</td></tr></tbody></table>
+        <div className="tablo-kap"><table className="w-full text-xs"><tbody>{Object.entries(c.oranSabitleri).map(([k, v]) => <tr key={k} className="border-t border-krem-200"><td className="py-1">{k}</td><td className="py-1 text-right font-mono">{v.toLocaleString('tr-TR')}</td></tr>)}<tr className="border-t border-krem-200"><td className="py-1">Risk katsayısı AC12</td><td className="py-1 text-right font-mono">{c.riskKatsayisi_AC12}</td></tr></tbody></table></div>
         <h4 className="etiket mt-3 mb-1">Sıklık tablosu (AD2:AE10)</h4>
-        <table className="w-full text-xs"><tbody>{c.siklikTablosu.map((r) => <tr key={r.cell} className="border-t border-krem-200"><td className="py-1">{r.etiket}</td><td className="py-1 text-right font-mono">{r.katsayi}</td><td className="py-1 pl-2 text-gri">{r.cell}</td></tr>)}</tbody></table>
+        <div className="tablo-kap"><table className="w-full text-xs"><tbody>{c.siklikTablosu.map((r) => <tr key={r.cell} className="border-t border-krem-200"><td className="py-1">{r.etiket}</td><td className="py-1 text-right font-mono">{r.katsayi}</td><td className="py-1 pl-2 text-gri">{r.cell}</td></tr>)}</tbody></table></div>
         <div className="mt-3 space-y-2 text-sm">
           <Toggle checked={settings.duzeltmeler.siklikEslemesi} onChange={(v) => update({ duzeltmeler: { ...settings.duzeltmeler, siklikEslemesi: v } })} label="Düzeltilmiş sıklık eşlemesi (5 Yıl→5 Yıllık, 10 Yıl→10 Yıllık; yaya sıklığı E64 kullanılır) — tutarsızlık #5" />
           <Toggle checked={settings.duzeltmeler.rkEtiket} onChange={(v) => update({ duzeltmeler: { ...settings.duzeltmeler, rkEtiket: v } })} label="Rk etiket formülünü kullan (D×100×10 000 000 / S×M×365) — #6 (henüz yalnız işaret)" />
         </div>
       </div>
       <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">Sayfa 19 — kaçınma puanlaması</h3>
-        <table className="w-full text-xs"><tbody>{c.kacinma.puanTablosu.map((r) => <tr key={r.durum} className="border-t border-krem-200"><td className="py-1">{r.durum}</td><td className="py-1 text-right font-mono">AF {r.AF} · AG {r.AG}</td></tr>)}</tbody></table>
+        <div className="tablo-kap"><table className="w-full text-xs"><tbody>{c.kacinma.puanTablosu.map((r) => <tr key={r.durum} className="border-t border-krem-200"><td className="py-1">{r.durum}</td><td className="py-1 text-right font-mono">AF {r.AF} · AG {r.AG}</td></tr>)}</tbody></table></div>
         <div className="mt-2 text-xs text-gri">Senaryo çarpanları (Excel): {Object.entries(c.kacinma.senaryoCarpanlari).map(([k, v]) => `${k}→×${v}`).join(', ')}</div>
         <div className="mt-2 text-xs text-gri">Kurum çarpanları: {c.kacinma.kurumCarpanlari.map((k) => `${k.etiket}: ${k.carpan}`).join(' · ')}</div>
         <div className="mt-3 space-y-2 text-sm">
@@ -669,9 +669,9 @@ function Katsayilar({ settings, update }: P) {
           <Field label="Varsayılan pitch (°)"><TextInput type="number" value={g.varsayilanPitch} onChange={(v) => update({ gunes: { ...g, varsayilanPitch: Number(v) } })} /></Field>
           <Field label="Varsayılan UTC ofset"><TextInput type="number" value={g.varsayilanUtcOfset} onChange={(v) => update({ gunes: { ...g, varsayilanUtcOfset: Number(v) } })} /></Field>
         </div>
-        <table className="mt-3 w-full text-xs"><thead><tr className="text-left text-gri"><th>θ üst sınır</th><th>Sınıf</th><th>K</th><th>Öneri → İnceleme Durumu (onay bekler)</th></tr></thead><tbody>
+        <div className="tablo-kap"><table className="mt-3 w-full text-xs"><thead><tr className="text-left text-gri"><th>θ üst sınır</th><th>Sınıf</th><th>K</th><th>Öneri → İnceleme Durumu (onay bekler)</th></tr></thead><tbody>
           {g.thetaBands.map((b, i) => <tr key={i} className="border-t border-krem-200"><td><TextInput type="number" value={b.max} onChange={(v) => setBand(i, { max: Number(v) })} className="!w-24 !py-0.5 !text-xs" /></td><td><TextInput value={b.sinif} onChange={(v) => setBand(i, { sinif: v })} className="!py-0.5 !text-xs" /></td><td><TextInput type="number" step="0.1" value={b.K} onChange={(v) => setBand(i, { K: Number(v) })} className="!w-20 !py-0.5 !text-xs" /></td><td><Select options={STATUS_INPUTS.filter(Boolean)} value={g.oneriEslemesi[b.sinif] ?? ''} onChange={(v) => update({ gunes: { ...g, oneriEslemesi: { ...g.oneriEslemesi, [b.sinif]: v } } })} className="!py-0.5 !text-xs" /></td></tr>)}
-        </tbody></table>
+        </tbody></table></div>
       </div>
     </div>
   )
@@ -699,9 +699,9 @@ function Referans() {
   return (
     <div className="space-y-3">
       {info && <div className="rounded-lg bg-camgobegi-100 p-3 text-sm">{info}</div>}
-      <div className="kart overflow-hidden"><table className="w-full text-sm"><thead className="bg-krem text-left text-xs uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">Veri seti</th><th className="px-3 py-2">Sürüm / yıl</th><th className="px-3 py-2">Excel kaynağı</th><th className="px-3 py-2">Boyut</th><th className="px-3 py-2">Güncelle</th></tr></thead><tbody>
+      <div className="kart overflow-hidden"><div className="tablo-kap"><table className="w-full text-sm"><thead className="bg-krem text-left text-xs uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">Veri seti</th><th className="px-3 py-2">Sürüm / yıl</th><th className="px-3 py-2">Excel kaynağı</th><th className="px-3 py-2">Boyut</th><th className="px-3 py-2">Güncelle</th></tr></thead><tbody>
         {sets.map((s) => <tr key={s.id} className="border-t border-krem-200"><td className="px-3 py-2"><div className="font-medium">{s.title}</div><div className="font-mono text-[10px] text-gri">{s.file}</div></td><td className="px-3 py-2"><Badge tone="altin">{s.version}</Badge></td><td className="px-3 py-2 font-mono text-xs">{s.source}</td><td className="px-3 py-2 text-xs">{s.rows}</td><td className="px-3 py-2"><label className="btn-outline !py-1 text-xs cursor-pointer">CSV / XLSX yükle<input type="file" accept=".csv,.xlsx,.xls" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void onUpload(s.id, f) }} /></label></td></tr>)}
-      </tbody></table></div>
+      </tbody></table></div></div>
       <p className="text-xs text-gri">Referans veriler sürüm/yıl etiketiyle saklanır. Yeni yıl verisi geldiğinde CSV/XLSX yüklenir; derleme zamanı paketine `scripts/extract` ile işlenir.</p>
     </div>
   )
@@ -743,7 +743,7 @@ function Delil({ settings, update }: P) {
       <div className="kart p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-semibold text-lacivert">Delil kodları <span className="text-xs font-normal text-gri">(Tanım!C2000:E2080 + yerel katman) · {all.length} kod</span></h3>
-          <div className="flex items-center gap-2"><TextInput value={q} onChange={setQ} placeholder="Kod, ad, not, grup ara…" className="!w-64" /><button className="btn-primary !py-1 text-xs" onClick={() => { setShowNew((v) => !v); setErr(null) }}>+ Yeni kod</button></div>
+          <div className="flex flex-wrap items-center gap-2"><TextInput value={q} onChange={setQ} placeholder="Kod, ad, not, grup ara…" className="!w-full sm:!w-64" /><button className="btn-primary !py-1 text-xs" onClick={() => { setShowNew((v) => !v); setErr(null) }}>+ Yeni kod</button></div>
         </div>
         {showNew && (
           <div className="mb-3 rounded-lg border border-camgobegi/40 bg-camgobegi-100/50 p-3">
@@ -758,7 +758,7 @@ function Delil({ settings, update }: P) {
         )}
         {!showNew && err && <p className="mb-2 text-xs text-red-700">{err}</p>}
         <div className="scroll-thin max-h-[60vh] overflow-y-auto">
-          <table className="w-full text-xs"><thead className="sticky top-0 bg-krem text-left uppercase tracking-wider text-gri"><tr><th className="px-2 py-1">Kod</th><th className="px-2 py-1">Ad</th><th className="px-2 py-1">Not</th><th className="px-2 py-1">Grup</th><th className="px-2 py-1">Kaynak</th><th className="px-2 py-1"></th></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead className="sticky top-0 bg-krem text-left uppercase tracking-wider text-gri"><tr><th className="px-2 py-1">Kod</th><th className="px-2 py-1">Ad</th><th className="px-2 py-1">Not</th><th className="px-2 py-1">Grup</th><th className="px-2 py-1">Kaynak</th><th className="px-2 py-1"></th></tr></thead><tbody>
             {rows.map((c) => {
               const ed = editing === c.kod
               return (
@@ -777,14 +777,14 @@ function Delil({ settings, update }: P) {
               )
             })}
             {!rows.length && <tr><td colSpan={6} className="px-2 py-3 text-center text-gri">Eşleşen kod yok.</td></tr>}
-          </tbody></table>
+          </tbody></table></div>
         </div>
         {ov.removed.length > 0 && (
           <div className="mt-3 text-xs"><span className="etiket">Gizlenen paket kodları ({ov.removed.length})</span><div className="mt-1 flex flex-wrap gap-1">{ov.removed.map((k) => <button key={k} className="rounded-full border border-krem-200 bg-white px-2 py-0.5 font-mono text-[11px] text-gri hover:border-camgobegi hover:text-lacivert" onClick={() => restore(k)} title="Geri getir">{k} ↺</button>)}</div></div>
         )}
         <p className="mt-2 text-[11px] text-gri">Kartlardaki Delil Kodu seçicisi bu listeyi kullanır. Mevcut dosyalarda seçili ancak gizlenmiş bir kod "(listede yok)" olarak korunur.</p>
       </div>
-      <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">Eşleme: eski kod → Türkçe kod (Sayfa5)</h3><div className="scroll-thin max-h-[40vh] overflow-y-auto"><table className="w-full text-xs"><tbody>{ec.mapping.map((m) => <tr key={m.eskiKod} className="border-t border-krem-200"><td className="py-1 font-mono text-gri">{m.eskiKod}</td><td className="py-1 font-mono font-semibold">{m.turkceKod}</td><td className="py-1">{m.ad}</td></tr>)}</tbody></table></div></div>
+      <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">Eşleme: eski kod → Türkçe kod (Sayfa5)</h3><div className="scroll-thin max-h-[40vh] overflow-y-auto"><div className="tablo-kap"><table className="w-full text-xs"><tbody>{ec.mapping.map((m) => <tr key={m.eskiKod} className="border-t border-krem-200"><td className="py-1 font-mono text-gri">{m.eskiKod}</td><td className="py-1 font-mono font-semibold">{m.turkceKod}</td><td className="py-1">{m.ad}</td></tr>)}</tbody></table></div></div></div>
     </div>
   )
 }
@@ -845,7 +845,7 @@ function Numaralandirma({ settings, update }: P) {
           <span className="text-xs text-gri">{rows.length} etken</span>
         </div>
         <div className="scroll-thin max-h-[65vh] overflow-y-auto">
-          <table className="w-full text-xs"><thead className="sticky top-0 bg-white text-left text-gri"><tr><th className="px-3 py-1">Bölüm</th><th className="w-28 px-3 py-1">Paket no</th><th className="w-36 px-3 py-1">Görünen no</th><th className="px-3 py-1">Başlık</th><th className="px-3 py-1">Kimlik (ID)</th></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead className="sticky top-0 bg-white text-left text-gri"><tr><th className="px-3 py-1">Bölüm</th><th className="w-28 px-3 py-1">Paket no</th><th className="w-36 px-3 py-1">Görünen no</th><th className="px-3 py-1">Başlık</th><th className="px-3 py-1">Kimlik (ID)</th></tr></thead><tbody>
             {rows.map((f) => {
               const isDup = (dup.get(`${f.group}|${(f.displayCode ?? '').trim()}`) ?? 0) > 1
               const changed = settings.contentOverrides[f.id]?.displayCode !== undefined
@@ -857,7 +857,7 @@ function Numaralandirma({ settings, update }: P) {
                 <td className="px-3 py-0.5 font-mono text-[10px] text-gri">{f.id}</td>
               </tr>
             })}
-          </tbody></table>
+          </tbody></table></div>
         </div>
       </div>
     </div>
@@ -904,7 +904,7 @@ function Surum({ settings, reset }: { settings: Settings; reset: () => void }) {
   }, [a, b, settings.history])
   return (
     <div className="space-y-3">
-      <div className="kart p-4"><table className="w-full text-sm"><thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th>Sürüm</th><th>Hash</th><th>Tarih</th><th>Yayınlayan</th><th>Not ve değişiklikler</th></tr></thead><tbody>{[...settings.history].reverse().map((h) => <tr key={h.version + h.hash} className="border-t border-krem-200 align-top"><td className="py-1 font-mono">v{h.version}</td><td className="py-1 font-mono text-xs">#{h.hash}</td><td className="py-1 text-xs">{new Date(h.at).toLocaleString('tr-TR')}</td><td className="py-1 text-xs">{h.by ?? '—'}</td><td className="py-1"><div>{h.note}</div>{h.changes?.length ? <details className="mt-0.5 text-xs"><summary className="cursor-pointer text-gri">{h.changes.length} değişiklik</summary><ul className="mt-1 space-y-0.5">{h.changes.map((c) => <li key={c.key}><Badge tone={c.kind === 'eklendi' ? 'yesil' : c.kind === 'kaldırıldı' ? 'kirmizi' : 'altin'}>{c.kind}</Badge> {c.label}{c.not ? <span className="text-gri"> — {c.not}</span> : null}</li>)}</ul></details> : null}</td></tr>)}</tbody></table></div>
+      <div className="kart p-4"><div className="tablo-kap"><table className="w-full text-sm"><thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th>Sürüm</th><th>Hash</th><th>Tarih</th><th>Yayınlayan</th><th>Not ve değişiklikler</th></tr></thead><tbody>{[...settings.history].reverse().map((h) => <tr key={h.version + h.hash} className="border-t border-krem-200 align-top"><td className="py-1 font-mono">v{h.version}</td><td className="py-1 font-mono text-xs">#{h.hash}</td><td className="py-1 text-xs">{new Date(h.at).toLocaleString('tr-TR')}</td><td className="py-1 text-xs">{h.by ?? '—'}</td><td className="py-1"><div>{h.note}</div>{h.changes?.length ? <details className="mt-0.5 text-xs"><summary className="cursor-pointer text-gri">{h.changes.length} değişiklik</summary><ul className="mt-1 space-y-0.5">{h.changes.map((c) => <li key={c.key}><Badge tone={c.kind === 'eklendi' ? 'yesil' : c.kind === 'kaldırıldı' ? 'kirmizi' : 'altin'}>{c.kind}</Badge> {c.label}{c.not ? <span className="text-gri"> — {c.not}</span> : null}</li>)}</ul></details> : null}</td></tr>)}</tbody></table></div></div>
       <div className="kart flex flex-wrap items-center gap-3 p-4 text-sm"><span className="etiket">Fark</span><Select options={settings.history.map((h) => h.version)} value={a} onChange={setA} placeholder="eski" className="!w-32" /><span>→</span><Select options={settings.history.map((h) => h.version)} value={b} onChange={setB} placeholder="yeni" className="!w-32" />{diff && <span className="text-xs text-gri">{diff}</span>}</div>
       <div className="kart p-4 text-sm"><p className="text-gri">Her dosya oluşturulduğu andaki ayar hash'ini dondurur; eski dosya kendi sürümüyle gösterilir ve "yeni sürüme yükselt" seçeneği sunar (Giriş sayfası sürüm kutusu).</p><button className="btn-ghost mt-2 text-red-700" onClick={() => { if (confirm('Tüm ayar geçersiz kılmaları (etken düzenlemeleri, listeler, yeni etkenler…) taslakta silinsin mi? Yayınlayana kadar yalnız bu tarayıcıyı etkiler.')) reset() }}>Tüm ayarları paket varsayılanına döndür (taslak)</button></div>
     </div>
@@ -916,9 +916,9 @@ function Tutarsizlik({ settings, update }: P) {
   const toggles: Record<string, keyof typeof d> = { 'SIKLIK-ESLEME': 'siklikEslemesi', 'KACINMA-AM122': 'kurumAnlam', 'RK-ETIKET': 'rkEtiket', 'EKDOSYA-SORUMLU': 'ekDosyaIncelemeDurumu' }
   return (
     <div className="kart overflow-hidden">
-      <table className="w-full text-sm"><thead className="bg-krem text-left text-xs uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">#</th><th className="px-3 py-2">Kod</th><th className="px-3 py-2">Başlık</th><th className="px-3 py-2">Excel davranışı</th><th className="px-3 py-2">Web / ayar</th><th className="px-3 py-2">Düzeltme</th></tr></thead><tbody>
+      <div className="tablo-kap"><table className="w-full text-sm"><thead className="bg-krem text-left text-xs uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">#</th><th className="px-3 py-2">Kod</th><th className="px-3 py-2">Başlık</th><th className="px-3 py-2">Excel davranışı</th><th className="px-3 py-2">Web / ayar</th><th className="px-3 py-2">Düzeltme</th></tr></thead><tbody>
         {INCONSISTENCIES.map((r) => <tr key={r.n} className="border-t border-krem-200 align-top text-xs"><td className="px-3 py-2">{r.n}</td><td className="px-3 py-2 font-mono">{r.code}</td><td className="px-3 py-2 font-medium">{r.title}</td><td className="px-3 py-2 text-gri">{r.excel}</td><td className="px-3 py-2">{r.web}</td><td className="px-3 py-2">{toggles[r.code] ? <Toggle checked={d[toggles[r.code]]} onChange={(v) => update({ duzeltmeler: { ...d, [toggles[r.code]]: v } })} label={d[toggles[r.code]] ? 'düzeltilmiş' : 'Excel'} /> : r.code === 'DURUM-KURAL' ? <Toggle checked={!!settings.engine.statusProfileOverride} onChange={(v) => update({ engine: { ...settings.engine, statusProfileOverride: v ? 'birlesik' : null } })} label={settings.engine.statusProfileOverride ? 'birleşik' : 'Excel'} /> : r.code === 'KAZADA-BOSLUK' ? <Toggle checked={settings.engine.renderMode === 'okunur'} onChange={(v) => update({ engine: { ...settings.engine, renderMode: v ? 'okunur' : 'excel' } })} label={settings.engine.renderMode} /> : <span className="text-gri">{r.fixed ? 'webde yapısal olarak giderildi' : '—'}</span>}</td></tr>)}
-      </tbody></table>
+      </tbody></table></div>
       <p className="p-3 text-xs text-gri">Kaynak: docs/tutarsizlik-raporu.md. Varsayılan: Excel uyumlu. Her anahtar ürün sahibi kararına bağlıdır. (Varsayılan ayarlar: {JSON.stringify(DEFAULT_SETTINGS.duzeltmeler)})</p>
     </div>
   )

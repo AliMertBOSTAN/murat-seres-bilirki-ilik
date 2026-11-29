@@ -102,7 +102,7 @@ export function GfhTablo({ analiz, c, yazdir = false }: { analiz: SurucuAnalizi[
   if (!satir.length) return <p className="text-sm text-gri">{gfhBosMetni()}</p>
   return (
     <div className="overflow-x-auto">
-      <table className={`w-full border-collapse ${yazdir ? 'text-[8.5px]' : 'text-[11px]'}`}>
+      <div className="tablo-kap"><table className={`w-full border-collapse ${yazdir ? 'text-[8.5px]' : 'text-[11px]'}`}>
         <thead><tr><th className={th}>Sürücü</th>{[...GIRDI_SUTUNLARI, ...CIKTI_SUTUNLARI].map((s) => <th key={s.key} className={th} title={s.yorum ?? s.excelFormul ?? ''}>{s.label}</th>)}</tr></thead>
         <tbody>
           {satir.map((a) => (
@@ -113,7 +113,7 @@ export function GfhTablo({ analiz, c, yazdir = false }: { analiz: SurucuAnalizi[
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <p className="mt-1 text-[10px] text-gri">{GFH_TABLO_NOTU}</p>
     </div>
   )
@@ -133,15 +133,15 @@ function KontrolTablosu({ analiz }: { analiz: SurucuAnalizi[] }) {
       <summary className="cursor-pointer text-sm font-semibold text-lacivert">{GFH.kontrolTablosu.baslik}</summary>
       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gri">
         <span>Parametreler:</span>
-        <Select className="!w-auto !py-0.5 !text-xs" value={kaynak} onChange={setKaynak} placeholder={`Varsayılan (μ ${p.mu}, ${p.tepkiSuresi} sn, ${ayar.kontrolGorus} m)`}
+        <Select className="!w-auto max-w-full !py-0.5 !text-xs" value={kaynak} onChange={setKaynak} placeholder={`Varsayılan (μ ${p.mu}, ${p.tepkiSuresi} sn, ${ayar.kontrolGorus} m)`}
           options={analiz.filter((a) => a.veriVar).map((a) => ({ value: String(a.index), label: `${a.index + 1}. Sürücü (μ ${a.girdi.mu}, ${a.girdi.tepkiSuresi} sn, eğim %${a.girdi.egim ?? 0}, görüş ${a.girdi.gorusMesafesi ?? ayar.kontrolGorus} m)` }))} />
         <span>{kaynak ? 'Sürücü parametreleri (eğim dahil)' : GFH.kontrolTablosu.not}</span>
       </div>
-      <table className="mt-2 w-full border-collapse text-[11px]">
+      <div className="tablo-kap"><table className="mt-2 w-full border-collapse text-[11px]">
         <thead><tr>{b.map((h, i) => <th key={i} className="border border-krem-200 bg-krem px-1.5 py-1 text-left">{i === 7 ? `${p.gorusMesafesi} m görüşte marj (m)` : h}</th>)}</tr></thead>
         <tbody>{ayar.kontrolHizlar.map((h) => { const r = kontrolSatiri(h, p); return (
           <tr key={h}>{[r.hiz, r.hizMs, r.tepkiSuresi, r.tepkiMesafesi, r.etkinYavaslama, r.frenMesafesi, r.durmaMesafesi].map((v, i) => <td key={i} className="border border-krem-200 px-1.5 py-0.5 text-right">{i === 0 ? v : sayi(v)}</td>)}<td className={`border border-krem-200 px-1.5 py-0.5 text-right ${marjTon(r.marj)}`}>{sayi(r.marj)}</td></tr>) })}</tbody>
-      </table>
+      </table></div>
     </details>
   )
 }
@@ -219,9 +219,9 @@ export function GfhReportSection({ caseData: c, settings }: { caseData: CaseData
         {idx.map((a) => (
           <div key={a.index} className="mt-2">
             <div className="font-bold">{gfhSurucuBasligi(c, a)}</div>
-            <table className="w-full border-collapse"><tbody>
+            <div className="tablo-kap"><table className="w-full border-collapse"><tbody>
               {gfhIncelemeSatirlari(c, a.index).map(([l, v]) => <tr key={l}><td className="w-1/3 border border-black px-1 py-0.5 align-top font-semibold">{l}</td><td className="border border-black px-1 py-0.5 whitespace-pre-wrap">{v}</td></tr>)}
-            </tbody></table>
+            </tbody></table></div>
             {a.uyarilar.filter((u) => u.tur === 'uyari').map((u, i) => <div key={i} className="mt-0.5 italic">Not: {u.metin}</div>)}
           </div>
         ))}

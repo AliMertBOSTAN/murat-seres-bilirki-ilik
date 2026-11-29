@@ -121,10 +121,10 @@ export function RaporBloklari({ bloklar }: { bloklar: RaporBlok[] }) {
         if (b.tur === 'altbaslik') return <div key={i} className="mt-3 font-bold">{b.metin}</div>
         if (b.tur === 'paragraf') { const m = typeof b.metin === 'string' ? b.metin : b.metin.map((x) => x.metin).join(''); return <p key={i} className={`mt-1 ${b.italik ? 'italic' : ''} ${b.kucuk ? 'text-[9px]' : ''}`}>{m}</p> }
         return (
-          <table key={i} className="mt-1 w-full border-collapse">
+          <div key={i} className="tablo-kap"><table className="mt-1 w-full border-collapse">
             {b.basliklar && <thead><tr>{b.basliklar.map((h) => <th key={h} className="border border-black bg-gray-100 px-1 py-0.5 text-left">{h}</th>)}</tr></thead>}
             <tbody>{b.satirlar.map((r, j) => <tr key={j}>{r.map((x, m) => <td key={m} className={`border border-black px-1 py-0.5 align-top ${b.etiketSutunu && m === 0 ? 'w-1/3 font-semibold' : ''}`}>{x}</td>)}</tr>)}</tbody>
-          </table>
+          </table></div>
         )
       })}
     </div>

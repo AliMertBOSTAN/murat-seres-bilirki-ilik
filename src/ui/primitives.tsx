@@ -109,12 +109,12 @@ export function PageHeader({ title, subtitle, sheet, actions, next }: { title: R
   const showRefs = useSettingsStore((s) => s.settings.showExcelRefs)
   return (
     <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div>
+      <div className="min-w-0">
         {sheet && showRefs && <div className="etiket">Excel sayfası: {sheet}</div>}
-        <h1 className="text-3xl font-semibold leading-tight text-lacivert">{title}</h1>
+        <h1 className="text-2xl font-semibold leading-tight text-lacivert sm:text-3xl">{title}</h1>
         {subtitle && <p className="mt-1 max-w-3xl text-sm text-gri">{subtitle}</p>}
       </div>
-      <div className="flex items-center gap-2">{actions}{next && <a href={next.to} className="btn-outline">{next.label} →</a>}</div>
+      <div className="flex flex-wrap items-center gap-2">{actions}{next && <a href={next.to} className="btn-outline">{next.label} →</a>}</div>
     </header>
   )
 }

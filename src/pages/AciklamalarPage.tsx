@@ -24,11 +24,13 @@ export function AciklamalarPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <PageHeader sheet="1." title="Açıklamalar" subtitle="Yargıtay 15. HD 10.11.2016, 2015/5127 E. – 2016/4635 K.; HMK 27, Anayasa 36, AİHS 6 atıflı dayanak metni. Varyant rapor türünden seçilir, metinler Ayarlar › Hukuki Metinler'den düzenlenir." next={{ to: '/analiz/yer-istatistik', label: '2. Yer ve İstatistik' }} />
+      <div className="belge-kaydir">
       <div className="a4 belge !min-h-0">
         <ReportHeader pageNo={1} />
         <h2 className="mt-6 text-center text-lg font-bold">AÇIKLAMALAR</h2>
         <div className="mb-2 text-right text-[10px]"><Badge tone="altin">{lt.variants[variant]}</Badge></div>
         {paragraphs.map((p, i) => <p key={i} className="mb-3 indent-8 text-justify text-[13px] leading-relaxed">{p.trim()}</p>)}
+      </div>
       </div>
     </div>
   )

@@ -182,7 +182,7 @@ export function IrReportSection({ caseData: c, settings }: { caseData: CaseData;
       <h2 className="my-2 text-center text-sm font-bold">{ayar.metinler.baslik}</h2>
       {!irRaporVar(c) ? <p>{IR_RAPOR_BOS}</p> : (
         <>
-          {tablo.length > 0 && <table className="mb-2 w-full border-collapse"><tbody>{tablo.map(([k, v]) => <tr key={k}><td className={`${td} w-1/3 font-bold`}>{k}</td><td className={td}>{v}</td></tr>)}</tbody></table>}
+          {tablo.length > 0 && <div className="tablo-kap"><table className="mb-2 w-full border-collapse"><tbody>{tablo.map(([k, v]) => <tr key={k}><td className={`${td} w-1/3 font-bold`}>{k}</td><td className={td}>{v}</td></tr>)}</tbody></table></div>}
           {paragraflar.map((p, i) => <p key={i} className="mb-1">{p}</p>)}
         </>
       )}

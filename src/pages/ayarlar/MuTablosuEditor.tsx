@@ -75,14 +75,14 @@ export function MuTablosuEditor({ settings, update }: { settings: Settings; upda
       </div>
       <details className="mt-3 rounded-lg border border-krem-200 p-2">
         <summary className="cursor-pointer text-xs font-semibold text-lacivert">Yüzey koşulu eşlemeleri (3.5 Yol yüzeyi / 2.3 Hava durumu → sütun)</summary>
-        <table className="mt-2 w-full text-xs"><thead><tr className="text-left text-gri"><th>Koşul</th><th>3.5 Yol yüzeyi değerleri</th><th>2.3 Hava durumu değerleri (yüzey boşsa)</th></tr></thead>
+        <div className="tablo-kap"><table className="mt-2 w-full text-xs"><thead><tr className="text-left text-gri"><th>Koşul</th><th>3.5 Yol yüzeyi değerleri</th><th>2.3 Hava durumu değerleri (yüzey boşsa)</th></tr></thead>
           <tbody>{t.kosullar.map((k, ki) => (
             <tr key={k.id} className="border-t border-krem-200 align-top">
               <td className="py-1 pr-2 font-semibold">{k.ad}</td>
               <td className="py-1 pr-2"><Cipler secili={k.yuzeyler} tum={YUZEYLER} onChange={(v) => kosul(ki, { yuzeyler: v })} bos="—" /></td>
               <td className="py-1"><Cipler secili={k.havalar} tum={HAVALAR} onChange={(v) => kosul(ki, { havalar: v })} bos="—" /></td>
             </tr>))}</tbody>
-        </table>
+        </table></div>
       </details>
     </div>
   )

@@ -38,12 +38,12 @@ function Sonuc({ c, a }: { c: CaseData; a: AynaAnalizi }) {
         <div className="flex flex-wrap items-center gap-2"><Badge tone={ETIKET_TON[a.etiket]}>{a.etiket}</Badge><span className="font-semibold text-lacivert" data-testid="ayna-etiket">{a.etiketMetni}</span>{s?.altEtiket && <Badge tone="gri">{s.altEtiket === 'yeterli' ? 'bir ayna bakışına yeterli süre' : 'kısa süreli görünürlük'}</Badge>}</div>
         {a.uyarilar.map((u, i) => <p key={i} className="rounded bg-amber-50 px-2 py-1 text-xs text-amber-900">{u}</p>)}
         {s && <>
-          <table className="w-full text-xs"><thead><tr className="text-left text-gri"><th>Alan</th><th>Aralık (t0 öncesi, s)</th><th className="text-right">Süre (s)</th></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead><tr className="text-left text-gri"><th>Alan</th><th>Aralık (t0 öncesi, s)</th><th className="text-right">Süre (s)</th></tr></thead><tbody>
             {s.fiili.siniflar.map((k, i) => <tr key={i} className="border-t border-krem-200"><td>{sinifEtiketi(k)}</td><td>{araliklarMetni(k.araliklar)}</td><td className="text-right font-mono">{fmt(k.araliklar.reduce((t, x) => t + x[1] - x[0], 0))}</td></tr>)}
             <tr className="border-t border-krem-200"><td>Ön doğrudan görüş</td><td>{araliklarMetni(s.fiili.dogrudan)}</td><td className="text-right font-mono">{fmt(s.fiili.dogrudan.reduce((t, x) => t + x[1] - x[0], 0))}</td></tr>
             <tr className="border-t border-krem-200 font-semibold"><td>Görülebilir</td><td>{araliklarMetni(s.fiili.gorunur)}</td><td className="text-right font-mono" data-testid="ayna-gorunur">{fmt(s.fiili.sureGorunur)}</td></tr>
             <tr className="border-t border-krem-200"><td>R46 asgari görüş alanı dışında geçen süre</td><td /><td className="text-right font-mono">{fmt(s.fiili.sureDisinda)}</td></tr>
-          </tbody></table>
+          </tbody></table></div>
           {s.azaldi && <p className="text-xs text-red-800">Uygun ve doğru ayarlı aynalarla görülebilir süre {fmt(s.varsayimsal.sureGorunur)} s olacaktı (mevcut durum {fmt(s.fiili.sureGorunur)} s).</p>}
           {a.senaryolar.length > 1 && <p className="text-xs">Senaryolar: {a.senaryolar.map((x) => `${x.ad} ${x.etiket} (${fmt(x.fiili.sureGorunur)} s)`).join(' · ')}</p>}
           <p className="text-xs">{degerlendirmeMetni(c, a, ayar)}</p>

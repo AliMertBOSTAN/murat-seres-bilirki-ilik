@@ -153,15 +153,15 @@ function SonucKarti({ k, s, c, ayar }: { k: IzKaydi; s: IzSonuc; c: CaseData; ay
       <p className="mt-1 text-sm"><b>{sonucCumlesi(s)}</b></p>
       {s.azami && <p className="text-xs text-gri">{azamiCumlesi(s, ayar, (c.kazaYeri as Record<string, unknown>).azamiHiz)}</p>}
       {s.modeller && (
-        <table className="mt-2 w-full text-xs"><thead><tr className="text-left text-gri"><th>Model</th><th className="text-right">En az</th><th className="text-right">En çok</th><th className="pl-2">Not</th></tr></thead><tbody>
+        <div className="tablo-kap"><table className="mt-2 w-full text-xs"><thead><tr className="text-left text-gri"><th>Model</th><th className="text-right">En az</th><th className="text-right">En çok</th><th className="pl-2">Not</th></tr></thead><tbody>
           {s.modeller.map((m) => <tr key={m.id} className="border-t border-krem-200"><td className="py-0.5">{m.ad}</td><td className="text-right font-mono">{m.min === null ? '—' : m.min.toFixed(2).replace('.', ',')}</td><td className="text-right font-mono">{m.max === null ? '—' : m.max.toFixed(2).replace('.', ',')}</td><td className="pl-2 text-gri">{m.durum === 'ok' ? m.not : m.durum === 'devre-disi' ? `devre dışı — ${m.not ?? ''}` : `girdi eksik — ${m.not ?? ''}`}</td></tr>)}
           <tr className="border-t border-krem-200 font-semibold"><td>Kapsayıcı / ortak</td><td colSpan={3}>{hizYaz(s.kapsayici)} · ortak {s.ortak ? hizYaz(s.ortak) : 'yok'}</td></tr>
-        </tbody></table>
+        </tbody></table></div>
       )}
       {s.senaryolar && <ul className="mt-1 text-xs">{s.senaryolar.map((x) => <li key={x.ad}>{x.ad}: <b>{hizYaz(x.hiz)}</b></li>)}</ul>}
       {s.adimlar.length > 0 && (
         <details className="mt-2"><summary className="cursor-pointer text-xs text-camgobegi">Hesap adımları ({s.adimlar.length})</summary>
-          <table className="mt-1 w-full text-xs"><tbody>{s.adimlar.map((a, i) => <tr key={i} className="border-t border-krem-200"><td className="w-40 py-0.5 align-top font-semibold">{a.step}</td><td className="py-0.5">{a.detail}{a.source && <span className="text-gri"> [{a.source}]</span>}</td></tr>)}</tbody></table>
+          <div className="tablo-kap"><table className="mt-1 w-full text-xs"><tbody>{s.adimlar.map((a, i) => <tr key={i} className="border-t border-krem-200"><td className="w-40 py-0.5 align-top font-semibold">{a.step}</td><td className="py-0.5">{a.detail}{a.source && <span className="text-gri"> [{a.source}]</span>}</td></tr>)}</tbody></table></div>
         </details>
       )}
       {s.uyarilar.length > 0 && <ul className="mt-2 space-y-0.5 text-[11px]">{s.uyarilar.map((u, i) => <li key={i} className={u.tur === 'uyari' ? 'text-amber-800' : 'text-gri'}>{u.tur === 'uyari' ? '⚠ ' : 'ℹ '}{u.metin}</li>)}</ul>}
@@ -192,9 +192,9 @@ export function IzSonucPaneli() {
       {a.poi.length > 0 && (
         <div className="kart p-4">
           <h3 className="mb-2 font-semibold text-lacivert">Çarpma noktası kanıtları <span className="text-xs font-normal text-gri">(güvenilirlik sırası — nitel)</span></h3>
-          <table className="w-full text-xs"><thead><tr className="text-left text-gri"><th>Sıra</th><th>Kayıt</th><th>İz</th><th className="text-right">ÇN'ye uzaklık (m)</th><th className="pl-2">Referans</th><th>Kaynak</th></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead><tr className="text-left text-gri"><th>Sıra</th><th>Kayıt</th><th>İz</th><th className="text-right">ÇN'ye uzaklık (m)</th><th className="pl-2">Referans</th><th>Kaynak</th></tr></thead><tbody>
             {a.poi.map((p, i) => <tr key={p.kayit.id} className="border-t border-krem-200"><td className="py-0.5">{i + 1}</td><td>{p.no}</td><td>{turAdi(p.kayit.tur, ayar)}</td><td className="text-right font-mono">{String(p.kayit.poiMesafe).replace('.', ',')}</td><td className="pl-2">{p.kayit.referans}</td><td>{kaynakMetni(p.kayit)}</td></tr>)}
-          </tbody></table>
+          </tbody></table></div>
         </div>
       )}
       {a.genelUyarilar.length > 0 && <div className="kart p-4 text-xs"><h3 className="mb-1 font-semibold text-lacivert">Genel uyarılar</h3><ul className="space-y-0.5">{a.genelUyarilar.map((u, i) => <li key={i} className={u.tur === 'uyari' ? 'text-amber-800' : 'text-gri'}>{u.metin}</li>)}</ul></div>}
@@ -213,10 +213,10 @@ export function RaporBloklari({ bloklar }: { bloklar: RaporBlok[] }) {
         if (b.tur === 'altbaslik') return <div key={i} className="mt-2 font-bold">{b.metin}</div>
         if (b.tur === 'paragraf') return <p key={i} className={`mt-1 ${b.italik ? 'italic' : ''} ${b.kucuk ? 'text-[9px]' : ''}`}>{typeof b.metin === 'string' ? b.metin : b.metin.map((m, j) => <span key={j} className={`${m.kalin ? 'font-bold' : ''} ${m.italik ? 'italic' : ''}`}>{m.metin}</span>)}</p>
         return (
-          <table key={i} className="mt-1 w-full border-collapse">
+          <div key={i} className="tablo-kap"><table className="mt-1 w-full border-collapse">
             {b.basliklar && <thead><tr>{b.basliklar.map((h) => <th key={h} className="border border-black px-1 py-0.5 text-left">{h}</th>)}</tr></thead>}
             <tbody>{b.satirlar.map((r, j) => <tr key={j}>{r.map((x, k) => <td key={k} className={`border border-black px-1 py-0.5 align-top ${b.etiketSutunu && k === 0 ? 'w-1/4 font-semibold' : ''}`}>{x}</td>)}</tr>)}</tbody>
-          </table>
+          </table></div>
         )
       })}
     </>

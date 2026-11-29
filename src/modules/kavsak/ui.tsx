@@ -85,7 +85,7 @@ export function KavsakDosyaGirisi() {
       <div className="flex flex-col gap-4 lg:flex-row">
         <KavsakSvg kollar={kollar} araclar={c.araclar.map((a, i) => ({ kol: parseNumberTR((a.kavsak as { kol?: unknown } | undefined)?.kol) ?? null, ad: `${i + 1}` }))} />
         <div className="min-w-0 flex-1 overflow-x-auto">
-          <table className="w-full text-xs" aria-label="Kavşak kolları">
+          <div className="tablo-kap"><table className="w-full text-xs" aria-label="Kavşak kolları">
             <thead><tr className="text-left text-gri"><th className="pr-1">Kol</th>{KOL_ALANLARI.map((a) => <th key={a.key} className="pr-1 font-normal" title={a.ipucu}>{a.label}</th>)}<th /></tr></thead>
             <tbody>{kollar.map((_, k) => (
               <tr key={k} className="border-t border-krem-200 align-top">
@@ -93,7 +93,7 @@ export function KavsakDosyaGirisi() {
                 {KOL_ALANLARI.map((a) => <td key={a.key} className="py-1 pr-1"><Alan a={a} path={`modules.kavsak.kollar[${k}].${a.key}`} compact /></td>)}
                 <td><button type="button" className="btn-ghost !px-1 !py-0 text-xs text-red-700" title="Kolu sil" onClick={() => setKollar(kollar.filter((_, j) => j !== k))}>×</button></td>
               </tr>))}</tbody>
-          </table>
+          </table></div>
           <button type="button" className="btn-outline mt-2 !py-0.5 text-xs" onClick={() => setKollar([...kollar, { kontrol: 'Kontrol yok' }])}>+ Kol ekle</button>
         </div>
       </div>
@@ -138,8 +138,8 @@ export function RaporBloklari({ bloklar }: { bloklar: RaporBlok[] }) {
       {bloklar.map((b, i) => b.tur === 'baslik' ? <h2 key={i} className="my-2 text-center text-sm font-bold">{b.metin}</h2>
         : b.tur === 'altbaslik' ? <h3 key={i} className="mt-2 mb-1 font-bold">{b.metin}</h3>
         : b.tur === 'paragraf' ? <p key={i} className={`my-1 ${b.italik ? 'italic' : ''} ${b.kucuk ? 'text-[9px]' : ''}`}>{metin(b)}</p>
-        : <table key={i} className="my-1 w-full border-collapse">{b.basliklar && <thead><tr>{b.basliklar.map((h) => <th key={h} className={`${td} text-left`}>{h}</th>)}</tr></thead>}
-            <tbody>{b.satirlar.map((r, j) => <tr key={j}>{r.map((x, k) => <td key={k} className={`${td} ${b.etiketSutunu && k === 0 ? 'w-1/3 font-semibold' : ''}`}>{x}</td>)}</tr>)}</tbody></table>)}
+        : <div key={i} className="tablo-kap"><table className="my-1 w-full border-collapse">{b.basliklar && <thead><tr>{b.basliklar.map((h) => <th key={h} className={`${td} text-left`}>{h}</th>)}</tr></thead>}
+            <tbody>{b.satirlar.map((r, j) => <tr key={j}>{r.map((x, k) => <td key={k} className={`${td} ${b.etiketSutunu && k === 0 ? 'w-1/3 font-semibold' : ''}`}>{x}</td>)}</tr>)}</tbody></table></div>)}
     </div>
   )
 }
@@ -167,20 +167,20 @@ export function KavsakSayfasi({ manifestAd, aciklama }: { manifestAd: string; ac
           {r.celiskiler.map((x) => <p key={x} className="rounded bg-amber-50 px-2 py-1 text-xs text-amber-900">⚠ {x}</p>)}
           <div>
             <span className="etiket">Geçiş hakkı (öncelik)</span>
-            <table className="mt-1 w-full text-sm"><thead className="text-left text-[11px] uppercase tracking-wider text-gri"><tr><th>Taraflar</th><th>İlk geçiş hakkı</th><th>Kural</th><th>Dayanak</th></tr></thead>
+            <div className="tablo-kap"><table className="mt-1 w-full text-sm"><thead className="text-left text-[11px] uppercase tracking-wider text-gri"><tr><th>Taraflar</th><th>İlk geçiş hakkı</th><th>Kural</th><th>Dayanak</th></tr></thead>
               <tbody>{r.ciftler.map((x, i) => (
                 <tr key={i} className="border-t border-krem-200 align-top"><td className="py-1 pr-2">{x.aAd} – {x.bAd}</td><td className="pr-2 font-semibold">{hak(x)}</td><td className="pr-2">{x.etiket}</td><td className="text-xs">{x.dayanak || '—'}{x.notlar.map((n) => <div key={n} className="text-[11px] italic text-gri">{n}</div>)}</td></tr>))}
-                {!r.ciftler.length && <tr><td colSpan={4} className="py-1 text-xs text-gri">En az iki aracın kolu veya hareketi girilmeli.</td></tr>}</tbody></table>
+                {!r.ciftler.length && <tr><td colSpan={4} className="py-1 text-xs text-gri">En az iki aracın kolu veya hareketi girilmeli.</td></tr>}</tbody></table></div>
           </div>
         </div>
       </section>
       <section className="kart mb-4 p-4">
         <h3 className="mb-2 font-semibold text-lacivert">Görüş ve durma imkânı <span className="text-xs font-normal text-gri">(Görüş – Fren İzi – Hız modülünün durma mesafesi ve görüşe göre azami hızı)</span></h3>
-        <table className="w-full text-sm"><thead className="text-left text-[11px] uppercase tracking-wider text-gri"><tr><th>Araç</th><th>Hız</th><th>Görüş (m)</th><th>Durma (m)</th><th>Sonuç</th><th>Azami hız (görüş)</th><th>Görüş üçgeni</th></tr></thead>
+        <div className="tablo-kap"><table className="w-full text-sm"><thead className="text-left text-[11px] uppercase tracking-wider text-gri"><tr><th>Araç</th><th>Hız</th><th>Görüş (m)</th><th>Durma (m)</th><th>Sonuç</th><th>Azami hız (görüş)</th><th>Görüş üçgeni</th></tr></thead>
           <tbody>{r.araclar.map((a) => (
             <tr key={a.index} className="border-t border-krem-200"><td className="py-1">{a.ad}</td><td>{sayiTR(a.hiz, 1)}{a.hizKaynagi === 'kamera' ? ' (kamera)' : ''}</td><td>{sayiTR(a.gorus?.gorus)}</td><td>{sayiTR(a.gorus?.durma)}</td>
               <td className={a.gorus?.durabilirdi === false ? 'text-red-700' : ''}>{a.gorus?.durabilirdi === null || !a.gorus ? '—' : a.gorus.durabilirdi ? s.etiketler.durabilirdi : s.etiketler.duramazdi}</td><td>{sayiTR(a.gorus?.vMax, 1)}</td>
-              <td className="text-xs">{a.ucgen ? `${a.ucgen.yeterli ? s.etiketler.ucgenYeterli : s.etiketler.ucgenYetersiz} (Case ${a.ucgen.durum}: ${sayiTR(a.ucgen.gerekli)} / ${sayiTR(a.ucgen.olculen)} m)` : '—'}</td></tr>))}</tbody></table>
+              <td className="text-xs">{a.ucgen ? `${a.ucgen.yeterli ? s.etiketler.ucgenYeterli : s.etiketler.ucgenYetersiz} (Case ${a.ucgen.durum}: ${sayiTR(a.ucgen.gerekli)} / ${sayiTR(a.ucgen.olculen)} m)` : '—'}</td></tr>))}</tbody></table></div>
       </section>
       {r.sinyal && (
         <section className="kart mb-4 p-4" data-testid="kavsak-sinyal">
@@ -191,12 +191,12 @@ export function KavsakSayfasi({ manifestAd, aciklama }: { manifestAd: string; ac
             <div className="rounded bg-krem px-2 py-1">Tüm kırmızı (kurulu / gereken): <b>{r.sinyal.rKurulu === null ? '—' : sayiTR(r.sinyal.rKurulu, 1)} / {sayiTR(r.sinyal.rMin)} s</b></div>
             <div className="rounded bg-krem px-2 py-1">Yaklaşım hızı: <b>{sayiTR(r.sinyal.vKmh, 0)} km/sa</b></div>
           </div>
-          <table className="mt-3 w-full text-sm"><thead className="text-left text-[11px] uppercase tracking-wider text-gri"><tr><th>Araç</th><th>x (m)</th><th>Konforlu durma (m)</th><th>Sarıda ulaşılan (m)</th><th>ITE merceği</th><th>Sürücü merceği (tam fren)</th><th>Giriş</th></tr></thead>
+          <div className="tablo-kap"><table className="mt-3 w-full text-sm"><thead className="text-left text-[11px] uppercase tracking-wider text-gri"><tr><th>Araç</th><th>x (m)</th><th>Konforlu durma (m)</th><th>Sarıda ulaşılan (m)</th><th>ITE merceği</th><th>Sürücü merceği (tam fren)</th><th>Giriş</th></tr></thead>
             <tbody>{r.araclar.filter((a) => a.ikilem || a.giris).map((a) => (
               <tr key={a.index} className="border-t border-krem-200"><td className="py-1">{a.ad}</td><td>{sayiTR(a.ikilem?.x, 1)}</td><td>{sayiTR(a.ikilem?.xDur)}</td><td>{sayiTR(a.ikilem?.xGec)}</td>
                 <td className={a.ikilem?.sinif === 'ikilem' ? 'font-semibold text-red-700' : ''}>{a.ikilem ? s.etiketler[a.ikilem.sinif] : '—'}{a.ikilem?.tipII ? <span className="block text-[11px] text-gri">Tip II (τ = {sayiTR(a.ikilem.tau)} s)</span> : null}</td>
                 <td>{a.ikilemSurucu ? `${sayiTR(a.ikilemSurucu.xDur)} m — ${a.ikilemSurucu.durabilirdi ? 'durabilirdi' : 'duramazdı'}` : '—'}</td>
-                <td>{a.giris === 'kirmizi' ? s.etiketler.kirmizidaGiris : a.giris === 'sari' ? s.etiketler.saridaGiris : '—'}</td></tr>))}</tbody></table>
+                <td>{a.giris === 'kirmizi' ? s.etiketler.kirmizidaGiris : a.giris === 'sari' ? s.etiketler.saridaGiris : '—'}</td></tr>))}</tbody></table></div>
           <p className="mt-2 text-[11px] text-gri">İki mercek yan yana gösterilir; hiçbiri esas ilan edilmez. Yasal ölçüt: "emniyetle durulamayacak kadar yaklaşılmış ise normal geçiş yapılır" (Trafik İşaretleri Hakkında Yönetmelik md. 9).</p>
         </section>
       )}

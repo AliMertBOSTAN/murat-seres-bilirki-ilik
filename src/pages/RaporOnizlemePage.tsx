@@ -240,7 +240,7 @@ export function RaporOnizlemePage() {
           )}
         </aside>
 
-        <div className="belge min-w-0">
+        <div className="belge belge-kaydir min-w-0">
           {pages.map((p, i) => (
             <div key={i} className="a4">
               <ReportHeader pageNo={i + 1} total={pages.length} logo={p.logo} frozenDate={generatedAt} />

@@ -99,13 +99,13 @@ export function YayinPanel({ token, username }: { token: string; username: strin
       <div className="kart overflow-hidden">
         <div className="flex items-center justify-between bg-krem px-3 py-2"><h3 className="font-semibold text-lacivert">Yayınlanacak değişiklikler</h3><span className="text-xs text-gri">Her satıra neyi neden değiştirdiğinizi yazabilirsiniz; notlar sürüm geçmişinde saklanır.</span></div>
         {changes.length ? (
-          <table className="w-full text-xs"><thead className="text-left uppercase tracking-wider text-gri"><tr><th className="w-24 px-3 py-2">Tür</th><th className="px-3 py-2">Değişiklik</th><th className="w-[45%] px-3 py-2">Açıklama / gerekçe</th></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead className="text-left uppercase tracking-wider text-gri"><tr><th className="w-24 px-3 py-2">Tür</th><th className="px-3 py-2">Değişiklik</th><th className="w-[45%] px-3 py-2">Açıklama / gerekçe</th></tr></thead><tbody>
             {changes.map((c) => <tr key={c.key} className="border-t border-krem-200 align-top">
               <td className="px-3 py-1.5"><Badge tone={KIND_TONE[c.kind]}>{c.kind}</Badge></td>
               <td className="px-3 py-1.5"><div className="font-medium text-lacivert">{c.label}</div><div className="font-mono text-[10px] text-gri">{c.key}</div></td>
               <td className="px-3 py-1.5"><TextInput value={settings.changeNotes[c.key] ?? ''} onChange={(v) => setChangeNote(c.key, v)} placeholder="ör. Yargıtay kararı doğrultusunda metin güncellendi" className="!py-0.5 !text-xs" /></td>
             </tr>)}
-          </tbody></table>
+          </tbody></table></div>
         ) : <p className="p-4 text-sm text-gri">Değişiklik yok.</p>}
       </div>
 
@@ -165,7 +165,7 @@ function PaketUyumu() {
     <div className="kart overflow-hidden border-altin/60">
       <div className="bg-altin-100 px-3 py-2"><h3 className="font-semibold text-lacivert">Paket güncellemesi sonrası kontrol ({list.length})</h3>
         <p className="text-xs text-gri">Yeni içerik sürümü, düzenlediğin bazı alanları da değiştirdi ya da düzenlediğin etken artık pakette yok. Senin düzenlemen şu an geçerli; ne yapılacağını sen seç.</p></div>
-      <table className="w-full text-xs"><tbody>
+      <div className="tablo-kap"><table className="w-full text-xs"><tbody>
         {list.map((c) => (
           <tr key={c.key} className="border-t border-krem-200 align-top">
             <td className="px-3 py-1.5"><Badge tone={c.kind === 'sahipsiz' ? 'kirmizi' : 'altin'}>{c.kind === 'sahipsiz' ? 'sahipsiz' : 'paket değişti'}</Badge></td>
@@ -182,7 +182,7 @@ function PaketUyumu() {
             </td>
           </tr>
         ))}
-      </tbody></table>
+      </tbody></table></div>
     </div>
   )
 }

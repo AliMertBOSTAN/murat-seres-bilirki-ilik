@@ -74,9 +74,9 @@ export function IzAyarEditor({ settings, update }: { settings: Settings; update:
           </div>
         </Bolum>
         <Bolum baslik="Yaya zemini ve Searle" not="Searle ve Searle 1983: asfalt 0,66, çim 0,79. Boş μ: o zeminde Searle hesaplanmaz.">
-          <table className="w-full text-xs"><thead><tr className="text-left text-gri"><th>Zemin</th><th>μ</th><th>Kaynak</th></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead><tr className="text-left text-gri"><th>Zemin</th><th>μ</th><th>Kaynak</th></tr></thead><tbody>
             {a.yayaZeminleri.map((z, i) => <tr key={z.id} className="border-t border-krem-200"><td><TextInput value={z.ad} onChange={(v) => set({ yayaZeminleri: a.yayaZeminleri.map((x, j) => (j === i ? { ...x, ad: v } : x)) })} className="!py-0.5 !text-xs" /></td><td className="w-20"><TextInput type="number" step="0.01" value={z.mu ?? ''} onChange={(v) => set({ yayaZeminleri: a.yayaZeminleri.map((x, j) => (j === i ? { ...x, mu: bosSayi(v) } : x)) })} className="!py-0.5 !text-xs" aria-label={`${z.ad} μ`} /></td><td><TextInput value={z.kaynak} onChange={(v) => set({ yayaZeminleri: a.yayaZeminleri.map((x, j) => (j === i ? { ...x, kaynak: v } : x)) })} className="!py-0.5 !text-xs" /></td></tr>)}
-          </tbody></table>
+          </tbody></table></div>
           <div className="mt-2 grid gap-2 sm:grid-cols-3">
             {sayiAlan({ k: 'yayaMuBandi', label: 'Yaya μ bandı (±)', not: 'varsayım: 0,10' })}
             {sayiAlan({ k: 'cocukYasi', label: 'Çocuk yaş eşiği', step: '1', not: 'varsayım: 15' })}
@@ -85,7 +85,7 @@ export function IzAyarEditor({ settings, update }: { settings: Settings; update:
           <div className="mt-2"><Toggle checked={a.searleYukseklik} onChange={(v) => set({ searleYukseklik: v })} label={<span className="text-xs">Searle yükseklik terimi (S − μH) — orijinalden doğrulanmalı</span>} /></div>
         </Bolum>
         <div className="lg:col-span-2"><Bolum baslik="Yaya fırlatma modelleri" not="v [km/sa] = a · S^üs. Katsayısı ya da üssü boş model hesaba girmez (Toor / Appleby: makaleden girilene kadar pasif). Searle fizik modelidir; katsayı kullanmaz.">
-          <table className="w-full text-xs"><thead><tr className="text-left text-gri"><th>Aktif</th><th>Model</th><th>Üs</th><th>Yetişkin a (en az / en çok)</th><th>Çocuk a</th><th>Yuvarlanmalı a</th><th>Kaynak</th></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead><tr className="text-left text-gri"><th>Aktif</th><th>Model</th><th>Üs</th><th>Yetişkin a (en az / en çok)</th><th>Çocuk a</th><th>Yuvarlanmalı a</th><th>Kaynak</th></tr></thead><tbody>
             {a.firlatmaModelleri.map((m, i) => (
               <tr key={m.id} className="border-t border-krem-200 align-top">
                 <td><input type="checkbox" checked={m.aktif} onChange={(e) => setModel(i, { aktif: e.target.checked })} aria-label={`${m.ad} aktif`} /></td>
@@ -95,7 +95,7 @@ export function IzAyarEditor({ settings, update }: { settings: Settings; update:
                 <td><TextInput value={m.kaynak} onChange={(v) => setModel(i, { kaynak: v })} className="!py-0.5 !text-xs" /></td>
               </tr>
             ))}
-          </tbody></table>
+          </tbody></table></div>
         </Bolum></div>
         <Bolum baslik="Çarpma noktası kanıt sırası" not="En güçlüden zayıfa (Fricke 1990'a dayanan uygulama sıralaması).">
           <ol className="space-y-0.5 text-xs">{a.poiSirasi.map((t, i) => <li key={t} className="flex items-center justify-between gap-2"><span>{i + 1}. {a.etiketler.turler[t]}</span><span><button className="btn-ghost !px-1.5 !py-0 text-xs" onClick={() => tasi(i, -1)} disabled={i === 0}>↑</button><button className="btn-ghost !px-1.5 !py-0 text-xs" onClick={() => tasi(i, 1)} disabled={i === a.poiSirasi.length - 1}>↓</button></span></li>)}</ol>
@@ -111,12 +111,12 @@ export function IzAyarEditor({ settings, update }: { settings: Settings; update:
           </div>
         </Bolum>
         <div className="lg:col-span-2"><Bolum baslik="İz türleri: ad ve hedef kartlar" not={`Hedef kart kimlikleri virgülle; yalnız şu kartlar öneri alabilir: ${IZ_HOOK_KARTLARI.join(', ')}`}>
-          <table className="w-full text-xs"><tbody>{IZ_TURLERI.map((t: IzTur) => (
+          <div className="tablo-kap"><table className="w-full text-xs"><tbody>{IZ_TURLERI.map((t: IzTur) => (
             <tr key={t} className="border-t border-krem-200"><td className="w-28 font-mono text-[10px] text-gri">{t}</td>
               <td className="w-64"><TextInput value={a.etiketler.turler[t]} onChange={(v) => set({ etiketler: { ...a.etiketler, turler: { ...a.etiketler.turler, [t]: v } } })} className="!py-0.5 !text-xs" aria-label={`${t} adı`} /></td>
               <td><TextInput value={(a.hedefKartlar[t] ?? []).join(', ')} onChange={(v) => set({ hedefKartlar: { ...a.hedefKartlar, [t]: v.split(/\s*,\s*/).filter(Boolean) } })} className={`!py-0.5 !text-xs ${degisti(a.hedefKartlar[t], d.hedefKartlar[t])}`} aria-label={`${t} hedef kartlar`} />
                 {(a.hedefKartlar[t] ?? []).filter((x) => !IZ_HOOK_KARTLARI.includes(x)).map((x) => <Badge key={x} tone="kirmizi">{x}: öneri alamaz</Badge>)}</td></tr>
-          ))}</tbody></table>
+          ))}</tbody></table></div>
         </Bolum></div>
         <Bolum baslik="Seçenek listeleri (satır başına bir değer)">
           {(['kaynakBelgeleri', 'olcumYontemleri', 'guvenDuzeyleri'] as const).map((k) => <Field key={k} label={{ kaynakBelgeleri: 'Kaynak belgeler', olcumYontemleri: 'Ölçüm yöntemleri', guvenDuzeyleri: 'Güven düzeyleri' }[k]} className="mb-2"><TextArea rows={3} value={a.etiketler[k].join('\n')} onChange={(v) => set({ etiketler: { ...a.etiketler, [k]: v.split('\n').map((x) => x.trim()).filter(Boolean) } })} /></Field>)}

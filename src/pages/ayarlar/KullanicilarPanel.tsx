@@ -81,7 +81,7 @@ export function KullanicilarPanel({ token }: { token: string }) {
           <button className="btn-ghost !py-0.5 text-xs" onClick={() => void yukle()}>Yenile</button>
         </div>
         {!users ? <p className="text-sm text-gri">{hata ? 'Liste alınamadı.' : 'Yükleniyor…'}</p> : (
-          <table className="w-full text-sm [&_td]:pr-4 [&_th]:pr-4" aria-label="Kullanıcı listesi">
+          <div className="tablo-kap"><table className="w-full text-sm [&_td]:pr-4 [&_th]:pr-4" aria-label="Kullanıcı listesi">
             <thead><tr className="text-left text-xs text-gri"><th className="py-1">Kullanıcı</th><th>Rol</th><th>Durum</th><th>Süre</th><th className="text-right">PDF rapor</th><th>Tanımlanma</th><th>Son giriş</th><th>Son PDF</th><th>Giriş / cihaz</th><th /></tr></thead>
             <tbody>
               {users.map((u) => (
@@ -114,7 +114,7 @@ export function KullanicilarPanel({ token }: { token: string }) {
                 </Fragment>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
         <p className="mt-2 text-[11px] text-gri">Giriş geçmişi: her başarılı girişte tarih, IP adresi, yaklaşık konum (Netlify), işletim sistemi / tarayıcı ve cihaz kimliği kaydedilir (kullanıcı başına son 100). MAC adresi web tarayıcılarından okunamaz; aynı cihaz, tarayıcıda saklanan cihaz kimliğiyle tanınır (tarayıcı verisi silinirse ya da başka tarayıcı kullanılırsa yeni cihaz görünür). IP ve konum kişisel veridir; kullanıcıları bilgilendirin (KVKK).</p>
         <p className="mt-1 text-[11px] text-gri">PDF rapor: Rapor Önizleme'de "PDF / Yazdır" ya da Ctrl+P ile açılan her yazdırma penceresi ve her DOCX çıktısı bir rapor sayılır; PDF sınırı bu toplama uygulanır. Sınır dolunca ya da rol "personel" ise düğmeler kapanır, sunucu da reddeder; Ctrl+P ile yazdırılırsa sayfa boş bir uyarı olarak basılır.</p>
@@ -181,21 +181,21 @@ function GirisGecmisi({ girisler }: { girisler: GirisKaydi[] }) {
     <div className="space-y-2 rounded-lg bg-krem/60 p-3">
       <div>
         <div className="etiket mb-1">Cihazlar ({cihazlar.size})</div>
-        <table className="w-full text-xs [&_td]:pr-3 [&_th]:pr-3" aria-label="Cihazlar">
+        <div className="tablo-kap"><table className="w-full text-xs [&_td]:pr-3 [&_th]:pr-3" aria-label="Cihazlar">
           <thead><tr className="text-left text-gri"><th>Cihaz kimliği</th><th>Sistem / tarayıcı</th><th>IP adresleri</th><th className="text-right">Giriş</th><th>Son giriş</th></tr></thead>
           <tbody>{[...cihazlar.values()].map(({ g, n, son, ipler }) => (
             <tr key={anahtar(g)} className="border-t border-krem-200">
               <td className="font-mono">{kisa(g.cihazId)}{g.cihazId && g.cihazId === buCihaz && <span className="ml-1 rounded bg-camgobegi-100 px-1 font-sans text-[10px] text-lacivert">bu tarayıcı</span>}</td>
               <td>{g.cihaz} · {g.tarayici}</td><td className="font-mono">{[...ipler].join(', ') || '—'}</td><td className="text-right">{n}</td><td>{tarih(son)}</td>
             </tr>))}</tbody>
-        </table>
+        </table></div>
       </div>
       <details>
         <summary className="cursor-pointer text-xs font-semibold text-lacivert">Tüm girişler ({girisler.length})</summary>
-        <table className="mt-1 w-full text-xs [&_td]:pr-3 [&_th]:pr-3" aria-label="Giriş geçmişi">
+        <div className="tablo-kap"><table className="mt-1 w-full text-xs [&_td]:pr-3 [&_th]:pr-3" aria-label="Giriş geçmişi">
           <thead><tr className="text-left text-gri"><th>Tarih</th><th>IP adresi</th><th>Konum</th><th>Sistem / tarayıcı</th><th>Cihaz kimliği</th></tr></thead>
           <tbody>{girisler.map((g, i) => <tr key={i} className="border-t border-krem-200"><td>{tarih(g.at)}</td><td className="font-mono">{g.ip ?? '—'}</td><td>{g.konum ?? '—'}</td><td>{g.cihaz} · {g.tarayici}</td><td className="font-mono">{kisa(g.cihazId)}</td></tr>)}</tbody>
-        </table>
+        </table></div>
       </details>
     </div>
   )

@@ -37,10 +37,10 @@ export function KavsakAyarEditor({ settings, update }: { settings: Settings; upd
       </div>
 
       <h4 className="etiket mt-4 mb-1">Görüş üçgeni zaman aralıkları t_g (s) — AASHTO 2018 §9.5</h4>
-      <table className="w-full text-xs" aria-label="t_g tablosu"><thead><tr className="text-left text-gri"><th>Durum</th>{(['binek', 'tek', 'kombine'] as TasarimTasiti[]).map((t) => <th key={t}>{t === 'binek' ? 'Binek' : t === 'tek' ? 'Tek gövdeli' : 'Kombine'}</th>)}</tr></thead>
+      <div className="tablo-kap"><table className="w-full text-xs" aria-label="t_g tablosu"><thead><tr className="text-left text-gri"><th>Durum</th>{(['binek', 'tek', 'kombine'] as TasarimTasiti[]).map((t) => <th key={t}>{t === 'binek' ? 'Binek' : t === 'tek' ? 'Tek gövdeli' : 'Kombine'}</th>)}</tr></thead>
         <tbody>{(Object.keys(DURUM_AD) as ManevraDurumu[]).map((dm) => (
           <tr key={dm} className="border-t border-krem-200"><td className="py-1 pr-2">{DURUM_AD[dm]}</td>{(['binek', 'tek', 'kombine'] as TasarimTasiti[]).map((t) => (
-            <td key={t} className="py-1 pr-2"><TextInput type="number" step="0.1" value={k.tg[dm][t]} className={`!w-20 !py-0.5 !text-xs ${farkli(k.tg[dm][t], d.tg[dm][t])}`} onChange={(v) => kaydet({ tg: { ...k.tg, [dm]: { ...k.tg[dm], [t]: num(v) } } })} aria-label={`${dm} ${t}`} /></td>))}</tr>))}</tbody></table>
+            <td key={t} className="py-1 pr-2"><TextInput type="number" step="0.1" value={k.tg[dm][t]} className={`!w-20 !py-0.5 !text-xs ${farkli(k.tg[dm][t], d.tg[dm][t])}`} onChange={(v) => kaydet({ tg: { ...k.tg, [dm]: { ...k.tg[dm], [t]: num(v) } } })} aria-label={`${dm} ${t}`} /></td>))}</tr>))}</tbody></table></div>
       <div className="mt-2 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <Field label="Ek şerit — binek (s)"><TextInput type="number" step="0.1" value={k.tgSeritEk.binek} onChange={(v) => kaydet({ tgSeritEk: { ...k.tgSeritEk, binek: num(v) } })} /></Field>
         <Field label="Ek şerit — kamyon (s)"><TextInput type="number" step="0.1" value={k.tgSeritEk.kamyon} onChange={(v) => kaydet({ tgSeritEk: { ...k.tgSeritEk, kamyon: num(v) } })} /></Field>
@@ -56,11 +56,11 @@ export function KavsakAyarEditor({ settings, update }: { settings: Settings; upd
 
       <details className="mt-4 rounded-lg border border-krem-200 p-2">
         <summary className="cursor-pointer text-xs font-semibold text-lacivert">Kural sırası: etiketler ve dayanak metinleri (sıra KTK md. 47 → 57 → Yön. 109)</summary>
-        <table className="mt-2 w-full text-xs"><thead><tr className="text-left text-gri"><th>#</th><th>Etiket</th><th>Dayanak</th></tr></thead>
+        <div className="tablo-kap"><table className="mt-2 w-full text-xs"><thead><tr className="text-left text-gri"><th>#</th><th>Etiket</th><th>Dayanak</th></tr></thead>
           <tbody>{KURAL_IDLERI.map((id, i) => (
             <tr key={id} className="border-t border-krem-200"><td className="py-1 pr-2 text-gri">{i + 1}</td>
               <td className="py-1 pr-2"><TextInput value={k.kurallar[id].etiket} className={`!py-0.5 !text-xs ${farkli(k.kurallar[id].etiket, d.kurallar[id].etiket)}`} onChange={(v) => kaydet({ kurallar: { ...k.kurallar, [id]: { ...k.kurallar[id], etiket: v } } })} /></td>
-              <td className="py-1"><TextInput value={k.kurallar[id].dayanak} className={`!py-0.5 !text-xs ${farkli(k.kurallar[id].dayanak, d.kurallar[id].dayanak)}`} onChange={(v) => kaydet({ kurallar: { ...k.kurallar, [id]: { ...k.kurallar[id], dayanak: v } } })} /></td></tr>))}</tbody></table>
+              <td className="py-1"><TextInput value={k.kurallar[id].dayanak} className={`!py-0.5 !text-xs ${farkli(k.kurallar[id].dayanak, d.kurallar[id].dayanak)}`} onChange={(v) => kaydet({ kurallar: { ...k.kurallar, [id]: { ...k.kurallar[id], dayanak: v } } })} /></td></tr>))}</tbody></table></div>
       </details>
       <details className="mt-2 rounded-lg border border-krem-200 p-2">
         <summary className="cursor-pointer text-xs font-semibold text-lacivert">Sonuç etiketleri</summary>

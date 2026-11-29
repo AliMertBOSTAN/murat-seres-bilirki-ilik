@@ -61,17 +61,25 @@ h1, h2, h3 { @apply font-display; }
   body.yazdirma-engelli::before { content: "Rapor yazdırma engellendi: bu hesabın rapor çıktısı alma yetkisi yok ya da PDF sınırı doldu. Yöneticiyle görüşün."; display: block; padding: 40mm 20mm; font: 14pt/1.5 sans-serif; text-align: center; color: #000; }
 }
 
-/* Form kontrolleri */
-.input { @apply w-full rounded-md border border-krem-200 bg-white px-3 py-2 text-sm text-murekkep shadow-sm focus:border-camgobegi focus:outline-none focus:ring-2 focus:ring-camgobegi/30 disabled:bg-krem disabled:text-gri; }
-select.input { @apply pr-8; }
-.btn, .btn-primary, .btn-ghost, .btn-outline { @apply inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-camgobegi/40 disabled:opacity-50; }
-.btn-primary { @apply bg-lacivert text-white hover:bg-lacivert-700; }
-.btn-ghost { @apply bg-transparent text-lacivert hover:bg-krem-200; }
-.btn-outline { @apply border border-lacivert/30 bg-white text-lacivert hover:bg-krem; }
-.seg { @apply inline-flex flex-wrap gap-1 rounded-lg bg-krem p-1; }
-.seg > button { @apply rounded-md px-2.5 py-1 text-xs font-medium text-gri transition-colors hover:text-lacivert; }
-.seg > button[aria-pressed="true"] { @apply bg-white text-lacivert shadow-sm; }
-.kart { @apply rounded-xl border border-krem-200 bg-kagit shadow-kart; }
-.etiket { @apply text-[11px] font-semibold uppercase tracking-wider text-gri; }
+/* Bileşen sınıfları "components" katmanında: Tailwind yardımcıları (hidden, lg:hidden, w-24 …) bunları ezebilsin */
+@layer components {
+  /* Form kontrolleri */
+  .input { @apply w-full rounded-md border border-krem-200 bg-white px-3 py-2 text-sm text-murekkep shadow-sm focus:border-camgobegi focus:outline-none focus:ring-2 focus:ring-camgobegi/30 disabled:bg-krem disabled:text-gri; }
+  select.input { @apply pr-8; }
+  .btn, .btn-primary, .btn-ghost, .btn-outline { @apply inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-camgobegi/40 disabled:opacity-50; }
+  .btn-primary { @apply bg-lacivert text-white hover:bg-lacivert-700; }
+  .btn-ghost { @apply bg-transparent text-lacivert hover:bg-krem-200; }
+  .btn-outline { @apply border border-lacivert/30 bg-white text-lacivert hover:bg-krem; }
+  .seg { @apply inline-flex flex-wrap gap-1 rounded-lg bg-krem p-1; }
+  /* Duyarlı düzen: ızgara öğeleri içerikleri yüzünden sütunu taşırmasın; geniş tablolar kendi kutusunda yatay kaysın */
+  .grid > * { min-width: 0; }
+  @media screen { .tablo-kap, .belge-kaydir { max-width: 100%; overflow-x: auto; } }
+  /* Dar ekranda uzun etiketi kısalt (metin içeriği değişmez; ekran okuyucu ve aramada tam ad kalır) */
+  @media (max-width: 639px) { .kisalt { font-size: 0; } .kisalt::after { content: attr(data-kisa); font-size: 0.75rem; } }
+  .seg > button { @apply rounded-md px-2.5 py-1 text-xs font-medium text-gri transition-colors hover:text-lacivert; }
+  .seg > button[aria-pressed="true"] { @apply bg-white text-lacivert shadow-sm; }
+  .kart { @apply rounded-xl border border-krem-200 bg-kagit shadow-kart; }
+  .etiket { @apply text-[11px] font-semibold uppercase tracking-wider text-gri; }
+}
 .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
 .scroll-thin::-webkit-scrollbar-thumb { background: rgba(14,42,71,.2); border-radius: 8px; }

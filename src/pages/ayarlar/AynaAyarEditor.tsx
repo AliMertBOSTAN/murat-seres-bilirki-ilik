@@ -45,7 +45,7 @@ export function AynaAyarEditor({ settings, update }: { settings: Settings; updat
           <Field label="Sürüm etiketi"><TextInput value={a.alanlar.surum} onChange={(v) => kaydet({ alanlar: { ...a.alanlar, surum: v } })} /></Field>
           <Field label="Kaynak"><TextInput value={a.alanlar.kaynak} onChange={(v) => kaydet({ alanlar: { ...a.alanlar, kaynak: v } })} /></Field>
         </div>
-        <table className="mt-2 w-full text-xs" aria-label="R46 alan tablosu"><thead><tr className="text-left text-gri"><th>Sınıf</th><th>Genişlik</th><th>Başlangıç (göz gerisi)</th><th>Bitiş (boş = ufka)</th></tr></thead><tbody>
+        <div className="tablo-kap"><table className="mt-2 w-full text-xs" aria-label="R46 alan tablosu"><thead><tr className="text-left text-gri"><th>Sınıf</th><th>Genişlik</th><th>Başlangıç (göz gerisi)</th><th>Bitiş (boş = ufka)</th></tr></thead><tbody>
           {a.alanlar.siniflar.flatMap((x, i) => x.dikdortgenler.map((r, j) => (
             <tr key={`${i}-${j}`} className="border-t border-krem-200">
               <td>{j === 0 ? `${x.sinif} — ${x.ad}` : ''}</td>
@@ -53,7 +53,7 @@ export function AynaAyarEditor({ settings, update }: { settings: Settings; updat
               <td><TextInput type="number" step="0.05" value={r.basla} onChange={(v) => alan(i, j, { basla: sayi(v) })} className="!w-20 !py-0.5 !text-xs" /></td>
               <td><TextInput type="number" step="0.05" value={r.bitis ?? ''} onChange={(v) => alan(i, j, { bitis: v === '' ? null : sayi(v) })} className="!w-20 !py-0.5 !text-xs" /></td>
             </tr>)))}
-        </tbody></table>
+        </tbody></table></div>
         <p className="mt-1 text-[11px] text-gri">Ön ayna (VI): başlangıç / bitiş aracın en ön noktasından ileri; genişlik yolcu tarafı ötesine taşma. İç ayna (I): genişlik orta düzleme simetrik.</p>
       </details>
 
@@ -74,20 +74,20 @@ export function AynaAyarEditor({ settings, update }: { settings: Settings; updat
         <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {ARAC_CINSLERI.map((c) => <Field key={c} label={c}><Select value={a.cinsKategori[c] ?? ''} onChange={(v) => kaydet({ cinsKategori: { ...a.cinsKategori, [c]: v } })} options={KATEGORILER.map((k) => ({ value: k.id, label: k.ad }))} placeholder="— elle seçim gerekli —" /></Field>)}
         </div>
-        <table className="mt-3 w-full text-xs" aria-label="Seri tablosu"><thead><tr className="text-left text-gri"><th>İlk tescil ≥ (YYYY-AA-GG; boş = en eski)</th><th>Seri</th><th>Rapordaki atıf</th><th /></tr></thead><tbody>
+        <div className="tablo-kap"><table className="mt-3 w-full text-xs" aria-label="Seri tablosu"><thead><tr className="text-left text-gri"><th>İlk tescil ≥ (YYYY-AA-GG; boş = en eski)</th><th>Seri</th><th>Rapordaki atıf</th><th /></tr></thead><tbody>
           {a.seriTablosu.map((r, i) => <tr key={i} className="border-t border-krem-200">
             <td><TextInput value={r.tescilBaslangic} onChange={(v) => kaydet({ seriTablosu: a.seriTablosu.map((x, j) => (j === i ? { ...x, tescilBaslangic: v } : x)) })} className="!py-0.5 !text-xs" /></td>
             <td><TextInput value={r.seri} onChange={(v) => kaydet({ seriTablosu: a.seriTablosu.map((x, j) => (j === i ? { ...x, seri: v } : x)) })} className="!w-16 !py-0.5 !text-xs" /></td>
             <td><TextInput value={r.atif} onChange={(v) => kaydet({ seriTablosu: a.seriTablosu.map((x, j) => (j === i ? { ...x, atif: v } : x)) })} className="!py-0.5 !text-xs" /></td>
             <td>{a.seriTablosu.length > 1 && <button className="btn-ghost !px-1 !py-0 text-xs text-red-700" onClick={() => kaydet({ seriTablosu: a.seriTablosu.filter((_, j) => j !== i) })}>×</button>}</td>
           </tr>)}
-        </tbody></table>
+        </tbody></table></div>
         <button className="btn-outline mt-1 !py-0.5 text-xs" onClick={() => kaydet({ seriTablosu: [...a.seriTablosu, { tescilBaslangic: '', seri: '', atif: '' }] })}>+ Seri satırı</button>
       </details>
 
       <details className="mt-3 rounded-lg border border-krem-200 p-2">
         <summary className="cursor-pointer text-xs font-semibold text-lacivert">Etiketler ve 4.29 kartı öneri eşlemesi (bilirkişi "Uygula" demeden karta yazılmaz)</summary>
-        <table className="mt-2 w-full text-xs"><thead><tr className="text-left text-gri"><th>Kod</th><th>Etiket</th><th>Nedensellik derecesi</th><th>Durum sınıfı</th><th>İnceleme durumu</th><th>Somut tespit kodları</th></tr></thead><tbody>
+        <div className="tablo-kap"><table className="mt-2 w-full text-xs"><thead><tr className="text-left text-gri"><th>Kod</th><th>Etiket</th><th>Nedensellik derecesi</th><th>Durum sınıfı</th><th>İnceleme durumu</th><th>Somut tespit kodları</th></tr></thead><tbody>
           {ETIKETLER.map((e: Etiket) => { const m = a.oneriEslemesi[e]; const set = (p: Partial<typeof m>) => kaydet({ oneriEslemesi: { ...a.oneriEslemesi, [e]: { ...m, ...p } } }); return (
             <tr key={e} className="border-t border-krem-200 align-top">
               <td className="font-mono">{e}</td>
@@ -97,7 +97,7 @@ export function AynaAyarEditor({ settings, update }: { settings: Settings; updat
               <td><Select className="!py-0 !text-[11px]" value={m.incelemeKod} onChange={(v) => set({ incelemeKod: v })} options={(KART?.incelemeDurumlari ?? []).map((s) => ({ value: s.kod, label: `${s.kod} ${s.metin}` }))} placeholder="—" /></td>
               <td><TextInput value={m.somutKodlar.join(', ')} onChange={(v) => set({ somutKodlar: v.split(/[;,]\s*/).map((x) => x.trim()).filter(Boolean) })} className="!py-0.5 !text-xs" /></td>
             </tr>) })}
-        </tbody></table>
+        </tbody></table></div>
       </details>
 
       <details className="mt-3 rounded-lg border border-krem-200 p-2">
@@ -111,13 +111,13 @@ export function AynaAyarEditor({ settings, update }: { settings: Settings; updat
           <Field label="Dipnot"><TextArea value={met.dipnot} onChange={(v) => kaydet({ metinler: { ...met, dipnot: v } })} rows={2} /></Field>
           <Field label="Doğrulanmamış tablo notu"><TextArea value={met.dogrulanmadiNotu} onChange={(v) => kaydet({ metinler: { ...met, dogrulanmadiNotu: v } })} rows={2} /></Field>
         </div>
-        <table className="mt-3 w-full text-xs" aria-label="Mevzuat atıfları"><thead><tr className="text-left text-gri"><th>Mevzuat</th><th>Hüküm (özet)</th><th /></tr></thead><tbody>
+        <div className="tablo-kap"><table className="mt-3 w-full text-xs" aria-label="Mevzuat atıfları"><thead><tr className="text-left text-gri"><th>Mevzuat</th><th>Hüküm (özet)</th><th /></tr></thead><tbody>
           {a.atiflar.map((x, i) => <tr key={i} className="border-t border-krem-200 align-top">
             <td><TextInput value={x.kod} onChange={(v) => kaydet({ atiflar: a.atiflar.map((y, j) => (j === i ? { ...y, kod: v } : y)) })} className="!w-32 !py-0.5 !text-xs" /></td>
             <td><TextArea value={x.metin} onChange={(v) => kaydet({ atiflar: a.atiflar.map((y, j) => (j === i ? { ...y, metin: v } : y)) })} rows={2} /></td>
             <td><button className="btn-ghost !px-1 !py-0 text-xs text-red-700" onClick={() => kaydet({ atiflar: a.atiflar.filter((_, j) => j !== i) })}>×</button></td>
           </tr>)}
-        </tbody></table>
+        </tbody></table></div>
         <button className="btn-outline mt-1 !py-0.5 text-xs" onClick={() => kaydet({ atiflar: [...a.atiflar, { kod: '', metin: '' }] })}>+ Atıf</button>
       </details>
 

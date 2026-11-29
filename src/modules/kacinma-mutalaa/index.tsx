@@ -69,7 +69,7 @@ function KacinmaPage() {
               <Field label="Fren izi" source="19!AN10"><TextInput value={s.frenIzi ?? ''} onChange={(v) => setS(i, { frenIzi: v })} placeholder="Fren izi yok" /></Field>
             </div>
             <Field label="Sürücü mütalaası" className="mt-3" source="19!G11"><TextArea value={s.muteala ?? ''} onChange={(v) => setS(i, { muteala: v })} /></Field>
-            <table className="mt-3 w-full text-sm">
+            <div className="tablo-kap"><table className="mt-3 w-full text-sm">
               <thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th className="py-1">SN</th><th>Kaçınma manevrası</th><th>Puan (0–5)</th><th>Durum</th><th className="text-right">Kusur</th><th>Mütalaa</th></tr></thead>
               <tbody>{SENARYOLAR.senaryolar.map((ad, k) => (
                 <tr key={k} className="border-t border-krem-200 align-top">
@@ -80,7 +80,7 @@ function KacinmaPage() {
                   <td><TextInput value={s.senaryoMutealalari?.[k] ?? ''} onChange={(v) => { const m = [...(s.senaryoMutealalari ?? ['', '', '', '', ''])]; m[k] = v; setS(i, { senaryoMutealalari: m }) }} className="!py-1 !text-xs" /></td>
                 </tr>
               ))}</tbody>
-            </table>
+            </table></div>
             <Field label="Sonuç mütalaası" className="mt-3" source="19!F18"><TextArea value={s.sonucMuteala ?? ''} onChange={(v) => setS(i, { sonucMuteala: v })} /></Field>
             <p className="mt-2 text-[11px] text-gri">{r.provenance.map((p) => `${p.step}: ${p.detail}`).join(' · ')}</p>
           </section>
