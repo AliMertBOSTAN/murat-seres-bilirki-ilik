@@ -44,7 +44,15 @@ export const SABIT_BOLUMLER: { id: string; label: string }[] = [
 ]
 export const modulBolumId = (m: ModuleDefinition) => `modul-${m.manifest.id}`
 /** Sorumluluk bölümü yalnız bilirkişi modülde "Rapora ekle" dediyse girer */
-export const modulRapordaMi = (c: CaseData, m: ModuleDefinition) => m.manifest.id !== 'sorumluluk' || !!(c.modules.sorumluluk as { raporaEkle?: boolean } | undefined)?.raporaEkle
+export const modulRapordaMi = (c: CaseData, m: ModuleDefinition) => (m.manifest.id !== 'sorumluluk' || !!(c.modules.sorumluluk as { raporaEkle?: boolean } | undefined)?.raporaEkle) && (m.raporaGirer?.(c) ?? true)
+/**
+ * Modül bölümünün yerleştiği yer: 'yer-zaman', bir grup kimliği ya da 'sonuc-oncesi'. Bildirilen grup rapor sırasında
+ * yoksa (ör. kaldırılmış bölüm) bölüm kaybolmasın diye 'sonuc-oncesi'ne düşer. Grup taslak / boş olsa da sırada olduğu için yeri korunur.
+ */
+export function modulYeri(m: ModuleDefinition, order: string[]): string {
+  const after = m.manifest.reportSections?.[0]?.after ?? 'sonuc-oncesi'
+  return after === 'yer-zaman' || after === 'sonuc-oncesi' || order.includes(after) ? after : 'sonuc-oncesi'
+}
 /** Ayarlarda açık ve rapor bölümü olan modüller (kayıt defteri sırası). */
 export const raporModulleri = (settings: Pick<Settings, 'enabledModules'>) => MODULE_DEFS.filter((m) => settings.enabledModules.includes(m.manifest.id) && m.ReportSection && m.manifest.reportSections?.length)
 
@@ -125,7 +133,7 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
   const kartDahil = (k: EvaluatedCard) => !secim.haricKartlar.has(keyOf(k.def.id, k.entityIndex)) && durumDahil(secim.haricDurumlar, k.result.durum, k.result.durumDefined)
   const moduller = raporModulleri(settings)
   const modul = (m: ModuleDefinition): RaporBolumu => ({ tur: 'modul', m, baslik: m.manifest.reportSections![0].title })
-  const modulSonra = (after: string) => moduller.filter((m) => m.manifest.reportSections?.some((s) => s.after === after) && dahil(modulBolumId(m)))
+  const modulSonra = (after: string) => moduller.filter((m) => modulYeri(m, order) === after && dahil(modulBolumId(m)) && (after === 'sonuc-oncesi' || modulRapordaMi(c, m)))
   const out: RaporBolumu[] = []
   if (dahil('kapak')) out.push({ tur: 'kapak' })
   if (dahil('taraflar')) out.push({ tur: 'taraflar' })

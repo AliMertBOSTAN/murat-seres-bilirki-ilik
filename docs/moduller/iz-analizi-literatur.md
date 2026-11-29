@@ -355,3 +355,24 @@ Arayüz: `MuTablosuEditor` yeniden kullanılır ve "İz Analizi" alt başlığı
 10. DOCX çıktısında şu anda modül bölümleri yok. Ortak bir `raporModeli` altyapısı bu modülle mi eklensin (bütün modüllere yararı olur), yoksa ayrı bir iş mi olsun?
 11. İz kayıtları Veri Girişi'nde ayrı bir "İzler" sekmesinde mi dursun, yoksa yalnızca modül sayfasında mı?
 12. Fotoğraftan ölçekleyerek ölçüm (fotogrametri) için ayrı bir araç isteniyor mu? Şimdilik yalnızca yöntem etiketi olarak kaydediliyor.
+
+---
+
+## 10. Geçici kararlar (2. aşama, koordinatör onayı) ve uygulama
+
+Aşağıdaki maddeler ürün sahibi kararına kadar **geçici karar**dır; ilgili değerler yönetici ayarıdır (`settings.iz`).
+
+| Açık soru | Geçici karar |
+|---|---|
+| 1–2 Kart taslak durumu ve `kisi` profili | **Değişmez** (Excel-sadık; `docs/acik-sorular.md` #30). Rapor bölümü kartlardan bağımsız basılır; taslak / gizli kartta öneri gösterilmez (öneri yalnız görünen kartlarda: `def.draft && !settings.showDrafts` → öneri yok). |
+| 3 GFH'ye μ bandı | **Eklenmez** (Excel paritesi). Bant yalnız İz Analizi'nde. |
+| 5, 12 Momentum, fotogrametri | **Kapsam dışı** — gelecek modül notu. Çarpma sonrası hız `v_son` olarak elle aktarılabilir. |
+| 6 Dever ve iz genişliği | İz kaydının alanı (`dever`, `izGenisligi`); boşsa ayardaki varsayılan (0 %, 1,5 m). Genel Veri Girişi alanı açılmadı. |
+| 7–9 Searle H, çocuk yaşı, Toor / Appleby | Searle yükseklik terimi ayar, **varsayılan kapalı**; çocuk yaşı 15 ayar; Toor / Appleby pasif satır, katsayı ve üs girilene kadar hesaba girmez (`docs/acik-sorular.md` #31). |
+| 10 DOCX | Mevcut `ModuleDefinition.raporModeli` altyapısı kullanıldı (yeniden kurulmadı). |
+| 11 Girdi yeri | İz kayıtları **Veri Girişi › İzler** sekmesinde; sonuçlar modül sayfasında (`/modul/iz-analizi`). Ekler kimlikle bağlanır (`src/model/ek.ts`: dosya ve kart ekleri). |
+| Taslak katsayı uyarısı | `settings.iz.taslak` açıkken modül sayfasında ve rapor dipnotunda "katsayılar doğrulanmamıştır" uyarısı. |
+| Rapor yeri | `after: 'iz'`; grup raporda yoksa / taslaksa da yeri korunur (rapor sırasında var). Bildirilen grup sırada hiç yoksa `sonuc-oncesi`ne düşer (`modulYeri`, `src/lib/rapor.ts`). Bölüm yalnız iz kaydı varsa girer (`raporaGirer`). |
+
+**Dosyalar:** `src/modules/iz-analizi/` (`ayar.ts` ayarlar ve varsayılanlar, `compute.ts` saf hesaplar, `alanlar.ts` alan listesi / Excel hücre dönüşümü, `rapor.ts` rapor modeli ve öneri metni, `ui.tsx`, `index.tsx`), `src/pages/ayarlar/IzAyarEditor.tsx`, Excel şablonunda "İzler" sayfası (`src/lib/veriSablonu.ts`, `scripts/sablon/`).
+**Testler:** `tests/golden/iz-analizi.test.ts` (S1–S6, GFH çapraz kontrol, ayar birleştirme), `tests/unit/iz-analizi.test.ts` (şablon gidiş-dönüş, rapor modeli ve yerleşim, öneri), `tests/e2e/smoke.spec.ts` › "İz Analizi".

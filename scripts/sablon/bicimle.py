@@ -109,6 +109,16 @@ def isle(path):
     A = wb["Normatif Ayar"]
     baslik(A)
     genislik(A, {"A": 12, "B": 9, "C": 18, "D": 40, "E": 13, "F": 8, "G": 26, "H": 70})
+    if "İzler" in wb.sheetnames:
+        Z = wb["İzler"]
+        baslik(Z, "D2")
+        genislik(Z, {"A": 18, "B": 9, "C": 32, **{get_column_letter(c): 24 for c in range(4, Z.max_column + 1)}})
+        for c in range(1, Z.max_column + 1):
+            h = Z.cell(row=1, column=c).value
+            key = f"iz:{h}"
+            if h and key in ref:
+                col = get_column_letter(c)
+                dv(Z, ref[key], f"{col}2:{col}{max(2, Z.max_row + 50)}")
     if "Etkili Maddeler" in wb.sheetnames:
         E = wb["Etkili Maddeler"]
         baslik(E)

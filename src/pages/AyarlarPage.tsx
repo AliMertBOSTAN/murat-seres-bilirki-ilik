@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { GFH, GFH_VARSAYILAN } from '@/modules/gorus-fren-hiz/compute'
 import { MuTablosuEditor } from './ayarlar/MuTablosuEditor'
+import { IzAyarEditor } from './ayarlar/IzAyarEditor'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useSettingsStore, DEFAULT_SETTINGS, type Settings, type EvidenceOverrides, type CustomGroup } from '@/store/settingsStore'
 import { ALL_FACTORS, FACTOR_BY_ID, LISTS, STATUS_PROFILES, STATUS_PROFILE_BY_ID, STATUS_INPUTS, CONSTANTS, EVIDENCE_CODES, LEGAL_TEXTS, REPORT_META, CONTENT_VERSION, effectiveEvidenceCodes, packageEvidenceCodes, evidenceGroupOf, effectiveProfileList, type EvidenceCode } from '@/content'
@@ -646,6 +647,7 @@ function Katsayilar({ settings, update }: P) {
         <button className="btn-ghost mt-2 !py-0.5 text-xs" onClick={() => update({ gfh: { ...GFH_VARSAYILAN, muTablosu: settings.gfh.muTablosu } })}>Paket değerlerine dön</button>
       </div>
       <MuTablosuEditor settings={settings} update={update} />
+      <IzAyarEditor settings={settings} update={update} />
       <div className="kart p-4 lg:col-span-2" id="sorumluluk-ayar"><h3 className="mb-1 font-semibold text-lacivert">Sorumluluk Puanlaması — hesap anahtarları (KNAT)</h3>
         <p className="mb-2 text-xs text-gri">Excel KNAT sayfasındaki anahtarlar. Kanaat puanı = S·(1 + KD·Ç) − S·W/100; Ç = ORTALAMA(suçun nevi, kaza hareketleri) × katsayı. Son oranı her zaman bilirkişi verir.</p>
         <div className="grid gap-3 sm:grid-cols-4 sm:items-end">

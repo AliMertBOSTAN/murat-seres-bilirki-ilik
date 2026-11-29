@@ -11,6 +11,9 @@ import { kosulSecimEslesir } from '@/engine/selectors'
 import { isaretlenebilir } from '@/engine/etkili'
 import { EtkiliIsaret } from '@/components/EtkiliUyari'
 import { GfhVeriGirisi } from '@/modules/gorus-fren-hiz/ui'
+import { IzVeriGirisi } from '@/modules/iz-analizi/ui'
+import { IZ_MODUL_ID } from '@/modules/iz-analizi/ayar'
+import { izVerisi } from '@/modules/iz-analizi/compute'
 import { GunesAracGirisi, GunesKonumGirisi } from '@/modules/gunes-etkenligi/VeriGirisi'
 import { haritaBaglantisi, konumOku } from '@/engine/konum'
 import { parseNumberTR } from '@/engine/excel-compat'
@@ -75,6 +78,7 @@ export function VeriPage() {
   const [tab, setTab] = useState<string>('taraflar')
   const [entityIdx, setEntityIdx] = useState<Record<EntityKind, number>>({ araclar: 0, suruculer: 0, yayalar: 0, yolcular: 0 })
   const showLegacy = settings.showLegacy
+  const izAcik = settings.enabledModules.includes(IZ_MODUL_ID)
 
   useEffect(() => {
     const h = decodeURIComponent(loc.hash.replace('#', ''))
@@ -84,6 +88,12 @@ export function VeriPage() {
     if (base === 'kazaYeri.konum' || base.startsWith('kazaYeri.konum.')) {
       setTab('yer-zaman')
       setTimeout(() => document.getElementById('alan-kazaYeri.konum')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
+      return
+    }
+    // İz Analizi kayıtları ayrı "İzler" sekmesinde
+    if (h === 'iz-veri') {
+      setTab('izler')
+      setTimeout(() => document.getElementById('iz-veri')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
       return
     }
     if (h === 'gunes-konum' || h === 'gunes-arac') {
@@ -182,8 +192,8 @@ export function VeriPage() {
     <div className="mx-auto max-w-6xl">
       <PageHeader sheet="Grş 1" title="Ana Veri Girişi" subtitle="Etiketler Excel'in 'Bil List' sayfasındaki numaralı şablondan (1.x yer-zaman, 2–3.x gün/hava/yol, 4.x sürücü, 5.x araç, 6.x yaya, 7.x yolcu). Taraf etiketleri dosya türüne göre değişir; varlık sayısı dinamiktir." next={{ to: '/rapor/aciklamalar', label: '1. Açıklamalar' }}
         actions={<><Link to="/dosya/ekler" className="btn-outline !py-1 text-xs" title="Olay yeri fotoğrafları, kroki, tutanak">Fotoğraflar · Ekler{c.ekler?.length ? ` (${c.ekler.length})` : ''}</Link><Toggle checked={showLegacy} onChange={(v) => update({ showLegacy: v })} label={<span className="text-xs" title="Yeni Excel'de bulunmayan v1 alanları (plaka, model yılı, oluş şekli…) ve v1 kartları">v1 alanları</span>} /></>} />
-      <Tabs tabs={SECTIONS.map((s) => ({ id: s.id, label: s.title, count: SECTION_KIND[s.id] ? c[SECTION_KIND[s.id]!].length : undefined }))} value={tab} onChange={setTab} />
-      <div className="kart mt-4 p-5">
+      <Tabs tabs={[...SECTIONS.map((s) => ({ id: s.id, label: s.title, count: SECTION_KIND[s.id] ? c[SECTION_KIND[s.id]!].length : undefined })), ...(izAcik ? [{ id: 'izler', label: 'İzler', count: izVerisi(c).izler.length }] : [])]} value={tab} onChange={setTab} />
+      {tab === 'izler' ? <div className="kart mt-4 p-5"><IzVeriGirisi /></div> : <div className="kart mt-4 p-5">
         {tab === 'taraflar' && <div className="mb-4 flex items-center gap-2 text-xs text-gri">Etiket seti: <Badge tone="altin">{labelSet.title}</Badge> <span>(Giriş sayfasındaki dosya türü · Excel: Grş 1!B1)</span></div>}
         {section.excelHeader && tab !== 'taraflar' && <div className="mb-3 text-xs text-gri">Excel bölüm başlığı: <b>{section.excelHeader}</b></div>}
         {entityKind && (
@@ -226,7 +236,7 @@ export function VeriPage() {
             )}
           </>
         )}
-      </div>
+      </div>}
     </div>
   )
 }
