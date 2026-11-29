@@ -264,12 +264,12 @@ test.describe('Rapor durum filtresi ve dosya kalıcılığı', () => {
     await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
     const f = page.getByRole('group', { name: 'Durum filtresi' })
     await f.locator('li').nth(0).getByRole('button', { name: 'yalnız' }).click()
-    await expect(page.getByText(/^9 sayfa\./)).toBeVisible() // kapak, taraflar, açıklamalar, yer-zaman, görüş–fren–hız modülü, 2.1 kartı, modüller, sonuç
+    await expect(page.getByText(/^10 sayfa\./)).toBeVisible() // kapak, taraflar, açıklamalar, yer-zaman, görüş–fren–hız, istatistik ve risk, 2.1 kartı, modüller, sonuç
     await expect(f.getByRole('checkbox').nth(2)).not.toBeChecked()
     await page.waitForTimeout(800) // dosya kaydı 400 ms gecikmeli
     await page.reload()
     await expect(page.getByRole('group', { name: 'Durum filtresi' }).getByRole('checkbox').nth(2)).not.toBeChecked()
-    await expect(page.getByText(/^9 sayfa\./)).toBeVisible() // 2.1 kartının ETKEN durumu da kalıcı
+    await expect(page.getByText(/^10 sayfa\./)).toBeVisible() // 2.1 kartının ETKEN durumu da kalıcı
   })
 })
 
