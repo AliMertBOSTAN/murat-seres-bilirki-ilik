@@ -7,7 +7,7 @@ import type { EkMeta } from '@/model/ek'
 import { useCaseStore } from '@/store/caseStore'
 import { cn } from '@/ui/cn'
 import { boyutMetni, ekHazirla, gorselMi, rapordaMi, yeniEkId } from '@/lib/ekler'
-import { ekBlobu, ekKaydet, ekSil, ekYedekDurumu } from '@/lib/ekDepo'
+import { EK_YEDEK_OLAYI, ekBlobu, ekKaydet, ekSil, ekYedekDurumu } from '@/lib/ekDepo'
 
 /** Ekin nesne URL'si (yerelde yoksa sunucudan indirilir); bileşen kalkınca URL bırakılır. */
 export function useEkUrl(caseId: string, meta: Pick<EkMeta, 'id' | 'name' | 'type'> | undefined): { url: string | null; durum: 'yukleniyor' | 'hazir' | 'yok' } {
@@ -34,7 +34,14 @@ const YEDEK_ROZET: Record<string, { t: string; title: string; cls: string }> = {
 }
 function YedekRozeti({ id }: { id: string }) {
   const [d, setD] = useState<string | null>(null)
-  useEffect(() => { let iptal = false; void ekYedekDurumu(id).then((x) => { if (!iptal) setD(x) }); return () => { iptal = true } }, [id])
+  useEffect(() => {
+    let iptal = false
+    const oku = () => void ekYedekDurumu(id).then((x) => { if (!iptal) setD(x) })
+    const dinle = (ev: Event) => { if ((ev as CustomEvent<string>).detail === id) oku() }
+    oku()
+    window.addEventListener(EK_YEDEK_OLAYI, dinle)
+    return () => { iptal = true; window.removeEventListener(EK_YEDEK_OLAYI, dinle) }
+  }, [id])
   const r = d ? YEDEK_ROZET[d] : undefined
   return r ? <span className={cn('text-[11px]', r.cls)} title={r.title}>{r.t}</span> : null
 }

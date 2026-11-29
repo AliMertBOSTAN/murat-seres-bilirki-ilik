@@ -117,6 +117,10 @@ export async function raporGorselleri(caseId: string, ogeler: Pick<EkMeta, 'id' 
   return out
 }
 
+/** Bir ekin yedek durumu değişince (yüklendi / büyük / geçersiz) rozetler yenilensin diye yayımlanan olay. */
+export const EK_YEDEK_OLAYI = 'seres-ek-yedek'
+function yedekDurumuDegisti(id: string) { try { window.dispatchEvent(new CustomEvent(EK_YEDEK_OLAYI, { detail: id })) } catch { /* tarayıcı dışı */ } }
+
 /* ---------------- sunucu kuyruğu ---------------- */
 let zamanlayici: ReturnType<typeof setTimeout> | undefined
 let deneme = 0
@@ -156,6 +160,7 @@ export async function ekKuyrugunuIsle(): Promise<void> {
         if (r.status === 200) await db.blobs.update(b.id, { yedek: o.username })
         else if (r.status === 413) await db.blobs.update(b.id, { yedekHata: 'buyuk' })
         else if (r.status === 400) await db.blobs.update(b.id, { yedekHata: 'gecersiz' })
+        yedekDurumuDegisti(b.id)
       }
     }
   } finally { calisiyor = false }
