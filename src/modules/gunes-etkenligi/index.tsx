@@ -103,7 +103,7 @@ function GunesPage() {
             </div>
             <div>
               <div className="etiket mb-1">Konum ve yön (harita)</div>
-              <KonumSecici konum={konum as { lat: number; lon: number } | undefined} headings={c.araclar.map((a) => parseNumberTR(a.seyirYonu))} sunAzimuth={res.sun?.azimuth} onKonum={(lat, lon) => setField('kazaYeri.konum', { lat, lon })} onHeading={(i, h) => setField(`araclar[${i}].seyirYonu`, h)} />
+              <KonumSecici konum={konum as { lat: number; lon: number } | undefined} headings={c.araclar.map((a) => parseNumberTR(a.seyirYonu))} sunAzimuth={res.sun?.azimuth} il={c.dosya.il ? String(c.dosya.il) : undefined} ilce={c.dosya.ilce ? String(c.dosya.ilce) : undefined} onKonum={(lat, lon) => setField('kazaYeri.konum', { lat, lon })} onHeading={(i, h) => setField(`araclar[${i}].seyirYonu`, h)} />
             </div>
           </div>
         )}
