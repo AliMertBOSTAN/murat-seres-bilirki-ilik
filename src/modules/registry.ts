@@ -3,6 +3,7 @@ import { gunesModule } from './gunes-etkenligi'
 import { kacinmaModule } from './kacinma-mutalaa'
 import { gorusFrenHizModule } from './gorus-fren-hiz'
 import { sorumlulukModule } from './sorumluluk'
+import { aynaModule } from './ayna'
 
 function skeleton(id: string, name: string, description: string, after = 'sonuc'): ModuleDefinition {
   const manifest: ModuleManifest = { id, name, version: '0.0.0', kind: 'compute', description, status: 'gelistiriliyor', inputs: [], outputs: [], pages: [{ route: `/modul/${id}`, title: name }], reportSections: [{ id, title: name, after }] }
@@ -15,7 +16,7 @@ export const MODULE_DEFS: ModuleDefinition[] = [
   gunesModule,
   gorusFrenHizModule,
   skeleton('istatistik-risk', 'İstatistik ve Risk Modülü', 'Yol kesimi, nüfus ve taşıt verilerinden risk ve olası sıklık değerlendirmesi (bağımsız eklenti olarak).'),
-  skeleton('ayna', 'Ayna Görüş Analizi', 'Araç aynalarının görüş alanı ve kör nokta değerlendirmesi.'),
+  aynaModule,
   // Zaman–Mesafe Analizi kaldırıldı: görüş mesafesi, tepki ve durma mesafesi hesapları Görüş – Fren İzi – Hız modülünde (1. Kazanın Yeri sayfası)
   sorumlulukModule,
   skeleton('kavsak', 'Kavşak Analizi', 'Kavşak geometrisi, geçiş önceliği ve sinyalizasyon değerlendirmesi.'),

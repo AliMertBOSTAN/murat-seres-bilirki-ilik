@@ -12,6 +12,7 @@ import { isaretlenebilir } from '@/engine/etkili'
 import { EtkiliIsaret } from '@/components/EtkiliUyari'
 import { GfhVeriGirisi } from '@/modules/gorus-fren-hiz/ui'
 import { GunesAracGirisi, GunesKonumGirisi } from '@/modules/gunes-etkenligi/VeriGirisi'
+import { AynaVeriGirisi } from '@/modules/ayna/ui'
 import { haritaBaglantisi, konumOku } from '@/engine/konum'
 import { parseNumberTR } from '@/engine/excel-compat'
 import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
@@ -89,6 +90,14 @@ export function VeriPage() {
     if (h === 'gunes-konum' || h === 'gunes-arac') {
       setTab(h === 'gunes-konum' ? 'yer-zaman' : 'araclar')
       setTimeout(() => document.getElementById(h)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
+      return
+    }
+    // Ayna Görüş Analizi alanları Araçlar sekmesindedir
+    if (h === 'ayna-veri' || base.startsWith('araclar[].ayna.')) {
+      setTab('araclar')
+      const mm = /\[(\d+)\]/.exec(h)
+      if (mm) setEntityIdx((p) => ({ ...p, araclar: +mm[1] }))
+      setTimeout(() => document.getElementById(h === 'ayna-veri' ? 'ayna-veri' : `alan-${base}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
       return
     }
     if (h === 'gfh-veri' || base.startsWith('suruculer[].gfh.')) {
@@ -206,6 +215,7 @@ export function VeriPage() {
             {tab === 'suruculer' && <GfhVeriGirisi idx={idx} />}
             {tab === 'yer-zaman' && <GunesKonumGirisi />}
             {tab === 'araclar' && <GunesAracGirisi idx={idx} />}
+            {tab === 'araclar' && <AynaVeriGirisi idx={idx} />}
             {tab === 'yer-zaman' && (
               <div className="mt-5">
                 <div className="etiket mb-2">Yer bilgisi — Tanım!K52:K54 ek alanları</div>

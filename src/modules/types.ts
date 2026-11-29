@@ -32,10 +32,19 @@ export type RaporBlok =
   /** etiketSutunu: ilk sütun kalın (etiket–değer tablosu) */
   | { tur: 'tablo'; basliklar?: string[]; satirlar: string[][]; etiketSutunu?: boolean }
 
+/**
+ * ST-02 kartına öneri (isteğe bağlı; bilirkişi "Uygula" demeden karta yazılmaz). Kodlar kartın listelerinden
+ * metne çevrilir (kod bulunamazsa yazıldığı gibi): sinif → 5. Durum sınıflandırması, incelemeKod → 7. İnceleme durumu,
+ * somutKodlar / tedbirKodlar → 6. Somut tespitler / Tedbirler (mevcut seçimlere eklenir).
+ */
+export interface St02Oneri { derece?: string; sinif?: string; incelemeKod?: string; somutKodlar?: string[]; tedbirKodlar?: string[] }
+
 export interface ModuleSuggestion {
   moduleId: string; moduleVersion: string; title: string
+  /** v1 kartında İnceleme Durumu; ST-02 kartında (st02.incelemeKod yoksa) 7. İnceleme durumu */
   incelemeDurumu?: string; muteala?: string; summary: string
   details: { label: string; value: string }[]
+  st02?: St02Oneri
 }
 
 export interface ModuleDefinition {

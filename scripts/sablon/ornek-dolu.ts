@@ -15,6 +15,7 @@ import { INCELEME_DURUMLARI, type FactorEntry } from '@/engine/types'
 import { NORMATIF, type NormatifVeri, type NormatifKayit, type NormatifCevap } from '@/engine/normatif'
 import { caseToSheets, dosyaAlanlari, varlikAlanlari, VARLIK_SAYFALARI } from '@/lib/veriSablonu'
 import ankara from '@data/reference/mahalle/ankara.json'
+import { KATEGORI_AD } from '@/modules/ayna/ayar'
 
 const OUT = 'ornek-dosyalar'
 const ADET: Record<EntityKind, number> = { araclar: 3, suruculer: 3, yayalar: 3, yolcular: 3 }
@@ -147,6 +148,23 @@ function doldur(): CaseData {
   // μ tablosunun satır / sütununu belirleyen alanlar: araç cinsi (5.1) ve yol yüzeyi (3.5) / hava durumu (2.3)
   cd.araclar.forEach((a, i) => { Object.assign(a as Record<string, unknown>, { cinsi: ['Otomobil', 'Kamyon', 'Motosiklet'][i % 3], seyirYonu: [265, 85, 180][i % 3], hiz: [62, 48, 35][i % 3] }) }) // seyir yönü / hız: Güneş Etkenliği
   cd.yolCevre.yolYuzeyi = 'Islak'; cd.yolCevre.havaDurumu = 'Yağmur'
+  // Ayna Görüş Analizi (Veri Girişi › Araçlar): 1. otomobil sola şerit değiştirme (motosiklet), 2. çekici sağa dönüş (bisikletli), 3. motosiklet (R46 kapsamı dışı)
+  const I = 'Mevcut — işlevsel, uygun ayarlı', Y = 'Yok'
+  const aynaOrnek = [
+    { kategori: KATEGORI_AD('M1'), ilkTescil: '2019-05-14', direksiyon: 'Solda', genislik: 1.8, uzunluk: 4.5, gozYan: 0.4, gozOn: 2.1, gozYukseklik: 1.15, pencereAlt: 0.95, aSutunuYon: 30, aSutunuAci: 6,
+      s1: I, s2Sol: Y, s2Sag: Y, s3Sol: I, s3Sag: I, s4Sol: Y, s4Sag: Y, s5Sol: Y, s5Sag: Y, s6: Y, cms: 'Yok', bsis: 'Yok', mois: 'Yok',
+      hedef: '3. Araç (motosiklet)', hedefTur: 'Motosiklet', manevra: 'Sol şerit değişimi', x0: -8, y0: 3, vx: 20, vy: 0, hedefYukseklik: 1.5, pencere: 3,
+      x0Min: -10, x0Max: -6, y0Min: 2.5, y0Max: 3.5, vxMin: 15, vxMax: 25, veriKaynagi: 'Kamera / görüntü', not: 'Motosikletin konumu MOBESE görüntüsünden kare sayımıyla belirlendi.' },
+    { kategori: KATEGORI_AD('N3'), ilkTescil: '2016-09-01', direksiyon: 'Solda', genislik: 2.55, uzunluk: 16.5, gozYan: 0.6, gozOn: 1.2, gozYukseklik: 2.4, pencereAlt: 1.9, aSutunuYon: -35, aSutunuAci: 8,
+      s1: Y, s2Sol: I, s2Sag: I, s3Sol: Y, s3Sag: Y, s4Sol: I, s4Sag: 'Mevcut — ayarı yetersiz / görüş alanı dışına yönelmiş', s5Sol: Y, s5Sag: 'Kırık / çatlak / görüntü bozuk', s6: I, cms: 'Yok', bsis: 'Yok', mois: 'Belirlenemedi',
+      hedef: 'Bisikletli (1. Yaya kaydı)', hedefTur: 'Bisikletli', manevra: 'Sağa dönüş', x0: -1, y0: -2.85, vx: 5, vy: 0, hedefYukseklik: 1.7, pencere: 3,
+      x0Min: -1.5, x0Max: -0.5, y0Min: -3.2, y0Max: -2.5, vxMin: 3, vxMax: 8, veriKaynagi: 'Keşif / ölçüm', not: 'Sağ yakın alan aynası olay yerinde kırık bulundu; kaza öncesi durumu fotoğraflarla doğrulanmalı.' },
+    { kategori: KATEGORI_AD('L'), ilkTescil: '2021', direksiyon: 'Solda', genislik: 0.8, uzunluk: 2.1, gozYan: 0.4, gozOn: 0.9, gozYukseklik: 1.6, pencereAlt: 0, aSutunuYon: 0, aSutunuAci: 0,
+      s1: Y, s2Sol: Y, s2Sag: Y, s3Sol: Y, s3Sag: Y, s4Sol: Y, s4Sag: Y, s5Sol: Y, s5Sag: Y, s6: Y, cms: 'Yok', bsis: 'Yok', mois: 'Yok',
+      hedef: '1. Araç (otomobil)', hedefTur: 'Araç', manevra: 'Düz seyir', x0: 6, y0: -3, vx: -20, vy: 0, hedefYukseklik: 1.4, pencere: 3,
+      x0Min: 5, x0Max: 7, y0Min: -3.5, y0Max: -2.5, vxMin: -25, vxMax: -15, veriKaynagi: 'Tanık / beyan', not: 'Motosiklet R46 kapsamı dışında; değerlendirme bilgi amaçlıdır.' },
+  ]
+  cd.araclar.forEach((a, i) => { (a as Record<string, unknown>).ayna = aynaOrnek[i % 3] })
   // Veri girişinde "etkili olabilir" işaretleri (kartlarda / bölüm sayfalarında uyarı)
   cd.etkili = ['yolCevre.gunDurumu', 'yolCevre.havaDurumu', 'suruculer[0].alkol', 'suruculer[2].gfh.gorusMesafesi', 'suruculer[1].psikoFizikselSuphe', 'araclar[0].cinsi', 'yayalar[1].kazaSonucu']
   cd.normatif = veri(NORMATIF.listeler.filter((l) => l.kapsam === 'dosya').map((l) => l.id), 0, (id) => ({ sorumluKurum: 'Çankaya Belediyesi', ...(NORMATIF.listeler.find((l) => l.id === id)!.bant.tur === 'hiz' ? { hiz: 50 } : {}) }))

@@ -1,8 +1,37 @@
 # Ayna Görüş Analizi (`ayna`) — Literatür ve Tasarım
 
-> Durum: **1. aşama (literatür + tasarım)**. Kod yazılmadı. Ürün sahibinin onayından sonra uygulanacak.
-> Modül kimliği: `ayna` (registry'de şu an `skeleton('ayna', 'Ayna Görüş Analizi', …)`).
+> Durum: **2. aşama uygulandı (v1.0.0)**. Onaylı tasarım ve aşağıdaki geçici kararlarla `src/modules/ayna/` altında.
+> Modül kimliği: `ayna` (`src/modules/registry.ts` › `aynaModule`, durum: hazır).
 > Tarih: 29.11.2026.
+
+---
+
+## 0. Geçici kararlar (ürün sahibi onayı, 29.11.2026) ve uygulama notları
+
+**Zorunlu ifade düzeltmesi.** R46 alanları **asgari** alanlardır. Dikdörtgen birleşimi (ör. Sınıf III: 4 m'den itibaren 1 m şerit + 20 m'den itibaren 4 m genişlik) asgari şartın harfi harfine okunuşudur. Bu alanların dışında kalan süre hiçbir çıktıda "kör alan / görülemez" diye adlandırılmaz; adı **"R46 asgari görüş alanı dışında geçen süre"**dir. "Kör alan olasılığı" ifadesi yalnız G3 / G4 etiketinde ve "ölçüm/keşif gerekli" ibaresiyle birlikte geçer.
+
+| # | Karar | Uygulama |
+|---|---|---|
+| 1 | Atıf metni yönetici ayarından düzenlenir; varsayılan "UN R46 (02 serisi) — AİTM Yönetmeliği kapsamında". Seri, ilk tescil tarihine göre bir ayar tablosundan seçilir (varsayılan tek satır: 02). AİTM madde numarası doğrulanamadığı için yazılmaz. | `settings.ayna.seriTablosu`, `araclar[i].ayna.ilkTescil` |
+| 2 | Kategori × sınıf tablosu (T2) resmî UNECE metninden yeniden doğrulanmaya çalışıldı. unece.org PDF'lerine erişilemedi (HTTP 403). Tablo, EUR-Lex 42010X0710(06) yeniden yayımındaki §15.2.1.1.1 metniyle karşılaştırıldı ve paket değerleriyle uyumlu. Yine de `dogrulandi: false` ile gönderildi. Ayarlar'da "Resmî metinle doğrulandı" anahtarı vardır; anahtar kapalıyken modül sayfasında uyarı, raporda dipnot çıkar. | `settings.ayna.kategoriTablosu.dogrulandi` |
+| 3 | BSIS (R151) ve MOIS (R159): yalnız "var / çalışıyor" kaydı tutulur. | `bsis`, `mois` alanları; rapor notu |
+| 4 | Motosiklet (L) ve traktör (T) v1'de kapsam dışıdır. "R46 kapsamı dışında" açık etiketi (GX) verilir. | T3 eşlemesi; etiket GX |
+| 5 | Omuz kontrolü sınırı 135° varsayım olarak kalır; ayarlanabilir ve "varsayım" etiketiyle gösterilir. | `thetaOmuz` |
+| 6 | `ModuleSuggestion.st02?` alanı eklendi. İsteğe bağlı ve geriye uyumludur; yalnız öneridir, bilirkişi "Uygula" demeden karta yazılmaz. Alan geneldir: `derece`, `sinif`, `incelemeKod`, `somutKodlar`, `tedbirKodlar`; mütalaa üst düzeydedir. Kodlar kartın listelerinden metne çevrilir. Aynı değişiklikle mevcut bir hata da düzeltildi: "Uygula" ST-02 kartında üst düzey `incelemeDurumu`'na yazıyordu; artık `entry.st02.*` alanlarına yazar. v1 kartında davranış aynen korunur (Güneş önerisi için regresyon testi var). | `src/modules/types.ts`, `src/engine/oneri.ts`, `ModuleSuggestionStrip` |
+| 7 | Rapor yeri `after: 'arac-st02'`. Modülün bağlı olduğu grup rapor planında yoksa bölüm Sonuç öncesine düşer. | `modulYeri()` (`src/lib/rapor.ts`); önizleme paneli de aynı yardımcıyı kullanır |
+| 8 | Aynada güneş parlaması kapsam dışıdır; Güneş Etkenliği modülü kapsar. | — |
+| 9 | Doğrulanmamış Yargıtay kararına asla atıf yapılmaz. | Rapor metninde içtihat yok |
+| 10 | v1'de x0 / y0 elle girilir ve şematik SVG plan önizlemesi gösterilir; sürükle-bırak yok. | `AynaPlan` |
+| 11 | Konum verisi zayıfsa x0, y0 ve bağıl hız için isteğe bağlı en az / en çok değerler girilebilir. İki uç senaryo (alt uç = en az değerler, üst uç = en çok değerler) hesaplanır. Etiketler farklıysa sonuç "Senaryoya bağlı (G_a / G_b)" olarak gösterilir. Esas değer boşsa aralığın ortası kullanılır. | `x0Min … vxMax` |
+
+**Tasarımdan sapmalar (v1 sadeleştirmeleri):**
+- Veri şablonu (Excel) araç başına düz alan kullanır. Bu yüzden her araç (gözlemci) için **tek hedef analizi** yapılır. Alanlar `araclar[i].ayna.<anahtar>` altındadır; birden çok hedef bir sonraki sürüme bırakıldı.
+- Ayna envanteri sınıf × taraf başına tek bir seçim alanıdır (durum, ayar ve yüzey birleşik): Yok / işlevsel ve uygun ayarlı / kısmen işlevsel-kirli / ayarı yetersiz / kırık-görüntü bozuk / kaza kaynaklı hasar (olay öncesi işlevsel) / belirlenemedi. Ayrıntılı AYN kodları 4.29 kartında kalır.
+- Zorunlu bir aynanın durumu girilmemiş ya da "Belirlenemedi" ise ayna işlevsel kabul edilir ve uyarı verilir.
+- Ölçülmüş gerçek ayna alanı çokgeni v1'de yoktur.
+- A sütunu: tek bir engel (yön θ ve açı genişliği) girilir. Açısal sektörler 5 ms adımla örneklenir; R46 dikdörtgenleri kapalı biçimde (slab yöntemiyle) çözülür.
+- Öneri eşlemesinin varsayılanları: G1 → "Bağ yok" / AYN-38; G2 → "Ortam belirleyici" / AYN-39; G3 → "Belirlenemedi" / AYN-47; G4 → "Katkı sağlayıcı" / AYN-47 (tasarımdaki "Doğrudan etkili" yerine daha ihtiyatlı seçildi); G0 ve GX için öneri yoktur. 2.17 kartına G3 / G4 olduğunda GRŞ-14 önerilir. Hepsi Ayarlar'dan değiştirilebilir.
+- Gözcü notu (KTY m.137/B) şu durumda çıkar: manevra geri hareket, parktan çıkış veya yol kenarından hareket; kategori M2, M3, N2 veya N3; sonuç G1 değil.
 
 ---
 
@@ -21,7 +50,7 @@ Modül bu soruları sayısal ve tekrarlanabilir biçimde yanıtlar. Bilirkişi b
 
 1. **Zorunlu dolaylı görüş alanı (UN R46).** Araç kategorisi için zorunlu olan her ayna sınıfının asgari görüş alanına hedef giriyor muydu? Başka bir deyişle, mevzuata uygun ve doğru ayarlı bir ayna hedefi göstermek zorunda mıydı?
 2. **Doğrudan görüş.** Hedef sürücünün ön 180° doğrudan görüş sektöründe miydi? Sorulara şunlar da dahildir: A sütunu gölgesinde kalıyor muydu, ağır vasıtada pencere alt kenarı üzerinden görülebilir miydi, yoksa omuz kontrolü (baş çevirme) gerektiren bir bölgede miydi?
-3. **Zaman boyutu.** Manevradan önceki kontrol penceresinde (varsayılan 3 s) hedef bu alanlardan birinde ne kadar süre kaldı? Hedefin ayna alanına giriş ve çıkış anları ile kör alanda kaldığı süre de hesaplanır.
+3. **Zaman boyutu.** Manevradan önceki kontrol penceresinde (varsayılan 3 s) hedef bu alanlardan birinde ne kadar süre kaldı? Hedefin ayna alanına giriş ve çıkış anları ile **R46 asgari görüş alanı dışında geçen süre** de hesaplanır (bu süre "kör alan" diye adlandırılmaz).
 4. **Teknik durum.** Bilirkişinin girdiği ayna durumu (mevcut, kırık, eksik, ayar) ile zorunlu sınıf listesi karşılaştırılır.
 
 Bu sonuçlar 4.29 kartına ve **2.17 Kör Nokta ve Görüş Engelleri** kartına öneri olarak gider. Rapora da ayrı bir bölüm olarak eklenir.
@@ -284,7 +313,7 @@ aralık = x-aralığı ∩ y-aralığı ∩ [0, P]
 
 Her sınıf için aralıkların birleşimi alınır, sonra bütün fiilen sağlanan sınıflar birleştirilir. Çıktılar:
 - `T_zorunlu`: pencere içinde en az bir zorunlu ayna alanında geçen toplam süre (s)
-- `T_kör`: P − T_zorunlu − T_doğrudan (bkz. Adım 4), alt sınır 0
+- `T_dışında` (**R46 asgari görüş alanı dışında geçen süre**): P − (ayna alanları ∪ ön doğrudan görüş), alt sınır 0. Bu süre hiçbir yerde "kör alan / görülemez" diye adlandırılmaz.
 - `τ_giriş`, `τ_çıkış`: alanlara giriş ve çıkış anları (t0'a göre, s)
 - t0 anındaki durum: hedef hangi alanlarda?
 
@@ -306,7 +335,7 @@ Her sınıf için aralıkların birleşimi alınır, sonra bütün fiilen sağla
 |---|---|
 | **G1 — Zorunlu ayna alanında görülebilir** | Pencerenin tamamında `T_zorunlu + T_doğrudan ≥ P − ε` (ε = 0,05 s) |
 | **G2 — Kısmen görülebilir** | 0 < `T_zorunlu + T_doğrudan` < P. Alt etiket: süre ≥ `t_bakış_min` ise "bir ayna bakışı için yeterli süre", değilse "kısa süreli görünürlük" |
-| **G3 — Zorunlu alan dışında (kör alan olası)** | Pencere boyunca hiçbir zorunlu alanda değil ve ön doğrudan sektörde değil. Rapor metni "görülemezdi" **demez**: "R46 asgari alanı dışında; görülebilirlik ölçüm/keşif ile belirlenebilir" der |
+| **G3 — R46 asgari görüş alanı dışında — kör alan olasılığı (ölçüm/keşif gerekli)** | Pencere boyunca hiçbir zorunlu alanda değil ve ön doğrudan sektörde değil. Rapor metni "görülemezdi" **demez**: "R46 asgari alanı dışında; görülebilirlik ölçüm/keşif ile belirlenebilir" der |
 | **G4 — Teknik eksiklik nedeniyle görülemez** | Varsayımsal sonuç G1 veya G2, fiilî sonuç G3 (zorunlu ayna eksik, kırık veya yanlış ayarlı) |
 | **G0 — Belirlenemedi** | Konum, hız veya kategori eksik |
 
@@ -332,7 +361,7 @@ Hesap:
 - 1 m şerit: y ∈ [0,40; 1,40]. y = 3,0 bu şeritte değil.
 - Sınıf I: x ≤ −60. Pencerede bu koşul sağlanmıyor.
 - Doğrudan görüş: t0'da θ = atan2(3,0; −8,0) = **159,4°**. Bu θ_ön (90°) ve θ_omuz (135°) değerlerinin dışında, yani pencere boyunca hedef doğrudan sektörde değil.
-- Sonuç: T_zorunlu = 3,0 − 2,16 = **0,84 s** (τ ∈ [2,16; 3,0]). T_kör = **2,16 s** (son 2,16 s).
+- Sonuç: T_zorunlu = 3,0 − 2,16 = **0,84 s** (τ ∈ [2,16; 3,0]). R46 asgari görüş alanı dışında geçen süre = **2,16 s** (son 2,16 s).
 - Etiket: **G2 — Kısmen görülebilir**, alt etiket "bir ayna bakışı için yeterli süre" (0,84 ≥ 0,68).
 - Bayrak: son 2,16 s'de hedef R46 sınıf III asgari alanı dışında ve omuz kontrolü gerektiren bölgenin de arkasında (KTY m.137/A-3 notu).
 
@@ -412,11 +441,11 @@ Her analiz (araç i × hedef) için:
   1. Yöntem paragrafı (sabit metin, yönetici düzenler): KTY m.3/27 tanımı, R46 göz noktası tanımı, asgari alanların yer düzleminde olduğu ve gerçek alanın daha geniş olabileceği.
   2. Tablo: Araç i: kategori, zorunlu sınıflar ve teknik durum (A).
   3. Her analiz için:
-     - Etiket–değer tablosu: manevra, hedef, t0 konumu, bağıl hız, pencere, T_zorunlu, T_kör, giriş/çıkış, θ0 ve bölge.
+     - Etiket–değer tablosu: manevra, hedef, t0 konumu, bağıl hız, pencere, görülebilir süre, R46 asgari görüş alanı dışında geçen süre, giriş/çıkış, θ0 ve bölge.
      - Zaman çizelgesi tablosu: sınıf × [τa–τb].
   4. Değerlendirme paragrafı (şablon, yer tutucular `{…}`):
 
-> "{arac} ({kategori}) sürücüsünün {manevra} manevrasına başladığı anda {hedef}, sürücü göz noktasına göre {x0} m {önde/geride} ve {y0} m {solda/sağda} konumdadır. Manevradan önceki {P} s'lik kontrol aralığında hedef; {sınıf listesi} aynalarının UN R46'da tanımlı asgari görüş alanında toplam {T_zorunlu} s bulunmuş, {T_kör} s süreyle bu alanların ve sürücünün ön doğrudan görüş sektörünün dışında kalmıştır. {etiket cümlesi}. KTY m.137/A-3 uyarınca sürücünün işaret vermeden önce iç ve dış aynalardan ve gerekli hallerde başını çevirerek trafik durumunu kontrol etmesi gerekir. Hedefin aynada teorik olarak görülebilir olması sürücünün onu fiilen algıladığını göstermez; bu tespit kusur değerlendirmesi değildir."
+> "{arac} ({kategori}) sürücüsünün {manevra} manevrasına başladığı anda {hedef}, sürücü göz noktasına göre {x0} m {önde/geride} ve {y0} m {solda/sağda} konumdadır. Manevradan önceki {P} s'lik kontrol aralığında hedef; {sınıf listesi} aynalarının UN R46'da tanımlı asgari görüş alanında toplam {T_zorunlu} s bulunmuş, {T_dışında} s süreyle (R46 asgari görüş alanı dışında geçen süre) bu alanların ve sürücünün ön doğrudan görüş sektörünün dışında kalmıştır. {etiket cümlesi}. KTY m.137/A-3 uyarınca sürücünün işaret vermeden önce iç ve dış aynalardan ve gerekli hallerde başını çevirerek trafik durumunu kontrol etmesi gerekir. Hedefin aynada teorik olarak görülebilir olması sürücünün onu fiilen algıladığını göstermez; bu tespit kusur değerlendirmesi değildir."
 
 Her etiket için ayrı cümle şablonu tutulur (T6). G3 cümlesi: "Hedef bu aralıkta UN R46 asgari görüş alanlarının dışında kalmaktadır; aracın gerçek ayna görüş alanı ölçülmediğinden hedefin görülüp görülemeyeceği kesin olarak belirlenememiştir."
 
@@ -462,7 +491,7 @@ Her etiket için ayrı cümle şablonu tutulur (T6). G3 cümlesi: "Hedef bu aral
 ## 8. Doğrulama planı
 
 1. **Birim / altın testler** (`tests/golden/ayna.test.ts`):
-   - Örnek 1: T_zorunlu = 0,84 s, T_kör = 2,16 s, τ_giriş = 2,16 s, θ0 = 159,4°, etiket G2 ("yeterli").
+   - Örnek 1: görülebilir 0,84 s, R46 asgari görüş alanı dışında geçen süre 2,16 s, τ_giriş = 2,16 s, θ0 = 159,4°, etiket G2 ("yeterli").
    - Örnek 2: aralıklar V [0; 0,54], IV [0,36; 3,0], II [2,16; 3,0]; G1; d_g = 9,36 m; h_gerek = 1,669 m.
    - Örnek 3: varsayımsal G1, fiilî G2, T_fiili = 0,84 s.
    - Örnek 4: vx = 0, sınır noktası, direksiyon sağda (simetri), eksik kategori (G0).

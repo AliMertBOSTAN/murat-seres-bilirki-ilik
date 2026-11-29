@@ -10,6 +10,7 @@ import { INPUT_FIELDS } from '@/content'
 import type { CaseData, EntityKind } from '@/model/case'
 import type { FactorDef } from './types'
 import { GFH_SABLON_ALANLARI } from '@/modules/gorus-fren-hiz/alanlar'
+import { AYNA_SABLON_ALANLARI } from '@/modules/ayna/alanlar'
 
 export interface EtkiliAlan { path: string; section: string; label: string; st02FactorId?: string | null }
 
@@ -17,6 +18,7 @@ const ALANLAR: EtkiliAlan[] = [
   ...((INPUT_FIELDS as unknown as { grs1: EtkiliAlan[] }).grs1),
   ...((INPUT_FIELDS as unknown as { legacy: EtkiliAlan[] }).legacy),
   ...GFH_SABLON_ALANLARI.filter((f) => !f.path.includes('.inceleme.')),
+  ...AYNA_SABLON_ALANLARI.filter((f) => !f.path.endsWith('.not')),
 ].filter((f) => f.path && f.section !== 'taraflar' && (f as { kind?: string }).kind !== 'header')
 const ALAN_BY_PATH = new Map(ALANLAR.map((f) => [f.path, f]))
 
