@@ -23,6 +23,15 @@ export interface ModuleManifest {
   goldenTests?: string
 }
 
+/** Rapor bölümünün biçimden bağımsız içeriği (DOCX vb. dışa aktarımlar için; A4 önizleme ReportSection ile aynı veriyi kullanır). */
+export interface RaporMetin { metin: string; kalin?: boolean; italik?: boolean }
+export type RaporBlok =
+  | { tur: 'baslik'; metin: string }
+  | { tur: 'altbaslik'; metin: string }
+  | { tur: 'paragraf'; metin: string | RaporMetin[]; italik?: boolean; kucuk?: boolean }
+  /** etiketSutunu: ilk sütun kalın (etiket–değer tablosu) */
+  | { tur: 'tablo'; basliklar?: string[]; satirlar: string[][]; etiketSutunu?: boolean }
+
 export interface ModuleSuggestion {
   moduleId: string; moduleVersion: string; title: string
   incelemeDurumu?: string; muteala?: string; summary: string
@@ -36,4 +45,6 @@ export interface ModuleDefinition {
   suggest?: (ctx: { caseData: CaseData; settings: Settings; def: FactorDef; entityIndex: number | null; result: FactorResult }) => ModuleSuggestion | null
   /** Rapor bölümü (A4 belge modunda). */
   ReportSection?: ComponentType<{ caseData: CaseData; settings: Settings }>
+  /** Aynı rapor bölümünün biçimden bağımsız modeli (DOCX). */
+  raporModeli?: (caseData: CaseData, settings: Settings) => RaporBlok[]
 }

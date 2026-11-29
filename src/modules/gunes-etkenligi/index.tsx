@@ -9,7 +9,7 @@ import { StatusChip } from '@/ui/StatusChip'
 import { parseNumberTR, formatNumberTR } from '@/engine/excel-compat'
 import content from '@content/modules/gunes-etkenligi/content.json'
 import { KonumSecici } from './KonumSecici'
-import { GunesReportSection } from './ReportSection'
+import { GunesReportSection, gunesRaporModeli } from './ReportSection'
 
 export const manifest: ModuleManifest = {
   id: 'gunes-etkenligi', name: 'Güneş Etkenliği (Solar Glare)', version: '1.0.0', kind: 'compute',
@@ -156,6 +156,7 @@ export const gunesModule: ModuleDefinition = {
   manifest,
   Page: GunesPage,
   ReportSection: GunesReportSection,
+  raporModeli: gunesRaporModeli,
   suggest: ({ caseData, settings, entityIndex }) => {
     const r = computeGunes(caseData, settings)
     if (!r.ok || !r.sun) return null
