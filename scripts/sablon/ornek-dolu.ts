@@ -4,6 +4,7 @@
  * Çıktı: ornek-dosyalar/SERES_ornek_dolu.xlsx, ornek-dosyalar/SERES_veri_sablonu_bos.xlsx
  * Değerler içerikten (alan seçenekleri, listeler, kart sınıfları, normatif listeler) seçilir; serbest metinler kurgusaldır.
  */
+import { mrtOzetiniGuncelle } from '@/lib/markaRenkTip'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import * as XLSX from 'xlsx'
 import { listItems, effectiveProfiles } from '@/content'
@@ -55,6 +56,10 @@ function varlikMetni(path: string, label: string, i: number, kind: EntityKind): 
   const p = path.split('[].')[1]
   const k = ISIM[(i * 2 + VARLIK_SAYFALARI.findIndex((v) => v.kind === kind) * 3) % ISIM.length]
   const map: Record<string, unknown> = {
+    // 5.3 Marka – Renk – Tip kayıt alanları (seçimler listeden gelir)
+    'markaRenkTipAyrinti.marka': ['Renault', 'Ford', 'Honda'][i % 3], 'markaRenkTipAyrinti.model': ['Clio', 'Cargo 1846', 'PCX 125'][i % 3], 'markaRenkTipAyrinti.modelYili': [2018, 2015, 2021][i % 3],
+    'markaRenkTipAyrinti.versiyon': ['1.5 dCi Touch', '1846T', 'ABS'][i % 3], 'markaRenkTipAyrinti.uretici': ['Oyak Renault', 'Ford Otosan', 'Honda Motor'][i % 3], 'markaRenkTipAyrinti.ticariTanim': ['Clio Hatchback', 'Cargo Çekici', 'PCX'][i % 3],
+    'markaRenkTipAyrinti.ruhsatRengi': ['Beyaz', 'Kırmızı', 'Siyah'][i % 3], 'markaRenkTipAyrinti.fiiliRenk': ['Beyaz', 'Kırmızı', 'Siyah'][i % 3], 'markaRenkTipAyrinti.goruntudeAlgilananRenk': ['Açık gri', 'Kırmızı', 'Siyah'][i % 3],
     adi: k, adSoyad: k, tckn: String(10000000146 + i * 1111 + h(kind) % 1000), dogumTarihi: ['1984-03-12', '1991-11-05', '1976-07-21'][i % 3], cinsiyet: i % 2 ? 'Kadın' : 'Erkek',
     boy: [178, 165, 182][i % 3], kilo: [82, 61, 90][i % 3], tenGozRengi: ['Buğday / Kahverengi', 'Beyaz / Yeşil', 'Esmer / Siyah'][i % 3], belgeDurumu: ['Var — B sınıfı', 'Var — B, C sınıfı', 'Var — A2, B sınıfı'][i % 3],
     belgeIlcesi: ['Çankaya', 'Keçiören', 'Yenimahalle'][i % 3], belgeNo: `06-${384920 + i * 77}`, frenSistemleri: 'Hidrolik çift devreli, ABS',
@@ -154,6 +159,8 @@ function doldur(): CaseData {
   cd.suruculer.forEach((s, i) => { (s as Record<string, unknown>).gfh = { ...gfhGirdi[i % 3], inceleme: gfhInceleme(i % 3) } })
   // μ tablosunun satır / sütununu belirleyen alanlar: araç cinsi (5.1) ve yol yüzeyi (3.5) / hava durumu (2.3)
   cd.araclar.forEach((a, i) => { Object.assign(a as Record<string, unknown>, { cinsi: ['Otomobil', 'Kamyon', 'Motosiklet'][i % 3], seyirYonu: [265, 85, 180][i % 3], hiz: [62, 48, 35][i % 3] }) }) // seyir yönü / hız: Güneş Etkenliği
+  // 5.3 Marka – Renk – Tip: renk / tip araç cinsiyle uyumlu; özet (Grş 1!D118) ayrıntıdan
+  cd.araclar.forEach((a, i) => { const r = a as Record<string, unknown>; Object.assign(r.markaRenkTipAyrinti as object, { renk: ['Beyaz', 'Kırmızı', 'Siyah'][i % 3], aracTipiGovdeTipi: ['Hatchback', 'Çekici', 'Motosiklet'][i % 3] }); mrtOzetiniGuncelle(r) })
   cd.yolCevre.yolYuzeyi = 'Islak'; cd.yolCevre.havaDurumu = 'Yağmur'
   // Ayna Görüş Analizi (Veri Girişi › Araçlar): 1. otomobil sola şerit değiştirme (motosiklet), 2. çekici sağa dönüş (bisikletli), 3. motosiklet (R46 kapsamı dışı)
   const I = 'Mevcut — işlevsel, uygun ayarlı', Y = 'Yok'

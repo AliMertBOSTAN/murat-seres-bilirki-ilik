@@ -15,7 +15,7 @@ test.describe('Giriş kapısı ve roller', () => {
     await page.goto('/dosya/veri')
     await page.waitForURL(/\/giris$/)
     await expect(page.getByRole('button', { name: 'Giriş', exact: true })).toBeVisible()
-    await expect(page.getByText('Demo hesapları: admin / seres · bilirkisi / seres123')).toBeVisible()
+    await expect(page.getByText(/Demo hesapları/)).toHaveCount(0)
   })
   test('giriş ekranında "Hesabınız yok mu?" WhatsApp iletişimi var (yeni sekme, hazır mesaj)', async ({ page }) => {
     await page.goto('/giris')
@@ -26,7 +26,7 @@ test.describe('Giriş kapısı ve roller', () => {
     await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/905054896397\?text=Merhaba%2C%20SERESLER%20Bilirki%C5%9Fi/)
     await expect(wa).toHaveAttribute('target', '_blank')
     await expect(wa).toHaveAttribute('rel', 'noopener noreferrer')
-    await expect(page.getByText('Demo hesapları: admin / seres · bilirkisi / seres123')).toBeVisible()
+    await expect(page.getByText(/Demo hesapları/)).toHaveCount(0)
   })
   test('pasif hesap reddinde hatanın yanında "yeniden etkinleştir" WhatsApp iletişimi çıkar', async ({ page }) => {
     await page.route('**/api/auth-login', (r) => r.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ error: 'Hesap pasif. Yöneticiyle görüşün.' }) }))
@@ -558,5 +558,23 @@ test.describe('Kaza yeri adresi — yönetici ayarı', () => {
     await blok.getByLabel('Enlem').fill('39,92, 32,85')
     await expect(blok.getByRole('button', { name: 'Koordinattan adresi doldur' })).toBeEnabled()
     expect(istekler).toEqual([])
+  })
+})
+
+test.describe('5.3 Marka – Renk – Tip', () => {
+  test.beforeEach(async ({ page }) => { await login(page) })
+  test('iki form: kayıt alanları yazılır, renk ve araç tipi listeden seçilir; özet oluşur', async ({ page }) => {
+    await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
+    await page.getByRole('tab', { name: /5\. Araçlar/ }).click()
+    const g = page.getByTestId('marka-renk-tip')
+    await expect(g.getByText('A · Kayıt bilgileri (yazarak)')).toBeVisible()
+    await g.getByLabel('Marka', { exact: true }).fill('Renault')
+    await g.getByLabel('Model', { exact: true }).fill('Clio')
+    await g.getByLabel('Model yılı').fill('2018')
+    const renk = g.getByLabel('5.2 — Renk')
+    await expect(renk.locator('option')).toContainText(['RNK-01 — Beyaz'])
+    await renk.selectOption({ label: 'RNK-01 — Beyaz' })
+    await g.getByLabel(/5\.3 — Araç Tipi/).selectOption({ label: 'ATP-02 — Hatchback' })
+    await expect(g.getByText(/Renault Clio \(2018\) · Renk: Beyaz · Araç Tipi \/ Gövde Tipi: Hatchback/)).toBeVisible()
   })
 })

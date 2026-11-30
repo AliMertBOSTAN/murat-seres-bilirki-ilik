@@ -272,7 +272,7 @@ Toplam 84 blok, 82 tam. Durum kuralı (`'3.'!V10`): `{"": "", "Belirlenemedi": "
 | 109 | suruculer | 4.20-SÜRÜCÜNÜN MESLEĞİ | `suruculer[].meslek` | bil-list-aa14-aa33 | — |
 | 116 | araclar | 5.1-ARAÇ CİNSİ | `araclar[].cinsi` | 26 seçenek (blok) | arac-st02.arac-cinsi |
 | 117 | araclar | 5.2-MOTOR GÜCÜ | `araclar[].motorGucu` | 17 seçenek (blok) | arac-st02.motor-gucu |
-| 118 | araclar | 5.3-ARACIN MARKA – RENK – TİP BİLGİLERİ | `araclar[].markaRenkTip` | 19 seçenek (blok) | arac-st02.aracin-marka-renk-tip-bilgileri |
+| 118 | araclar | 5.3-ARACIN MARKA – RENK – TİP BİLGİLERİ | `araclar[].markaRenkTip` | 32 seçenek (blok) | arac-st02.aracin-marka-renk-tip-bilgileri |
 | 119 | araclar | 5.4-ARACIN KULLANIM AMACI | `araclar[].kullanimAmaci` | 25 seçenek (blok) | arac-st02.aracin-kullanim-amaci |
 | 120 | araclar | 5.5- ARACIN FENNİ MUAYENESİ | `araclar[].fenniMuayeneBitis` | 14 seçenek (blok) | arac-st02.aracin-fenni-muayenesi |
 | 121 | araclar | 5.6-TAŞIT SAHİBİ | `araclar[].sahibi` | 22 seçenek (blok) | arac-st02.tasit-sahibi |

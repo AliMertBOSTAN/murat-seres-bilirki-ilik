@@ -91,6 +91,48 @@ def _st02_from_block(blk):
     return st
 
 
+KOD_RE = re.compile(r"^[A-ZÇĞİÖŞÜ]{2,4}-\d+$")
+METIN_ALAN_RE = re.compile(r"^(.+?):\s*\.{3,}\s*$")
+
+
+def _yan_yana_siniflar(parser, base):
+    """4.4 Marka – Renk – Tip: '5. DURUM SINIFLANDIRMASI' üç yan yana tablodur (K/L 5.1 Marka/Model kayıt alanları,
+    M/N 5.2 Renk kodları + 'Ruhsat rengi: ....' metin alanları, O/P 5.3 Araç Tipi kodları). Genel çözümleyici bunları
+    tek sütun gibi okuyup kodları kaydırıyordu; burada hücreler doğrudan okunur. Dönüş: (siniflar, girdiAlanlari) ya da None."""
+    r0 = next((r for r in range(base, base + 8) if parser.cell("K", r).startswith("5. DURUM SINIFLANDIRMASI")), None)
+    if r0 is None:
+        return None
+    son = r0 + 40
+    for r in range(r0 + 1, r0 + 40):
+        if any(parser.cell(c, r).startswith("İnceleme açıklaması") for c in ("K", "M", "O")):
+            son = r
+            break
+    rows = range(r0 + 1, son)
+    grup_k = next((parser.cell("K", r) for r in rows if re.match(r"^5\.1\s*[—–-]", parser.cell("K", r))), "5.1 — Marka / Model")
+    grup_m = next((parser.cell("K", r) for r in rows if re.match(r"^5\.2\s*[—–-]", parser.cell("K", r))), "5.2 — Renk")
+    grup_o = next((parser.cell("O", r) for r in range(r0, son) if re.match(r"^5\.3\s*[—–-]", parser.cell("O", r))), "5.3 — Araç Tipi / Gövde Tipi")
+    siniflar, kayit, renk_metin = [], [], []
+    for r in rows:
+        k, l = parser.cell("K", r), parser.cell("L", r)
+        if k and l.startswith("..."):
+            kayit.append(k)
+        m, n = parser.cell("M", r), parser.cell("N", r)
+        if KOD_RE.match(m) and n:
+            siniflar.append(OrderedDict(kod=m, ad=n, aciklama="", grup=grup_m, row=r))
+        elif METIN_ALAN_RE.match(m):
+            renk_metin.append(METIN_ALAN_RE.match(m).group(1).strip())
+    for r in rows:
+        o, p = parser.cell("O", r), parser.cell("P", r)
+        if KOD_RE.match(o) and p:
+            siniflar.append(OrderedDict(kod=o, ad=p, aciklama="", grup=grup_o, row=r))
+    if len(siniflar) < 4 or not kayit:
+        return None
+    alanlar = [OrderedDict(grup=grup_k, alanlar=kayit)]
+    if renk_metin:
+        alanlar.append(OrderedDict(grup=grup_m, alanlar=renk_metin))
+    return siniflar, alanlar
+
+
 def _options(siniflar):
     return [{"label": s["ad"] or s["kod"], "kod": s["kod"], "nedensellik": s["aciklama"], "row": s["row"]} for s in siniflar if (s["ad"] or s["kod"])]
 
@@ -136,6 +178,14 @@ def apply(st02_groups, factors_by_group, book, note, inconsistency):
         cands = [f for f in by_name.get(tr_upper(name), []) if f["id"] not in matched]
         st = _st02_from_block(blk)
         sheet, cell = blk["_src"]
+        if blk.get("base") is not None and all(w in tr_upper(name) for w in ("MARKA", "RENK", "TİP")):
+            yy = _yan_yana_siniflar(parser, blk["base"])
+            if yy:
+                st["siniflar"], st["girdiAlanlari"] = yy
+                st["kademeli"] = "Sınıflandırma alanı"
+                inconsistency("ST02-YAN-YANA-SINIF", f"ST.02: {code} {name} durum sınıflandırması üç yan yana tablo",
+                              f"{sheet}!{cell} bloğunda 5.1 Marka/Model kayıt alanları, 5.2 Renk ve 5.3 Araç Tipi tabloları yan yana; "
+                              f"kodlar hücrelerden doğrudan okundu ({len(st['siniflar'])} sınıf), kayıt alanları Veri Girişi'nde ayrı form.", [f"{sheet}!{cell}"])
         if cands:
             f = cands[0]
             matched.add(f["id"])

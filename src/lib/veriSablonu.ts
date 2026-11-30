@@ -18,6 +18,7 @@
  */
 import { CONTENT_VERSION, INPUT_FIELDS, listItems } from '@/content'
 import { getPath, setPath } from '@/engine/path'
+import { mrtOzetiniGuncelle, mrtSablonAlanlari } from '@/lib/markaRenkTip'
 import { kosulSecimEslesir } from '@/engine/selectors'
 import { GFH_SABLON_ALANLARI } from '@/modules/gorus-fren-hiz/alanlar'
 import { AYNA_SABLON_ALANLARI } from '@/modules/ayna/alanlar'
@@ -76,9 +77,12 @@ export function dosyaAlanlari(kolSayisi = SABLON_KOL_SAYISI): { path: string; bo
 
 export function varlikAlanlari(kind: EntityKind): { path: string; label: string; listKey: string | null; options: string[] }[] {
   const fk = VARLIK_SAYFALARI.find((v) => v.kind === kind)!.factorKind
-  const temel = FIELDS.grs1.filter((f) => f.kind === fk).map((f) => {
+  const temel = FIELDS.grs1.filter((f) => f.kind === fk).flatMap((f) => {
+    // 5.3 Marka – Renk – Tip: özet satırı serbest metin; ayrıntı (kayıt alanları + renk / tip seçimi) hemen altında
+    if (f.path === 'araclar[].markaRenkTip') return [{ path: f.path, label: `${f.label} (ÖZET — aşağıdaki alanlardan oluşur)`, listKey: null, options: [] as string[] },
+      ...mrtSablonAlanlari().map((a) => ({ path: a.path, label: a.label, listKey: a.options.length ? `alan:${a.path}` : null, options: a.options }))]
     const opts = f.options?.length ? f.options : listItems(f.listId ?? undefined)
-    return { path: f.path, label: f.label, listKey: opts.length ? (f.listId ?? `alan:${f.path}`) : null, options: opts }
+    return [{ path: f.path, label: f.label, listKey: opts.length ? (f.listId ?? `alan:${f.path}`) : null, options: opts }]
   })
   // Görüş – Fren izi – Hız modülü (ölçüm girdileri + detay inceleme kayıtları)
   const modul = kind === 'suruculer' ? GFH_SABLON_ALANLARI.map((f) => ({ path: f.path, label: f.label, listKey: f.options ? `alan:${f.path}` : null, options: f.options ?? [] }))
@@ -255,6 +259,7 @@ export function sheetsToCase(XLSX: typeof import('xlsx'), wb: { Sheets: Record<s
     }
     // Boş sondaki varlıklar atılır; aradaki boşlar korunur (numara kaymasın)
     while (list.length && Object.keys(list[list.length - 1]).length === 0) list.pop()
+    if (vs.kind === 'araclar') for (const a of list) mrtOzetiniGuncelle(a)
     if (list.length) c[vs.kind] = list
   }
   // Kartlar

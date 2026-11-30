@@ -15808,64 +15808,50 @@
    "tur": "delil"
   },
   {
-   "kod": "RENK",
-   "ad": "5.1 — Marka / Model",
-   "kaynak": "vtbn1!satır 1782",
-   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
-   "tur": "sinif"
-  },
-  {
-   "kod": "Kod",
-   "ad": "Alan",
-   "kaynak": "vtbn1!satır 1783",
-   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
-   "tur": "sinif"
-  },
-  {
    "kod": "RNK-01",
-   "ad": "Marka",
+   "ad": "Beyaz",
    "kaynak": "vtbn1!satır 1784",
    "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
    "tur": "sinif"
   },
   {
    "kod": "RNK-02",
-   "ad": "Model",
+   "ad": "Siyah",
    "kaynak": "vtbn1!satır 1785",
    "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
    "tur": "sinif"
   },
   {
    "kod": "RNK-03",
-   "ad": "Model yılı",
+   "ad": "Gri",
    "kaynak": "vtbn1!satır 1786",
    "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
    "tur": "sinif"
   },
   {
    "kod": "RNK-04",
-   "ad": "Versiyon",
+   "ad": "Gümüş",
    "kaynak": "vtbn1!satır 1787",
    "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
    "tur": "sinif"
   },
   {
    "kod": "RNK-05",
-   "ad": "Üretici",
+   "ad": "Kırmızı",
    "kaynak": "vtbn1!satır 1788",
    "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
    "tur": "sinif"
   },
   {
    "kod": "RNK-06",
-   "ad": "Ticari tanım",
+   "ad": "Mavi",
    "kaynak": "vtbn1!satır 1789",
    "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
    "tur": "sinif"
   },
   {
    "kod": "RNK-07",
-   "ad": "5.2 — Renk",
+   "ad": "Yeşil",
    "kaynak": "vtbn1!satır 1790",
    "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
    "tur": "sinif"
@@ -15920,23 +15906,128 @@
    "tur": "sinif"
   },
   {
-   "kod": "Ruhsat rengi: ................",
-   "ad": "ATP-15",
+   "kod": "ATP-01",
+   "ad": "Sedan",
+   "kaynak": "vtbn1!satır 1784",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-02",
+   "ad": "Hatchback",
+   "kaynak": "vtbn1!satır 1785",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-03",
+   "ad": "Station wagon",
+   "kaynak": "vtbn1!satır 1786",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-04",
+   "ad": "SUV",
+   "kaynak": "vtbn1!satır 1787",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-05",
+   "ad": "Crossover",
+   "kaynak": "vtbn1!satır 1788",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-06",
+   "ad": "Coupe",
+   "kaynak": "vtbn1!satır 1789",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-07",
+   "ad": "Cabrio",
+   "kaynak": "vtbn1!satır 1790",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-08",
+   "ad": "Pick-up",
+   "kaynak": "vtbn1!satır 1791",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-09",
+   "ad": "Panelvan",
+   "kaynak": "vtbn1!satır 1792",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-10",
+   "ad": "Van",
+   "kaynak": "vtbn1!satır 1793",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-11",
+   "ad": "Minibüs gövdesi",
+   "kaynak": "vtbn1!satır 1794",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-12",
+   "ad": "Otobüs gövdesi",
+   "kaynak": "vtbn1!satır 1795",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-13",
+   "ad": "Kamyon/kasa tipi",
+   "kaynak": "vtbn1!satır 1796",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-14",
+   "ad": "Çekici",
+   "kaynak": "vtbn1!satır 1797",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-15",
+   "ad": "Motosiklet",
    "kaynak": "vtbn1!satır 1798",
    "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
    "tur": "sinif"
   },
   {
-   "kod": "Fiilî renk: ................",
-   "ad": "ATP-16",
+   "kod": "ATP-16",
+   "ad": "Özel amaçlı gövde",
    "kaynak": "vtbn1!satır 1799",
    "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
    "tur": "sinif"
   },
   {
-   "kod": "Görüntüde algılanan renk: ................",
-   "ad": "ATP-17",
+   "kod": "ATP-17",
+   "ad": "Diğer",
    "kaynak": "vtbn1!satır 1800",
+   "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
+   "tur": "sinif"
+  },
+  {
+   "kod": "ATP-18",
+   "ad": "Belirlenemedi",
+   "kaynak": "vtbn1!satır 1801",
    "etken": "arac-st02.aracin-marka-renk-tip-bilgileri",
    "tur": "sinif"
   },

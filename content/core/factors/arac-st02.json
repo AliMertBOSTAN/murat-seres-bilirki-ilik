@@ -1516,55 +1516,43 @@
    "fields": {},
    "options": [
     {
-     "label": "5.1 — Marka / Model",
-     "kod": "RENK",
-     "nedensellik": "",
-     "row": 1782
-    },
-    {
-     "label": "Alan",
-     "kod": "Kod",
-     "nedensellik": "",
-     "row": 1783
-    },
-    {
-     "label": "Marka",
+     "label": "Beyaz",
      "kod": "RNK-01",
      "nedensellik": "",
      "row": 1784
     },
     {
-     "label": "Model",
+     "label": "Siyah",
      "kod": "RNK-02",
      "nedensellik": "",
      "row": 1785
     },
     {
-     "label": "Model yılı",
+     "label": "Gri",
      "kod": "RNK-03",
      "nedensellik": "",
      "row": 1786
     },
     {
-     "label": "Versiyon",
+     "label": "Gümüş",
      "kod": "RNK-04",
      "nedensellik": "",
      "row": 1787
     },
     {
-     "label": "Üretici",
+     "label": "Kırmızı",
      "kod": "RNK-05",
      "nedensellik": "",
      "row": 1788
     },
     {
-     "label": "Ticari tanım",
+     "label": "Mavi",
      "kod": "RNK-06",
      "nedensellik": "",
      "row": 1789
     },
     {
-     "label": "5.2 — Renk",
+     "label": "Yeşil",
      "kod": "RNK-07",
      "nedensellik": "",
      "row": 1790
@@ -1612,22 +1600,112 @@
      "row": 1797
     },
     {
-     "label": "ATP-15",
-     "kod": "Ruhsat rengi: ................",
+     "label": "Sedan",
+     "kod": "ATP-01",
+     "nedensellik": "",
+     "row": 1784
+    },
+    {
+     "label": "Hatchback",
+     "kod": "ATP-02",
+     "nedensellik": "",
+     "row": 1785
+    },
+    {
+     "label": "Station wagon",
+     "kod": "ATP-03",
+     "nedensellik": "",
+     "row": 1786
+    },
+    {
+     "label": "SUV",
+     "kod": "ATP-04",
+     "nedensellik": "",
+     "row": 1787
+    },
+    {
+     "label": "Crossover",
+     "kod": "ATP-05",
+     "nedensellik": "",
+     "row": 1788
+    },
+    {
+     "label": "Coupe",
+     "kod": "ATP-06",
+     "nedensellik": "",
+     "row": 1789
+    },
+    {
+     "label": "Cabrio",
+     "kod": "ATP-07",
+     "nedensellik": "",
+     "row": 1790
+    },
+    {
+     "label": "Pick-up",
+     "kod": "ATP-08",
+     "nedensellik": "",
+     "row": 1791
+    },
+    {
+     "label": "Panelvan",
+     "kod": "ATP-09",
+     "nedensellik": "",
+     "row": 1792
+    },
+    {
+     "label": "Van",
+     "kod": "ATP-10",
+     "nedensellik": "",
+     "row": 1793
+    },
+    {
+     "label": "Minibüs gövdesi",
+     "kod": "ATP-11",
+     "nedensellik": "",
+     "row": 1794
+    },
+    {
+     "label": "Otobüs gövdesi",
+     "kod": "ATP-12",
+     "nedensellik": "",
+     "row": 1795
+    },
+    {
+     "label": "Kamyon/kasa tipi",
+     "kod": "ATP-13",
+     "nedensellik": "",
+     "row": 1796
+    },
+    {
+     "label": "Çekici",
+     "kod": "ATP-14",
+     "nedensellik": "",
+     "row": 1797
+    },
+    {
+     "label": "Motosiklet",
+     "kod": "ATP-15",
      "nedensellik": "",
      "row": 1798
     },
     {
-     "label": "ATP-16",
-     "kod": "Fiilî renk: ................",
+     "label": "Özel amaçlı gövde",
+     "kod": "ATP-16",
      "nedensellik": "",
      "row": 1799
     },
     {
-     "label": "ATP-17",
-     "kod": "Görüntüde algılanan renk: ................",
+     "label": "Diğer",
+     "kod": "ATP-17",
      "nedensellik": "",
      "row": 1800
+    },
+    {
+     "label": "Belirlenemedi",
+     "kod": "ATP-18",
+     "nedensellik": "",
+     "row": 1801
     }
    ],
    "extraBlocks": [],
@@ -1740,137 +1818,228 @@
     "uygulamaBasligi": "Marka – Renk – Tip Bakımından",
     "siniflar": [
      {
-      "kod": "RENK",
-      "ad": "5.1 — Marka / Model",
-      "aciklama": "",
-      "grup": "",
-      "row": 1782
-     },
-     {
-      "kod": "Kod",
-      "ad": "Alan",
-      "aciklama": "",
-      "grup": "",
-      "row": 1783
-     },
-     {
       "kod": "RNK-01",
-      "ad": "Marka",
+      "ad": "Beyaz",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1784
      },
      {
       "kod": "RNK-02",
-      "ad": "Model",
+      "ad": "Siyah",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1785
      },
      {
       "kod": "RNK-03",
-      "ad": "Model yılı",
+      "ad": "Gri",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1786
      },
      {
       "kod": "RNK-04",
-      "ad": "Versiyon",
+      "ad": "Gümüş",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1787
      },
      {
       "kod": "RNK-05",
-      "ad": "Üretici",
+      "ad": "Kırmızı",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1788
      },
      {
       "kod": "RNK-06",
-      "ad": "Ticari tanım",
+      "ad": "Mavi",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1789
      },
      {
       "kod": "RNK-07",
-      "ad": "5.2 — Renk",
+      "ad": "Yeşil",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1790
      },
      {
       "kod": "RNK-08",
       "ad": "Sarı",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1791
      },
      {
       "kod": "RNK-09",
       "ad": "Kahverengi",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1792
      },
      {
       "kod": "RNK-10",
       "ad": "Turuncu",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1793
      },
      {
       "kod": "RNK-11",
       "ad": "Çok renkli",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1794
      },
      {
       "kod": "RNK-12",
       "ad": "Özel/kaplama renk",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1795
      },
      {
       "kod": "RNK-13",
       "ad": "Diğer",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1796
      },
      {
       "kod": "RNK-14",
       "ad": "Belirlenemedi",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.2 — Renk",
       "row": 1797
      },
      {
-      "kod": "Ruhsat rengi: ................",
-      "ad": "ATP-15",
+      "kod": "ATP-01",
+      "ad": "Sedan",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1784
+     },
+     {
+      "kod": "ATP-02",
+      "ad": "Hatchback",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1785
+     },
+     {
+      "kod": "ATP-03",
+      "ad": "Station wagon",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1786
+     },
+     {
+      "kod": "ATP-04",
+      "ad": "SUV",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1787
+     },
+     {
+      "kod": "ATP-05",
+      "ad": "Crossover",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1788
+     },
+     {
+      "kod": "ATP-06",
+      "ad": "Coupe",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1789
+     },
+     {
+      "kod": "ATP-07",
+      "ad": "Cabrio",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1790
+     },
+     {
+      "kod": "ATP-08",
+      "ad": "Pick-up",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1791
+     },
+     {
+      "kod": "ATP-09",
+      "ad": "Panelvan",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1792
+     },
+     {
+      "kod": "ATP-10",
+      "ad": "Van",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1793
+     },
+     {
+      "kod": "ATP-11",
+      "ad": "Minibüs gövdesi",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1794
+     },
+     {
+      "kod": "ATP-12",
+      "ad": "Otobüs gövdesi",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1795
+     },
+     {
+      "kod": "ATP-13",
+      "ad": "Kamyon/kasa tipi",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1796
+     },
+     {
+      "kod": "ATP-14",
+      "ad": "Çekici",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1797
+     },
+     {
+      "kod": "ATP-15",
+      "ad": "Motosiklet",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
       "row": 1798
      },
      {
-      "kod": "Fiilî renk: ................",
-      "ad": "ATP-16",
+      "kod": "ATP-16",
+      "ad": "Özel amaçlı gövde",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
       "row": 1799
      },
      {
-      "kod": "Görüntüde algılanan renk: ................",
-      "ad": "ATP-17",
+      "kod": "ATP-17",
+      "ad": "Diğer",
       "aciklama": "",
-      "grup": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
       "row": 1800
+     },
+     {
+      "kod": "ATP-18",
+      "ad": "Belirlenemedi",
+      "aciklama": "",
+      "grup": "5.3 — Araç Tipi / Gövde Tipi",
+      "row": 1801
      }
     ],
     "somutTespitler": [
@@ -2187,7 +2356,29 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [],
+    "girdiAlanlari": [
+     {
+      "grup": "5.1 — Marka / Model",
+      "alanlar": [
+       "Marka",
+       "Model",
+       "Model yılı",
+       "Versiyon",
+       "Üretici",
+       "Ticari tanım"
+      ]
+     },
+     {
+      "grup": "5.2 — Renk",
+      "alanlar": [
+       "Ruhsat rengi",
+       "Fiilî renk",
+       "Görüntüde algılanan renk"
+      ]
+     }
+    ],
+    "kademeli": "Sınıflandırma alanı"
    },
    "libraryRowCount": 24
   },

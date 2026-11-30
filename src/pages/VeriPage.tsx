@@ -21,6 +21,7 @@ import { AynaVeriGirisi } from '@/modules/ayna/ui'
 import { KavsakAracGirisi, KavsakDosyaGirisi, KavsakYayaGirisi } from '@/modules/kavsak/ui'
 import { IrVeriGirisi } from '@/modules/istatistik-risk/ui'
 import { KazaYeriGirisi } from '@/components/adres/KazaYeriGirisi'
+import { MarkaRenkTipGirisi } from '@/components/MarkaRenkTipGirisi'
 import { tamAdresBirlestir } from '@/engine/adres'
 import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
 import { getPath } from '@/engine/path'
@@ -220,7 +221,9 @@ export function VeriPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {rows.filter((f) => f.kind !== 'header' && f.path && !ADRES_BLOGU.has(f.path)).map((f) => f.path === 'dosya.il'
                 ? <KazaYeriGirisi key="kaza-yeri-adres" kutu={(p, node) => <AlanKutusu f={{ path: p }} path={p}>{node}</AlanKutusu>} />
-                : <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
+                : f.path === 'araclar[].markaRenkTip'
+                  ? <div key={f.row} className="sm:col-span-2 lg:col-span-3"><AlanKutusu f={f} path={withIdx(f.path)}><MarkaRenkTipGirisi idx={idx} label={f.label} source={settings.showExcelRefs ? `Grş 1!${ENTITY_COL(f, idx)}${f.row} ← ST.02 vtbn1 (5.1 / 5.2 / 5.3)` : undefined} /></AlanKutusu></div>
+                  : <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
             </div>
             {tab === 'suruculer' && <GfhVeriGirisi idx={idx} />}
             {tab === 'yer-zaman' && <GunesKonumGirisi />}

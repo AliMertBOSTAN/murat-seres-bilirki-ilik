@@ -50,13 +50,12 @@ export function LoginPage() {
             <p className="text-xs text-gri">Devam etmek için kullanıcı adı ve parolanızla giriş yapın.</p>
           </div>
           <form className="space-y-4 px-8 py-6" onSubmit={(e) => void submit(e)} noValidate>
-            <Field label="Kullanıcı adı"><TextInput name="username" autoComplete="username" autoFocus value={username} onChange={setUsername} placeholder="admin · bilirkisi" /></Field>
+            <Field label="Kullanıcı adı"><TextInput name="username" autoComplete="username" autoFocus value={username} onChange={setUsername} /></Field>
             <Field label="Parola"><TextInput name="password" type="password" autoComplete="current-password" value={password} onChange={setPassword} /></Field>
             {!err && cikisNedeni && <p role="status" className="rounded-md bg-altin-100 px-3 py-2 text-sm text-bronz">Oturum kapatıldı: {cikisNedeni}</p>}
             {err && <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{err}</p>}
             {engelli && <WhatsappIletisim ayar={iletisim} tur="yeniden" className="rounded-md border border-altin/50 bg-altin-100/60 px-3 py-3" />}
             <button type="submit" className="btn-primary w-full justify-center" disabled={busy}>{busy ? 'Doğrulanıyor…' : 'Giriş'}</button>
-            <p className="text-center text-[11px] text-gri">Demo hesapları: admin / seres · bilirkisi / seres123</p>
           </form>
           {!engelli && <WhatsappIletisim ayar={iletisim} className="border-t border-krem-200 bg-kagit px-5 py-5 sm:px-8" />}
           <div className="flex items-center justify-center gap-2 border-t border-krem-200 bg-krem/60 px-8 py-3">

@@ -79,6 +79,8 @@ export interface St02Content {
   ekTablolar?: { bolum: string; baslik: string; sutunlar: string[]; satirlar: string[][] }[]
   /** Kademeli sınıf seçimi: önce grup (bu etiketle, ör. "Eğim yönü"), sonra o gruptaki sınıf. */
   kademeli?: string
+  /** Durum sınıflandırmasındaki kayıt (serbest metin) alanları; ör. 4.4'te 5.1 Marka / Model ve renk kayıtları. Veri Girişi'nde ayrı form. */
+  girdiAlanlari?: { grup: string; alanlar: string[] }[]
   /** Bölümlere ait açıklama paragrafları (ör. "Kritik soru", nedensellik zincirleri). */
   ekMetinler?: { bolum: string; metin: string }[]
 }
