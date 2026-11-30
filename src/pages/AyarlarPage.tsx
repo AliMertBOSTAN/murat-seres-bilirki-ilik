@@ -5,6 +5,7 @@ import { AynaAyarEditor } from './ayarlar/AynaAyarEditor'
 import { KavsakAyarEditor } from './ayarlar/KavsakAyarEditor'
 import { IzAyarEditor } from './ayarlar/IzAyarEditor'
 import { IstatistikRiskEditor } from './ayarlar/IstatistikRiskEditor'
+import { AdresAyarEditor } from './ayarlar/AdresAyarEditor'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useSettingsStore, DEFAULT_SETTINGS, type Settings, type EvidenceOverrides, type CustomGroup } from '@/store/settingsStore'
 import { ALL_FACTORS, FACTOR_BY_ID, LISTS, STATUS_PROFILES, STATUS_PROFILE_BY_ID, STATUS_INPUTS, CONSTANTS, EVIDENCE_CODES, LEGAL_TEXTS, REPORT_META, CONTENT_VERSION, effectiveEvidenceCodes, packageEvidenceCodes, evidenceGroupOf, effectiveProfileList, type EvidenceCode } from '@/content'
@@ -134,6 +135,7 @@ function Genel({ settings, update }: P) {
         <Toggle checked={settings.showExcelRefs} onChange={(v) => update({ showExcelRefs: v })} label="Excel kaynak izlerini göster (sayfa adları, hücre referansları)" />
         <p className="text-[11px] text-gri">Numaralandırma şeması ayrı sekmede; düzeltme anahtarları Katsayılar ve Tutarsızlık Raporu sekmelerinde.</p>
       </div>
+      <AdresAyarEditor settings={settings} update={update} />
     </div>
   )
 }
@@ -685,7 +687,7 @@ function Referans() {
     { id: 'il-istatistik', title: 'İl istatistikleri (nüfus, taşıt, kaza)', file: 'data/reference/il-istatistik-2023.json', version: '2023/2024', source: 'v1 Tanım!G2:AA85, BY3:CN85 (v2 BA:BU, DS:EH)', rows: '82 satır' },
     { id: 'ilce-nufus', title: 'İlçe nüfusu', file: 'data/reference/ilce-nufus-2023.json', version: '2023', source: 'v1 Tanım!DD2:DI975 (v2 EX:FC, Kalecik eksik); 973 ilçenin tamamı güncel ilçe listesiyle eşleşir', rows: '973 satır' },
     { id: 'kgm', title: 'KGM trafik sayımı', file: 'data/reference/kgm-trafik-sayim.json', version: 'KGM (yıl belirtilmemiş)', source: 'v1 Tanım!AT3:BX4099 (v2 CN:DR, 625-03.0 eksik)', rows: '4.097 kesim' },
-    { id: 'ilce-koordinat', title: 'İlçe merkez koordinatları (güneş modülü)', file: 'data/reference/ilce-koordinat.json', version: '—', source: 'yok (açık soru #17)', rows: 'boş yuva' },
+    { id: 'ilce-koordinat', title: 'İl / ilçe merkez koordinatları (harita ortalama, güneş modülü)', file: 'data/reference/ilce-koordinat.json', version: '2026-11-29', source: 'Wikidata (CC0), scripts/extract/build_ilce_koordinat.py; yaklaşık merkez, dış istek yok', rows: '81 il, 973 ilçe' },
   ]
   const onUpload = async (id: string, f: File) => {
     const XLSX = await import('xlsx')

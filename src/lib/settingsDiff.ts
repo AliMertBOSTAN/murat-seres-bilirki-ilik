@@ -11,7 +11,7 @@ const SKIP = new Set(['history', 'lastHash', 'version', 'changeNotes', 'override
 const SECTION: Record<string, string> = {
   engine: 'Genel › Motor', summaryScope: 'Genel › Sonuç özeti kapsamı', showDrafts: 'Genel › Taslakları göster', showLegacy: 'Genel › v1 kartları', showExcelRefs: 'Genel › Excel izleri',
   entityLimit: 'Genel › Varlık üst sınırı', enabledModules: 'Modüller', reportAranmadi: 'Genel › Aranmadı kartları', reportShowDrafts: 'Genel › Taslak kartlar raporda', numberingScheme: 'Numaralandırma',
-  duzeltmeler: 'Tutarsızlık düzeltmeleri', gunes: 'Katsayılar › Güneş modülü', gfh: 'Katsayılar › Görüş – Fren izi – Hız modülü', sorumluluk: 'Katsayılar › Sorumluluk Puanlaması', istatistikRisk: 'Katsayılar › İstatistik ve Risk', iz: 'Katsayılar › İz Analizi', kavsak: 'Katsayılar › Kavşak Analizi', ayna: 'Katsayılar › Ayna Görüş Analizi', knownModules: 'Modüller (görülen)', contentOverrides: 'Etken', listOverrides: 'Liste', textOverrides: 'Hukuki metin', reportMetaOverrides: 'Rapor meta',
+  duzeltmeler: 'Tutarsızlık düzeltmeleri', gunes: 'Katsayılar › Güneş modülü', gfh: 'Katsayılar › Görüş – Fren izi – Hız modülü', sorumluluk: 'Katsayılar › Sorumluluk Puanlaması', istatistikRisk: 'Katsayılar › İstatistik ve Risk', iz: 'Katsayılar › İz Analizi', kavsak: 'Katsayılar › Kavşak Analizi', adres: 'Genel › Kaza yeri adresi ve konum', ayna: 'Katsayılar › Ayna Görüş Analizi', knownModules: 'Modüller (görülen)', contentOverrides: 'Etken', listOverrides: 'Liste', textOverrides: 'Hukuki metin', reportMetaOverrides: 'Rapor meta',
   evidenceOverrides: 'Delil kodu', profileOverrides: 'Kural profili', customFactors: 'Yeni etken', removedFactors: 'Kaldırılan etken', customGroups: 'Yeni bölüm', normatifOverrides: 'Normatif kurallar',
 }
 

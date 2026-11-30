@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import type { ModuleDefinition, ModuleManifest } from '../types'
 import { solarPosition, glareForVehicle, raporCumlesi, type ThetaBand } from './solar'
@@ -8,8 +8,10 @@ import { PageHeader, Field, TextInput, Tabs, Badge } from '@/ui/primitives'
 import { StatusChip } from '@/ui/StatusChip'
 import { parseNumberTR, formatNumberTR } from '@/engine/excel-compat'
 import content from '@content/modules/gunes-etkenligi/content.json'
-import { KonumSecici } from './KonumSecici'
 import { GunesReportSection, gunesRaporModeli } from './ReportSection'
+
+// Leaflet yalnız harita açılınca yüklenir (ana pakete girmez)
+const KonumSecici = lazy(() => import('./KonumSecici').then((m) => ({ default: m.KonumSecici })))
 
 export const manifest: ModuleManifest = {
   id: 'gunes-etkenligi', name: 'Güneş Etkenliği (Solar Glare)', version: '1.0.0', kind: 'compute',
@@ -103,7 +105,7 @@ function GunesPage() {
             </div>
             <div>
               <div className="etiket mb-1">Konum ve yön (harita)</div>
-              <KonumSecici konum={konum as { lat: number; lon: number } | undefined} headings={c.araclar.map((a) => parseNumberTR(a.seyirYonu))} sunAzimuth={res.sun?.azimuth} il={c.dosya.il ? String(c.dosya.il) : undefined} ilce={c.dosya.ilce ? String(c.dosya.ilce) : undefined} onKonum={(lat, lon) => setField('kazaYeri.konum', { lat, lon })} onHeading={(i, h) => setField(`araclar[${i}].seyirYonu`, h)} />
+              <Suspense fallback={<div className="h-64 rounded-lg bg-krem sm:h-80" />}><KonumSecici konum={konum as { lat: number; lon: number } | undefined} headings={c.araclar.map((a) => parseNumberTR(a.seyirYonu))} sunAzimuth={res.sun?.azimuth} il={c.dosya.il ? String(c.dosya.il) : undefined} ilce={c.dosya.ilce ? String(c.dosya.ilce) : undefined} onKonum={(lat, lon) => setField('kazaYeri.konum', { lat, lon })} onHeading={(i, h) => setField(`araclar[${i}].seyirYonu`, h)} /></Suspense>
             </div>
           </div>
         )}

@@ -451,3 +451,90 @@ test.describe('İstatistik ve Risk Modülü', () => {
     await expect(k.getByLabel('Metin baslik')).toHaveValue('KAZA YERİ İSTATİSTİĞİ VE RİSK DEĞERLENDİRMESİ')
   })
 })
+
+/** Yeni dosya → Veri Girişi › 1. Kaza Yer ve Zamanı › adres / konum bloğu */
+async function yerZaman(page: Page) {
+  await page.goto('/dosya/giris')
+  await page.getByRole('button', { name: 'Yeni dosya' }).click()
+  await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
+  await page.getByRole('tab', { name: /1\. Kaza Yer ve Zamanı/ }).click()
+  return page.locator('#kaza-yeri-adres')
+}
+
+test.describe('Kaza yeri adresi ve konum', () => {
+  test.beforeEach(async ({ page }) => { await login(page) })
+
+  test('aramalı il / ilçe, adres parçalardan oluşur; harita tıklaması koordinatı yazar', async ({ page }) => {
+    const blok = await yerZaman(page)
+    await blok.getByRole('combobox', { name: 'İl', exact: true }).fill('istanbul')
+    await blok.getByRole('option', { name: 'İstanbul' }).click()
+    await expect(blok.getByRole('combobox', { name: 'İl', exact: true })).toHaveValue('İstanbul')
+    await blok.getByRole('combobox', { name: 'İlçe' }).fill('kadık')
+    await expect(blok.getByRole('option')).toHaveText(['Kadıköy'])
+    await blok.getByRole('option', { name: 'Kadıköy' }).click()
+    await blok.getByLabel('Cadde / sokak').fill('Bahariye Caddesi')
+    await blok.getByLabel('No / km / mevki').fill('12')
+    await expect(blok.getByLabel('Adres', { exact: true })).toHaveValue('Bahariye Caddesi No: 12')
+    // çevrimiçi arama varsayılan kapalı; cihaz konumu uyarısı görünür
+    await expect(blok.getByText(/Çevrimiçi adres arama .* kapalı/)).toBeVisible()
+    await expect(blok.getByText('cihazın şu anki konumu alınır')).toBeVisible()
+    await expect(blok.getByRole('button', { name: 'Koordinattan adresi doldur' })).toHaveCount(0)
+    // harita: tıkla → enlem / boylam (6 ondalık)
+    await blok.getByRole('button', { name: 'Haritada işaretle' }).click()
+    const harita = blok.getByTestId('konum-haritasi')
+    await expect(harita).toBeVisible()
+    await expect(harita.locator('.leaflet-map-pane')).toBeAttached()
+    await harita.click({ position: { x: 60, y: 60 } })
+    await expect(blok.getByLabel('Enlem')).toHaveValue(/^4[01],\d{6}$/)
+    await expect(blok.getByLabel('Boylam')).toHaveValue(/^2[89],\d{6}$/)
+    await expect(harita.locator('.konum-pin')).toHaveCount(1)
+    // elle koordinat: yapıştırılan çift ayrıştırılır
+    await blok.getByLabel('Enlem').fill('40.990000, 29.030000')
+    await expect(blok.getByLabel('Enlem')).toHaveValue('40,990000')
+    await expect(blok.getByLabel('Boylam')).toHaveValue('29,030000')
+    await expect(blok.getByRole('link', { name: 'Haritada aç' })).toBeVisible()
+  })
+
+  test('“Konumumu kullan” cihaz konumunu yazar (izin verilmiş tarayıcı)', async ({ page, context }) => {
+    await context.grantPermissions(['geolocation'])
+    await context.setGeolocation({ latitude: 39.92077, longitude: 32.85411, accuracy: 15 })
+    const blok = await yerZaman(page)
+    await blok.getByRole('button', { name: /Konumumu kullan/ }).click()
+    await expect(blok.getByLabel('Enlem')).toHaveValue('39,920770')
+    await expect(blok.getByLabel('Boylam')).toHaveValue('32,854110')
+    await expect(blok.getByText(/Cihazın şu anki konumu alındı \(yaklaşık ±15 m\)/)).toBeVisible()
+    await expect(blok.getByTestId('konum-haritasi')).toBeVisible()
+  })
+
+  test('320 px genişlikte blok taşmaz, harita görünür', async ({ page }) => {
+    const blok = await yerZaman(page)
+    await page.setViewportSize({ width: 320, height: 720 })
+    await blok.getByRole('button', { name: 'Haritada işaretle' }).click()
+    await expect(blok.getByTestId('konum-haritasi')).toBeVisible()
+    for (const el of [blok, blok.getByTestId('konum-haritasi'), blok.getByRole('button', { name: /Konumumu kullan/ })]) {
+      const b = await el.boundingBox()
+      expect(b!.x).toBeGreaterThanOrEqual(0)
+      expect(b!.x + b!.width).toBeLessThanOrEqual(320)
+    }
+  })
+})
+
+test.describe('Kaza yeri adresi — yönetici ayarı', () => {
+  test('yönetici çevrimiçi adres aramasını açınca düğmeler bildirimle görünür (istek yalnız tıklamayla)', async ({ page }) => {
+    await login(page, 'admin', 'seres')
+    await page.goto('/ayarlar/genel')
+    const ayar = page.locator('#adres-ayar')
+    await expect(ayar.getByText('yalnız yerel veri')).toBeVisible()
+    await ayar.getByText(/Çevrimiçi adres aramasına izin ver/).click()
+    await expect(ayar.getByText('çevrimiçi arama açık')).toBeVisible()
+    const istekler: string[] = []
+    page.on('request', (r) => { if (r.url().includes('nominatim')) istekler.push(r.url()) })
+    const blok = await yerZaman(page)
+    await expect(blok.getByRole('button', { name: 'Koordinattan adresi doldur' })).toBeDisabled() // koordinat yok
+    await expect(blok.getByText(/OpenStreetMap Nominatim hizmetine gönderilir/)).toBeVisible()
+    await blok.getByRole('combobox', { name: 'İl', exact: true }).fill('Ankara')
+    await blok.getByLabel('Enlem').fill('39,92, 32,85')
+    await expect(blok.getByRole('button', { name: 'Koordinattan adresi doldur' })).toBeEnabled()
+    expect(istekler).toEqual([])
+  })
+})

@@ -20,6 +20,7 @@ describe('SERES veri şablonu', () => {
     expect(report.entries).toBe(306)
     expect(c.kazaYeri.tarih).toBe('2025-06-14'); expect(c.kazaYeri.saat).toBe('18:35'); expect(c.kazaYeri.azamiHiz).toBe(50)
     expect(c.dosya.il).toBe('Ankara'); expect(c.dosya.mahkemeNo).toBe(2)
+    expect([c.kazaYeri.caddeSokak, c.kazaYeri.noKmMevki, c.kazaYeri.adres]).toEqual(['Atatürk Bulvarı', '120', 'Atatürk Bulvarı No: 120']) // yapısal adres parçaları
     expect(c.suruculer[1].adi).toBeTruthy(); expect(c.araclar[2].cinsi).toBeTruthy()
   })
 
