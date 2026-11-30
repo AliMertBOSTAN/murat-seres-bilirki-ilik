@@ -2,7 +2,8 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
-import { useAuthStore } from '@/store/authStore'
+import { ciktiKorumali, useAuthStore } from '@/store/authStore'
+import { korumaUygula } from '@/lib/baskiKorumasi'
 import { useSummary } from '@/engine/selectors'
 import { GROUP_TITLES, GROUP_META } from '@/content'
 import { groupBase } from '@/engine/routes'
@@ -51,6 +52,9 @@ export function AppShell() {
     return () => { document.removeEventListener('visibilitychange', onFocus); window.removeEventListener('focus', onFocus); clearInterval(t) }
   }, [])
 
+  // Yazdırma koruması: test kullanıcısı / personel oturumunda Ctrl+P raporu basmaz (yalnız uyarı); bkz. lib/baskiKorumasi
+  const korumali = ciktiKorumali(user)
+  useEffect(() => { korumaUygula(korumali); return () => korumaUygula(false) }, [korumali])
   // Kaza dosyalarının kullanıcıya özel sunucu eşitlemesi (sunucu yoksa sessizce yalnız yerel)
   useEffect(() => esitlemeyiBaslat(), [])
   // Ek içeriklerinin (fotoğraf, kroki, PDF) sunucu yedeği

@@ -3,7 +3,8 @@
  *
  * Her başarılı rapor çıktısı (`POST /api/usage` {olay:'pdf'|'docx'}) kullanıcının kütüğüne bir kayıt ekler ve
  * raporun üretildiği andaki dosya verisinin DONDURULMUŞ kopyasını saklar; rapor sonradan aynen görüntülenebilir.
- * Kayıtlar yalnız sahibinin oturumuyla okunur (yönetici dahil başkası okuyamaz; yönetici yalnız sayaçları görür).
+ * Kayıtları sahibi okur; yönetici denetim / uyuşmazlık için `?user=` ile her kullanıcının (silinmiş olanlar dahil) kayıtlarını
+ * okuyabilir. Başka hiçbir kullanıcı okuyamaz.
  *
  * Anahtarlar (kullanıcı adı `adAlani` ile güvenli biçime çevrilir):
  *   u/<kullanıcı>/index   → RaporIndex   { sira: son verilen rapor no, raporlar: RaporKaydi[] (yeniden eskiye) }
@@ -20,23 +21,32 @@
  *     hash: string | null   — SHA-256 (hex), kopyanın KANONİK JSON'u üzerinden SUNUCUDA hesaplanır (anahtarlar sıralı, undefined yok)
  *     boyut: number | null  — kanonik JSON bayt sayısı
  *     kopya: boolean        — dondurulmuş kopya saklandı mı (eski istemci kopya göndermezse false; sayaç yine işler)
+ *     suretSayisi?: number  — bu kayıttan alınan SURET (yeniden baskı) sayısı; sonSuret?: string (ISO)
  *   }
  *
  * İstek gövdesi (POST /api/usage; geriye uyumlu — yalnız {olay} gönderen eski istemci de sayılır):
  *   { olay: 'pdf'|'docx', caseId?: string, kimlik?: { dosyaAdi?, dosyaNo?, mahkeme? }, snapshot?: CaseData }
  *   Kopya sınırı KOPYA_SINIRI (2 MB, kanonik JSON); aşılırsa 413, hak DÜŞÜLMEZ.
  *
- * Uç nokta /api/raporlar (yalnız kendi kayıtları; pasif / süresi dolmuş / silinmiş test kullanıcısı 401):
- *   GET        → { raporlar: RaporKaydi[], toplam }
- *   GET ?id=   → { kayit: RaporKaydi, case }        (başkasının ya da olmayan kayıt 404)
+ * Uç nokta /api/raporlar (pasif / süresi dolmuş / silinmiş test kullanıcısı 401):
+ *   GET                       → { raporlar: RaporKaydi[], toplam }      (kendi kayıtları)
+ *   GET ?id=                  → { kayit: RaporKaydi, case }             (başkasının ya da olmayan kayıt 404)
+ *   POST ?id=&islem=suret     → { ok, kayit, suret: { sira, tarih } }   SURET (aynı raporun yeniden baskısı) izni
+ *   GET ?user=  · GET ?user=&id=  · POST ?user=&id=&islem=suret        (YALNIZ yönetici; denetim) — başkası 403
  *
- * Kötüye kullanım önlemleri (kilitleme, yeniden yazdırma kuralları, filigran) için genişletme noktaları:
- *   `raporKaydet` (kayıt anı), `handleRaporlar` (görüntüleme), istemcide src/lib/raporKayitlari.ts.
+ * Kötüye kullanım kuralları (sahibi bu dosyayı ve _usersCore.ts'yi okusun):
+ *   - Her canlı çıktı (`POST /api/usage`) bir hak düşer ve YENİ bir rapor no alır — içerik aynı olsa bile. Canlı çıktıda
+ *     "aynı içerik ücretsiz" kuralı YOKTUR, çünkü basılan sayfa istemcide dizilir; istemci eski kopyayı gönderip başka içerik
+ *     basabilirdi (özet, basılan içeriğe bağlanamaz).
+ *   - Ücretsiz yeniden baskı yalnız SURET'tir: içerik sunucudaki dondurulmuş kopyadan (kayıt `id` → `hash`) gelir, dosya
+ *     kimliği (`caseId`) ile ASLA eşleştirilmez; görünüm salt okunurdur, her sayfada "SURET — <rapor no> — <ilk tarih>" yazar,
+ *     DOCX (düzenlenebilir) verilmez. Hak düşmez; sayısı kayda işlenir. Personel rolü suret de alamaz (403).
+ *   - Dosya kilidi yok: dosya düzeltilebilir, ama düzeltilmiş içerikle her çıktı yeni, ücretli rapordur (yukarıdaki kural).
  */
 import { json } from './_auth.ts'
 import type { KV } from './_settingsCore.ts'
 import { adAlani, type CasesKV } from './_casesCore.ts'
-import { aktifOturum, type Secrets } from './_usersCore.ts'
+import { aktifOturum, yonetici, type Secrets } from './_usersCore.ts'
 
 export const KOPYA_SINIRI = 2 * 1024 * 1024
 /** Dizinde tutulan en çok kayıt (kopyalar ayrı anahtarlarda kalır). */
@@ -45,7 +55,7 @@ const METIN_SINIRI = 200
 
 export type RaporOlayi = 'pdf' | 'docx'
 export interface RaporKimlik { dosyaAdi: string | null; dosyaNo: string | null; mahkeme: string | null }
-export interface RaporKaydi extends RaporKimlik { id: string; no: number; tarih: string; olay: RaporOlayi; caseId: string | null; hash: string | null; boyut: number | null; kopya: boolean }
+export interface RaporKaydi extends RaporKimlik { id: string; no: number; tarih: string; olay: RaporOlayi; caseId: string | null; hash: string | null; boyut: number | null; kopya: boolean; suretSayisi?: number; sonSuret?: string }
 export interface RaporIndex { sira: number; raporlar: RaporKaydi[] }
 export interface RaporKopyasi { kayit: RaporKaydi; case: unknown }
 
@@ -115,18 +125,51 @@ export async function raporKaydet(kv: CasesKV, username: string, olay: RaporOlay
   return kayit
 }
 
-/** GET /api/raporlar — kendi kayıtlarının listesi; GET ?id= — dondurulmuş kopya. */
+const KULLANICI = /^[a-z0-9][a-z0-9._-]{0,63}$/
+
+/** SURET: dondurulmuş kopyanın yeniden baskı izni — hak düşmez, sayısı kayda (kopya + dizin) işlenir. */
+async function suretVer(kv: CasesKV, u: string, id: string, simdi = new Date()): Promise<Response> {
+  const r = (await kv.get(k.kopya(u, id))) as RaporKopyasi | null
+  if (!r) return json({ error: 'Rapor kaydı bulunamadı (suret yalnız dondurulmuş kopyası olan rapordan alınır).' }, 404)
+  const tarih = simdi.toISOString()
+  const kayit: RaporKaydi = { ...r.kayit, suretSayisi: (r.kayit.suretSayisi ?? 0) + 1, sonSuret: tarih }
+  await kv.set(k.kopya(u, id), { kayit, case: r.case } satisfies RaporKopyasi)
+  const idx = await indexOku(kv, u)
+  const i = idx.raporlar.findIndex((x) => x.id === id)
+  if (i >= 0) { idx.raporlar[i] = { ...idx.raporlar[i], suretSayisi: kayit.suretSayisi, sonSuret: tarih }; await kv.set(k.index(u), idx) }
+  return json({ ok: true, kayit, suret: { sira: kayit.suretSayisi, tarih } })
+}
+
+/**
+ * /api/raporlar — GET liste · GET ?id= dondurulmuş kopya · POST ?id=&islem=suret yeniden baskı (SURET) izni.
+ * `?user=` yalnız yönetici içindir (denetim): o kullanıcının — silinmiş olsa da — kayıtları.
+ */
 export async function handleRaporlar(req: Request, kv: CasesKV, s: Secrets, usersKv?: KV): Promise<Response> {
-  const o = await aktifOturum(req, s, usersKv)
-  if (!o) return json({ error: 'Yetkisiz — yeniden giriş yapın.' }, 401)
-  if (req.method !== 'GET') return json({ error: 'GET bekleniyor' }, 405)
-  const u = adAlani(o.username)
-  const id = new URL(req.url).searchParams.get('id')
+  const q = new URL(req.url).searchParams
+  const hedef = q.get('user')
+  let u: string
+  if (hedef !== null) {
+    if (!(await yonetici(req, s))) return json({ error: 'Başka kullanıcının rapor kayıtlarını yalnız yönetici görebilir.' }, 403)
+    const ad = hedef.trim().toLowerCase()
+    if (!KULLANICI.test(ad)) return json({ error: 'Geçersiz kullanıcı adı' }, 400)
+    u = adAlani(ad)
+  } else {
+    const o = await aktifOturum(req, s, usersKv)
+    if (!o) return json({ error: 'Yetkisiz — yeniden giriş yapın.' }, 401)
+    if (req.method === 'POST' && o.rol === 'personel') return json({ error: 'Personel rolü rapor yazdıramaz (suret dahil).', kod: 'personel' }, 403)
+    u = adAlani(o.username)
+  }
+  const id = q.get('id')
+  if (id !== null && !ID.test(id)) return json({ error: 'Geçersiz rapor kimliği' }, 400)
+  if (req.method === 'POST') {
+    if (q.get('islem') !== 'suret' || id === null) return json({ error: 'POST ?id=&islem=suret bekleniyor' }, 400)
+    return suretVer(kv, u, id)
+  }
+  if (req.method !== 'GET') return json({ error: 'GET ya da POST bekleniyor' }, 405)
   if (id === null) {
     const idx = await indexOku(kv, u)
     return json({ raporlar: idx.raporlar, toplam: idx.raporlar.length })
   }
-  if (!ID.test(id)) return json({ error: 'Geçersiz rapor kimliği' }, 400)
   const r = (await kv.get(k.kopya(u, id))) as RaporKopyasi | null
   if (!r) return json({ error: 'Rapor kaydı bulunamadı' }, 404)
   return json({ kayit: r.kayit, case: r.case })

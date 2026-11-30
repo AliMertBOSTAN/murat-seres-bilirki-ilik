@@ -1,5 +1,5 @@
 /** Word (DOCX) dışa aktarımı. `docx` kütüphanesi büyük olduğundan bu dosya yalnız DOCX düğmesine basılınca dinamik yüklenir. */
-import { Document, Packer, Paragraph, Table, TableRow, TableCell, TextRun, HeadingLevel, WidthType, AlignmentType, ImageRun, BorderStyle } from 'docx'
+import { Document, Footer, Packer, Paragraph, Table, TableRow, TableCell, TextRun, HeadingLevel, WidthType, AlignmentType, ImageRun, BorderStyle } from 'docx'
 import type { CaseData } from '@/model/case'
 import type { EvaluatedCard } from '@/engine/selectors'
 import type { Settings } from '@/store/settingsStore'
@@ -71,7 +71,16 @@ export function buildDocxChildren(c: CaseData, summary: RaporOzeti, all: Map<str
   return docxOgeleri(raporModeli(c, summary, all, settings, secim), gorseller)
 }
 
-export async function exportDocx(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim: RaporSecimi = { bolumler: {}, haricKartlar: new Set() }, gorseller?: GorselHaritasi) {
-  const doc = new Document({ sections: [{ children: buildDocxChildren(c, summary, all, settings, secim, gorseller) }] })
+/**
+ * DOCX belgesi. `damga` (sunucunun verdiği rapor kayıt no; bkz. lib/raporKayitlari › damgaMetni) her sayfanın altbilgisine
+ * ve belge özelliklerine (Açıklama) yazılır: her meşru çıktı doğrulanabilir bir numara taşır.
+ */
+export function docxBelgesi(children: ReturnType<typeof buildDocxChildren>, damga?: string): Document {
+  const altbilgi = damga ? { footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: damga, size: 14, font: 'Courier New' })] })] }) } } : {}
+  return new Document({ ...(damga ? { description: damga } : {}), sections: [{ children, ...altbilgi }] })
+}
+
+export async function exportDocx(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim: RaporSecimi = { bolumler: {}, haricKartlar: new Set() }, gorseller?: GorselHaritasi, damga?: string) {
+  const doc = docxBelgesi(buildDocxChildren(c, summary, all, settings, secim, gorseller), damga)
   download(`${(c.dosya.dosyaNo || 'rapor').toString().replace(/[^\w.-]+/g, '_')}.docx`, await Packer.toBlob(doc))
 }

@@ -58,6 +58,8 @@ export const router = createBrowserRouter([
       // Hesabım: bilgiler, rapor hakkı, üretilen raporlar; geçmiş raporun salt okunur kopyası
       { path: 'hesabim', element: <HesabimPage /> },
       { path: 'hesabim/rapor/:id', element: <RaporKaydiPage /> },
+      // Yönetici denetimi: test kullanıcısının (silinmiş olsa da) rapor kaydının salt okunur kopyası
+      { path: 'ayarlar/rapor/:kullanici/:id', element: <RequireAdmin><RaporKaydiPage /></RequireAdmin> },
       { path: 'ayarlar', element: <RequireAdmin><AyarlarPage /></RequireAdmin> },
       { path: 'ayarlar/:section', element: <RequireAdmin><AyarlarPage /></RequireAdmin> },
       { path: '*', element: <Navigate to="/dosya/giris" replace /> },

@@ -15,10 +15,14 @@
  *   Yönetici sınırı kullanımın üstüne çıkarırsa, sınırı kaldırırsa ya da sayacı sıfırlarsa (`pdfSifirla`) bu otomatik pasif
  *   kendiliğinden kalkar; yöneticinin elle verdiği pasif (`pasifNedeni: 'yonetici'` ya da nedeni olmayan eski kayıt) kalır.
  * - Her başarılı çıktı üretilen raporlar kütüğüne yazılır (bkz. _raporlarCore.ts).
+ * - Silinen test kullanıcısının adı YENİDEN KULLANILAMAZ (`silinenler` mezar taşı listesi): raporlar kütüğü ve kaza dosyaları
+ *   kullanıcı adıyla ad alanına ayrıldığından, aynı adla açılan yeni hesap eski kayıtları okuyabilirdi. Kayıtlar denetim
+ *   (uyuşmazlık) için saklanır, yönetici `GET /api/raporlar?user=` ile görür. Mezar taşı olmadan silinmiş eski hesaplar için
+ *   de ekleme sırasında raporlar / dosyalar deposunda o ada ait dizin varsa ad reddedilir (`handleUsers` depoları alırsa).
  */
 import { bearer, issueToken, json, tokenPayload, verifyToken } from './_auth.ts'
 import type { KV } from './_settingsCore.ts'
-import type { CasesKV } from './_casesCore.ts'
+import { adAlani, type CasesKV } from './_casesCore.ts'
 import { KOPYA_SINIRI, raporHazirla, raporKaydet, type RaporKaydi } from './_raporlarCore.ts'
 
 /** 'bilirkisi' tam kullanıcı · 'personel' veri girer + analiz eder, rapor çıktısı alamaz · 'veri-girisi' yalnız veri girer, ekleri yükler
@@ -44,7 +48,9 @@ export interface TestUser {
 export interface Stat { pdfCount: number; lastPdfAt?: string; docxCount?: number }
 /** Bir giriş kaydı. MAC adresi tarayıcıdan alınamaz; cihaz, tarayıcıda saklanan rastgele cihaz kimliğiyle ayırt edilir. */
 export interface Giris { at: string; ip: string | null; konum: string | null; cihaz: string; tarayici: string; cihazId: string | null }
-interface Doc { users: TestUser[]; stats: Record<string, Stat>; girisler: Record<string, Giris[]> }
+/** Silinmiş test kullanıcısı (adı yeniden kullanılamaz; kayıtları denetim için saklanır). */
+export interface Silinen { username: string; silindi: string; by: string }
+interface Doc { users: TestUser[]; stats: Record<string, Stat>; girisler: Record<string, Giris[]>; silinenler: Silinen[] }
 /** İsteği yapanın IP'si ve konumu (Netlify context; yerelde başlıklar). */
 export interface Istemci { ip?: string | null; konum?: string | null }
 export const GIRIS_SINIRI = 100
@@ -142,7 +148,7 @@ function esit(a: string, b: string) {
 
 async function oku(kv: KV): Promise<Doc> {
   const d = (await kv.get('doc')) as Partial<Doc> | null
-  return { users: d?.users ?? [], stats: d?.stats ?? {}, girisler: d?.girisler ?? {} }
+  return { users: d?.users ?? [], stats: d?.stats ?? {}, girisler: d?.girisler ?? {}, silinenler: Array.isArray(d?.silinenler) ? d.silinenler : [] }
 }
 
 export interface Secrets { admin?: string; user?: string }
@@ -155,7 +161,8 @@ export async function oturum(req: Request, s: Secrets): Promise<{ username: stri
   const p = tokenPayload(t) as { username?: string; role?: string; test?: boolean } | null
   return p?.username ? { username: p.username, role: p.role ?? 'kullanici', test: p.test } : null
 }
-async function yonetici(req: Request, s: Secrets) {
+/** Yönetici sırrıyla imzalı, rolü 'admin' olan token → yönetici adı; değilse null. Diğer çekirdekler de kullanır (_raporlarCore). */
+export async function yonetici(req: Request, s: Secrets) {
   if (!s.admin) return null
   const t = bearer(req)
   if (!(await verifyToken(s.admin, t))) return null
@@ -212,9 +219,11 @@ export async function handleMe(req: Request, kv: KV, s: Secrets): Promise<Respon
 /**
  * /api/users (yalnız yönetici) — GET liste · POST ekle {username,password,note?,bitis?,pdfSiniri?,pasif?,rol?} ·
  * PATCH düzenle {username, bitis?, pdfSiniri?, pasif?, rol?, note?, yeniParola?, pdfSifirla?} · DELETE ?username=
- * `bitis` / `pdfSiniri` için null ya da '' sınırı kaldırır.
+ * `bitis` / `pdfSiniri` için null ya da '' sınırı kaldırır. GET yanıtında `silinenler` (silinmiş test kullanıcıları) da vardır.
+ * DELETE adı mezar taşı listesine ekler; POST silinmiş ya da kayıtları duran bir adı 409 ile reddeder (`depolar` verilirse
+ * raporlar kütüğünde / kaza dosyalarında o ada ait dizin de denetlenir — mezar taşı öncesi silinmiş hesaplar için).
  */
-export async function handleUsers(req: Request, kv: KV, s: Secrets): Promise<Response> {
+export async function handleUsers(req: Request, kv: KV, s: Secrets, depolar: { raporKv?: CasesKV; casesKv?: CasesKV } = {}): Promise<Response> {
   const by = await yonetici(req, s)
   if (!by) return json({ error: 'Yalnız yönetici' }, 401)
   const doc = await oku(kv)
@@ -227,13 +236,14 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets): Promise<Res
     girisler: doc.girisler[username] ?? [],
     cihazSayisi: new Set((doc.girisler[username] ?? []).map((g) => g.cihazId ?? `${g.cihaz}|${g.tarayici}|${g.ip}`)).size,
   })
-  const liste = () => json({ users: [...YERLESIK.map((n) => satir(n, ROLE[n], true)), ...doc.users.map((u) => satir(u.username, 'kullanici', false, u))] })
+  const liste = () => json({ users: [...YERLESIK.map((n) => satir(n, ROLE[n], true)), ...doc.users.map((u) => satir(u.username, 'kullanici', false, u))], silinenler: doc.silinenler })
   if (req.method === 'GET') return liste()
   if (req.method === 'POST') {
     const b = (await req.json().catch(() => ({}))) as { username?: string; password?: string } & Record<string, unknown>
     const uname = (b.username ?? '').trim().toLowerCase()
     if (!KULLANICI_ADI.test(uname)) return json({ error: 'Kullanıcı adı 3–32 karakter olmalı: küçük harf, rakam, nokta, tire, alt çizgi (Türkçe karakter yok).' }, 400)
     if ((YERLESIK as readonly string[]).includes(uname) || doc.users.some((u) => u.username === uname)) return json({ error: `"${uname}" zaten var.` }, 409)
+    if (doc.silinenler.some((x) => x.username === uname) || (await kayitlariVar(uname, depolar))) return json({ error: SILINMIS_AD(uname), kod: 'silinmis-ad' }, 409)
     if (!b.password || b.password.length < 6) return json({ error: 'Parola en az 6 karakter olmalı.' }, 400)
     const salt = hex(crypto.getRandomValues(new Uint8Array(16)).buffer)
     const yeni: TestUser = { username: uname, salt, hash: await ozet(b.password, salt), createdAt: new Date().toISOString(), createdBy: by }
@@ -270,6 +280,8 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets): Promise<Res
     if (!doc.users.some((u) => u.username === uname)) return json({ error: 'Kullanıcı yok.' }, 404)
     doc.users = doc.users.filter((u) => u.username !== uname)
     delete doc.girisler[uname]
+    // Ad yeniden kullanılamaz: kaza dosyaları ve raporlar kütüğü bu adla ad alanına ayrılı; kayıtlar denetim için kalır
+    if (!doc.silinenler.some((x) => x.username === uname)) doc.silinenler.push({ username: uname, silindi: new Date().toISOString(), by })
     await kv.set('doc', doc)
     return liste()
   }
@@ -329,14 +341,27 @@ export async function handleUsage(req: Request, kv: KV, s: Secrets, raporKv?: Ca
   })
 }
 
-/** Geçerli oturum + silinmiş test kullanıcısı denetimi (kullanıcı deposu verilirse). Diğer çekirdekler için (_casesCore). */
-export async function aktifOturum(req: Request, s: Secrets, usersKv?: KV): Promise<{ username: string; role: string; test?: boolean } | null> {
+const SILINMIS_AD = (u: string) => `"${u}" adı daha önce silinmiş bir hesaba ait. O hesabın rapor kayıtları denetim için saklandığından ad yeniden kullanılamaz; başka bir kullanıcı adı seçin.`
+/** Bu ada ait raporlar kütüğü ya da kaza dosyası dizini duruyor mu (mezar taşı öncesi silinmiş hesaplar)? */
+async function kayitlariVar(uname: string, d: { raporKv?: CasesKV; casesKv?: CasesKV }): Promise<boolean> {
+  const u = adAlani(uname)
+  for (const kv of [d.raporKv, d.casesKv]) {
+    if (!kv) continue
+    try { if (await kv.get(`u/${u}/index`)) return true } catch { /* depo okunamadı: ad yine eklenebilir */ }
+  }
+  return false
+}
+
+/** Geçerli oturum + silinmiş test kullanıcısı denetimi (kullanıcı deposu verilirse). Diğer çekirdekler için (_casesCore).
+ *  Test kullanıcısında `rol` da döner ('bilirkisi' | 'personel'). */
+export async function aktifOturum(req: Request, s: Secrets, usersKv?: KV): Promise<{ username: string; role: string; test?: boolean; rol?: KullaniciRolu } | null> {
   // Bozuk biçimli token (base64 değil) verifyToken'da istisna atar → yetkisiz say
   const o = await oturum(req, s).catch(() => null)
   if (!o) return null
   if (o.test && usersKv) {
     const u = (await oku(usersKv)).users.find((x) => x.username === o.username)
     if (!u || hesapEngeli(u)) return null // silinmiş, pasif ya da süresi dolmuş test kullanıcısı
+    return { ...o, rol: u.rol ?? 'bilirkisi' }
   }
   return o
 }
