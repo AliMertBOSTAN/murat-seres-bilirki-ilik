@@ -10,6 +10,7 @@ import { AYNA_VARSAYILAN, aynaAyarBirlestir, type AynaAyar } from '@/modules/ayn
 import { KAVSAK_VARSAYILAN, mergeKavsakAyar, type KavsakAyar } from '@/modules/kavsak/ayar'
 import { IZ_VARSAYILAN, izAyarBirlestir, type IzAyar } from '@/modules/iz-analizi/ayar'
 import { IR_VARSAYILAN, mergeIrAyar, type IstatistikRiskAyar } from '@/modules/istatistik-risk/ayar'
+import { ILETISIM_VARSAYILAN, iletisimBirlestir, type IletisimAyar } from '@/lib/iletisim'
 
 /** Bir yayın kaydı. `changes`: o yayında değişen alanlar ve yöneticinin her biri için yazdığı not. */
 export interface SettingsVersion { version: string; note: string; at: string; hash: string; by?: string; changes?: { key: string; label: string; kind: string; not?: string }[] }
@@ -53,6 +54,8 @@ export interface Settings {
   iz: IzAyar
   /** İstatistik ve Risk modülü (referans oranlar, KGM kritik değer sabitleri, eşikler, zaman tabloları, rapor metinleri) */
   istatistikRisk: IstatistikRiskAyar
+  /** Giriş ekranındaki WhatsApp iletişimi (telefon + hazır mesajlar); yayınlanınca oturumsuz giriş ekranına da yansır. */
+  iletisim: IletisimAyar
   /** Kayıtlı ayarların gördüğü modüller: sonradan eklenen hazır modül, eski ayarlarda kendiliğinden açılır (yönetici kapatmışsa kapalı kalır). */
   knownModules: string[]
   contentOverrides: Record<string, Partial<FactorDef>>
@@ -84,7 +87,7 @@ export const VARSAYILAN_MODULLER = ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus
 
 export const DEFAULT_SETTINGS: Settings = {
   engine: { renderMode: 'excel', statusProfileOverride: null, vlookupExactAlways: true },
-  summaryScope: 'all', showDrafts: false, showLegacy: false, showExcelRefs: true, entityLimit: 6, enabledModules: [...VARSAYILAN_MODULLER], knownModules: [...VARSAYILAN_MODULLER], gfh: GFH_VARSAYILAN, sorumluluk: SORUMLULUK_VARSAYILAN, istatistikRisk: IR_VARSAYILAN, iz: IZ_VARSAYILAN, kavsak: KAVSAK_VARSAYILAN, ayna: AYNA_VARSAYILAN,
+  summaryScope: 'all', showDrafts: false, showLegacy: false, showExcelRefs: true, entityLimit: 6, enabledModules: [...VARSAYILAN_MODULLER], knownModules: [...VARSAYILAN_MODULLER], gfh: GFH_VARSAYILAN, sorumluluk: SORUMLULUK_VARSAYILAN, istatistikRisk: IR_VARSAYILAN, iz: IZ_VARSAYILAN, kavsak: KAVSAK_VARSAYILAN, ayna: AYNA_VARSAYILAN, iletisim: ILETISIM_VARSAYILAN,
   reportAranmadi: 'tam', reportShowDrafts: false, numberingScheme: 'v1',
   duzeltmeler: { siklikEslemesi: false, kacinmaCarpan: false, kurumAnlam: false, rkEtiket: false, ekDosyaIncelemeDurumu: false },
   gunes: { thetaBands: [{ max: 5, sinif: 'Tam körlük', K: 0.1 }, { max: 10, sinif: 'Çok yüksek', K: 0.4 }, { max: 20, sinif: 'Yüksek', K: 0.6 }, { max: 45, sinif: 'Orta', K: 0.8 }, { max: 180, sinif: 'Düşük/önemsiz', K: 1 }],
@@ -110,6 +113,7 @@ export function mergeSettings(partial: Partial<Settings> | null | undefined): Se
     istatistikRisk: mergeIrAyar(p.istatistikRisk),
     gfh: { ...DEFAULT_SETTINGS.gfh, ...(p.gfh ?? {}), muTablosu: p.gfh?.muTablosu ?? DEFAULT_SETTINGS.gfh.muTablosu },
     kavsak: mergeKavsakAyar(p.kavsak),
+    iletisim: iletisimBirlestir(p.iletisim),
     // Yeni eklenen modüller: kayıtlı ayar onları hiç görmediyse aç
     enabledModules: [...(p.enabledModules ?? DEFAULT_SETTINGS.enabledModules), ...VARSAYILAN_MODULLER.filter((m) => p.enabledModules && !(p.knownModules ?? ESKI_MODULLER).includes(m) && !p.enabledModules.includes(m))],
     knownModules: [...VARSAYILAN_MODULLER],

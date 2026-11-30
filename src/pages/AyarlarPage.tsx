@@ -24,6 +24,8 @@ import { YayinPanel, usePendingChanges, setChangeNote } from '@/pages/ayarlar/Ya
 import { NormatifEditor } from '@/pages/ayarlar/NormatifEditor'
 import { useAuthStore } from '@/store/authStore'
 import { KullanicilarPanel } from './ayarlar/KullanicilarPanel'
+import { WhatsappIletisim } from '@/ui/WhatsappIletisim'
+import { ILETISIM_VARSAYILAN, iletisimBirlestir, whatsappBaglanti } from '@/lib/iletisim'
 import inputFields from '@content/core/input-fields.json'
 
 const INPUT_LABELS: Record<string, string> = Object.fromEntries((inputFields.grs1 as { path: string; label: string }[]).map((f) => [f.path, f.label]))
@@ -101,6 +103,27 @@ export function AyarlarPage() {
 
 type P = { settings: Settings; update: (p: Partial<Settings> | ((s: Settings) => Partial<Settings>)) => void }
 
+/** Giriş ekranındaki WhatsApp iletişimi: telefon + hazır mesajlar. Yayınlanınca oturumsuz giriş ekranı da merkezden okur. */
+function IletisimKarti({ settings, update }: P) {
+  const i = settings.iletisim
+  const set = (p: Partial<typeof i>) => update({ iletisim: { ...i, ...p } })
+  const gorunen = iletisimBirlestir(i)
+  return (
+    <div className="kart space-y-3 p-4 lg:col-span-2">
+      <h3 className="font-semibold text-lacivert">İletişim (giriş ekranı · WhatsApp)</h3>
+      <div className="grid gap-4 lg:grid-cols-[1fr_minmax(0,320px)]">
+        <div className="space-y-3">
+          <Field label="WhatsApp telefonu" hint={<>Bağlantı: <code className="break-all">{whatsappBaglanti(gorunen.telefon)}</code> · 0 ile başlayan yurt içi numara 90'lı biçime çevrilir.</>}><TextInput value={i.telefon} onChange={(v) => set({ telefon: v })} placeholder={ILETISIM_VARSAYILAN.telefon} inputMode="tel" /></Field>
+          <Field label="Hazır mesaj — yeni hesap / fiyat bilgisi"><TextArea value={i.mesaj} onChange={(v) => set({ mesaj: v })} placeholder={ILETISIM_VARSAYILAN.mesaj} /></Field>
+          <Field label="Hazır mesaj — pasif / süresi dolmuş / PDF hakkı bitmiş hesap"><TextArea value={i.yenidenMesaj} onChange={(v) => set({ yenidenMesaj: v })} placeholder={ILETISIM_VARSAYILAN.yenidenMesaj} /></Field>
+          <div className="flex flex-wrap items-center gap-2"><button className="btn-ghost text-xs" onClick={() => update({ iletisim: ILETISIM_VARSAYILAN })}>Varsayılana döndür</button><span className="text-[11px] text-gri">Boş bırakılan alan varsayılanı kullanır. Değişiklik <b>Yayın</b> sekmesinden yayınlanınca giriş ekranında (oturum açmadan) görünür.</span></div>
+        </div>
+        <div className="rounded-lg border border-krem-200 bg-krem/40 p-4"><div className="etiket mb-2">Önizleme</div><WhatsappIletisim ayar={gorunen} /></div>
+      </div>
+    </div>
+  )
+}
+
 /* ───────────── Genel: motor, kapsam, rapor ve görünüm anahtarları ───────────── */
 
 function Genel({ settings, update }: P) {
@@ -134,6 +157,7 @@ function Genel({ settings, update }: P) {
         <Toggle checked={settings.showExcelRefs} onChange={(v) => update({ showExcelRefs: v })} label="Excel kaynak izlerini göster (sayfa adları, hücre referansları)" />
         <p className="text-[11px] text-gri">Numaralandırma şeması ayrı sekmede; düzeltme anahtarları Katsayılar ve Tutarsızlık Raporu sekmelerinde.</p>
       </div>
+      <IletisimKarti settings={settings} update={update} />
     </div>
   )
 }
