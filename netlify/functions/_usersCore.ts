@@ -10,11 +10,19 @@
  *   `bitis` (YYYY-MM-DD, o gün dahil, Türkiye saati) · `pdfSiniri` (en çok rapor çıktısı: PDF + DOCX) ·
  *   `pasif` (giriş ve oturum kapalı) · `rol` ('bilirkisi' tam kullanıcı; 'personel' veri girer, rapor yazdıramaz / dışa aktaramaz).
  *   Süresi dolan / pasifleştirilen kullanıcının `auth-me` denetimi 401 döner → açık oturum kapanır.
+ * - Otomatik pasif: PDF sınırı olan test kullanıcısı SON hakkını kullandığında o çıktı yine verilir, ardından hesap
+ *   `pasif: true, pasifNedeni: 'pdf-siniri', pasifTarihi` olur; sonraki her istek / giriş 401 + "Rapor hakkınız doldu (n/n)…".
+ *   Yönetici sınırı kullanımın üstüne çıkarırsa, sınırı kaldırırsa ya da sayacı sıfırlarsa (`pdfSifirla`) bu otomatik pasif
+ *   kendiliğinden kalkar; yöneticinin elle verdiği pasif (`pasifNedeni: 'yonetici'` ya da nedeni olmayan eski kayıt) kalır.
+ * - Her başarılı çıktı üretilen raporlar kütüğüne yazılır (bkz. _raporlarCore.ts).
  */
 import { bearer, issueToken, json, tokenPayload, verifyToken } from './_auth.ts'
 import type { KV } from './_settingsCore.ts'
+import type { CasesKV } from './_casesCore.ts'
+import { KOPYA_SINIRI, raporHazirla, raporKaydet, type RaporKaydi } from './_raporlarCore.ts'
 
 export type KullaniciRolu = 'bilirkisi' | 'personel'
+export type PasifNedeni = 'pdf-siniri' | 'yonetici'
 export interface TestUser {
   username: string; salt: string; hash: string; createdAt: string; createdBy: string; note?: string; lastLoginAt?: string
   /** Son geçerli gün (YYYY-MM-DD, dahil). Yoksa süresiz. */
@@ -22,6 +30,10 @@ export interface TestUser {
   /** En çok rapor çıktısı (PDF + DOCX). Yoksa sınırsız. */
   pdfSiniri?: number
   pasif?: boolean
+  /** Pasifin nedeni: 'pdf-siniri' (son rapor hakkı kullanılınca otomatik) · 'yonetici' (elle). Yoksa elle sayılır. */
+  pasifNedeni?: PasifNedeni
+  /** Pasife alındığı an (ISO). */
+  pasifTarihi?: string
   /** Yoksa 'bilirkisi'. */
   rol?: KullaniciRolu
 }
@@ -72,13 +84,22 @@ const kullanilan = (st?: Stat) => (st?.pdfCount ?? 0) + (st?.docxCount ?? 0)
 export function kalanPdf(u: Pick<TestUser, 'pdfSiniri'> | undefined, st?: Stat): number | null {
   return typeof u?.pdfSiniri === 'number' ? Math.max(0, u.pdfSiniri - kullanilan(st)) : null
 }
-/** Hesap kullanılabilir mi? Değilse Türkçe gerekçe. */
-export function hesapEngeli(u: TestUser, simdi = Date.now()): string | null {
+/** Son rapor hakkı kullanılınca hesabın kapanma iletisi. */
+export const pdfSiniriIletisi = (kullanilanSayi: number, sinir: number) => `Rapor hakkınız doldu (${kullanilanSayi}/${sinir}). Hesabınız pasif duruma alındı. Ek hak için yöneticiyle iletişime geçin.`
+/** Hesap kullanılabilir mi? Değilse Türkçe gerekçe. `st` verilirse PDF sınırı iletisi gerçek kullanımı gösterir. */
+export function hesapEngeli(u: TestUser, simdi = Date.now(), st?: Stat): string | null {
+  if (u.pasif && u.pasifNedeni === 'pdf-siniri') { const n = u.pdfSiniri ?? 0; return pdfSiniriIletisi(st ? kullanilan(st) : n, n) }
   if (u.pasif) return 'Hesap pasif. Yöneticiyle görüşün.'
   if (u.bitis && simdi > bitisAni(u.bitis)) return 'Hesabın süresi doldu. Yöneticiyle görüşün.'
   return null
 }
-const engelKodu = (u: TestUser) => (u.pasif ? 'pasif' : 'suresi-doldu')
+const engelKodu = (u: TestUser) => (u.pasif ? (u.pasifNedeni === 'pdf-siniri' ? 'pdf-siniri' : 'pasif') : 'suresi-doldu')
+/** Otomatik (PDF sınırı) pasifi, hak yeniden açıldıysa kaldırır. Elle verilen pasife dokunmaz. */
+function otomatikPasifiKaldir(u: TestUser, st?: Stat) {
+  if (!u.pasif || u.pasifNedeni !== 'pdf-siniri') return
+  const kalan = kalanPdf(u, st)
+  if (kalan === null || kalan > 0) { delete u.pasif; delete u.pasifNedeni; delete u.pasifTarihi }
+}
 
 /** Yönetici gövdesindeki sınır alanlarını uygular; `null`/'' sınırı kaldırır. Hata → Türkçe ileti. */
 function sinirlariUygula(u: TestUser, b: Record<string, unknown>): string | null {
@@ -91,7 +112,10 @@ function sinirlariUygula(u: TestUser, b: Record<string, unknown>): string | null
     if (b.pdfSiniri === null || b.pdfSiniri === '') delete u.pdfSiniri
     else { const n = Number(b.pdfSiniri); if (!Number.isInteger(n) || n < 0 || n > 100_000) return 'PDF sınırı 0 ya da pozitif tam sayı olmalı.'; u.pdfSiniri = n }
   }
-  if (b.pasif !== undefined) { if (b.pasif === true) u.pasif = true; else delete u.pasif }
+  if (b.pasif !== undefined) {
+    if (b.pasif === true) { if (!u.pasif) { u.pasif = true; u.pasifNedeni = 'yonetici'; u.pasifTarihi = new Date().toISOString() } } // zaten pasifse nedeni korunur
+    else { delete u.pasif; delete u.pasifNedeni; delete u.pasifTarihi }
+  }
   if (b.rol !== undefined) {
     if (!ROLLER.includes(b.rol as KullaniciRolu)) return 'Rol "bilirkisi" ya da "personel" olmalı.'
     u.rol = b.rol as KullaniciRolu
@@ -154,7 +178,7 @@ export async function handleLogin(req: Request, kv: KV, s: Secrets, ist: Istemci
   const doc = await oku(kv)
   const u = doc.users.find((x) => x.username === uname)
   if (!u || !esit(await ozet(password, u.salt), u.hash)) return json({ error: 'Kullanıcı adı veya parola hatalı' }, 401)
-  const engel = hesapEngeli(u)
+  const engel = hesapEngeli(u, Date.now(), doc.stats[uname])
   if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
   u.lastLoginAt = new Date().toISOString()
   girisKaydet(doc, uname, req, ist, cihazId)
@@ -171,14 +195,14 @@ export async function handleLogin(req: Request, kv: KV, s: Secrets, ist: Istemci
 export async function handleMe(req: Request, kv: KV, s: Secrets): Promise<Response> {
   const o = await oturum(req, s)
   if (!o) return json({ error: 'Yetkisiz' }, 401)
-  if (!o.test) return json({ ok: true, username: o.username, role: o.role, rol: 'bilirkisi', kalanPdf: null, pdfSiniri: null, bitis: null, kalanGun: null })
   const doc = await oku(kv)
+  if (!o.test) return json({ ok: true, username: o.username, role: o.role, test: false, rol: 'bilirkisi', kalanPdf: null, pdfSiniri: null, pdfCount: kullanilan(doc.stats[o.username]), bitis: null, kalanGun: null })
   const u = doc.users.find((x) => x.username === o.username)
   if (!u) return json({ error: 'Kullanıcı silinmiş' }, 401)
-  const engel = hesapEngeli(u)
-  if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
   const st = doc.stats[o.username]
-  return json({ ok: true, username: o.username, role: o.role, rol: u.rol ?? 'bilirkisi', kalanPdf: kalanPdf(u, st), pdfSiniri: u.pdfSiniri ?? null, pdfCount: kullanilan(st), bitis: u.bitis ?? null, kalanGun: kalanGun(u) })
+  const engel = hesapEngeli(u, Date.now(), st)
+  if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
+  return json({ ok: true, username: o.username, role: o.role, test: true, rol: u.rol ?? 'bilirkisi', kalanPdf: kalanPdf(u, st), pdfSiniri: u.pdfSiniri ?? null, pdfCount: kullanilan(st), bitis: u.bitis ?? null, kalanGun: kalanGun(u), createdAt: u.createdAt })
 }
 
 /**
@@ -195,6 +219,7 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets): Promise<Res
     pdfCount: doc.stats[username]?.pdfCount ?? 0, lastPdfAt: doc.stats[username]?.lastPdfAt ?? null, docxCount: doc.stats[username]?.docxCount ?? 0,
     yetki: rol === 'admin' ? 'yonetici' : (u?.rol ?? 'bilirkisi'), bitis: u?.bitis ?? null, kalanGun: u ? kalanGun(u) : null,
     pdfSiniri: u?.pdfSiniri ?? null, kalanPdf: u ? kalanPdf(u, doc.stats[username]) : null, pasif: !!u?.pasif,
+    pasifNedeni: u?.pasif ? (u.pasifNedeni ?? 'yonetici') : null, pasifTarihi: u?.pasif ? (u.pasifTarihi ?? null) : null,
     girisler: doc.girisler[username] ?? [],
     cihazSayisi: new Set((doc.girisler[username] ?? []).map((g) => g.cihazId ?? `${g.cihaz}|${g.tarayici}|${g.ip}`)).size,
   })
@@ -228,8 +253,10 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets): Promise<Res
       kopya.salt = hex(crypto.getRandomValues(new Uint8Array(16)).buffer)
       kopya.hash = await ozet(b.yeniParola, kopya.salt)
     }
-    doc.users = doc.users.map((x) => (x.username === uname ? kopya : x))
     if (b.pdfSifirla === true) doc.stats[uname] = { ...doc.stats[uname], pdfCount: 0, docxCount: 0 }
+    // Sınır artırıldı / kaldırıldı ya da sayaç sıfırlandı → PDF sınırından gelen otomatik pasif kalkar (elle pasif kalır)
+    otomatikPasifiKaldir(kopya, doc.stats[uname])
+    doc.users = doc.users.map((x) => (x.username === uname ? kopya : x))
     await kv.set('doc', doc)
     return liste()
   }
@@ -246,30 +273,55 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets): Promise<Res
 }
 
 /**
- * POST /api/usage {olay:'pdf'|'docx'} — rapor çıktısı izni + sayaç. Test kullanıcısında önce denetlenir:
- * pasif / süresi dolmuş → 401; rol 'personel' ya da PDF sınırı dolmuş → 403 (sayaç artmaz). Yanıtta `kalanPdf` (null = sınırsız).
+ * POST /api/usage {olay:'pdf'|'docx', caseId?, kimlik?, snapshot?} — rapor çıktısı izni + sayaç + üretilen raporlar kütüğü.
+ * Test kullanıcısında önce denetlenir: pasif / süresi dolmuş → 401; rol 'personel' ya da PDF sınırı dolmuş → 403 (sayaç artmaz).
+ * Son hak kullanıldığında çıktı verilir (200) ve hesap otomatik pasif olur: yanıtta `hesapPasif: true` + `mesaj`.
+ * `raporKv` verilirse başarılı çıktı kütüğe yazılır (yanıtta `kayit`); kopya 2 MB'ı aşarsa 413 (sayaç artmaz).
+ * Yanıtta `kalanPdf` (null = sınırsız).
  */
-export async function handleUsage(req: Request, kv: KV, s: Secrets): Promise<Response> {
+export async function handleUsage(req: Request, kv: KV, s: Secrets, raporKv?: CasesKV): Promise<Response> {
   if (req.method !== 'POST') return json({ error: 'POST bekleniyor' }, 405)
-  const o = await oturum(req, s)
+  const o = await oturum(req, s).catch(() => null)
   if (!o) return json({ error: 'Yetkisiz' }, 401)
-  const b = (await req.json().catch(() => ({}))) as { olay?: string }
+  const metin = await req.text().catch(() => '')
+  if (enc.encode(metin).length > KOPYA_SINIRI + 64 * 1024) return json({ error: `Rapor verisi çok büyük (sınır ${KOPYA_SINIRI / 1024 / 1024} MB). Rapor hakkınızdan düşülmedi.`, kod: 'buyuk' }, 413)
+  let b: Record<string, unknown> = {}
+  try { const p = JSON.parse(metin) as unknown; if (p && typeof p === 'object') b = p as Record<string, unknown> } catch { /* aşağıda */ }
   if (b.olay !== 'pdf' && b.olay !== 'docx') return json({ error: 'Bilinmeyen olay' }, 400)
+  const olay = b.olay
   const doc = await oku(kv)
   const u = o.test ? doc.users.find((x) => x.username === o.username) : undefined
   if (o.test && !u) return json({ error: 'Kullanıcı silinmiş' }, 401)
   if (u) {
-    const engel = hesapEngeli(u)
+    const engel = hesapEngeli(u, Date.now(), doc.stats[o.username])
     if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
     if ((u.rol ?? 'bilirkisi') === 'personel') return json({ error: 'Personel rolü raporu yazdıramaz / dışa aktaramaz.', kod: 'personel', kalanPdf: 0 }, 403)
     if (kalanPdf(u, doc.stats[o.username]) === 0) return json({ error: `PDF sınırına ulaşıldı (${u.pdfSiniri} rapor). Yöneticiyle görüşün.`, kod: 'sinir', kalanPdf: 0 }, 403)
   }
+  // Kopya hak düşülmeden önce doğrulanır (çok büyükse reddedilir, sayaç artmaz)
+  const hz = raporKv ? await raporHazirla(b) : null
+  if (hz && !hz.ok) return json({ error: hz.error, kod: hz.status === 413 ? 'buyuk' : 'gecersiz' }, hz.status)
+  const simdi = new Date()
   const st = doc.stats[o.username] ?? { pdfCount: 0 }
-  doc.stats[o.username] = b.olay === 'pdf'
-    ? { ...st, pdfCount: st.pdfCount + 1, lastPdfAt: new Date().toISOString() }
+  doc.stats[o.username] = olay === 'pdf'
+    ? { ...st, pdfCount: st.pdfCount + 1, lastPdfAt: simdi.toISOString() }
     : { ...st, docxCount: (st.docxCount ?? 0) + 1 }
+  const yeni = doc.stats[o.username]
+  // Son hak kullanıldı → bu çıktı verilir, hesap hemen pasif olur
+  let hesapPasif = false
+  if (u && typeof u.pdfSiniri === 'number' && kalanPdf(u, yeni) === 0) {
+    u.pasif = true; u.pasifNedeni = 'pdf-siniri'; u.pasifTarihi = simdi.toISOString()
+    hesapPasif = true
+  }
   await kv.set('doc', doc)
-  return json({ ok: true, pdfCount: doc.stats[o.username].pdfCount, docxCount: doc.stats[o.username].docxCount ?? 0, kalanPdf: kalanPdf(u, doc.stats[o.username]) })
+  let kayit: Pick<RaporKaydi, 'id' | 'no' | 'hash' | 'kopya'> | null = null
+  if (raporKv && hz?.ok) {
+    try { const r = await raporKaydet(raporKv, o.username, olay, hz.h, simdi); kayit = { id: r.id, no: r.no, hash: r.hash, kopya: r.kopya } } catch { /* kütük yazılamazsa çıktı yine verilir */ }
+  }
+  return json({
+    ok: true, pdfCount: yeni.pdfCount, docxCount: yeni.docxCount ?? 0, kalanPdf: kalanPdf(u, yeni), kayit,
+    ...(hesapPasif && u ? { hesapPasif: true, mesaj: pdfSiniriIletisi(kullanilan(yeni), u.pdfSiniri!) } : {}),
+  })
 }
 
 /** Geçerli oturum + silinmiş test kullanıcısı denetimi (kullanıcı deposu verilirse). Diğer çekirdekler için (_casesCore). */

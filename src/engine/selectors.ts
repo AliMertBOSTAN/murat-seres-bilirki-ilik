@@ -99,17 +99,20 @@ export function useAllResults(): Map<string, EvaluatedCard> {
   return useMemo(() => evaluateAll(caseData, settings), [caseData, settings])
 }
 
+/** Sonuç özeti (saf; depodan bağımsız — ör. geçmiş raporun dondurulmuş kopyası için). */
+export function ozetHesapla(all: Map<string, EvaluatedCard>, summaryScope: Settings['summaryScope']) {
+  const items = [...all.values()].map((c) => ({ def: c.def, result: c.result, muteala: String(c.entry?.muteala ?? '') }))
+  const groups = summaryScope === 'excel' ? ['yol-elemanlari', 'yol-cevre'] : undefined
+  const s = buildSummary(items, groups)
+  const etken = s.rows.filter((r) => r.durum === 'ETKEN').length
+  const incelenmeli = s.rows.filter((r) => r.durum === 'İNCELENMELİ').length
+  const ozel = items.filter((i) => i.result.durum === 'ÖZEL İSTEMLİ' || i.result.durum === 'İNCELEMELİ').length
+  const tanimsiz = items.filter((i) => !i.result.durumDefined).length
+  return { ...s, etken, incelenmeli, ozel, tanimsiz, total: items.length }
+}
+
 export function useSummary() {
   const all = useAllResults()
   const settings = useSettingsStore((s) => s.settings)
-  return useMemo(() => {
-    const items = [...all.values()].map((c) => ({ def: c.def, result: c.result, muteala: String(c.entry?.muteala ?? '') }))
-    const groups = settings.summaryScope === 'excel' ? ['yol-elemanlari', 'yol-cevre'] : undefined
-    const s = buildSummary(items, groups)
-    const etken = s.rows.filter((r) => r.durum === 'ETKEN').length
-    const incelenmeli = s.rows.filter((r) => r.durum === 'İNCELENMELİ').length
-    const ozel = items.filter((i) => i.result.durum === 'ÖZEL İSTEMLİ' || i.result.durum === 'İNCELEMELİ').length
-    const tanimsiz = items.filter((i) => !i.result.durumDefined).length
-    return { ...s, etken, incelenmeli, ozel, tanimsiz, total: items.length }
-  }, [all, settings.summaryScope])
+  return useMemo(() => ozetHesapla(all, settings.summaryScope), [all, settings.summaryScope])
 }

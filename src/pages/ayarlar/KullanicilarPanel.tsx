@@ -89,7 +89,7 @@ export function KullanicilarPanel({ token }: { token: string }) {
                 <tr className={`border-t border-krem-200 align-top ${u.pasif ? 'opacity-70' : ''}`} data-kullanici={u.username}>
                   <td className="py-1.5"><b>{u.username}</b>{u.note && <div className="text-[11px] text-gri">{u.note}</div>}</td>
                   <td data-rol>{u.yerlesik ? <Badge tone="lacivert">{u.rol === 'admin' ? 'yönetici' : 'bilirkişi'} · yerleşik</Badge> : <span className="flex flex-wrap gap-1"><Badge tone={u.yetki === 'personel' ? 'altin' : 'cam'}>{u.yetki === 'personel' ? 'personel' : 'bilirkişi'}</Badge><Badge tone="gri">test</Badge></span>}</td>
-                  <td data-durum>{u.yerlesik ? <span className="text-xs text-gri">—</span> : u.pasif ? <Badge tone="kirmizi">pasif</Badge> : u.kalanGun === 0 ? <Badge tone="kirmizi">süresi doldu</Badge> : <Badge tone="yesil">aktif</Badge>}</td>
+                  <td data-durum>{u.yerlesik ? <span className="text-xs text-gri">—</span> : u.pasif ? <PasifDurumu u={u} /> : u.kalanGun === 0 ? <Badge tone="kirmizi">süresi doldu</Badge> : <Badge tone="yesil">aktif</Badge>}</td>
                   <td className="text-xs" data-sure>{u.yerlesik || !u.bitis ? <span className="text-gri">süresiz</span> : u.kalanGun === 0 ? <span className="font-semibold text-red-700" title={`Son gün: ${gunTarih(u.bitis)}`}>doldu</span> : <span className={u.kalanGun != null && u.kalanGun <= 7 ? 'font-semibold text-amber-700' : ''} title={`Son gün: ${gunTarih(u.bitis)}`}>{u.kalanGun} gün kaldı<div className="text-[11px] text-gri">son gün {gunTarih(u.bitis)}</div></span>}</td>
                   <td className="text-right font-mono" data-pdf title={u.docxCount ? `${u.pdfCount} PDF + ${u.docxCount} DOCX` : undefined}>
                     <span className={u.kalanPdf === 0 ? 'font-semibold text-red-700' : ''}>{u.pdfCount + (u.docxCount ?? 0)}{u.pdfSiniri != null && ` / ${u.pdfSiniri}`}</span>
@@ -117,7 +117,7 @@ export function KullanicilarPanel({ token }: { token: string }) {
           </table></div>
         )}
         <p className="mt-2 text-[11px] text-gri">Giriş geçmişi: her başarılı girişte tarih, IP adresi, yaklaşık konum (Netlify), işletim sistemi / tarayıcı ve cihaz kimliği kaydedilir (kullanıcı başına son 100). MAC adresi web tarayıcılarından okunamaz; aynı cihaz, tarayıcıda saklanan cihaz kimliğiyle tanınır (tarayıcı verisi silinirse ya da başka tarayıcı kullanılırsa yeni cihaz görünür). IP ve konum kişisel veridir; kullanıcıları bilgilendirin (KVKK).</p>
-        <p className="mt-1 text-[11px] text-gri">PDF rapor: Rapor Önizleme'de "PDF / Yazdır" ya da Ctrl+P ile açılan her yazdırma penceresi ve her DOCX çıktısı bir rapor sayılır; PDF sınırı bu toplama uygulanır. Sınır dolunca ya da rol "personel" ise düğmeler kapanır, sunucu da reddeder; Ctrl+P ile yazdırılırsa sayfa boş bir uyarı olarak basılır.</p>
+        <p className="mt-1 text-[11px] text-gri">PDF rapor: Rapor Önizleme'de "PDF / Yazdır" ya da Ctrl+P ile açılan her yazdırma penceresi ve her DOCX çıktısı bir rapor sayılır; PDF sınırı bu toplama uygulanır. Sınır dolunca ya da rol "personel" ise düğmeler kapanır, sunucu da reddeder; Ctrl+P ile yazdırılırsa sayfa boş bir uyarı olarak basılır. Son hakkını kullanan test kullanıcısının o raporu verilir, hesabı kendiliğinden pasif olur ("Pasif — PDF hakkı doldu"); sınırı artırmak, kaldırmak ya da sayacı sıfırlamak hesabı yeniden açar.</p>
         <p className="mt-1 text-[11px] text-gri">Süre: son gün dahil (Türkiye saati). Süresi dolan ya da pasifleştirilen kullanıcı giriş yapamaz; açık oturumu bir sonraki denetimde (sekmeye dönüş / sayfa açılışı) kapanır. Personel: veri girer, raporu yazdıramaz / dışa aktaramaz.</p>
       </div>
     </div>
@@ -155,6 +155,7 @@ function DuzenFormu({ u, onKaydet, onSifirla, onVazgec }: { u: KullaniciSatiri; 
         <Field label="Yeni parola (boş = değişmez)"><TextInput type="text" value={parola} onChange={setParola} autoComplete="new-password" aria-label={`${u.username} yeni parola`} /></Field>
         <label className="flex items-center gap-2 pb-2 text-sm"><input type="checkbox" checked={f.pasif} onChange={(e) => setF({ ...f, pasif: e.target.checked })} aria-label={`${u.username} pasif`} /> Pasif</label>
       </div>
+      {u.pasif && u.pasifNedeni === 'pdf-siniri' && <p className="text-xs text-bronz" data-otomatik-pasif>Bu hesap son rapor hakkını kullandığı için kendiliğinden pasif oldu. PDF sınırını kullanımın ({u.pdfCount + (u.docxCount ?? 0)}) üstüne çıkarırsanız, sınırı kaldırırsanız ya da sayacı sıfırlarsanız hesap kendiliğinden aktifleşir. Elle verilen pasif böyle kalkmaz.</p>}
       <div className="flex flex-wrap items-center gap-2">
         <button type="submit" className="btn-primary !py-1 text-xs" disabled={mesgul || (parola !== '' && parola.length < 6)}>{mesgul ? 'Kaydediliyor…' : 'Kaydet'}</button>
         <button type="button" className="btn-outline !py-1 text-xs" onClick={onSifirla} data-sifirla>PDF sayacını sıfırla ({u.pdfCount + (u.docxCount ?? 0)})</button>
@@ -162,6 +163,17 @@ function DuzenFormu({ u, onKaydet, onSifirla, onVazgec }: { u: KullaniciSatiri; 
         {parola !== '' && parola.length < 6 && <span className="text-xs text-amber-700">Parola en az 6 karakter.</span>}
       </div>
     </form>
+  )
+}
+
+/** Pasif rozeti + nedeni: "Pasif — PDF hakkı doldu (tarih)" ya da yönetici kararı. */
+function PasifDurumu({ u }: { u: KullaniciSatiri }) {
+  const pdf = u.pasifNedeni === 'pdf-siniri'
+  return (
+    <span className="flex flex-col items-start gap-0.5" data-pasif-nedeni={u.pasifNedeni ?? 'yonetici'}>
+      <Badge tone="kirmizi" title={pdf ? 'Son rapor hakkı kullanılınca otomatik pasif. Sınırı artırın ya da sayacı sıfırlayın.' : 'Yönetici tarafından pasifleştirildi.'}>{pdf ? 'Pasif — PDF hakkı doldu' : 'pasif'}</Badge>
+      {u.pasifTarihi && <span className="text-[11px] text-gri">{tarih(u.pasifTarihi)}</span>}
+    </span>
   )
 }
 

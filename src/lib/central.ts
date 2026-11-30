@@ -1,5 +1,6 @@
 /** Merkezi Ayarlar (Netlify Functions + Blobs) istemcisi. Çevrimdışı/yerel geliştirmede nazikçe düşer. */
 import type { Settings } from '@/store/settingsStore'
+import type { RaporIstegi, RaporIzniSonucu } from '@/lib/raporKayitlari'
 
 const base = '/api'
 
@@ -93,7 +94,9 @@ export function cihazKimligi(): string | undefined {
 export interface GirisKaydi { at: string; ip: string | null; konum: string | null; cihaz: string; tarayici: string; cihazId: string | null }
 export interface KullaniciSatiri { username: string; rol: UserRole; yerlesik: boolean; createdAt: string | null; createdBy: string | null; note: string | null; lastLoginAt: string | null; pdfCount: number; lastPdfAt: string | null; girisler?: GirisKaydi[]; cihazSayisi?: number
   /** Sınırlar (eski sunucuda yok): yetki, son geçerli gün, kalan gün, PDF sınırı / kalan, pasif, DOCX sayısı */
-  yetki?: 'yonetici' | KullaniciRolu; bitis?: string | null; kalanGun?: number | null; pdfSiniri?: number | null; kalanPdf?: number | null; pasif?: boolean; docxCount?: number }
+  yetki?: 'yonetici' | KullaniciRolu; bitis?: string | null; kalanGun?: number | null; pdfSiniri?: number | null; kalanPdf?: number | null; pasif?: boolean; docxCount?: number
+  /** Pasifin nedeni: 'pdf-siniri' (son rapor hakkı kullanılınca otomatik) · 'yonetici' (elle); pasif değilse null */
+  pasifNedeni?: 'pdf-siniri' | 'yonetici' | null; pasifTarihi?: string | null }
 export type KullaniciYaniti = { ok: true; users: KullaniciSatiri[] } | { ok: false; message: string; cevrimdisi?: boolean }
 
 async function kullaniciIstegi(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', token: string, body?: unknown, query = ''): Promise<KullaniciYaniti> {
@@ -135,7 +138,8 @@ export let sonGirisHatasi: string | null = null
 export const kullaniciEkleSinirli = (token: string, username: string, password: string, s: KullaniciSinirlari) => kullaniciIstegi('POST', token, { username, password, ...s })
 export const kullaniciDuzenle = (token: string, username: string, d: KullaniciSinirlari & { yeniParola?: string; pdfSifirla?: boolean }) => kullaniciIstegi('PATCH', token, { username, ...d })
 
-export interface OturumBilgisi { rol: KullaniciRolu; kalanPdf: number | null; pdfSiniri: number | null; bitis: string | null; kalanGun: number | null }
+/** `pdfCount`: kullanılan rapor çıktısı (PDF + DOCX); `test`: yönetici panelinden tanımlanan test kullanıcısı mı */
+export interface OturumBilgisi { rol: KullaniciRolu; kalanPdf: number | null; pdfSiniri: number | null; bitis: string | null; kalanGun: number | null; pdfCount?: number | null; test?: boolean }
 /** `auth-me`: `{gecerli:false, hata}` yalnız sunucu açıkça reddederse; sunucu yoksa `{gecerli:true}` (bilgi yok). */
 export async function oturumBilgisi(token: string): Promise<{ gecerli: boolean; hata?: string; bilgi?: OturumBilgisi }> {
   if (token.startsWith('local.')) return { gecerli: true }
@@ -145,22 +149,26 @@ export async function oturumBilgisi(token: string): Promise<{ gecerli: boolean; 
     const j = (await r.json()) as Partial<OturumBilgisi> & { error?: string }
     if (r.status === 401) return { gecerli: false, hata: j.error }
     if (!r.ok) return { gecerli: true }
-    return { gecerli: true, bilgi: { rol: j.rol ?? 'bilirkisi', kalanPdf: j.kalanPdf ?? null, pdfSiniri: j.pdfSiniri ?? null, bitis: j.bitis ?? null, kalanGun: j.kalanGun ?? null } }
+    return { gecerli: true, bilgi: { rol: j.rol ?? 'bilirkisi', kalanPdf: j.kalanPdf ?? null, pdfSiniri: j.pdfSiniri ?? null, bitis: j.bitis ?? null, kalanGun: j.kalanGun ?? null, pdfCount: j.pdfCount ?? null, test: j.test } }
   } catch { return { gecerli: true } }
 }
 
 /**
- * Rapor çıktısı izni + sayaç (`POST /api/usage`). Sunucu reddederse (personel / PDF sınırı / pasif / süre) `{izin:false, mesaj}`.
+ * Rapor çıktısı izni + sayaç + üretilen raporlar kütüğü (`POST /api/usage`).
+ * `rapor` verilirse dosyanın o anki kopyası gönderilir; sunucu SHA-256 özetini hesaplar, kopyayı dondurur (Hesabım › Raporlarım).
+ * Sunucu reddederse (personel / PDF sınırı / pasif / süre / kopya çok büyük) `{izin:false, mesaj}`.
+ * Son hak kullanıldıysa izin verilir ve `hesapPasif: true` + `mesaj` döner (hesap pasif oldu; oturum bu sayfadan sonra kapanır).
  * Sunucu yoksa (statik önizleme / çevrimdışı) izin verilir.
  */
-export async function raporIzni(token: string, olay: 'pdf' | 'docx'): Promise<{ izin: boolean; mesaj?: string; kalanPdf?: number | null; oturumBitti?: boolean }> {
+export async function raporIzni(token: string, olay: 'pdf' | 'docx', rapor?: RaporIstegi): Promise<RaporIzniSonucu> {
   if (token.startsWith('local.')) return { izin: true }
   try {
-    const r = await fetch(`${base}/usage`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ olay }), cache: 'no-store' })
+    const r = await fetch(`${base}/usage`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ olay, ...(rapor ?? {}) }), cache: 'no-store' })
     if (!(r.headers.get('content-type') ?? '').includes('application/json')) return { izin: true }
-    const j = (await r.json()) as { error?: string; kalanPdf?: number | null }
-    if (r.ok) return { izin: true, kalanPdf: j.kalanPdf ?? null }
+    const j = (await r.json()) as { error?: string; kalanPdf?: number | null; hesapPasif?: boolean; mesaj?: string; kayit?: RaporIzniSonucu['kayit'] }
+    if (r.ok) return { izin: true, kalanPdf: j.kalanPdf ?? null, kayit: j.kayit ?? null, ...(j.hesapPasif ? { hesapPasif: true, mesaj: j.mesaj } : {}) }
     if (r.status === 401 || r.status === 403) return { izin: false, mesaj: j.error ?? 'Rapor çıktısı alma yetkiniz yok.', kalanPdf: j.kalanPdf ?? 0, oturumBitti: r.status === 401 }
+    if (r.status === 413) return { izin: false, mesaj: j.error ?? 'Rapor verisi çok büyük.' }
     return { izin: true }
   } catch { return { izin: true } }
 }

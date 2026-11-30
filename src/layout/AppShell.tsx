@@ -38,7 +38,8 @@ export function AppShell() {
     const denetle = () => {
       const u = useAuthStore.getState().user
       if (u) void oturumBilgisi(u.token).then((r) => {
-        if (!r.gecerli) useAuthStore.getState().logout(r.hata ?? 'Oturum sona erdi.')
+        // Son rapor hakkıyla kapanan hesap: bulunulan sayfa açık kalır, çıkış sayfa değişince (aşağıda)
+        if (!r.gecerli) { if (!useAuthStore.getState().bekleyenCikis) useAuthStore.getState().logout(r.hata ?? 'Oturum sona erdi.') }
         else if (r.bilgi) useAuthStore.getState().sinirlariGuncelle(r.bilgi)
       })
     }
@@ -55,6 +56,9 @@ export function AppShell() {
   // Ek içeriklerinin (fotoğraf, kroki, PDF) sunucu yedeği
   useEffect(() => ekEsitlemesiniBaslat(), [])
   useEffect(() => { setNavOpen(false) }, [loc.pathname])
+  // Hesap bu oturumda kapandıysa (son rapor hakkı) başka sayfaya geçişte oturum gerekçesiyle kapanır
+  const bekleyenCikis = useAuthStore((s) => s.bekleyenCikis)
+  useEffect(() => { const b = useAuthStore.getState().bekleyenCikis; if (b && loc.pathname !== b.yol) useAuthStore.getState().logout(b.neden) }, [loc.pathname])
   useEffect(() => {
     if (!navOpen) return
     const kapat = (e: KeyboardEvent) => { if (e.key === 'Escape') setNavOpen(false) }
@@ -152,14 +156,20 @@ export function AppShell() {
           </div>
           {user && (
             <div className="ml-auto flex shrink-0 items-center gap-2" data-testid="oturum" title={`${user.username} · giriş: ${formatDateTR(user.loginAt.slice(0, 10))}`}>
-              <span className="hidden text-xs font-medium text-lacivert sm:inline">{user.username}</span>
-              <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{isAdmin ? 'Yönetici' : user.rol === 'personel' ? 'Personel' : 'Bilirkişi'}</span>
+              <NavLink to="/hesabim" aria-label="Hesabım" title="Hesabım — bilgilerim, rapor hakkı, ürettiğim raporlar" className={({ isActive }) => cn('flex items-center gap-2 rounded-md px-1 py-0.5 hover:bg-krem', isActive && 'bg-krem')} data-testid="hesabim-baglanti">
+                <span className="hidden text-xs font-medium text-lacivert underline-offset-2 hover:underline sm:inline">{user.username}</span>
+                <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{isAdmin ? 'Yönetici' : user.rol === 'personel' ? 'Personel' : 'Bilirkişi'}</span>
+              </NavLink>
               {!isAdmin && typeof user.kalanPdf === 'number' && <span className={cn('text-[10px]', user.kalanPdf > 0 ? 'text-gri' : 'font-semibold text-red-700')} title="Kalan rapor çıktısı hakkı (PDF + DOCX)" data-testid="kalan-pdf">PDF {user.kalanPdf}</span>}
               {!isAdmin && typeof user.kalanGun === 'number' && user.kalanGun <= 7 && <span className="text-[10px] text-amber-700" title={`Hesap son günü: ${user.bitis ?? ''}`}>{user.kalanGun} gün</span>}
               <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => { logout(); navigate('/giris', { replace: true }) }}>Çıkış</button>
             </div>
           )}
         </header>
+        {bekleyenCikis && <div className="no-print mx-4 mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-900 lg:mx-8" role="alert" data-testid="hesap-kapandi">
+          <span><b>{bekleyenCikis.neden}</b> Bu sayfayı görmeye devam edebilirsiniz; başka bir sayfaya geçtiğinizde oturumunuz kapanır.</span>
+          <button className="btn-outline !py-0.5 text-xs" onClick={() => logout(bekleyenCikis.neden)}>Çıkış yap</button>
+        </div>}
         {warn && <div className="no-print mx-4 mt-3 flex items-center justify-between rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-sm text-bronz lg:mx-8" role="status">{warn}<button className="ml-3 text-xs underline" onClick={() => setWarn(null)}>kapat</button></div>}
         <main className="scroll-thin flex-1 overflow-y-auto px-4 py-5 lg:px-8">
           <Outlet />

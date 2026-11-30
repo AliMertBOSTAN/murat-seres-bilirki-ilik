@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { raporEngeli, useAuthStore } from '@/store/authStore'
 import { oturumBilgisi, raporIzni } from '@/lib/central'
 import { konumOku } from '@/engine/konum'
-import { useAllResults, useSummary, keyOf, groupTitle } from '@/engine/selectors'
+import { evaluateAll, ozetHesapla, keyOf, groupTitle } from '@/engine/selectors'
+import { GECMIS_RAPOR_CIKTI_IZNI, raporIstegi, raporNoMetni, type RaporKaydi } from '@/lib/raporKayitlari'
 import { PARTY_LABELS, CONTENT_VERSION } from '@/content'
 import { cardRoute } from '@/engine/routes'
 import { ReportHeader, ReportFooter } from '@/components/ReportHeader'
@@ -29,59 +30,91 @@ const bos = (v: unknown) => v === null || v === undefined || String(v).trim() ==
 
 interface Eksik { id: string; level: 'hata' | 'uyari'; label: string; to: string }
 
+/** Açık dosyanın rapor önizlemesi: içerik seçimi, eksikler, PDF / DOCX çıktısı. */
 export function RaporOnizlemePage() {
+  const c = useCaseStore((s) => s.caseData)
+  return <RaporOnizleme c={c} />
+}
+
+/** Salt okunur görünüm: geçmiş raporun dondurulmuş kopyası (Hesabım › Raporlarım). */
+export interface SaltOkunur { kayit: RaporKaydi }
+const hicbirSey = () => {}
+
+/**
+ * Rapor belgesi. `salt` verilirse `c` dondurulmuş bir kopyadır: düzenlenen dosya deposuna dokunulmaz (seçim değiştirilemez),
+ * çıktı düğmeleri yoktur, sayaç işlemez; yazdırma `GECMIS_RAPOR_CIKTI_IZNI` kapalıyken boş uyarı basar.
+ */
+export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   // Rapor çıktısı yetkisi (Ayarlar › Kullanıcılar): personel rolü ve PDF sınırı. Düğmeler önce sunucudan izin alır (sayaç orada artar);
   // Ctrl+P engellenemez: sınır doluysa beforeprint'te gövdeye `yazdirma-engelli` eklenir, yazdırma CSS'i raporu gizleyip uyarı basar.
   const user = useAuthStore((s) => s.user)
   const engel = raporEngeli(user)
   const [uyari, setUyari] = useState<string | null>(null)
   const onayli = useRef(0)
+  const yol = useLocation().pathname
+  // Çıktıyla birlikte sunucuya gönderilen kopya hep güncel dosya olsun (beforeprint dinleyicisi bir kez kurulur)
+  const cRef = useRef(c)
+  useEffect(() => { cRef.current = c }, [c])
   useEffect(() => {
+    if (salt) return
     const u = useAuthStore.getState().user
     if (u) void oturumBilgisi(u.token).then((r) => { if (r.gecerli && r.bilgi) useAuthStore.getState().sinirlariGuncelle(r.bilgi) })
-  }, [])
+  }, [salt])
+  /** Sunucu yanıtını oturuma işler; son hak kullanıldıysa hesap kapandı uyarısı (çıkış sayfa değişince). */
+  const yanitiIsle = (r: Awaited<ReturnType<typeof raporIzni>>) => {
+    const st = useAuthStore.getState()
+    if (r.kalanPdf !== undefined) st.sinirlariGuncelle({ kalanPdf: r.kalanPdf })
+    if (r.izin && r.hesapPasif) st.cikisiBeklet(r.mesaj ?? 'Rapor hakkınız doldu. Hesabınız pasif duruma alındı.', yol)
+  }
   useEffect(() => {
+    const sinif = salt ? 'gecmis-rapor-engelli' : 'yazdirma-engelli'
     let son = 0
     const once = () => {
+      if (salt) { if (!GECMIS_RAPOR_CIKTI_IZNI) document.body.classList.add(sinif); return }
       const st = useAuthStore.getState()
       const u = st.user
       if (Date.now() - onayli.current < 5000) { onayli.current = 0; return } // düğmeyle izin alınmış, sayaç artmış
       const e = raporEngeli(u)
-      if (e) { document.body.classList.add('yazdirma-engelli'); setUyari(e); return }
+      if (e) { document.body.classList.add(sinif); setUyari(e); return }
       if (!u || Date.now() - son < 2000) return
       son = Date.now()
       // Ctrl+P: bekletilemez; sayılır, sunucu reddederse bir sonraki yazdırma engellenir
-      void raporIzni(u.token, 'pdf').then((r) => { if (r.kalanPdf !== undefined) st.sinirlariGuncelle({ kalanPdf: r.kalanPdf }); if (!r.izin) setUyari(r.mesaj ?? null) })
+      void raporIzni(u.token, 'pdf', raporIstegi(cRef.current)).then((r) => { yanitiIsle(r); if (!r.izin) setUyari(r.mesaj ?? null); else if (r.hesapPasif) setUyari(null) })
     }
-    const sonra = () => document.body.classList.remove('yazdirma-engelli')
+    const sonra = () => document.body.classList.remove(sinif)
     window.addEventListener('beforeprint', once)
     window.addEventListener('afterprint', sonra)
     return () => { window.removeEventListener('beforeprint', once); window.removeEventListener('afterprint', sonra); sonra() }
-  }, [])
-  /** Düğmeyle çıktı: önce yerel engel, sonra sunucu izni (personel / sınır / pasif / süre). */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [salt])
+  /** Düğmeyle çıktı: önce yerel engel, sonra sunucu izni (personel / sınır / pasif / süre). Dosyanın kopyası kütüğe yazılır. */
   const ciktiIzni = async (olay: 'pdf' | 'docx'): Promise<boolean> => {
+    if (salt) return false
     const st = useAuthStore.getState()
     const e = raporEngeli(st.user)
     if (e) { setUyari(e); return false }
     if (!st.user) return true
-    const r = await raporIzni(st.user.token, olay)
-    if (r.kalanPdf !== undefined) st.sinirlariGuncelle({ kalanPdf: r.kalanPdf })
+    const r = await raporIzni(st.user.token, olay, raporIstegi(cRef.current))
+    yanitiIsle(r)
     if (!r.izin) { setUyari(r.mesaj ?? 'Rapor çıktısı alınamadı.'); if (r.oturumBitti) st.logout(r.mesaj ?? null); return false }
     setUyari(null)
     return true
   }
   const yazdir = async () => { if (await ciktiIzni('pdf')) { onayli.current = Date.now(); window.print() } }
-  const c = useCaseStore((s) => s.caseData)
-  const setField = useCaseStore((s) => s.setField)
-  const setFields = useCaseStore((s) => s.setFields)
+  const storeSetField = useCaseStore((s) => s.setField)
+  const storeSetFields = useCaseStore((s) => s.setFields)
+  // Salt okunur kopyada içerik seçimi değiştirilemez (düzenlenen dosyaya hiçbir şey yazılmaz)
+  const setField: typeof storeSetField = salt ? hicbirSey : storeSetField
+  const setFields: typeof storeSetFields = salt ? hicbirSey : storeSetFields
   const settings = useSettingsStore((s) => s.settings)
   const order = useMemo(() => raporSirasi({ customGroups: settings.customGroups }), [settings.customGroups])
-  const all = useAllResults()
-  const summary = useSummary()
+  const all = useMemo(() => evaluateAll(c, settings), [c, settings])
+  const summary = useMemo(() => ozetHesapla(all, settings.summaryScope), [all, settings.summaryScope])
   const [showProv, setShowProv] = useState(false)
-  const [vurgula, setVurgula] = useState(true)
+  const [vurgula, setVurgula] = useState(!salt)
   const [panel, setPanel] = useState<'icerik' | 'eksikler'>('icerik')
-  const generatedAt = useMemo(() => new Date().toISOString(), [])
+  const simdi = useMemo(() => new Date().toISOString(), [])
+  const generatedAt = salt?.kayit.tarih ?? simdi
   const labelSet = (PARTY_LABELS as { sets: { id: string; labels: string[] }[] }).sets.find((s) => s.id === (c.dosya.dosyaTuru ?? 'ceza'))!
   const groups = raporGruplari(all, settings, order)
   const title = [c.dosya.mahkemeNo, c.dosya.mahkemeAdi, c.dosya.raporTuru].filter(Boolean).join(' ')
@@ -182,6 +215,14 @@ export function RaporOnizlemePage() {
 
   return (
     <div>
+      {salt ? <>
+        <PageHeader title={`Geçmiş Rapor ${raporNoMetni(salt.kayit.no)}`} subtitle={`${new Date(salt.kayit.tarih).toLocaleString('tr-TR')} tarihinde ${salt.kayit.olay.toUpperCase()} olarak üretilen raporun dondurulmuş kopyası · ${pages.length} sayfa`}
+          actions={<><Badge tone="gri">Salt okunur</Badge><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><Link to="/hesabim" className="btn-outline">← Hesabım</Link></>} />
+        <div className="no-print -mt-2 mb-4 rounded-lg border border-krem-200 bg-white/70 px-3 py-2 text-xs text-gri" data-testid="salt-okunur">
+          Bu görünüm raporun üretildiği andaki dosya verisini gösterir; açık dosyanız değişmez. Metinler güncel içerik paketi ve ayarlarla yeniden dizilir.
+          {salt.kayit.hash && <> Özet (SHA-256): <span className="break-all font-mono">{salt.kayit.hash}</span></>}
+        </div>
+      </> : <>
       <PageHeader title="Rapor Önizleme — A4 Belge Modu" subtitle={`${pages.length} sayfa. Excel sayfa sırası: Kapak → Taraflar → 1. → 2. → 3. (ST-02) → 4 → 5 → 6 → 9Y → modüller → Sonuç.`}
         actions={<><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" disabled={!!engel} title={engel ?? undefined} onClick={() => void ciktiIzni('docx').then((ok) => { if (ok) return Promise.all([import('@/lib/docx'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportDocx(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller)) })}>DOCX</button><button className="btn-primary" disabled={!!engel} title={engel ?? undefined} onClick={() => void yazdir()}>PDF / Yazdır</button></>} />
       {(uyari ?? engel) && <div role="alert" data-testid="rapor-engel" className="no-print -mt-2 mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{uyari ?? engel}</div>}
@@ -190,9 +231,10 @@ export function RaporOnizlemePage() {
         {eksikler.length ? <Badge tone={hataSayisi ? 'kirmizi' : 'altin'} title={`${hataSayisi} zorunlu, ${eksikler.length - hataSayisi} öneri`}>{eksikler.length} eksik alan</Badge> : <Badge tone="yesil">Tüm alanlar dolu</Badge>}
         {eksikler.length > 0 && <button className="text-xs text-lacivert underline-offset-2 hover:underline" onClick={() => setPanel('eksikler')}>Eksikleri gör</button>}
       </div>
+      </>}
 
-      <div className="print-block grid gap-4 lg:grid-cols-[320px_1fr]">
-        <aside className="no-print kart self-start p-3 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto scroll-thin">
+      <div className={cn('print-block grid gap-4', !salt && 'lg:grid-cols-[320px_1fr]')}>
+        {!salt && <aside className="no-print kart self-start p-3 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto scroll-thin">
           <Tabs value={panel} onChange={setPanel} tabs={[{ id: 'icerik', label: 'İçerik' }, { id: 'eksikler', label: 'Eksikler', count: eksikler.length }]} />
           {panel === 'icerik' ? (
             <div className="mt-3">
@@ -238,12 +280,12 @@ export function RaporOnizlemePage() {
               )}
             </div>
           )}
-        </aside>
+        </aside>}
 
         <div className="belge belge-kaydir min-w-0">
           {pages.map((p, i) => (
             <div key={i} className="a4">
-              <ReportHeader pageNo={i + 1} total={pages.length} logo={p.logo} frozenDate={generatedAt} />
+              <ReportHeader pageNo={i + 1} total={pages.length} logo={p.logo} frozenDate={generatedAt} caseData={c} />
               <div className="mt-2 flex items-center justify-between text-[9px] text-gray-600"><span>{p.title}</span><span>{c.dosya.dosyaNo}</span></div>
               {p.body}
               <div className="absolute inset-x-[14mm] bottom-[8mm]"><ReportFooter /></div>
