@@ -109,6 +109,16 @@ Yönetici, **Ayarlar › Kullanıcılar** sekmesinden test kullanıcısı (kulla
 - Parola düz metin saklanmaz (PBKDF2-SHA256, tuzlu); sonradan görüntülenemez. Silinen kullanıcının açık oturumu bir sonraki denetimde (açılış / sekmeye dönüş) kapanır.
 - Uç noktalar: `POST /api/auth-login`, `GET /api/auth-me`, `GET|POST|DELETE /api/users`, `POST /api/usage`. Ortak çekirdek `netlify/functions/_usersCore.ts` (yerel `npm run dev` aynı kodu kullanır). Statik önizlemede (`npm run preview`) kullanıcı deposu yoktur.
 
+### Veri girişi rolü ve bilirkişiye atama
+
+Test kullanıcısının rolü (Ayarlar › Kullanıcılar): **Bilirkişi** (tam kullanıcı) · **Veri Girişi** · **Personel** (eski; analiz eder, rapor çıktısı alamaz — mevcut kayıtlar aynen çalışır).
+
+- **Veri Girişi** (`rol: 'veri-girisi'`): menüde yalnız Giriş · Kapak, Veri Girişi, Fotoğraflar · Kroki · Ekler, Bilirkişiye Ata ve Hesabım. Etken grupları, modüller, sonuç, bağ haritası, açıklamalar, rapor önizleme ve ayarlar kapalıdır; doğrudan adresle gidilirse Giriş'e yönlendirilir (`src/lib/yetki.ts`). Rapor çıktısı alamaz (`POST /api/usage` → 403 `kod: 'veri-girisi'`); Excel'e aktar / JSON yedeği düğmeleri gizli.
+- **Atama** (`/atama`, `src/pages/AtamaPage.tsx`, `src/lib/atama.ts`): kayıt ve ekler sunucuya yüklenir, bilirkişi seçilir (+ isteğe bağlı not), `POST /api/atama` dosyayı ve eklerini bilirkişinin sunucu alanına **taşır** (dosyanın içine `atama {atayan, atanan, atanmaTarihi, durum, not}` yazılır). Veri girişi kullanıcısında yalnız "Atadığım dosyalar" izi kalır; o dosyaya yazma (`PUT /api/cases`, `/api/case-files`, geri yükleme) 423 ile reddedilir.
+- **Bilirkişi**: atanan dosya Kayıtlı dosyalar listesinde "Yeni atanan — <atayan>" rozetiyle görünür; açınca durum iki tarafta "Bilirkişi inceliyor" olur. Raporu kendi hakkından üretir.
+- **Yönetici**: Kullanıcılar sekmesinde "Dosya atamaları" kütüğü (kim, kime, ne zaman, durum; dosya adı / not gösterilmez).
+- Uç nokta `/api/atama`: `GET` (atadıklarım / gelenler) · `GET ?islem=bilirkisiler` (yalnız veri girişi / yönetici; yalnız `username`, `ad`) · `GET ?islem=tumu` (yönetici) · `POST {caseId, hedef, not?, baseUpdatedAt?}` · `POST ?islem=goruldu {caseId}`. Atanabilir: yerleşik `bilirkisi`, `admin` ve rolü bilirkişi olan aktif, süresi dolmamış test kullanıcıları. Yetki kararları depodaki güncel role göredir. Çekirdek `netlify/functions/_atamaCore.ts` (cases / case-files uçlarını da sarmalar), test `tests/unit/atama.test.ts`, `tests/e2e/veri-girisi.spec.ts`.
+
 ## Kaza dosyaları sunucuda (kullanıcıya özel eşitleme ve yedek)
 
 Dosyalar önce tarayıcıda (IndexedDB) kaydedilir; oturum gerçek bir sunucu hesabıyla açıksa (~3 sn sonra) kullanıcının kendi sunucu alanına da yüklenir (Netlify Blobs `cases`, güçlü tutarlılık; yerelde `.local-data/cases/`). Böylece tarayıcı temizlense ya da bilgisayar değişse de dosyalar kaybolmaz.

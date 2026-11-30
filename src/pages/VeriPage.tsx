@@ -5,6 +5,8 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { useAuthStore } from '@/store/authStore'
+import { veriGirisiMi } from '@/lib/yetki'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { kosulSecimEslesir } from '@/engine/selectors'
@@ -58,6 +60,8 @@ export function VeriPage() {
   const addEntity = useCaseStore((s) => s.addEntity)
   const removeEntity = useCaseStore((s) => s.removeEntity)
   const settings = useSettingsStore((s) => s.settings)
+  // Veri girişi rolü: analiz kartlarına bağlantı yok; sonraki adım Bilirkişiye Ata
+  const veriGirisi = veriGirisiMi(useAuthStore((s) => s.user))
   const update = useSettingsStore((s) => s.update)
   const limit = settings.entityLimit
   const loc = useLocation()
@@ -184,7 +188,7 @@ export function VeriPage() {
         </Field>
       }
     }
-    const hint = st02 ? <span>ST-02 kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{st02.title}</a></span> : undefined
+    const hint = st02 && !veriGirisi ? <span>ST-02 kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{st02.title}</a></span> : undefined
     if (f.listId === 'inceleme-durumu' || f.listId === 'tanim-d23-d32' || f.listId === 'tanim-d23-d30') return <Field label={label} source={source} hint={hint}><Segmented options={listItems('inceleme-durumu', settings.listOverrides)} value={String(value ?? '')} onChange={set} size="xs" /></Field>
     if (options.length > 0) return <Field label={label} source={`${source}${f.listId ? ' ← ' + f.listId : st02 ? ' ← Tanım bloğu' : ''}`} hint={hint}><ComboInput options={options} value={value ?? ''} onChange={set} /></Field>
     return <Field label={label} source={source} hint={hint}><TextInput value={value ?? ''} onChange={set} type={/modelYili|motorGucu|hiz$|frenUzunlugu|azamiHiz|daireNo|yolcuAdedi|belgeNo|boy$|kilo$/i.test(path) ? 'number' : 'text'} /></Field>
@@ -194,7 +198,7 @@ export function VeriPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="Grş 1" title="Ana Veri Girişi" subtitle="Etiketler Excel'in 'Bil List' sayfasındaki numaralı şablondan (1.x yer-zaman, 2–3.x gün/hava/yol, 4.x sürücü, 5.x araç, 6.x yaya, 7.x yolcu). Taraf etiketleri dosya türüne göre değişir; varlık sayısı dinamiktir." next={{ to: '/rapor/aciklamalar', label: '1. Açıklamalar' }}
+      <PageHeader sheet="Grş 1" title="Ana Veri Girişi" subtitle="Etiketler Excel'in 'Bil List' sayfasındaki numaralı şablondan (1.x yer-zaman, 2–3.x gün/hava/yol, 4.x sürücü, 5.x araç, 6.x yaya, 7.x yolcu). Taraf etiketleri dosya türüne göre değişir; varlık sayısı dinamiktir." next={veriGirisi ? { to: '/atama', label: 'Bilirkişiye Ata' } : { to: '/rapor/aciklamalar', label: '1. Açıklamalar' }}
         actions={<><Link to="/dosya/ekler" className="btn-outline !py-1 text-xs" title="Olay yeri fotoğrafları, kroki, tutanak">Fotoğraflar · Ekler{c.ekler?.length ? ` (${c.ekler.length})` : ''}</Link><Toggle checked={showLegacy} onChange={(v) => update({ showLegacy: v })} label={<span className="text-xs" title="Yeni Excel'de bulunmayan v1 alanları (plaka, model yılı, oluş şekli…) ve v1 kartları">v1 alanları</span>} /></>} />
       <Tabs tabs={[...SECTIONS.map((s) => ({ id: s.id, label: s.title, count: SECTION_KIND[s.id] ? c[SECTION_KIND[s.id]!].length : undefined })), ...(izAcik ? [{ id: 'izler', label: 'İzler', count: izVerisi(c).izler.length }] : [])]} value={tab} onChange={setTab} />
       {tab === 'izler' ? <div className="kart mt-4 p-5"><IzVeriGirisi /></div> : <div className="kart mt-4 p-5">

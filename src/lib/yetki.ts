@@ -1,0 +1,28 @@
+/**
+ * Rol tabanlı sayfa yetkisi (istemci). Sunucu ayrıca denetler: rapor çıktısı (/api/usage) ve dosya atama (/api/atama).
+ *
+ * Veri girişi rolü ('veri-girisi') yalnız veri girişi sayfalarını görür: Giriş · Kapak, Veri Girişi, Fotoğraflar · Ekler,
+ * Bilirkişiye Ata ve Hesabım. Etken grupları, modüller, sonuç, bağ haritası, açıklamalar, rapor önizleme ve ayarlar kapalıdır;
+ * bu yollara doğrudan gidilirse Giriş sayfasına yönlendirilir.
+ */
+import type { KullaniciRolu, UserRole } from '@/lib/central'
+
+export const VERI_GIRISI_YOLLARI = ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/atama', '/hesabim'] as const
+
+type Kim = { role?: UserRole; rol?: KullaniciRolu } | null | undefined
+
+export const veriGirisiMi = (u: Kim) => !!u && u.role !== 'admin' && u.rol === 'veri-girisi'
+
+/** Bu yol bu kullanıcıya açık mı? (Yönetici yolları ayrıca RequireAdmin ile korunur.) */
+export function yolIzinli(u: Kim, yol: string): boolean {
+  if (!veriGirisiMi(u)) return true
+  return VERI_GIRISI_YOLLARI.some((p) => yol === p || yol.startsWith(`${p}/`))
+}
+
+export function rolEtiketi(u: Kim): string {
+  if (!u) return ''
+  if (u.role === 'admin') return 'Yönetici'
+  return u.rol === 'personel' ? 'Personel' : u.rol === 'veri-girisi' ? 'Veri Girişi' : 'Bilirkişi'
+}
+
+export const YETKISIZ_SAYFA = 'Bu sayfa veri girişi rolüne kapalıdır. Veri girişini tamamlayınca dosyayı "Bilirkişiye Ata" sayfasından bir bilirkişiye atayın.'

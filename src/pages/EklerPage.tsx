@@ -11,12 +11,15 @@ import { PageHeader } from '@/ui/primitives'
 import { EkListesi } from '@/components/EkListesi'
 import { gorselMi, rapordaMi } from '@/lib/ekler'
 import { kartEkBasligi } from '@/lib/rapor'
+import { useAuthStore } from '@/store/authStore'
+import { veriGirisiMi } from '@/lib/yetki'
 
 export function EklerPage() {
   const ekler = useCaseStore((s) => s.caseData.ekler) ?? []
   const entries = useCaseStore((s) => s.caseData.factorEntries)
   const setField = useCaseStore((s) => s.setField)
   const all = useAllResults()
+  const veriGirisi = veriGirisiMi(useAuthStore((s) => s.user))
   const guncelle = (f: (onceki: EkMeta[]) => EkMeta[]) => setField('ekler', f(useCaseStore.getState().caseData.ekler ?? []))
   const kartlar = entries.filter((e) => e.ekler?.length).map((e) => ({ e, k: all.get(keyOf(e.factorId, e.entityIndex)) })).filter((x) => x.k)
   const sayi = (l: EkMeta[]) => ({ gorsel: l.filter((x) => gorselMi(x.type, x.name)).length, rapor: l.filter(rapordaMi).length })
@@ -27,7 +30,8 @@ export function EklerPage() {
       <div className="kart p-5">
         <EkListesi ekler={ekler} guncelle={guncelle} baslik="Genel ekler (olay yeri, kroki, tutanak)" genis bosMetin="Henüz ek yok. '+ Dosya' ile seçin ya da dosyaları bu alana sürükleyin." />
       </div>
-      <div className="kart mt-4 p-5">
+      {/* Kart ekleri analiz sayfalarındadır; veri girişi rolünde gizli */}
+      {!veriGirisi && <div className="kart mt-4 p-5">
         <div className="etiket mb-2">Kartlardaki ekler</div>
         {kartlar.length === 0 ? <p className="text-sm text-gri">Hiçbir karta ek eklenmedi. Kartlardaki "Ekler / kanıt" alanından eklenir; raporda kartın altına "Ek: Fotoğraf n" satırı yazılır.</p> : (
           <ul className="space-y-1 text-sm">
@@ -37,7 +41,7 @@ export function EklerPage() {
             })}
           </ul>
         )}
-      </div>
+      </div>}
     </div>
   )
 }

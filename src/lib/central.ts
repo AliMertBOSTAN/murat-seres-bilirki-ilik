@@ -131,8 +131,9 @@ export async function oturumGecerli(token: string): Promise<boolean> {
 }
 
 /* ---------------- Test kullanıcısı sınırları: süre, PDF sınırı, pasif, rol ---------------- */
-/** 'bilirkisi': tam kullanıcı · 'personel': veri girer, raporu yazdıramaz / dışa aktaramaz. */
-export type KullaniciRolu = 'bilirkisi' | 'personel'
+/** 'bilirkisi': tam kullanıcı · 'personel': veri girer + analiz eder, raporu yazdıramaz / dışa aktaramaz ·
+ *  'veri-girisi': yalnız veri girişi ve ekler; dosyayı bir bilirkişiye atar (analiz / rapor sayfaları kapalı; bkz. lib/yetki, lib/atama). */
+export type KullaniciRolu = 'bilirkisi' | 'personel' | 'veri-girisi'
 /** Yönetici düzenlemesi: `bitis` / `pdfSiniri` için null sınırı kaldırır. */
 export interface KullaniciSinirlari { bitis?: string | null; pdfSiniri?: number | null; pasif?: boolean; rol?: KullaniciRolu; note?: string }
 /** Son reddedilen girişin sunucu gerekçesi (ör. "Hesap pasif", "Hesabın süresi doldu"). */

@@ -22,7 +22,7 @@ const memFiles = (): FilesKV & { raw: Map<string, { data: ArrayBuffer; metadata:
 }
 const S = { admin: 'yonetici-sir', user: 'kullanici-sir' }
 const req = (method: string, url: string, body?: unknown, token?: string, headers: Record<string, string> = {}) =>
-  new Request(`http://x/api/${url}`, { method, headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}), ...headers }, body: body === undefined ? undefined : body instanceof Uint8Array ? body : JSON.stringify(body) })
+  new Request(`http://x/api/${url}`, { method, headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}), ...headers }, body: body === undefined ? undefined : body instanceof Uint8Array ? (body as unknown as BodyInit) : JSON.stringify(body) })
 const tokenAl = async (kv: KV, username: string, password: string) => ((await (await handleLogin(req('POST', 'auth-login', { username, password }), kv, S)).json()) as { token: string; rol?: string })
 const dosya = (id: string, title = 'Kaza 1') => ({ id, title, dosya: { il: 'Ankara' }, factorEntries: [], ekler: [{ id: 'ek1', name: 'foto.jpg', type: 'image/jpeg', size: 3 }], updatedAt: '2026-11-01T10:00:00.000Z' })
 

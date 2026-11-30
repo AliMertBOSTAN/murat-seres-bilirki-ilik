@@ -1,9 +1,10 @@
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { ciktiKorumali, useAuthStore } from '@/store/authStore'
 import { korumaUygula } from '@/lib/baskiKorumasi'
+import { rolEtiketi, veriGirisiMi, yolIzinli, YETKISIZ_SAYFA } from '@/lib/yetki'
 import { useSummary } from '@/engine/selectors'
 import { GROUP_TITLES, GROUP_META } from '@/content'
 import { groupBase } from '@/engine/routes'
@@ -98,8 +99,11 @@ export function AppShell() {
     ...settings.customGroups.map((g): NavItem => { const kind = g.perEntity ? KIND[g.perEntity] : null; return { to: kind ? `/analiz/grup/${g.id}/1` : `/analiz/grup/${g.id}`, label: `${g.title}${kind && c[kind].length > 1 ? ` · ${c[kind].length} ${TEKIL[kind]}` : ''}`, badge: 'yeni' } }),
   ]
   const taslakGruplar = GROUP_META.filter((g) => g.count === g.drafts).map((g) => g.group)
-  const groups: NavGroup[] = [
-    { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş · Kapak', sheet: 'Giriş' }, { to: '/dosya/veri', label: 'Veri Girişi', sheet: 'Grş 1 · Bil List' }, { to: '/dosya/ekler', label: 'Fotoğraflar · Kroki · Ekler' }] },
+  const veriGirisi = veriGirisiMi(user)
+  const dosyaGrubu: NavGroup = { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş · Kapak', sheet: 'Giriş' }, { to: '/dosya/veri', label: 'Veri Girişi', sheet: 'Grş 1 · Bil List' }, { to: '/dosya/ekler', label: 'Fotoğraflar · Kroki · Ekler' }] }
+  // Veri girişi rolü: yalnız veri girişi sayfaları + Bilirkişiye Ata (bkz. lib/yetki)
+  const groups: NavGroup[] = veriGirisi ? [dosyaGrubu, { title: 'Atama', items: [{ to: '/atama', label: 'Bilirkişiye Ata · Atadıklarım' }] }] : [
+    dosyaGrubu,
     { title: 'Rapor', items: raporItems },
     { title: 'Modüller', items: MODULES.map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: m.name, sheet: m.pages[0]?.sheetName, badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
     ...(settings.showDrafts ? [{ title: 'Taslak gruplar', items: taslakGruplar.map((g) => ({ to: `/analiz/grup/${g}`, label: GROUP_TITLES[g] ?? g, sheet: 'Tanım' })) }] : []),
@@ -152,19 +156,19 @@ export function AppShell() {
             <Kimlik className="hidden xl:flex" label="Yer" value={[c.dosya.il, c.dosya.ilce].filter(Boolean).join(' / ') || '—'} />
             <Kimlik className="hidden xl:flex" label="Tarih" value={formatDateTR(c.kazaYeri.tarih) || '—'} />
           </div>
-          <div className="flex shrink-0 items-center gap-2 rounded-lg border border-krem-200 bg-white px-2 py-1 shadow-sm sm:px-3 sm:py-1.5" title="Canlı sonuç sayacı">
+          {!veriGirisi && <div className="flex shrink-0 items-center gap-2 rounded-lg border border-krem-200 bg-white px-2 py-1 shadow-sm sm:px-3 sm:py-1.5" title="Canlı sonuç sayacı">
             <span className="etiket hidden sm:inline">Sonuç</span>
             <span className="flex items-center gap-1 text-xs font-semibold"><span className="h-2.5 w-2.5 rounded-full bg-d-etken" /> ETKEN <AnimatedNumber value={summary.etken} /></span>
             <span className="flex items-center gap-1 text-xs font-semibold" title="İNCELENMELİ"><span className="h-2.5 w-2.5 rounded-full bg-d-incelenmeli" /> <span className="kisalt" data-kisa="İNC.">İNCELENMELİ</span> <AnimatedNumber value={summary.incelenmeli} /></span>
             {summary.tanimsiz > 0 && <span className="text-[10px] text-amber-700" title="Kural tanımsız kart">⚠ {summary.tanimsiz}</span>}
-          </div>
+          </div>}
           {user && (
             <div className="ml-auto flex shrink-0 items-center gap-2" data-testid="oturum" title={`${user.username} · giriş: ${formatDateTR(user.loginAt.slice(0, 10))}`}>
               <NavLink to="/hesabim" aria-label="Hesabım" title="Hesabım — bilgilerim, rapor hakkı, ürettiğim raporlar" className={({ isActive }) => cn('flex items-center gap-2 rounded-md px-1 py-0.5 hover:bg-krem', isActive && 'bg-krem')} data-testid="hesabim-baglanti">
                 <span className="hidden text-xs font-medium text-lacivert underline-offset-2 hover:underline sm:inline">{user.username}</span>
-                <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{isAdmin ? 'Yönetici' : user.rol === 'personel' ? 'Personel' : 'Bilirkişi'}</span>
+                <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{rolEtiketi(user)}</span>
               </NavLink>
-              {!isAdmin && typeof user.kalanPdf === 'number' && <span className={cn('text-[10px]', user.kalanPdf > 0 ? 'text-gri' : 'font-semibold text-red-700')} title="Kalan rapor çıktısı hakkı (PDF + DOCX)" data-testid="kalan-pdf">PDF {user.kalanPdf}</span>}
+              {!isAdmin && !veriGirisi && typeof user.kalanPdf === 'number' && <span className={cn('text-[10px]', user.kalanPdf > 0 ? 'text-gri' : 'font-semibold text-red-700')} title="Kalan rapor çıktısı hakkı (PDF + DOCX)" data-testid="kalan-pdf">PDF {user.kalanPdf}</span>}
               {!isAdmin && typeof user.kalanGun === 'number' && user.kalanGun <= 7 && <span className="text-[10px] text-amber-700" title={`Hesap son günü: ${user.bitis ?? ''}`}>{user.kalanGun} gün</span>}
               <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => { logout(); navigate('/giris', { replace: true }) }}>Çıkış</button>
             </div>
@@ -176,7 +180,7 @@ export function AppShell() {
         </div>}
         {warn && <div className="no-print mx-4 mt-3 flex items-center justify-between rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-sm text-bronz lg:mx-8" role="status">{warn}<button className="ml-3 text-xs underline" onClick={() => setWarn(null)}>kapat</button></div>}
         <main className="scroll-thin flex-1 overflow-y-auto px-4 py-5 lg:px-8">
-          <Outlet />
+          {yolIzinli(user, loc.pathname) ? <Outlet /> : <Navigate to="/dosya/giris" replace state={{ warn: YETKISIZ_SAYFA }} />}
         </main>
       </div>
     </div>

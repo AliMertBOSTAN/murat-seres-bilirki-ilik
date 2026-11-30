@@ -3,7 +3,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { useCaseStore } from '@/store/caseStore'
 import { listCases, deleteCase, loadCaseById, type CaseRow } from '@/store/db'
 import { Badge } from '@/ui/primitives'
-import { birlestir, copKutusu, sonYedek, uyarilar, type BirlesikSatir, type SyncDurum } from '@/lib/caseSyncMerge'
+import { birlestir, copKutusu, sonYedek, uyarilar, type BirlesikSatir, type SunucuSatir, type SyncDurum } from '@/lib/caseSyncMerge'
+import { useAuthStore } from '@/store/authStore'
+import { veriGirisiMi } from '@/lib/yetki'
+import { atamaGoruldu } from '@/lib/atama'
 import { DOSYALAR_DEGISTI, cakismaCoz, geriYukle, indir, kaliciSil, listeyiYenile, sunucudanSil, tumunuJsonIndir, useCaseSyncStore, yenidenDene, yereldenSilindi, yukle, type CakismaSecimi } from '@/lib/caseSync'
 
 const ROZET: Record<SyncDurum, { metin: string; ton: 'gri' | 'altin' | 'cam' | 'kirmizi' | 'yesil'; title: string } | null> = {
@@ -27,6 +30,7 @@ export function KayitliDosyalar() {
   const [yerel, setYerel] = useState<CaseRow[]>([])
   const [cop, setCop] = useState(false)
   const [mesaj, setMesaj] = useState<string | null>(null)
+  const veriGirisi = veriGirisiMi(useAuthStore((s) => s.user))
   const yenile = () => void listCases().then(setYerel)
   useEffect(yenile, [c.updatedAt, durum])
   useEffect(() => { window.addEventListener(DOSYALAR_DEGISTI, yenile); return () => window.removeEventListener(DOSYALAR_DEGISTI, yenile) }, [])
@@ -40,7 +44,9 @@ export function KayitliDosyalar() {
   const ac = async (r: BirlesikSatir) => {
     if (r.id === c.id) return
     const cc = r.yerel ? await loadCaseById(r.id) : await indir(r.id)
-    if (cc) loadCase(cc); else setMesaj('Dosya sunucudan indirilemedi.')
+    if (cc) loadCase(cc); else { setMesaj('Dosya sunucudan indirilemedi.'); return }
+    // Veri girişinden atanan dosya ilk kez açıldı: atayan tarafta durum "Bilirkişi inceliyor" olur
+    if (r.sunucu?.atama?.durum === 'atandi') void atamaGoruldu(r.id).then(() => listeyiYenile(r.id))
   }
   const sil = async (r: BirlesikSatir) => {
     if (!r.yerel) {
@@ -92,6 +98,7 @@ export function KayitliDosyalar() {
               <div className="flex items-center justify-between gap-2">
                 <button className="min-w-0 truncate text-left" onClick={() => void ac(r)} title={r.durum === 'sunucu' ? 'Sunucudan indirip aç' : undefined}>{r.title}<span className="block text-[10px] text-gri">{zaman(r.updatedAt)}</span></button>
                 <div className="flex shrink-0 items-center gap-1.5">
+                  {r.sunucu?.atama && <AtamaRozeti a={r.sunucu.atama} />}
                   {rozet && <Badge tone={rozet.ton} title={r.error ?? rozet.title}>{rozet.metin}</Badge>}
                   {r.durum === 'sunucu' && <button className="text-[11px] text-camgobegi underline" onClick={() => void ac(r)}>indir</button>}
                   {r.durum === 'yerel' && <button className="text-[11px] text-camgobegi underline" onClick={() => void yukle(r.id)}>yükle</button>}
@@ -114,7 +121,7 @@ export function KayitliDosyalar() {
         {satirlar.length === 0 && <li className="text-gri">Henüz kayıt yok. Veriler tarayıcıda (IndexedDB){kullanici ? ' ve oturum açıkken sunucuda' : ''} saklanır.</li>}
       </ul>
       <div className="mt-3 flex flex-wrap gap-2 text-[11px]">
-        <button className="btn-outline !px-2 !py-1 !text-[11px]" title="Bu tarayıcıdaki tüm dosyalar tek JSON dosyası (ekler hariç); 'İçe aktar' ile geri yüklenir" onClick={() => void tumunuJsonIndir().then((n) => setMesaj(`${n} dosya indirildi.`))}>Tümünü JSON olarak indir</button>
+        {!veriGirisi && <button className="btn-outline !px-2 !py-1 !text-[11px]" title="Bu tarayıcıdaki tüm dosyalar tek JSON dosyası (ekler hariç); 'İçe aktar' ile geri yüklenir" onClick={() => void tumunuJsonIndir().then((n) => setMesaj(`${n} dosya indirildi.`))}>Tümünü JSON olarak indir</button>}
         {sunucuVar && <button className="btn-outline !px-2 !py-1 !text-[11px]" onClick={() => setCop((x) => !x)}>Çöp kutusu ({copte.length})</button>}
       </div>
       {cop && sunucuVar && (
@@ -136,4 +143,10 @@ export function KayitliDosyalar() {
       )}
     </section>
   )
+}
+
+/** Veri girişinden atanan dosya: "Yeni atanan — <atayan>" (açılmadı) ya da "Atanan — <atayan>" */
+function AtamaRozeti({ a }: { a: NonNullable<SunucuSatir['atama']> }) {
+  const baslik = `Veri girişinden atandı: ${new Date(a.atanmaTarihi).toLocaleString('tr-TR')}${a.not ? ` — Not: ${a.not}` : ''}`
+  return <Badge tone={a.durum === 'atandi' ? 'altin' : 'gri'} title={baslik}><span data-testid="atama-rozeti">{a.durum === 'atandi' ? 'Yeni atanan' : 'Atanan'} — {a.atayan}</span></Badge>
 }

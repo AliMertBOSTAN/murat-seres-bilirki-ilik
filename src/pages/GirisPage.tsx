@@ -14,6 +14,9 @@ import { exportVeriSablonu } from '@/lib/veriSablonu'
 import { effectiveFactors } from '@/engine/selectors'
 import { download } from '@/lib/io'
 import { useSettingsStore } from '@/store/settingsStore'
+import { useAuthStore } from '@/store/authStore'
+import { veriGirisiMi } from '@/lib/yetki'
+import { DURUM_ETIKETI, type AtamaBilgisi } from '@/lib/atama'
 
 export function GirisPage() {
   const c = useCaseStore((s) => s.caseData)
@@ -29,17 +32,21 @@ export function GirisPage() {
   const [importMsg, setImportMsg] = useState<string | null>(null)
   const sets = (PARTY_LABELS as { sets: { id: string; title: string }[] }).sets
   const meta = REPORT_META as unknown as Record<string, string>
+  const veriGirisi = veriGirisiMi(useAuthStore((s) => s.user))
+  const atama = c.atama as AtamaBilgisi | undefined
 
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader sheet="Giriş" title="Kapak ve Dosya Kimliği" subtitle="Excel'deki Giriş sayfasının karşılığı. İl → ilçe → mahalle/köy bağımlı listeleri Tanım'daki COUNTIF/VLOOKUP motoru yerine güncel yerleşim listesinden (81 il, 973 ilçe, 74 bin mahalle/köy) gelir; nüfus ve taşıt tabloları Excel'den."
         actions={<>
-          <button className="btn-primary" onClick={() => loadSample()} title="Excel v2 örnek verisini (Ankara / Ayaş / Şeyhmuhittin, 01.09.2025 17:45 …) tek tıkla yükle">★ Örnek dosyayı yükle</button>
-          <button className="btn-outline" onClick={() => newCase()}>Yeni dosya</button>
+          {!veriGirisi && <button className="btn-primary" onClick={() => loadSample()} title="Excel v2 örnek verisini (Ankara / Ayaş / Şeyhmuhittin, 01.09.2025 17:45 …) tek tıkla yükle">★ Örnek dosyayı yükle</button>}
+          <button className="btn-outline" onClick={() => newCase()}>{veriGirisi ? 'Yeni veri girişi' : 'Yeni dosya'}</button>
           <label className="btn-outline cursor-pointer" title="Tek dosya (.seres.json) ya da 'Tümünü JSON olarak indir' yedeği">İçe aktar<input type="file" accept=".json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void jsonYedeginiYukle(f).then((y) => y ? setImportMsg(`Yedekten ${y.eklenen} dosya alındı${y.atlanan ? `, ${y.atlanan} dosya atlandı (bu cihazdaki daha yeni ya da geçersiz)` : ''}.`) : importCaseJson(f).then((cc) => { if (cc) loadCase(cc) })) }} /></label>
           <label className="btn-outline cursor-pointer" title="SERES veri şablonu (dosyanın tamamı: alanlar, araç/sürücü/yaya/yolcu, tüm kartlar, normatif) ya da EĞİTİM 001.xlsx (v1/v2 düzeni; Giriş, Grş 1 ve 8 ST-02 kartı) — biçim otomatik tanınır">Excel'den içe aktar<input type="file" accept=".xlsx,.xlsm" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void importFromExcel(f, settings.lastHash).then(({ caseData, report }) => { loadCase(caseData); setImportMsg(`${report.fields} alan, ${report.entries} kart girişi${report.normatif ? `, ${report.normatif} normatif cevap` : ''} alındı.${report.warnings.length ? ' Uyarılar: ' + report.warnings.join(' ') : ''}`) }).catch((err) => setImportMsg(`Excel okunamadı: ${String(err)}`)) }} /></label>
-          <button className="btn-outline" title="Bu dosyanın tamamını SERES veri şablonu olarak indirir; Excel'de düzenleyip 'Excel'den içe aktar' ile geri yükleyebilirsiniz" onClick={() => void exportVeriSablonu(c, effectiveFactors(settings).filter((d) => !d.draft || c.factorEntries.some((e) => e.factorId === d.id)), settings.normatifOverrides).then((b) => download(`${(c.title || 'dosya').replace(/[^\p{L}\p{N}]+/gu, '_')}.xlsx`, b))}>Excel'e aktar</button>
+          {!veriGirisi && <button className="btn-outline" title="Bu dosyanın tamamını SERES veri şablonu olarak indirir; Excel'de düzenleyip 'Excel'den içe aktar' ile geri yükleyebilirsiniz" onClick={() => void exportVeriSablonu(c, effectiveFactors(settings).filter((d) => !d.draft || c.factorEntries.some((e) => e.factorId === d.id)), settings.normatifOverrides).then((b) => download(`${(c.title || 'dosya').replace(/[^\p{L}\p{N}]+/gu, '_')}.xlsx`, b))}>Excel'e aktar</button>}
         </>} />
+      {veriGirisi && <div className="mb-4 rounded-lg border border-camgobegi/40 bg-camgobegi-100 px-3 py-2 text-sm text-lacivert" data-testid="veri-girisi-bilgi"><b>Veri girişi rolü:</b> dosya kimliğini, <Link to="/dosya/veri" className="underline">Veri Girişi</Link> bölümlerini ve <Link to="/dosya/ekler" className="underline">fotoğraf / belgeleri</Link> doldurun; bitince <Link to="/atama" className="font-semibold underline">Bilirkişiye Ata</Link>. Analiz ve rapor bilirkişi tarafından yapılır.</div>}
+      {atama && !veriGirisi && <div className="mb-4 rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-sm text-bronz" data-testid="atama-notu">Bu dosya <b>{atama.atayan}</b> tarafından {new Date(atama.atanmaTarihi).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })} tarihinde <b>{atama.atanan}</b> bilirkişisine atandı ({DURUM_ETIKETI[atama.durum] ?? atama.durum}).{atama.not && <> Not: <i>{atama.not}</i></>}</div>}
       {importMsg && <div className="mb-4 rounded-lg bg-camgobegi-100 px-3 py-2 text-sm text-lacivert">{importMsg} <button className="ml-2 text-xs underline" onClick={() => setImportMsg(null)}>kapat</button></div>}
       {c.settingsVersionHash && c.settingsVersionHash !== settings.lastHash && <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-sm text-bronz">Bu dosya ayar sürümü <b>#{c.settingsVersionHash}</b> ile oluşturuldu; yürürlükteki sürüm <b>#{settings.lastHash}</b>. Dosya kendi dondurulmuş sürümüyle gösteriliyor.<button className="btn-outline !py-1 text-xs" onClick={() => setField2('settingsVersionHash', settings.lastHash)}>Yeni sürüme yükselt</button></div>}
 

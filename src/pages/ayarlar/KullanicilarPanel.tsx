@@ -9,15 +9,17 @@ import { Link } from 'react-router-dom'
 import { cihazKimligi, kullaniciDuzenle, kullaniciEkleSinirli, kullanicilariGetir, kullaniciSil, type GirisKaydi, type KullaniciRolu, type KullaniciSatiri, type KullaniciSinirlari, type SilinenKullanici } from '@/lib/central'
 import { kullaniciRaporlari, raporNoMetni, type RaporKaydi } from '@/lib/raporKayitlari'
 import { Badge, Field, Select, TextInput } from '@/ui/primitives'
+import { DURUM_ETIKETI, tumAtamalar, type Kutuk } from '@/lib/atama'
 
 const tarih = (s: string | null) => (s ? new Date(s).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }) : '—')
 const gunTarih = (s: string) => new Date(`${s}T12:00:00`).toLocaleDateString('tr-TR')
-const ROL_SECENEK = [{ value: 'bilirkisi', label: 'Bilirkişi (tam kullanıcı)' }, { value: 'personel', label: 'Personel (rapor alamaz)' }]
+const ROL_SECENEK = [{ value: 'bilirkisi', label: 'Bilirkişi (tam kullanıcı)' }, { value: 'veri-girisi', label: 'Veri Girişi (yalnız veri girer, bilirkişiye atar)' }, { value: 'personel', label: 'Personel (analiz eder, rapor alamaz)' }]
+const ROL_ROZET: Record<KullaniciRolu, { metin: string; ton: 'altin' | 'cam' | 'yesil' }> = { bilirkisi: { metin: 'bilirkişi', ton: 'cam' }, personel: { metin: 'personel', ton: 'altin' }, 'veri-girisi': { metin: 'veri girişi', ton: 'yesil' } }
 /** Form: boş metin = sınırsız / süresiz */
 interface SinirFormu { bitis: string; pdfSiniri: string; rol: KullaniciRolu; pasif: boolean; note: string }
 const bosSinir: SinirFormu = { bitis: '', pdfSiniri: '', rol: 'bilirkisi', pasif: false, note: '' }
 const formdan = (f: SinirFormu): KullaniciSinirlari => ({ bitis: f.bitis || null, pdfSiniri: f.pdfSiniri.trim() === '' ? null : Number(f.pdfSiniri), rol: f.rol, pasif: f.pasif, note: f.note })
-const satirdan = (u: KullaniciSatiri): SinirFormu => ({ bitis: u.bitis ?? '', pdfSiniri: u.pdfSiniri == null ? '' : String(u.pdfSiniri), rol: u.yetki === 'personel' ? 'personel' : 'bilirkisi', pasif: !!u.pasif, note: u.note ?? '' })
+const satirdan = (u: KullaniciSatiri): SinirFormu => ({ bitis: u.bitis ?? '', pdfSiniri: u.pdfSiniri == null ? '' : String(u.pdfSiniri), rol: u.yetki === 'personel' || u.yetki === 'veri-girisi' ? u.yetki : 'bilirkisi', pasif: !!u.pasif, note: u.note ?? '' })
 
 export function KullanicilarPanel({ token }: { token: string }) {
   const [users, setUsers] = useState<KullaniciSatiri[] | null>(null)
@@ -94,7 +96,7 @@ export function KullanicilarPanel({ token }: { token: string }) {
                 <Fragment key={u.username}>
                 <tr className={`border-t border-krem-200 align-top ${u.pasif ? 'opacity-70' : ''}`} data-kullanici={u.username}>
                   <td className="py-1.5"><b>{u.username}</b>{u.note && <div className="text-[11px] text-gri">{u.note}</div>}</td>
-                  <td data-rol>{u.yerlesik ? <Badge tone="lacivert">{u.rol === 'admin' ? 'yönetici' : 'bilirkişi'} · yerleşik</Badge> : <span className="flex flex-wrap gap-1"><Badge tone={u.yetki === 'personel' ? 'altin' : 'cam'}>{u.yetki === 'personel' ? 'personel' : 'bilirkişi'}</Badge><Badge tone="gri">test</Badge></span>}</td>
+                  <td data-rol>{u.yerlesik ? <Badge tone="lacivert">{u.rol === 'admin' ? 'yönetici' : 'bilirkişi'} · yerleşik</Badge> : <span className="flex flex-wrap gap-1">{(() => { const r = ROL_ROZET[(u.yetki === 'yonetici' ? undefined : u.yetki) ?? 'bilirkisi'] ?? ROL_ROZET.bilirkisi; return <Badge tone={r.ton}>{r.metin}</Badge> })()}<Badge tone="gri">test</Badge></span>}</td>
                   <td data-durum>{u.yerlesik ? <span className="text-xs text-gri">—</span> : u.pasif ? <PasifDurumu u={u} /> : u.kalanGun === 0 ? <Badge tone="kirmizi">süresi doldu</Badge> : <Badge tone="yesil">aktif</Badge>}</td>
                   <td className="text-xs" data-sure>{u.yerlesik || !u.bitis ? <span className="text-gri">süresiz</span> : u.kalanGun === 0 ? <span className="font-semibold text-red-700" title={`Son gün: ${gunTarih(u.bitis)}`}>doldu</span> : <span className={u.kalanGun != null && u.kalanGun <= 7 ? 'font-semibold text-amber-700' : ''} title={`Son gün: ${gunTarih(u.bitis)}`}>{u.kalanGun} gün kaldı<div className="text-[11px] text-gri">son gün {gunTarih(u.bitis)}</div></span>}</td>
                   <td className="text-right font-mono" data-pdf title={u.docxCount ? `${u.pdfCount} PDF + ${u.docxCount} DOCX` : undefined}>
@@ -141,8 +143,9 @@ export function KullanicilarPanel({ token }: { token: string }) {
         )}
         <p className="mt-2 text-[11px] text-gri">Giriş geçmişi: her başarılı girişte tarih, IP adresi, yaklaşık konum (Netlify), işletim sistemi / tarayıcı ve cihaz kimliği kaydedilir (kullanıcı başına son 100). MAC adresi web tarayıcılarından okunamaz; aynı cihaz, tarayıcıda saklanan cihaz kimliğiyle tanınır (tarayıcı verisi silinirse ya da başka tarayıcı kullanılırsa yeni cihaz görünür). IP ve konum kişisel veridir; kullanıcıları bilgilendirin (KVKK).</p>
         <p className="mt-1 text-[11px] text-gri">PDF rapor: Rapor Önizleme'de "PDF / Yazdır" ile alınan her baskı ve her DOCX çıktısı bir rapor sayılır (içerik aynı olsa bile yeni numara); PDF sınırı bu toplama uygulanır. Her onaylı çıktının altbilgisinde rapor kayıt no basılır; "Raporlar" ile kullanıcının kayıtları ve dondurulmuş kopyaları denetlenir. Test kullanıcısının Ctrl+P / tarayıcı yazdırması raporu basmaz (yalnız uyarı, sayılmaz). Geçmiş rapor yalnız "SURET" işaretiyle, salt okunur kopyadan, hak düşmeden yeniden basılır. Sınır dolunca ya da rol "personel" ise düğmeler kapanır, sunucu da reddeder. Son hakkını kullanan test kullanıcısının o raporu verilir, hesabı kendiliğinden pasif olur ("Pasif — PDF hakkı doldu"); sınırı artırmak, kaldırmak ya da sayacı sıfırlamak hesabı yeniden açar.</p>
-        <p className="mt-1 text-[11px] text-gri">Süre: son gün dahil (Türkiye saati). Süresi dolan ya da pasifleştirilen kullanıcı giriş yapamaz; açık oturumu bir sonraki denetimde (sekmeye dönüş / sayfa açılışı) kapanır. Personel: veri girer, raporu yazdıramaz / dışa aktaramaz.</p>
+        <p className="mt-1 text-[11px] text-gri">Süre: son gün dahil (Türkiye saati). Süresi dolan ya da pasifleştirilen kullanıcı giriş yapamaz; açık oturumu bir sonraki denetimde (sekmeye dönüş / sayfa açılışı) kapanır. Personel: veri girer ve analiz eder, raporu yazdıramaz / dışa aktaramaz. Veri Girişi: yalnız veri girişi, fotoğraf / belge yükleme ve dosyayı bir bilirkişiye atama (analiz, rapor ve çıktı kapalı).</p>
       </div>
+      <AtamaKutugu />
     </div>
   )
 }
@@ -265,6 +268,34 @@ function GirisGecmisi({ girisler }: { girisler: GirisKaydi[] }) {
           <tbody>{girisler.map((g, i) => <tr key={i} className="border-t border-krem-200"><td>{tarih(g.at)}</td><td className="font-mono">{g.ip ?? '—'}</td><td>{g.konum ?? '—'}</td><td>{g.cihaz} · {g.tarayici}</td><td className="font-mono">{kisa(g.cihazId)}</td></tr>)}</tbody>
         </table></div>
       </details>
+    </div>
+  )
+}
+
+/** Dosya atamaları (veri girişi → bilirkişi): kim, kime, ne zaman, durum. Dosya adı / içerik gösterilmez (gizlilik: yönetici dosya okuyamaz). */
+function AtamaKutugu() {
+  const [kayitlar, setKayitlar] = useState<Kutuk[] | null>(null)
+  const [hata, setHata] = useState<string | null>(null)
+  const yukle = useCallback(() => void tumAtamalar().then((r) => { if (r.ok) { setKayitlar(r.veri.kayitlar); setHata(null) } else { setKayitlar(null); setHata(r.message) } }), [])
+  useEffect(yukle, [yukle])
+  return (
+    <div className="kart p-4" data-testid="atama-kutugu">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h3 className="font-semibold text-lacivert">Dosya atamaları {kayitlar && <Badge tone="gri">{kayitlar.length}</Badge>}</h3>
+        <button className="btn-ghost !py-0.5 text-xs" onClick={yukle}>Yenile</button>
+      </div>
+      {hata ? <p className="text-sm text-gri">{hata}</p> : !kayitlar ? <p className="text-sm text-gri">Yükleniyor…</p> : !kayitlar.length ? <p className="text-sm text-gri">Henüz atama yok.</p> : (
+        <div className="tablo-kap"><table className="w-full text-sm [&_td]:pr-4 [&_th]:pr-4" aria-label="Dosya atamaları">
+          <thead><tr className="text-left text-xs text-gri"><th className="py-1">Tarih</th><th>Veri girişi</th><th>Bilirkişi</th><th>Durum</th><th>Dosya kimliği</th></tr></thead>
+          <tbody>{kayitlar.map((k) => (
+            <tr key={`${k.caseId}|${k.atanmaTarihi}`} className="border-t border-krem-200">
+              <td className="whitespace-nowrap py-1 text-xs">{tarih(k.atanmaTarihi)}</td><td>{k.atayan}</td><td>{k.atanan}</td>
+              <td><Badge tone={k.durum === 'atandi' ? 'altin' : 'cam'}>{DURUM_ETIKETI[k.durum]}</Badge>{k.acilmaTarihi && <div className="text-[11px] text-gri">açıldı {tarih(k.acilmaTarihi)}</div>}</td>
+              <td className="font-mono text-[11px] text-gri">{k.caseId}</td>
+            </tr>))}</tbody>
+        </table></div>
+      )}
+      <p className="mt-2 text-[11px] text-gri">Veri girişi rolündeki kullanıcı dosyayı atayınca dosya ve ekleri bilirkişinin hesabına taşınır; veri girişi kullanıcısı artık düzenleyemez. Rapor çıktısı bilirkişinin hakkından düşer. Dosya adları ve notlar burada gösterilmez.</p>
     </div>
   )
 }
