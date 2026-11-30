@@ -176,12 +176,14 @@ describe('Üretilen raporlar kütüğü', () => {
     const j = (await (await usage(ta, { olay: 'pdf', snapshot: ornekDosya() })).json()) as { kayit: { id: string } }
     expect(((await (await raporlar(tm)).json()) as { toplam: number }).toplam).toBe(0)
     expect((await raporlar(tm, `?id=${j.kayit.id}`)).status).toBe(404)
-    // yönetici de başkasının kopyasını okuyamaz
+    // yönetici ?user= vermeden kendi kütüğüne bakar (denetim için ?user= gerekir; bkz. rapor-koruma.test.ts)
     expect((await raporlar(admin, `?id=${j.kayit.id}`)).status).toBe(404)
     expect((await raporlar(ta, `?id=${j.kayit.id}`)).status).toBe(200)
     expect((await raporlar(ta, '?id=../mehmet/index')).status).toBe(400)
     expect((await handleRaporlar(istek('GET', 'raporlar'), memKV(), S)).status).toBe(401)
-    expect((await handleRaporlar(istek('POST', 'raporlar', {}, ta), memKV(), S)).status).toBe(405)
+    // POST yalnız ?id=&islem=suret (SURET izni; bkz. rapor-koruma.test.ts); başka yöntem 405
+    expect((await handleRaporlar(istek('POST', 'raporlar', {}, ta), memKV(), S)).status).toBe(400)
+    expect((await handleRaporlar(istek('PUT', 'raporlar', {}, ta), memKV(), S)).status).toBe(405)
   })
   it('kütük deposu verilmezse (eski kurulum) sayaç yine işler; yönetici çıktısı da kaydedilir', async () => {
     const { kv, admin, usage, raporlar } = await kur()

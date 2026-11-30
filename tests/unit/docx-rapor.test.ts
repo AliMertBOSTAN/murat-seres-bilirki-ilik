@@ -9,7 +9,7 @@ import { DEFAULT_SETTINGS, type Settings } from '@/store/settingsStore'
 import { evaluateAll } from '@/engine/selectors'
 import { buildSummary } from '@/engine/summary'
 import { raporModeli, type DocxBlok } from '@/lib/raporModeli'
-import { buildDocxChildren } from '@/lib/docx'
+import { buildDocxChildren, docxBelgesi } from '@/lib/docx'
 import { cozumleHepsi, GFH, sayi } from '@/modules/gorus-fren-hiz/compute'
 import { sorumlulukHesapla } from '@/modules/sorumluluk/compute'
 import { kacinmaCumlesi } from '@/modules/sorumluluk/ReportSection'
@@ -106,5 +106,16 @@ describe('DOCX raporu: A4 önizlemedeki bölümler', () => {
     expect(xml).toContain('KONUM (ENLEM / BOYLAM)')
     expect(xml).toContain('SORUMLULUK VE KUSUR ORANLARI')
     expect(xml).toContain('GÜNEŞ ETKENLİĞİ DEĞERLENDİRMESİ')
+  })
+
+  it('onaylı DOCX çıktısı rapor kayıt no damgasını altbilgide ve belge özelliklerinde taşır; damgasız belgede altbilgi yok', async () => {
+    const damga = 'Rapor kayıt no: R-0007 · R000007-3f9a1c · deneme · SHA-256 abababababab'
+    const zip = await JSZip.loadAsync(await Packer.toBuffer(docxBelgesi(buildDocxChildren(c, summary, all, settings), damga)))
+    const altbilgiler = Object.keys(zip.files).filter((f) => /^word\/footer\d*\.xml$/.test(f))
+    expect(altbilgiler.length).toBeGreaterThan(0)
+    expect(await zip.file(altbilgiler[0])!.async('string')).toContain('R000007-3f9a1c')
+    expect(await zip.file('docProps/core.xml')!.async('string')).toContain('R-0007')
+    const yalin = await JSZip.loadAsync(await Packer.toBuffer(docxBelgesi(buildDocxChildren(c, summary, all, settings))))
+    expect(Object.keys(yalin.files).some((f) => /^word\/footer\d*\.xml$/.test(f))).toBe(false)
   })
 })

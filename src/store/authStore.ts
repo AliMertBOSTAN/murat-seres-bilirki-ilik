@@ -37,7 +37,7 @@ export const useAuthStore = create<AuthStore>()(
       login: async (username, password) => {
         const r = await loginRequest(username, password)
         if (!r) return false
-        set({ cikisNedeni: null, bekleyenCikis: null, user: { username: r.username, role: r.role, token: r.token, loginAt: new Date().toISOString(), rol: r.rol ?? 'bilirkisi', kalanPdf: r.kalanPdf ?? null } })
+        set({ cikisNedeni: null, bekleyenCikis: null, user: { username: r.username, role: r.role, token: r.token, loginAt: new Date().toISOString(), rol: r.rol ?? 'bilirkisi', kalanPdf: r.kalanPdf ?? null, pdfSiniri: r.pdfSiniri ?? null, test: r.test === true } })
         return true
       },
       logout: (neden = null) => {
@@ -50,6 +50,15 @@ export const useAuthStore = create<AuthStore>()(
     { name: 'seres-auth', partialize: (s) => ({ user: s.user }) },
   ),
 )
+
+/**
+ * Rapor çıktısı korumalı mı (test kullanıcısı ya da personel)? Korumalı oturumda tarayıcının yazdırma komutu (Ctrl+P) raporu
+ * basmaz, yalnız "düğmeyi kullanın" uyarısı basar; rapor ancak sunucu onayıyla `cikti-onayli` sınıfı eklenince basılır
+ * (src/lib/baskiKorumasi.ts). Rapor sayfasında metin seçimi / kopyalama kapalıdır; ekranda "ÖNİZLEME" filigranı görünür.
+ */
+export function ciktiKorumali(u: AuthUser | null): boolean {
+  return !!u && u.role !== 'admin' && (u.test === true || u.rol === 'personel')
+}
 
 /** Kullanıcı raporu yazdırabilir / dışa aktarabilir mi? Değilse Türkçe gerekçe. (Sunucu ayrıca denetler.) */
 export function raporEngeli(u: AuthUser | null): string | null {

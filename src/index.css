@@ -56,13 +56,25 @@ h1, h2, h3 { @apply font-display; }
   .a4:last-child { page-break-after: auto; break-after: auto; }
   .a4 > .absolute { position: static !important; margin-top: 8mm; }
   .break-inside-avoid { break-inside: avoid; page-break-inside: avoid; }
-  /* Rapor çıktısı yetkisi yok (personel rolü / PDF sınırı doldu): Ctrl+P engellenemez, içerik gizlenir, yalnız uyarı basılır */
+  /* Korumalı oturum (test kullanıcısı / personel; src/lib/baskiKorumasi.ts): Ctrl+P engellenemez — sunucu onayı olmadan
+     uygulama basılmaz, yalnız uyarı basılır. Onaylı çıktıda (`cikti-onayli`, PDF / Yazdır ya da Suret yazdır düğmesi) rapor basılır. */
+  body.cikti-korumali:not(.cikti-onayli) #root { display: none !important; }
+  body.cikti-korumali:not(.cikti-onayli)::before { content: "Rapor çıktısı için Rapor Önizleme'deki «PDF / Yazdır» düğmesini kullanın (geçmiş rapor için Hesabım › «Suret yazdır»). Tarayıcının yazdırma komutuyla rapor basılmaz."; display: block; padding: 40mm 20mm; font: 14pt/1.5 sans-serif; text-align: center; color: #000; }
+  /* Rapor çıktısı yetkisi yok (personel rolü / PDF sınırı doldu): daha belirgin gerekçe */
   body.yazdirma-engelli #root { display: none !important; }
-  body.yazdirma-engelli::before { content: "Rapor yazdırma engellendi: bu hesabın rapor çıktısı alma yetkisi yok ya da PDF sınırı doldu. Yöneticiyle görüşün."; display: block; padding: 40mm 20mm; font: 14pt/1.5 sans-serif; text-align: center; color: #000; }
-  /* Geçmiş rapor (Hesabım › salt okunur kopya): yeniden çıktı alınmaz (src/lib/raporKayitlari.ts › GECMIS_RAPOR_CIKTI_IZNI) */
-  body.gecmis-rapor-engelli #root { display: none !important; }
-  body.gecmis-rapor-engelli::before { content: "Geçmiş rapor kaydı yalnız ekranda görüntülenebilir; yeniden yazdırılamaz. Yeni çıktı için Rapor Önizleme'yi kullanın."; display: block; padding: 40mm 20mm; font: 14pt/1.5 sans-serif; text-align: center; color: #000; }
+  body.yazdirma-engelli::before, body.cikti-korumali.yazdirma-engelli::before { content: "Rapor yazdırma engellendi: bu hesabın rapor çıktısı alma yetkisi yok ya da PDF sınırı doldu. Yöneticiyle görüşün."; display: block; padding: 40mm 20mm; font: 14pt/1.5 sans-serif; text-align: center; color: #000; }
+  /* Onaylı çıktının rapor kayıt no damgası yalnız baskıda */
+  .rapor-damga { display: block !important; }
 }
+
+/* Korumalı oturum: rapor sayfasında metin seçilemez, ekranda "ÖNİZLEME" filigranı (ekran görüntüsü rapor yerine geçmesin).
+   Onaylı baskıda filigran yoktur; SURET görünümünün kendi işareti (.suret-isaret) her sayfada ekranda ve baskıda durur. */
+body.cikti-korumali .belge { -webkit-user-select: none; user-select: none; }
+body.cikti-korumali:not(.cikti-onayli) .belge-onizleme .a4::after {
+  content: "ÖNİZLEME — rapor çıktısı değildir"; position: absolute; left: 0; right: 0; top: 45%; text-align: center;
+  transform: rotate(-30deg); font: 700 22pt/1 sans-serif; color: rgba(17, 40, 77, .08); pointer-events: none; white-space: nowrap;
+}
+.rapor-damga { display: none; }
 
 /* Bileşen sınıfları "components" katmanında: Tailwind yardımcıları (hidden, lg:hidden, w-24 …) bunları ezebilsin */
 @layer components {
