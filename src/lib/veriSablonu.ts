@@ -37,7 +37,7 @@ export const SABLON_SURUM = 1
 const AYIRAC = ' ; '
 
 type Field = { path: string; kind: string; section: string; label: string; listId: string | null; options: string[] | null; st02FactorId: string | null }
-const FIELDS = (INPUT_FIELDS as unknown as { grs1: Field[]; giris: { path: string; label: string; listId: string | null }[] })
+const FIELDS = (INPUT_FIELDS as unknown as { grs1: Field[]; giris: { path: string; label: string; listId: string | null }[]; legacy?: (Field & { v1Row?: number })[] })
 export const VARLIK_SAYFALARI: { kind: EntityKind; factorKind: 'arac' | 'surucu' | 'yaya' | 'yolcu'; sayfa: string }[] = [
   { kind: 'araclar', factorKind: 'arac', sayfa: 'Araçlar' }, { kind: 'suruculer', factorKind: 'surucu', sayfa: 'Sürücüler' },
   { kind: 'yayalar', factorKind: 'yaya', sayfa: 'Yayalar' }, { kind: 'yolcular', factorKind: 'yolcu', sayfa: 'Yolcular' },
@@ -63,6 +63,8 @@ export function dosyaAlanlari(kolSayisi = SABLON_KOL_SAYISI): { path: string; bo
     // yapısal adres parçaları (1.7 Adres bunlardan oluşur) ve konum Veri Girişi'nde 1.7 Adres'in yanında
     if (f.path === 'kazaYeri.adres') { add('kazaYeri.caddeSokak', 'yer-zaman', '1.7 Adres — CADDE / SOKAK / YOL', null, null); add('kazaYeri.noKmMevki', 'yer-zaman', '1.7 Adres — NO / KM / MEVKİ', null, null); add('kazaYeri.konum.lat', 'yer-zaman', '1.7a-KONUM — ENLEM (°)', null, null); add('kazaYeri.konum.lon', 'yer-zaman', '1.7a-KONUM — BOYLAM (°)', null, null) }
   }
+  // v1 alanları (Veri Girişi'nde "v1 alanları" anahtarıyla görünür; yeni Grş 1'de yok)
+  for (const f of FIELDS.legacy ?? []) if (!f.path.includes('[]') && !['kazaYeri.azamiHiz', 'kazaYeri.azamiHizOnerisi'].includes(f.path)) add(f.path, f.section ?? 'v1', f.path === 'kazaYeri.yerlesim' ? 'Yerleşim yeri durumu (Tanım!K52)' : `(v1) ${f.label}`, f.listId ?? null, f.options ?? null)
   add('kazaYeri.azamiHiz', 'yer-zaman', 'Kaza yeri azami hızı (km/s)', null, null)
   add('kazaYeri.azamiHizOnerisi', 'yer-zaman', 'Kaza yeri azami hız önerisi (km/s)', null, null)
   add('kazaYeri.konum.lat', 'yer-zaman', 'Konum — enlem', null, null)
@@ -93,7 +95,11 @@ export function varlikAlanlari(kind: EntityKind): { path: string; label: string;
     : []
   // Kavşak Analizi: araç ve yaya alt alanları
   const kavsak = kind === 'araclar' || kind === 'yayalar' ? kavsakVarlikSablonAlanlari(kind).map((f) => ({ path: f.path, label: f.label, listKey: f.options ? (f.listId ?? `alan:${f.path}`) : null, options: f.options ?? [] })) : []
-  return [...temel, ...modul, ...kavsak]
+  // v1 alanları (ör. plaka, model yılı, hız, sigorta; yolcunun adı)
+  // Liste bağlantıları v1 kitabında kaymış (ör. plaka → eğitim düzeyi listesi): Excel açılır listesi geçerli değeri reddetmesin diye serbest metin
+  const v1 = (FIELDS.legacy ?? []).filter((f) => f.path.startsWith(`${kind}[].`)).map((f) => ({ path: f.path, label: `(v1) ${f.label}`, listKey: null, options: [] as string[] }))
+  const hepsi = [...temel, ...modul, ...kavsak]
+  return [...hepsi, ...v1.filter((f) => !hepsi.some((t) => t.path === f.path))]
 }
 
 /** Sayılar Excel'e sayı olarak yazılır (Türkçe Excel'de 0,6 görünür ve hesaplanabilir); diğerleri metin. */
@@ -159,6 +165,8 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
     ['Etkili Maddeler: veri girişini yapan kişinin kazada etkili olabileceğini düşündüğü maddeler (Alan Kodu = Dosya / varlık sayfalarındaki kod; varlık alanlarında Varlık No). İlgili kartta uyarı gösterilir.'],
     ['"—" o satırda uygulanmayan hücredir (ör. dosya düzeyindeki kartta Varlık No, Evet/Hayır listelerinde Seviye); içe aktarmada boş sayılır.'],
     ['Seçime bağlı kartlar ("Açılma Koşulu" dolu olanlar, ör. 2.23.3 Düz Yol) yalnız üst kartta ilgili seçim yapılınca rapora girer (2.23.1 Karakteristik yol yapısı: Düz yol / Eğimli yol / Viraj …).'],
+    ['Tarih hücreleri Excel tarihi ya da "15.03.2026" metni olabilir; saat "14:30" ya da "14.30".'],
+    ['"(v1)" ile başlayan satırlar eski şablon alanlarıdır (Veri Girişi\'nde "v1 alanları" anahtarıyla görünür). "Ek Veriler" sayfası diğer ekranların girdilerini (Kaza Yeri İstatistiği, Kaçınma / Sorumluluk modülleri, rapor seçimi) taşır; olduğu gibi bırakın.'],
     ['Normatif: bir sürücüye birden çok liste verilebilir; Cevap = Evet / Hayır / Belirsiz / Aranmadı; ölçekli listelerde Seviye 1 (Çok iyi) … 5 (Çok kötü).']]
   const kolSayisi = ((c.modules?.kavsak as { kollar?: unknown[] } | undefined)?.kollar ?? []).length
   sheets['Dosya'] = [['Alan Kodu', 'Bölüm', 'Alan', 'Değer', 'Liste'], ...dosyaAlanlari(kolSayisi).map((f) => { reg(f.listKey, f.options); return [f.path, f.bolum, f.label, hucre(getPath(c, f.path)), f.listKey ?? SERBEST] })]
@@ -197,11 +205,38 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
   for (const a of IZ_ALANLARI) if (a.tip === 'secim') reg(`iz:${izSutunu(a)}`, secenekler(a, izAyar).map(([, l]) => l))
   sheets['İzler'] = [['Kayıt Kimliği', 'Kayıt No', IZ_SUTUN_TUR, ...IZ_ALANLARI.map(izSutunu)],
     ...izVerisi(c).izler.map((k, i) => [k.id, i + 1, izAyar.etiketler.turler[k.tur] ?? k.tur, ...IZ_ALANLARI.map((a) => (alanUygun(a, k.tur) ? hucreYaz(k, a, izAyar) : UYGULANMAZ))])]
+  // Ek Veriler: yukarıdaki sayfaların kapsamadığı tüm girdiler (Kaza Yeri İstatistiği, modül girdileri — Kaçınma, Sorumluluk …, rapor seçimi)
+  sheets['Ek Veriler'] = [['Alan Kodu', 'Değer', 'Not'], ...ekVeriSatirlari(c, kolSayisi).map(([p, v]) => [p, v, EK_VERI_NOTU] as (string | number)[])]
   // Listeler: sütun başına bir liste
   const keys = [...listeler.keys()]
   const max = Math.max(0, ...keys.map((k) => listeler.get(k)!.length))
   sheets['Listeler'] = [keys, ...Array.from({ length: max }, (_, r) => keys.map((k) => listeler.get(k)![r] ?? ''))]
   return sheets
+}
+
+/* ───────────── Ek Veriler (kapsanmayan girdiler) ───────────── */
+
+const EK_VERI_NOTU = 'Uygulamadaki ekranlardan gelir; değiştirmeyin ya da aynı biçimde düzenleyin.'
+/** Kendi sayfası olan ya da dosyaya ait olmayan veriler */
+const EK_HARIC = /^(id|title|createdAt|updatedAt|settingsVersionHash|contentVersion|factorEntries|ekler|etkili|atama|excelCached|excelVersion)(\.|\[|$)|(^|\.)normatif(\.|\[|$)|^modules\.iz-analizi\.izler/
+const JSON_ON = 'JSON:'
+/** Anahtarında yol ayıracı (. [ ]) bulunan nesne ya da iç içe dizi yaprak yoluna açılamaz → JSON olarak tek hücre */
+const acilamaz = (v: unknown) => (Array.isArray(v) ? v.some((x) => Array.isArray(x)) : !!v && typeof v === 'object' && Object.keys(v).some((k) => /[.[\]]/.test(k)))
+
+export function ekVeriSatirlari(c: CaseData, kolSayisi = SABLON_KOL_SAYISI): [string, string | number | boolean][] {
+  const kapsanan = new Set<string>(dosyaAlanlari(kolSayisi).map((f) => f.path))
+  for (const v of VARLIK_SAYFALARI) { const n = Math.max(3, c[v.kind]?.length ?? 0); for (const f of varlikAlanlari(v.kind)) for (let i = 0; i < n; i++) kapsanan.add(f.path.replace('[]', `[${i}]`)) }
+  const out: [string, string | number | boolean][] = []
+  const gez = (v: unknown, p: string) => {
+    if (v === null || v === undefined || v === '') return
+    if (p && EK_HARIC.test(p)) return
+    if (p && acilamaz(v)) { out.push([p, JSON_ON + JSON.stringify(v)]); return }
+    if (Array.isArray(v)) { v.forEach((x, i) => gez(x, `${p}[${i}]`)); return }
+    if (typeof v === 'object') { for (const [k, x] of Object.entries(v as Record<string, unknown>)) gez(x, p ? `${p}.${k}` : k); return }
+    if (typeof v === 'number' || typeof v === 'boolean' || typeof v === 'string') { if (!kapsanan.has(p)) out.push([p, v]) }
+  }
+  gez(c, '')
+  return out
 }
 
 /* ───────────── İçe aktarma ───────────── */
@@ -223,9 +258,27 @@ export function isVeriSablonu(wb: { Sheets: Record<string, unknown> }): boolean 
   return String(a1 ?? '').trim() === SABLON_ISARETI
 }
 
+/** SheetJS (cellDates) tarih hücresini yerel saatle kurar: UTC'ye çevirmek Türkiye'de (UTC+3) bir gün geri kaydırır. Yerel bileşenler okunur. */
+export const excelTarihi = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+/** Saat hücresi 1899-12-30 tarihli yerel zamandır (İstanbul'da o yılın yerel ortalama saati UTC+1:56:56) — yerel bileşenler, saniye yuvarlanır. */
+export const excelSaati = (d: Date): string => { const dk = Math.round((d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds()) / 60) % 1440; return `${String(Math.floor(dk / 60)).padStart(2, '0')}:${String(dk % 60).padStart(2, '0')}` }
+/** "15.03.2026", "15/03/2026", "2026-03-15" → "2026-03-15"; tanınmazsa null */
+export function metinTarihi(v: string): string | null {
+  const t = v.trim()
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t)
+  if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`
+  m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(t)
+  if (m && +m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= 31) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`
+  return null
+}
+const SAAT_YOLU = /saat/i
+const TARIH_YOLU = /tarih|Bitis$|fenniMuayene/i
 const numOrStr = (path: string, v: unknown): unknown => {
   if (v === '' || v === undefined || v === null) return undefined
-  if (v instanceof Date) return /saat/i.test(path) ? `${String(v.getUTCHours()).padStart(2, '0')}:${String(v.getUTCMinutes()).padStart(2, '0')}` : v.toISOString().slice(0, 10)
+  if (v instanceof Date) return SAAT_YOLU.test(path) && !TARIH_YOLU.test(path) ? excelSaati(v) : excelTarihi(v)
+  // Elle metin olarak yazılmış tarih / saat: "15.03.2026" → 2026-03-15, "14.30" → 14:30
+  if (typeof v === 'string' && TARIH_YOLU.test(path)) { const t = metinTarihi(v); if (t) return t }
+  if (typeof v === 'string' && SAAT_YOLU.test(path)) { const m = /^\s*(\d{1,2})[.:](\d{2})\s*$/.exec(v); if (m && +m[1] < 24 && +m[2] < 60) return `${m[1].padStart(2, '0')}:${m[2]}` }
   if (/^(dosya\.mahkemeNo|kazaYeri\.azamiHiz|kazaYeri\.azamiHizOnerisi|kazaYeri\.konum\.(lat|lon))$/.test(path) || IR_SAYI_YOLLARI.has(path)) { const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : v }
   return typeof v === 'number' ? v : String(v)
 }
@@ -369,7 +422,17 @@ export function sheetsToCase(XLSX: typeof import('xlsx'), wb: { Sheets: Record<s
     }
     izler.push(k)
   }
-  if (izler.length) c.modules[IZ_MODUL_ID] = { izler }
+  if (izler.length) c.modules[IZ_MODUL_ID] = { ...((c.modules[IZ_MODUL_ID] as object | undefined) ?? {}), izler }
+  // Ek Veriler (Kaza Yeri İstatistiği, modül girdileri, rapor seçimi): yaprak yol başına bir değer
+  let ek = 0
+  for (const r of rowsOf(XLSX, wb.Sheets['Ek Veriler'] as WS)) {
+    const path = str(r['Alan Kodu']).trim(); let v = r['Değer']
+    if (!path || v === '' || v === undefined || EK_HARIC.test(path)) continue
+    if (typeof v === 'string' && v.startsWith(JSON_ON)) { try { v = JSON.parse(v.slice(JSON_ON.length)) } catch { warnings.push(`Ek Veriler: ${path} okunamadı`); continue } }
+    if (v instanceof Date) v = SAAT_YOLU.test(path) && !TARIH_YOLU.test(path) ? excelSaati(v) : excelTarihi(v)
+    setPath(obj, path, v); ek++
+  }
+  fields += ek
   if (!c.title || c.title === 'Yeni dosya') c.title = 'Excel veri şablonu'
   return { caseData: normalizeCase(c), report: { warnings, fields, entries: entries.length, normatif } }
 }

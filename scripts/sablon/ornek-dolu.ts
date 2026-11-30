@@ -35,6 +35,7 @@ const TARAF: Record<string, string> = {
   'SUÇ TARİHİ': '2025-06-14', 'GÖREVLENDİRME': 'Ankara 12. Asliye Ceza Mahkemesi', 'TARİHİ': '2025-07-02', 'VERİLEN SÜRE': '30 gün', 'KEŞİF TARİHİ': '2025-07-10', 'RAPOR TARİHİ': '2025-07-28',
 }
 const SABIT: Record<string, unknown> = {
+  'kazaYeri.yerlesim': 'MESKUN MAHAL', 'yolEkipman.otoKorkuluk': 'Yok', 'yolEkipman.yayaYolu': 'Var, iki yönde kaldırım', 'yolEkipman.emniyetSeridi': 'Yok', 'yolEkipman.isikliSesliIsaret': 'Var, çalışır durumda', 'yolEkipman.yolAydinlatmasi': 'Var, yeterli', 'yolEkipman.trafikGorevlisi': 'Yok', 'yolEkipman.goruseEngelCisim': 'Yok', 'yolEkipman.yoldaCalisma': 'Yok', 'yolEkipman.yoldaCalismaIsaretleme': 'Gerekmiyor', 'yolEkipman.yolSorunu': 'Yok', 'yolEkipman.yolSorunuIsaretleme': 'Gerekmiyor', 'yolCevre.yatayDikeyEgim': 'Düz, eğimsiz', 'kaza.yayaGecidiOzellikleri': 'Yaya geçidi yok', 'kaza.gecitDurumu': 'Geçit yok', 'kaza.ilkYardim': '112 ekiplerince yapıldı', 'kaza.digerOzellik': 'Yok', 'kaza.fotoKameraKayitlari': 'Olay yeri fotoğrafları ve MOBESE kaydı mevcut',
   title: 'Örnek dolu dosya — SERES veri şablonu', 'dosya.firma': 'SERESLER BİLİRKİŞİLİK', 'dosya.raporTuru': 'BİLİRKİŞİ RAPORUDUR', 'dosya.il': 'Ankara', 'dosya.ilce': 'Çankaya',
   'dosya.mahalle': MAH[3] ?? MAH[0], 'kazaYeri.mahalle': MAH[3] ?? MAH[0], 'dosya.mahkemeNo': 2, 'dosya.dosyaNo': '2025/418 ESAS', 'dosya.dosyaTuru': 'ceza',
   'bilirkisi.uzmanlik': 'Trafik Kazaları ve Kusur Tespiti', 'bilirkisi.sicilNo': 'BLK-06-2741',
@@ -66,7 +67,15 @@ function varlikMetni(path: string, label: string, i: number, kind: EntityKind): 
     kazaSonucu: ['Yaralı', 'Hafif yaralı'][i % 2], kurallar: 'Yaya geçidini kullanmadı', kazaOncesiHareket: 'Yolun karşısına geçiyordu', giysi: 'Koyu renk giysi, yansıtıcı yok',
     alkol: '0,00 promil', kusurlar: 'Kontrolsüz karşıya geçiş', meslek: ['Öğretmen', 'Öğrenci'][i % 2], aractaYer: ['Ön yolcu koltuğu', 'Arka sağ koltuk'][i % 2], guvenlikEkipmani: ['Emniyet kemeri takılı', 'Emniyet kemeri takılı değil'][i % 2],
   }
-  return map[p] ?? `Örnek: ${label.replace(/^[\d.\- ]+/, '')} (${i + 1})`
+  // v1 araç alanları (yaya alanlarıyla aynı adlılar araçta bunlarla değiştirilir)
+  const aracV1: Record<string, unknown> = kind !== 'araclar' ? {} : {
+    aracNo: i + 1, plaka: ['06 ABC 123', '34 KLM 456', '06 XY 789'][i % 3], modelYili: [2018, 2015, 2021][i % 3], tescilUlkesi: 'Türkiye', kameraKaydi: ['Araç içi kamera yok', 'Ön kamera kaydı mevcut', 'Kask kamerası yok'][i % 3],
+    kullanimSekli: ['Hususi kullanım', 'Ticari yük taşıma', 'Hususi kullanım'][i % 3], kazaOncesiHareket: ['Düz seyir', 'Sola dönüş', 'Düz seyir'][i % 3], frenUzunlugu: [12.4, 18.6, 0][i % 3],
+    ilkDarbeBolumu: ['Ön sağ köşe', 'Ön tampon', 'Sol yan'][i % 3], sigortaTuru: 'Zorunlu Mali Sorumluluk (Trafik)', sigortaSirketi: ['Örnek Sigorta A.Ş.', 'Deneme Sigorta A.Ş.', 'Örnek Sigorta A.Ş.'][i % 3], policeNo: `TR-${2026000 + i * 17}`,
+    sigortaBitis: ['2026-12-31', '2027-03-15', '2026-09-30'][i % 3], etkenAksamlar: 'Tespit edilmedi', hasarDerecesi: ['Orta hasarlı', 'Hafif hasarlı', 'Ağır hasarlı'][i % 3], yakitCinsi: ['Dizel', 'Dizel', 'Benzin'][i % 3],
+    lastikDurumu: 'Normal', lastikDisDerinligi: ['Yaz lastiği, 5 mm', 'Kış lastiği, 7 mm', '3 mm'][i % 3], camDurumu: 'Sağlam', dikizAynaDurumu: 'Sağlam', firmaIsletme: ['Yok (hususi)', 'Örnek Nakliyat Ltd. Şti.', 'Yok (hususi)'][i % 3], kazaSonrasiKonum: ['Kavşak içinde', 'Sağ şeritte', 'Kaldırım kenarında'][i % 3],
+  }
+  return aracV1[p] ?? map[p] ?? `Örnek: ${label.replace(/^[\d.\- ]+/, '')} (${i + 1})`
 }
 
 function doldur(): CaseData {

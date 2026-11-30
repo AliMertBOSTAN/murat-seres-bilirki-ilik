@@ -5,7 +5,7 @@ export function getPath(obj: unknown, path: string): unknown {
   let cur: unknown = obj
   for (const p of parts) {
     if (cur === null || cur === undefined) return undefined
-    const m = /^(\w+)\[(\d+)\]$/.exec(p)
+    const m = /^([^[\]]+)\[(\d+)\]$/.exec(p)
     if (m) {
       const arr = (cur as Record<string, unknown>)[m[1]]
       cur = Array.isArray(arr) ? arr[+m[2]] : undefined
@@ -19,7 +19,7 @@ export function setPath(obj: Record<string, unknown>, path: string, value: unkno
   let cur: Record<string, unknown> = obj
   parts.forEach((p, i) => {
     const last = i === parts.length - 1
-    const m = /^(\w+)\[(\d+)\]$/.exec(p)
+    const m = /^([^[\]]+)\[(\d+)\]$/.exec(p)
     if (m) {
       let arr = cur[m[1]] as unknown[]
       if (!Array.isArray(arr)) { arr = []; cur[m[1]] = arr }

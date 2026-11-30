@@ -578,3 +578,17 @@ test.describe('5.3 Marka – Renk – Tip', () => {
     await expect(g.getByText(/Renault Clio \(2018\) · Renk: Beyaz · Araç Tipi \/ Gövde Tipi: Hatchback/)).toBeVisible()
   })
 })
+
+test.describe("Excel'den içe aktar", () => {
+  test.beforeEach(async ({ page }) => { await login(page) })
+  test('örnek dolu dosya arayüzden yüklenir (aynı dosya ikinci kez de seçilebilir); kaza tarihi doğru gelir', async ({ page }) => {
+    const dosya = 'ornek-dosyalar/SERES_ornek_dolu.xlsx'
+    const giris = page.locator('label', { hasText: "Excel'den içe aktar" }).locator('input[type=file]')
+    await giris.setInputFiles(dosya)
+    await expect(page.getByText(/alan, 306 kart girişi/)).toBeVisible()
+    await giris.setInputFiles(dosya)
+    await expect(page.getByText(/alan, 306 kart girişi/)).toBeVisible()
+    await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
+    await expect(page.locator('input[type=date]').first()).toHaveValue('2025-06-14')
+  })
+})

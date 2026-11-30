@@ -3,12 +3,14 @@ import { EXCEL_MAP, EXCEL_MAP_V2, CONTENT_VERSION } from '@/content'
 import { newCase, normalizeCase, type CaseData } from '@/model/case'
 import { setPath } from '@/engine/path'
 import type { FactorEntry } from '@/engine/types'
-import { isVeriSablonu, sheetsToCase } from '@/lib/veriSablonu'
+import { excelSaati, excelTarihi, isVeriSablonu, sheetsToCase } from '@/lib/veriSablonu'
 import { effectiveFactors } from '@/engine/selectors'
 import { useSettingsStore } from '@/store/settingsStore'
 
 type Sheet = Record<string, { v?: unknown; w?: string }>
-const cellVal = (ws: Sheet | undefined, addr: string): unknown => { const c = ws?.[addr]; if (!c) return undefined; return c.v instanceof Date ? c.v.toISOString().slice(0, 10) : c.v }
+const cellVal = (ws: Sheet | undefined, addr: string): unknown => ws?.[addr]?.v
+/** Tarih / saat hücresi (SheetJS yerel saatle kurar): saat alanında SS:DD, diğerlerinde YYYY-AA-GG — UTC'ye çevrilmez (Türkiye'de bir gün geri kayardı). */
+const deger = (path: string, v: unknown): unknown => (v instanceof Date ? (/saat/i.test(path) && !/tarih/i.test(path) ? excelSaati(v) : excelTarihi(v)) : v)
 const colShift = (col: string, by: number) => { let n = 0; for (const ch of col) n = n * 26 + (ch.charCodeAt(0) - 64); n += by; let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26) } return s }
 
 export interface ImportReport { warnings: string[]; fields: number; entries: number; normatif?: number }
@@ -37,14 +39,14 @@ async function importV2(wb: { Sheets: Record<string, unknown> }, file: File, set
   let fields = 0
   const giris = wb.Sheets['Giriş'] as Sheet | undefined
   if (!giris) warnings.push('"Giriş" sayfası bulunamadı.')
-  for (const [cell, path] of Object.entries(map.giris)) { const v = cellVal(giris, cell); if (v !== undefined && v !== '') { setPath(c, path, path === 'dosya.mahkemeNo' ? Number(v) : v); fields++ } }
+  for (const [cell, path] of Object.entries(map.giris)) { const v = cellVal(giris, cell); if (v !== undefined && v !== '') { setPath(c, path, path === 'dosya.mahkemeNo' ? Number(v) : deger(path, v)); fields++ } }
   const g = wb.Sheets['Grş 1'] as Sheet | undefined
   const b1 = Number(cellVal(g, 'B1'))
   setPath(c, 'dosya.dosyaTuru', map.dosyaTuruMap[String(b1)] ?? 'ceza')
   for (const [row, spec] of Object.entries(map.grs1)) {
     if (spec.kind === 'derived' || spec.kind === 'mirror' || spec.kind === 'header' || !spec.path) continue
     const cols = spec.kind === 'scalar' ? ['D'] : (map.entityCols[spec.kind] ?? ['D', 'H', 'K'])
-    cols.forEach((col, i) => { const v = cellVal(g, `${col}${row}`); if (v !== undefined && v !== '') { setPath(c, spec.path.replace('[]', `[${i}]`), v); fields++ } })
+    cols.forEach((col, i) => { const v = cellVal(g, `${col}${row}`); if (v !== undefined && v !== '') { setPath(c, spec.path.replace('[]', `[${i}]`), deger(spec.path, v)); fields++ } })
   }
   const cd = c as unknown as CaseData
   for (const k of ['araclar', 'suruculer', 'yayalar', 'yolcular'] as const) cd[k] = (cd[k] ?? []).filter((e) => e && Object.keys(e).length > 0)
@@ -82,7 +84,7 @@ async function importV1(wb: { Sheets: Record<string, unknown> }, file: File, set
   // Giriş
   const giris = wb.Sheets['Giriş'] as Sheet | undefined
   if (!giris) warnings.push('"Giriş" sayfası bulunamadı.')
-  for (const [cell, path] of Object.entries(map.giris)) { const v = cellVal(giris, cell); if (v !== undefined && v !== '') { setPath(c, path, v); fields++ } }
+  for (const [cell, path] of Object.entries(map.giris)) { const v = cellVal(giris, cell); if (v !== undefined && v !== '') { setPath(c, path, deger(path, v)); fields++ } }
   const m11 = Number(cellVal(giris, 'M11'))
   if (m11) { setPath(c, 'dosya.mahkemeNo', m11); setPath(c, 'dosya.dosyaTuru', ({ 1: 'ceza', 2: 'hukuk', 3: 'savcilik', 4: 'icra' } as Record<number, string>)[m11] ?? 'ceza'); warnings.push(`Giriş!M11=${m11} hem mahkeme no hem dosya türü olarak alındı (tutarsızlık #4); dosya türünü kontrol edin.`) }
   // Grş 1
@@ -91,7 +93,7 @@ async function importV1(wb: { Sheets: Record<string, unknown> }, file: File, set
   for (const [row, spec] of Object.entries(map.grs1)) {
     if (spec.kind === 'derived') continue
     const cols = spec.kind === 'scalar' ? ['D'] : ['D', 'E', 'F']
-    cols.forEach((col, i) => { const v = cellVal(g, `${col}${row}`); if (v !== undefined && v !== '') { setPath(c, spec.path.replace('[]', `[${i}]`), typeof v === 'string' ? v : v), fields++ } })
+    cols.forEach((col, i) => { const v = cellVal(g, `${col}${row}`); if (v !== undefined && v !== '') { setPath(c, spec.path.replace('[]', `[${i}]`), deger(spec.path, v)), fields++ } })
   }
   const cd = c as unknown as CaseData
   for (const k of ['araclar', 'suruculer', 'yayalar', 'yolcular'] as const) cd[k] = (cd[k] ?? []).filter((e) => e && Object.keys(e).length > 0)
