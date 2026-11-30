@@ -4,6 +4,7 @@
  *   GET /api/auth-me, GET|POST|DELETE /api/users (test kullanıcıları), POST /api/usage (PDF sayacı),
  *   GET|PUT|DELETE|POST /api/cases (kullanıcıya özel kaza dosyaları; .local-data/cases/)
  *   GET|PUT|DELETE /api/case-files (dosya ekleri, ikili; .local-data/cases/u/<kullanıcı>/f/)
+ *   GET|POST /api/atama (veri girişi → bilirkişiye dosya atama; .local-data/cases/)
  *   GET /api/raporlar (üretilen raporlar kütüğü + dondurulmuş kopyalar; .local-data/raporlar/)
  * Merkezi ayarlar `.local-data/settings/` altındaki JSON dosyalarında tutulur; böylece yerelde de
  * yönetici "Yayınla" dediğinde aynı makinedeki tüm tarayıcılar güncel ayarı alır.
@@ -17,10 +18,9 @@ import { loadEnv } from 'vite'
 import { issueToken, json } from '../netlify/functions/_auth.ts'
 import { handleSettingsGet, handleSettingsPut, type KV } from '../netlify/functions/_settingsCore.ts'
 import { handleLogin, handleMe, handleUsage, handleUsers } from '../netlify/functions/_usersCore.ts'
-import { handleCases } from '../netlify/functions/_casesCore.ts'
+import { handleAtama, handleCaseFilesAtamali, handleCasesAtamali } from '../netlify/functions/_atamaCore.ts'
 import { handleRaporlar } from '../netlify/functions/_raporlarCore.ts'
 import { dirCasesKV } from './devCasesKV.ts'
-import { handleCaseFiles } from '../netlify/functions/_caseFilesCore.ts'
 import { dirFilesKV } from './devCaseFilesKV.ts'
 
 function fileKV(dir: string): KV {
@@ -71,8 +71,9 @@ export function devApi(): Plugin {
           if (route === 'users') return send(res, await handleUsers(request, usersKv, sirlar))
           if (route === 'usage') return send(res, await handleUsage(request, usersKv, sirlar, raporKv))
           if (route === 'raporlar') return send(res, await handleRaporlar(request, raporKv, sirlar, usersKv))
-          if (route === 'cases') return send(res, await handleCases(request, casesKv, sirlar, usersKv))
-          if (route === 'case-files') return send(res, await handleCaseFiles(request, filesKv, sirlar, usersKv))
+          if (route === 'cases') return send(res, await handleCasesAtamali(request, casesKv, sirlar, usersKv))
+          if (route === 'case-files') return send(res, await handleCaseFilesAtamali(request, filesKv, casesKv, sirlar, usersKv))
+          if (route === 'atama') return send(res, await handleAtama(request, casesKv, filesKv, sirlar, usersKv))
           if (route === 'auth-admin') {
             const body = (await request.json().catch(() => ({}))) as { passcode?: string }
             if (body.passcode !== ADMIN) return send(res, json({ error: 'Parola hatalı' }, 401))

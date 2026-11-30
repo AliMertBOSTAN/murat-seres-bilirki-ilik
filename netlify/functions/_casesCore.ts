@@ -164,3 +164,7 @@ export async function handleCases(req: Request, kv: CasesKV, s: Secrets, usersKv
 
   return json({ error: 'Desteklenmeyen yöntem' }, 405)
 }
+
+/* Dosya atama (_atamaCore.ts) için ortak yardımcılar: anahtar düzeni ve dizin / sayaç mantığı tek yerde kalsın. */
+export { indexOku, sayacGuncelle, yeniZaman, kaldir, k as casesAnahtar }
+export type { Index as CasesIndex, Kayit as CaseKayit }

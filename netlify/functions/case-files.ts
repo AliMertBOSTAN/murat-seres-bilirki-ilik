@@ -1,22 +1,10 @@
-import { getStore } from '@netlify/blobs'
-import { handleCaseFiles, type EkMetaVeri, type FilesKV } from './_caseFilesCore'
+import { handleCaseFilesAtamali } from './_atamaCore'
+import { casesKV, filesKV } from './_casesStore'
 import { secrets, usersKV } from './_usersStore'
 
 /**
  * Kaza dosyası ekleri (ikili; kullanıcıya özel sunucu yedeği): PUT / GET / DELETE ?caseId=&id= ·
  * DELETE ?caseId= (dosyanın tüm ekleri). Ayrıntı: _caseFilesCore.ts. İçerik loglanmaz.
+ * Atama sarmalayıcısı (_atamaCore.ts): bilirkişiye atanmış dosyanın eklerine eski sahibin yazması 423.
  */
-function filesKV(): FilesKV {
-  const store = getStore({ name: 'cases', consistency: 'strong' })
-  return {
-    getBinary: async (k) => {
-      const r = await store.getWithMetadata(k, { type: 'arrayBuffer' })
-      return r ? { data: r.data, metadata: (r.metadata ?? {}) as Partial<EkMetaVeri> } : null
-    },
-    setBinary: async (k, data, metadata) => { await store.set(k, data, { metadata: { ...metadata } }) },
-    delete: (k) => store.delete(k),
-    list: async (prefix) => (await store.list({ prefix })).blobs.map((b) => b.key),
-  }
-}
-
-export default async (req: Request) => handleCaseFiles(req, filesKV(), secrets(), usersKV())
+export default async (req: Request) => handleCaseFilesAtamali(req, filesKV(), casesKV(), secrets(), usersKV())

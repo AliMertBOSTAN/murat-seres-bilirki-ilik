@@ -21,7 +21,11 @@ import type { KV } from './_settingsCore.ts'
 import type { CasesKV } from './_casesCore.ts'
 import { KOPYA_SINIRI, raporHazirla, raporKaydet, type RaporKaydi } from './_raporlarCore.ts'
 
-export type KullaniciRolu = 'bilirkisi' | 'personel'
+/** 'bilirkisi' tam kullanıcı · 'personel' veri girer + analiz eder, rapor çıktısı alamaz · 'veri-girisi' yalnız veri girer, ekleri yükler
+ *  ve dosyayı bir bilirkişiye atar (analiz / rapor sayfaları kapalı, çıktı alamaz; bkz. _atamaCore.ts). */
+export type KullaniciRolu = 'bilirkisi' | 'personel' | 'veri-girisi'
+/** Rapor çıktısı (PDF / DOCX) alamayan roller */
+export const CIKTI_ALAMAZ: readonly KullaniciRolu[] = ['personel', 'veri-girisi']
 export type PasifNedeni = 'pdf-siniri' | 'yonetici'
 export interface TestUser {
   username: string; salt: string; hash: string; createdAt: string; createdBy: string; note?: string; lastLoginAt?: string
@@ -68,7 +72,7 @@ const ITER = 100_000
 const enc = new TextEncoder()
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('')
 
-const ROLLER: readonly KullaniciRolu[] = ['bilirkisi', 'personel']
+const ROLLER: readonly KullaniciRolu[] = ['bilirkisi', 'personel', 'veri-girisi']
 const TARIH = /^\d{4}-\d{2}-\d{2}$/
 const GUN = 86_400_000
 /** `bitis` gününün sonu (Türkiye saati, UTC+3). */
@@ -117,7 +121,7 @@ function sinirlariUygula(u: TestUser, b: Record<string, unknown>): string | null
     else { delete u.pasif; delete u.pasifNedeni; delete u.pasifTarihi }
   }
   if (b.rol !== undefined) {
-    if (!ROLLER.includes(b.rol as KullaniciRolu)) return 'Rol "bilirkisi" ya da "personel" olmalı.'
+    if (!ROLLER.includes(b.rol as KullaniciRolu)) return 'Rol "bilirkisi", "personel" ya da "veri-girisi" olmalı.'
     u.rol = b.rol as KullaniciRolu
   }
   if (b.note !== undefined) { const n = String(b.note ?? '').trim().slice(0, 200); if (n) u.note = n; else delete u.note }
@@ -295,7 +299,8 @@ export async function handleUsage(req: Request, kv: KV, s: Secrets, raporKv?: Ca
   if (u) {
     const engel = hesapEngeli(u, Date.now(), doc.stats[o.username])
     if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
-    if ((u.rol ?? 'bilirkisi') === 'personel') return json({ error: 'Personel rolü raporu yazdıramaz / dışa aktaramaz.', kod: 'personel', kalanPdf: 0 }, 403)
+    const rol = u.rol ?? 'bilirkisi'
+    if (CIKTI_ALAMAZ.includes(rol)) return json({ error: rol === 'veri-girisi' ? 'Veri girişi rolü rapor çıktısı alamaz; dosyayı bir bilirkişiye atayın.' : 'Personel rolü raporu yazdıramaz / dışa aktaramaz.', kod: rol, kalanPdf: 0 }, 403)
     if (kalanPdf(u, doc.stats[o.username]) === 0) return json({ error: `PDF sınırına ulaşıldı (${u.pdfSiniri} rapor). Yöneticiyle görüşün.`, kod: 'sinir', kalanPdf: 0 }, 403)
   }
   // Kopya hak düşülmeden önce doğrulanır (çok büyükse reddedilir, sayaç artmaz)
