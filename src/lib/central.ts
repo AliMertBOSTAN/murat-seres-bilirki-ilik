@@ -57,7 +57,7 @@ export async function pushCentralSettings(s: Settings, token: string): Promise<b
 
 /* ---------------- Kullanıcı girişi (iki rollü demo kapısı) ---------------- */
 export type UserRole = 'admin' | 'kullanici'
-export interface LoginResult { token: string; role: UserRole; username: string; rol?: KullaniciRolu; kalanPdf?: number | null }
+export interface LoginResult { token: string; role: UserRole; username: string; rol?: KullaniciRolu; kalanPdf?: number | null; pdfSiniri?: number | null; test?: boolean }
 
 /** Çevrimdışı demo hesapları (Netlify Function erişilemezse). README › "Giriş ve roller". */
 export const DEMO_USERS: readonly { username: string; password: string; role: UserRole }[] = [
@@ -75,7 +75,7 @@ export async function loginRequest(username: string, password: string): Promise<
     if (r.status === 401 && isJson) { sonGirisHatasi = ((await r.json().catch(() => ({}))) as { error?: string }).error ?? null; return null }
     if (r.ok && isJson) {
       const j = (await r.json()) as Partial<LoginResult>
-      if (j.token && j.role && j.username) return { token: j.token, role: j.role, username: j.username, rol: j.rol, kalanPdf: j.kalanPdf }
+      if (j.token && j.role && j.username) return { token: j.token, role: j.role, username: j.username, rol: j.rol, kalanPdf: j.kalanPdf, pdfSiniri: j.pdfSiniri, test: j.test }
     }
   } catch { /* function yok (yerel statik önizleme) */ }
   const demo = DEMO_USERS.find((u) => u.username === uname && u.password === password)
@@ -97,15 +97,17 @@ export interface KullaniciSatiri { username: string; rol: UserRole; yerlesik: bo
   yetki?: 'yonetici' | KullaniciRolu; bitis?: string | null; kalanGun?: number | null; pdfSiniri?: number | null; kalanPdf?: number | null; pasif?: boolean; docxCount?: number
   /** Pasifin nedeni: 'pdf-siniri' (son rapor hakkı kullanılınca otomatik) · 'yonetici' (elle); pasif değilse null */
   pasifNedeni?: 'pdf-siniri' | 'yonetici' | null; pasifTarihi?: string | null }
-export type KullaniciYaniti = { ok: true; users: KullaniciSatiri[] } | { ok: false; message: string; cevrimdisi?: boolean }
+/** Silinmiş test kullanıcısı: adı yeniden kullanılamaz, rapor kayıtları denetim için saklanır. */
+export interface SilinenKullanici { username: string; silindi: string; by: string }
+export type KullaniciYaniti = { ok: true; users: KullaniciSatiri[]; silinenler: SilinenKullanici[] } | { ok: false; message: string; cevrimdisi?: boolean }
 
 async function kullaniciIstegi(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', token: string, body?: unknown, query = ''): Promise<KullaniciYaniti> {
   try {
     const r = await fetch(`${base}/users${query}`, { method, headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
     const isJson = (r.headers.get('content-type') ?? '').includes('application/json')
     if (!isJson) return { ok: false, cevrimdisi: true, message: 'Kullanıcı deposu bu ortamda yok (statik önizleme). `npm run dev`, `netlify dev` ya da Netlify üzerinde çalıştırın.' }
-    const j = (await r.json()) as { users?: KullaniciSatiri[]; error?: string }
-    if (r.ok && j.users) return { ok: true, users: j.users }
+    const j = (await r.json()) as { users?: KullaniciSatiri[]; silinenler?: SilinenKullanici[]; error?: string }
+    if (r.ok && j.users) return { ok: true, users: j.users, silinenler: j.silinenler ?? [] }
     return { ok: false, message: r.status === 401 ? `${j.error ?? 'Yetkisiz'} — yönetici olarak yeniden giriş yapın.` : (j.error ?? `HTTP ${r.status}`) }
   } catch { return { ok: false, cevrimdisi: true, message: 'Sunucuya ulaşılamadı.' } }
 }
@@ -158,17 +160,19 @@ export async function oturumBilgisi(token: string): Promise<{ gecerli: boolean; 
  * `rapor` verilirse dosyanın o anki kopyası gönderilir; sunucu SHA-256 özetini hesaplar, kopyayı dondurur (Hesabım › Raporlarım).
  * Sunucu reddederse (personel / PDF sınırı / pasif / süre / kopya çok büyük) `{izin:false, mesaj}`.
  * Son hak kullanıldıysa izin verilir ve `hesapPasif: true` + `mesaj` döner (hesap pasif oldu; oturum bu sayfadan sonra kapanır).
- * Sunucu yoksa (statik önizleme / çevrimdışı) izin verilir.
+ * Sunucu yoksa (statik önizleme / çevrimdışı) izin verilir — `kesin` (test kullanıcısı, personel) değilse: o zaman sunucu
+ * onayı olmadan çıktı YOK (istek engellenerek ücretsiz çıktı alınamasın).
  */
-export async function raporIzni(token: string, olay: 'pdf' | 'docx', rapor?: RaporIstegi): Promise<RaporIzniSonucu> {
-  if (token.startsWith('local.')) return { izin: true }
+export async function raporIzni(token: string, olay: 'pdf' | 'docx', rapor?: RaporIstegi, kesin = false): Promise<RaporIzniSonucu> {
+  const red: RaporIzniSonucu = { izin: false, mesaj: 'Rapor çıktısı için sunucu onayı alınamadı. Bağlantınızı denetleyip yeniden deneyin; rapor hakkınızdan düşülmedi.' }
+  if (token.startsWith('local.')) return kesin ? red : { izin: true }
   try {
     const r = await fetch(`${base}/usage`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ olay, ...(rapor ?? {}) }), cache: 'no-store' })
-    if (!(r.headers.get('content-type') ?? '').includes('application/json')) return { izin: true }
+    if (!(r.headers.get('content-type') ?? '').includes('application/json')) return kesin ? red : { izin: true }
     const j = (await r.json()) as { error?: string; kalanPdf?: number | null; hesapPasif?: boolean; mesaj?: string; kayit?: RaporIzniSonucu['kayit'] }
     if (r.ok) return { izin: true, kalanPdf: j.kalanPdf ?? null, kayit: j.kayit ?? null, ...(j.hesapPasif ? { hesapPasif: true, mesaj: j.mesaj } : {}) }
     if (r.status === 401 || r.status === 403) return { izin: false, mesaj: j.error ?? 'Rapor çıktısı alma yetkiniz yok.', kalanPdf: j.kalanPdf ?? 0, oturumBitti: r.status === 401 }
     if (r.status === 413) return { izin: false, mesaj: j.error ?? 'Rapor verisi çok büyük.' }
-    return { izin: true }
-  } catch { return { izin: true } }
+    return kesin ? { ...red, mesaj: j.error ?? red.mesaj } : { izin: true }
+  } catch { return kesin ? red : { izin: true } }
 }

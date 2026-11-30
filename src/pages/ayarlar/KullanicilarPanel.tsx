@@ -1,9 +1,13 @@
 /**
  * Ayarlar › Kullanıcılar: test kullanıcısı ekle / düzenle / sil; tanımlanma tarihi, son giriş, PDF (yazdırma) sayısı ve
  * sınırlar: geçerlilik süresi, PDF sınırı, aktif / pasif, rol (bilirkişi · personel). Yerleşik hesaplar sınırlanmaz.
+ * Denetim: her test kullanıcısının (silinmiş olanlar dahil) ürettiği raporlar — tarih, rapor no, dosya, özet — ve
+ * dondurulmuş kopyanın salt okunur görünümü (GET /api/raporlar?user=, yalnız yönetici).
  */
 import { Fragment, useCallback, useEffect, useState } from 'react'
-import { cihazKimligi, kullaniciDuzenle, kullaniciEkleSinirli, kullanicilariGetir, kullaniciSil, type GirisKaydi, type KullaniciRolu, type KullaniciSatiri, type KullaniciSinirlari } from '@/lib/central'
+import { Link } from 'react-router-dom'
+import { cihazKimligi, kullaniciDuzenle, kullaniciEkleSinirli, kullanicilariGetir, kullaniciSil, type GirisKaydi, type KullaniciRolu, type KullaniciSatiri, type KullaniciSinirlari, type SilinenKullanici } from '@/lib/central'
+import { kullaniciRaporlari, raporNoMetni, type RaporKaydi } from '@/lib/raporKayitlari'
 import { Badge, Field, Select, TextInput } from '@/ui/primitives'
 
 const tarih = (s: string | null) => (s ? new Date(s).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }) : '—')
@@ -23,10 +27,12 @@ export function KullanicilarPanel({ token }: { token: string }) {
   const [mesgul, setMesgul] = useState(false)
   const [acik, setAcik] = useState<string | null>(null)
   const [duzen, setDuzen] = useState<string | null>(null)
+  const [silinenler, setSilinenler] = useState<SilinenKullanici[]>([])
+  const [raporAcik, setRaporAcik] = useState<string | null>(null)
 
   const yukle = useCallback(async () => {
     const r = await kullanicilariGetir(token)
-    if (r.ok) { setUsers(r.users); setHata(null) } else { setUsers(null); setHata(r.message) }
+    if (r.ok) { setUsers(r.users); setSilinenler(r.silinenler); setHata(null) } else { setUsers(null); setHata(r.message) }
   }, [token])
   useEffect(() => { void yukle() }, [yukle])
 
@@ -40,9 +46,9 @@ export function KullanicilarPanel({ token }: { token: string }) {
     setForm({ username: '', password: '', ...bosSinir })
   }
   const sil = async (u: string) => {
-    if (!confirm(`"${u}" test kullanıcısı silinsin mi? Açık oturumu da kapanır; yazdırma sayısı kaydı korunur.`)) return
+    if (!confirm(`"${u}" test kullanıcısı silinsin mi? Açık oturumu da kapanır. Rapor kayıtları denetim için saklanır; "${u}" adı bir daha kullanılamaz.`)) return
     const r = await kullaniciSil(token, u)
-    if (r.ok) { setUsers(r.users); setBilgi(`"${u}" silindi.`) } else setHata(r.message)
+    if (r.ok) { setUsers(r.users); setSilinenler(r.silinenler); setBilgi(`"${u}" silindi. Rapor kayıtları aşağıdaki "Silinmiş kullanıcılar" listesinden görülebilir.`) } else setHata(r.message)
   }
   /** PATCH; başarıda listeyi tazeler ve bilgi iletisi gösterir. */
   const duzenle = async (u: string, d: Parameters<typeof kullaniciDuzenle>[2], ileti: string) => {
@@ -104,6 +110,7 @@ export function KullanicilarPanel({ token }: { token: string }) {
                     </button>
                   </td>
                   <td className="whitespace-nowrap text-right">{!u.yerlesik && <>
+                    <button className="btn-ghost !py-0.5 text-xs" aria-expanded={raporAcik === u.username} onClick={() => setRaporAcik(raporAcik === u.username ? null : u.username)} data-raporlar-dugme>Raporlar</button>
                     <button className="btn-ghost !py-0.5 text-xs" aria-expanded={duzen === u.username} onClick={() => setDuzen(duzen === u.username ? null : u.username)} data-duzenle>Düzenle</button>
                     <button className="btn-ghost !py-0.5 text-xs" onClick={() => void duzenle(u.username, { pasif: !u.pasif }, `"${u.username}" ${u.pasif ? 'aktif edildi' : 'pasifleştirildi; açık oturumu kapanır'}.`)} data-pasif-dugme>{u.pasif ? 'Aktif et' : 'Pasif yap'}</button>
                     <button className="btn-ghost !py-0.5 text-xs text-red-700" onClick={() => void sil(u.username)}>Sil</button>
@@ -111,13 +118,29 @@ export function KullanicilarPanel({ token }: { token: string }) {
                 </tr>
                 {duzen === u.username && !u.yerlesik && <tr data-duzen={u.username}><td colSpan={10} className="pb-3"><DuzenFormu u={u} onKaydet={(d, ileti) => duzenle(u.username, d, ileti).then((ok) => { if (ok) setDuzen(null) })} onSifirla={() => { if (confirm(`"${u.username}" PDF / DOCX sayacı sıfırlansın mı?`)) void duzenle(u.username, { pdfSifirla: true }, `"${u.username}" PDF sayacı sıfırlandı.`) }} onVazgec={() => setDuzen(null)} /></td></tr>}
                 {acik === u.username && <tr data-gecmis={u.username}><td colSpan={10} className="pb-3"><GirisGecmisi girisler={u.girisler ?? []} /></td></tr>}
+                {raporAcik === u.username && !u.yerlesik && <tr data-raporlar={u.username}><td colSpan={10} className="pb-3"><KullaniciRaporListesi token={token} username={u.username} /></td></tr>}
                 </Fragment>
               ))}
             </tbody>
           </table></div>
         )}
+        {silinenler.length > 0 && (
+          <div className="mt-4" data-testid="silinen-kullanicilar">
+            <h4 className="text-sm font-semibold text-lacivert">Silinmiş kullanıcılar <Badge tone="gri">{silinenler.length}</Badge></h4>
+            <p className="mb-1 text-[11px] text-gri">Bu adlar yeniden kullanılamaz (yeni hesap eski kayıtları göremesin); rapor kayıtları denetim / uyuşmazlık için saklanır.</p>
+            <ul className="space-y-1 text-sm">
+              {silinenler.map((x) => (
+                <li key={x.username}>
+                  <b>{x.username}</b> <span className="text-xs text-gri">silindi {tarih(x.silindi)} · {x.by}</span>
+                  <button className="btn-ghost ml-1 !py-0.5 text-xs" aria-expanded={raporAcik === x.username} onClick={() => setRaporAcik(raporAcik === x.username ? null : x.username)}>Raporlar</button>
+                  {raporAcik === x.username && <KullaniciRaporListesi token={token} username={x.username} />}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <p className="mt-2 text-[11px] text-gri">Giriş geçmişi: her başarılı girişte tarih, IP adresi, yaklaşık konum (Netlify), işletim sistemi / tarayıcı ve cihaz kimliği kaydedilir (kullanıcı başına son 100). MAC adresi web tarayıcılarından okunamaz; aynı cihaz, tarayıcıda saklanan cihaz kimliğiyle tanınır (tarayıcı verisi silinirse ya da başka tarayıcı kullanılırsa yeni cihaz görünür). IP ve konum kişisel veridir; kullanıcıları bilgilendirin (KVKK).</p>
-        <p className="mt-1 text-[11px] text-gri">PDF rapor: Rapor Önizleme'de "PDF / Yazdır" ya da Ctrl+P ile açılan her yazdırma penceresi ve her DOCX çıktısı bir rapor sayılır; PDF sınırı bu toplama uygulanır. Sınır dolunca ya da rol "personel" ise düğmeler kapanır, sunucu da reddeder; Ctrl+P ile yazdırılırsa sayfa boş bir uyarı olarak basılır. Son hakkını kullanan test kullanıcısının o raporu verilir, hesabı kendiliğinden pasif olur ("Pasif — PDF hakkı doldu"); sınırı artırmak, kaldırmak ya da sayacı sıfırlamak hesabı yeniden açar.</p>
+        <p className="mt-1 text-[11px] text-gri">PDF rapor: Rapor Önizleme'de "PDF / Yazdır" ile alınan her baskı ve her DOCX çıktısı bir rapor sayılır (içerik aynı olsa bile yeni numara); PDF sınırı bu toplama uygulanır. Her onaylı çıktının altbilgisinde rapor kayıt no basılır; "Raporlar" ile kullanıcının kayıtları ve dondurulmuş kopyaları denetlenir. Test kullanıcısının Ctrl+P / tarayıcı yazdırması raporu basmaz (yalnız uyarı, sayılmaz). Geçmiş rapor yalnız "SURET" işaretiyle, salt okunur kopyadan, hak düşmeden yeniden basılır. Sınır dolunca ya da rol "personel" ise düğmeler kapanır, sunucu da reddeder. Son hakkını kullanan test kullanıcısının o raporu verilir, hesabı kendiliğinden pasif olur ("Pasif — PDF hakkı doldu"); sınırı artırmak, kaldırmak ya da sayacı sıfırlamak hesabı yeniden açar.</p>
         <p className="mt-1 text-[11px] text-gri">Süre: son gün dahil (Türkiye saati). Süresi dolan ya da pasifleştirilen kullanıcı giriş yapamaz; açık oturumu bir sonraki denetimde (sekmeye dönüş / sayfa açılışı) kapanır. Personel: veri girer, raporu yazdıramaz / dışa aktaramaz.</p>
       </div>
     </div>
@@ -163,6 +186,39 @@ function DuzenFormu({ u, onKaydet, onSifirla, onVazgec }: { u: KullaniciSatiri; 
         {parola !== '' && parola.length < 6 && <span className="text-xs text-amber-700">Parola en az 6 karakter.</span>}
       </div>
     </form>
+  )
+}
+
+/** Yönetici denetimi: kullanıcının ürettiği raporlar (yeniden eskiye); "Görüntüle" dondurulmuş kopyayı salt okunur açar. */
+function KullaniciRaporListesi({ token, username }: { token: string; username: string }) {
+  const [liste, setListe] = useState<RaporKaydi[] | null>(null)
+  const [hata, setHata] = useState<string | null>(null)
+  useEffect(() => {
+    let iptal = false
+    void kullaniciRaporlari(token, username).then((r) => { if (iptal) return; if (r.ok) setListe(r.veri.raporlar); else setHata(r.message) })
+    return () => { iptal = true }
+  }, [token, username])
+  if (hata) return <p className="rounded bg-krem px-3 py-2 text-xs text-gri">{hata}</p>
+  if (!liste) return <p className="text-xs text-gri">Yükleniyor…</p>
+  if (!liste.length) return <p className="rounded bg-krem px-3 py-2 text-xs text-gri">Bu kullanıcı henüz rapor çıktısı almadı.</p>
+  return (
+    <div className="rounded-lg bg-krem/60 p-3">
+      <div className="tablo-kap"><table className="w-full text-xs [&_td]:pr-3 [&_th]:pr-3" aria-label={`${username} raporları`}>
+        <thead><tr className="text-left text-gri"><th>Tarih</th><th>Rapor no</th><th>Kayıt kimliği</th><th>Dosya</th><th>Dosya no</th><th>Tür</th><th>Özet (SHA-256)</th><th>Suret</th><th /></tr></thead>
+        <tbody>{liste.map((r) => (
+          <tr key={r.id} className="border-t border-krem-200 align-top" data-rapor={r.id}>
+            <td className="whitespace-nowrap">{tarih(r.tarih)}</td>
+            <td className="whitespace-nowrap font-mono">{raporNoMetni(r.no)}</td>
+            <td className="whitespace-nowrap font-mono">{r.id}</td>
+            <td>{r.dosyaAdi ?? '—'}{r.mahkeme && <div className="text-[11px] text-gri">{r.mahkeme}</div>}</td>
+            <td className="whitespace-nowrap">{r.dosyaNo ?? '—'}</td>
+            <td>{r.olay.toUpperCase()}</td>
+            <td className="font-mono" title={r.hash ?? undefined}>{r.hash ? `${r.hash.slice(0, 12)}…` : '—'}</td>
+            <td>{r.suretSayisi ?? 0}</td>
+            <td className="whitespace-nowrap text-right">{r.kopya ? <Link to={`/ayarlar/rapor/${encodeURIComponent(username)}/${encodeURIComponent(r.id)}`} className="btn-outline !px-2 !py-0.5 text-xs">Görüntüle</Link> : <span className="text-[11px] text-gri">kopya yok</span>}</td>
+          </tr>))}</tbody>
+      </table></div>
+    </div>
   )
 }
 

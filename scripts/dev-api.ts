@@ -4,7 +4,7 @@
  *   GET /api/auth-me, GET|POST|DELETE /api/users (test kullanıcıları), POST /api/usage (PDF sayacı),
  *   GET|PUT|DELETE|POST /api/cases (kullanıcıya özel kaza dosyaları; .local-data/cases/)
  *   GET|PUT|DELETE /api/case-files (dosya ekleri, ikili; .local-data/cases/u/<kullanıcı>/f/)
- *   GET /api/raporlar (üretilen raporlar kütüğü + dondurulmuş kopyalar; .local-data/raporlar/)
+ *   GET|POST /api/raporlar (üretilen raporlar kütüğü + dondurulmuş kopyalar + SURET; yönetici ?user=; .local-data/raporlar/)
  * Merkezi ayarlar `.local-data/settings/` altındaki JSON dosyalarında tutulur; böylece yerelde de
  * yönetici "Yayınla" dediğinde aynı makinedeki tüm tarayıcılar güncel ayarı alır.
  * Parolalar: .env › ADMIN_PASSCODE / USER_PASSCODE; tanımlı değilse demo parolaları (seres / seres123).
@@ -68,7 +68,7 @@ export function devApi(): Plugin {
           if (route === 'settings-put') return send(res, await handleSettingsPut(request, kv, ADMIN))
           if (route === 'auth-login') return send(res, await handleLogin(request, usersKv, sirlar, { ip: req.socket.remoteAddress ?? null, konum: 'Yerel geliştirme' }))
           if (route === 'auth-me') return send(res, await handleMe(request, usersKv, sirlar))
-          if (route === 'users') return send(res, await handleUsers(request, usersKv, sirlar))
+          if (route === 'users') return send(res, await handleUsers(request, usersKv, sirlar, { raporKv, casesKv }))
           if (route === 'usage') return send(res, await handleUsage(request, usersKv, sirlar, raporKv))
           if (route === 'raporlar') return send(res, await handleRaporlar(request, raporKv, sirlar, usersKv))
           if (route === 'cases') return send(res, await handleCases(request, casesKv, sirlar, usersKv))

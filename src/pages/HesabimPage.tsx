@@ -91,7 +91,7 @@ export function HesabimPage() {
 
       <section className="kart p-4" aria-labelledby="raporlar-baslik" data-testid="raporlarim">
         <h2 id="raporlar-baslik" className="mb-1 font-semibold text-lacivert">Ürettiğim raporlar {raporlar && <Badge tone="gri">{raporlar.length}</Badge>}</h2>
-        <p className="mb-3 text-xs text-gri">Her PDF / DOCX çıktısı, raporun üretildiği andaki dosya verisiyle birlikte kaydedilir. "Görüntüle" bu kopyayı salt okunur açar; açık dosyanız değişmez.</p>
+        <p className="mb-3 text-xs text-gri">Her PDF / DOCX çıktısı, raporun üretildiği andaki dosya verisiyle birlikte kaydedilir. "Görüntüle" bu kopyayı salt okunur açar; açık dosyanız değişmez. Aynı raporun yeniden baskısı oradan <b>Suret yazdır</b> ile alınır: her sayfasında «SURET — rapor no» yazar, rapor hakkınızdan düşmez. Dosyayı değiştirip yeniden çıktı almak ise yeni bir rapordur (yeni numara, 1 hak).</p>
         {yukleniyor ? <p className="text-sm text-gri">Yükleniyor…</p>
           : hata ? <p className="rounded-md bg-krem px-3 py-2 text-sm text-gri" data-testid="raporlar-hata">{hata}</p>
           : !raporlar?.length ? <p className="text-sm text-gri">Henüz rapor çıktısı almadınız.</p>
@@ -107,7 +107,7 @@ export function HesabimPage() {
                     <td className="whitespace-nowrap text-xs">{r.dosyaNo ?? '—'}</td>
                     <td><Badge tone={r.olay === 'pdf' ? 'kirmizi' : 'cam'}>{r.olay.toUpperCase()}</Badge></td>
                     <td className="whitespace-nowrap text-right">{r.kopya
-                      ? <Link to={`/hesabim/rapor/${encodeURIComponent(r.id)}`} className="btn-outline !px-2 !py-0.5 text-xs">Görüntüle</Link>
+                      ? <><Link to={`/hesabim/rapor/${encodeURIComponent(r.id)}`} className="btn-outline !px-2 !py-0.5 text-xs">Görüntüle</Link>{(r.suretSayisi ?? 0) > 0 && <div className="mt-0.5 text-[11px] text-gri" data-suret-sayisi>{r.suretSayisi} suret</div>}</>
                       : <span className="text-[11px] text-gri" title="Bu çıktı eski sürümle alındı; dosya kopyası yok.">kopya yok</span>}</td>
                   </tr>
                 ))}
