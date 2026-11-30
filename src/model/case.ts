@@ -16,7 +16,7 @@ export interface CaseData {
   taraflar: Record<string, unknown>
   bilirkisi: { ad?: string; uzmanlik?: string; sicilNo?: string | number; [k: string]: unknown }
   gorevlendirme: Record<string, unknown>
-  kazaYeri: { tarih?: string; saat?: string; mahalle?: string; adres?: string; yerlesim?: string; azamiHiz?: number | string; azamiHizOnerisi?: number | string; konum?: { lat: number; lon: number } | null; [k: string]: unknown }
+  kazaYeri: { tarih?: string; saat?: string; mahalle?: string; adres?: string; /** Yapısal adres parçaları (1.7 Adres bunlardan oluşur; eski dosyalarda yok) */ caddeSokak?: string; noKmMevki?: string | number; yerlesim?: string; azamiHiz?: number | string; azamiHizOnerisi?: number | string; konum?: { lat: number; lon: number } | null; [k: string]: unknown }
   yolCevre: Record<string, unknown>
   guzergah: Record<string, unknown>
   yolEkipman: Record<string, unknown>

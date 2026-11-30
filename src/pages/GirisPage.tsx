@@ -3,6 +3,8 @@ import { useCaseStore } from '@/store/caseStore'
 import { listItems, PARTY_LABELS, REPORT_META } from '@/content'
 import { ILLER, IL_ILCE_VERSION, getIlceler, getMahalleler } from '@/data/reference'
 import { Field, Select, TextInput, ComboInput, PageHeader } from '@/ui/primitives'
+import { AramaliSecim } from '@/ui/AramaliSecim'
+import { Link } from 'react-router-dom'
 import type { DosyaTuru } from '@/model/case'
 import { importCaseJson } from '@/lib/io'
 import { KayitliDosyalar } from '@/components/KayitliDosyalar'
@@ -60,9 +62,10 @@ export function GirisPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Dosya başlığı (uygulama içi)"><TextInput value={c.title} onChange={setTitle} /></Field>
             <Field label="Personel adı (bilirkişi)" source="Giriş!M7 ← 'Bil List'!C2:C4" hint="Grş 1!D19 bu alandan beslenir (=Giriş!M7): bilirkişi adı boşsa personel adı kullanılır."><ComboInput options={listItems('personel', settings.listOverrides)} value={c.dosya.personel ?? ''} onChange={(v) => setField('dosya.personel', v)} /></Field>
-            <Field label="İl" source={`Giriş!M8 ← Tanım!DS4:DS85 (liste: güncel il/ilçe/mahalle verisi ${IL_ILCE_VERSION})`}><Select options={ILLER} value={c.dosya.il ?? ''} onChange={(v) => setField('dosya.il', v)} /></Field>
-            <Field label="İlçe (bağımlı)" source="Giriş!M9 ← Tanım!BX3:BX150 (liste: güncel 973 ilçe; nüfus eşlemesi il+ilçe)"><Select options={getIlceler(c.dosya.il)} value={c.dosya.ilce ?? ''} onChange={(v) => setField('dosya.ilce', v)} disabled={!c.dosya.il} /></Field>
-            <Field label="Mahalle / köy (bağımlı)" source="Giriş!M10 ← Tanım!BZ3:BZ200 (liste: güncel mahalle/köy/mezra verisi)" hint={mahalleler.length ? `${mahalleler.length} kayıt (mahalle, köy, mezra); listede yoksa elle yazılabilir` : c.dosya.ilce ? 'Bu ilçe için mahalle verisi yok; elle yazın.' : undefined}><ComboInput options={mahalleler} value={c.dosya.mahalle ?? ''} onChange={(v) => setField('dosya.mahalle', v)} disabled={!c.dosya.ilce} /></Field>
+            <Field label="İl" source={`Giriş!M8 ← Tanım!DS4:DS85 (liste: güncel il/ilçe/mahalle verisi ${IL_ILCE_VERSION})`}><AramaliSecim options={ILLER} value={c.dosya.il ?? ''} onChange={(v) => { if (v !== (c.dosya.il ?? '')) setField('dosya.il', v) }} placeholder="İl yazın / seçin" aria-label="İl" /></Field>
+            <Field label="İlçe (bağımlı)" source="Giriş!M9 ← Tanım!BX3:BX150 (liste: güncel 973 ilçe; nüfus eşlemesi il+ilçe)"><AramaliSecim options={getIlceler(c.dosya.il)} value={c.dosya.ilce ?? ''} onChange={(v) => { if (v !== (c.dosya.ilce ?? '')) setField('dosya.ilce', v) }} disabled={!c.dosya.il} placeholder={c.dosya.il ? 'İlçe yazın / seçin' : 'Önce il'} aria-label="İlçe" /></Field>
+            <Field label="Mahalle / köy (bağımlı)" source="Giriş!M10 ← Tanım!BZ3:BZ200 (liste: güncel mahalle/köy/mezra verisi)" hint={mahalleler.length ? `${mahalleler.length} kayıt (mahalle, köy, mezra); listede yoksa elle yazılabilir` : c.dosya.ilce ? 'Bu ilçe için mahalle verisi yok; elle yazın.' : undefined}><AramaliSecim serbest options={mahalleler} value={c.dosya.mahalle ?? ''} onChange={(v) => setField('dosya.mahalle', v)} disabled={!c.dosya.ilce} aria-label="Mahalle / köy" /></Field>
+            <p className="text-[11px] text-gri sm:col-span-2">İl / ilçe / mahalle kaza yerinin adresidir. Cadde / sokak, no / km, koordinat ve harita: <Link to="/dosya/veri#kazaYeri.adres" className="text-camgobegi hover:underline">Veri Girişi › 1. Kaza Yer ve Zamanı</Link>.</p>
             <div className="grid grid-cols-[88px_1fr] gap-2">
               <Field label="Mahkeme no" source="Giriş!M11"><TextInput type="number" min={1} value={c.dosya.mahkemeNo ?? ''} onChange={(v) => setField('dosya.mahkemeNo', v === '' ? null : Number(v))} /></Field>
               <Field label="Mahkeme" source="Giriş!N11 ← Tanım!C41:C55"><Select options={listItems('mahkeme', settings.listOverrides)} value={c.dosya.mahkemeAdi ?? ''} onChange={(v) => setField('dosya.mahkemeAdi', v)} /></Field>

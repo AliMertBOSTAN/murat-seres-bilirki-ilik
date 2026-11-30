@@ -41,7 +41,7 @@ const SABIT: Record<string, unknown> = {
   'gorevlendirme.sorular': '1) Kazanın oluş şekli nedir? 2) Tarafların kusur oranları nedir? 3) Kazayı önleme imkânı var mıdır?',
   // Seçime bağlı ayrıntı kartlarının (2.23.3 Düz / 2.23.4 Eğimli / 2.23.6 Virajlı …) hepsi açık ve dolu olsun
   'guzergah.yatayDikey': 'Birleşik karakteristik yapı',
-  'kazaYeri.tarih': '2025-06-14', 'kazaYeri.saat': '18:35', 'kazaYeri.adres': 'Atatürk Bulvarı No: 120', 'kazaYeri.istikametinden': 'Kızılay', 'kazaYeri.istikametine': 'Ulus',
+  'kazaYeri.tarih': '2025-06-14', 'kazaYeri.saat': '18:35', 'kazaYeri.caddeSokak': 'Atatürk Bulvarı', 'kazaYeri.noKmMevki': '120', 'kazaYeri.adres': 'Atatürk Bulvarı No: 120', 'kazaYeri.istikametinden': 'Kızılay', 'kazaYeri.istikametine': 'Ulus',
   'kazaYeri.onunde': 'Opera Meydanı', 'kazaYeri.tamAdres': 'Atatürk Bulvarı No: 120, Çankaya / Ankara', 'istatistik.saatler.olay': '18:35', 'istatistik.saatler.incelemeBaslama': '19:20',
   'istatistik.saatler.ambulans': '18:52', 'kazaYeri.azamiHiz': 50,
   // İstatistik ve Risk modülü: KGM kesimi ve kesim kaza verisi (kurgusal sayılar)

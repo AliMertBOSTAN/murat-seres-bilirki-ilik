@@ -18,14 +18,13 @@ import { GunesAracGirisi, GunesKonumGirisi } from '@/modules/gunes-etkenligi/Ver
 import { AynaVeriGirisi } from '@/modules/ayna/ui'
 import { KavsakAracGirisi, KavsakDosyaGirisi, KavsakYayaGirisi } from '@/modules/kavsak/ui'
 import { IrVeriGirisi } from '@/modules/istatistik-risk/ui'
-import { haritaBaglantisi, konumOku } from '@/engine/konum'
-import { parseNumberTR } from '@/engine/excel-compat'
+import { KazaYeriGirisi } from '@/components/adres/KazaYeriGirisi'
+import { tamAdresBirlestir } from '@/engine/adres'
 import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
 import { getPath } from '@/engine/path'
 import { weekdayTR, formatDateTR, formatTimeTR } from '@/engine/excel-compat'
-import { Field, Select, TextInput, ComboInput, Tabs, PageHeader, Badge, Segmented, Toggle } from '@/ui/primitives'
+import { Field, TextInput, ComboInput, Tabs, PageHeader, Badge, Segmented, Toggle } from '@/ui/primitives'
 import { ENTITY_KINDS, type EntityKind } from '@/model/case'
-import { ILLER, getIlceler } from '@/data/reference'
 
 interface FieldDef { row: number; path: string; kind: string; section: string; label: string; labelFromV1?: boolean; listId: string | null; options: string[] | null; st02FactorId?: string | null; entityCols?: string[] | null }
 interface LegacyDef { path: string; section: string; v1Row: number; label: string; listId: string | null; localOptions: string[] | null; kind: string }
@@ -38,25 +37,9 @@ const TARAF_RE = /MAĞDUR|KATILAN|VEKİL|SANIK|DAVACI|DAVALI|ŞÜPHELİ|ALACAKLI
 const SECTION_KIND: Record<string, EntityKind | undefined> = { suruculer: 'suruculer', araclar: 'araclar', yayalar: 'yayalar', yolcular: 'yolcular' }
 const ENTITY_COL = (f: { entityCols?: string[] | null }, idx: number) => f.entityCols?.[idx] ?? ['D', 'E', 'F'][idx] ?? 'D'
 
+/** Yapısal adres bloğunda (KazaYeriGirisi) gösterilen alanlar; blok dosya.il satırının yerinde durur */
+const ADRES_BLOGU = new Set(['dosya.ilce', 'kazaYeri.mahalle', 'kazaYeri.adres'])
 const INPUT_LABELS_V: Record<string, string> = Object.fromEntries((INPUT_FIELDS as unknown as { grs1: { path: string; label: string }[] }).grs1.map((x) => [x.path, x.label]))
-
-/** 1.7 Adres'in yanında: kaza yeri koordinatı (kazaYeri.konum). Güneş modülü, rapor ve 1. Kazanın Yeri sayfası buradan okur. */
-function KonumAlani() {
-  const konum = useCaseStore((s) => s.caseData.kazaYeri.konum) as { lat?: number; lon?: number } | null | undefined
-  const setField = useCaseStore((s) => s.setField)
-  const set = (lat: number | undefined, lon: number | undefined) => setField('kazaYeri.konum', lat === undefined && lon === undefined ? null : { lat: lat ?? 0, lon: lon ?? 0 })
-  const tam = konumOku(konum)
-  return (
-    <div id="alan-kazaYeri.konum">
-      <Field label="1.7a-KONUM (ENLEM / BOYLAM)" source="kazaYeri.konum" hint={<>{tam ? <a className="text-camgobegi hover:underline" href={haritaBaglantisi(tam)} target="_blank" rel="noreferrer">Haritada aç</a> : 'Ondalık derece (ör. 40,0186 / 32,3404).'} · <a className="text-camgobegi hover:underline" href="#gunes-konum" onClick={(e) => { e.preventDefault(); document.getElementById('gunes-konum')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }}>Haritadan seç</a> · Güneş modülü ve raporda kullanılır.</>}>
-        <div className="grid grid-cols-2 gap-2">
-          <TextInput inputMode="decimal" value={konum?.lat ?? ''} onChange={(v) => set(parseNumberTR(v), konum?.lon)} placeholder="Enlem" aria-label="Enlem" />
-          <TextInput inputMode="decimal" value={konum?.lon ?? ''} onChange={(v) => set(konum?.lat, parseNumberTR(v))} placeholder="Boylam" aria-label="Boylam" />
-        </div>
-      </Field>
-    </div>
-  )
-}
 
 /** Alan + "Etkili olabilir" işareti (taraf bilgileri hariç). İşaretli alan sarı çerçeveyle vurgulanır. */
 function AlanKutusu({ f, path, children }: { f: { path: string }; path: string; children: React.ReactNode }) {
@@ -88,9 +71,9 @@ export function VeriPage() {
     if (!h) return
     const base = h.replace(/^alan-/, '').replace(/\[\d+\]/, '[]')
     // Görüş – Fren izi – Hız modül alanları Sürücüler sekmesindedir
-    if (base === 'kazaYeri.konum' || base.startsWith('kazaYeri.konum.')) {
+    if (base === 'kazaYeri.konum' || base.startsWith('kazaYeri.konum.') || base === 'kazaYeri.caddeSokak' || base === 'kazaYeri.noKmMevki') {
       setTab('yer-zaman')
-      setTimeout(() => document.getElementById('alan-kazaYeri.konum')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
+      setTimeout(() => document.getElementById(base.startsWith('kazaYeri.konum') ? 'alan-kazaYeri.konum' : `alan-${base}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
       return
     }
     // İz Analizi kayıtları ayrı "İzler" sekmesinde
@@ -180,8 +163,10 @@ export function VeriPage() {
     }
     if (f.kind === 'derived') return <Field label={label} source={source}><div className="input bg-krem">{weekdayTR(c.kazaYeri.tarih) || '—'}</div></Field>
     if (f.kind === 'mirror') return <Field label={label} source={source} hint="1.3 Saat/Dakika alanından gelir (Excel'de aynı değer iki satırda)."><div className="input bg-krem">{formatTimeTR(c.kazaYeri.saat) || '—'}</div></Field>
-    if (path === 'dosya.il') return <Field label={label} source={source}><Select options={ILLER} value={c.dosya.il ?? ''} onChange={(v) => setField('dosya.il', v)} /></Field>
-    if (path === 'dosya.ilce') return <Field label={label} source={source}><Select options={getIlceler(c.dosya.il)} value={c.dosya.ilce ?? ''} onChange={(v) => setField('dosya.ilce', v)} /></Field>
+    if (path === 'kazaYeri.tamAdres') {
+      const oneri = tamAdresBirlestir({ il: c.dosya.il, ilce: c.dosya.ilce, mahalle: c.dosya.mahalle || c.kazaYeri.mahalle, adres: c.kazaYeri.adres })
+      return <Field label={label} source={source} hint={oneri && oneri !== String(value ?? '') ? <>Öneri: {oneri} · <button type="button" className="text-camgobegi hover:underline" onClick={() => set(oneri)}>Bileşenlerden doldur</button></> : undefined}><TextInput value={value ?? ''} onChange={set} /></Field>
+    }
     if (path === 'bilirkisi.ad') return <Field label={label} source={source} hint="Excel: =Giriş!M7 (personel adı). Boş bırakılırsa personel adı kullanılır."><ComboInput options={listItems('personel', settings.listOverrides)} value={value ?? ''} onChange={set} placeholder={c.dosya.personel ?? ''} /></Field>
     if (path === 'kazaYeri.tarih') return <Field label={label} source={source} hint={formatDateTR(c.kazaYeri.tarih)}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
     if (path === 'kazaYeri.saat' || /^istatistik\.saatler\./.test(path)) return <Field label={label} source={source}><TextInput type="time" value={String(value ?? '').slice(0, 5)} onChange={set} /></Field>
@@ -229,8 +214,9 @@ export function VeriPage() {
         {entityKind && c[entityKind.kind].length === 0 ? <p className="text-sm text-gri">Henüz {entityKind.singular.toLocaleLowerCase('tr-TR')} yok. "+ Ekle" ile başlayın.</p> : (
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {rows.filter((f) => f.kind !== 'header' && f.path).flatMap((f) => [<AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>,
-                ...(f.path === 'kazaYeri.adres' ? [<KonumAlani key="konum" />] : [])])}
+              {rows.filter((f) => f.kind !== 'header' && f.path && !ADRES_BLOGU.has(f.path)).map((f) => f.path === 'dosya.il'
+                ? <KazaYeriGirisi key="kaza-yeri-adres" kutu={(p, node) => <AlanKutusu f={{ path: p }} path={p}>{node}</AlanKutusu>} />
+                : <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
             </div>
             {tab === 'suruculer' && <GfhVeriGirisi idx={idx} />}
             {tab === 'yer-zaman' && <GunesKonumGirisi />}
