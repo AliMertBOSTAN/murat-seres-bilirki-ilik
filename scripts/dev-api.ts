@@ -4,6 +4,7 @@
  *   GET /api/auth-me, GET|POST|DELETE /api/users (test kullanıcıları), POST /api/usage (PDF sayacı),
  *   GET|PUT|DELETE|POST /api/cases (kullanıcıya özel kaza dosyaları; .local-data/cases/)
  *   GET|PUT|DELETE /api/case-files (dosya ekleri, ikili; .local-data/cases/u/<kullanıcı>/f/)
+ *   GET /api/raporlar (üretilen raporlar kütüğü + dondurulmuş kopyalar; .local-data/raporlar/)
  * Merkezi ayarlar `.local-data/settings/` altındaki JSON dosyalarında tutulur; böylece yerelde de
  * yönetici "Yayınla" dediğinde aynı makinedeki tüm tarayıcılar güncel ayarı alır.
  * Parolalar: .env › ADMIN_PASSCODE / USER_PASSCODE; tanımlı değilse demo parolaları (seres / seres123).
@@ -17,6 +18,7 @@ import { issueToken, json } from '../netlify/functions/_auth.ts'
 import { handleSettingsGet, handleSettingsPut, type KV } from '../netlify/functions/_settingsCore.ts'
 import { handleLogin, handleMe, handleUsage, handleUsers } from '../netlify/functions/_usersCore.ts'
 import { handleCases } from '../netlify/functions/_casesCore.ts'
+import { handleRaporlar } from '../netlify/functions/_raporlarCore.ts'
 import { dirCasesKV } from './devCasesKV.ts'
 import { handleCaseFiles } from '../netlify/functions/_caseFilesCore.ts'
 import { dirFilesKV } from './devCaseFilesKV.ts'
@@ -57,6 +59,7 @@ export function devApi(): Plugin {
       const sirlar = { admin: ADMIN, user: USER }
       const casesKv = dirCasesKV(path.join(server.config.root, '.local-data', 'cases'))
       const filesKv = dirFilesKV(path.join(server.config.root, '.local-data', 'cases'))
+      const raporKv = dirCasesKV(path.join(server.config.root, '.local-data', 'raporlar'))
       server.middlewares.use('/api', (req, res, next) => {
         const route = (req.url ?? '').split('?')[0].replace(/^\//, '')
         void (async () => {
@@ -66,7 +69,8 @@ export function devApi(): Plugin {
           if (route === 'auth-login') return send(res, await handleLogin(request, usersKv, sirlar, { ip: req.socket.remoteAddress ?? null, konum: 'Yerel geliştirme' }))
           if (route === 'auth-me') return send(res, await handleMe(request, usersKv, sirlar))
           if (route === 'users') return send(res, await handleUsers(request, usersKv, sirlar))
-          if (route === 'usage') return send(res, await handleUsage(request, usersKv, sirlar))
+          if (route === 'usage') return send(res, await handleUsage(request, usersKv, sirlar, raporKv))
+          if (route === 'raporlar') return send(res, await handleRaporlar(request, raporKv, sirlar, usersKv))
           if (route === 'cases') return send(res, await handleCases(request, casesKv, sirlar, usersKv))
           if (route === 'case-files') return send(res, await handleCaseFiles(request, filesKv, sirlar, usersKv))
           if (route === 'auth-admin') {

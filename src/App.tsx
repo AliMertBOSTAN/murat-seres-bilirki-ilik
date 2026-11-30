@@ -13,12 +13,15 @@ import { ModulePage } from '@/pages/ModulePage'
 import { HataSayfasi } from '@/layout/HataSayfasi'
 import { parcaHatasi, surumYenile } from '@/lib/surumYenile'
 
-const L = (f: () => Promise<Record<string, ComponentType>>, name: string) => { const C = lazy(() => f().then((m) => ({ default: m[name] })).catch((e) => { if (parcaHatasi(e) && surumYenile()) return new Promise<never>(() => {}); throw e })); return () => <Suspense fallback={<div className="p-8 text-sm text-gri">Yükleniyor…</div>}><C /></Suspense> }
+// Modül başka dışa aktarımlar da içerebilir (ör. RaporOnizleme bileşeni, sabitler); yalnız `name` sayfa bileşeni olarak kullanılır
+const L = <M extends object>(f: () => Promise<M>, name: keyof M & string) => { const C = lazy(() => f().then((m) => ({ default: m[name] as ComponentType })).catch((e) => { if (parcaHatasi(e) && surumYenile()) return new Promise<never>(() => {}); throw e })); return () => <Suspense fallback={<div className="p-8 text-sm text-gri">Yükleniyor…</div>}><C /></Suspense> }
 const YerIstatistikPage = L(() => import('@/pages/YerIstatistikPage'), 'YerIstatistikPage')
 const BagHaritasiPage = L(() => import('@/pages/BagHaritasiPage'), 'BagHaritasiPage')
 const RaporOnizlemePage = L(() => import('@/pages/RaporOnizlemePage'), 'RaporOnizlemePage')
 const AyarlarPage = L(() => import('@/pages/AyarlarPage'), 'AyarlarPage')
 const EklerPage = L(() => import('@/pages/EklerPage'), 'EklerPage')
+const HesabimPage = L(() => import('@/pages/HesabimPage'), 'HesabimPage')
+const RaporKaydiPage = L(() => import('@/pages/RaporKaydiPage'), 'RaporKaydiPage')
 
 function GroupRoute({ group }: { group: string }) { return <FactorGroupPage group={group} /> }
 function ModuleRoute() { const { id } = useParams(); const m = MODULE_BY_ID.get(id ?? ''); return <ModulePage module={m} /> }
@@ -52,6 +55,9 @@ export const router = createBrowserRouter([
       { path: 'modul/:id', element: <ModuleRoute /> },
       { path: 'bag-haritasi', element: <BagHaritasiPage /> },
       { path: 'rapor/onizleme', element: <RaporOnizlemePage /> },
+      // Hesabım: bilgiler, rapor hakkı, üretilen raporlar; geçmiş raporun salt okunur kopyası
+      { path: 'hesabim', element: <HesabimPage /> },
+      { path: 'hesabim/rapor/:id', element: <RaporKaydiPage /> },
       { path: 'ayarlar', element: <RequireAdmin><AyarlarPage /></RequireAdmin> },
       { path: 'ayarlar/:section', element: <RequireAdmin><AyarlarPage /></RequireAdmin> },
       { path: '*', element: <Navigate to="/dosya/giris" replace /> },

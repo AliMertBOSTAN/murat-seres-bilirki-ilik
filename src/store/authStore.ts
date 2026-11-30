@@ -9,7 +9,7 @@ export { DEMO_USERS } from '@/lib/central'
  * `rol`: test kullanıcısının görevi ('personel' rapor yazdıramaz); yoksa 'bilirkisi'.
  * `kalanPdf`: kalan rapor çıktısı hakkı (null / yok = sınırsız). Sunucudaki `auth-me` ile tazelenir.
  */
-export interface AuthUser { username: string; role: UserRole; token: string; loginAt: string; rol?: KullaniciRolu; kalanPdf?: number | null; pdfSiniri?: number | null; bitis?: string | null; kalanGun?: number | null }
+export interface AuthUser { username: string; role: UserRole; token: string; loginAt: string; rol?: KullaniciRolu; kalanPdf?: number | null; pdfSiniri?: number | null; bitis?: string | null; kalanGun?: number | null; pdfCount?: number | null; test?: boolean }
 
 interface AuthStore {
   user: AuthUser | null
@@ -17,6 +17,12 @@ interface AuthStore {
   cikisNedeni: string | null
   login: (username: string, password: string) => Promise<boolean>
   logout: (neden?: string | null) => void
+  /**
+   * Hesap bu oturumda kapandı (son rapor hakkı kullanıldı): kullanıcı bulunduğu sayfayı görmeye devam eder, başka sayfaya
+   * geçince (AppShell) oturum `neden` ile kapanır. Bu arada sunucunun 401 yanıtları oturumu hemen kapatmaz.
+   */
+  bekleyenCikis: { neden: string; yol: string } | null
+  cikisiBeklet: (neden: string, yol: string) => void
   /** Sunucudan gelen güncel sınırları oturuma işler. */
   sinirlariGuncelle: (b: Partial<OturumBilgisi>) => void
 }
@@ -27,16 +33,18 @@ export const useAuthStore = create<AuthStore>()(
     (set) => ({
       user: null,
       cikisNedeni: null,
+      bekleyenCikis: null,
       login: async (username, password) => {
         const r = await loginRequest(username, password)
         if (!r) return false
-        set({ cikisNedeni: null, user: { username: r.username, role: r.role, token: r.token, loginAt: new Date().toISOString(), rol: r.rol ?? 'bilirkisi', kalanPdf: r.kalanPdf ?? null } })
+        set({ cikisNedeni: null, bekleyenCikis: null, user: { username: r.username, role: r.role, token: r.token, loginAt: new Date().toISOString(), rol: r.rol ?? 'bilirkisi', kalanPdf: r.kalanPdf ?? null } })
         return true
       },
       logout: (neden = null) => {
-        set({ user: null, cikisNedeni: neden })
+        set({ user: null, cikisNedeni: neden, bekleyenCikis: null })
         useSettingsStore.getState().setAdminToken(null)
       },
+      cikisiBeklet: (neden, yol) => set({ bekleyenCikis: { neden, yol } }),
       sinirlariGuncelle: (b) => set((s) => (s.user ? { user: { ...s.user, ...b } } : {})),
     }),
     { name: 'seres-auth', partialize: (s) => ({ user: s.user }) },

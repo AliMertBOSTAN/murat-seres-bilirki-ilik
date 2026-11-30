@@ -59,6 +59,9 @@ h1, h2, h3 { @apply font-display; }
   /* Rapor çıktısı yetkisi yok (personel rolü / PDF sınırı doldu): Ctrl+P engellenemez, içerik gizlenir, yalnız uyarı basılır */
   body.yazdirma-engelli #root { display: none !important; }
   body.yazdirma-engelli::before { content: "Rapor yazdırma engellendi: bu hesabın rapor çıktısı alma yetkisi yok ya da PDF sınırı doldu. Yöneticiyle görüşün."; display: block; padding: 40mm 20mm; font: 14pt/1.5 sans-serif; text-align: center; color: #000; }
+  /* Geçmiş rapor (Hesabım › salt okunur kopya): yeniden çıktı alınmaz (src/lib/raporKayitlari.ts › GECMIS_RAPOR_CIKTI_IZNI) */
+  body.gecmis-rapor-engelli #root { display: none !important; }
+  body.gecmis-rapor-engelli::before { content: "Geçmiş rapor kaydı yalnız ekranda görüntülenebilir; yeniden yazdırılamaz. Yeni çıktı için Rapor Önizleme'yi kullanın."; display: block; padding: 40mm 20mm; font: 14pt/1.5 sans-serif; text-align: center; color: #000; }
 }
 
 /* Bileşen sınıfları "components" katmanında: Tailwind yardımcıları (hidden, lg:hidden, w-24 …) bunları ezebilsin */

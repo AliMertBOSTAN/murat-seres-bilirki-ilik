@@ -1,5 +1,5 @@
 import { handleUsage } from './_usersCore'
-import { secrets, usersKV } from './_usersStore'
+import { raporlarKV, secrets, usersKV } from './_usersStore'
 
-/** Kullanım sayacı: POST {olay:'pdf'} — PDF / yazdırma */
-export default async (req: Request) => handleUsage(req, usersKV(), secrets())
+/** Rapor çıktısı izni + sayaç + üretilen raporlar kütüğü: POST {olay:'pdf'|'docx', caseId?, kimlik?, snapshot?} — ayrıntı: _usersCore.ts, _raporlarCore.ts */
+export default async (req: Request) => handleUsage(req, usersKV(), secrets(), raporlarKV())

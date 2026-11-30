@@ -2,10 +2,13 @@ import { REPORT_META } from '@/content'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { formatDateTR } from '@/engine/excel-compat'
+import type { CaseData } from '@/model/case'
 
-/** Excel rapor sayfalarının ISO tipi başlık bloğu (satır 2–6) ve altbilgisi. */
-export function ReportHeader({ pageNo, total, logo = 'logo.jpg', frozenDate }: { pageNo: number; total?: number; logo?: string; frozenDate?: string }) {
-  const c = useCaseStore((s) => s.caseData)
+/** Excel rapor sayfalarının ISO tipi başlık bloğu (satır 2–6) ve altbilgisi.
+ *  `caseData` verilirse (ör. geçmiş raporun dondurulmuş kopyası) açık dosya yerine o kullanılır. */
+export function ReportHeader({ pageNo, total, logo = 'logo.jpg', frozenDate, caseData }: { pageNo: number; total?: number; logo?: string; frozenDate?: string; caseData?: CaseData }) {
+  const acik = useCaseStore((s) => s.caseData)
+  const c = caseData ?? acik
   const ov = useSettingsStore((s) => s.settings.reportMetaOverrides)
   const m = { ...(REPORT_META as unknown as Record<string, string>), ...ov }
   const today = frozenDate ? new Date(frozenDate) : new Date()
