@@ -4870,7 +4870,7 @@
    "section": "araclar",
    "v1Row": 101,
    "label": "ARAÇ PLAKASI",
-   "listId": "bil-list-z1-z8",
+   "listId": null,
    "localOptions": null,
    "kind": "arac"
   },
@@ -4879,7 +4879,7 @@
    "section": "araclar",
    "v1Row": 102,
    "label": "MODELİ YILI",
-   "listId": "bil-list-z10-z12",
+   "listId": null,
    "localOptions": null,
    "kind": "arac"
   },
@@ -4888,7 +4888,7 @@
    "section": "araclar",
    "v1Row": 103,
    "label": "YABANCI TESCİLDE ÜLKE ADI",
-   "listId": "bil-list-z14-z18",
+   "listId": null,
    "localOptions": null,
    "kind": "arac"
   },
@@ -4897,7 +4897,7 @@
    "section": "araclar",
    "v1Row": 107,
    "label": "ARAÇ İÇİ VEYA ÜZERİ KAMERA KAYDI VARMI",
-   "listId": "bil-list-ab8-ab60",
+   "listId": null,
    "localOptions": null,
    "kind": "arac"
   },
@@ -4906,7 +4906,7 @@
    "section": "araclar",
    "v1Row": 108,
    "label": "ARACIN KAZA ANINDAKİ KULLANIM ŞEKLİ",
-   "listId": "grs-1-b967-b976",
+   "listId": null,
    "localOptions": null,
    "kind": "arac"
   },
@@ -4915,7 +4915,7 @@
    "section": "araclar",
    "v1Row": 109,
    "label": "KAZA ÖNCESİ ARAÇ HARKETLERİ",
-   "listId": "bil-list-aa14-aa33",
+   "listId": null,
    "localOptions": null,
    "kind": "arac"
   },
@@ -4960,7 +4960,7 @@
    "section": "araclar",
    "v1Row": 116,
    "label": "SİGORTA ŞİRKETİNİN ADI",
-   "listId": "tanim-l1405-l1430",
+   "listId": null,
    "localOptions": null,
    "kind": "arac"
   },
@@ -4969,7 +4969,7 @@
    "section": "araclar",
    "v1Row": 117,
    "label": "SİGORTA POLÇE NUMARASI",
-   "listId": "tanim-i1436-i1442",
+   "listId": null,
    "localOptions": null,
    "kind": "arac"
   },

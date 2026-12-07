@@ -86,13 +86,13 @@ export function AtamaPage() {
         <section className="kart p-4" aria-labelledby="atadiklarim-baslik">
           <h2 id="atadiklarim-baslik" className="mb-2 font-semibold text-lacivert">Atadığım dosyalar {atadiklarim && <Badge tone="gri">{atadiklarim.length}</Badge>}</h2>
           {!atadiklarim ? <p className="text-sm text-gri">Yükleniyor…</p> : !atadiklarim.length ? <p className="text-sm text-gri">Henüz atadığınız dosya yok.</p> : (
-            <div className="tablo-kap"><table className="w-full text-sm [&_td]:pr-3 [&_th]:pr-3" aria-label="Atadığım dosyalar">
+            <div className="tablo-kap"><table className="kart-tablo w-full text-sm [&_td]:pr-3 [&_th]:pr-3" aria-label="Atadığım dosyalar">
               <thead><tr className="text-left text-xs text-gri"><th className="py-1">Dosya</th><th>Bilirkişi</th><th>Tarih</th><th>Durum</th></tr></thead>
               <tbody>{atadiklarim.map((a) => (
                 <tr key={a.caseId} className="border-t border-krem-200 align-top" data-atama={a.caseId}>
-                  <td className="min-w-[8rem] py-1.5">{a.title || '(başlıksız)'}{a.not && <div className="text-[11px] text-gri">{a.not}</div>}</td>
-                  <td>{a.atanan}</td>
-                  <td className="whitespace-nowrap text-xs">{tarihSaat(a.atanmaTarihi)}</td>
+                  <td className="min-w-[8rem] py-1.5 max-sm:font-medium">{a.title || '(başlıksız)'}{a.not && <div className="text-[11px] text-gri">{a.not}</div>}</td>
+                  <td data-etiket="Bilirkişi">{a.atanan}</td>
+                  <td className="whitespace-nowrap text-xs" data-etiket="Tarih">{tarihSaat(a.atanmaTarihi)}</td>
                   <td><Badge tone={a.durum === 'atandi' ? 'altin' : 'cam'}>{DURUM_ETIKETI[a.durum]}</Badge></td>
                 </tr>))}</tbody>
             </table></div>
@@ -103,13 +103,13 @@ export function AtamaPage() {
         <section className="kart p-4" aria-labelledby="gelenler-baslik">
           <h2 id="gelenler-baslik" className="mb-2 font-semibold text-lacivert">Bana atanan dosyalar {gelenler && <Badge tone="gri">{gelenler.length}</Badge>}</h2>
           {!gelenler ? <p className="text-sm text-gri">Yükleniyor…</p> : !gelenler.length ? <p className="text-sm text-gri">Size atanmış dosya yok.</p> : (
-            <div className="tablo-kap"><table className="w-full text-sm [&_td]:pr-3 [&_th]:pr-3" aria-label="Bana atanan dosyalar">
+            <div className="tablo-kap"><table className="kart-tablo w-full text-sm [&_td]:pr-3 [&_th]:pr-3" aria-label="Bana atanan dosyalar">
               <thead><tr className="text-left text-xs text-gri"><th className="py-1">Dosya</th><th>Atayan</th><th>Tarih</th><th>Durum</th></tr></thead>
               <tbody>{gelenler.map((a) => (
                 <tr key={a.caseId} className="border-t border-krem-200 align-top">
-                  <td className="min-w-[8rem] py-1.5">{a.title || '(başlıksız)'}{a.not && <div className="text-[11px] text-gri">{a.not}</div>}</td>
-                  <td>{a.atayan}</td>
-                  <td className="whitespace-nowrap text-xs">{tarihSaat(a.atanmaTarihi)}</td>
+                  <td className="min-w-[8rem] py-1.5 max-sm:font-medium">{a.title || '(başlıksız)'}{a.not && <div className="text-[11px] text-gri">{a.not}</div>}</td>
+                  <td data-etiket="Atayan">{a.atayan}</td>
+                  <td className="whitespace-nowrap text-xs" data-etiket="Tarih">{tarihSaat(a.atanmaTarihi)}</td>
                   <td><Badge tone={a.durum === 'atandi' ? 'altin' : 'cam'}>{a.durum === 'atandi' ? 'Yeni' : 'İnceleniyor'}</Badge></td>
                 </tr>))}</tbody>
             </table></div>

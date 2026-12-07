@@ -35,7 +35,7 @@ export function EtkiliIsaret({ path }: { path: string }) {
   const on = useCaseStore((s) => (s.caseData.etkili ?? []).includes(path))
   const toggle = useCaseStore((s) => s.toggleEtkili)
   return (
-    <label className={`mt-1 inline-flex cursor-pointer select-none items-center gap-1.5 rounded px-1.5 py-0.5 text-[11px] ${on ? 'bg-amber-100 font-semibold text-amber-900' : 'text-gri hover:text-lacivert'}`}
+    <label className={`mt-1 inline-flex cursor-pointer select-none items-center gap-1.5 rounded px-1.5 py-0.5 text-[11px] max-sm:min-h-11 max-sm:text-xs ${on ? 'bg-amber-100 font-semibold text-amber-900' : 'text-gri hover:text-lacivert'}`}
       title="Bu maddenin kazada etkili olabileceğini düşünüyorsanız işaretleyin; ilgili kartta ve bölüm sayfasında uyarı gösterilir.">
       <input type="checkbox" className="h-3.5 w-3.5 accent-amber-600" checked={on} onChange={() => toggle(path)} />
       {on ? '⚠ Etkili olabilir (işaretli)' : 'Etkili olabilir'}

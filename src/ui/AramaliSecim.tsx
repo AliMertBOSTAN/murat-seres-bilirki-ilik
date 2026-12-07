@@ -53,9 +53,9 @@ export function AramaliSecim({ options, value, onChange, serbest = false, placeh
         }}
       />
       {acik && suzulmus.length > 0 && !disabled && (
-        <ul ref={liste} id={`${id}-l`} role="listbox" aria-label={ariaLabel} className="absolute z-[1100] mt-1 max-h-60 w-full overflow-auto rounded-md border border-krem-200 bg-white py-1 text-sm shadow-lg">
+        <ul ref={liste} id={`${id}-l`} role="listbox" aria-label={ariaLabel} className="absolute z-[1100] mt-1 max-h-60 w-full overflow-auto overscroll-contain rounded-md border border-krem-200 bg-white py-1 text-sm shadow-lg max-sm:max-h-[45vh] max-sm:text-base">
           {suzulmus.map((o, i) => (
-            <li key={o} id={`${id}-${i}`} role="option" aria-selected={i === vurgu} className={cn('cursor-pointer px-2 py-1.5', i === vurgu ? 'bg-camgobegi-100 text-lacivert' : 'hover:bg-krem')}
+            <li key={o} id={`${id}-${i}`} role="option" aria-selected={i === vurgu} className={cn('cursor-pointer px-2 py-1.5 max-sm:flex max-sm:min-h-11 max-sm:items-center', i === vurgu ? 'bg-camgobegi-100 text-lacivert' : 'hover:bg-krem')}
               onMouseDown={(e) => { e.preventDefault(); sec(o) }} onClick={(e) => e.preventDefault()} onMouseEnter={() => setVurgu(i)}>{o}</li>
           ))}
           {options.length > suzulmus.length && !sorgu && <li className="px-2 py-1 text-[11px] text-gri" aria-hidden>… yazarak arayın ({options.length} kayıt)</li>}

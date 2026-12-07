@@ -154,12 +154,12 @@ export function VeriPage() {
         const ekler = (getPath(c, ekPath) as string[] | undefined) ?? []
         const setEk = (arr: string[]) => setField(ekPath, arr)
         return (
-          <Field label={<span className="inline-flex items-center gap-1.5">{label}<button type="button" className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-camgobegi text-[11px] font-bold leading-none text-white hover:bg-lacivert" title={`Birden fazla ${label.toLocaleLowerCase('tr-TR')} ekle`} onClick={() => setEk([...ekler, ''])}>+</button></span>} source={source}>
+          <Field label={<span className="inline-flex items-center gap-1.5">{label}<button type="button" className="relative inline-flex h-7 w-7 items-center justify-center rounded-full bg-camgobegi text-base font-bold leading-none text-white after:absolute after:-inset-2 after:content-[''] hover:bg-lacivert sm:h-4 sm:w-4 sm:text-[11px] sm:after:hidden" title={`Birden fazla ${label.toLocaleLowerCase('tr-TR')} ekle`} onClick={() => setEk([...ekler, ''])}>+</button></span>} source={source}>
             <TextInput value={value ?? ''} onChange={set} placeholder={`1. ${label.toLocaleLowerCase('tr-TR')}`} />
             {ekler.map((v, i) => (
               <div key={i} className="mt-1.5 flex gap-1">
                 <TextInput value={v} onChange={(t) => setEk(ekler.map((x, j) => (j === i ? t : x)))} placeholder={`${i + 2}. ${label.toLocaleLowerCase('tr-TR')}`} />
-                <button type="button" className="btn-ghost !px-2 !py-1 text-xs text-red-700" title="Kaldır" onClick={() => setEk(ekler.filter((_, j) => j !== i))}>✕</button>
+                <button type="button" className="btn-ghost !px-2 !py-1 text-xs text-red-700 max-sm:min-w-11 max-sm:justify-center" title="Kaldır" aria-label="Kaldır" onClick={() => setEk(ekler.filter((_, j) => j !== i))}>✕</button>
               </div>
             ))}
           </Field>

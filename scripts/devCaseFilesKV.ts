@@ -2,9 +2,10 @@
  * Yerel geliştirme (npm run dev) için ikili ek deposu: `.local-data/cases/u/<kullanıcı>/f/<dosya>/<ek>.bin`
  * (+ yanında `.meta.json`). Anahtar parçaları dizinlere ayrılır; '.' / '..' reddedilir (bkz. devCasesKV).
  */
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { FilesKV } from '../netlify/functions/_caseFilesCore.ts'
+import { agacTara } from './devCasesKV.ts'
 
 export function dirFilesKV(dir: string): FilesKV {
   const parcalar = (key: string) => {
@@ -28,11 +29,11 @@ export function dirFilesKV(dir: string): FilesKV {
       await writeFile(f + '.meta.json', JSON.stringify(metadata), 'utf8')
     },
     delete: async (key) => { const f = file(key); await rm(f + '.bin', { force: true }); await rm(f + '.meta.json', { force: true }) },
-    // önek her zaman ".../f/<dosya>/" biçiminde (dizin)
+    // önek ".../f/<dosya>/" (bir dosyanın ekleri) ya da '' (tüm ekler, yedekleme); alt dizinler de taranır
     list: async (prefix) => {
-      const adlar = await readdir(file(prefix)).catch(() => [] as string[])
-      const p = prefix.endsWith('/') ? prefix : `${prefix}/`
-      return adlar.filter((a) => a.endsWith('.bin')).map((a) => `${p}${a.slice(0, -4)}`)
+      const p = prefix && !prefix.endsWith('/') ? `${prefix}/` : prefix
+      const kok = p ? file(p) : dir
+      return (await agacTara(kok)).filter((a) => a.endsWith('.bin')).map((a) => `${p}${a.slice(0, -4)}`)
     },
   }
 }

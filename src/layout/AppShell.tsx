@@ -114,20 +114,22 @@ export function AppShell() {
     <div className="flex h-full">
       {/* Mobil menü açıkken arka plan: dokununca / Esc ile kapanır */}
       {navOpen && <div className="no-print fixed inset-0 z-30 bg-lacivert-900/40 lg:hidden" aria-hidden="true" onClick={() => setNavOpen(false)} />}
-      <aside className={cn('no-print fixed inset-y-0 left-0 z-40 flex w-72 flex-col bg-lacivert text-white transition-transform lg:static lg:translate-x-0', navOpen ? 'translate-x-0' : '-translate-x-full')}>
+      {/* Telefon / tablet: soldan açılan çekmece (en çok ekranın %85'i; arka plan görünür kalır); lg ve üstü: sabit kenar menü */}
+      <aside id="ana-menu" className={cn('no-print fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col bg-lacivert text-white transition-transform lg:static lg:max-w-none lg:translate-x-0', navOpen ? 'translate-x-0' : '-translate-x-full')}>
         <div className="flex items-center gap-3 border-b border-white/10 px-4 py-4">
           <img src="/brand/logo-kucuk.jpg" alt="ST Bilirkişilik" className="h-11 w-11 rounded-md bg-white/90 object-contain p-0.5" />
           <div>
             <div className="font-display text-xl font-semibold leading-none tracking-wide">SERESLER</div>
             <div className="text-[10px] uppercase tracking-[0.2em] text-altin">Bilirkişilik Sistemi</div>
           </div>
+          <button type="button" className="ml-auto flex h-11 w-11 items-center justify-center rounded-md text-xl text-white/80 hover:bg-white/10 hover:text-white lg:hidden" onClick={() => setNavOpen(false)} aria-label="Gezinmeyi kapat">✕</button>
         </div>
         <nav className="scroll-thin flex-1 overflow-y-auto px-2 py-3">
           {groups.map((g) => (
             <div key={g.title} className="mb-3">
               <div className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-white/65">{g.title}</div>
               {g.items.map((it) => (
-                <NavLink key={it.to} to={it.to} className={({ isActive }) => cn('flex items-center justify-between rounded-md px-3 py-1.5 text-sm transition-colors', isActive || loc.pathname.startsWith(it.to.replace(/\/1$/, '')) ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
+                <NavLink key={it.to} to={it.to} onClick={() => setNavOpen(false)} className={({ isActive }) => cn('flex min-h-11 items-center justify-between rounded-md px-3 py-1.5 text-sm transition-colors lg:min-h-0', isActive || loc.pathname.startsWith(it.to.replace(/\/1$/, '')) ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
                   <span>
                     <span className="block leading-tight">{it.label}</span>
                     {it.sheet && settings.showExcelRefs && <span className="block text-[10px] text-white/70">Sayfa: {it.sheet}</span>}
@@ -148,7 +150,7 @@ export function AppShell() {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Telefon / tablet: menü · dosya adı · sonuç · oturum; geniş ekran (xl): + dosya no / mahkeme / yer / tarih */}
         <header className="no-print sticky top-0 z-30 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-krem-200 bg-kagit/90 px-3 py-2 backdrop-blur sm:gap-x-5 sm:px-4 lg:px-6">
-          <button className="btn-ghost !px-2 lg:hidden" onClick={() => setNavOpen((v) => !v)} aria-label="Menü">☰</button>
+          <button className="btn-ghost h-11 w-11 shrink-0 justify-center !px-0 text-lg lg:hidden" onClick={() => setNavOpen((v) => !v)} aria-label="Menü" aria-expanded={navOpen} aria-controls="ana-menu">☰</button>
           <div className="flex min-w-0 flex-1 items-center gap-x-5 gap-y-1 overflow-hidden text-xs xl:flex-wrap">
             <Kimlik label="Dosya" etiketClass="hidden sm:inline" value={c.title} />
             <Kimlik className="hidden xl:flex" label="Dosya No" value={String(c.dosya.dosyaNo ?? '—')} />
@@ -164,13 +166,13 @@ export function AppShell() {
           </div>}
           {user && (
             <div className="ml-auto flex shrink-0 items-center gap-2" data-testid="oturum" title={`${user.username} · giriş: ${formatDateTR(user.loginAt.slice(0, 10))}`}>
-              <NavLink to="/hesabim" aria-label="Hesabım" title="Hesabım — bilgilerim, rapor hakkı, ürettiğim raporlar" className={({ isActive }) => cn('flex items-center gap-2 rounded-md px-1 py-0.5 hover:bg-krem', isActive && 'bg-krem')} data-testid="hesabim-baglanti">
+              <NavLink to="/hesabim" aria-label="Hesabım" title="Hesabım — bilgilerim, rapor hakkı, ürettiğim raporlar" className={({ isActive }) => cn('flex min-h-11 items-center gap-2 rounded-md px-1 py-0.5 hover:bg-krem sm:min-h-0', isActive && 'bg-krem')} data-testid="hesabim-baglanti">
                 <span className="hidden text-xs font-medium text-lacivert underline-offset-2 hover:underline sm:inline">{user.username}</span>
                 <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{rolEtiketi(user)}</span>
               </NavLink>
               {!isAdmin && !veriGirisi && typeof user.kalanPdf === 'number' && <span className={cn('text-[10px]', user.kalanPdf > 0 ? 'text-gri' : 'font-semibold text-red-700')} title="Kalan rapor çıktısı hakkı (PDF + DOCX)" data-testid="kalan-pdf">PDF {user.kalanPdf}</span>}
               {!isAdmin && typeof user.kalanGun === 'number' && user.kalanGun <= 7 && <span className="text-[10px] text-amber-700" title={`Hesap son günü: ${user.bitis ?? ''}`}>{user.kalanGun} gün</span>}
-              <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => { logout(); navigate('/giris', { replace: true }) }}>Çıkış</button>
+              <button className="btn-ghost !px-2 !py-1 text-xs max-sm:min-w-11 max-sm:justify-center" onClick={() => { logout(); navigate('/giris', { replace: true }) }}>Çıkış</button>
             </div>
           )}
         </header>

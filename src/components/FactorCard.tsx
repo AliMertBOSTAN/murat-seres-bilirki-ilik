@@ -63,11 +63,12 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
     <article id={`kart-${def.id}-${entityIndex ?? 0}`} className={cn('kart overflow-hidden', draft && 'border-dashed')}>
       <KartEtkiliUyari def={def} entityIndex={entityIndex} />
       {/* Üst şerit */}
+      {/* Telefonda başlık tam satır (kırpılmadan sarar); durum çipi ve "Neden?" alt satırda */}
       <header className="flex flex-wrap items-center gap-3 border-b border-krem-200 bg-white/60 px-4 py-3">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 max-sm:basis-full">
           <div className="flex flex-wrap items-center gap-2">
             {code && <span className="font-mono text-xs font-semibold text-camgobegi">{code}</span>}
-            <h3 className="truncate text-lg font-semibold text-lacivert" title={def.title}>{def.title.replace(/^\s*[\d.]+\s*/, '')}</h3>
+            <h3 className="text-lg font-semibold text-lacivert sm:truncate" title={def.title}>{def.title.replace(/^\s*[\d.]+\s*/, '')}</h3>
             {draft && <Badge tone="altin" title="Excel rapor sayfalarında kullanılmayan kütüphane başlığı">taslak</Badge>}
             {def.perEntity && <Badge tone="gri">{def.perEntity} {(entityIndex ?? 0) + 1}</Badge>}
           </div>

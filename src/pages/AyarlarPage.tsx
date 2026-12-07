@@ -25,6 +25,8 @@ import { YayinPanel, usePendingChanges, setChangeNote } from '@/pages/ayarlar/Ya
 import { NormatifEditor } from '@/pages/ayarlar/NormatifEditor'
 import { useAuthStore } from '@/store/authStore'
 import { KullanicilarPanel } from './ayarlar/KullanicilarPanel'
+import { YedeklemePanel } from './ayarlar/YedeklemePanel'
+import { sonYedekOku, yedekHatirlat } from '@/lib/yedek'
 import { WhatsappIletisim } from '@/ui/WhatsappIletisim'
 import { ILETISIM_VARSAYILAN, iletisimBirlestir, whatsappBaglanti } from '@/lib/iletisim'
 import inputFields from '@content/core/input-fields.json'
@@ -34,7 +36,7 @@ const INPUT_LABELS: Record<string, string> = Object.fromEntries((inputFields.grs
 const SECTIONS = [
   { id: 'yayin', label: 'Yayın' }, { id: 'genel', label: 'Genel' }, { id: 'bilgi-bankasi', label: 'Bilgi Bankası' }, { id: 'listeler', label: 'Listeler' }, { id: 'kurallar', label: 'Kural Profilleri' }, { id: 'katsayilar', label: 'Katsayılar ve Sabitler' },
   { id: 'referans', label: 'Referans Veriler' }, { id: 'delil', label: 'Delil Kodları' }, { id: 'hukuki', label: 'Hukuki Metinler' }, { id: 'meta', label: 'Rapor Meta ve Kimlik' },
-  { id: 'numaralandirma', label: 'Numaralandırma' }, { id: 'moduller', label: 'Modüller' }, { id: 'kullanicilar', label: 'Kullanıcılar' }, { id: 'surum', label: 'Sürüm Geçmişi' }, { id: 'tutarsizlik', label: 'Tutarsızlık Raporu' },
+  { id: 'numaralandirma', label: 'Numaralandırma' }, { id: 'moduller', label: 'Modüller' }, { id: 'kullanicilar', label: 'Kullanıcılar' }, { id: 'yedekleme', label: 'Yedekleme' }, { id: 'surum', label: 'Sürüm Geçmişi' }, { id: 'tutarsizlik', label: 'Tutarsızlık Raporu' },
 ] as const
 type SectionId = (typeof SECTIONS)[number]['id']
 
@@ -80,6 +82,7 @@ export function AyarlarPage() {
         </>} />
       {sync.centralAhead && <div className="mb-3 rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-sm">Merkezde daha yeni bir yayın var (v{sync.centralAhead.version}{sync.centralAhead.publishedBy ? `, ${sync.centralAhead.publishedBy}` : ''}). <button className="underline" onClick={() => navigate('/ayarlar/yayin')}>Yayın sekmesinde</button> taslağınızı atıp güncel sürümü alabilir ya da üzerine yazabilirsiniz.</div>}
       {msg && <div className="mb-3 rounded-lg bg-camgobegi-100 px-3 py-2 text-sm text-lacivert">{msg}</div>}
+      {tab !== 'yedekleme' && yedekHatirlat(sonYedekOku()) && <div className="mb-3 rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-sm" data-testid="yedek-hatirlatma-ust">Son 7 günde bu tarayıcıdan veri yedeği alınmadı. <button className="underline" onClick={() => navigate('/ayarlar/yedekleme')}>Yedekleme sekmesinden</button> yedek alın.</div>}
       <Tabs tabs={SECTIONS.map((s) => ({ id: s.id, label: s.label }))} value={tab} onChange={(t) => navigate(`/ayarlar/${t}`)} />
       <div className="mt-4">
         {tab === 'yayin' && <YayinPanel token={token} username={authUser?.username ?? 'admin'} />}
@@ -95,6 +98,7 @@ export function AyarlarPage() {
         {tab === 'numaralandirma' && <Numaralandirma settings={settings} update={update} />}
         {tab === 'moduller' && <Moduller settings={settings} update={update} />}
         {tab === 'kullanicilar' && <KullanicilarPanel token={token} />}
+        {tab === 'yedekleme' && <YedeklemePanel token={token} />}
         {tab === 'surum' && <Surum settings={settings} reset={reset} />}
         {tab === 'tutarsizlik' && <Tutarsizlik settings={settings} update={update} />}
       </div>

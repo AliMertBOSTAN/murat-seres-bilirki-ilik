@@ -5,12 +5,13 @@
  *   GET|PUT|DELETE|POST /api/cases (kullanıcıya özel kaza dosyaları; .local-data/cases/)
  *   GET|PUT|DELETE /api/case-files (dosya ekleri, ikili; .local-data/cases/u/<kullanıcı>/f/)
  *   GET|POST /api/atama (veri girişi → bilirkişiye dosya atama; .local-data/cases/)
+ *   GET|POST|PUT /api/yedek (yönetici yedeği: tüm kalıcı veri → tek JSON; geri yükleme; bkz. _yedekCore.ts)
  *   GET|POST /api/raporlar (üretilen raporlar kütüğü + dondurulmuş kopyalar + SURET; yönetici ?user=; .local-data/raporlar/)
  * Merkezi ayarlar `.local-data/settings/` altındaki JSON dosyalarında tutulur; böylece yerelde de
  * yönetici "Yayınla" dediğinde aynı makinedeki tüm tarayıcılar güncel ayarı alır.
  * Parolalar: .env › ADMIN_PASSCODE / USER_PASSCODE; tanımlı değilse demo parolaları (seres / seres123).
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
@@ -20,6 +21,7 @@ import { handleSettingsGet, handleSettingsPut, type KV } from '../netlify/functi
 import { handleLogin, handleMe, handleUsage, handleUsers } from '../netlify/functions/_usersCore.ts'
 import { handleAtama, handleCaseFilesAtamali, handleCasesAtamali } from '../netlify/functions/_atamaCore.ts'
 import { handleRaporlar } from '../netlify/functions/_raporlarCore.ts'
+import { handleYedek } from '../netlify/functions/_yedekCore.ts'
 import { dirCasesKV } from './devCasesKV.ts'
 import { dirFilesKV } from './devCaseFilesKV.ts'
 
@@ -28,6 +30,9 @@ function fileKV(dir: string): KV {
   return {
     get: async (key) => { try { return JSON.parse(await readFile(file(key), 'utf8')) } catch { return null } },
     set: async (key, value) => { await mkdir(dir, { recursive: true }); await writeFile(file(key), JSON.stringify(value, null, 1), 'utf8') },
+    delete: async (key) => { await rm(file(key), { force: true }) },
+    // Düz dosya adları anahtar olarak döner ('history/…' → 'history_…'); get/set aynı düzleştirmeyi uyguladığından gidiş-dönüş tutarlıdır
+    list: async (prefix = '') => (await readdir(dir).catch(() => [] as string[])).filter((a) => a.endsWith('.json')).map((a) => a.slice(0, -5)).filter((k) => k.startsWith(prefix)),
   }
 }
 
@@ -73,6 +78,7 @@ export function devApi(): Plugin {
           if (route === 'raporlar') return send(res, await handleRaporlar(request, raporKv, sirlar, usersKv))
           if (route === 'cases') return send(res, await handleCasesAtamali(request, casesKv, sirlar, usersKv))
           if (route === 'case-files') return send(res, await handleCaseFilesAtamali(request, filesKv, casesKv, sirlar, usersKv))
+          if (route === 'yedek') return send(res, await handleYedek(request, { ayarlar: kv, kullanicilar: usersKv, dosyalar: casesKv, raporlar: raporKv, ekler: filesKv }, sirlar))
           if (route === 'atama') return send(res, await handleAtama(request, casesKv, filesKv, sirlar, usersKv))
           if (route === 'auth-admin') {
             const body = (await request.json().catch(() => ({}))) as { passcode?: string }

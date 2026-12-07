@@ -86,7 +86,7 @@ export function KonumHaritasi({ konum, onKonum, merkez, il, ilce, yonler, onYon,
     else if (!m.getBounds().contains(p)) m.panTo(p)
   }, [konum?.lat, konum?.lon, JSON.stringify(yonler ?? []), gunesAzimut]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  return <div ref={ref} data-testid="konum-haritasi" role="application" aria-label="Kaza yeri haritası: tıklayarak işaretleyin, işaretçiyi sürükleyerek düzeltin" className={className ?? 'h-64 w-full rounded-lg border border-krem-200 sm:h-80'} />
+  return <div ref={ref} data-testid="konum-haritasi" role="application" aria-label="Kaza yeri haritası: tıklayarak işaretleyin, işaretçiyi sürükleyerek düzeltin" className={className ?? 'h-[45vh] max-h-[420px] min-h-64 w-full rounded-lg border border-krem-200 sm:h-80 sm:max-h-none'} />
 }
 
 export default KonumHaritasi

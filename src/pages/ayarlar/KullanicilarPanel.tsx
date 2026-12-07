@@ -150,11 +150,30 @@ export function KullanicilarPanel({ token }: { token: string }) {
   )
 }
 
+const SURE_UZAT: [string, number][] = [['+1 ay', 1], ['+3 ay', 3], ['+6 ay', 6], ['+1 yıl', 12]]
+/** Son günü `ay` ay ileri alır: bugünden ya da mevcut son günden (hangisi ilerideyse) itibaren. Yerel tarih (YYYY-MM-DD). */
+export function sureUzat(bitis: string, ay: number, bugun = new Date()): string {
+  const b = /^\d{4}-\d{2}-\d{2}$/.test(bitis) ? new Date(+bitis.slice(0, 4), +bitis.slice(5, 7) - 1, +bitis.slice(8, 10)) : null
+  const t = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate())
+  const bas = b && b > t ? b : t
+  const gun = bas.getDate()
+  const d = new Date(bas.getFullYear(), bas.getMonth() + ay, 1)
+  d.setDate(Math.min(gun, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())) // 31 Ocak + 1 ay → 28/29 Şubat
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
+
 /** Süre (son gün), PDF sınırı, rol alanları — ekleme ve düzenleme formunda ortak. */
 function SinirAlanlari({ f, set, onek }: { f: SinirFormu; set: (p: Partial<SinirFormu>) => void; onek: string }) {
   return (
     <>
-      <Field label="Son geçerli gün (boş = süresiz)"><TextInput type="date" value={f.bitis} onChange={(v) => set({ bitis: v })} aria-label={`${onek} son geçerli gün`} /></Field>
+      <Field label="Son geçerli gün (boş = süresiz)">
+        <TextInput type="date" value={f.bitis} onChange={(v) => set({ bitis: v })} aria-label={`${onek} son geçerli gün`} />
+        <div className="mt-1 flex flex-wrap gap-1" data-sure-uzat>
+          {SURE_UZAT.map(([ad, ay]) => <button key={ad} type="button" className="btn-outline !px-2 !py-0.5 text-[11px]" title="Bugünden ya da mevcut son günden (hangisi ilerideyse) itibaren uzatır" onClick={() => set({ bitis: sureUzat(f.bitis, ay) })}>{ad}</button>)}
+          {f.bitis && <button type="button" className="btn-ghost !px-2 !py-0.5 text-[11px]" onClick={() => set({ bitis: '' })}>süresiz</button>}
+        </div>
+      </Field>
       <Field label="PDF sınırı (boş = sınırsız)"><TextInput type="number" min={0} step={1} value={f.pdfSiniri} onChange={(v) => set({ pdfSiniri: v })} placeholder="sınırsız" aria-label={`${onek} PDF sınırı`} /></Field>
       <Field label="Rol"><Select options={ROL_SECENEK} value={f.rol} onChange={(v) => set({ rol: (v || 'bilirkisi') as KullaniciRolu })} placeholder="— rol —" aria-label={`${onek} rol`} /></Field>
     </>

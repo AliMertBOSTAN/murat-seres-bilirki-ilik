@@ -11,6 +11,6 @@ export function filesKV(): FilesKV {
     },
     setBinary: async (k, data, metadata) => { await store.set(k, data, { metadata: { ...metadata } }) },
     delete: (k) => store.delete(k),
-    list: async (prefix) => (await store.list({ prefix })).blobs.map((b) => b.key),
+    list: async (prefix) => (await store.list(prefix ? { prefix } : {})).blobs.map((b) => b.key),
   }
 }

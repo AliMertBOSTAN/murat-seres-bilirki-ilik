@@ -51,15 +51,16 @@ export function GirisPage() {
       {c.settingsVersionHash && c.settingsVersionHash !== settings.lastHash && <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-sm text-bronz">Bu dosya ayar sürümü <b>#{c.settingsVersionHash}</b> ile oluşturuldu; yürürlükteki sürüm <b>#{settings.lastHash}</b>. Dosya kendi dondurulmuş sürümüyle gösteriliyor.<button className="btn-outline !py-1 text-xs" onClick={() => setField2('settingsVersionHash', settings.lastHash)}>Yeni sürüme yükselt</button></div>}
 
       <section className="kart mb-6 overflow-hidden">
-        <div className="grid items-center gap-6 bg-gradient-to-br from-kagit via-krem to-altin-100/60 p-8 md:grid-cols-[auto_1fr_auto]">
-          <img src="/brand/logo.jpg" alt="ST Bilirkişilik — Adaletin Güvencesi" className="h-44 w-auto object-contain drop-shadow" />
-          <div className="text-center">
-            <ComboInput options={listItems('firma', settings.listOverrides)} value={c.dosya.firma ?? ''} onChange={(v) => setField('dosya.firma', v)} className="!border-0 !bg-transparent text-center !font-display !text-3xl !font-semibold !text-lacivert !shadow-none" aria-label="Kurum / firma" />
+        {/* Telefonda kapak daha alçak: logolar küçülür, iç boşluk azalır (form ekranın üstüne yakın başlar) */}
+        <div className="grid items-center justify-items-center gap-4 bg-gradient-to-br from-kagit via-krem to-altin-100/60 p-4 sm:gap-6 sm:p-8 md:grid-cols-[auto_1fr_auto] md:justify-items-stretch">
+          <img src="/brand/logo.jpg" alt="ST Bilirkişilik — Adaletin Güvencesi" className="h-28 w-auto object-contain drop-shadow sm:h-44" />
+          <div className="w-full text-center">
+            <ComboInput options={listItems('firma', settings.listOverrides)} value={c.dosya.firma ?? ''} onChange={(v) => setField('dosya.firma', v)} className="yazi-serbest !border-0 !bg-transparent text-center !font-display !text-2xl !font-semibold sm:!text-3xl !text-lacivert !shadow-none" aria-label="Kurum / firma" />
             <div className="hr-altin my-2" />
-            <Select options={listItems('rapor-turu', settings.listOverrides)} value={c.dosya.raporTuru ?? ''} onChange={(v) => setField('dosya.raporTuru', v)} className="!border-0 !bg-transparent text-center !font-display !text-xl !text-bronz !shadow-none" aria-label="Rapor türü" />
+            <Select options={listItems('rapor-turu', settings.listOverrides)} value={c.dosya.raporTuru ?? ''} onChange={(v) => setField('dosya.raporTuru', v)} className="yazi-serbest !border-0 !bg-transparent text-center !font-display !text-xl !text-bronz !shadow-none" aria-label="Rapor türü" />
             <div className="mt-3 text-xs text-gri">Dok.No {meta.dokNo} · Rev. {meta.revizyonNo}</div>
           </div>
-          <img src="/brand/tubir.png" alt="TÜBİR" className="h-28 w-auto object-contain" />
+          <img src="/brand/tubir.png" alt="TÜBİR" className="h-16 w-auto object-contain sm:h-28" />
         </div>
       </section>
 

@@ -481,10 +481,19 @@ def build_input_fields_v2(V2, V1, out, lists, usage, st02_factors, v1_fields, in
         sections.append({"id": s["id"], "title": s["title"], "excelHeader": hdr, "rows": [r for r in s["rows"] if r in GRS1_V2_ROWS]})
     legacy = []
     v1_by_path = {f["path"]: f for f in v1_fields}
+    kayik = []
     for path, section, v1row in LEGACY_FIELDS:
         f1 = v1_by_path.get(path)
-        legacy.append({"path": path, "section": section, "v1Row": v1row, "label": f1["label"] if f1 else path, "listId": f1["listId"] if f1 else None, "localOptions": f1.get("localOptions") if f1 else None,
+        lid = f1["listId"] if f1 else None
+        # v1 varlık (araç) alanlarının liste kimlikleri v1 kitabının Bil List / Tanım aralıklarıdır; v2 kitabında aynı aralıklar
+        # başka listelere kaymıştır (ör. plaka → öğrenim düzeyi, sigorta şirketi → yol yapısı). Bu alanlar serbest metin olur.
+        if lid and "[]" in path:
+            kayik.append(f"{path} ({lid})")
+            lid = None
+        legacy.append({"path": path, "section": section, "v1Row": v1row, "label": f1["label"] if f1 else path, "listId": lid, "localOptions": f1.get("localOptions") if f1 else None,
                        "kind": f1["kind"] if f1 else ("scalar" if "[]" not in path else path.split("[")[0])})
+    if kayik:
+        inconsistency("V1-LISTE-KAYIK", "v1 varlık alanlarının liste kimlikleri v2 kitabında başka listelere işaret ediyor", "; ".join(kayik) + ". Uygulama bu alanları serbest metin olarak gösterir.", [k.split(" ")[0] for k in kayik])
     if dv_wrong:
         inconsistency("DV-YANLIS-BLOK", "Grş 1 veri doğrulamaları başka ST-02 bloğuna işaret ediyor", "; ".join(dv_wrong) + ". Uygulama ilgili bloğun durum sınıflandırmasını seçenek olarak kullanır.", [d.split(" → ")[0] for d in dv_wrong])
     giris = []

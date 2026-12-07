@@ -62,11 +62,12 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
     <article id={`kart-${def.id}-${entityIndex ?? 0}`} className={cn('kart overflow-hidden', def.draft && 'border-dashed', def.kosul && 'ml-4 border-l-4 border-l-camgobegi sm:ml-8')}>
       {ustKart && <div className="border-b border-krem-200 bg-camgobegi-100/60 px-4 py-1 text-[11px] text-lacivert">↳ <b>{ustKart.displayCode} {ustKart.title.replace(/^\s*[\d.]+\s*/, '')}</b> seçimine bağlı ayrıntı: {def.kosul!.siniflar.join(' / ')}</div>}
       <KartEtkiliUyari def={def} entityIndex={entityIndex ?? null} />
+      {/* Telefonda başlık tam satır (kırpılmadan sarar); durum çipi ve "Neden?" alt satırda */}
       <header className="flex flex-wrap items-center gap-3 border-b border-krem-200 bg-white/60 px-4 py-3">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 max-sm:basis-full">
           <div className="flex flex-wrap items-center gap-2">
             {code && <span className="font-mono text-xs font-semibold text-camgobegi">{code}</span>}
-            <h3 className="truncate text-lg font-semibold text-lacivert" title={def.title}>{def.title.replace(/^\s*[\d.]+\s*/, '')}</h3>
+            <h3 className="text-lg font-semibold text-lacivert sm:truncate" title={def.title}>{def.title.replace(/^\s*[\d.]+\s*/, '')}</h3>
             <Badge tone="cam" title="SERES TEKNİK ST-02 şablonu (Tanım 40 satırlık blok)">ST-02</Badge>
             {def.draft && <Badge tone="altin" title="Tanım bloğu eksik (derece/sınıf listesi tamamlanmamış)">taslak</Badge>}
             {!def.sourceRef.sheet && !def.draft && <Badge tone="gri" title="'3.' sayfasında bu blok için henüz kart yok; içerik bilgi bankası bloğundan">yalnız bilgi bankası</Badge>}
@@ -125,7 +126,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
             <div className="mb-1 flex items-center justify-between"><span className="etiket">4. Nedensellik derecesi <span className="font-normal normal-case tracking-normal text-gri">(durumu belirler)</span></span>{settings.showExcelRefs && src('V', 5) && <span className="font-mono text-[10px] text-gri">{src('V', 5)}</span>}</div>
             <div className="flex flex-wrap gap-1.5">
               {dereceler.map((d) => <button key={d} type="button" aria-pressed={r.derece === d} onClick={() => patchSt({ derece: r.derece === d ? '' : d })}
-                className={cn('rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors', r.derece === d ? 'border-transparent text-white shadow' : 'border-krem-200 bg-white text-lacivert hover:border-camgobegi')}
+                className={cn('rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors max-sm:min-h-11 max-sm:px-3.5 max-sm:text-xs', r.derece === d ? 'border-transparent text-white shadow' : 'border-krem-200 bg-white text-lacivert hover:border-camgobegi')}
                 style={r.derece === d ? { background: DERECE_RENK[d] ?? '#0E2A47', color: ['#92D050', '#00B0F0'].includes(DERECE_RENK[d] ?? '') ? '#1d2430' : '#fff' } : undefined}>{d}</button>)}
             </div>
             {(r.teknikTanim || r.uygulama) && (

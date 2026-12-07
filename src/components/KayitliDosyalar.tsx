@@ -90,7 +90,8 @@ export function KayitliDosyalar() {
         </div>
       )}
       {mesaj && <div className="mb-2 rounded bg-camgobegi-100 px-2 py-1 text-[11px] text-lacivert">{mesaj} <button className="underline" onClick={() => setMesaj(null)}>kapat</button></div>}
-      <ul className="space-y-1 text-sm">
+      {/* Telefonda satır düğmeleri (aç, indir, sil…) parmakla seçilebilecek yükseklikte */}
+      <ul className="space-y-1 text-sm max-sm:[&_button]:min-h-11 max-sm:[&_button]:px-1">
         {satirlar.map((r) => {
           const rozet = sunucuVar || r.durum === 'bekliyor' || r.durum === 'cakisma' ? ROZET[r.durum] : null
           return (
@@ -127,7 +128,7 @@ export function KayitliDosyalar() {
       {cop && sunucuVar && (
         <div className="mt-2 rounded border border-krem-200 p-2">
           <div className="etiket mb-1">Çöp kutusu — 30 gün sonra kalıcı silinir</div>
-          <ul className="space-y-1 text-xs">
+          <ul className="space-y-1 text-xs max-sm:[&_button]:min-h-11">
             {copte.map((s) => (
               <li key={s.id} className="flex items-center justify-between gap-2">
                 <span className="min-w-0 truncate">{s.title || '(başlıksız)'}<span className="block text-[10px] text-gri">silindi {zaman(s.deletedAt)}</span></span>

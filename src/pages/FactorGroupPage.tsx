@@ -94,7 +94,8 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
         </div>
       )}
 
-      <div className="mb-4 flex flex-wrap items-center gap-1.5">
+      {/* Kart atlama çipleri: telefonda tek satır, yatay kaydırılır (40+ çip ekranı kaplamasın); dokunma yüksekliği 44 px */}
+      <div className="mb-4 flex flex-wrap items-center gap-1.5 max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-4 max-sm:py-1 max-sm:[&>button]:min-h-11 max-sm:[&>button]:shrink-0">
         <button type="button" aria-pressed={!selected} onClick={() => select(null)} className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${selected ? 'border-krem-200 bg-white text-lacivert hover:border-camgobegi' : 'border-lacivert bg-lacivert text-white'}`}>Tümü {cards.length}</button>
         {cards.map((k) => (
           <button key={k.def.id} type="button" aria-pressed={selected === k.def.id} onClick={() => select(selected === k.def.id ? null : k.def.id)}

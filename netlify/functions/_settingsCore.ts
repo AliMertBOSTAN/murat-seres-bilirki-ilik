@@ -7,6 +7,10 @@ import { bearer, json, tokenPayload, verifyToken } from './_auth.ts'
 export interface KV {
   get: (key: string) => Promise<unknown | null>
   set: (key: string, value: unknown) => Promise<void>
+  /** Önekle anahtar listesi (yedekleme için; isteğe bağlı). Netlify Blobs list(), yerelde dizin taraması. */
+  list?: (prefix?: string) => Promise<string[]>
+  /** Anahtarı siler (isteğe bağlı; yoksa null yazılır) */
+  delete?: (key: string) => Promise<void>
 }
 
 interface StoredSettings { version?: string; lastHash?: string; [k: string]: unknown }

@@ -72,3 +72,12 @@ describe("Excel'den içe aktarma", () => {
     expect(yollar).not.toContain('kazaYeri.tarih')
   })
 })
+
+describe('v1 alanları (Veri Girişi)', () => {
+  it('araç v1 alanları kaymış v2 listelerine bağlı değil (plaka ≠ öğrenim düzeyi); kaza v1 listeleri korunur', async () => {
+    const { INPUT_FIELDS } = await import('@/content')
+    const legacy = (INPUT_FIELDS as unknown as { legacy: { path: string; listId: string | null }[] }).legacy
+    expect(legacy.filter((f) => f.path.includes('[]') && f.listId)).toEqual([])
+    expect(legacy.find((f) => f.path === 'kaza.olusSekli')!.listId).toBe('tanim-c294-r294')
+  })
+})

@@ -80,7 +80,7 @@ function Onizleme({ caseId, liste, index, onIndex, onKapat }: { caseId: string; 
           <b>{e.name}</b>{e.aciklama ? <> — {e.aciklama}</> : null} <span className="text-white/60">({index + 1}/{liste.length}{e.w ? ` · ${e.w}×${e.h}` : ''} · {boyutMetni(e.size)})</span>
         </div>
       </div>
-      <button type="button" className="absolute right-4 top-4 rounded-full bg-white/15 px-3 py-1 text-lg text-white hover:bg-white/30" onClick={onKapat} aria-label="Kapat">✕</button>
+      <button type="button" className="absolute right-4 top-4 flex h-11 min-w-11 items-center justify-center rounded-full bg-white/15 px-3 py-1 text-lg sm:h-auto sm:min-w-0 text-white hover:bg-white/30" onClick={onKapat} aria-label="Kapat">✕</button>
       {index > 0 && <button type="button" className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/15 px-3 py-2 text-2xl text-white hover:bg-white/30" onClick={(ev) => { ev.stopPropagation(); onIndex(index - 1) }} aria-label="Önceki">‹</button>}
       {index < liste.length - 1 && <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/15 px-3 py-2 text-2xl text-white hover:bg-white/30" onClick={(ev) => { ev.stopPropagation(); onIndex(index + 1) }} aria-label="Sonraki">›</button>}
     </div>
@@ -140,9 +140,15 @@ export function EkListesi({ ekler, guncelle, baslik, bosMetin, genis = false }: 
     <div className={cn('rounded-lg border border-dashed p-3 transition-colors', surukle ? 'border-camgobegi bg-camgobegi-100/40' : 'border-krem-200')}
       onDragOver={(ev) => { if (ev.dataTransfer.types.includes('Files')) { ev.preventDefault(); setSurukle(true) } }} onDragLeave={() => setSurukle(false)}
       onDrop={(ev) => { ev.preventDefault(); setSurukle(false); void ekle(ev.dataTransfer.files) }}>
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="etiket">{baslik}{ekler.length > 0 && <span className="ml-1 font-normal normal-case tracking-normal text-gri">({ekler.length})</span>}</span>
-        <label className="btn-ghost cursor-pointer !py-0.5 text-xs">+ Dosya<input type="file" multiple className="hidden" onChange={(ev) => { void ekle(ev.target.files); ev.target.value = '' }} /></label>
+        {/* Yükleme: "+ Dosya" her tür dosya (kroki, tutanak PDF…); "Galeriden" yalnız görsel seçer (galeri ya da kamera; telefon kendisi sorar);
+            "Kamerayla çek" doğrudan arka kamerayı açar (capture) — galeri seçeneği diğer düğmelerde kalır. Kamera ve fotoğraf düğmeleri yalnız telefonda (masaüstünde "+ Dosya"). */}
+        <div className="flex flex-wrap items-center gap-1 max-sm:grid max-sm:w-full max-sm:grid-cols-2 max-sm:gap-2">
+          <label className="btn-primary col-span-2 cursor-pointer justify-center whitespace-nowrap text-sm sm:hidden">📷 Kamerayla çek<input type="file" accept="image/*" capture="environment" className="hidden" aria-label="Kamerayla fotoğraf çek" onChange={(ev) => { void ekle(ev.target.files); ev.target.value = '' }} /></label>
+          <label className="btn-ghost cursor-pointer !py-0.5 text-xs max-sm:justify-center max-sm:whitespace-nowrap max-sm:border max-sm:border-lacivert/30 max-sm:bg-white sm:hidden">🖼 Galeriden<input type="file" accept="image/*" multiple className="hidden" aria-label="Fotoğraf seç (galeri ya da kamera)" onChange={(ev) => { void ekle(ev.target.files); ev.target.value = '' }} /></label>
+          <label className="btn-ghost cursor-pointer !py-0.5 text-xs max-sm:justify-center max-sm:whitespace-nowrap max-sm:border max-sm:border-lacivert/30 max-sm:bg-white">+ Dosya<input type="file" multiple className="hidden" onChange={(ev) => { void ekle(ev.target.files); ev.target.value = '' }} /></label>
+        </div>
       </div>
       {isleniyor > 0 && <p className="mt-1 text-[11px] text-camgobegi">{isleniyor} dosya işleniyor (görseller küçültülüyor)…</p>}
       {hatalar.length > 0 && <ul role="alert" className="mt-1 space-y-0.5 text-[11px] text-red-700">{hatalar.map((h, i) => <li key={i}>⚠ {h}</li>)}</ul>}
@@ -156,12 +162,12 @@ export function EkListesi({ ekler, guncelle, baslik, bosMetin, genis = false }: 
                 <YedekRozeti id={e.id} />
                 <span className="shrink-0 text-gri">{boyutMetni(e.size)}</span>
               </div>
-              <input className="input mt-1 !px-1.5 !py-1 !text-[11px]" value={e.aciklama ?? ''} onChange={(ev) => degistir(e.id, { aciklama: ev.target.value })} placeholder="Açıklama (rapordaki alt yazı)" aria-label={`${e.name} açıklaması`} />
-              <div className="mt-1 flex items-center justify-between text-[11px]">
-                <label className="flex cursor-pointer items-center gap-1" title={gorselMi(e.type, e.name) ? 'Rapordaki EKLER — FOTOĞRAFLAR bölümünde gösterilir' : 'Raporda adıyla listelenir'}>
+              <input className="input mt-1 !px-1.5 !py-1 sm:!text-[11px]" value={e.aciklama ?? ''} onChange={(ev) => degistir(e.id, { aciklama: ev.target.value })} placeholder="Açıklama (rapordaki alt yazı)" aria-label={`${e.name} açıklaması`} />
+              <div className="mt-1 flex items-center justify-between text-[11px] max-sm:text-xs">
+                <label className="flex cursor-pointer items-center gap-1 max-sm:min-h-11" title={gorselMi(e.type, e.name) ? 'Rapordaki EKLER — FOTOĞRAFLAR bölümünde gösterilir' : 'Raporda adıyla listelenir'}>
                   <input type="checkbox" checked={rapordaMi(e)} onChange={(ev) => degistir(e.id, { raporaEkle: ev.target.checked })} />rapora ekle
                 </label>
-                <button type="button" className="text-gri hover:text-red-600" onClick={() => sil(e)}>sil</button>
+                <button type="button" className="text-gri hover:text-red-600 max-sm:min-h-11 max-sm:px-2" onClick={() => sil(e)}>sil</button>
               </div>
             </li>
           ))}

@@ -155,7 +155,7 @@ export function KazaYeriGirisi({ kutu }: { kutu: Kutu }) {
         {kutu('kazaYeri.konum', <KoordinatAlani konum={konum} onKonum={(k) => { if (k) { konumYaz(k.lat, k.lon); if (harita) ortala(k.lat, k.lon, 16) } else setField('kazaYeri.konum', null) }} />)}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-2 max-sm:[&>button]:min-w-[45%] max-sm:[&>button]:flex-1 max-sm:[&>button]:justify-center">
         <button type="button" className="btn-outline" disabled={mesgul === 'gps'} onClick={() => void cihazKonumu()} title="Tarayıcı konum izni ister; konum yalnız bu dosyaya yazılır, hiçbir sunucuya gönderilmez">
           {mesgul === 'gps' ? 'Konum alınıyor…' : '⌖ Konumumu kullan'}
         </button>
@@ -191,7 +191,7 @@ export function KazaYeriGirisi({ kutu }: { kutu: Kutu }) {
 
       {harita && (
         <div className="mt-3">
-          <Suspense fallback={<div className="h-64 rounded-lg bg-krem sm:h-80" />}>
+          <Suspense fallback={<div className="h-[45vh] max-h-[420px] min-h-64 rounded-lg bg-krem sm:h-80 sm:max-h-none" />}>
             <KonumHaritasi konum={konum} onKonum={(lat, lon) => konumYaz(lat, lon)} merkez={merkez} il={il || undefined} ilce={ilce || undefined}
               yonler={gunes ? c.araclar.map((a) => parseNumberTR(a.seyirYonu)) : undefined} onYon={gunes ? (i, h) => setField(`araclar[${i}].seyirYonu`, h) : undefined} gunesAzimut={gunes?.sun?.azimuth} />
           </Suspense>

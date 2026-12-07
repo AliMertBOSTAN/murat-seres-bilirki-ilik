@@ -37,11 +37,11 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-full items-center justify-center bg-gradient-to-br from-krem via-kagit to-altin-100/60 px-4 py-10">
+    <div className="flex min-h-full items-center justify-center bg-gradient-to-br from-krem via-kagit to-altin-100/60 px-4 py-6 sm:py-10">
       <div className="w-full max-w-md">
         <div className="kart overflow-hidden">
-          <div className="flex flex-col items-center gap-3 border-b border-krem-200 bg-kagit px-8 pt-8 pb-6 text-center">
-            <img src="/brand/logo.jpg" alt="ST Bilirkişilik — Adaletin Güvencesi" className="h-32 w-auto object-contain drop-shadow" />
+          <div className="flex flex-col items-center gap-3 border-b border-krem-200 bg-kagit px-5 pt-6 pb-5 text-center sm:px-8 sm:pt-8 sm:pb-6">
+            <img src="/brand/logo.jpg" alt="ST Bilirkişilik — Adaletin Güvencesi" className="h-24 w-auto sm:h-32 object-contain drop-shadow" />
             <div>
               <div className="font-display text-2xl font-semibold leading-none tracking-wide text-lacivert">SERESLER</div>
               <div className="mt-1 text-[10px] uppercase tracking-[0.2em] text-altin">Bilirkişilik Sistemi</div>
@@ -49,8 +49,8 @@ export function LoginPage() {
             <div className="hr-altin w-full" />
             <p className="text-xs text-gri">Devam etmek için kullanıcı adı ve parolanızla giriş yapın.</p>
           </div>
-          <form className="space-y-4 px-8 py-6" onSubmit={(e) => void submit(e)} noValidate>
-            <Field label="Kullanıcı adı"><TextInput name="username" autoComplete="username" autoFocus value={username} onChange={setUsername} /></Field>
+          <form className="space-y-4 px-5 py-5 sm:px-8 sm:py-6" onSubmit={(e) => void submit(e)} noValidate>
+            <Field label="Kullanıcı adı"><TextInput name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoFocus value={username} onChange={setUsername} /></Field>
             <Field label="Parola"><TextInput name="password" type="password" autoComplete="current-password" value={password} onChange={setPassword} /></Field>
             {!err && cikisNedeni && <p role="status" className="rounded-md bg-altin-100 px-3 py-2 text-sm text-bronz">Oturum kapatıldı: {cikisNedeni}</p>}
             {err && <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{err}</p>}

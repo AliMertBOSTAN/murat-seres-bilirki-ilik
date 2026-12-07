@@ -24,7 +24,8 @@ export function SonucPage() {
           <Segmented options={['excel', 'all'] as const} value={settings.summaryScope} onChange={(v) => v && update({ summaryScope: v })} labels={{ excel: "Excel uyumlu (sayfa '3.')", all: 'Tüm gruplar' }} />
           <Toggle checked={showAll} onChange={setShowAll} label={<span className="text-xs">Tüm durumları göster</span>} />
         </>} />
-      <div className="mb-5 grid gap-3 sm:grid-cols-4">
+      {/* Telefonda sayaçlar 2×2 */}
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label="ETKEN" value={summary.etken} color="#FF0000" />
         <Stat label="İNCELENMELİ" value={summary.incelenmeli} color="#00B0F0" />
         <Stat label="Toplam (sonuç1!A1)" value={summary.count} color="#0E2A47" />
@@ -32,15 +33,16 @@ export function SonucPage() {
       </div>
       <div className="seg mb-3">{(['hepsi', 'ETKEN', 'İNCELENMELİ', 'ÖZEL İSTEMLİ'] as const).map((f) => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
       <div className="kart overflow-hidden">
-        <table className="w-full text-sm">
+        {/* Telefonda tablo kart listesine döner (index.css › .kart-tablo) */}
+        <table className="kart-tablo w-full text-sm">
           <thead className="bg-krem text-left text-xs uppercase tracking-wider text-gri"><tr><th className="px-4 py-2">Grup</th><th className="px-4 py-2">Kart</th><th className="px-4 py-2">Durum</th><th className="px-4 py-2">Müteala</th></tr></thead>
           <tbody>
             {shown.map((r) => (
-              <tr key={`${r.factorId}-${r.entityIndex ?? 0}`} className="border-t border-krem-200 hover:bg-krem/50">
+              <tr key={`${r.factorId}-${r.entityIndex ?? 0}`} className="border-t border-krem-200 hover:bg-krem/50 max-sm:px-4">
                 <td className="px-4 py-2 text-xs text-gri">{groupTitle(settings, r.group)}</td>
-                <td className="px-4 py-2"><Link className="text-lacivert hover:underline" to={cardRoute(r.group, r.factorId, r.entityIndex)}>{r.title}</Link>{r.entityIndex !== null && r.entityIndex !== undefined && <span className="ml-1 text-xs text-gri">#{r.entityIndex + 1}</span>}</td>
+                <td className="px-4 py-2"><Link className="text-lacivert hover:underline max-sm:inline-block max-sm:py-2 max-sm:font-medium" to={cardRoute(r.group, r.factorId, r.entityIndex)}>{r.title}</Link>{r.entityIndex !== null && r.entityIndex !== undefined && <span className="ml-1 text-xs text-gri">#{r.entityIndex + 1}</span>}</td>
                 <td className="px-4 py-2"><StatusChip value={r.durum} size="sm" /></td>
-                <td className="px-4 py-2 text-xs text-gri">{r.muteala || '—'}</td>
+                <td className="px-4 py-2 text-xs text-gri" data-etiket="Müteala">{r.muteala || '—'}</td>
               </tr>
             ))}
             {shown.length === 0 && <tr><td colSpan={4} className="px-4 py-8 text-center text-gri">Kayıt yok.</td></tr>}
@@ -52,5 +54,5 @@ export function SonucPage() {
 }
 
 function Stat({ label, value, color }: { label: string; value: number; color: string }) {
-  return <div className="kart flex items-center gap-3 p-4"><span className="h-10 w-1.5 rounded-full" style={{ background: color }} /><div><div className="etiket">{label}</div><div className="font-display text-3xl font-semibold text-lacivert">{value}</div></div></div>
+  return <div className="kart flex items-center gap-3 p-3 sm:p-4"><span className="h-10 w-1.5 rounded-full" style={{ background: color }} /><div><div className="etiket">{label}</div><div className="font-display text-3xl font-semibold text-lacivert">{value}</div></div></div>
 }

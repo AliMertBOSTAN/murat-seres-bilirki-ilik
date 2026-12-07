@@ -95,6 +95,37 @@ body.cikti-korumali:not(.cikti-onayli) .belge-onizleme .a4::after {
   .seg > button[aria-pressed="true"] { @apply bg-white text-lacivert shadow-sm; }
   .kart { @apply rounded-xl border border-krem-200 bg-kagit shadow-kart; }
   .etiket { @apply text-[11px] font-semibold uppercase tracking-wider text-gri; }
+
+  /* ---- Telefon (< 640 px, Tailwind `sm` altı): dokunmatik kullanım ----
+     Düğme / sekme / seçim kutusu en az 44 px yüksek (Apple HIG, WCAG 2.5.5); masaüstü ve tablet görünümü değişmez. */
+  @media screen and (max-width: 639px) {
+    .btn, .btn-primary, .btn-ghost, .btn-outline { min-height: 2.75rem; }
+    .seg > button { min-height: 2.75rem; padding-inline: 0.75rem; }
+    [role="tab"] { min-height: 2.75rem; }
+    summary { min-height: 2.75rem; padding-block: 0.75rem; }
+    .input { min-height: 2.75rem; }
+    /* Tablo → kart: `kart-tablo` sınıflı tablolarda başlık gizlenir, her satır bir kart, hücre etiketi data-etiket'ten */
+    .kart-tablo thead { display: none; }
+    .kart-tablo, .kart-tablo tbody, .kart-tablo tr, .kart-tablo td { display: block; width: 100%; }
+    .kart-tablo tr { padding-block: 0.5rem; }
+    .kart-tablo td { padding: 0.125rem 0 !important; white-space: normal !important; text-align: left !important; min-width: 0 !important; }
+    .kart-tablo td[data-etiket]::before { content: attr(data-etiket) ": "; color: var(--color-gri); font-size: 0.75rem; }
+  }
+}
+
+/* iOS Safari, 16 px'ten küçük yazı tipli alana odaklanınca sayfayı yakınlaştırır: telefonda tüm form alanları 16 px.
+   `base` katmanında `!important`: önemli bildirimlerde önceki katman kazandığından `!text-xs` gibi yardımcıları da ezer.
+   Daha büyük yazılı alanlar (kapaktaki kurum adı / rapor türü) `yazi-serbest` sınıfıyla kendi boyutunu korur. */
+@layer base {
+  @media screen and (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.yazi-serbest), select:not(.yazi-serbest), textarea:not(.yazi-serbest) { font-size: 16px !important; }
+    /* Onay kutuları / seçenek düğmeleri parmakla seçilebilsin (etiketleriyle birlikte dokunulur) */
+    input[type="checkbox"], input[type="radio"] { width: 1.25rem !important; height: 1.25rem !important; flex-shrink: 0; }
+  }
+}
+/* Leaflet yakınlaştırma düğmeleri telefonda 44 px (Leaflet'in 30 px kuralından daha belirgin seçici) */
+@media screen and (max-width: 639px) {
+  .leaflet-container.leaflet-touch .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
 }
 .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
 .scroll-thin::-webkit-scrollbar-thumb { background: rgba(14,42,71,.2); border-radius: 8px; }

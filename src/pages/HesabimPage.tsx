@@ -99,17 +99,17 @@ export function HesabimPage() {
           : hata ? <p className="rounded-md bg-krem px-3 py-2 text-sm text-gri" data-testid="raporlar-hata">{hata}</p>
           : !raporlar?.length ? <p className="text-sm text-gri">Henüz rapor çıktısı almadınız.</p>
           : (
-            <div className="tablo-kap"><table className="w-full text-sm [&_td]:pr-3 [&_th]:pr-3" aria-label="Ürettiğim raporlar">
+            <div className="tablo-kap"><table className="kart-tablo w-full text-sm [&_td]:pr-3 [&_th]:pr-3" aria-label="Ürettiğim raporlar">
               <thead><tr className="text-left text-xs text-gri"><th className="py-1">Tarih</th><th>Rapor no</th><th>Dosya</th><th>Dosya no</th><th>Tür</th><th /></tr></thead>
               <tbody>
                 {raporlar.map((r) => (
                   <tr key={r.id} className="border-t border-krem-200 align-top" data-rapor={r.id}>
-                    <td className="whitespace-nowrap py-1.5 text-xs">{tarihSaat(r.tarih)}</td>
-                    <td className="whitespace-nowrap font-mono text-xs" title={r.hash ? `SHA-256 ${r.hash}` : undefined}>{raporNoMetni(r.no)}</td>
-                    <td className="min-w-[8rem]">{r.dosyaAdi ?? '—'}{r.mahkeme && <div className="text-[11px] text-gri">{r.mahkeme}</div>}</td>
-                    <td className="whitespace-nowrap text-xs">{r.dosyaNo ?? '—'}</td>
+                    <td className="whitespace-nowrap py-1.5 text-xs" data-etiket="Tarih">{tarihSaat(r.tarih)}</td>
+                    <td className="whitespace-nowrap font-mono text-xs" data-etiket="Rapor no" title={r.hash ? `SHA-256 ${r.hash}` : undefined}>{raporNoMetni(r.no)}</td>
+                    <td className="min-w-[8rem] max-sm:font-medium">{r.dosyaAdi ?? '—'}{r.mahkeme && <div className="text-[11px] text-gri">{r.mahkeme}</div>}</td>
+                    <td className="whitespace-nowrap text-xs" data-etiket="Dosya no">{r.dosyaNo ?? '—'}</td>
                     <td><Badge tone={r.olay === 'pdf' ? 'kirmizi' : 'cam'}>{r.olay.toUpperCase()}</Badge></td>
-                    <td className="whitespace-nowrap text-right">{r.kopya
+                    <td className="whitespace-nowrap text-right max-sm:pt-1">{r.kopya
                       ? <><Link to={`/hesabim/rapor/${encodeURIComponent(r.id)}`} className="btn-outline !px-2 !py-0.5 text-xs">Görüntüle</Link>{(r.suretSayisi ?? 0) > 0 && <div className="mt-0.5 text-[11px] text-gri" data-suret-sayisi>{r.suretSayisi} suret</div>}</>
                       : <span className="text-[11px] text-gri" title="Bu çıktı eski sürümle alındı; dosya kopyası yok.">kopya yok</span>}</td>
                   </tr>

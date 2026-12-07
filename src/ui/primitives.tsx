@@ -61,7 +61,7 @@ export function Segmented<T extends string>({ options, value, onChange, labels, 
 export function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label?: ReactNode }) {
   return (
     // Etiketin tamamı tıklanabilir (yalnız küçük düğme değil); klavye: Boşluk / Enter
-    <label className="inline-flex cursor-pointer items-center gap-2 text-sm" onClick={(e) => { e.preventDefault(); onChange(!checked) }}>
+    <label className="inline-flex cursor-pointer items-center gap-2 text-sm max-sm:min-h-11" onClick={(e) => { e.preventDefault(); onChange(!checked) }}>
       <span role="switch" aria-checked={checked} tabIndex={0} onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); onChange(!checked) } }}
         className={cn('relative h-5 w-9 rounded-full transition-colors', checked ? 'bg-camgobegi' : 'bg-krem-200')}>
         <span className={cn('absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-4.5' : 'translate-x-0.5')} />
@@ -78,10 +78,11 @@ export function Badge({ children, tone = 'gri', className, title }: { children: 
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: T; label: ReactNode; count?: number }[]; value: T; onChange: (v: T) => void }) {
   return (
-    <div className="flex flex-wrap gap-1 border-b border-krem-200" role="tablist">
+    // Telefonda sekmeler alt alta yığılmaz: tek satır, yatay kaydırılır (seçilen sekme görünür alana kayar); sm ve üstü sarmalanır
+    <div className="scroll-thin flex gap-1 overflow-x-auto overscroll-x-contain border-b border-krem-200 sm:flex-wrap sm:overflow-visible" role="tablist">
       {tabs.map((t) => (
-        <button key={t.id} role="tab" aria-selected={value === t.id} onClick={() => onChange(t.id)}
-          className={cn('-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors', value === t.id ? 'border-camgobegi text-lacivert' : 'border-transparent text-gri hover:text-lacivert')}>
+        <button key={t.id} role="tab" aria-selected={value === t.id} onClick={(e) => { onChange(t.id); e.currentTarget.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }) }}
+          className={cn('shrink-0 whitespace-nowrap border-b-2 sm:-mb-px px-3 py-2 text-sm font-medium transition-colors sm:shrink sm:whitespace-normal', value === t.id ? 'border-camgobegi text-lacivert' : 'border-transparent text-gri hover:text-lacivert')}>
           {t.label}{t.count !== undefined && <span className="ml-1.5 rounded-full bg-krem px-1.5 text-[10px] text-gri">{t.count}</span>}
         </button>
       ))}
