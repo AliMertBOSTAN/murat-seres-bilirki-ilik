@@ -13,7 +13,8 @@
  */
 import type { CaseData } from '@/model/case'
 
-export type RaporOlayi = 'pdf' | 'docx'
+/** 'udf': UYAP Doküman Editörü dosyası (düzenlenebilir; DOCX gibi sayılır) */
+export type RaporOlayi = 'pdf' | 'docx' | 'udf'
 export interface RaporKimlik { dosyaAdi: string | null; dosyaNo: string | null; mahkeme: string | null }
 /** Sunucudaki `RaporKaydi` ile aynı biçim. */
 export interface RaporKaydi extends RaporKimlik { id: string; no: number; tarih: string; olay: RaporOlayi; caseId: string | null; hash: string | null; boyut: number | null; kopya: boolean; suretSayisi?: number; sonSuret?: string }

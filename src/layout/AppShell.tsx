@@ -171,7 +171,7 @@ export function AppShell() {
                 <span aria-hidden className={cn('flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold uppercase sm:hidden', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{user.username.slice(0, 1)}</span>
                 <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider max-sm:hidden', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{rolEtiketi(user)}</span>
               </NavLink>
-              {!isAdmin && !veriGirisi && typeof user.kalanPdf === 'number' && <span className={cn('text-[10px]', user.kalanPdf > 0 ? 'text-gri' : 'font-semibold text-red-700')} title="Kalan rapor çıktısı hakkı (PDF + DOCX)" data-testid="kalan-pdf">PDF {user.kalanPdf}</span>}
+              {!isAdmin && !veriGirisi && typeof user.kalanPdf === 'number' && <span className={cn('text-[10px]', user.kalanPdf > 0 ? 'text-gri' : 'font-semibold text-red-700')} title="Kalan rapor çıktısı hakkı (PDF + DOCX + UYAP)" data-testid="kalan-pdf">PDF {user.kalanPdf}</span>}
               {!isAdmin && typeof user.kalanGun === 'number' && user.kalanGun <= 7 && <span className="text-[10px] text-amber-700" title={`Hesap son günü: ${user.bitis ?? ''}`}>{user.kalanGun} gün</span>}
               <button className="btn-ghost !px-2 !py-1 text-xs max-sm:min-w-11 max-sm:justify-center" aria-label="Çıkış" title="Çıkış" onClick={() => { logout(); navigate('/giris', { replace: true }) }}><span className="max-sm:hidden">Çıkış</span><span aria-hidden className="text-base sm:hidden">⏻</span></button>
             </div>

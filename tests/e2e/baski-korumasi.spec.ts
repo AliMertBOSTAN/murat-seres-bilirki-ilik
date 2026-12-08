@@ -130,6 +130,7 @@ test('geçmiş rapor: her sayfada SURET işareti; Suret yazdır sunucu suret izn
   await expect(page.getByTestId('suret-isaret')).toHaveCount(sayfa)
   await expect(page.getByTestId('suret-isaret').first()).toHaveText('SURET — R-0001 — 20.11.2026 12:30')
   await expect(page.getByRole('button', { name: 'DOCX' })).toHaveCount(0)
+  await expect(page.getByTestId('udf-indir')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'PDF / Yazdır' })).toHaveCount(0)
   await expect(page.getByText('Rapor İçeriği')).toHaveCount(0)
   // Ctrl+P: uyarı
@@ -196,4 +197,23 @@ test('yönetici denetimi: Kullanıcılar › Raporlar listesi (rapor no, özet b
   await expect(page.getByText('DONMUŞ FİRMA ADI').first()).toBeVisible()
   await expect(page.getByRole('link', { name: '← Kullanıcılar' })).toBeVisible()
   expect(istenen.some((u) => u.includes('user=deneme') && u.includes(`id=${KAYIT.id}`))).toBe(true)
+})
+
+test('UYAP (.udf): sunucu onayıyla (olay "udf", bir hak) indirilir; ZIP içinde content.xml, rapor kayıt no altbilgide', async ({ page }) => {
+  let govde: Record<string, unknown> | null = null
+  await testKullanicisi(page, async (r) => { govde = r.request().postDataJSON() as Record<string, unknown>; await json(r, { ok: true, pdfCount: 2, docxCount: 1, kalanPdf: 2, kayit: { id: 'R000008-aa11bb', no: 8, hash: 'd'.repeat(64), kopya: true } }) })
+  await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+  await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
+  const [indirme] = await Promise.all([page.waitForEvent('download'), page.getByTestId('udf-indir').click()])
+  expect(indirme.suggestedFilename()).toMatch(/\.udf$/)
+  expect(govde).toMatchObject({ olay: 'udf' })
+  const { default: JSZip } = await import('jszip')
+  const { readFileSync } = await import('node:fs')
+  const zip = await JSZip.loadAsync(readFileSync((await indirme.path())!))
+  expect(Object.keys(zip.files)).toEqual(['content.xml'])
+  const xml = await zip.file('content.xml')!.async('string')
+  expect(xml).toContain('<template format_id="1.8">')
+  expect(xml).toContain('SONUÇ')
+  expect(xml).toMatch(/<footer>[\s\S]*<\/footer>\n<\/elements>/)
+  expect(xml).toContain('R-0008')
 })

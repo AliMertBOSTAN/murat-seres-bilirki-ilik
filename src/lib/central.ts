@@ -164,7 +164,7 @@ export async function oturumBilgisi(token: string): Promise<{ gecerli: boolean; 
  * Sunucu yoksa (statik önizleme / çevrimdışı) izin verilir — `kesin` (test kullanıcısı, personel) değilse: o zaman sunucu
  * onayı olmadan çıktı YOK (istek engellenerek ücretsiz çıktı alınamasın).
  */
-export async function raporIzni(token: string, olay: 'pdf' | 'docx', rapor?: RaporIstegi, kesin = false): Promise<RaporIzniSonucu> {
+export async function raporIzni(token: string, olay: 'pdf' | 'docx' | 'udf', rapor?: RaporIstegi, kesin = false): Promise<RaporIzniSonucu> {
   const red: RaporIzniSonucu = { izin: false, mesaj: 'Rapor çıktısı için sunucu onayı alınamadı. Bağlantınızı denetleyip yeniden deneyin; rapor hakkınızdan düşülmedi.' }
   if (token.startsWith('local.')) return kesin ? red : { izin: true }
   try {

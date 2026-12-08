@@ -289,7 +289,7 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets, depolar: { r
 }
 
 /**
- * POST /api/usage {olay:'pdf'|'docx', caseId?, kimlik?, snapshot?} — rapor çıktısı izni + sayaç + üretilen raporlar kütüğü.
+ * POST /api/usage {olay:'pdf'|'docx'|'udf', caseId?, kimlik?, snapshot?} — rapor çıktısı izni + sayaç + üretilen raporlar kütüğü.
  * Test kullanıcısında önce denetlenir: pasif / süresi dolmuş → 401; rol 'personel' ya da PDF sınırı dolmuş → 403 (sayaç artmaz).
  * Son hak kullanıldığında çıktı verilir (200) ve hesap otomatik pasif olur: yanıtta `hesapPasif: true` + `mesaj`.
  * `raporKv` verilirse başarılı çıktı kütüğe yazılır (yanıtta `kayit`); kopya 2 MB'ı aşarsa 413 (sayaç artmaz).
@@ -303,7 +303,7 @@ export async function handleUsage(req: Request, kv: KV, s: Secrets, raporKv?: Ca
   if (enc.encode(metin).length > KOPYA_SINIRI + 64 * 1024) return json({ error: `Rapor verisi çok büyük (sınır ${KOPYA_SINIRI / 1024 / 1024} MB). Rapor hakkınızdan düşülmedi.`, kod: 'buyuk' }, 413)
   let b: Record<string, unknown> = {}
   try { const p = JSON.parse(metin) as unknown; if (p && typeof p === 'object') b = p as Record<string, unknown> } catch { /* aşağıda */ }
-  if (b.olay !== 'pdf' && b.olay !== 'docx') return json({ error: 'Bilinmeyen olay' }, 400)
+  if (b.olay !== 'pdf' && b.olay !== 'docx' && b.olay !== 'udf') return json({ error: 'Bilinmeyen olay' }, 400)
   const olay = b.olay
   const doc = await oku(kv)
   const u = o.test ? doc.users.find((x) => x.username === o.username) : undefined
@@ -322,7 +322,7 @@ export async function handleUsage(req: Request, kv: KV, s: Secrets, raporKv?: Ca
   const st = doc.stats[o.username] ?? { pdfCount: 0 }
   doc.stats[o.username] = olay === 'pdf'
     ? { ...st, pdfCount: st.pdfCount + 1, lastPdfAt: simdi.toISOString() }
-    : { ...st, docxCount: (st.docxCount ?? 0) + 1 }
+    : { ...st, docxCount: (st.docxCount ?? 0) + 1 } // DOCX ve UDF (düzenlenebilir çıktılar) aynı sayaçta; ikisi de PDF hakkından düşer
   const yeni = doc.stats[o.username]
   // Son hak kullanıldı → bu çıktı verilir, hesap hemen pasif olur
   let hesapPasif = false

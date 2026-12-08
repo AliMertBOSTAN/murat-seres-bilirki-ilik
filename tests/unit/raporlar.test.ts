@@ -27,6 +27,19 @@ async function kur() {
 }
 
 describe('Otomatik pasif: son rapor hakkı', () => {
+  it('UYAP (.udf) çıktısı da bir hak düşer, kütüğe "udf" olarak yazılır; son hak UDF ile kullanılınca hesap pasif olur', async () => {
+    const { users, satir, tok, usage, raporlar } = await kur()
+    await users('POST', { username: 'uyap', password: 'gizli123', pdfSiniri: 2 })
+    const t = await tok('uyap')
+    expect((await usage(t, { olay: 'udf' })).status).toBe(200)
+    expect((await satir('uyap')).kalanPdf).toBe(1)
+    const liste = (await (await raporlar(t)).json()) as { raporlar: { olay: string }[] }
+    expect(liste.raporlar.map((r) => r.olay)).toEqual(['udf'])
+    expect((await usage(t, { olay: 'odt' })).status).toBe(400)
+    const son = await usage(t, { olay: 'udf' })
+    expect(await son.json()).toMatchObject({ ok: true, kalanPdf: 0, hesapPasif: true })
+    expect((await satir('uyap')).pasif).toBe(true)
+  })
   it('son çıktı verilir, hesap pasif olur (neden + tarih); sonraki çıktı, auth-me ve giriş "Rapor hakkınız doldu (n/n)" ile 401', async () => {
     const { users, satir, tok, usage, me, giris, raporlar } = await kur()
     await users('POST', { username: 'deneme', password: 'gizli123', pdfSiniri: 2 })

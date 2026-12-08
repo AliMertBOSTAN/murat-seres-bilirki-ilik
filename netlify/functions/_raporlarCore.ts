@@ -15,7 +15,7 @@
  *     id: string            — "R000007-3f9a1c" (kullanıcıya özel sıra no + rastgele ek; tahmin edilemez, URL güvenli)
  *     no: number            — kullanıcıya özel sıra (1, 2, …); ekranda "R-0007"
  *     tarih: string         — ISO (sunucu zamanı)
- *     olay: 'pdf' | 'docx'
+ *     olay: 'pdf' | 'docx' | 'udf' — udf: UYAP Doküman Editörü dosyası
  *     caseId: string | null — dosya kimliği (istemci `caseId`, yoksa kopyadaki `id`)
  *     dosyaAdi / dosyaNo / mahkeme: string | null — istemcinin `kimlik` alanından (yoksa kopyadan), temizlenmiş, ≤ 200 karakter
  *     hash: string | null   — SHA-256 (hex), kopyanın KANONİK JSON'u üzerinden SUNUCUDA hesaplanır (anahtarlar sıralı, undefined yok)
@@ -53,7 +53,7 @@ export const KOPYA_SINIRI = 2 * 1024 * 1024
 export const DIZIN_SINIRI = 5000
 const METIN_SINIRI = 200
 
-export type RaporOlayi = 'pdf' | 'docx'
+export type RaporOlayi = 'pdf' | 'docx' | 'udf'
 export interface RaporKimlik { dosyaAdi: string | null; dosyaNo: string | null; mahkeme: string | null }
 export interface RaporKaydi extends RaporKimlik { id: string; no: number; tarih: string; olay: RaporOlayi; caseId: string | null; hash: string | null; boyut: number | null; kopya: boolean; suretSayisi?: number; sonSuret?: string }
 export interface RaporIndex { sira: number; raporlar: RaporKaydi[] }
