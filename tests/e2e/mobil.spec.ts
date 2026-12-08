@@ -8,9 +8,9 @@ import { test, expect, type Page, type Route } from '@playwright/test'
 const json = (r: Route, body: unknown, status = 200) => r.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(body) })
 const SUNUCU_ZAMANI = '2026-11-30T10:00:00.000Z'
 
-async function oturumAc(page: Page, kullanici: { username: string; rol: string }) {
-  await page.route('**/api/auth-login', (r) => json(r, { token: 'test.token', role: 'kullanici', username: kullanici.username, test: true, rol: kullanici.rol, kalanPdf: null, pdfSiniri: null }))
-  await page.route('**/api/auth-me', (r) => json(r, { ok: true, username: kullanici.username, role: 'kullanici', test: true, rol: kullanici.rol, kalanPdf: null, pdfSiniri: null, pdfCount: 0, bitis: null, kalanGun: null }))
+async function oturumAc(page: Page, kullanici: { username: string; rol: string; kalanPdf?: number }) {
+  await page.route('**/api/auth-login', (r) => json(r, { token: 'test.token', role: 'kullanici', username: kullanici.username, test: true, rol: kullanici.rol, kalanPdf: kullanici.kalanPdf ?? null, pdfSiniri: kullanici.kalanPdf != null ? 10 : null }))
+  await page.route('**/api/auth-me', (r) => json(r, { ok: true, username: kullanici.username, role: 'kullanici', test: true, rol: kullanici.rol, kalanPdf: kullanici.kalanPdf ?? null, pdfSiniri: kullanici.kalanPdf != null ? 10 : null, pdfCount: 0, bitis: '2026-12-10', kalanGun: 3 }))
   await page.route('**/api/raporlar*', (r) => json(r, { raporlar: [], toplam: 0 }))
   await page.route('**/api/case-files*', (r) => json(r, { ok: true, size: 1 }))
   await page.route('**/api/cases*', async (r) => {
@@ -128,6 +128,31 @@ for (const boyut of [{ width: 390, height: 844 }, { width: 360, height: 800 }]) 
       await expect(page.locator('article').first()).toBeVisible()
       await menudenGit(page, /^Sonuç Özeti/, /\/sonuc$/)
       await menudenGit(page, /^Rapor Önizleme/, /\/rapor\/onizleme$/)
+    })
+
+    test('bilirkişi: üst çubuk tek satır; kart, rapor önizleme ve bağ haritasındaki küçük düğmeler 44 px', async ({ page }) => {
+      await oturumAc(page, { username: 'ayse', rol: 'bilirkisi', kalanPdf: 7 })
+      await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+      const ust = page.locator('header').first()
+      // Menü (44 px) + dikey boşluk: iki satıra sararsa ~90 px olur
+      expect((await ust.boundingBox())!.height).toBeLessThan(64)
+      await expect(page.getByTestId('kalan-pdf')).toBeVisible()
+      const cikis = page.getByTestId('oturum').getByRole('button', { name: 'Çıkış', exact: true })
+      expect((await cikis.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+      const enAz44 = async (loc: ReturnType<Page['locator']>) => { await loc.scrollIntoViewIfNeeded(); expect((await loc.boundingBox())!.height).toBeGreaterThanOrEqual(44) }
+      await menudenGit(page, /^2\. Yol ve Çevre Elemanları/, /\/analiz\/yol-elemanlari/)
+      await enAz44(page.locator('article').first().getByRole('button', { name: /^1\. Tanım/ }))
+      await menudenGit(page, /^Rapor Önizleme/, /\/rapor\/onizleme$/)
+      const yalniz = page.getByRole('button', { name: 'yalnız', exact: true }).first()
+      if (await yalniz.count()) await enAz44(yalniz)
+      const eksik = page.getByRole('button', { name: 'Eksikleri gör' })
+      if (await eksik.count()) await enAz44(eksik)
+      await menudenGit(page, /^Bağ Haritası/, /\/bag-haritasi|harita/)
+      const zoom = page.locator('.react-flow__controls-button').first()
+      await expect(zoom).toBeVisible()
+      const k = (await zoom.boundingBox())!
+      expect(k.width).toBeGreaterThanOrEqual(44); expect(k.height).toBeGreaterThanOrEqual(44)
+      await yatayKaydirmaYok(page)
     })
   })
 }

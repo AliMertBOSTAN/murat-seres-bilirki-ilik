@@ -129,3 +129,8 @@ body.cikti-korumali:not(.cikti-onayli) .belge-onizleme .a4::after {
 }
 .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
 .scroll-thin::-webkit-scrollbar-thumb { background: rgba(14,42,71,.2); border-radius: 8px; }
+/* Bağ Haritası (React Flow) yakınlaştırma düğmeleri telefonda 44 px */
+@media screen and (max-width: 639px) {
+  .react-flow__controls-button { width: 44px !important; height: 44px !important; }
+  .react-flow__controls-button svg { max-width: 16px; max-height: 16px; }
+}

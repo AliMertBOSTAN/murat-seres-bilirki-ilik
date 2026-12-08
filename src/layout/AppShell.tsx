@@ -149,7 +149,7 @@ export function AppShell() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Telefon / tablet: menü · dosya adı · sonuç · oturum; geniş ekran (xl): + dosya no / mahkeme / yer / tarih */}
-        <header className="no-print sticky top-0 z-30 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-krem-200 bg-kagit/90 px-3 py-2 backdrop-blur sm:gap-x-5 sm:px-4 lg:px-6">
+        <header className="no-print sticky top-0 z-30 flex flex-nowrap items-center gap-x-2 sm:flex-wrap sm:gap-x-3 gap-y-1.5 border-b border-krem-200 bg-kagit/90 px-3 py-2 backdrop-blur sm:gap-x-5 sm:px-4 lg:px-6">
           <button className="btn-ghost h-11 w-11 shrink-0 justify-center !px-0 text-lg lg:hidden" onClick={() => setNavOpen((v) => !v)} aria-label="Menü" aria-expanded={navOpen} aria-controls="ana-menu">☰</button>
           <div className="flex min-w-0 flex-1 items-center gap-x-5 gap-y-1 overflow-hidden text-xs xl:flex-wrap">
             <Kimlik label="Dosya" etiketClass="hidden sm:inline" value={c.title} />
@@ -160,19 +160,20 @@ export function AppShell() {
           </div>
           {!veriGirisi && <div className="flex shrink-0 items-center gap-2 rounded-lg border border-krem-200 bg-white px-2 py-1 shadow-sm sm:px-3 sm:py-1.5" title="Canlı sonuç sayacı">
             <span className="etiket hidden sm:inline">Sonuç</span>
-            <span className="flex items-center gap-1 text-xs font-semibold"><span className="h-2.5 w-2.5 rounded-full bg-d-etken" /> ETKEN <AnimatedNumber value={summary.etken} /></span>
-            <span className="flex items-center gap-1 text-xs font-semibold" title="İNCELENMELİ"><span className="h-2.5 w-2.5 rounded-full bg-d-incelenmeli" /> <span className="kisalt" data-kisa="İNC.">İNCELENMELİ</span> <AnimatedNumber value={summary.incelenmeli} /></span>
+            <span className="flex items-center gap-1 text-xs font-semibold" title="ETKEN"><span className="h-2.5 w-2.5 rounded-full bg-d-etken" /> <span className="max-sm:hidden">ETKEN</span> <AnimatedNumber value={summary.etken} /></span>
+            <span className="flex items-center gap-1 text-xs font-semibold" title="İNCELENMELİ"><span className="h-2.5 w-2.5 rounded-full bg-d-incelenmeli" /> <span className="max-sm:hidden">İNCELENMELİ</span> <AnimatedNumber value={summary.incelenmeli} /></span>
             {summary.tanimsiz > 0 && <span className="text-[10px] text-amber-700" title="Kural tanımsız kart">⚠ {summary.tanimsiz}</span>}
           </div>}
           {user && (
             <div className="ml-auto flex shrink-0 items-center gap-2" data-testid="oturum" title={`${user.username} · giriş: ${formatDateTR(user.loginAt.slice(0, 10))}`}>
               <NavLink to="/hesabim" aria-label="Hesabım" title="Hesabım — bilgilerim, rapor hakkı, ürettiğim raporlar" className={({ isActive }) => cn('flex min-h-11 items-center gap-2 rounded-md px-1 py-0.5 hover:bg-krem sm:min-h-0', isActive && 'bg-krem')} data-testid="hesabim-baglanti">
                 <span className="hidden text-xs font-medium text-lacivert underline-offset-2 hover:underline sm:inline">{user.username}</span>
-                <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{rolEtiketi(user)}</span>
+                <span aria-hidden className={cn('flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold uppercase sm:hidden', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{user.username.slice(0, 1)}</span>
+                <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider max-sm:hidden', isAdmin ? 'bg-lacivert text-white' : 'bg-camgobegi-100 text-lacivert')}>{rolEtiketi(user)}</span>
               </NavLink>
               {!isAdmin && !veriGirisi && typeof user.kalanPdf === 'number' && <span className={cn('text-[10px]', user.kalanPdf > 0 ? 'text-gri' : 'font-semibold text-red-700')} title="Kalan rapor çıktısı hakkı (PDF + DOCX)" data-testid="kalan-pdf">PDF {user.kalanPdf}</span>}
               {!isAdmin && typeof user.kalanGun === 'number' && user.kalanGun <= 7 && <span className="text-[10px] text-amber-700" title={`Hesap son günü: ${user.bitis ?? ''}`}>{user.kalanGun} gün</span>}
-              <button className="btn-ghost !px-2 !py-1 text-xs max-sm:min-w-11 max-sm:justify-center" onClick={() => { logout(); navigate('/giris', { replace: true }) }}>Çıkış</button>
+              <button className="btn-ghost !px-2 !py-1 text-xs max-sm:min-w-11 max-sm:justify-center" aria-label="Çıkış" title="Çıkış" onClick={() => { logout(); navigate('/giris', { replace: true }) }}><span className="max-sm:hidden">Çıkış</span><span aria-hidden className="text-base sm:hidden">⏻</span></button>
             </div>
           )}
         </header>

@@ -280,7 +280,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
       )}
       <div className="no-print -mt-3 mb-4 flex flex-wrap items-center gap-2">
         {eksikler.length ? <Badge tone={hataSayisi ? 'kirmizi' : 'altin'} title={`${hataSayisi} zorunlu, ${eksikler.length - hataSayisi} öneri`}>{eksikler.length} eksik alan</Badge> : <Badge tone="yesil">Tüm alanlar dolu</Badge>}
-        {eksikler.length > 0 && <button className="text-xs text-lacivert underline-offset-2 hover:underline" onClick={() => setPanel('eksikler')}>Eksikleri gör</button>}
+        {eksikler.length > 0 && <button className="inline-flex items-center text-xs text-lacivert underline-offset-2 hover:underline max-sm:min-h-11 max-sm:px-2" onClick={() => setPanel('eksikler')}>Eksikleri gör</button>}
       </div>
       </>}
 
@@ -470,7 +470,7 @@ function DurumFiltresi({ cards, haric, onToggle, onYalniz, onHepsi }: { cards: E
               <span className={haric.has(d.id) ? 'text-gri line-through' : ''}>{d.label}</span>
             </label>
             <span className="font-mono text-[11px] text-gri">{sayi(d.id)}</span>
-            <button className="text-[10px] text-camgobegi hover:underline" onClick={() => onYalniz(d.id)} title={`Yalnız ${d.label} kartlarını rapora al`}>yalnız</button>
+            <button className="inline-flex items-center text-[10px] text-camgobegi hover:underline max-sm:min-h-11 max-sm:min-w-11 max-sm:justify-center max-sm:text-xs" onClick={() => onYalniz(d.id)} title={`Yalnız ${d.label} kartlarını rapora al`}>yalnız</button>
           </li>
         ))}
       </ul>

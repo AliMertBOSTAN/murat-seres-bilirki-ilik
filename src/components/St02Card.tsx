@@ -84,7 +84,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
         <div className="space-y-4">
           {/* 1. TANIM */}
           <div>
-            <button className="flex w-full items-center justify-between text-left" onClick={() => setOpenTanim((v) => !v)}>
+            <button className="flex w-full items-center justify-between text-left max-sm:min-h-11" onClick={() => setOpenTanim((v) => !v)} aria-expanded={openTanim}>
               <span className="etiket">1. Tanım {settings.showExcelRefs && <span className="ml-1 font-normal normal-case tracking-normal text-gri">({def.sourceRef.library.sheet}!{def.sourceRef.library.cell})</span>}</span>
               <span className="text-xs text-gri">{openTanim ? '▾' : '▸'}</span>
             </button>
@@ -106,7 +106,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           <div className="rounded-lg border border-krem-200 bg-white p-3">
             <div className="mb-1 flex items-center justify-between">
               <span className="etiket">5. Durum sınıflandırması</span>
-              {inputPath && <Link to={`/dosya/veri#${inputPath}`} className="text-[11px] text-camgobegi hover:underline" title={`${INPUT_LABELS[vs.path ?? ''] ?? vs.path} alanına git`}>{settings.showExcelRefs ? `Grş 1 ${vs.cell?.replace("'Grş 1'!", '')}` : 'Veri Girişi'}: {String(result.value ?? '') || '—'}</Link>}
+              {inputPath && <Link to={`/dosya/veri#${inputPath}`} className="text-[11px] text-camgobegi hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-xs" title={`${INPUT_LABELS[vs.path ?? ''] ?? vs.path} alanına git`}>{settings.showExcelRefs ? `Grş 1 ${vs.cell?.replace("'Grş 1'!", '')}` : 'Veri Girişi'}: {String(result.value ?? '') || '—'}</Link>}
             </div>
             {st.kademeli && gruplar.length > 1 ? (
               <div className="grid gap-2 sm:grid-cols-2">
