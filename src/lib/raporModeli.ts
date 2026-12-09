@@ -8,7 +8,8 @@ import type { EvaluatedCard } from '@/engine/selectors'
 import type { RaporBlok } from '@/modules/types'
 import type { SummaryRow } from '@/engine/summary'
 import { groupTitle } from '@/engine/selectors'
-import { CONTENT_VERSION } from '@/content'
+import { CONTENT_VERSION, effectiveEvidenceCodes, type EvidenceCode } from '@/content'
+import { tespitCumlesi } from './tespit'
 import { eqTR, formatDateTR } from '@/engine/excel-compat'
 import { legalParagraphs, legalVariant } from '@/pages/AciklamalarPage'
 import { normatifRaporModeli } from '@/components/NormatifPanel'
@@ -23,7 +24,7 @@ export type DocxBlok = RaporBlok | { tur: 'kapak'; metin: string; boyut: 'buyuk'
 export interface RaporOzeti { rows: Pick<SummaryRow, 'title' | 'durum' | 'muteala' | 'entityIndex'>[]; etken: number; incelenmeli: number; count?: number }
 
 /** Kart bloğu satırları ([etiket, değer]; boş değerler atlanır). kisa: Aranmadı kartı kısa gösterimi (Ayarlar). */
-export function kartSatirlari(k: EvaluatedCard, kisa = false): [string, string][] {
+export function kartSatirlari(k: EvaluatedCard, kisa = false, delilKodlari: EvidenceCode[] = []): [string, string][] {
   const r = k.result, e = k.entry
   const sorumlu = [e?.sorumlu, e?.hakimSavciTespit].filter(Boolean).join(' · ')
   const rows: [string, string, boolean?][] = r.st02 ? [
@@ -34,7 +35,7 @@ export function kartSatirlari(k: EvaluatedCard, kisa = false): [string, string][
     ...(r.st02.tamamlayici ?? []).map((t): [string, string, boolean] => [`Tamamlayıcı (${t.baslik}${t.ad ? ` — ${t.ad}` : ''})`, [t.aciklama, t.nedensellik, t.sorun, t.sonuc].filter(Boolean).join(' '), true]),
     ['Mütalaa', e?.muteala ?? '', true], ['Sorumlu', sorumlu, true], ['Ek dosya', r.ekDosyaBayragi],
   ] : [[k.def.subTitle || 'Değer', r.valueText], ['Kazada Durumu', r.kazadaDurumu], ['İnceleme Durumu', r.incelemeDurumu], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'], ['Açıklama', r.aciklama, true], ['Nedensellik', r.nedensellik, true], ['Müteala', e?.muteala ?? '', true], ['Sorun açıklama', r.sorunAciklama, true],
-    ['Tespit Yöntemi', [(e?.tespit?.yontemler ?? []).filter(Boolean).join(', '), e?.tespit?.delilKodu ? `Delil Kodu ${e.tespit.delilKodu}` : '', e?.tespit?.puanlar?.filter((p) => p !== null && p !== undefined).length ? `Puan ${e.tespit.puanlar.join('/')}` : '', e?.tespit?.dogrulama ?? ''].filter(Boolean).join(' · '), true], ['Sorumlu', sorumlu, true]]
+    ['Tespit Yöntemi', tespitCumlesi(e?.tespit, delilKodlari), true], ['Sorumlu', sorumlu, true]]
   return rows.filter(([, v, uzun]) => v && !(kisa && uzun)).map(([l, v]): [string, string] => [l, String(v)])
 }
 
@@ -72,7 +73,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         out.push({ tur: 'baslik', metin: `${groupTitle(settings, b.g)}${b.idx !== null ? ` — ${b.ek?.singular ?? ''} ${b.idx + 1}` : ''}` })
         for (const k of b.list) {
           out.push({ tur: 'altbaslik', metin: `${k.def.title}${k.entityIndex !== null ? ` (#${k.entityIndex + 1})` : ''}` })
-          const rows = kartSatirlari(k, settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı'))
+          const rows = kartSatirlari(k, settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı'), effectiveEvidenceCodes(settings))
           if (rows.length) out.push({ tur: 'tablo', satirlar: rows, etiketSutunu: true })
           const nolar = kartFoto[keyOf(k.def.id, k.entityIndex)]
           if (nolar?.length) out.push({ tur: 'paragraf', kucuk: true, metin: fotoNoMetni(nolar) })

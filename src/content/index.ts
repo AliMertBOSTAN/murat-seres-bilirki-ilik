@@ -108,16 +108,36 @@ export function evidenceGroupOf(kod: string): string {
   return parts.length > 1 ? parts[0] : ''
 }
 
-/** Paketten gelen delil kodları (tekilleştirilmiş; ad eşlemesi mapping'den). */
+/** Excel'in kendi notu: "ÇAL-01 yerine YÇL-01 daha doğru" — eski ÇAL kodları YÇL'ye eşlenir (eski dosyalardaki seçim korunur). */
+export const DELIL_KOD_ESLEME: Record<string, string> = { 'ÇAL-01': 'YÇL-01', 'ÇAL-İŞR-01': 'YÇL-İŞR-01' }
+export const delilKoduNormal = (kod: string): string => DELIL_KOD_ESLEME[kod.trim()] ?? kod.trim()
+
+/** Delil kodu grubu (kodun ilk parçası) → okunur ad; seçicide başlık olarak kullanılır. */
+export const DELIL_GRUP_ADI: Record<string, string> = {
+  'ÇEV': 'Çevre, hava ve aydınlık', 'ZMN': 'Zaman', 'YOL': 'Yol ve yol elemanları', 'YÜZ': 'Yol yüzeyindeki izler', 'TRF': 'Trafik akışı',
+  'ÇRP': 'Çarpışma noktası', 'KON': 'Son konumlar', 'GRŞ': 'Görüş', 'SNY': 'Sinyalizasyon', 'BKM': 'Bakım kayıtları', 'YÇL': 'Yol çalışması',
+  'GÇT': 'Geçit', 'RSK': 'Önceki kayıtlar', 'ETS': 'Elektronik kayıtlar', 'HIZ': 'Hız', 'GÖZ': 'Kolluk gözlemi', 'SIN': 'Sınırlılık', 'ST02': 'ST-02 referansları',
+}
+export const delilGrubu = (kod: string): string => kod.split('-')[0]
+
+/** Paketten gelen delil kodları (tekilleştirilmiş; ad eşlemesi mapping'den).
+ *  Excel listesindeki (Tanım!C2000:C2080) kod olmayan satırlar atılır: tek başına grup önekleri (ÇEV, ZMN…),
+ *  not sütunundan kaçmış eski İngilizce kodlar (OBS-01, LIM-01…) ve tekrarlar. ÇAL → YÇL (adı ÇAL satırından). */
 export function packageEvidenceCodes(): EvidenceCode[] {
   const ec = evidenceCodes as { codes: { kod: string; sira: number | null; not: string }[]; mapping: { eskiKod: string; turkceKod: string; ad: string }[] }
+  const ad = (kod: string) => ec.mapping.find((m) => m.turkceKod === kod)?.ad ?? ''
+  const turkce = new Set(ec.mapping.map((m) => m.turkceKod))
+  const eskiIngilizce = new Set(ec.mapping.map((m) => m.eskiKod).filter((k) => !turkce.has(k)))
   const seen = new Set<string>()
   const out: EvidenceCode[] = []
   for (const c of ec.codes) {
-    const kod = String(c.kod ?? '').trim()
-    if (!kod || seen.has(kod)) continue
+    const ham = String(c.kod ?? '').trim()
+    const kod = delilKoduNormal(ham)
+    if (!kod || seen.has(kod) || !/\d/.test(kod) || eskiIngilizce.has(kod)) continue
     seen.add(kod)
-    out.push({ kod, ad: ec.mapping.find((m) => m.turkceKod === kod)?.ad ?? '', not: c.not ?? '', grup: evidenceGroupOf(kod), kaynak: 'paket' })
+    const eski = Object.keys(DELIL_KOD_ESLEME).find((k) => DELIL_KOD_ESLEME[k] === kod)
+    // Not sütunu Excel'de eski kod / yazışma metni taşıyor; kullanıcıya anlamlı değil, alınmaz.
+    out.push({ kod, ad: ad(kod) || (eski ? ad(eski) : ''), not: '', grup: evidenceGroupOf(kod), kaynak: 'paket' })
   }
   return out
 }

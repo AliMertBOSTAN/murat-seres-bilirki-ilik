@@ -9,7 +9,8 @@ import { oturumBilgisi, raporIzni } from '@/lib/central'
 import { konumOku } from '@/engine/konum'
 import { evaluateAll, ozetHesapla, keyOf, groupTitle } from '@/engine/selectors'
 import { damgaMetni, raporIstegi, raporlariGetir, raporNoMetni, suretIzni, suretMetni, type RaporKaydi } from '@/lib/raporKayitlari'
-import { PARTY_LABELS, CONTENT_VERSION } from '@/content'
+import { PARTY_LABELS, CONTENT_VERSION, effectiveEvidenceCodes } from '@/content'
+import { tespitCumlesi } from '@/lib/tespit'
 import { cardRoute } from '@/engine/routes'
 import { ReportHeader, ReportFooter } from '@/components/ReportHeader'
 import { PageHeader, Toggle, Tabs, Badge } from '@/ui/primitives'
@@ -508,6 +509,8 @@ function GrupSecimi({ g, cards, dahil, onGrup, kartDahil, durumDisi, onKart }: {
 
 function KartBlok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; kisa: boolean; showProv: boolean; vurgula: boolean; fotoNo?: number[] }) {
   const r = k.result, d = k.def, e = k.entry
+  const ayarlar = useSettingsStore((s) => s.settings)
+  const delilKodlari = useMemo(() => effectiveEvidenceCodes(ayarlar), [ayarlar])
   if (r.st02) return <St02Blok k={k} kisa={kisa} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo} />
   // Eksik alan vurgusu: ekranda sarı arka plan, yazdırmada arka plan kalkar ama metin kalır
   const incelemeBos = !r.incelemeDurumu
@@ -525,7 +528,7 @@ function KartBlok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
           {e?.muteala && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Müteala</td><td colSpan={3} className="border-t border-black px-2 py-0.5 whitespace-pre-wrap">{e.muteala}</td></tr>}
           {vurgula && mutealaBos && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Müteala</td><td colSpan={3} className={cn('border-t border-black px-2 py-0.5', eksikSinif)}>— doldurulmadı —</td></tr>}
           {r.sorunAciklama && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Sorun açıklama</td><td colSpan={3} className="border-t border-black px-2 py-0.5">{r.sorunAciklama}</td></tr>}
-          <tr><td className="border-t border-black px-2 py-0.5 font-bold">Tespit Yöntemi</td><td className="border-t border-black px-2 py-0.5">{(e?.tespit?.yontemler ?? []).filter(Boolean).join(', ')} {e?.tespit?.delilKodu && <>· Delil Kodu <b>{e.tespit.delilKodu}</b></>} {e?.tespit?.puanlar?.filter((p) => p !== null && p !== undefined).length ? `· Puan ${e.tespit.puanlar.join('/')}` : ''} {e?.tespit?.dogrulama && `· ${e.tespit.dogrulama}`}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Sorumlu</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu} {e?.hakimSavciTespit && <span className="text-[10px]">· {e.hakimSavciTespit}</span>}</td></tr>
+          <tr><td className="border-t border-black px-2 py-0.5 font-bold">Tespit Yöntemi</td><td className="border-t border-black px-2 py-0.5">{tespitCumlesi(e?.tespit, delilKodlari)}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Sorumlu</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu} {e?.hakimSavciTespit && <span className="text-[10px]">· {e.hakimSavciTespit}</span>}</td></tr>
         </>}
         {showProv && <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[9px] text-gray-600">{r.provenance.map((p) => `${p.step}: ${p.detail}${p.source ? ` [${p.source}]` : ''}`).join(' · ')}</td></tr>}
         {fotoNo?.length ? <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[10px]">{fotoNoMetni(fotoNo)}</td></tr> : null}

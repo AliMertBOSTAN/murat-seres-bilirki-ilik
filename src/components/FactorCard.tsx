@@ -9,7 +9,6 @@ import { EkListesi } from './EkListesi'
 import { useSettingsStore } from '@/store/settingsStore'
 import { StatusChip } from '@/ui/StatusChip'
 import { Badge, ComboInput, Drawer, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
-import { CokluSecim } from '@/ui/CokluSecim'
 import { cn } from '@/ui/cn'
 import { KartEtkiliUyari } from './EtkiliUyari'
 import { ProvenancePanel } from './ProvenancePanel'
@@ -17,6 +16,8 @@ import { ModuleSuggestionStrip } from './ModuleSuggestionStrip'
 import { excelText } from '@/engine/excel-compat'
 import { INPUT_FIELDS, INPUT_FIELDS_V1 } from '@/content'
 import { St02Card } from './St02Card'
+import { DelilKoduSecici, YontemSecimi } from './TespitSecimi'
+import { delilKodlariOku, yontemleriOku } from '@/lib/tespit'
 
 const INPUT_LABELS: Record<string, string> = Object.fromEntries([...(INPUT_FIELDS_V1.grs1 as { path: string; label: string }[]), ...(INPUT_FIELDS.grs1 as { path: string; label: string }[])].map((f) => [f.path, f.label]))
 
@@ -51,7 +52,10 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
   const hakimList = listItems('hakim-savci-tespit', settings.listOverrides)
   const dogrulamaList = listItems('tespit-dogrulama', settings.listOverrides)
   // Delil kodları: paket + Ayarlar › Delil Kodları katmanı (eklenen/düzenlenen/gizlenen).
-  const delilList = useMemo(() => effectiveEvidenceCodes(settings).map((c) => ({ value: c.kod, label: c.ad ? `${c.kod} — ${c.ad}` : c.kod })), [settings])
+  const delilList = useMemo(() => effectiveEvidenceCodes(settings), [settings])
+  // Bu dosyanın öteki kartlarında seçilmiş delil kodları (seçicide başta gösterilir)
+  const entries = useCaseStore((s) => s.caseData.factorEntries)
+  const dosyadaKullanilan = useMemo(() => [...new Set(entries.flatMap((x) => delilKodlariOku(x.tespit?.delilKodu)))], [entries])
   const warnings: string[] = []
   if (!result.durumDefined) warnings.push('Bu İnceleme Durumu için Excel kuralı tanımsız (FALSE).')
   const ek = def.ekDosya as { on?: string }
@@ -137,19 +141,14 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
           <ModuleSuggestionStrip def={def} entityIndex={entityIndex} result={result} entry={entry} />
           <div className="rounded-lg border border-krem-200 bg-white p-3">
             <span className="etiket mb-2 block">Tespit Yöntemi</span>
-            <div className="grid grid-cols-3 gap-2">
-              {[0, 1, 2].map((i) => <Select key={i} options={yontemList.map((y) => y.trim().replace(/,$/, ''))} value={(tespit.yontemler[i] ?? '').trim().replace(/,$/, '')} onChange={(v) => { const y = [...tespit.yontemler]; y[i] = v; patch({ tespit: { ...tespit, yontemler: y } }) }} placeholder={`Yöntem ${i + 1}`} className="!px-2 !text-xs" />)}
+            <YontemSecimi secenekler={yontemList} value={yontemleriOku(tespit.yontemler)} onChange={(y) => patch({ tespit: { ...tespit, yontemler: y } })} />
+            <div className="mt-3">
+              <DelilKoduSecici kodlar={delilList} value={delilKodlariOku(tespit.delilKodu)} dosyadaKullanilan={dosyadaKullanilan}
+                onChange={(list) => patch({ tespit: { ...tespit, delilKodu: list.length ? list.join(', ') : null } })} />
             </div>
-            <div className="mt-2 grid grid-cols-[1fr_auto] items-end gap-2">
-              <div>
-                {/* Delil kodu: birden çok kod seçilebilir / elle eklenir; Excel'in tek hücresi için ", " ile birleştirilir */}
-                <CokluSecim label="Delil Kodu" items={delilList.map((k) => ({ kod: '', metin: k.value, ek: k.label.startsWith(k.value + ' — ') ? k.label.slice(k.value.length + 3) : undefined }))} value={String(tespit.delilKodu ?? '').split(/\s*[,;]\s*/).map((x) => x.trim()).filter(Boolean)}
-                  onChange={(list) => patch({ tespit: { ...tespit, delilKodu: list.join(', ') } })} cols={1} placeholder="Elle delil kodu ekle…" manualTag="kod" unitLabel="delil kodu" />
-              </div>
-              <div>
-                <span className="etiket">Puan</span>
-                <div className="flex gap-1">{[0, 1, 2, 3].map((i) => <input key={i} type="number" min={0} max={5} className="input !w-11 !px-1 text-center !text-xs" value={tespit.puanlar[i] ?? ''} onChange={(e) => { const p = [...tespit.puanlar]; p[i] = e.target.value === '' ? null : Number(e.target.value); patch({ tespit: { ...tespit, puanlar: p } }) }} />)}</div>
-              </div>
+            <div className="mt-2">
+              <span className="etiket">Puan</span>
+              <div className="flex gap-1">{[0, 1, 2, 3].map((i) => <input key={i} type="number" min={0} max={5} className="input !w-11 !px-1 text-center !text-xs" value={tespit.puanlar[i] ?? ''} onChange={(e) => { const p = [...tespit.puanlar]; p[i] = e.target.value === '' ? null : Number(e.target.value); patch({ tespit: { ...tespit, puanlar: p } }) }} />)}</div>
             </div>
             <div className="mt-2">
               <span className="etiket">Tespit doğrulama</span>
