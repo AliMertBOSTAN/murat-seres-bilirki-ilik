@@ -10,7 +10,7 @@ import { getPath } from '@/engine/path'
 import { Badge, Drawer, Field, PageHeader, Select, TextInput, Toggle } from '@/ui/primitives'
 import { IR_MODUL_ID } from './ayar'
 import { IR_ALANLARI, IR_KISA, IR_KARA_NOKTA_ALANLARI, IR_KARA_NOKTA_KEYS, karaNoktaAciklamasi } from './alanlar'
-import { fmt, sureMetni, AYLAR, GUNLER, olasilikDuzeyi, riskBandi } from './compute'
+import { donemSuresiMetni, fmt, sureMetni, AYLAR, GUNLER, olasilikDuzeyi, riskBandi } from './compute'
 import { irCozumle, irParagraflar, irRaporVar, irTablo, irAyar, riskVerisi, IR_RAPOR_BOS } from './rapor'
 import { useIrRef } from './veri'
 
@@ -57,6 +57,8 @@ function IrVeriBlogu() {
   const c = useCaseStore((s) => s.caseData)
   const setField = useCaseStore((s) => s.setField)
   const { r, g } = useIr()
+  const risk = riskVerisi(c)
+  const [tarihHatasi, setTarihHatasi] = useState<Record<string, string>>({})
   return (
     <section id="ir-veri" className="mt-6 rounded-lg border border-camgobegi/40 bg-white p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -69,6 +71,36 @@ function IrVeriBlogu() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {IR_ALANLARI.filter((a) => !IR_KARA_NOKTA_KEYS.has(a.key)).map((a) => {
           const v = getPath(c, a.path) as string | number | undefined
+          // Dönem uzunluğu: tarihlerden hesaplanan, salt okunur ("1 yıl 2 ay 4 gün")
+          if (a.key === 'yilSayisi') return (
+            <div key={a.key} id={`alan-${a.path}`}>
+              <Field label={a.label} hint={a.ipucu}>
+                <div className="input bg-krem" data-testid="donem-suresi">{donemSuresiMetni(risk.donemBaslangic, risk.donemBitis) ?? '—'}</div>
+              </Field>
+            </div>
+          )
+          if (a.key === 'donemBaslangic' || a.key === 'donemBitis') {
+            const bit = a.key === 'donemBitis'
+            return (
+              <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={a.path}>
+                <Field label={a.label} hint={tarihHatasi[a.key] ? <span className="font-semibold text-red-700" role="alert">{tarihHatasi[a.key]}</span> : a.ipucu}>
+                  <TextInput type="date" value={String(v ?? '').slice(0, 10)} aria-label={a.label}
+                    min={bit ? String(risk.donemBaslangic ?? '').slice(0, 10) || undefined : undefined}
+                    max={!bit ? String(risk.donemBitis ?? '').slice(0, 10) || undefined : undefined}
+                    onChange={(x) => {
+                      // Bitiş başlangıçtan önce olamaz: hatalı tarih kaydedilmez
+                      const bas = bit ? String(risk.donemBaslangic ?? '') : x, son = bit ? x : String(risk.donemBitis ?? '')
+                      if (x && bas && son && son.slice(0, 10) < bas.slice(0, 10)) {
+                        setTarihHatasi({ [a.key]: bit ? 'Bitiş tarihi başlangıç tarihinden önce olamaz.' : 'Başlangıç tarihi bitiş tarihinden sonra olamaz.' })
+                        return
+                      }
+                      setTarihHatasi({})
+                      setField(a.path, x)
+                    }} />
+                </Field>
+              </AranmaKutusu>
+            )
+          }
           return (
             <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={a.path}>
               <Field label={a.label} hint={a.ipucu}>

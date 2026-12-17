@@ -31,6 +31,8 @@ export interface IrReferans { kgm: KgmSatiri[]; ilIstatistik: IlSatiri[]; meta?:
 export interface IrGirdi {
   yogt: number | null; yogtKaynagi: string; kesimKey: string | null; kesimUzunlukKm: number | null; agirTasitPct: number | null; sayimTuru: string | null
   L: number; Y: number; donem: string
+  /** Dönem süresi metni: tarihlerden "1 yıl 2 ay 4 gün", yoksa "3 yıl" */
+  sure: string
   /** null: kesim kaza sayıları girilmedi */
   nF: number | null; nI: number | null; nP: number | null; kazaKaynagi: string
   buKazaDahil: boolean; buKazaSiddet: number | null; buKazaSiddetKaynagi: 'elle' | 'kisiler' | null
@@ -44,6 +46,27 @@ const pozitif = (v: unknown): number | null => { const n = sayiOku(v); return n 
 const sayim = (v: unknown): number | null => { const n = sayiOku(v); return n !== null && n >= 0 ? Math.round(n) : null }
 
 /** Dönem uzunluğu (yıl): (gün + 1) / 365,25, iki ondalık. */
+/**
+ * Dönem süresi takvim farkıyla (yıl / ay / gün), iki uç dahil: aynı gün = 1 gün; 01.01.2022 – 31.12.2024 = 3 yıl.
+ * Bitiş başlangıçtan önceyse null.
+ */
+export function donemSuresi(bas: unknown, bit: unknown): { yil: number; ay: number; gun: number } | null {
+  const a = toDate(bas as string), b = toDate(bit as string)
+  if (!a || !b || b < a) return null
+  const s = new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() + 1)) // bitiş günü dahil
+  let yil = s.getUTCFullYear() - a.getUTCFullYear(), ay = s.getUTCMonth() - a.getUTCMonth(), gun = s.getUTCDate() - a.getUTCDate()
+  if (gun < 0) { ay--; gun += new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth(), 0)).getUTCDate() } // önceki ayın gün sayısı
+  if (ay < 0) { yil--; ay += 12 }
+  return { yil, ay, gun }
+}
+
+/** "1 yıl 2 ay 4 gün"; sıfır olan kısımlar yazılmaz (yıl yoksa "2 ay 4 gün"). */
+export function donemSuresiMetni(bas: unknown, bit: unknown): string | null {
+  const d = donemSuresi(bas, bit)
+  if (!d) return null
+  return [d.yil ? `${d.yil} yıl` : '', d.ay ? `${d.ay} ay` : '', d.gun ? `${d.gun} gün` : ''].filter(Boolean).join(' ') || '1 gün'
+}
+
 export function donemYili(bas: unknown, bit: unknown): number | null {
   const a = toDate(bas as string), b = toDate(bit as string)
   if (!a || !b || b < a) return null
@@ -74,7 +97,9 @@ export function girdiOku(c: CaseData, ayar: IstatistikRiskAyar, ref: IrReferans 
   const yogtKaynagi = String(r.yogtKaynagi ?? '').trim() || (yogtElle ? 'elle girildi' : kesim?.toplam ? `KGM trafik sayımı, kesim ${key}${ref?.meta?.kgm ? ` (${ref.meta.kgm})` : ''}` : '')
   const nF0 = sayim(r.kazaOlumlu), nI0 = sayim(r.kazaYaralanmali)
   const varMi = nF0 !== null || nI0 !== null
-  const Y = pozitif(r.yilSayisi) ?? donemYili(r.donemBaslangic, r.donemBitis) ?? ayar.varsayilanYil
+  // Dönem uzunluğu başlangıç–bitiş tarihlerinden hesaplanır; tarih yoksa eski dosyadaki elle Y, o da yoksa ayar
+  const Y = donemYili(r.donemBaslangic, r.donemBitis) ?? pozitif(r.yilSayisi) ?? ayar.varsayilanYil
+  const sure = donemSuresiMetni(r.donemBaslangic, r.donemBitis) ?? `${fmt(Y, 2)} yıl`
   const donem = r.donemBaslangic && r.donemBitis ? `${fmtTarih(r.donemBaslangic)} – ${fmtTarih(r.donemBitis)}` : `Son ${fmt(Y, 2)} yıllık`
   const siddetElle = sayiOku(r.siddetElle)
   const elle = siddetElle !== null && siddetElle >= 1 && siddetElle <= 5 ? Math.round(siddetElle) : null
@@ -86,7 +111,7 @@ export function girdiOku(c: CaseData, ayar: IstatistikRiskAyar, ref: IrReferans 
   const il = ilOk(ilRow)
   return {
     yogt, yogtKaynagi, kesimKey: key, kesimUzunlukKm: kesim?.uzunlukKm ?? null, agirTasitPct: kesim?.agirTasitPct ?? null, sayimTuru: kesim?.sayimTuru ?? null,
-    L: pozitif(r.analizUzunlukKm) ?? ayar.kesimUzunlukKm, Y, donem,
+    L: pozitif(r.analizUzunlukKm) ?? ayar.kesimUzunlukKm, Y, donem, sure,
     nF: varMi ? (nF0 ?? 0) : null, nI: varMi ? (nI0 ?? 0) : null, nP: varMi ? sayim(r.kazaMaddi) : null, kazaKaynagi: String(r.kazaVeriKaynagi ?? '').trim() || 'belirtilmedi',
     buKazaDahil: r.buKazaDahil === 'Evet', buKazaSiddet: elle ?? kisi, buKazaSiddetKaynagi: elle !== null ? 'elle' : kisi !== null ? 'kisiler' : null,
     ebKullan: r.ebKullan === 'Evet' ? true : r.ebKullan === 'Hayır' ? false : ayar.ebKullan,

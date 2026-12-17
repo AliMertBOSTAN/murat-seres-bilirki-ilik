@@ -15,7 +15,7 @@ import { IR_VARSAYILAN } from '@/modules/istatistik-risk/ayar'
 import { irRefAyarla } from '@/modules/istatistik-risk/veri'
 import { irParagraflar, irRaporModeli, irRaporVar } from '@/modules/istatistik-risk/rapor'
 import { IR_ALANLARI, IR_KARA_NOKTA } from '@/modules/istatistik-risk/alanlar'
-import type { IrReferans } from '@/modules/istatistik-risk/compute'
+import { donemSuresiMetni, type IrReferans } from '@/modules/istatistik-risk/compute'
 import type { RaporBlok } from '@/modules/types'
 
 const REF: IrReferans = {
@@ -95,6 +95,17 @@ describe('Rapor modeli (DOCX) ve plan', () => {
     // Tek başına seçilmiş durum da bölümü rapora sokar
     const c = newCase('2.0.0', 'paket'); c.istatistik = { ...c.istatistik, risk: { kgmKaraNokta: 'VERİ MEVCUT DEĞİL' } }
     expect(irRaporVar(c)).toBe(true)
+  })
+  it('dönem uzunluğu tarihlerden: yıl / ay / gün, iki uç dahil; bitiş başlangıçtan önceyse hesaplanmaz', () => {
+    expect(donemSuresiMetni('2024-01-15', '2025-03-18')).toBe('1 yıl 2 ay 4 gün')
+    expect(donemSuresiMetni('2025-03-10', '2025-03-10')).toBe('1 gün')
+    expect(donemSuresiMetni('2025-01-01', '2025-02-14')).toBe('1 ay 14 gün')
+    expect(donemSuresiMetni('2022-01-01', '2024-12-31')).toBe('3 yıl')
+    expect(donemSuresiMetni('2025-03-18', '2024-01-15')).toBeNull()
+    // Rapor cümlesi süreyi yazar; tarihler elle Y'nin önüne geçer
+    const t = irParagraflar(vaka({ donemBaslangic: '2024-01-15', donemBitis: '2025-03-18', yilSayisi: 3 }), S).join('\n')
+    expect(t).toContain('15.01.2024 – 18.03.2025 döneminde (1 yıl 2 ay 4 gün)')
+    expect(irParagraflar(vaka(), S).join('\n')).toContain('(3 yıl)')
   })
   it('eski dosya: Bilinmiyor → BELİRSİZ, Sorulmadı → boş; Evet / Hayır korunur', () => {
     const n = (v: string) => (normalizeCase(vaka({ kgmKaraNokta: v })).istatistik as { risk: { kgmKaraNokta?: string } }).risk.kgmKaraNokta

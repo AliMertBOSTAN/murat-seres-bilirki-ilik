@@ -28,8 +28,9 @@ export const IR_ALANLARI: IrAlan[] = ([
   { key: 'kgmKaraNokta', label: 'KGM kara nokta listesinde mi?', tur: 'secim', secenekler: IR_KARA_NOKTA, ipucu: 'Kurumdan istenen kara nokta verisinin durumu; seçilen durumun açıklaması rapora girer' },
   { key: 'kgmKaraNoktaBelge', label: 'Dayanak belge (tarih / sayı)', tur: 'metin', ipucu: 'ör. KGM 4. Bölge Md. 12.03.2025 tarihli, 1234 sayılı yazı' },
   { key: 'donemBaslangic', label: 'Kaza verisi dönemi — başlangıç', tur: 'tarih' },
-  { key: 'donemBitis', label: 'Kaza verisi dönemi — bitiş', tur: 'tarih' },
-  { key: 'yilSayisi', label: 'Dönem uzunluğu Y (yıl)', tur: 'sayi', ipucu: 'Boşsa dönemden hesaplanır; o da yoksa ayar (3 yıl)' },
+  { key: 'donemBitis', label: 'Kaza verisi dönemi — bitiş', tur: 'tarih', ipucu: 'Başlangıçtan önce olamaz' },
+  /** Elle girilmez: başlangıç–bitişten hesaplanır (eski dosyalarda elle girilmiş değer tarih yoksa kullanılır) */
+  { key: 'yilSayisi', label: 'Dönem uzunluğu Y', tur: 'sayi', ipucu: 'Başlangıç ve bitiş tarihlerinden hesaplanır (iki gün de dahil); tarih yoksa ayar (3 yıl)' },
   { key: 'analizUzunlukKm', label: 'İncelenen kesim uzunluğu L (km)', tur: 'sayi', ipucu: 'Boşsa ayar (1 km — KGM kesim tanımı)' },
   { key: 'kazaOlumlu', label: 'Kesimdeki ölümlü kaza sayısı', tur: 'sayi', ipucu: 'Dönem boyunca; boşsa yalnız referans beklenti hesaplanır' },
   { key: 'kazaYaralanmali', label: 'Kesimdeki yaralanmalı kaza sayısı', tur: 'sayi' },

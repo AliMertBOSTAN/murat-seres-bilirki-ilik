@@ -81,7 +81,7 @@ export const IR_METIN_ETIKETLERI: Record<IrMetinAnahtari, string> = {
 export const IR_METIN_VARSAYILAN: Record<IrMetinAnahtari, string> = {
   baslik: 'KAZA YERİ İSTATİSTİĞİ VE RİSK DEĞERLENDİRMESİ',
   kesim: 'Kaza yeri kesiminin yıllık ortalama günlük trafiği (YOGT) {yogt} taşıt/gün olarak alınmıştır (kaynak: {yogtKaynagi}).',
-  veri: '{donem} döneminde ({Y} yıl) incelenen {L} km\'lik kesimde {nF} ölümlü ve {nI} yaralanmalı kaza{mhMetni} bildirilmiştir (kaynak: {kazaKaynagi}); incelenen kaza bu sayılara {dahilMetni}.',
+  veri: '{donem} döneminde ({sure}) incelenen {L} km\'lik kesimde {nF} ölümlü ve {nI} yaralanmalı kaza{mhMetni} bildirilmiştir (kaynak: {kazaKaynagi}); incelenen kaza bu sayılara {dahilMetni}.',
   oran: 'Bu verilerle kesimin kaza oranı 100 milyon taşıt-km başına {R} ölümlü-yaralanmalı kazadır; bu değer referans ortalamanın ({Rbar}; {refKaynak}) {endeks} katıdır.',
   rqc: 'KGM\'nin Oran–Kalite–Kontrol yönteminin kritik değerleri (k = {k}) oran için {Rc}, sıklık için {Ac} kaza{qcMetni} olup {rqcSonuc}. Bu sonuç istatistiksel bir göstergedir; kesimin resmî niteliği yalnız KGM kaydıyla belirlenir.',
   rqcHepsi: 'üç ölçüt de aşılmaktadır',

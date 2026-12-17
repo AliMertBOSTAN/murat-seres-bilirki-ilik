@@ -48,7 +48,7 @@ export function irParagraflar(c: CaseData, s: Settings, ref: IrReferans | null =
   const knAciklama = karaNoktaAciklamasi(kn)
   if (knAciklama) P('karaNoktaDurum', { aciklama: knAciklama, belge })
   if (r.sayilar) {
-    P('veri', { donem: g.donem, Y: fmt(g.Y, 2), L: fmt(g.L, 2), nF: r.sayilar.nF, nI: r.sayilar.nI, mhMetni: r.sayilar.nP !== null ? ` (ayrıca ${r.sayilar.nP} maddi hasarlı kaza)` : '',
+    P('veri', { donem: g.donem, Y: fmt(g.Y, 2), sure: g.sure, L: fmt(g.L, 2), nF: r.sayilar.nF, nI: r.sayilar.nI, mhMetni: r.sayilar.nP !== null ? ` (ayrıca ${r.sayilar.nP} maddi hasarlı kaza)` : '',
       kazaKaynagi: g.kazaKaynagi, dahilMetni: r.sayilar.buKazaEklendi ? 'dahil edilmiştir' : 'dahil edilmemiştir' })
     if (r.oran) P('oran', { R: fmt(r.oran.R), Rbar: fmt(r.referans.oran), refKaynak: r.referans.kaynak, endeks: fmt(r.oran.endeks, 2) })
     if (r.rqc) {

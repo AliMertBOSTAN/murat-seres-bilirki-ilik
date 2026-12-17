@@ -5,7 +5,7 @@ import { donemYili, irHesapla, poissonUstKuyruk, siklikEtiketi, type IrGirdi } f
 
 const g0: IrGirdi = {
   yogt: 21848, yogtKaynagi: 'KGM trafik sayımı, kesim 400-19.1', kesimKey: '400-19.1', kesimUzunlukKm: 7, agirTasitPct: 14, sayimTuru: 'OTSS3',
-  L: 1, Y: 3, donem: 'Son 3 yıllık', nF: 2, nI: 10, nP: 20, kazaKaynagi: 'EGM / JGK yazısı',
+  L: 1, Y: 3, donem: 'Son 3 yıllık', sure: '3 yıl', nF: 2, nI: 10, nP: 20, kazaKaynagi: 'EGM / JGK yazısı',
   buKazaDahil: false, buKazaSiddet: 5, buKazaSiddetKaynagi: 'kisiler', ebKullan: false, yolSinifi: 'Devlet yolu',
   tarih: '2025-08-10', gunDurumu: 'Gece – yapay aydınlatma yok', azamiHiz: 90, v85: [{ sinif: 1, v85: 105 }, { sinif: 5, v85: 85 }],
   il: { ad: 'Adana', nufus: 2270298, oy: 6059 }, tr: { nufus: 85372377, oy: 235071 },
