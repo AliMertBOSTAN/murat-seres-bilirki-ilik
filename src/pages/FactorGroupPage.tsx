@@ -115,7 +115,7 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
         </div>
       )}
 
-      {shown.length === 0 && <Empty>{defs.length === 0 && meta?.legacy ? 'Bu grup v1 şablonudur ve gizli. Ayarlar › Genel › "v1 şablonu kartlarını göster" ile açılır.' : 'Bu filtrede kart yok.'}</Empty>}
+      {shown.length === 0 && <Empty>{defs.length === 0 && meta?.legacy ? 'Bu grup eski şablona aitti ve kaldırıldı; içeriği "2. Yol ve Çevre Elemanları" kartlarındadır.' : 'Bu filtrede kart yok.'}</Empty>}
       <div className={compare && kind === 'araclar' ? 'grid gap-4 xl:grid-cols-2' : 'space-y-4'}>
         {cards.map((k) => (
           // Seçili/filtre dışı kartlar yalnız gizlenir (DOM'da kalır): girilen veriler ve hesap akışı değişmez

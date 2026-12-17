@@ -157,8 +157,7 @@ function Genel({ settings, update }: P) {
       <div className="kart space-y-3 p-4">
         <h3 className="font-semibold text-lacivert">Görünüm</h3>
         <Toggle checked={settings.showDrafts} onChange={(v) => update({ showDrafts: v })} label="Taslak etken gruplarını (6., 7., 10., 11., dorse, 8.11+, 9.9+) navigasyonda göster" />
-        <Toggle checked={settings.showLegacy} onChange={(v) => update({ showLegacy: v })} label="Eski şablon (v1) kartlarını ve alanlarını göster: birleşik bölümde ST-02 karşılıklarının altında eski Yol ve Çevre kartları, 4 sayfası araç kartları, plaka/model yılı gibi eski Grş 1 alanları" />
-        <p className="text-[11px] text-gri">"Yol Elemanları" ve eski "Yol ve Çevre" tek bölümdür (2. Yol ve Çevre Elemanları): eski kartların metinleri ST-02 kartlarında "tamamlayıcı açıklama" olarak görünür; kartların kendisi yalnız bu anahtarla açılır.</p>
+        <p className="text-[11px] text-gri">"Yol Elemanları" ve eski "Yol ve Çevre" tek bölümdür (2. Yol ve Çevre Elemanları): eski kartların metinleri ST-02 kartlarında "tamamlayıcı açıklama" olarak görünür.</p>
         <Toggle checked={settings.showExcelRefs} onChange={(v) => update({ showExcelRefs: v })} label="Excel kaynak izlerini göster (sayfa adları, hücre referansları)" />
         <p className="text-[11px] text-gri">Numaralandırma şeması ayrı sekmede; düzeltme anahtarları Katsayılar ve Tutarsızlık Raporu sekmelerinde.</p>
       </div>
@@ -548,7 +547,7 @@ function Bolumler({ settings, update }: P) {
             return (
               <tr key={g.group} className="border-t border-krem-200 align-top">
                 <td className="px-3 py-1.5">{cg ? <TextInput value={cg.title} onChange={(v) => setGroup(cg.id, { title: v })} className="!py-0.5 !text-xs" /> : <span className="font-medium text-lacivert">{g.title}</span>}<div className="font-mono text-[10px] text-gri">{g.group}</div></td>
-                <td className="px-3 py-1.5">{cg ? <Badge tone="yesil">yönetici</Badge> : <Badge tone="gri">paket{g.legacy ? ' · v1' : ''}</Badge>}</td>
+                <td className="px-3 py-1.5">{cg ? <Badge tone="yesil">yönetici</Badge> : <Badge tone="gri">paket{g.legacy ? ' · kaldırıldı' : ''}</Badge>}</td>
                 <td className="px-3 py-1.5">{cg ? <Select options={ENT} value={cg.perEntity ?? ''} onChange={(v) => setGroup(cg.id, { perEntity: (v || null) as CustomGroup['perEntity'] })} placeholder="Tek kart (dosya düzeyi)" className="!py-0.5 !text-xs" /> : (ENT.find((e) => e.value === (g.perEntity ?? ''))?.label)}</td>
                 <td className="px-3 py-1.5 text-right font-mono">{count(g.group)}</td>
                 <td className="px-3 py-1.5 text-right">{cg && <button className="btn-ghost !py-0.5 text-xs text-red-700" onClick={() => del(cg.id)}>Sil</button>}</td>

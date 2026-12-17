@@ -28,7 +28,8 @@ import { tamAdresBirlestir } from '@/engine/adres'
 import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
 import { getPath } from '@/engine/path'
 import { weekdayTR, formatDateTR, formatTimeTR } from '@/engine/excel-compat'
-import { Field, TextInput, ComboInput, Tabs, PageHeader, Badge, Segmented, Toggle } from '@/ui/primitives'
+import { Field, TextInput, ComboInput, Tabs, PageHeader, Badge, Segmented } from '@/ui/primitives'
+import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
 import { ENTITY_KINDS, type EntityKind } from '@/model/case'
 
 interface FieldDef { row: number; path: string; kind: string; section: string; label: string; labelFromV1?: boolean; listId: string | null; options: string[] | null; st02FactorId?: string | null; entityCols?: string[] | null }
@@ -43,6 +44,18 @@ const SECTION_KIND: Record<string, EntityKind | undefined> = { suruculer: 'suruc
 const ENTITY_COL = (f: { entityCols?: string[] | null }, idx: number) => f.entityCols?.[idx] ?? ['D', 'E', 'F'][idx] ?? 'D'
 
 /** Yapısal adres bloğunda (KazaYeriGirisi) gösterilen alanlar; blok dosya.il satırının yerinde durur */
+/** Eski şablondan kalan "ek bilgiler": yeni sorularla aynı işi gören alanlar gösterilmez (veri silinmez). */
+const EK_GIZLI = new Set([
+  'yolCevre.yatayDikeyEgim', // 3.13 / 3.14
+  'yolEkipman.isikliSesliIsaret', // 3.16
+  'yolEkipman.yolAydinlatmasi', // 3.21
+  'yolEkipman.goruseEngelCisim', // 3.17 / 3.36
+  'yolEkipman.yoldaCalisma', 'yolEkipman.yoldaCalismaIsaretleme', // 3.18 / 3.19
+  'araclar[].aracNo', // araç sırası sekmeden gelir
+  'yolcular[].adi', // 7.1
+])
+/** "10.1. OLUŞ ŞEKLİNE GÖRE KAZA TÜRLERİ" → "OLUŞ ŞEKLİNE GÖRE KAZA TÜRLERİ" (eski numaralar yeni numaralarla karışmasın) */
+const ekEtiket = (l: string) => l.replace(/^\s*\d+(\.\d+)*\.?\s*/, '').replace(/\)\s*$/, (m) => (l.includes('(') ? m : '')).replace(/\bARÇA\b/, 'ARAÇ').replace(/HARKET/, 'HAREKET').replace(/DURMU$/, 'DURUMU').trim()
 /** Yan yana gösterilen alan çiftleri (ilk alanın yerinde ikisi birlikte): 3.1 Yolun sınıfı (idari) | 3.3 Yolun tipi */
 const YAN_YANA: Record<string, string> = { 'yolCevre.yolSinifi': 'yolCevre.yolTipi' }
 const YAN_YANA_IKINCI = new Set(Object.values(YAN_YANA))
@@ -68,12 +81,11 @@ export function VeriPage() {
   const settings = useSettingsStore((s) => s.settings)
   // Veri girişi rolü: analiz kartlarına bağlantı yok; sonraki adım Bilirkişiye Ata
   const veriGirisi = veriGirisiMi(useAuthStore((s) => s.user))
-  const update = useSettingsStore((s) => s.update)
   const limit = settings.entityLimit
   const loc = useLocation()
   const [tab, setTab] = useState<string>('taraflar')
   const [entityIdx, setEntityIdx] = useState<Record<EntityKind, number>>({ araclar: 0, suruculer: 0, yayalar: 0, yolcular: 0 })
-  const showLegacy = settings.showLegacy
+  const [profilAcik, setProfilAcik] = useState(false)
   const izAcik = settings.enabledModules.includes(IZ_MODUL_ID)
 
   useEffect(() => {
@@ -132,7 +144,6 @@ export function VeriPage() {
       setTab(f.section)
       const ek = ENTITY_KINDS.find((k) => f.path.startsWith(k.kind))
       if (ek && m) setEntityIdx((p) => ({ ...p, [ek.kind]: +m[1] }))
-      if ('v1Row' in f && !showLegacy) update({ showLegacy: true })
       setTimeout(() => document.getElementById(`alan-${f.path}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60)
     }
   }, [loc.hash]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -146,7 +157,7 @@ export function VeriPage() {
   const kind = SECTION_KIND[tab]
   const entityKind = ENTITY_KINDS.find((k) => k.kind === kind)
   const rows = FIELDS.filter((f) => f.section === section.id)
-  const legacyRows = LEGACY.filter((f) => f.section === section.id)
+  const legacyRows = LEGACY.filter((f) => f.section === section.id && !EK_GIZLI.has(f.path)).map((f) => ({ ...f, label: ekEtiket(f.label) }))
   const idx = entityKind ? entityIdx[entityKind.kind] : 0
 
   const renderField = (f: { path: string; kind: string; label: string; listId: string | null; options?: string[] | null; localOptions?: string[] | null; row?: number; v1Row?: number; entityCols?: string[] | null; st02FactorId?: string | null }, path: string, legacy = false) => {
@@ -156,7 +167,7 @@ export function VeriPage() {
     const slot = /^taraflar\.slot(\d+)$/.exec(path)
     if (slot) label = labelSet.labels[+slot[1] - 1] || label
     const col = f.kind === 'scalar' || f.kind === 'derived' || f.kind === 'mirror' ? 'D' : ENTITY_COL(f, Number(/\[(\d+)\]/.exec(path)?.[1] ?? 0))
-    const source = legacy ? `v1 Grş 1!${col}${f.v1Row}` : `Grş 1!${col}${f.row}`
+    const source = legacy ? `Tanım ek alanı (satır ${f.v1Row})` : `Grş 1!${col}${f.row}`
     // Taraflar: tarih alanları takvimden; taraf alanlarına "+" ile birden fazla kişi
     if (slot) {
       if (/TARİH/i.test(label)) return <Field label={label} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
@@ -229,7 +240,8 @@ export function VeriPage() {
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader sheet="Grş 1" title="Ana Veri Girişi" subtitle="Etiketler Excel'in 'Bil List' sayfasındaki numaralı şablondan (1.x yer-zaman, 2–3.x gün/hava/yol, 4.x sürücü, 5.x araç, 6.x yaya, 7.x yolcu). Taraf etiketleri dosya türüne göre değişir; varlık sayısı dinamiktir." next={veriGirisi ? { to: '/atama', label: 'Bilirkişiye Ata' } : { to: '/rapor/aciklamalar', label: '1. Açıklamalar' }}
-        actions={<><Link to="/dosya/ekler" className="btn-outline !py-1 text-xs" title="Olay yeri fotoğrafları, kroki, tutanak">Fotoğraflar · Ekler{c.ekler?.length ? ` (${c.ekler.length})` : ''}</Link><Toggle checked={showLegacy} onChange={(v) => update({ showLegacy: v })} label={<span className="text-xs" title="Yeni Excel'de bulunmayan v1 alanları (plaka, model yılı, oluş şekli…) ve v1 kartları">v1 alanları</span>} /></>} />
+        actions={<><Link to="/dosya/ekler" className="btn-outline !py-1 text-xs" title="Olay yeri fotoğrafları, kroki, tutanak">Fotoğraflar · Ekler{c.ekler?.length ? ` (${c.ekler.length})` : ''}</Link><button type="button" className="btn-primary !py-1 text-xs" data-testid="kaza-profili-ac" onClick={() => setProfilAcik(true)} title="Birkaç soruyla araç / kişi sayısını hazırlar, gerekmeyen kutucukları Aranmadı yapar">Kaza Profili{c.kazaProfili ? ' ✓' : ''}</button></>} />
+      <KazaProfiliSihirbazi acik={profilAcik} onKapat={() => setProfilAcik(false)} />
       <Tabs tabs={[...SECTIONS.map((s) => ({ id: s.id, label: s.title, count: SECTION_KIND[s.id] ? c[SECTION_KIND[s.id]!].length : undefined })), ...(izAcik ? [{ id: 'izler', label: 'İzler', count: izVerisi(c).izler.length }] : [])]} value={tab} onChange={setTab} />
       {tab === 'izler' ? <div className="kart mt-4 p-5"><IzVeriGirisi /></div> : <div className="kart mt-4 p-5">
         {tab === 'taraflar' && <div className="mb-4 flex items-center gap-2 text-xs text-gri">Etiket seti: <Badge tone="altin">{labelSet.title}</Badge> <span>(Giriş sayfasındaki dosya türü · Excel: Grş 1!B1)</span></div>}
@@ -279,14 +291,12 @@ export function VeriPage() {
               </div>
             )}
             {tab !== 'yer-zaman' && legacyRows.length > 0 && (
-              showLegacy ? (
-                <div className="mt-5 rounded-lg border border-dashed border-krem-200 p-3">
-                  <div className="mb-2 flex items-center gap-2 text-xs text-gri"><Badge tone="gri">v1 alanları</Badge> Yeni Excel'in Grş 1 sayfasında bulunmayan {legacyRows.length} alan; v1 kartları ve modüller bu değerleri okur.</div>
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {legacyRows.map((f) => <AlanKutusu key={f.path} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path), true)}</AlanKutusu>)}
-                  </div>
+              <div className="mt-5 rounded-lg border border-krem-200 p-3" data-testid="ek-bilgiler">
+                <div className="etiket mb-2">Ek bilgiler</div>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {legacyRows.map((f) => <AlanKutusu key={f.path} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path), true)}</AlanKutusu>)}
                 </div>
-              ) : <p className="mt-4 text-[11px] text-gri">{legacyRows.length} v1 alanı gizli (sağ üstteki "v1 alanları" anahtarı).</p>
+              </div>
             )}
           </>
         )}

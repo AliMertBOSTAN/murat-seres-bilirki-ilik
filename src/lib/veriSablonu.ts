@@ -64,7 +64,7 @@ export function dosyaAlanlari(kolSayisi = SABLON_KOL_SAYISI): { path: string; bo
     if (f.path === 'kazaYeri.adres') { add('kazaYeri.caddeSokak', 'yer-zaman', '1.7 Adres — CADDE / SOKAK / YOL', null, null); add('kazaYeri.noKmMevki', 'yer-zaman', '1.7 Adres — NO / KM / MEVKİ', null, null); add('kazaYeri.konum.lat', 'yer-zaman', '1.7a-KONUM — ENLEM (°)', null, null); add('kazaYeri.konum.lon', 'yer-zaman', '1.7a-KONUM — BOYLAM (°)', null, null) }
   }
   // v1 alanları (Veri Girişi'nde "v1 alanları" anahtarıyla görünür; yeni Grş 1'de yok)
-  for (const f of FIELDS.legacy ?? []) if (!f.path.includes('[]') && !['kazaYeri.azamiHiz', 'kazaYeri.azamiHizOnerisi'].includes(f.path)) add(f.path, f.section ?? 'v1', f.path === 'kazaYeri.yerlesim' ? 'Yerleşim yeri durumu (Tanım!K52)' : `(v1) ${f.label}`, f.listId ?? null, f.options ?? null)
+  for (const f of FIELDS.legacy ?? []) if (!f.path.includes('[]') && !['kazaYeri.azamiHiz', 'kazaYeri.azamiHizOnerisi'].includes(f.path)) add(f.path, f.section ?? 'v1', f.path === 'kazaYeri.yerlesim' ? 'Yerleşim yeri durumu (Tanım!K52)' : `(ek) ${f.label.replace(/^\s*\d+(\.\d+)*\.?\s*/, '')}`, f.listId ?? null, f.options ?? null)
   add('kazaYeri.azamiHiz', 'yer-zaman', 'Kaza yeri azami hızı (km/s)', null, null)
   add('kazaYeri.azamiHizOnerisi', 'yer-zaman', 'Kaza yeri azami hız önerisi (km/s)', null, null)
   add('kazaYeri.konum.lat', 'yer-zaman', 'Konum — enlem', null, null)
@@ -97,7 +97,7 @@ export function varlikAlanlari(kind: EntityKind): { path: string; label: string;
   const kavsak = kind === 'araclar' || kind === 'yayalar' ? kavsakVarlikSablonAlanlari(kind).map((f) => ({ path: f.path, label: f.label, listKey: f.options ? (f.listId ?? `alan:${f.path}`) : null, options: f.options ?? [] })) : []
   // v1 alanları (ör. plaka, model yılı, hız, sigorta; yolcunun adı)
   // Liste bağlantıları v1 kitabında kaymış (ör. plaka → eğitim düzeyi listesi): Excel açılır listesi geçerli değeri reddetmesin diye serbest metin
-  const v1 = (FIELDS.legacy ?? []).filter((f) => f.path.startsWith(`${kind}[].`)).map((f) => ({ path: f.path, label: `(v1) ${f.label}`, listKey: null, options: [] as string[] }))
+  const v1 = (FIELDS.legacy ?? []).filter((f) => f.path.startsWith(`${kind}[].`)).map((f) => ({ path: f.path, label: `(ek) ${f.label.replace(/^\s*\d+(\.\d+)*\.?\s*/, '')}`, listKey: null, options: [] as string[] }))
   const hepsi = [...temel, ...modul, ...kavsak]
   return [...hepsi, ...v1.filter((f) => !hepsi.some((t) => t.path === f.path))]
 }
@@ -167,7 +167,7 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
     ['"—" o satırda uygulanmayan hücredir (ör. dosya düzeyindeki kartta Varlık No, Evet/Hayır listelerinde Seviye); içe aktarmada boş sayılır.'],
     ['Seçime bağlı kartlar ("Açılma Koşulu" dolu olanlar, ör. 2.23.3 Düz Yol) yalnız üst kartta ilgili seçim yapılınca rapora girer (2.23.1 Karakteristik yol yapısı: Düz yol / Eğimli yol / Viraj …).'],
     ['Tarih hücreleri Excel tarihi ya da "15.03.2026" metni olabilir; saat "14:30" ya da "14.30".'],
-    ['"(v1)" ile başlayan satırlar eski şablon alanlarıdır (Veri Girişi\'nde "v1 alanları" anahtarıyla görünür). "Ek Veriler" sayfası diğer ekranların girdilerini (Kaza Yeri İstatistiği, Kaçınma / Sorumluluk modülleri, rapor seçimi) taşır; olduğu gibi bırakın.'],
+    ['"(ek)" ile başlayan satırlar Veri Girişi\'nin "Ek bilgiler" alanlarıdır (plaka, model yılı, oluş şekli…). "Ek Veriler" sayfası diğer ekranların girdilerini (Kaza Yeri İstatistiği, Kaçınma / Sorumluluk modülleri, rapor seçimi) taşır; olduğu gibi bırakın.'],
     ['Normatif: bir sürücüye birden çok liste verilebilir; Cevap = Evet / Hayır / Belirsiz / Aranmadı; ölçekli listelerde Seviye 1 (Çok iyi) … 5 (Çok kötü).']]
   const kolSayisi = ((c.modules?.kavsak as { kollar?: unknown[] } | undefined)?.kollar ?? []).length
   sheets['Dosya'] = [['Alan Kodu', 'Bölüm', 'Alan', 'Değer', 'Liste'], ...dosyaAlanlari(kolSayisi).map((f) => { reg(f.listKey, f.options); return [f.path, f.bolum, f.label, hucre(getPath(c, f.path)), f.listKey ?? SERBEST] })]

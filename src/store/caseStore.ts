@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { GFH } from '@/modules/gorus-fren-hiz/compute'
 import { varlikSilindi } from '@/engine/etkili'
+import type { KazaProfili, ProfilPlani } from '@/engine/kazaProfili'
 import { immer } from 'zustand/middleware/immer'
 import type { CaseData, EntityKind } from '@/model/case'
 import { newCase, newId, normalizeCase } from '@/model/case'
@@ -18,6 +19,8 @@ interface CaseStore {
   setFields: (patch: Record<string, unknown>) => void
   toggleEtkili: (path: string) => void
   toggleAranmadi: (path: string) => void
+  /** Kaza Profili sihirbazı: varlık sayıları, Aranmadı işaretleri ve boş alanların doldurulması tek adımda */
+  kazaProfiliUygula: (profil: KazaProfili, plan: ProfilPlani) => void
   updateEntry: (factorId: string, entityIndex: number | null, patch: Partial<FactorEntry>) => void
   addEntity: (kind: EntityKind) => void
   removeEntity: (kind: EntityKind, index: number) => void
@@ -96,6 +99,27 @@ export const useCaseStore = create<CaseStore>()(
       st.caseData.aranmadi = a.includes(path) ? a.filter((p) => p !== path) : [...a, path]
       st.caseData.updatedAt = new Date().toISOString()
       schedulePersist(st.caseData as CaseData)
+    }),
+    kazaProfiliUygula: (profil, plan) => set((st) => {
+      const c = st.caseData
+      // 1) Fazla (sondaki boş) kayıtlar silinir — işaret yolları yeniden numaralanır; 2) eksikler eklenir
+      for (const v of plan.varliklar) {
+        for (let n = 0; n < v.silinecek; n++) {
+          const i = c[v.kind].length - 1
+          c[v.kind].splice(i, 1)
+          if (c.etkili?.length) c.etkili = varlikSilindi(c.etkili, v.kind, i)
+          if (c.aranmadi?.length) c.aranmadi = varlikSilindi(c.aranmadi, v.kind, i)
+        }
+        for (let n = 0; n < v.eklenecek; n++) c[v.kind].push({})
+      }
+      const ar = new Set(c.aranmadi ?? [])
+      for (const k of plan.kapatilacak) ar.add(k.yol)
+      for (const y of plan.acilacak) ar.delete(y)
+      c.aranmadi = [...ar]
+      for (const d of plan.doldurulacak) setPath(c as unknown as Record<string, unknown>, d.yol, d.deger)
+      c.kazaProfili = { ...profil, uygulandi: new Date().toISOString() }
+      c.updatedAt = new Date().toISOString()
+      schedulePersist(c as CaseData)
     }),
     setFields: (patch) => set((st) => {
       for (const [p, v] of Object.entries(patch)) setPath(st.caseData as unknown as Record<string, unknown>, p, v)

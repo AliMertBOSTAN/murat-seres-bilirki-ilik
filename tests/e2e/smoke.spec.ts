@@ -136,6 +136,41 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await page.locator('aside nav').getByRole('link', { name: /2\. Yol ve Çevre Elemanları/ }).click()
     await expect(page.locator('[data-etkili]')).toHaveCount(0)
   })
+  test('Kaza Profili: sorular cevaplanınca araçlar hazırlanır, gereksiz kutucuklar Aranmadı olur; v1 anahtarı yok, ek bilgiler görünür', async ({ page }) => {
+    await page.goto('/dosya/giris')
+    await page.getByRole('button', { name: /Yeni dosya/ }).first().click().catch(() => {})
+    await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
+    await expect(page.getByText('v1 alanları')).toHaveCount(0)
+    await page.getByTestId('kaza-profili-ac').click()
+    const m = page.getByTestId('kaza-profili')
+    await expect(m).toBeVisible()
+    const soru = (id: string) => m.locator(`[data-soru="${id}"]`)
+    // 3 araç
+    const arac = Number(await m.getByTestId('sayi-arac').textContent())
+    for (let i = arac; i < 3; i++) await soru('arac').getByRole('button', { name: /artır/ }).click()
+    for (let i = arac; i > 3; i--) await soru('arac').getByRole('button', { name: /azalt/ }).click()
+    await expect(m.getByTestId('sayi-arac')).toHaveText('3')
+    await expect(m.getByTestId('sayi-surucu')).toHaveText('3')
+    await soru('sonuc').getByRole('radio', { name: 'Maddi hasarlı' }).click()
+    await soru('yer').getByRole('radio', { name: 'Kavşak dışı yol kesimi' }).click()
+    await soru('yolCalisma').getByRole('radio', { name: 'Hayır' }).click()
+    await soru('yuk').getByRole('radio', { name: 'Hayır' }).click()
+    await expect(m.getByTestId('profil-ozet')).toContainText('Aranmadı yapılacak')
+    await m.getByRole('button', { name: 'Uygula' }).click()
+    await expect(m.getByTestId('profil-sonuc')).toContainText('Uygulandı')
+    await m.getByRole('button', { name: 'Veri Girişine dön' }).click()
+    await expect(page.getByTestId('kaza-profili-ac')).toHaveText(/Kaza Profili ✓/)
+    // 3.35 kavşak ve 3.18 yol çalışması kapalı
+    await page.getByRole('tab', { name: /Gün, Hava ve Yol/ }).click()
+    await expect(page.locator('[id="alan-yolCevre.kavsak"] fieldset')).toBeDisabled()
+    await expect(page.locator('[id="alan-yolCevre.yoldaCalisma"] fieldset')).toBeDisabled()
+    await expect(page.locator('[id="alan-yolCevre.aydinlatma"] fieldset')).toBeEnabled()
+    // Araçlar: 3 araç, yük alanı kapalı, ek bilgilerde plaka görünür
+    await page.getByRole('tab', { name: /5\. Araçlar/ }).click()
+    await expect(page.getByRole('button', { name: '3. Araç' })).toBeVisible()
+    await expect(page.locator('[id="alan-araclar[].yukCinsi"] fieldset')).toBeDisabled()
+    await expect(page.getByTestId('ek-bilgiler').getByText('ARAÇ PLAKASI')).toBeVisible()
+  })
   test('2.3 Hava durumu çoklu seçilir (Yağmur + Kar + Sis); 2.3 kartı üç sınıfı gösterir', async ({ page }) => {
     await page.goto('/dosya/giris')
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
@@ -353,7 +388,7 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
   })
 })
 
-test.describe('v1 şablonu anahtarı (yönetici)', () => {
+test.describe('Eski şablon kaldırıldı (yönetici)', () => {
   test('Yol ve Çevre tek bölümde: eski adres yönlenir; eski kartlar tekrar etmez (metinleri ST-02 kartında tamamlayıcı)', async ({ page }) => {
     await login(page, 'admin', 'seres')
     await page.goto('/analiz/yol-cevre')
@@ -361,11 +396,10 @@ test.describe('v1 şablonu anahtarı (yönetici)', () => {
     await expect(page.getByRole('heading', { name: '2. Yol ve Çevre Elemanları' })).toBeVisible()
     await expect(page.locator('[id="kart-yol-cevre.saat-dakika-0"]')).toBeAttached() // 2.2 Saat/Dakika (v1 kart) her zaman bölümde
     await expect(page.locator('[id="kart-yol-cevre.gun-durumu-0"]')).toHaveCount(0)
+    // Eski şablon (v1) anahtarı kaldırıldı: Ayarlar'da yok
     await page.goto('/ayarlar/genel')
-    await page.getByText('Eski şablon (v1) kartlarını ve alanlarını göster', { exact: false }).click()
+    await expect(page.getByText('Eski şablon (v1)', { exact: false })).toHaveCount(0)
     await page.goto('/analiz/yol-elemanlari')
-    // Anahtar açıkken de içeriği tamamlayıcıya taşınmış eski kart ayrıca görünmez (kendi kaydı yoksa) — tek Gün Durumu kartı
-    await expect(page.locator('[id="kart-yol-cevre.gun-durumu-0"]')).toHaveCount(0)
     await expect(page.locator('[id="kart-yol-elemanlari.gun-durumu-0"]').getByText('Tamamlayıcı açıklama')).toBeAttached()
   })
 })

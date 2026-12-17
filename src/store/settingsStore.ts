@@ -107,6 +107,8 @@ export function mergeSettings(partial: Partial<Settings> | null | undefined): Se
   const p = partial ?? {}
   return normalizeOverrides({
     ...DEFAULT_SETTINGS, ...p,
+    // Eski şablon (v1) kartları kaldırıldı (17.12.2026): kayıtlı / yayımlanmış ayarda açık kalmış olsa da kapalı
+    showLegacy: false,
     engine: { ...DEFAULT_SETTINGS.engine, ...(p.engine ?? {}) },
     duzeltmeler: { ...DEFAULT_SETTINGS.duzeltmeler, ...(p.duzeltmeler ?? {}) },
     gunes: { ...DEFAULT_SETTINGS.gunes, ...(p.gunes ?? {}) },
