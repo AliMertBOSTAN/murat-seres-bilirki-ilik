@@ -4655,7 +4655,10 @@
    "v1Row": 38,
    "label": "1.9 KAZA YERİ YERLEŞİMİ",
    "listId": null,
-   "localOptions": null,
+   "localOptions": [
+    "Meskûn mahal içi",
+    "Meskûn mahal dışı"
+   ],
    "kind": "scalar"
   },
   {

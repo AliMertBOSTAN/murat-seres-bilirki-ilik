@@ -48,10 +48,10 @@ describe("Excel'den içe aktarma", () => {
   it('v1 alanları (plaka, model yılı, sigorta, yolcu adı, yerleşim) gidiş-dönüşte korunur', () => {
     const c = ornek()
     setPath(c as never, 'araclar[0].plaka', '06 ABC 123'); setPath(c as never, 'araclar[1].sigortaBitis', '2026-12-31'); setPath(c as never, 'yolcular[0].adi', 'Ayşe Yılmaz')
-    setPath(c as never, 'kaza.ilkYardim', '112'); c.kazaYeri.yerlesim = 'MESKUN MAHAL'
+    setPath(c as never, 'kaza.ilkYardim', '112'); c.kazaYeri.yerlesim = 'Meskûn mahal dışı'
     const r = gidisDonus(c).caseData
     expect(getPath(r, 'araclar[0].plaka')).toBe('06 ABC 123'); expect(getPath(r, 'araclar[1].sigortaBitis')).toBe('2026-12-31')
-    expect(getPath(r, 'yolcular[0].adi')).toBe('Ayşe Yılmaz'); expect(getPath(r, 'kaza.ilkYardim')).toBe('112'); expect(r.kazaYeri.yerlesim).toBe('MESKUN MAHAL')
+    expect(getPath(r, 'yolcular[0].adi')).toBe('Ayşe Yılmaz'); expect(getPath(r, 'kaza.ilkYardim')).toBe('112'); expect(r.kazaYeri.yerlesim).toBe('Meskûn mahal dışı')
   })
   it('Ek Veriler: Kaza Yeri İstatistiği, Kaçınma modülü, rapor seçimi ve noktalı anahtarlar kayıpsız', () => {
     const c = ornek()

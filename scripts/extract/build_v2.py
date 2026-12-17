@@ -236,6 +236,11 @@ LISTE_KARARLARI = {
     "tanim-c90-c96": {"Ara karar": "Mahkeme ara kararı", "Vekil talebi": "Mahkeme talebi"},
 }
 
+# Ürün sahibi kararı (17.12.2026): Excel'de serbest metin olan alanlara seçenek listesi.
+ALAN_SECENEK_KARARLARI = {
+    "kazaYeri.yerlesim": ["Meskûn mahal içi", "Meskûn mahal dışı"],
+}
+
 
 def liste_kararlarini_uygula(lists, note):
     for nid, esle in LISTE_KARARLARI.items():
@@ -512,7 +517,7 @@ def build_input_fields_v2(V2, V1, out, lists, usage, st02_factors, v1_fields, in
         if lid and "[]" in path:
             kayik.append(f"{path} ({lid})")
             lid = None
-        legacy.append({"path": path, "section": section, "v1Row": v1row, "label": f1["label"] if f1 else path, "listId": lid, "localOptions": f1.get("localOptions") if f1 else None,
+        legacy.append({"path": path, "section": section, "v1Row": v1row, "label": f1["label"] if f1 else path, "listId": lid, "localOptions": ALAN_SECENEK_KARARLARI.get(path) or (f1.get("localOptions") if f1 else None),
                        "kind": f1["kind"] if f1 else ("scalar" if "[]" not in path else path.split("[")[0])})
     if kayik:
         inconsistency("V1-LISTE-KAYIK", "v1 varlık alanlarının liste kimlikleri v2 kitabında başka listelere işaret ediyor", "; ".join(kayik) + ". Uygulama bu alanları serbest metin olarak gösterir.", [k.split(" ")[0] for k in kayik])

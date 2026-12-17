@@ -13,3 +13,18 @@ describe('Görevlendirme / talep dayanağı seçenekleri', () => {
     expect(normalizeCase({ gorevlendirme: { dayanak: 'Kurumsal talep' } } as never).gorevlendirme.dayanak).toBe('Kurumsal talep')
   })
 })
+
+describe('1.8 Kaza yeri yerleşimi seçenekleri', () => {
+  it('iki seçenek: Meskûn mahal içi / dışı; eski serbest metin dönüştürülür', async () => {
+    const { INPUT_FIELDS } = await import('../../src/content')
+    const f = (INPUT_FIELDS as unknown as { legacy: { path: string; localOptions: string[] | null }[] }).legacy.find((x) => x.path === 'kazaYeri.yerlesim')!
+    expect(f.localOptions).toEqual(['Meskûn mahal içi', 'Meskûn mahal dışı'])
+    const n = (v: string) => normalizeCase({ kazaYeri: { yerlesim: v } } as never).kazaYeri.yerlesim
+    expect(n('MESKUN MAHAL')).toBe('Meskûn mahal içi')
+    expect(n('MEKUN MAHAL')).toBe('Meskûn mahal içi') // Excel örneğindeki yazım
+    expect(n('MESKUN MAHAL DIŞI')).toBe('Meskûn mahal dışı')
+    expect(n('meskûn mahal dışında')).toBe('Meskûn mahal dışı')
+    expect(n('Meskûn mahal içi')).toBe('Meskûn mahal içi')
+    expect(n('Köy yolu')).toBe('Köy yolu')
+  })
+})

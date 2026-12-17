@@ -83,6 +83,11 @@ export function normalizeCase(c: Partial<CaseData>): CaseData {
   // Kaldırılan "Vekil talebi" anlamı farklı olduğundan dönüştürülmez; eski dosyada olduğu gibi kalır.
   const gr = out.gorevlendirme as Record<string, unknown>
   if (typeof gr.dayanak === 'string' && gr.dayanak.trim() === 'Ara karar') out.gorevlendirme = { ...gr, dayanak: 'Mahkeme ara kararı' } as CaseData['gorevlendirme']
+  // 1.8 Kaza yeri yerleşimi seçenekli oldu (17.12.2026): eski serbest metin "MESKUN MAHAL" (Excel örneğinde "MEKUN MAHAL") / "… DIŞI" → "Meskûn mahal içi" / "Meskûn mahal dışı"
+  const yer = String(out.kazaYeri?.yerlesim ?? '').trim()
+  if (yer && /me[sş]?k[uû]n/i.test(yer) && !/^Meskûn mahal (içi|dışı)$/.test(yer)) {
+    out.kazaYeri = { ...out.kazaYeri, yerlesim: /d[ıi]ş/i.test(yer) ? 'Meskûn mahal dışı' : 'Meskûn mahal içi' }
+  }
   // KGM kara nokta sorusunun seçenekleri veri durumu listesine geçti (17.12.2026): eski "Bilinmiyor" → "BELİRSİZ", "Sorulmadı" → boş.
   // Eski Evet / Hayır cevapları sonuç bildirdiği için korunur (raporda eski cümle kurulur).
   const risk = (out.istatistik as Record<string, unknown>).risk as Record<string, unknown> | undefined
