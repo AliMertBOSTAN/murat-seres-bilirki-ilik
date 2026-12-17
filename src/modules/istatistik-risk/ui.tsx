@@ -1,4 +1,5 @@
 /** İstatistik ve Risk modülü arayüzü: Veri Girişi bloğu, modül sayfası, rapor bölümü (A4). */
+import { modulAlanAciklamasi } from '@/content/modulAlanAciklamalari'
 import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -37,7 +38,7 @@ export function KgmKaraNoktaGirisi() {
         const v = getPath(c, a.path) as string | undefined
         return (
           <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={a.path}>
-            <Field label={a.label} hint={(a.key === 'kgmKaraNokta' && karaNoktaAciklamasi(v)) || a.ipucu} source={a.path}>
+            <Field label={a.label} bilgi={modulAlanAciklamasi('ir', a.key)} hint={(a.key === 'kgmKaraNokta' && karaNoktaAciklamasi(v)) || a.ipucu} source={a.path}>
               {a.tur === 'secim' ? <Select options={a.secenekler ?? []} value={v ?? ''} onChange={(x) => setField(a.path, x)} aria-label={a.label} />
                 : <TextInput value={v ?? ''} onChange={(x) => setField(a.path, x)} aria-label={a.label} />}
             </Field>
@@ -74,7 +75,7 @@ function IrVeriBlogu() {
           // Dönem uzunluğu: tarihlerden hesaplanan, salt okunur ("1 yıl 2 ay 4 gün")
           if (a.key === 'yilSayisi') return (
             <div key={a.key} id={`alan-${a.path}`}>
-              <Field label={a.label} hint={a.ipucu}>
+              <Field label={a.label} bilgi={modulAlanAciklamasi('ir', a.key)} hint={a.ipucu}>
                 <div className="input bg-krem" data-testid="donem-suresi">{donemSuresiMetni(risk.donemBaslangic, risk.donemBitis) ?? '—'}</div>
               </Field>
             </div>
@@ -83,7 +84,7 @@ function IrVeriBlogu() {
             const bit = a.key === 'donemBitis'
             return (
               <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={a.path}>
-                <Field label={a.label} hint={tarihHatasi[a.key] ? <span className="font-semibold text-red-700" role="alert">{tarihHatasi[a.key]}</span> : a.ipucu}>
+                <Field label={a.label} bilgi={modulAlanAciklamasi('ir', a.key)} hint={tarihHatasi[a.key] ? <span className="font-semibold text-red-700" role="alert">{tarihHatasi[a.key]}</span> : a.ipucu}>
                   <TextInput type="date" value={String(v ?? '').slice(0, 10)} aria-label={a.label}
                     min={bit ? String(risk.donemBaslangic ?? '').slice(0, 10) || undefined : undefined}
                     max={!bit ? String(risk.donemBitis ?? '').slice(0, 10) || undefined : undefined}
@@ -103,7 +104,7 @@ function IrVeriBlogu() {
           }
           return (
             <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={a.path}>
-              <Field label={a.label} hint={a.ipucu}>
+              <Field label={a.label} bilgi={modulAlanAciklamasi('ir', a.key)} hint={a.ipucu}>
                 {a.tur === 'secim' ? <Select options={a.secenekler ?? []} value={v ?? ''} onChange={(x) => setField(a.path, x)} aria-label={a.label} />
                   : <TextInput type={a.tur === 'tarih' ? 'date' : 'text'} inputMode={a.tur === 'sayi' ? 'decimal' : undefined} value={v ?? ''} onChange={(x) => setField(a.path, x)} aria-label={a.label} />}
               </Field>

@@ -1,4 +1,5 @@
 /** Kavşak Analizi arayüzü: Veri Girişi blokları (dosya / araç / yaya), kavşak önizlemesi (SVG), modül sayfası, rapor bölümü. */
+import { modulAlanAciklamasi } from '@/content/modulAlanAciklamalari'
 import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
@@ -9,7 +10,7 @@ import type { Settings } from '@/store/settingsStore'
 import type { RaporBlok } from '../types'
 import { getPath } from '@/engine/path'
 import { parseNumberTR } from '@/engine/excel-compat'
-import { Badge, Field, PageHeader, Select, TextArea, TextInput } from '@/ui/primitives'
+import { Badge, Field, PageHeader, Select, TextArea, TextInput, Bilgi } from '@/ui/primitives'
 import { ARAC_ALANLARI, DOSYA_ALANLARI, INCELEME_ALANLARI, KAVSAK_MODUL_ID, KOL_ALANLARI, YAYA_ALANLARI, type KavsakAlan, type KavsakKol, type KavsakVeri } from './alanlar'
 import { kavsakHesapla, kavsakVeri, type KavsakSonuc } from './compute'
 import { kavsakRaporModeli, sayiTR } from './rapor'
@@ -30,7 +31,7 @@ function Alan({ a, path, compact }: { a: KavsakAlan; path: string; compact?: boo
     ? <Select options={[...a.secenekler]} value={v === undefined ? '' : String(v)} onChange={set} className={compact ? '!py-0.5 !text-xs' : ''} aria-label={a.label} />
     : <TextInput inputMode={a.sayi ? 'decimal' : undefined} value={v ?? ''} onChange={set} className={compact ? '!py-0.5 !text-xs' : ''} aria-label={a.label} placeholder={compact ? a.ipucu : undefined} />
   if (compact) return input
-  return <AranmaKutusu id={`alan-${path.replace(/\[\d+\]/, '[]')}`} path={path}><Field label={a.label} hint={a.ipucu} source={path.replace(/\[\d+\]/, '[]')}>{input}</Field></AranmaKutusu>
+  return <AranmaKutusu id={`alan-${path.replace(/\[\d+\]/, '[]')}`} path={path}><Field label={a.label} bilgi={modulAlanAciklamasi('kavsak', a.key)} hint={a.ipucu} source={path.replace(/\[\d+\]/, '[]')}>{input}</Field></AranmaKutusu>
 }
 
 /** Kavşak önizlemesi: kollar azimutlarına göre, araçların geldiği kollar işaretli (kuzey yukarı). */
@@ -87,7 +88,7 @@ export function KavsakDosyaGirisi() {
         <KavsakSvg kollar={kollar} araclar={c.araclar.map((a, i) => ({ kol: parseNumberTR((a.kavsak as { kol?: unknown } | undefined)?.kol) ?? null, ad: `${i + 1}` }))} />
         <div className="min-w-0 flex-1 overflow-x-auto">
           <div className="tablo-kap"><table className="w-full text-xs" aria-label="Kavşak kolları">
-            <thead><tr className="text-left text-gri"><th className="pr-1">Kol</th>{KOL_ALANLARI.map((a) => <th key={a.key} className="pr-1 font-normal" title={a.ipucu}>{a.label}</th>)}<th /></tr></thead>
+            <thead><tr className="text-left text-gri"><th className="pr-1">Kol</th>{KOL_ALANLARI.map((a) => <th key={a.key} className="pr-1 font-normal" title={a.ipucu}><span className="inline-flex items-center gap-1">{a.label}<Bilgi>{modulAlanAciklamasi('kavsak', a.key)}</Bilgi></span></th>)}<th /></tr></thead>
             <tbody>{kollar.map((_, k) => (
               <tr key={k} className="border-t border-krem-200 align-top">
                 <td className="py-1 pr-1 font-semibold">{k + 1}</td>
@@ -205,7 +206,7 @@ export function KavsakSayfasi({ manifestAd, aciklama }: { manifestAd: string; ac
       <section className="kart p-4">
         <h3 className="mb-2 font-semibold text-lacivert">Detay inceleme kayıtları</h3>
         <div className="grid gap-3 md:grid-cols-2">{INCELEME_ALANLARI.map((f) => (
-          <Field key={f.key} label={f.label} hint={f.ipucu}><TextArea rows={f.key === 'degerlendirme' ? 4 : 2} value={String(v.inceleme?.[f.key] ?? '')} onChange={(x) => setField(`modules.kavsak.inceleme.${f.key}`, x)} placeholder={f.ipucu} /></Field>))}</div>
+          <Field key={f.key} label={f.label} bilgi={modulAlanAciklamasi('kavsak', f.key)} hint={f.ipucu}><TextArea rows={f.key === 'degerlendirme' ? 4 : 2} value={String(v.inceleme?.[f.key] ?? '')} onChange={(x) => setField(`modules.kavsak.inceleme.${f.key}`, x)} placeholder={f.ipucu} /></Field>))}</div>
         <p className="mt-2 text-[11px] text-gri">Öneriler 2.27 Kavşak yapısı, 2.23.5 Işıklı kontrollü yol ve 2.17 Kör nokta kartlarında ve sürücü normatif kurallarında görünür; bilirkişi onayı olmadan yazılmaz.</p>
       </section>
     </div>

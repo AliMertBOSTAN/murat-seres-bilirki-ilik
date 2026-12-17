@@ -19,7 +19,7 @@ import { esitlemeyiBaslat } from '@/lib/caseSync'
 import { ekEsitlemesiniBaslat } from '@/lib/ekDepo'
 import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
 
-interface NavItem { to: string; label: string; sheet?: string; badge?: string }
+interface NavItem { to: string; label: string; sheet?: string; badge?: string; /** kayıt sayısı rozeti (ör. 3 araç) */ sayi?: number; /** alt öğe (girintili) */ alt?: boolean }
 interface NavGroup { title: string; items: NavItem[] }
 
 export function AppShell() {
@@ -32,6 +32,9 @@ export function AppShell() {
   const logout = useAuthStore((s) => s.logout)
   const isAdmin = user?.role === 'admin'
   const [navOpen, setNavOpen] = useState(false)
+  // Geniş ekranda sol menü daraltılabilir (yalnız logo + açma işareti); tercih bu tarayıcıda hatırlanır
+  const [dar, setDar] = useState(() => { try { return localStorage.getItem('seres-menu-dar') === '1' } catch { return false } })
+  const darAyarla = (v: boolean) => { setDar(v); try { localStorage.setItem('seres-menu-dar', v ? '1' : '0') } catch { /* yok say */ } }
   const [warn, setWarn] = useState<string | null>(null)
   const sync = useSettingsStore((s) => s.sync)
 
@@ -80,35 +83,45 @@ export function AppShell() {
   }, [])
 
   const KIND: Record<string, 'araclar' | 'suruculer' | 'yolcular' | 'yayalar'> = { arac: 'araclar', surucu: 'suruculer', yolcu: 'yolcular', yaya: 'yayalar' }
-  // Rapor sırası: Açıklamalar → 1. Yer-zaman → 2. Yol ve Çevre Elemanları (eski Yol ve Çevre ile birleşik) → Sonuç → 4. Araç (+ ek tespitler) → 5 → 8 → 9.
-  // Menü numarası = kart kodlarının ilk hanesi (1.x yer-zaman, 2.x yol, 4.x araç, 5.x sürücü, 8.x yolcu, 9.x yaya); numarasızlar ek bölümdür.
-  const SIRA = ['yol-elemanlari', 'sonuc', 'arac-st02', 'arac', 'surucu', 'yolcu', 'yaya']
-  const TEKIL: Record<string, string> = { araclar: 'araç', suruculer: 'sürücü', yolcular: 'yolcu', yayalar: 'yaya' }
-  const groupItem = (g: string): NavItem | null => {
+  // Rapor bölümleri, rapordaki sırayla ve ardışık numarayla: Açıklamalar → 1. Yer ve zaman → 2. Yol ve çevre →
+  // 3. Araçlar (alt: araç ek tespitleri) → 4. Sürücüler → 5. Yolcular → 6. Yayalar → (yönetici bölümleri) → Sonuç Özeti.
+  // Kayıt sayısı (ör. 3 araç) addan ayrı rozette gösterilir.
+  const MENU_GRUPLARI: { g: string; ad: string; alt?: boolean }[] = [
+    { g: 'yol-elemanlari', ad: 'Yol ve Çevre Elemanları' }, { g: 'arac-st02', ad: 'Araçlar' }, { g: 'arac', ad: 'Araç Ek Tespitleri', alt: true },
+    { g: 'surucu', ad: 'Sürücüler' }, { g: 'yolcu', ad: 'Yolcular' }, { g: 'yaya', ad: 'Yayalar' },
+  ]
+  const groupItem = (g: string, ad: string, alt?: boolean): NavItem | null => {
     const meta = GROUP_META.find((x) => x.group === g)
     if (!meta || meta.count === meta.drafts) return null
     if (meta.legacy && !settings.showLegacy) return null
     const kind = meta.perEntity ? KIND[meta.perEntity] : null
     const base = groupBase(g)
-    return { to: kind ? `${base}/1` : base, label: `${GROUP_TITLES[g] ?? g}${kind && c[kind].length > 1 ? ` · ${c[kind].length} ${TEKIL[kind]}` : ''}`, sheet: meta.sheet, badge: meta.template === 'st02' && meta.sheet !== '3.' ? 'hazırlanıyor' : undefined }
+    return { to: kind ? `${base}/1` : base, label: ad, alt, sayi: kind && c[kind].length > 1 ? c[kind].length : undefined, badge: meta.template === 'st02' && meta.sheet !== '3.' ? 'hazırlanıyor' : undefined }
   }
-  const raporItems: NavItem[] = [
-    { to: '/rapor/aciklamalar', label: 'Açıklamalar', sheet: '1.' },
-    { to: '/analiz/yer-istatistik', label: '1. Kazanın Yeri, Zamanı ve İstatistik', sheet: '2.' },
-    ...SIRA.map((g) => (g === 'sonuc' ? { to: '/sonuc', label: 'Sonuç Özeti', sheet: 'sonuç1' } : groupItem(g))).filter((x): x is NavItem => !!x),
+  const numarali: NavItem[] = [
+    { to: '/analiz/yer-istatistik', label: 'Kazanın Yeri, Zamanı ve İstatistik' },
+    ...MENU_GRUPLARI.map((x) => groupItem(x.g, x.ad, x.alt)).filter((x): x is NavItem => !!x),
     // Yöneticinin bilgi bankasına eklediği bölümler (Ayarlar › Bilgi Bankası › Bölümler)
-    ...settings.customGroups.map((g): NavItem => { const kind = g.perEntity ? KIND[g.perEntity] : null; return { to: kind ? `/analiz/grup/${g.id}/1` : `/analiz/grup/${g.id}`, label: `${g.title}${kind && c[kind].length > 1 ? ` · ${c[kind].length} ${TEKIL[kind]}` : ''}`, badge: 'yeni' } }),
+    ...settings.customGroups.map((g): NavItem => { const kind = g.perEntity ? KIND[g.perEntity] : null; return { to: kind ? `/analiz/grup/${g.id}/1` : `/analiz/grup/${g.id}`, label: g.title.replace(/^\s*\d+(\.\d+)*\.?\s*/, ''), sayi: kind && c[kind].length > 1 ? c[kind].length : undefined, badge: 'yeni' } }),
   ]
+  let no = 0
+  const raporItems: NavItem[] = [
+    { to: '/rapor/aciklamalar', label: 'Açıklamalar' },
+    ...numarali.map((it) => (it.alt ? it : { ...it, label: `${++no}. ${it.label}` })),
+    { to: '/sonuc', label: 'Sonuç Özeti' },
+  ]
+  // Modül adları menüde kısa ve tek biçimde
+  const modulAdi = (ad: string) => ad.replace(/\s*\((Sayfa \d+|Solar Glare)\)\s*$/i, '').replace(/\s+Modülü$/i, '').trim()
   const taslakGruplar = GROUP_META.filter((g) => g.count === g.drafts).map((g) => g.group)
   const veriGirisi = veriGirisiMi(user)
-  const dosyaGrubu: NavGroup = { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş · Kapak', sheet: 'Giriş' }, { to: '/dosya/veri', label: 'Veri Girişi', sheet: 'Grş 1 · Bil List' }, { to: '/dosya/ekler', label: 'Fotoğraflar · Kroki · Ekler' }] }
+  const dosyaGrubu: NavGroup = { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş ve Kapak' }, { to: '/dosya/veri', label: 'Veri Girişi' }, { to: '/dosya/ekler', label: 'Fotoğraflar ve Ekler' }] }
   // Veri girişi rolü: yalnız veri girişi sayfaları + Bilirkişiye Ata (bkz. lib/yetki)
-  const groups: NavGroup[] = veriGirisi ? [dosyaGrubu, { title: 'Atama', items: [{ to: '/atama', label: 'Bilirkişiye Ata · Atadıklarım' }] }] : [
+  const groups: NavGroup[] = veriGirisi ? [dosyaGrubu, { title: 'Atama', items: [{ to: '/atama', label: 'Bilirkişiye Ata ve Atadıklarım' }] }] : [
     dosyaGrubu,
     { title: 'Rapor', items: raporItems },
-    { title: 'Modüller', items: MODULES.map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: m.name, sheet: m.pages[0]?.sheetName, badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
-    ...(settings.showDrafts ? [{ title: 'Taslak gruplar', items: taslakGruplar.map((g) => ({ to: `/analiz/grup/${g}`, label: GROUP_TITLES[g] ?? g, sheet: 'Tanım' })) }] : []),
-    { title: 'Araçlar', items: [{ to: '/bag-haritasi', label: 'Bağ Haritası ve Kontroller' }, { to: '/rapor/onizleme', label: 'Rapor Önizleme (A4)' }, ...(isAdmin ? [{ to: '/ayarlar', label: 'Ayarlar (Yönetici)', sheet: 'Tanım · BİLGİ HESAP' }] : [])] },
+    { title: 'Modüller', items: MODULES.map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: modulAdi(m.name), badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
+    ...(settings.showDrafts ? [{ title: 'Taslak gruplar', items: taslakGruplar.map((g) => ({ to: `/analiz/grup/${g}`, label: GROUP_TITLES[g] ?? g })) }] : []),
+    { title: 'Kontrol ve Çıktı', items: [{ to: '/bag-haritasi', label: 'Bağ Haritası ve Kontroller' }, { to: '/rapor/onizleme', label: 'Rapor Önizleme' }, ...(isAdmin ? [{ to: '/ayarlar', label: 'Ayarlar' }] : [])] },
   ]
 
   return (
@@ -116,31 +129,40 @@ export function AppShell() {
       {/* Mobil menü açıkken arka plan: dokununca / Esc ile kapanır */}
       {navOpen && <div className="no-print fixed inset-0 z-30 bg-lacivert-900/40 lg:hidden" aria-hidden="true" onClick={() => setNavOpen(false)} />}
       {/* Telefon / tablet: soldan açılan çekmece (en çok ekranın %85'i; arka plan görünür kalır); lg ve üstü: sabit kenar menü */}
-      <aside id="ana-menu" className={cn('no-print fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col bg-lacivert text-white transition-transform lg:static lg:max-w-none lg:translate-x-0', navOpen ? 'translate-x-0' : '-translate-x-full')}>
-        <div className="flex items-center gap-3 border-b border-white/10 px-4 py-4">
+      <aside id="ana-menu" data-dar={dar || undefined} className={cn('no-print fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col bg-lacivert text-white transition-[transform,width] lg:static lg:max-w-none lg:translate-x-0', navOpen ? 'translate-x-0' : '-translate-x-full', dar && 'lg:w-16')}>
+        {/* Daraltılmış (yalnız geniş ekran): logo ve altında menüyü açma işareti */}
+        {dar && (
+          <div className="hidden flex-col items-center gap-3 px-2 py-4 lg:flex">
+            <img src="/brand/logo-kucuk.jpg" alt="ST Bilirkişilik" className="h-11 w-11 rounded-md bg-white/90 object-contain p-0.5" />
+            <button type="button" data-testid="menu-ac" className="flex h-9 w-9 items-center justify-center rounded-md text-lg text-white/80 hover:bg-white/10 hover:text-white" onClick={() => darAyarla(false)} aria-label="Menüyü aç" title="Menüyü aç">»</button>
+          </div>
+        )}
+        <div className={cn('flex items-center gap-3 border-b border-white/10 px-4 py-4', dar && 'lg:hidden')}>
           <img src="/brand/logo-kucuk.jpg" alt="ST Bilirkişilik" className="h-11 w-11 rounded-md bg-white/90 object-contain p-0.5" />
           <div>
             <div className="font-display text-xl font-semibold leading-none tracking-wide">SERESLER</div>
             <div className="text-[10px] uppercase tracking-[0.2em] text-altin">Bilirkişilik Sistemi</div>
           </div>
           <button type="button" className="ml-auto flex h-11 w-11 items-center justify-center rounded-md text-xl text-white/80 hover:bg-white/10 hover:text-white lg:hidden" onClick={() => setNavOpen(false)} aria-label="Gezinmeyi kapat">✕</button>
+          <button type="button" data-testid="menu-daralt" className="ml-auto hidden h-9 w-9 items-center justify-center rounded-md text-lg text-white/70 hover:bg-white/10 hover:text-white lg:flex" onClick={() => darAyarla(true)} aria-label="Menüyü daralt" title="Menüyü daralt">«</button>
         </div>
-        <nav className="scroll-thin flex-1 overflow-y-auto px-2 py-3">
+        <nav className={cn('scroll-thin flex-1 overflow-y-auto px-2 py-3', dar && 'lg:hidden')}>
           {groups.map((g) => (
             <div key={g.title} className="mb-3">
               <div className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-white/65">{g.title}</div>
               {g.items.map((it) => (
-                <NavLink key={it.to} to={it.to} title={menuAciklamasi(it.to, it.label)} onClick={() => setNavOpen(false)} className={({ isActive }) => cn('flex min-h-11 items-center justify-between rounded-md px-3 py-1.5 text-sm transition-colors lg:min-h-0', isActive || loc.pathname.startsWith(it.to.replace(/\/1$/, '')) ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
-                  <span>
-                    <span className="block leading-tight">{it.label}</span>
-                                  </span>
-                  {it.badge && <span className="rounded bg-altin/20 px-1.5 py-0.5 text-[9px] uppercase text-altin">{it.badge}</span>}
+                <NavLink key={it.to} to={it.to} title={menuAciklamasi(it.to, it.label)} onClick={() => setNavOpen(false)} className={({ isActive }) => cn(it.alt ? 'ml-4 border-l border-white/15 !rounded-l-none' : '', 'flex min-h-11 items-center justify-between gap-2 rounded-md px-3 py-1.5 text-sm transition-colors lg:min-h-0', isActive || loc.pathname.startsWith(it.to.replace(/\/1$/, '')) ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
+                  <span className={cn('block leading-tight', it.alt && 'text-[13px]')}>{it.alt ? '↳ ' : ''}{it.label}</span>
+                  <span className="flex shrink-0 items-center gap-1">
+                    {it.sayi !== undefined && <span className="rounded-full bg-white/15 px-1.5 text-[10px] font-semibold text-white" title={`${it.sayi} kayıt`}>{it.sayi}</span>}
+                    {it.badge && <span className="rounded bg-altin/20 px-1.5 py-0.5 text-[9px] uppercase text-altin">{it.badge}</span>}
+                  </span>
                 </NavLink>
               ))}
             </div>
           ))}
         </nav>
-        <div className="border-t border-white/10 px-4 py-3 text-[10px] text-white/70">
+        <div className={cn('border-t border-white/10 px-4 py-3 text-[10px] text-white/70', dar && 'lg:hidden')}>
           İçerik v{c.contentVersion} · ayar v{settings.version} #{settings.lastHash}
           {isAdmin && sync.dirty && <NavLink to="/ayarlar/yayin" className="mt-1 block rounded bg-altin/20 px-2 py-1 text-altin hover:bg-altin/30">● Yayınlanmamış ayar değişikliği var</NavLink>}
           {!sync.dirty && sync.publishedHash && <span className="block">Merkezle eşit{sync.publishedBy ? ` · yayınlayan ${sync.publishedBy}` : ''}</span>}

@@ -1,11 +1,12 @@
 /** İz Analizi arayüzü: Veri Girişi › İzler (kayıt girişi), modül sayfası (sonuçlar), rapor bölümü (A4). */
+import { modulAlanAciklamasi } from '@/content/modulAlanAciklamalari'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore, type Settings } from '@/store/settingsStore'
 import type { CaseData } from '@/model/case'
 import type { RaporBlok } from '../types'
-import { Badge, Field, Select, TextInput } from '@/ui/primitives'
+import { Badge, Field, Select, TextInput, Bilgi } from '@/ui/primitives'
 import { IZ_MODUL_ID, IZ_TURLERI, type IzAyar, type IzTur } from './ayar'
 import { aralikOku, aralikYaz, hizYaz, izAnalizi, izVerisi, type Aralik, type IzBolumu, type IzKaydi, type IzSonuc } from './compute'
 import { hesapliMi, sahipEtiketi, secenekler, turAdi, turAlanlari, type IzAlani } from './alanlar'
@@ -75,10 +76,10 @@ function AlanGirisi({ a, k, c, ayar, set }: { a: IzAlani; k: IzKaydi; c: CaseDat
   const v = k[a.key]
   const lbl = `${a.label}${a.birim ? ` (${a.birim})` : ''}`
   const p = (x: unknown) => set({ [a.key]: x === '' ? undefined : x } as Partial<IzKaydi>)
-  if (a.tip === 'bolumler') return <div className="sm:col-span-2 lg:col-span-3"><span className="mb-1 block text-xs font-semibold text-lacivert">{lbl}</span><BolumEditoru k={k} onChange={p} />{a.ipucu && <span className="mt-1 block text-[11px] text-gri">{a.ipucu}</span>}</div>
-  if (a.tip === 'ekler') return <div className="sm:col-span-2 lg:col-span-3"><span className="mb-1 block text-xs font-semibold text-lacivert">{lbl}</span><EkSecici c={c} value={v as string[] | undefined} onChange={p} /></div>
+  if (a.tip === 'bolumler') return <div className="sm:col-span-2 lg:col-span-3"><span className="mb-1 flex items-center gap-1 text-xs font-semibold text-lacivert">{lbl}<Bilgi>{modulAlanAciklamasi('iz', a.key)}</Bilgi></span><BolumEditoru k={k} onChange={p} />{a.ipucu && <span className="mt-1 block text-[11px] text-gri">{a.ipucu}</span>}</div>
+  if (a.tip === 'ekler') return <div className="sm:col-span-2 lg:col-span-3"><span className="mb-1 flex items-center gap-1 text-xs font-semibold text-lacivert">{lbl}<Bilgi>{modulAlanAciklamasi('iz', a.key)}</Bilgi></span><EkSecici c={c} value={v as string[] | undefined} onChange={p} /></div>
   return (
-    <Field label={lbl} hint={a.ipucu} className={a.key === 'not' ? 'sm:col-span-2 lg:col-span-3' : ''}>
+    <Field label={lbl} bilgi={modulAlanAciklamasi('iz', a.key)} hint={a.ipucu} className={a.key === 'not' ? 'sm:col-span-2 lg:col-span-3' : ''}>
       {a.tip === 'secim' ? <Select options={secenekler(a, ayar).map(([value, label]) => ({ value, label }))} value={(v as string) ?? ''} onChange={p} />
         : a.tip === 'metin' ? <TextInput value={(v as string) ?? ''} onChange={p} />
         : <OlcuInput aralik={a.tip === 'aralik'} value={v as Aralik | number | undefined} onCommit={p} placeholder={a.tip === 'aralik' ? 'ör. 20 ya da 19,8 – 20,2' : ''} />}

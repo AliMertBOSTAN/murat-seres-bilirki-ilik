@@ -1,4 +1,5 @@
 /** Görüş – Fren izi – Hız modülü arayüz parçaları: Veri Girişi bloğu, detay inceleme (1. Kazanın Yeri…), rapor bölümü. */
+import { modulAlanAciklamasi } from '@/content/modulAlanAciklamalari'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
@@ -50,7 +51,7 @@ export function GfhVeriGirisi({ idx }: { idx: number }) {
           const s = GIRDI_SUTUNLARI.find((x) => x.key === a.key)!
           return (
             <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={path} etkili>
-              <Field label={<span>{a.label}</span>} source={`${s.kaynak.replace(/4$/, String(5 + idx))}${a.tur === 'parametre' ? ' · sarı (ayarlanabilir)' : ' · mavi (ölçüm)'}`}
+              <Field label={<span>{a.label}</span>} bilgi={modulAlanAciklamasi('gfh', a.key)} source={`${s.kaynak.replace(/4$/, String(5 + idx))}${a.tur === 'parametre' ? ' · sarı (ayarlanabilir)' : ' · mavi (ölçüm)'}`}
                 hint={s.yorum ?? (a.min !== null || a.max !== null ? `Geçerli aralık: ${a.min ?? '−∞'} – ${a.max ?? '∞'}` : undefined)}>
                 <TextInput className={TON[a.tur]} inputMode="decimal" value={v ?? ''} onChange={(x) => setField(path, x)}
                   placeholder={a.tur === 'parametre' ? `varsayılan ${String(vars[a.key]).replace('.', ',')}${a.key === 'tepkiSuresi' && analiz?.kaynak.tepkiSuresi === 'surucu' ? ` (sürücü: ${String(analiz.girdi.tepkiSuresi).replace('.', ',')})` : ''}` : 'boş'} />
@@ -191,7 +192,7 @@ export function GfhDetay() {
             const ac = GFH.aciklamalar.filter((x) => f.aciklama.includes(x.no))
             return (
               <div key={f.key} className={f.key === 'degerlendirme' || f.key === 'hizKarsilastirma' ? 'md:col-span-2' : ''}>
-                <Field label={f.label} source={`Açıklama ${f.aciklama.join(', ')}`} hint={<span title={ac.map((x) => `${x.no}. ${x.metin}`).join('\n')}>{f.ipucu ?? ac[0]?.baslik}</span>}>
+                <Field label={f.label} bilgi={modulAlanAciklamasi('gfh', f.key)} source={`Açıklama ${f.aciklama.join(', ')}`} hint={<span title={ac.map((x) => `${x.no}. ${x.metin}`).join('\n')}>{f.ipucu ?? ac[0]?.baslik}</span>}>
                   {f.tur === 'secim' ? <Select options={f.secenekler!} value={v ?? ''} onChange={(x) => setField(path, x)} />
                     : <TextArea rows={f.key === 'degerlendirme' ? 4 : 2} value={v ?? ''} onChange={(x) => setField(path, x)} placeholder={f.ipucu} />}
                 </Field>

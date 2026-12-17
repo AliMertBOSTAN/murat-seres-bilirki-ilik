@@ -49,7 +49,7 @@ test('veri girişi: menüde yalnız veri girişi sayfaları + Bilirkişiye Ata; 
   await veriGirisi(page)
   const menu = page.locator('aside nav')
   // (Excel sayfa notu ayarı açıksa bağlantı metninde "Sayfa: …" de bulunur)
-  await expect(menu.getByRole('link')).toHaveText([/^Giriş · Kapak/, /^Veri Girişi/, /^Fotoğraflar · Kroki · Ekler/, /^Bilirkişiye Ata · Atadıklarım/])
+  await expect(menu.getByRole('link')).toHaveText([/^Giriş ve Kapak/, /^Veri Girişi/, /^Fotoğraflar ve Ekler/, /^Bilirkişiye Ata ve Atadıklarım/])
   await expect(page.getByTestId('oturum')).toContainText('Veri Girişi')
   await expect(page.locator('header').getByText('ETKEN')).toHaveCount(0)
   await expect(page.getByTestId('veri-girisi-bilgi')).toBeVisible()
@@ -60,7 +60,7 @@ test('veri girişi: menüde yalnız veri girişi sayfaları + Bilirkişiye Ata; 
   await expect(page.getByRole('link', { name: 'Bilirkişiye Ata →' })).toBeVisible()
   await expect(page.getByRole('link', { name: /Açıklamalar/ })).toHaveCount(0)
   // Ekler: kart ekleri bölümü yok
-  await menu.getByRole('link', { name: 'Fotoğraflar · Kroki · Ekler' }).click()
+  await menu.getByRole('link', { name: 'Fotoğraflar ve Ekler' }).click()
   await expect(page.getByText('Genel ekler (olay yeri, kroki, tutanak)')).toBeVisible()
   await expect(page.getByText('Kartlardaki ekler')).toHaveCount(0)
 })
@@ -97,7 +97,7 @@ test('veri girişi: dosya sunucuya yüklenir, bilirkişi seçilip atanır; dosya
   await expect(tablo).toContainText('ayse')
   await expect(tablo).toContainText('Atandı — açılmadı')
   // atanan dosya bu cihazın kayıtlı dosyalarında yok
-  await page.locator('aside nav').getByRole('link', { name: 'Giriş · Kapak' }).click()
+  await page.locator('aside nav').getByRole('link', { name: 'Giriş ve Kapak' }).click()
   await expect(page.locator('section', { hasText: 'Kayıtlı dosyalar' })).not.toContainText('Ankara kazası 2026/12')
 })
 

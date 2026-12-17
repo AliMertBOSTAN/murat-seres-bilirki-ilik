@@ -1,4 +1,5 @@
 /** Ayna Görüş Analizi arayüzü: Veri Girişi bloğu, şematik plan (SVG), sonuç paneli, rapor bölümü. */
+import { modulAlanAciklamasi } from '@/content/modulAlanAciklamalari'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
@@ -30,7 +31,7 @@ function AlanGirdisi({ a, idx, placeholder }: { a: AynaAlan; idx: number; placeh
   const setField = useCaseStore((s) => s.setField)
   return (
     <AranmaKutusu id={`alan-${a.path}`} path={path} etkili={a.key !== 'not'}>
-      <Field label={<span>{a.label}{a.birim ? <span className="font-normal text-gri"> ({a.birim})</span> : null}</span>} hint={a.ipucu}>
+      <Field label={<span>{a.label}{a.birim ? <span className="font-normal text-gri"> ({a.birim})</span> : null}</span>} bilgi={modulAlanAciklamasi('ayna', a.key)} hint={a.ipucu}>
         {a.tur === 'secim'
           ? <Select options={[...(a.secenekler ?? [])]} value={v ?? ''} onChange={(x) => setField(path, x)} placeholder={placeholder ?? '— seçin —'} aria-label={a.label} />
           : <TextInput value={v ?? ''} onChange={(x) => setField(path, x)} inputMode={a.tur === 'sayi' ? 'decimal' : undefined} placeholder={placeholder} aria-label={a.label} />}
