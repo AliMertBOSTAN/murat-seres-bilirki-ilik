@@ -3,6 +3,7 @@
  * DOCX (lib/docx) aynı planı kullanır; böylece iki çıktı bölüm sırası ve seçimler açısından birebir aynıdır.
  * Bu dosya `docx` kütüphanesini içe aktarmaz (DOCX dışa aktarımı tıklanınca dinamik yüklenir).
  */
+import { ARANMADI_BOLUMU, raporaGirenAranmadilar } from '@/engine/aranma'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import type { EvaluatedCard } from '@/engine/selectors'
@@ -91,6 +92,7 @@ export type RaporBolumu =
   | { tur: 'normatif'; g: string; idx: number | null; ek: EntityTanim | undefined; kapsam: 'surucu' | 'yaya' | 'yolcu' | 'dosya'; veri: unknown }
   /** EKLER — FOTOĞRAFLAR (Sonuç'tan hemen önce). kartFoto: kart anahtarı → o kartın fotoğraf numaraları ("Ek: Fotoğraf n") */
   | { tur: 'ekler'; ogeler: RaporEkOgesi[]; kartFoto: Record<string, number[]> }
+  | { tur: 'aranmadi'; satirlar: { yol: string; neden: string; cumle: string }[] }
   | { tur: 'sonuc' }
 
 /** Rapora giren ek: görsellerde `no` (Fotoğraf n) vardır; diğer dosyalar yalnız adıyla listelenir. */
@@ -166,6 +168,11 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
   }
   // Sonuçtan önce gelen modül bölümleri (ör. Sorumluluk ve Kusur Oranları — yalnız modülde "Rapora ekle" açıksa)
   out.push(...modulSonra('sonuc-oncesi').filter((m) => modulRapordaMi(c, m)).map(modul))
+  // Araştırılamayan / tespit edilemeyen hususlar: Veri Girişi'nde "Rapora açıklama ekle" işaretli Aranmadı alanları
+  if (dahil(ARANMADI_BOLUMU.id)) {
+    const satirlar = raporaGirenAranmadilar(c)
+    if (satirlar.length) out.push({ tur: 'aranmadi', satirlar })
+  }
   // Ekler — Fotoğraflar: imzalı Sonuç'tan önce (imza tüm ekleri kapsar); rapora eklenecek ek yoksa bölüm yok
   if (dahil(EKLER_BOLUMU.id)) {
     const ek = raporEkleri(c, out.flatMap((b) => (b.tur === 'kartlar' ? b.list : [])))

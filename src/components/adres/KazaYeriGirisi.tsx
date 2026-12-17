@@ -7,6 +7,7 @@
  *  - "Konumumu kullan": cihazın şu anki konumu (isteğe bağlı); harita: tıkla / sürükle; il / ilçe seçimi haritayı yerel tablodan ortalar
  *  - Çevrimiçi adres arama (Nominatim) yalnız yönetici izin verdiyse ve yalnız düğmeyle (Ayarlar › Genel)
  */
+import { alanEtiketi } from '@/content/alanEtiketleri'
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -23,7 +24,7 @@ import { computeGunes } from '@/modules/gunes-etkenligi/compute'
 import type { HaritaMerkezi } from '@/components/harita/KonumHaritasi'
 
 const KonumHaritasi = lazy(() => import('@/components/harita/KonumHaritasi'))
-const LABEL: Record<string, string> = Object.fromEntries((INPUT_FIELDS.grs1 as { path: string; label: string }[]).map((f) => [f.path, f.label]))
+const LABEL: Record<string, string> = Object.fromEntries((INPUT_FIELDS.grs1 as { path: string; label: string }[]).map((f) => [f.path, alanEtiketi(f.path, f.label)]))
 const GUNES = 'gunes-etkenligi'
 
 type Kutu = (path: string, node: ReactNode) => ReactNode
@@ -116,7 +117,7 @@ export function KazaYeriGirisi({ kutu }: { kutu: Kutu }) {
       ...(oneri.noKmMevki ? { 'kazaYeri.noKmMevki': oneri.noKmMevki } : {}),
       ...(a !== undefined ? { 'kazaYeri.adres': a } : {}),
     })
-    setOneri(null); setDurum({ metin: elle ? 'Adres parçaları yazıldı. 1.7 Adres elle düzeltilmiş olduğu için değiştirilmedi.' : 'Adres parçaları yazıldı; lütfen denetleyin.' })
+    setOneri(null); setDurum({ metin: elle ? 'Adres parçaları yazıldı. Adres elle düzeltilmiş olduğu için değiştirilmedi.' : 'Adres parçaları yazıldı; lütfen denetleyin.' })
   }
   const sorgu = aramaSorgusu({ ...parcalar, mahalle: mahalle || eskiMahalle, ilce, il, serbest: parcalar.caddeSokak || parcalar.noKmMevki ? '' : c.kazaYeri.adres })
   const ileriAramaYap = async () => {
@@ -146,8 +147,8 @@ export function KazaYeriGirisi({ kutu }: { kutu: Kutu }) {
           hint={!mahalle && eskiMahalle ? <>Eski kayıt (1.6): <b>{eskiMahalle}</b> <button type="button" className="text-camgobegi hover:underline" onClick={() => setField('dosya.mahalle', eskiMahalle)}>Bunu kullan</button></> : mahalleler.length ? `${mahalleler.length} mahalle / köy; listede yoksa elle yazın` : undefined}>
           <AramaliSecim serbest options={mahalleler} value={mahalle} onChange={(v) => setField('dosya.mahalle', v)} placeholder={eskiMahalle || 'Mahalle / köy'} aria-label="Mahalle / köy" />
         </Field>)}
-        {kutu('kazaYeri.caddeSokak', <Field label="1.7 · CADDE / SOKAK / YOL" source="kazaYeri.caddeSokak"><TextInput value={String(parcalar.caddeSokak ?? '')} onChange={(v) => parcaYaz('caddeSokak', v)} placeholder="Atatürk Bulvarı · Ankara–Konya yolu" aria-label="Cadde / sokak" autoComplete="off" /></Field>)}
-        {kutu('kazaYeri.noKmMevki', <Field label="1.7 · NO / KM / MEVKİ" source="kazaYeri.noKmMevki" hint="Sayı yazılırsa “No:” eklenir."><TextInput value={String(parcalar.noKmMevki ?? '')} onChange={(v) => parcaYaz('noKmMevki', v)} placeholder="120 · km 12+300 · Kırkpınar mevkii" aria-label="No / km / mevki" autoComplete="off" /></Field>)}
+        {kutu('kazaYeri.caddeSokak', <Field label="Cadde / sokak / yol" source="kazaYeri.caddeSokak"><TextInput value={String(parcalar.caddeSokak ?? '')} onChange={(v) => parcaYaz('caddeSokak', v)} placeholder="Atatürk Bulvarı · Ankara–Konya yolu" aria-label="Cadde / sokak" autoComplete="off" /></Field>)}
+        {kutu('kazaYeri.noKmMevki', <Field label="No / km / mevki" source="kazaYeri.noKmMevki" hint="Sayı yazılırsa “No:” eklenir."><TextInput value={String(parcalar.noKmMevki ?? '')} onChange={(v) => parcaYaz('noKmMevki', v)} placeholder="120 · km 12+300 · Kırkpınar mevkii" aria-label="No / km / mevki" autoComplete="off" /></Field>)}
         {kutu('kazaYeri.adres', <Field label={LABEL['kazaYeri.adres'] ?? 'Adres'} 
           hint={elle ? <>Elle düzeltildi; parçalar değişince korunur. <button type="button" className="text-camgobegi hover:underline" onClick={() => setField('kazaYeri.adres', adresBirlestir(parcalar))}>Parçalardan yeniden oluştur</button></> : 'Cadde / sokak ve no / km / mevkiden oluşur; elle düzeltilebilir.'}>
           <TextInput value={String(c.kazaYeri.adres ?? '')} onChange={(v) => setField('kazaYeri.adres', v)} aria-label="Adres" />
@@ -221,7 +222,7 @@ function KoordinatAlani({ konum, onKonum }: { konum?: { lat: number; lon: number
     else if (x !== undefined && y !== undefined && !koordinatDenetle(x, y).hata) onKonum({ lat: x, lon: y })
   }
   return (
-    <Field label="1.7a-KONUM (ENLEM / BOYLAM)" source="kazaYeri.konum"
+    <Field label="Konum (enlem / boylam)" source="kazaYeri.konum"
       hint={bicim ? <span className="text-red-700">Ondalık derece yazın (ör. 40,018600). Derece-dakika-saniye kabul edilmez.</span>
         : d.hata ? <span className="text-red-700">{d.hata}</span>
         : d.uyari ? <span className="text-amber-800">{d.uyari}</span>

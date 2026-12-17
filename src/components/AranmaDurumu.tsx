@@ -10,6 +10,7 @@ import type { ReactNode } from 'react'
 import { useCaseStore } from '@/store/caseStore'
 import { cn } from '@/ui/cn'
 import { EtkiliIsaret } from '@/components/EtkiliUyari'
+import { ARANMADI_NEDENLERI, raporAlanAdi } from '@/engine/aranma'
 
 /** Küçük anahtar: açık = Arandı (varsayılan), kapalı = Aranmadı */
 export function AranmaAnahtari({ path }: { path: string }) {
@@ -28,6 +29,29 @@ export function AranmaAnahtari({ path }: { path: string }) {
   )
 }
 
+/** Aranmadı alanın nedeni ve "rapora açıklama ekle" seçimi (rapordaki cümle: src/engine/aranma.ts) */
+function AranmadiNeden({ path }: { path: string }) {
+  const kayit = useCaseStore((s) => s.caseData.aranmadiNeden?.[path])
+  const yaz = useCaseStore((s) => s.aranmadiNedenYaz)
+  const neden = ARANMADI_NEDENLERI.find((n) => n.id === kayit?.neden) ?? ARANMADI_NEDENLERI[0]
+  return (
+    <div className="mt-1 rounded-md border border-dashed border-krem-200 bg-white/70 p-1.5 text-[11px]" data-testid="aranmadi-neden">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <label className="inline-flex items-center gap-1 text-gri">Neden
+          <select className="rounded border border-krem-200 bg-white px-1 py-0.5 text-[11px] text-murekkep max-sm:min-h-11" value={neden.id} onChange={(e) => yaz(path, { neden: e.target.value })} aria-label="Aranmama nedeni">
+            {ARANMADI_NEDENLERI.map((n) => <option key={n.id} value={n.id}>{n.ad}</option>)}
+          </select>
+        </label>
+        <label className="inline-flex cursor-pointer items-center gap-1 text-gri max-sm:min-h-11" title="Raporda Sonuç'tan önce, araştırılamayan / tespit edilemeyen hususlar bölümünde hukuki açıklama olarak yer alır">
+          <input type="checkbox" className="h-3.5 w-3.5 accent-lacivert" checked={!!kayit?.rapor} onChange={(e) => yaz(path, { rapor: e.target.checked })} />
+          Rapora açıklama ekle
+        </label>
+      </div>
+      {kayit?.rapor && <p className="mt-1 italic text-gri" data-testid="aranmadi-cumle">Raporda: {neden.cumle(raporAlanAdi(path))}</p>}
+    </div>
+  )
+}
+
 /**
  * Alanı saran kutu: üstte girdi (Aranmadı ise `fieldset disabled` ile kilitli), altta Arandı/Aranmadı anahtarı ve
  * (istenirse) "Etkili olabilir" işareti. Aranmadı alanda etkili işareti gösterilmez.
@@ -41,6 +65,7 @@ export function AranmaKutusu({ path, etkili, id, className, children }: { path: 
         <AranmaAnahtari path={path} />
         {etkili && !aranmadi && <EtkiliIsaret path={path} />}
       </div>
+      {aranmadi && <AranmadiNeden path={path} />}
     </div>
   )
 }

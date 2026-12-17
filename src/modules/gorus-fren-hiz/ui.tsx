@@ -38,7 +38,7 @@ export function GfhVeriGirisi({ idx }: { idx: number }) {
     <section id="gfh-veri" className="mt-6 rounded-lg border border-camgobegi/40 bg-white p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="font-semibold text-lacivert">{GFH.baslik} <Badge tone="cam" className="ml-1">modül</Badge></h3>
+          <h3 className="font-semibold text-lacivert">{GFH.baslik.replace(/^\s*ST-02\s*\|\s*/, '')} <Badge tone="cam" className="ml-1">modül</Badge></h3>
           <p className="text-[11px] text-gri">{GFH.not}</p>
         </div>
         <Link to="/analiz/yer-istatistik#gfh" className="btn-outline !py-1 text-xs">Sonuçlar ve detay inceleme →</Link>
@@ -163,7 +163,7 @@ export function GfhDetay() {
     <section id="gfh" className="kart mt-5 scroll-mt-20 p-4">
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h3 className="text-base font-semibold text-lacivert">{GFH.baslik} <Badge tone="cam" className="ml-1">modül</Badge></h3>
+          <h3 className="text-base font-semibold text-lacivert">{GFH.baslik.replace(/^\s*ST-02\s*\|\s*/, '')} <Badge tone="cam" className="ml-1">modül</Badge></h3>
           <p className="max-w-4xl text-[11px] text-gri">{GFH.not}</p>
         </div>
         <Link to="/dosya/veri#gfh-veri" className="btn-outline !py-1 text-xs">Ölçüm girdileri (Veri Girişi) →</Link>

@@ -1,5 +1,5 @@
 /**
- * Ayna Görüş Analizi girdileri — Veri Girişi › 5. Araçlar › "Ayna Görüş Analizi" (araclar[i].ayna.<anahtar>).
+ * Ayna Görüş Analizi girdileri — Veri Girişi › Araçlar › "Ayna Görüş Analizi" (araclar[i].ayna.<anahtar>).
  * Araç i gözlemcidir (sürücüsü suruculer[i]); her araç için bir hedef analizi yapılır.
  * Veri şablonu (Excel) ve "Etkili olabilir" işareti bu listeyi kullanır. Ağır bağımlılık içermez (etkili.ts bunu içe aktarır).
  */

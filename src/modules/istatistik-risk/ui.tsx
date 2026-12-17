@@ -26,7 +26,7 @@ function useIr() {
   return { c, settings, ref, ...useMemo(() => irCozumle(c, settings, ref), [c, settings, ref]) }
 }
 
-/** Veri Girişi › 1. Kaza Yer ve Zamanı ana alanları: "KGM kara nokta listesinde mi?" (Evet / Hayır / Belirlenemedi …) ve dayanak belge.
+/** Veri Girişi › Kaza Yer ve Zamanı ana alanları: "KGM kara nokta listesinde mi?" (Evet / Hayır / Belirlenemedi …) ve dayanak belge.
  *  Modül kapalı olsa da görünür; rapor cümlesi İstatistik ve Risk bölümünde kurulur. */
 export function KgmKaraNoktaGirisi() {
   const c = useCaseStore((s) => s.caseData)
@@ -48,7 +48,7 @@ export function KgmKaraNoktaGirisi() {
   )
 }
 
-/** Veri Girişi › 1. Kaza Yer ve Zamanı: kesim kaza verisi (İstatistik ve Risk modülü). */
+/** Veri Girişi › Kaza Yer ve Zamanı: kesim kaza verisi (İstatistik ve Risk modülü). */
 export function IrVeriGirisi() {
   return useIrAcik() ? <IrVeriBlogu /> : null
 }
@@ -213,7 +213,7 @@ export function IrPage() {
       <section className="kart mt-5 p-4" data-ir-rapor>
         <h3 className="mb-2 text-base font-semibold text-lacivert">Rapor metni (önizleme)</h3>
         {irRaporVar(c) ? <>{paragraflar.map((p, i) => <p key={i} className="mb-1.5 text-sm">{p}</p>)}<p className="text-[11px] italic text-gri">{ayar.metinler.sinirlama}</p></> : <p className="text-sm text-gri">Bu dosyada kesim verisi girilmediği için bölüm rapora girmez.</p>}
-        <p className="mt-2 text-[11px] text-gri">Metin şablonları: Ayarlar › Katsayılar ve Sabitler › İstatistik ve Risk. Veri: <Link className="text-camgobegi hover:underline" to="/dosya/veri#ir-veri">Veri Girişi › 1. Kaza Yer ve Zamanı</Link>.</p>
+        <p className="mt-2 text-[11px] text-gri">Metin şablonları: Ayarlar › Katsayılar ve Sabitler › İstatistik ve Risk. Veri: <Link className="text-camgobegi hover:underline" to="/dosya/veri#ir-veri">Veri Girişi › Kaza Yer ve Zamanı</Link>.</p>
       </section>
 
       <Drawer open={neden} onClose={() => setNeden(false)} title="Neden? — İstatistik ve Risk hesapları">

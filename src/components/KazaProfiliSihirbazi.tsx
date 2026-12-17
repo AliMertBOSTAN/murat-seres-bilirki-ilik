@@ -2,6 +2,7 @@
  * Kaza Profili sihirbazı (Veri Girişi › "Kaza Profili" düğmesi). Sorular ve kurallar: src/engine/kazaProfili.ts.
  * Cevaplar seçilirken altta "uygulanacaklar" özeti canlı güncellenir; "Uygula" tek adımda dosyaya yazar.
  */
+import { alanEtiketi } from '@/content/alanEtiketleri'
 import { useEffect, useMemo, useState } from 'react'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -12,7 +13,7 @@ import { cn } from '@/ui/cn'
 
 const ETIKET: Record<string, string> = Object.fromEntries(
   [...(INPUT_FIELDS as unknown as { grs1: { path: string; label: string }[] }).grs1, ...(INPUT_FIELDS as unknown as { legacy: { path: string; label: string }[] }).legacy]
-    .map((f) => [f.path, f.label.replace(/^\s*[\d.]+\s*[-–.]?\s*/, '').replace(/\)$/, '').trim()]),
+    .map((f) => [f.path, alanEtiketi(f.path, f.label)]),
 )
 const VARLIK_ADI: Record<string, [string, string]> = { araclar: ['araç', 'Araç'], suruculer: ['sürücü', 'Sürücü'], yayalar: ['yaya', 'Yaya'], yolcular: ['yolcu', 'Yolcu'] }
 const ek = { istatistik: 'Ambulans geliş saati', ilkYardim: 'İlk yardım' }

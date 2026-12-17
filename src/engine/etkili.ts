@@ -6,6 +6,7 @@
  * tutulur. O alana bağlı kartlarda (Veri Girişi alanından beslenen ya da alanın ST-02 karşılığı olan kart) ve ilgili
  * bölüm sayfasının üstünde uyarı gösterilir. Bu bir değerlendirme notudur; kartın durumunu (ETKEN vb.) değiştirmez.
  */
+import { alanEtiketi } from '@/content/alanEtiketleri'
 import { INPUT_FIELDS } from '@/content'
 import type { CaseData, EntityKind } from '@/model/case'
 import type { FactorDef } from './types'
@@ -34,7 +35,7 @@ export const etkiliMi = (c: CaseData, yol: string) => (c.etkili ?? []).includes(
 
 export function etiket(yol: string): string {
   const f = ALAN_BY_PATH.get(sablonYolu(yol))
-  return (f?.label ?? yol).replace(/^\s*[\d.]+\s*-\s*/, '').trim()
+  return f ? alanEtiketi(sablonYolu(yol), f.label) : yol
 }
 export function kodluEtiket(yol: string): string {
   return (ALAN_BY_PATH.get(sablonYolu(yol))?.label ?? yol).trim()

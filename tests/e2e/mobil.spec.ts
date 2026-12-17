@@ -69,7 +69,7 @@ for (const boyut of [{ width: 390, height: 844 }, { width: 360, height: 800 }]) 
       expect(kutu.height).toBeGreaterThanOrEqual(44)
       await menudenGit(page, /^Veri Girişi/, /\/dosya\/veri$/)
       // Sekmeler tek satırda kayar; her sekmede sayfa yatay kaymaz
-      for (const sekme of [/^1\. Kaza Yer/, /^4\. Sürücüler/, /^5\. Araçlar/]) {
+      for (const sekme of [/^Kaza Yer/, /^Sürücüler/, /^Araçlar/]) {
         await page.getByRole('tab', { name: sekme }).click()
         await expect(page.getByRole('tab', { name: sekme })).toHaveAttribute('aria-selected', 'true')
         await yatayKaydirmaYok(page)

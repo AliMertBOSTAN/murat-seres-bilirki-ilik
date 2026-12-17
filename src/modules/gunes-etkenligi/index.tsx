@@ -62,7 +62,7 @@ function GunesPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="2.2 Gunes_Etkenligi_Model.xlsx" title="Güneş Etkenliği (Solar Glare)" subtitle="Kaza anında güneşin sürücünün görüşünü kamaştırıp kamaştırmadığını inceler. Tarih, saat ve konum Veri Girişi › 1. Kaza Yer ve Zamanı'ndan, araçların seyir yönü Araçlar sekmesinden gelir; güneş konumu ortak, görüş açısı (θ) her araç için ayrı hesaplanır." next={{ to: '/sonuc', label: 'Sonuç' }} />
+      <PageHeader sheet="2.2 Gunes_Etkenligi_Model.xlsx" title="Güneş Etkenliği (Solar Glare)" subtitle="Kaza anında güneşin sürücünün görüşünü kamaştırıp kamaştırmadığını inceler. Tarih, saat ve konum Veri Girişi › Kaza Yer ve Zamanı'ndan, araçların seyir yönü Araçlar sekmesinden gelir; güneş konumu ortak, görüş açısı (θ) her araç için ayrı hesaplanır." next={{ to: '/sonuc', label: 'Sonuç' }} />
       <Tabs tabs={tabs} value={tab} onChange={go} />
       <div className="kart mt-4 p-5">
         {tab === 'model' && (
@@ -98,7 +98,7 @@ function GunesPage() {
                   <Field label="Pitch °"><TextInput value={(c.suruculer[i]?.bakisEgimi as string) ?? ''} onChange={(v) => setField(`suruculer[${i}].bakisEgimi`, v)} placeholder={String(settings.gunes.varsayilanPitch)} /></Field>
                 </div>
               ))}
-              <p className="text-[11px] text-gri">Konum Veri Girişi › 1. Kaza Yer ve Zamanı'nda, seyir yönü Araçlar sekmesinde girilir. Sayılarda virgül ve nokta kabul edilir.</p>
+              <p className="text-[11px] text-gri">Konum Veri Girişi › Kaza Yer ve Zamanı'nda, seyir yönü Araçlar sekmesinde girilir. Sayılarda virgül ve nokta kabul edilir.</p>
             </div>
             <div>
               <div className="etiket mb-1">Konum ve yön (harita)</div>

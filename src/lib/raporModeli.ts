@@ -91,6 +91,11 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         if (diger.length) out.push({ tur: 'altbaslik', metin: 'Diğer ekler' }, { tur: 'tablo', basliklar: ['Ek', 'Bölüm', 'Açıklama'], satirlar: diger.map((o) => [`${o.meta.name} (${boyutMetni(o.meta.size)})`, o.grup, o.meta.aciklama ?? '']) })
         break
       }
+      case 'aranmadi':
+        out.push({ tur: 'baslik', metin: 'ARAŞTIRILAMAYAN / TESPİT EDİLEMEYEN HUSUSLAR' },
+          { tur: 'paragraf', metin: 'Aşağıdaki hususlar dosya kapsamında araştırılamamış, tespit veya belirlenememiş ya da inceleme konusu dışında kalmış olup değerlendirmede bu durum dikkate alınmıştır:' },
+          ...b.satirlar.map((s, i): DocxBlok => ({ tur: 'paragraf', metin: `${i + 1}. ${s.cumle}` })))
+        break
       case 'sonuc':
         out.push({ tur: 'baslik', metin: 'SONUÇ' },
           { tur: 'paragraf', metin: [{ metin: 'Yapılan incelemede ' }, { metin: String(summary.etken), kalin: true }, { metin: ' etken, ' }, { metin: String(summary.incelenmeli), kalin: true }, { metin: ` incelenmeli başlık tespit edilmiştir (toplam ${summary.count ?? summary.rows.length}).` }] },

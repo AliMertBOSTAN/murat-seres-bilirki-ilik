@@ -30,6 +30,8 @@ import { getPath } from '@/engine/path'
 import { weekdayTR, formatDateTR, formatTimeTR } from '@/engine/excel-compat'
 import { Field, TextInput, ComboInput, Tabs, PageHeader, Badge, Segmented, Bilgi } from '@/ui/primitives'
 import { alanAciklamasi } from '@/content/alanAciklamalari'
+import { alanEtiketi, cumleDuzeni } from '@/content/alanEtiketleri'
+import { numarasiz } from '@/lib/etiket'
 import { ENTITY_KINDS, type EntityKind } from '@/model/case'
 
 interface FieldDef { row: number; path: string; kind: string; section: string; label: string; labelFromV1?: boolean; listId: string | null; options: string[] | null; st02FactorId?: string | null; entityCols?: string[] | null }
@@ -55,7 +57,7 @@ const EK_GIZLI = new Set([
   'yolcular[].adi', // 7.1
 ])
 /** "10.1. OLUŞ ŞEKLİNE GÖRE KAZA TÜRLERİ" → "OLUŞ ŞEKLİNE GÖRE KAZA TÜRLERİ" (eski numaralar yeni numaralarla karışmasın) */
-const ekEtiket = (l: string) => l.replace(/^\s*\d+(\.\d+)*\.?\s*/, '').replace(/\)\s*$/, (m) => (l.includes('(') ? m : '')).replace(/\bARÇA\b/, 'ARAÇ').replace(/HARKET/, 'HAREKET').replace(/DURMU$/, 'DURUMU').trim()
+// Başlık biçimi: src/content/alanEtiketleri.ts (numarasız, cümle düzeni, yazım düzeltmeli)
 /** Yan yana gösterilen alan çiftleri (ilk alanın yerinde ikisi birlikte): 3.1 Yolun sınıfı (idari) | 3.3 Yolun tipi */
 const YAN_YANA: Record<string, string> = { 'yolCevre.yolSinifi': 'yolCevre.yolTipi' }
 const YAN_YANA_IKINCI = new Set(Object.values(YAN_YANA))
@@ -157,22 +159,24 @@ export function VeriPage() {
   const kind = SECTION_KIND[tab]
   const entityKind = ENTITY_KINDS.find((k) => k.kind === kind)
   const rows = FIELDS.filter((f) => f.section === section.id)
-  const legacyRows = LEGACY.filter((f) => f.section === section.id && !EK_GIZLI.has(f.path)).map((f) => ({ ...f, label: ekEtiket(f.label) }))
+  const legacyRows = LEGACY.filter((f) => f.section === section.id && !EK_GIZLI.has(f.path))
   const idx = entityKind ? entityIdx[entityKind.kind] : 0
 
   const renderField = (f: { path: string; kind: string; label: string; listId: string | null; options?: string[] | null; localOptions?: string[] | null; row?: number; v1Row?: number; entityCols?: string[] | null; st02FactorId?: string | null }, path: string, legacy = false) => {
     const value = getPath(c, path) as string | number | undefined
     const set = (v: unknown) => setField(path, v)
-    let label = f.label || path.split('.').pop() || ''
+    // Ham etiket (taraf türü / tarih tanıma için) ve ekranda gösterilen tek biçimli başlık
+    let ham = f.label || path.split('.').pop() || ''
     const bilgi = alanAciklamasi(f.path)
     const slot = /^taraflar\.slot(\d+)$/.exec(path)
-    if (slot) label = labelSet.labels[+slot[1] - 1] || label
+    if (slot) ham = labelSet.labels[+slot[1] - 1] || ham
+    const label = slot ? cumleDuzeni(ham) : alanEtiketi(f.path, ham)
     const col = f.kind === 'scalar' || f.kind === 'derived' || f.kind === 'mirror' ? 'D' : ENTITY_COL(f, Number(/\[(\d+)\]/.exec(path)?.[1] ?? 0))
     const source = legacy ? `Tanım ek alanı (satır ${f.v1Row})` : `Grş 1!${col}${f.row}`
     // Taraflar: tarih alanları takvimden; taraf alanlarına "+" ile birden fazla kişi
     if (slot) {
-      if (/TARİH/i.test(label)) return <Field label={label} bilgi={bilgi} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
-      if (TARAF_RE.test(label)) {
+      if (/TARİH/i.test(ham)) return <Field label={label} bilgi={bilgi} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
+      if (TARAF_RE.test(ham)) {
         const ekPath = `${path}_ek`
         const ekler = (getPath(c, ekPath) as string[] | undefined) ?? []
         const setEk = (arr: string[]) => setField(ekPath, arr)
@@ -207,12 +211,12 @@ export function VeriPage() {
       const ustYol = (ust?.valueSource as { path?: string } | undefined)?.path
       const ustDeger = ustYol ? getPath(c, ustYol) : undefined
       if (ustYol && !kosulSecimEslesir(st02, ustDeger)) {
-        return <Field label={label} bilgi={bilgi} source={source} hint={<>Yalnız <a className="text-camgobegi hover:underline" href={`#${ustYol}`}>{INPUT_LABELS_V[ustYol] ?? ust?.title}</a> alanında "{st02.kosul.siniflar.join(' / ')}" (ya da birleşik yapı) seçilince açılır.</>}>
+        return <Field label={label} bilgi={bilgi} source={source} hint={<>Yalnız <a className="text-camgobegi hover:underline" href={`#${ustYol}`}>{INPUT_LABELS_V[ustYol] ? alanEtiketi(ustYol, INPUT_LABELS_V[ustYol]) : ust?.title}</a> alanında "{st02.kosul.siniflar.join(' / ')}" (ya da birleşik yapı) seçilince açılır.</>}>
           <div className="rounded-md border border-dashed border-krem-200 px-2 py-1.5 text-xs italic text-gri">{ustDeger ? `Üst seçim: ${String(ustDeger)} — bu alan gerekmiyor` : 'Üst seçim yapılmadı'}{value ? ` (kayıtlı değer korunuyor: ${String(value)})` : ''}</div>
         </Field>
       }
     }
-    const hint = st02 && !veriGirisi ? <span>ST-02 kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{st02.title}</a></span> : undefined
+    const hint = st02 && !veriGirisi ? <span>İnceleme kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{cumleDuzeni(numarasiz(st02.title))}</a></span> : undefined
     if (f.listId === 'inceleme-durumu' || f.listId === 'tanim-d23-d32' || f.listId === 'tanim-d23-d30') return <Field label={label} bilgi={bilgi} source={source} hint={hint}><Segmented options={listItems('inceleme-durumu', settings.listOverrides)} value={String(value ?? '')} onChange={set} size="xs" /></Field>
     if (COKLU_SECIMLI.has(f.path) && options.length > 0) {
       // ST-02 sınıf kodları (ÇEV-01.04 …): eski dosyalarda kod olarak saklanmış değer de işaretli görünür
@@ -242,7 +246,7 @@ export function VeriPage() {
     <div className="mx-auto max-w-6xl">
       <PageHeader title="Ana Veri Girişi" subtitle={<>Kazaya ait bilgileri sekmeler hâlinde girin: taraflar, yer ve zaman, gün / hava / yol, sürücüler, araçlar, yayalar, yolcular. Yeni bir dosyada önce <b>Kaza Profili</b>'ni doldurun: araç ve kişileri hazırlar, bu kazada gerekmeyen kutucukları kapatır. Başlıkların yanındaki <b>i</b> işaretine gelince o maddenin ne olduğu görünür; dosyada bulunmayan bir bilgi için kutucuğun altındaki anahtarı <b>Aranmadı</b> yapın.</>} next={veriGirisi ? { to: '/atama', label: 'Bilirkişiye Ata' } : { to: '/rapor/aciklamalar', label: '1. Açıklamalar' }}
         actions={<><Link to="/dosya/ekler" className="btn-outline !py-1 text-xs" title="Olay yeri fotoğrafları, kroki, tutanak">Fotoğraflar · Ekler{c.ekler?.length ? ` (${c.ekler.length})` : ''}</Link><button type="button" className="btn-primary !py-1 text-xs" data-testid="kaza-profili-ac" onClick={() => profilAc(true)} title="Birkaç soruyla araç / kişi sayısını hazırlar, gerekmeyen kutucukları Aranmadı yapar">Kaza Profili{c.kazaProfili ? ' ✓' : ''}</button></>} />
-      <Tabs tabs={[...SECTIONS.map((s) => ({ id: s.id, label: s.title, count: SECTION_KIND[s.id] ? c[SECTION_KIND[s.id]!].length : undefined })), ...(izAcik ? [{ id: 'izler', label: 'İzler', count: izVerisi(c).izler.length }] : [])]} value={tab} onChange={setTab} />
+      <Tabs tabs={[...SECTIONS.map((s) => ({ id: s.id, label: numarasiz(s.title), count: SECTION_KIND[s.id] ? c[SECTION_KIND[s.id]!].length : undefined })), ...(izAcik ? [{ id: 'izler', label: 'İzler', count: izVerisi(c).izler.length }] : [])]} value={tab} onChange={setTab} />
       {tab === 'izler' ? <div className="kart mt-4 p-5"><IzVeriGirisi /></div> : <div className="kart mt-4 p-5">
         {tab === 'taraflar' && <div className="mb-4 flex items-center gap-2 text-xs text-gri">Etiket seti: <Badge tone="altin">{labelSet.title}</Badge> <span>(Giriş sayfasındaki dosya türüne göre: ceza, hukuk, savcılık, icra)</span></div>}
         {entityKind && (
@@ -269,7 +273,7 @@ export function VeriPage() {
                 : f.path === 'dosya.il'
                 ? <KazaYeriGirisi key="kaza-yeri-adres" kutu={(p, node) => <AlanKutusu f={{ path: p }} path={p}>{node}</AlanKutusu>} />
                 : f.path === 'araclar[].markaRenkTip'
-                  ? <div key={f.row} className="sm:col-span-2 lg:col-span-3"><AlanKutusu f={f} path={withIdx(f.path)}><MarkaRenkTipGirisi idx={idx} label={f.label} source={settings.showExcelRefs ? `Grş 1!${ENTITY_COL(f, idx)}${f.row} ← ST.02 vtbn1 (5.1 / 5.2 / 5.3)` : undefined} /></AlanKutusu></div>
+                  ? <div key={f.row} className="sm:col-span-2 lg:col-span-3"><AlanKutusu f={f} path={withIdx(f.path)}><MarkaRenkTipGirisi idx={idx} label={alanEtiketi(f.path, f.label)} source={settings.showExcelRefs ? `Grş 1!${ENTITY_COL(f, idx)}${f.row} ← ST.02 vtbn1 (5.1 / 5.2 / 5.3)` : undefined} /></AlanKutusu></div>
                   : <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
             </div>
             {tab === 'yer-zaman' && <KgmKaraNoktaGirisi />}

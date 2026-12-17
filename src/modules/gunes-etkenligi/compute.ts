@@ -12,8 +12,8 @@ export function computeGunes(caseData: ReturnType<typeof useCaseStore.getState>[
   const time = String(caseData.kazaYeri.saat ?? '').slice(0, 5)
   // Konum Veri Girişi'nden (kazaYeri.konum); eski dosyalarda yalnız modülde girilmişse o kullanılır
   const konum = caseData.kazaYeri.konum?.lat !== undefined ? caseData.kazaYeri.konum : m.konum
-  if (!date || !time) return { ok: false, reason: 'Kaza tarihi ve saati gerekli (Veri Girişi › 1. Kaza Yer ve Zamanı).', araclar: [] }
-  if (!konum || konum.lat === undefined || konum.lon === undefined) return { ok: false, reason: 'Kaza yeri konumu (enlem / boylam) gerekli — Veri Girişi › 1. Kaza Yer ve Zamanı › Kaza yeri konumu.', araclar: [] }
+  if (!date || !time) return { ok: false, reason: 'Kaza tarihi ve saati gerekli (Veri Girişi › Kaza Yer ve Zamanı).', araclar: [] }
+  if (!konum || konum.lat === undefined || konum.lon === undefined) return { ok: false, reason: 'Kaza yeri konumu (enlem / boylam) gerekli — Veri Girişi › Kaza Yer ve Zamanı › Kaza yeri konumu.', araclar: [] }
   const sun = solarPosition({ date, time, utcOffset: m.utcOfset ?? settings.gunes.varsayilanUtcOfset, lat: Number(konum.lat), lon: Number(konum.lon) })
   const bands = settings.gunes.thetaBands as ThetaBand[]
   const araclar = caseData.araclar.map((a, i) => {

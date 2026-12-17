@@ -36,6 +36,8 @@ export interface CaseData {
   etkili?: string[]
   /** Veri girişinde "Aranmadı" yapılan alanların somut yolları: kutu devre dışı, eksik alan sayılmaz (src/engine/aranma.ts). */
   aranmadi?: string[]
+  /** Aranmadı nedeni ve rapora açıklama eklensin mi (somut yol → kayıt; src/engine/aranma.ts) */
+  aranmadiNeden?: Record<string, { neden?: string; rapor?: boolean }>
   /** Kaza Profili sihirbazının son cevapları (src/engine/kazaProfili.ts) */
   kazaProfili?: Record<string, unknown>
   [k: string]: unknown

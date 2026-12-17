@@ -65,7 +65,7 @@ export function KavsakSvg({ kollar, araclar = [], boyut = 220 }: { kollar: Kavsa
   )
 }
 
-/** Veri Girişi › 2–3. Gün, Hava ve Yol Elemanları: kavşak ayrıntısı (kollar, kontrol, sinyal). */
+/** Veri Girişi › Gün, Hava ve Yol Elemanları: kavşak ayrıntısı (kollar, kontrol, sinyal). */
 export function KavsakDosyaGirisi() {
   const acik = useKavsakAcik()
   const c = useCaseStore((s) => s.caseData)
@@ -112,7 +112,7 @@ export function KavsakAracGirisi({ idx }: { idx: number }) {
   return (
     <section id="kavsak-arac" className="mt-6 rounded-lg border border-camgobegi/40 bg-white p-4">
       <h3 className="mb-1 font-semibold text-lacivert">Kavşak Analizi — {idx + 1}. araç <Badge tone="cam" className="ml-1">modül</Badge></h3>
-      <p className="mb-3 text-[11px] text-gri">Kollar 2–3. Gün, Hava ve Yol Elemanları sekmesindeki "Kavşak ayrıntısı"nda tanımlanır. Hız ve durma mesafesi Görüş – Fren İzi – Hız modülünden alınır.</p>
+      <p className="mb-3 text-[11px] text-gri">Kollar Gün, Hava ve Yol Elemanları sekmesindeki "Kavşak ayrıntısı"nda tanımlanır. Hız ve durma mesafesi Görüş – Fren İzi – Hız modülünden alınır.</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{ARAC_ALANLARI.map((a) => <Alan key={a.key} a={a} path={`araclar[${idx}].kavsak.${a.key}`} />)}</div>
     </section>
   )
@@ -160,7 +160,7 @@ export function KavsakSayfasi({ manifestAd, aciklama }: { manifestAd: string; ac
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader title={manifestAd} subtitle={aciklama} next={{ to: '/dosya/veri#kavsak-veri', label: 'Kavşak girdileri' }} />
-      {!r.veriVar && <div className="kart mb-4 p-4 text-sm text-gri">Kavşak verisi yok. <Link className="text-camgobegi hover:underline" to="/dosya/veri#kavsak-veri">Veri Girişi › 2–3. Gün, Hava ve Yol Elemanları › Kavşak ayrıntısı</Link> bölümünde kolları, <Link className="text-camgobegi hover:underline" to="/dosya/veri#kavsak-arac">Araçlar</Link> sekmesinde araçların kolunu ve hareketini girin.</div>}
+      {!r.veriVar && <div className="kart mb-4 p-4 text-sm text-gri">Kavşak verisi yok. <Link className="text-camgobegi hover:underline" to="/dosya/veri#kavsak-veri">Veri Girişi › Gün, Hava ve Yol Elemanları › Kavşak ayrıntısı</Link> bölümünde kolları, <Link className="text-camgobegi hover:underline" to="/dosya/veri#kavsak-arac">Araçlar</Link> sekmesinde araçların kolunu ve hareketini girin.</div>}
       <section className="kart mb-4 flex flex-col gap-4 p-4 md:flex-row" data-testid="kavsak-sonuc">
         <KavsakSvg kollar={v.kollar ?? []} araclar={r.araclar.map((a) => ({ kol: a.kolNo, ad: String(a.index + 1) }))} boyut={240} />
         <div className="min-w-0 flex-1 space-y-3">

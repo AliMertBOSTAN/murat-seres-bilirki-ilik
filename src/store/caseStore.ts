@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { GFH } from '@/modules/gorus-fren-hiz/compute'
 import { varlikSilindi } from '@/engine/etkili'
+import { nedenAnahtarlariniKaydir } from '@/engine/aranma'
 import type { KazaProfili, ProfilPlani } from '@/engine/kazaProfili'
 import { immer } from 'zustand/middleware/immer'
 import type { CaseData, EntityKind } from '@/model/case'
@@ -19,6 +20,7 @@ interface CaseStore {
   setFields: (patch: Record<string, unknown>) => void
   toggleEtkili: (path: string) => void
   toggleAranmadi: (path: string) => void
+  aranmadiNedenYaz: (path: string, kayit: { neden?: string; rapor?: boolean }) => void
   /** Kaza Profili sihirbazı: varlık sayıları, Aranmadı işaretleri ve boş alanların doldurulması tek adımda */
   kazaProfiliUygula: (profil: KazaProfili, plan: ProfilPlani) => void
   updateEntry: (factorId: string, entityIndex: number | null, patch: Partial<FactorEntry>) => void
@@ -103,6 +105,11 @@ export const useCaseStore = create<CaseStore>()(
       st.caseData.updatedAt = new Date().toISOString()
       schedulePersist(st.caseData as CaseData)
     }),
+    aranmadiNedenYaz: (path, kayit) => set((st) => {
+      st.caseData.aranmadiNeden = { ...(st.caseData.aranmadiNeden ?? {}), [path]: { ...(st.caseData.aranmadiNeden?.[path] ?? {}), ...kayit } }
+      st.caseData.updatedAt = new Date().toISOString()
+      schedulePersist(st.caseData as CaseData)
+    }),
     kazaProfiliUygula: (profil, plan) => set((st) => {
       const c = st.caseData
       // 1) Fazla (sondaki boş) kayıtlar silinir — işaret yolları yeniden numaralanır; 2) eksikler eklenir
@@ -112,6 +119,7 @@ export const useCaseStore = create<CaseStore>()(
           c[v.kind].splice(i, 1)
           if (c.etkili?.length) c.etkili = varlikSilindi(c.etkili, v.kind, i)
           if (c.aranmadi?.length) c.aranmadi = varlikSilindi(c.aranmadi, v.kind, i)
+          if (c.aranmadiNeden) c.aranmadiNeden = nedenAnahtarlariniKaydir(c.aranmadiNeden, v.kind, i)
         }
         for (let n = 0; n < v.eklenecek; n++) c[v.kind].push({})
       }
@@ -152,6 +160,7 @@ export const useCaseStore = create<CaseStore>()(
       st.caseData[kind].splice(index, 1)
       if (st.caseData.etkili?.length) st.caseData.etkili = varlikSilindi(st.caseData.etkili, kind, index)
       if (st.caseData.aranmadi?.length) st.caseData.aranmadi = varlikSilindi(st.caseData.aranmadi, kind, index)
+      if (st.caseData.aranmadiNeden) st.caseData.aranmadiNeden = nedenAnahtarlariniKaydir(st.caseData.aranmadiNeden, kind, index)
       const fk: Record<EntityKind, string> = { araclar: 'arac', suruculer: 'surucu', yayalar: 'yaya', yolcular: 'yolcu' }
       st.caseData.factorEntries = st.caseData.factorEntries.filter((e) => !(e.factorId.startsWith(fk[kind] + '.') && (e.entityIndex ?? 0) === index))
       schedulePersist(st.caseData as CaseData)

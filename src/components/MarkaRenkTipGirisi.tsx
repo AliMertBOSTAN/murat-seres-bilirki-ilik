@@ -1,4 +1,5 @@
 /** Veri Girişi › Araçlar › 5.3 Marka – Renk – Tip: iki form — kayıt alanları (metin) ve seçimler (renk durumu, araç tipi). */
+import { numarasiz } from '@/lib/etiket'
 import { useCaseStore } from '@/store/caseStore'
 import { getPath } from '@/engine/path'
 import { Select, TextInput } from '@/ui/primitives'
@@ -45,7 +46,7 @@ export function MarkaRenkTipGirisi({ idx, label, source }: { idx: number; label:
           <legend className="etiket mb-1">B · Sınıflandırma (listeden seçerek)</legend>
           {yapi.secimler.map((s) => (
             <label key={s.key} className="block min-w-0">
-              <span className="mb-0.5 block text-xs font-semibold text-bronz">{s.grup}</span>
+              <span className="mb-0.5 block text-xs font-semibold text-bronz">{numarasiz(s.grup.replace(/^\s*[\d.]+\s*—\s*/, ''))}</span>
               <Select name={`mrt-${s.key}`} className="max-w-full" options={s.secenekler.map((x) => ({ value: x.ad, label: `${x.kod} — ${x.ad}` }))} value={String(ayrinti[s.key] ?? '')} onChange={(v) => yaz(s.key, v)} />
             </label>
           ))}
