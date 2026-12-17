@@ -7,7 +7,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { FactorDef, FactorEntry, FactorResult, St02Entry } from '@/engine/types'
 import { listItems, loadLibraryRows, ALL_FACTORS, FACTOR_BY_ID } from '@/content'
-import { somutListesi, tedbirListesi, delilListesi } from '@/engine/st02'
+import { somutListesi, tedbirListesi, delilListesi, coklaParcala } from '@/engine/st02'
 import { CokluSecim } from '@/ui/CokluSecim'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -47,7 +47,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
   const t = def.sourceRef.titleRow
   const src = (col: string, off: number) => (settings.showExcelRefs && def.sourceRef.sheet && t ? `${def.sourceRef.sheet}!${col}${t + off}` : undefined)
   const bosDerece = !r.derece
-  const secilenSinif = e.sinif ?? (entry?.selectedValue as string | undefined) ?? result.value
+  const secilenSinif = (coklaParcala(result.value).length > 1 ? String(result.value) : undefined) ?? e.sinif ?? (entry?.selectedValue as string | undefined) ?? result.value
   // Kademeli seçim (ör. Eğimli yol: önce eğim yönü, sonra sınıf)
   const gruplar = useMemo(() => (st.kademeli ? [...new Set(st.siniflar.map((s) => s.grup).filter(Boolean))] : []), [st])
   const seciliSinifObj = st.siniflar.find((s) => s.ad === secilenSinif || s.kod === secilenSinif)
@@ -112,6 +112,12 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
               <div className="grid gap-2 sm:grid-cols-2">
                 <div><span className="mb-0.5 block text-[11px] text-gri">1. {st.kademeli}</span><Select options={gruplar} value={aktifGrup} onChange={(v) => { setGrupSecim(v); if (seciliSinifObj?.grup !== v) patchSt({ sinif: '' }) }} placeholder={`— ${st.kademeli.toLocaleLowerCase('tr-TR')} seçin —`} /></div>
                 <div><span className="mb-0.5 block text-[11px] text-gri">2. Durum</span><Select options={kademeliOps} value={seciliSinifObj?.grup === aktifGrup ? String(secilenSinif ?? '') : ''} onChange={(v) => patchSt({ sinif: v })} placeholder={aktifGrup ? '— seçin —' : `önce ${st.kademeli.toLocaleLowerCase('tr-TR')}`} disabled={!aktifGrup} /></div>
+              </div>
+            ) : coklaParcala(secilenSinif).length > 1 ? (
+              // Veri Girişi'nde çoklu seçim (ör. 2.3 Hava durumu): seçimler orada değiştirilir
+              <div data-testid="coklu-sinif" className="flex flex-wrap gap-1">
+                {coklaParcala(secilenSinif).map((x) => <span key={x} className="rounded bg-camgobegi-100 px-2 py-0.5 text-xs text-lacivert">{x}</span>)}
+                <span className="text-[11px] text-gri">(çoklu seçim — Veri Girişi'nde değiştirilir)</span>
               </div>
             ) : <Select options={sinifOptions} value={String(secilenSinif ?? '')} onChange={(v) => patchSt({ sinif: v })} placeholder="— sınıf seçin (Grş 1 değeri varsayılan) —" />}
             {altKartlar.length > 0 && <p className="mt-1 text-[11px] text-gri">Seçime göre açılan ayrıntı: {altKartlar.map((a) => `${a.kosul!.siniflar.join('/')} → ${a.displayCode} ${a.title.replace(/^\s*[\d.]+\s*/, '')}`).join(' · ')}. "Birleşik karakteristik yapı" hepsini açar.</p>}

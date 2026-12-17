@@ -12,6 +12,8 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { kosulSecimEslesir } from '@/engine/selectors'
 import { isaretlenebilir } from '@/engine/etkili'
 import { AranmaKutusu } from '@/components/AranmaDurumu'
+import { CokluSecim } from '@/ui/CokluSecim'
+import { coklaParcala, COKLU_AYRAC } from '@/engine/st02'
 import { GfhVeriGirisi } from '@/modules/gorus-fren-hiz/ui'
 import { IzVeriGirisi } from '@/modules/iz-analizi/ui'
 import { IZ_MODUL_ID } from '@/modules/iz-analizi/ayar'
@@ -41,6 +43,8 @@ const SECTION_KIND: Record<string, EntityKind | undefined> = { suruculer: 'suruc
 const ENTITY_COL = (f: { entityCols?: string[] | null }, idx: number) => f.entityCols?.[idx] ?? ['D', 'E', 'F'][idx] ?? 'D'
 
 /** Yapısal adres bloğunda (KazaYeriGirisi) gösterilen alanlar; blok dosya.il satırının yerinde durur */
+/** Birden çok seçenek seçilebilen alanlar: değer "A; B; C" metni olarak saklanır (kart her parçayı ayrı sınıflar). */
+const COKLU_SECIMLI = new Set(['yolCevre.havaDurumu'])
 const ADRES_BLOGU = new Set(['dosya.ilce', 'kazaYeri.mahalle', 'kazaYeri.adres'])
 const INPUT_LABELS_V: Record<string, string> = Object.fromEntries((INPUT_FIELDS as unknown as { grs1: { path: string; label: string }[] }).grs1.map((x) => [x.path, x.label]))
 
@@ -48,7 +52,7 @@ const INPUT_LABELS_V: Record<string, string> = Object.fromEntries((INPUT_FIELDS 
  *  Hesaplanan alanlarda (gün adı, saat yansıması) girdi olmadığından anahtar yoktur. */
 function AlanKutusu({ f, path, children }: { f: { path: string; kind?: string }; path: string; children: React.ReactNode }) {
   const on = useCaseStore((s) => (s.caseData.etkili ?? []).includes(path) && !(s.caseData.aranmadi ?? []).includes(path))
-  const cls = on ? '-m-1.5 rounded-lg border border-amber-400 bg-amber-50/60 p-1.5' : undefined
+  const cls = [on ? '-m-1.5 rounded-lg border border-amber-400 bg-amber-50/60 p-1.5' : '', COKLU_SECIMLI.has(f.path) ? 'sm:col-span-2' : ''].filter(Boolean).join(' ') || undefined
   if (f.kind === 'derived' || f.kind === 'mirror') return <div id={`alan-${f.path}`} className={cls}>{children}</div>
   return <AranmaKutusu id={`alan-${f.path}`} className={cls} path={path} etkili={isaretlenebilir(f.path)}>{children}</AranmaKutusu>
 }
@@ -195,6 +199,24 @@ export function VeriPage() {
     }
     const hint = st02 && !veriGirisi ? <span>ST-02 kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{st02.title}</a></span> : undefined
     if (f.listId === 'inceleme-durumu' || f.listId === 'tanim-d23-d32' || f.listId === 'tanim-d23-d30') return <Field label={label} source={source} hint={hint}><Segmented options={listItems('inceleme-durumu', settings.listOverrides)} value={String(value ?? '')} onChange={set} size="xs" /></Field>
+    if (COKLU_SECIMLI.has(f.path) && options.length > 0) {
+      // ST-02 sınıf kodları (ÇEV-01.04 …): eski dosyalarda kod olarak saklanmış değer de işaretli görünür
+      const items = options.map((o) => ({ kod: '', metin: String(o) }))
+      const kodlar = st02?.st02?.siniflar ?? []
+      const metne = (v: string) => kodlar.find((x) => x.kod && x.kod === v)?.ad ?? v
+      const secili = coklaParcala(value).map(metne)
+      // Field bir <label>; iç içe label kutucuk tıklamasını bozar → başlık ayrı
+      return (
+        <div>
+          <span className="mb-1 flex items-baseline justify-between gap-2"><span className="text-xs font-semibold text-lacivert">{label}</span>{settings.showExcelRefs && <span className="font-mono text-[10px] text-gri">{source} · çoklu seçim</span>}</span>
+          <div className="rounded-md border border-krem-200 bg-white p-2" data-testid="coklu-secim" data-path={path}>
+            <CokluSecim items={items} value={secili} cols={2} placeholder="Listede yoksa yazın…" unitLabel="seçili"
+              onChange={(list) => { const t = [...new Set(list.map(metne))]; set(t.length ? t.join(COKLU_AYRAC) : undefined) }} />
+          </div>
+          <span className="mt-1 block text-[11px] text-gri">Birden çok koşul seçilebilir (ör. yağmur + kar + sis).{hint ? <> · {hint}</> : null}</span>
+        </div>
+      )
+    }
     if (options.length > 0) return <Field label={label} source={`${source}${f.listId ? ' ← ' + f.listId : st02 ? ' ← Tanım bloğu' : ''}`} hint={hint}><ComboInput options={options} value={value ?? ''} onChange={set} /></Field>
     return <Field label={label} source={source} hint={hint}><TextInput value={value ?? ''} onChange={set} type={/modelYili|motorGucu|hiz$|frenUzunlugu|azamiHiz|daireNo|yolcuAdedi|belgeNo|boy$|kilo$/i.test(path) ? 'number' : 'text'} /></Field>
   }

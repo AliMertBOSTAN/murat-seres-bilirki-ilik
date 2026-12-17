@@ -19,6 +19,10 @@ import { decideStatus } from './status'
 const norm = (v: unknown) => String(v ?? '').trim()
 
 /** Sınıf eşlemesi: kod ya da ad (Excel'de B{t+15} bazen kod, bazen ad içerir; eşleşme büyük/küçük harf duyarsız, kırpılmış). */
+/** Çoklu seçim değeri: "A; B; C" (Veri Girişi çoklu seçimli alanları "; " ile birleştirir). Tek değer tek parçadır. */
+export const COKLU_AYRAC = '; '
+export const coklaParcala = (v: unknown): string[] => norm(v).split(/\s*;\s*/).map((x) => x.trim()).filter(Boolean)
+
 export function findSinif(st: St02Content, key: unknown) {
   const k = norm(key)
   if (!k) return undefined
@@ -81,9 +85,15 @@ export function evaluateSt02(def: FactorDef, entry: FactorEntry | undefined, ctx
     input = getPath(ctx.caseData, path)
     prov.push({ step: 'Girdi', detail: `${path} = ${excelText(input) || '(boş)'}`, source: vs.cell })
   }
-  const sinifKey = norm(e.sinif) || norm(entry?.selectedValue) || norm(input)
-  const sinif = findSinif(st, sinifKey)
-  prov.push({ step: 'Durum sınıflandırması', detail: sinifKey ? (sinif ? `"${sinifKey}" → ${sinif.kod || '—'} ${sinif.ad}` : `"${sinifKey}" sınıf listesinde yok (#N/A)`) : '(seçilmedi)', source: cell('B', 15) })
+  // Veri Girişi'nde çoklu seçim varsa (ör. 2.3 Hava durumu) o geçerlidir: kartın tek sınıf seçimi bunu temsil edemez
+  const sinifKey = (coklaParcala(input).length > 1 ? norm(input) : '') || norm(e.sinif) || norm(entry?.selectedValue) || norm(input)
+  // Çoklu seçimli Veri Girişi alanı (ör. 2.3 Hava durumu: "Yağmur; Kar yağışı; Sis / Pus"): her parça ayrı sınıf
+  const parcalar = coklaParcala(sinifKey)
+  const coklu = parcalar.length > 1
+  const sinif = coklu ? undefined : findSinif(st, sinifKey)
+  const cokluSiniflar = coklu ? parcalar.map((k) => ({ key: k, s: findSinif(st, k) })) : []
+  if (coklu) for (const x of cokluSiniflar) prov.push({ step: 'Durum sınıflandırması', detail: x.s ? `"${x.key}" → ${x.s.kod || '—'} ${x.s.ad}` : `"${x.key}" sınıf listesinde yok (#N/A)`, source: cell('B', 15) })
+  else prov.push({ step: 'Durum sınıflandırması', detail: sinifKey ? (sinif ? `"${sinifKey}" → ${sinif.kod || '—'} ${sinif.ad}` : `"${sinifKey}" sınıf listesinde yok (#N/A)`) : '(seçilmedi)', source: cell('B', 15) })
 
   // Nedensellik derecesi → durum
   const derece = norm(e.derece)
@@ -111,14 +121,21 @@ export function evaluateSt02(def: FactorDef, entry: FactorEntry | undefined, ctx
   const yalin = (t: unknown) => norm(t).replace(/^\s*\d+[.)]?\s*/, '')
   const tamamlayici: TamamlayiciEslesme[] = []
   for (const t of def.tamamlayicilar ?? []) {
-    const hit = t.secenekler.find((o) => eqTR(yalin(o.ad), yalin(sinif?.ad ?? sinifKey)) || eqTR(yalin(o.ad), yalin(sinifKey)) || (input !== '' && eqTR(yalin(o.ad), yalin(input))))
-    const m: TamamlayiciEslesme = { baslik: t.baslik, kaynak: t.kaynak, ad: hit?.ad ?? '', ...t.genel, ...(hit ? { aciklama: hit.aciklama, nedensellik: hit.nedensellik, sorun: hit.sorun, sonuc: hit.sonuc } : {}) }
-    if (m.aciklama || m.nedensellik || m.sorun || m.sonuc) { tamamlayici.push(m); prov.push({ step: 'Tamamlayıcı (eski şablon)', detail: `${t.baslik}${hit ? ` › "${hit.ad}"` : ' › etken düzeyi metin'}`, source: t.kaynak }) }
+    const hits = coklu
+      ? cokluSiniflar.map((x) => t.secenekler.find((o) => eqTR(yalin(o.ad), yalin(x.s?.ad ?? x.key)) || eqTR(yalin(o.ad), yalin(x.key)))).filter((o): o is NonNullable<typeof o> => !!o)
+      : [t.secenekler.find((o) => eqTR(yalin(o.ad), yalin(sinif?.ad ?? sinifKey)) || eqTR(yalin(o.ad), yalin(sinifKey)) || (input !== '' && eqTR(yalin(o.ad), yalin(input))))]
+    for (const hit of hits.length ? hits : [undefined]) {
+      const m: TamamlayiciEslesme = { baslik: t.baslik, kaynak: t.kaynak, ad: hit?.ad ?? '', ...t.genel, ...(hit ? { aciklama: hit.aciklama, nedensellik: hit.nedensellik, sorun: hit.sorun, sonuc: hit.sonuc } : {}) }
+      if (m.aciklama || m.nedensellik || m.sorun || m.sonuc) { tamamlayici.push(m); prov.push({ step: 'Tamamlayıcı (eski şablon)', detail: `${t.baslik}${hit ? ` › "${hit.ad}"` : ' › etken düzeyi metin'}`, source: t.kaynak }) }
+    }
   }
 
   const st02 = {
     derece, teknikTanim: d?.teknikTanim ?? '', uygulama: d?.uygulama ?? '',
-    sinifKod: sinif?.kod ?? '', sinifAd: sinif?.ad ?? (sinifKey || ''), sinifAciklama: sinifAciklamasi(st, sinif, sinifKey),
+    ...(coklu ? {
+      sinifKod: cokluSiniflar.map((x) => x.s?.kod).filter(Boolean).join(', '), sinifAd: cokluSiniflar.map((x) => x.s?.ad ?? x.key).join('; '),
+      sinifAciklama: [...new Set(cokluSiniflar.map((x) => sinifAciklamasi(st, x.s, x.key)).filter(Boolean))].join(' '),
+    } : { sinifKod: sinif?.kod ?? '', sinifAd: sinif?.ad ?? (sinifKey || ''), sinifAciklama: sinifAciklamasi(st, sinif, sinifKey) }),
     somutTespit: somutlar.map((x) => x.metin).join('; '), somutKod: somutlar.map((x) => x.kod).filter(Boolean).join(', '), incelemeDurumu: inc?.metin ?? norm(e.incelemeDurumu), incelemeKod: inc?.kod ?? '',
     tedbir: tedbirler.map((x) => x.metin).join('; '), tedbirKod: tedbirler.map((x) => x.kod).filter(Boolean).join(', '),
     delilKodlari: deliller.join('; '),
@@ -130,7 +147,7 @@ export function evaluateSt02(def: FactorDef, entry: FactorEntry | undefined, ctx
   if (tedbirler.length) extra.push({ label: '8. Tedbir alma durumu', text: tedbirler.map((x) => `${x.kod ? x.kod + ' — ' : ''}${x.metin}`).join('; ') })
   if (deliller.length) extra.push({ label: 'Delil kodları', text: st02.delilKodlari })
   return {
-    factorId: def.id, entityIndex: entry?.entityIndex ?? null, value: sinifKey, valueText: sinif ? `${sinif.kod ? sinif.kod + ' ' : ''}${sinif.ad}`.trim() : sinifKey,
+    factorId: def.id, entityIndex: entry?.entityIndex ?? null, value: sinifKey, valueText: coklu ? cokluSiniflar.map((x) => (x.s ? `${x.s.kod ? x.s.kod + ' ' : ''}${x.s.ad}`.trim() : x.key)).join('; ') : sinif ? `${sinif.kod ? sinif.kod + ' ' : ''}${sinif.ad}`.trim() : sinifKey,
     incelemeDurumu: derece, durum, durumDefined, ekDosyaBayragi: ekDosya, degerDurumMetni: st.uygulamaBasligi,
     kazadaDurumu: st02.sinifAciklama, aciklama: st.tanim, nedensellik: st.nedensellikTanimi,
     sorunAciklama: [st02.teknikTanim, st02.uygulama].filter(Boolean).join(' · '), extra, provenance: prov, st02,
