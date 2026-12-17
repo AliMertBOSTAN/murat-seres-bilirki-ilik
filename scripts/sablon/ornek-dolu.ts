@@ -47,7 +47,7 @@ const SABIT: Record<string, unknown> = {
   'kazaYeri.onunde': 'Opera Meydanı', 'kazaYeri.tamAdres': 'Atatürk Bulvarı No: 120, Çankaya / Ankara', 'istatistik.saatler.olay': '18:35', 'istatistik.saatler.incelemeBaslama': '19:20',
   'istatistik.saatler.ambulans': '18:52', 'kazaYeri.azamiHiz': 50,
   // İstatistik ve Risk modülü: KGM kesimi ve kesim kaza verisi (kurgusal sayılar)
-  'istatistik.yolKesimNo': '750-09.0', 'istatistik.risk.kgmKaraNokta': 'Bilinmiyor', 'istatistik.risk.kgmKaraNoktaBelge': 'KGM 4. Bölge Müdürlüğüne yazı yazıldı, yanıt bekleniyor',
+  'istatistik.yolKesimNo': '750-09.0', 'istatistik.risk.kgmKaraNokta': 'TALEP CEVAPSIZ BIRAKILDI', 'istatistik.risk.kgmKaraNoktaBelge': 'KGM 4. Bölge Müdürlüğüne yazı yazıldı, yanıt bekleniyor',
   'istatistik.risk.donemBaslangic': '2022-01-01', 'istatistik.risk.donemBitis': '2024-12-31', 'istatistik.risk.yilSayisi': 3, 'istatistik.risk.analizUzunlukKm': 1,
   'istatistik.risk.kazaOlumlu': 1, 'istatistik.risk.kazaYaralanmali': 7, 'istatistik.risk.kazaMaddi': 15, 'istatistik.risk.kazaVeriKaynagi': 'EGM / JGK yazısı',
   'istatistik.risk.buKazaDahil': 'Hayır', 'istatistik.risk.yogtElle': 10221, 'istatistik.risk.yogtKaynagi': 'KGM trafik sayımı, kesim 750-09.0', 'istatistik.risk.ebKullan': 'Hayır',

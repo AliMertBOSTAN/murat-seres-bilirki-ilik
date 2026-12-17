@@ -19,7 +19,7 @@ import { izVerisi } from '@/modules/iz-analizi/compute'
 import { GunesAracGirisi, GunesKonumGirisi } from '@/modules/gunes-etkenligi/VeriGirisi'
 import { AynaVeriGirisi } from '@/modules/ayna/ui'
 import { KavsakAracGirisi, KavsakDosyaGirisi, KavsakYayaGirisi } from '@/modules/kavsak/ui'
-import { IrVeriGirisi } from '@/modules/istatistik-risk/ui'
+import { IrVeriGirisi, KgmKaraNoktaGirisi } from '@/modules/istatistik-risk/ui'
 import { KazaYeriGirisi } from '@/components/adres/KazaYeriGirisi'
 import { MarkaRenkTipGirisi } from '@/components/MarkaRenkTipGirisi'
 import { tamAdresBirlestir } from '@/engine/adres'
@@ -83,6 +83,12 @@ export function VeriPage() {
     if (h === 'iz-veri') {
       setTab('izler')
       setTimeout(() => document.getElementById('iz-veri')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
+      return
+    }
+    // KGM kara nokta sorusu ana alanlarda (İstatistik ve Risk kutusunun dışında)
+    if (base === 'istatistik.risk.kgmKaraNokta' || base === 'istatistik.risk.kgmKaraNoktaBelge') {
+      setTab('yer-zaman')
+      setTimeout(() => document.getElementById(`alan-${base}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
       return
     }
     if (h === 'gunes-konum' || h === 'gunes-arac' || h === 'ir-veri' || base.startsWith('istatistik.risk.')) {
@@ -223,6 +229,7 @@ export function VeriPage() {
                   ? <div key={f.row} className="sm:col-span-2 lg:col-span-3"><AlanKutusu f={f} path={withIdx(f.path)}><MarkaRenkTipGirisi idx={idx} label={f.label} source={settings.showExcelRefs ? `Grş 1!${ENTITY_COL(f, idx)}${f.row} ← ST.02 vtbn1 (5.1 / 5.2 / 5.3)` : undefined} /></AlanKutusu></div>
                   : <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
             </div>
+            {tab === 'yer-zaman' && <KgmKaraNoktaGirisi />}
             {tab === 'suruculer' && <GfhVeriGirisi idx={idx} />}
             {tab === 'yer-zaman' && <GunesKonumGirisi />}
             {tab === 'yer-zaman' && <IrVeriGirisi />}

@@ -3,6 +3,7 @@
  * Paragraf şablonları Ayarlar'dan düzenlenir; {yer tutucu} değeri olmayan paragraf yazılmaz.
  * "Kara nokta" ifadesi yalnız bilirkişi KGM kaydını (Evet / Hayır + belge) girdiyse geçer.
  */
+import { karaNoktaAciklamasi } from './alanlar'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import type { RaporBlok } from '../types'
@@ -44,6 +45,8 @@ export function irParagraflar(c: CaseData, s: Settings, ref: IrReferans | null =
   const belge = String(risk.kgmKaraNoktaBelge ?? '').trim() || 'ilgili kurum yazısı'
   if (kn === 'Evet') P('karaNoktaEvet', { belge })
   if (kn === 'Hayır') P('karaNoktaHayir', { belge })
+  const knAciklama = karaNoktaAciklamasi(kn)
+  if (knAciklama) P('karaNoktaDurum', { aciklama: knAciklama, belge })
   if (r.sayilar) {
     P('veri', { donem: g.donem, Y: fmt(g.Y, 2), L: fmt(g.L, 2), nF: r.sayilar.nF, nI: r.sayilar.nI, mhMetni: r.sayilar.nP !== null ? ` (ayrıca ${r.sayilar.nP} maddi hasarlı kaza)` : '',
       kazaKaynagi: g.kazaKaynagi, dahilMetni: r.sayilar.buKazaEklendi ? 'dahil edilmiştir' : 'dahil edilmemiştir' })
@@ -90,7 +93,7 @@ export function irTablo(c: CaseData, s: Settings, ref: IrReferans | null = irRef
 export function irRaporVar(c: CaseData): boolean {
   const r = riskVerisi(c)
   const dolu = (v: unknown) => v !== undefined && v !== null && String(v).trim() !== ''
-  return dolu(((c.istatistik ?? {}) as Record<string, unknown>).yolKesimNo) || dolu(r.yogtElle) || dolu(r.kazaOlumlu) || dolu(r.kazaYaralanmali) || r.kgmKaraNokta === 'Evet' || r.kgmKaraNokta === 'Hayır'
+  return dolu(((c.istatistik ?? {}) as Record<string, unknown>).yolKesimNo) || dolu(r.yogtElle) || dolu(r.kazaOlumlu) || dolu(r.kazaYaralanmali) || r.kgmKaraNokta === 'Evet' || r.kgmKaraNokta === 'Hayır' || !!karaNoktaAciklamasi(r.kgmKaraNokta)
 }
 
 export const IR_RAPOR_BOS = 'Kaza yeri kesimine ait trafik (YOGT) ve kaza verisi girilmediğinden istatistiksel değerlendirme yapılmamıştır.'

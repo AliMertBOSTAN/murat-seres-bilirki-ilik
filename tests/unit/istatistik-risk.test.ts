@@ -14,7 +14,7 @@ import { MODULE_BY_ID } from '@/modules/registry'
 import { IR_VARSAYILAN } from '@/modules/istatistik-risk/ayar'
 import { irRefAyarla } from '@/modules/istatistik-risk/veri'
 import { irParagraflar, irRaporModeli, irRaporVar } from '@/modules/istatistik-risk/rapor'
-import { IR_ALANLARI } from '@/modules/istatistik-risk/alanlar'
+import { IR_ALANLARI, IR_KARA_NOKTA } from '@/modules/istatistik-risk/alanlar'
 import type { IrReferans } from '@/modules/istatistik-risk/compute'
 import type { RaporBlok } from '@/modules/types'
 
@@ -85,6 +85,20 @@ describe('Rapor modeli (DOCX) ve plan', () => {
     const t = irParagraflar(vaka({ matrisRapora: 'Evet', kgmKaraNokta: 'Evet', kgmKaraNoktaBelge: 'KGM 5. Bölge yazısı' }), S).join('\n')
     expect(t).toMatch(/risk matrisinde olasılık düzeyi 4, şiddet düzeyi 5 olup risk puanı 20 \(Çok yüksek\)/)
     expect(t).toMatch(/KGM kara nokta listesinde yer aldığı KGM 5. Bölge yazısı ile/)
+  })
+  it('KGM kara nokta verisi durumu: 9 seçenek; seçilenin açıklaması rapora girer (belge yoksa "ilgili kurum yazısı")', () => {
+    expect(IR_KARA_NOKTA).toEqual(['VERİ SUNULDU', 'KISMEN SUNULDU', 'VERİ BULUNMADIĞI BİLDİRİLDİ', 'VERİ PAYLAŞILMADI', 'TALEP CEVAPSIZ BIRAKILDI', 'VERİYE ERİŞİLEMEDİ', 'VERİ MEVCUT DEĞİL', 'BELİRSİZ', 'DEĞERLENDİRME DIŞI'])
+    expect(IR_ALANLARI.find((a) => a.key === 'kgmKaraNokta')!.secenekler).toEqual(IR_KARA_NOKTA)
+    const t = irParagraflar(vaka({ kgmKaraNokta: 'KISMEN SUNULDU', kgmKaraNoktaBelge: 'KGM 5. Bölge yazısı' }), S).join('\n')
+    expect(t).toContain('KGM kara nokta listesinde yer alıp almadığına ilişkin veri talebi (KGM 5. Bölge yazısı): Verilerin yalnızca bir bölümü sunuldu.')
+    expect(irParagraflar(vaka({ kgmKaraNokta: 'BELİRSİZ' }), S).join('\n')).toContain('ilişkin veri talebi (ilgili kurum yazısı): Verinin bulunup bulunmadığı veya neden sunulmadığı belirlenemedi.')
+    // Tek başına seçilmiş durum da bölümü rapora sokar
+    const c = newCase('2.0.0', 'paket'); c.istatistik = { ...c.istatistik, risk: { kgmKaraNokta: 'VERİ MEVCUT DEĞİL' } }
+    expect(irRaporVar(c)).toBe(true)
+  })
+  it('eski dosya: Bilinmiyor → BELİRSİZ, Sorulmadı → boş; Evet / Hayır korunur', () => {
+    const n = (v: string) => (normalizeCase(vaka({ kgmKaraNokta: v })).istatistik as { risk: { kgmKaraNokta?: string } }).risk.kgmKaraNokta
+    expect(n('Bilinmiyor')).toBe('BELİRSİZ'); expect(n('Sorulmadı')).toBeUndefined(); expect(n('Evet')).toBe('Evet'); expect(n('Hayır')).toBe('Hayır')
   })
   it('kaza sayısı yokken yalnız referans beklenti; oran paragrafı yok', () => {
     const t = irParagraflar(vaka({ kazaOlumlu: '', kazaYaralanmali: '' }), S).join('\n')

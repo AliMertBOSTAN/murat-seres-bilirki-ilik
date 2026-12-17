@@ -68,13 +68,13 @@ export interface IstatistikRiskAyar {
 
 export type IrMetinAnahtari =
   | 'baslik' | 'kesim' | 'veri' | 'oran' | 'rqc' | 'rqcHepsi' | 'rqcBazi' | 'rqcHicbiri' | 'poisson' | 'poissonAnlamli' | 'poissonDegil'
-  | 'eb' | 'referans' | 'siklik' | 'karaNoktaEvet' | 'karaNoktaHayir' | 'zaman' | 'gunIsigi' | 'hiz' | 'il' | 'matris' | 'sinirlama'
+  | 'eb' | 'referans' | 'siklik' | 'karaNoktaEvet' | 'karaNoktaHayir' | 'karaNoktaDurum' | 'zaman' | 'gunIsigi' | 'hiz' | 'il' | 'matris' | 'sinirlama'
 
 export const IR_METIN_ETIKETLERI: Record<IrMetinAnahtari, string> = {
   baslik: 'Bölüm başlığı', kesim: 'Kesim ve trafik', veri: 'Kaza verisi', oran: 'Kaza oranı', rqc: 'Kritik değerler (Oran–Kalite–Kontrol)',
   rqcHepsi: 'Sonuç: üç ölçüt de aşılıyor', rqcBazi: 'Sonuç: bazı ölçütler aşılıyor', rqcHicbiri: 'Sonuç: hiçbiri aşılmıyor',
   poisson: 'Poisson olasılığı', poissonAnlamli: 'Poisson: anlamlı', poissonDegil: 'Poisson: anlamlı değil', eb: 'Ampirik Bayes', referans: 'Kaza sayısı yokken (referans beklenti)',
-  siklik: 'Tekrarlanma süresi', karaNoktaEvet: 'KGM kaydı: listede', karaNoktaHayir: 'KGM kaydı: listede değil', zaman: 'Ay / gün bağlamı', gunIsigi: 'Gün ışığı bağlamı',
+  siklik: 'Tekrarlanma süresi', karaNoktaEvet: 'KGM kaydı: listede', karaNoktaHayir: 'KGM kaydı: listede değil', karaNoktaDurum: 'KGM kara nokta verisi durumu', zaman: 'Ay / gün bağlamı', gunIsigi: 'Gün ışığı bağlamı',
   hiz: 'Hız rejimi', il: 'İl bağlamı', matris: 'Risk matrisi (yalnız bilirkişi açarsa)', sinirlama: 'Sınırlama paragrafı (her zaman)',
 }
 
@@ -95,6 +95,7 @@ export const IR_METIN_VARSAYILAN: Record<IrMetinAnahtari, string> = {
   siklik: 'Ölümlü-yaralanmalı bir kazanın bu kesimdeki ortalama tekrarlanma süresi {T} ({siklikEtiketi}) olarak hesaplanmıştır (dayanak: {siklikKaynak}).',
   karaNoktaEvet: 'Kesimin KGM kara nokta listesinde yer aldığı {belge} ile tespit edilmiştir.',
   karaNoktaHayir: 'Kesimin KGM kara nokta listesinde yer almadığı {belge} ile bildirilmiştir.',
+  karaNoktaDurum: 'Kaza yeri kesiminin KGM kara nokta listesinde yer alıp almadığına ilişkin veri talebi ({belge}): {aciklama}',
   zaman: 'Kaza {ay} ayında, {gun} günü meydana gelmiştir. KGM ağında {zamanYil} yılında ölümlü-yaralanmalı kazaların %{ayPay}\'i bu ayda, %{gunPay}\'i bu günde gerçekleşmiştir (ay endeksi {ayEndeks}, gün endeksi {gunEndeks}; 1,00 = eşit dağılım).',
   gunIsigi: 'Kaza {gunIsigi} koşullarında meydana gelmiştir; KGM ağında ölümlü-yaralanmalı kazaların %{giPay}\'i bu koşulda gerçekleşmiş, kaza başına ölü sayısı {giOluOran} olmuştur (gündüz {gunduzOluOran}).',
   hiz: 'KGM trafik sayımında kesimdeki %85\'lik hız {v85} km/s, kaza yerindeki azami hız {azami} km/s\'dir (fark {fark} km/s).',

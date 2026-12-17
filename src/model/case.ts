@@ -83,6 +83,15 @@ export function normalizeCase(c: Partial<CaseData>): CaseData {
   // Kaldırılan "Vekil talebi" anlamı farklı olduğundan dönüştürülmez; eski dosyada olduğu gibi kalır.
   const gr = out.gorevlendirme as Record<string, unknown>
   if (typeof gr.dayanak === 'string' && gr.dayanak.trim() === 'Ara karar') out.gorevlendirme = { ...gr, dayanak: 'Mahkeme ara kararı' } as CaseData['gorevlendirme']
+  // KGM kara nokta sorusunun seçenekleri veri durumu listesine geçti (17.12.2026): eski "Bilinmiyor" → "BELİRSİZ", "Sorulmadı" → boş.
+  // Eski Evet / Hayır cevapları sonuç bildirdiği için korunur (raporda eski cümle kurulur).
+  const risk = (out.istatistik as Record<string, unknown>).risk as Record<string, unknown> | undefined
+  if (risk && (risk.kgmKaraNokta === 'Bilinmiyor' || risk.kgmKaraNokta === 'Sorulmadı')) {
+    const yeni = { ...risk }
+    if (risk.kgmKaraNokta === 'Bilinmiyor') yeni.kgmKaraNokta = 'BELİRSİZ'
+    else delete yeni.kgmKaraNokta
+    out.istatistik = { ...(out.istatistik as Record<string, unknown>), risk: yeni } as CaseData['istatistik']
+  }
   for (const e of out.factorEntries) { if (!e.tespit) e.tespit = { yontemler: [], puanlar: [] }; if (!Array.isArray(e.tespit.puanlar)) e.tespit.puanlar = []; if (!Array.isArray(e.tespit.yontemler)) e.tespit.yontemler = [] }
   return out
 }

@@ -9,7 +9,7 @@ import type { Settings } from '@/store/settingsStore'
 import { getPath } from '@/engine/path'
 import { Badge, Drawer, Field, PageHeader, Select, TextInput, Toggle } from '@/ui/primitives'
 import { IR_MODUL_ID } from './ayar'
-import { IR_ALANLARI, IR_KISA } from './alanlar'
+import { IR_ALANLARI, IR_KISA, IR_KARA_NOKTA_ALANLARI, IR_KARA_NOKTA_KEYS, karaNoktaAciklamasi } from './alanlar'
 import { fmt, sureMetni, AYLAR, GUNLER, olasilikDuzeyi, riskBandi } from './compute'
 import { irCozumle, irParagraflar, irRaporVar, irTablo, irAyar, riskVerisi, IR_RAPOR_BOS } from './rapor'
 import { useIrRef } from './veri'
@@ -26,7 +26,29 @@ function useIr() {
   return { c, settings, ref, ...useMemo(() => irCozumle(c, settings, ref), [c, settings, ref]) }
 }
 
-/** Veri Girişi › 1. Kaza Yer ve Zamanı: kesim kaza verisi ve KGM kaydı. */
+/** Veri Girişi › 1. Kaza Yer ve Zamanı ana alanları: "KGM kara nokta listesinde mi?" (Evet / Hayır / Belirlenemedi …) ve dayanak belge.
+ *  Modül kapalı olsa da görünür; rapor cümlesi İstatistik ve Risk bölümünde kurulur. */
+export function KgmKaraNoktaGirisi() {
+  const c = useCaseStore((s) => s.caseData)
+  const setField = useCaseStore((s) => s.setField)
+  return (
+    <div id="kgm-kara-nokta" className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {IR_KARA_NOKTA_ALANLARI.map((a) => {
+        const v = getPath(c, a.path) as string | undefined
+        return (
+          <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={a.path}>
+            <Field label={a.label} hint={(a.key === 'kgmKaraNokta' && karaNoktaAciklamasi(v)) || a.ipucu} source={a.path}>
+              {a.tur === 'secim' ? <Select options={a.secenekler ?? []} value={v ?? ''} onChange={(x) => setField(a.path, x)} aria-label={a.label} />
+                : <TextInput value={v ?? ''} onChange={(x) => setField(a.path, x)} aria-label={a.label} />}
+            </Field>
+          </AranmaKutusu>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Veri Girişi › 1. Kaza Yer ve Zamanı: kesim kaza verisi (İstatistik ve Risk modülü). */
 export function IrVeriGirisi() {
   return useIrAcik() ? <IrVeriBlogu /> : null
 }
@@ -45,7 +67,7 @@ function IrVeriBlogu() {
         <Link to={`/modul/${IR_MODUL_ID}`} className="btn-outline !py-1 text-xs">Sonuçlar →</Link>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {IR_ALANLARI.map((a) => {
+        {IR_ALANLARI.filter((a) => !IR_KARA_NOKTA_KEYS.has(a.key)).map((a) => {
           const v = getPath(c, a.path) as string | number | undefined
           return (
             <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={a.path}>
@@ -125,7 +147,7 @@ export function IrPage() {
             <Kutu baslik="Şiddet: Q_j / Q_c" deger={r.rqc.Qc !== null ? `${fmt(r.rqc.Qj, 2)} / ${fmt(r.rqc.Qc, 2)}` : 'kapalı'} alt={r.rqc.Qc !== null ? `${r.rqc.siddetAsildi ? 'aşılıyor' : 'aşılmıyor'} · ${r.rqc.qcYontem === 'uyarlama' ? 'uyarlama — varsayım' : 'SweRoad σ̂'}` : 'Ayarlar\'da kapatılmış'} ton={r.rqc.siddetAsildi ? 'uyari' : r.rqc.siddetAsildi === false ? 'iyi' : undefined} />
           </div>
         )}
-        <p className="mt-2 text-[11px] text-gri">Sonuç bir istatistiksel göstergedir. "Kara nokta" ifadesi yalnız KGM kaydı girilmişse kullanılır (KGM kaydı: <b>{risk.kgmKaraNokta || 'Sorulmadı'}</b>).</p>
+        <p className="mt-2 text-[11px] text-gri">Sonuç bir istatistiksel göstergedir. "Kara nokta" ifadesi yalnız KGM kaydı girilmişse kullanılır (KGM kaydı: <b>{risk.kgmKaraNokta || 'Girilmedi'}</b>).</p>
         {r.eb && <p className="mt-1 text-xs">Ampirik Bayes: w = {fmt(r.eb.w, 3)}, N_EB = <b>{fmt(r.eb.N, 2)}</b> (k = {fmt(r.eb.kod, 4)}; HSM Denk. 10-7 — Türkiye'ye kalibre değil).</p>}
         {r.epdo && <p className="mt-1 text-xs">EPDO ({ayar.agirlik.olumlu}:{ayar.agirlik.yaralanmali}:{ayar.agirlik.maddi}): <b>{fmt(r.epdo.toplam, 0)}</b> · yılda {fmt(r.epdo.yillik, 2)} · km-yıl başına {fmt(r.epdo.kmYillik, 2)}</p>}
       </section>

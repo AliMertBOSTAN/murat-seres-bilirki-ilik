@@ -60,7 +60,7 @@ export const istatistikRiskModule: ModuleDefinition = {
       const metin = risk.kgmKaraNokta === 'Evet'
         ? `Kesimin KGM kara nokta listesinde yer aldığı ${String(risk.kgmKaraNoktaBelge ?? '').trim() || 'kurum yazısı'} ile tespit edilmiştir; "kaza geçmişi" ölçütü bakımından yol elemanları (bariyer vb.) yükümlülüğü incelenmelidir.`
         : `Kesimde KGM Oran–Kalite–Kontrol ölçütlerinden ${r.rqc!.asilanlar.join(', ')} aşılmaktadır (R = ${fmt(r.oran?.R)}, R_c = ${fmt(r.rqc!.Rc)}); "kaza geçmişi" ölçütü bakımından yol elemanları yükümlülüğü incelenmelidir. Bu istatistiksel bir göstergedir, nedensellik kurmaz.`
-      s = { ...temel, incelemeDurumu: durum(), muteala: metin, summary: metin, details: [{ label: 'R', value: fmt(r.oran?.R) }, { label: 'R_c', value: fmt(r.rqc?.Rc) }, { label: 'n / A_c', value: r.rqc ? `${r.sayilar?.n} / ${fmt(r.rqc.Ac, 2)}` : '—' }, { label: 'KGM kaydı', value: risk.kgmKaraNokta || 'Sorulmadı' }] }
+      s = { ...temel, incelemeDurumu: durum(), muteala: metin, summary: metin, details: [{ label: 'R', value: fmt(r.oran?.R) }, { label: 'R_c', value: fmt(r.rqc?.Rc) }, { label: 'n / A_c', value: r.rqc ? `${r.sayilar?.n} / ${fmt(r.rqc.Ac, 2)}` : '—' }, { label: 'KGM kaydı', value: risk.kgmKaraNokta || 'Girilmedi' }] }
     } else if (def.id === 'yol-elemanlari.hiz-siniri-ve-hiz-rejimi') {
       if (!r.hiz || r.hiz.fark <= ayar.hizFarkEsigi) return null
       const metin = `KGM trafik sayımında kesimdeki %85'lik hız ${fmt(r.hiz.v85, 0)} km/s, azami hız ${fmt(r.hiz.azami, 0)} km/s'dir (fark +${fmt(r.hiz.fark, 0)} km/s); hız sınırı ile fiilî hız rejimi uyumu incelenmelidir.`
