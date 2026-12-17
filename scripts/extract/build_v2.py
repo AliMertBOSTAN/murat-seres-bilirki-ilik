@@ -228,6 +228,27 @@ def _find_run(sheet, items, min_match=3):
     return None
 
 
+# Ürün sahibi kararları: Excel'deki seçenek metinleri üzerinde yapılan değişiklikler (17.12.2026).
+# Görevlendirme / talep dayanağı: "Vekil talebi" kaldırıldı, yerine "Mahkeme talebi"; "Ara karar" → "Mahkeme ara kararı".
+# Eşleme: eski metin → yeni metin (None = kaldır). Yeni dosyada olmayan metin listeye eklenmez; sıra korunur.
+LISTE_KARARLARI = {
+    "gorevlendirme-dayanagi": {"Ara karar": "Mahkeme ara kararı", "Vekil talebi": "Mahkeme talebi"},
+    "tanim-c90-c96": {"Ara karar": "Mahkeme ara kararı", "Vekil talebi": "Mahkeme talebi"},
+}
+
+
+def liste_kararlarini_uygula(lists, note):
+    for nid, esle in LISTE_KARARLARI.items():
+        if nid not in lists:
+            continue
+        eski = lists[nid]["items"]
+        yeni = [esle.get(x, x) for x in eski if esle.get(x, x) is not None]
+        if yeni != eski:
+            lists[nid]["items"] = yeni
+            lists[nid]["urunSahibiKarari"] = {k: v for k, v in esle.items()}
+            note(f"[listeler] {nid}: ürün sahibi kararı uygulandı ({', '.join(f'{k} → {v}' for k, v in esle.items())})")
+
+
 def build_lists_v2(V1, V2, note, inconsistency):
     l1, u1 = _dv_lists(V1, lambda *a: None, "v1")
     l2, u2 = _dv_lists(V2, inconsistency, "v2")
@@ -272,6 +293,7 @@ def build_lists_v2(V1, V2, note, inconsistency):
     if frozen:
         inconsistency("LISTE-V1-ARSIV", "Yeni Tanım'da bulunamayan adlandırılmış listeler", f"{', '.join(frozen)} listeleri yeni Excel'de yok; v1 arşivinden taşındı (Ayarlar › Listeler'den düzenlenebilir).", [])
     note(f"[listeler] v1 DV {len(l1)}, v2 DV {len(l2)}, birleşik {len(lists)}; adlandırılmış taşıma: " + ", ".join(f"{e['id']}→{e['how']}" for e in remap))
+    liste_kararlarini_uygula(lists, note)
     return lists, usage, remap
 
 

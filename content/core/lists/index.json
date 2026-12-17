@@ -827,10 +827,10 @@
    "id": "tanim-c90-c96",
    "source": "Tanım!C90:C96",
    "items": [
-    "Ara karar",
+    "Mahkeme ara kararı",
     "Savcılık görevlendirmesi",
     "Taraf talebi",
-    "Vekil talebi",
+    "Mahkeme talebi",
     "Kurumsal talep",
     "Tespit edilemedi"
    ],
@@ -840,7 +840,11 @@
      "cells": "D22"
     }
    ],
-   "excel": "v1"
+   "excel": "v1",
+   "urunSahibiKarari": {
+    "Ara karar": "Mahkeme ara kararı",
+    "Vekil talebi": "Mahkeme talebi"
+   }
   },
   "grs-1-i136-l136": {
    "id": "grs-1-i136-l136",
@@ -6012,16 +6016,20 @@
    "id": "gorevlendirme-dayanagi",
    "source": "Tanım!C90:C96 (v1 arşivi)",
    "items": [
-    "Ara karar",
+    "Mahkeme ara kararı",
     "Savcılık görevlendirmesi",
     "Taraf talebi",
-    "Vekil talebi",
+    "Mahkeme talebi",
     "Kurumsal talep",
     "Tespit edilemedi"
    ],
    "usedBy": [],
    "named": true,
-   "excel": "v1-arşiv"
+   "excel": "v1-arşiv",
+   "urunSahibiKarari": {
+    "Ara karar": "Mahkeme ara kararı",
+    "Vekil talebi": "Mahkeme talebi"
+   }
   },
   "st02-derece": {
    "id": "st02-derece",

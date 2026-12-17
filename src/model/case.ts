@@ -79,6 +79,10 @@ export function normalizeCase(c: Partial<CaseData>): CaseData {
   if (!out.rapor || typeof out.rapor !== 'object') out.rapor = { bolumler: {}, haricKartlar: [] }
   if (!out.rapor.bolumler || typeof out.rapor.bolumler !== 'object') out.rapor.bolumler = {}
   if (!Array.isArray(out.rapor.haricKartlar)) out.rapor.haricKartlar = []
+  // Görevlendirme dayanağı seçeneği yeniden adlandırıldı (ürün sahibi kararı 17.12.2026): eski kayıtlarda "Ara karar" → "Mahkeme ara kararı".
+  // Kaldırılan "Vekil talebi" anlamı farklı olduğundan dönüştürülmez; eski dosyada olduğu gibi kalır.
+  const gr = out.gorevlendirme as Record<string, unknown>
+  if (typeof gr.dayanak === 'string' && gr.dayanak.trim() === 'Ara karar') out.gorevlendirme = { ...gr, dayanak: 'Mahkeme ara kararı' } as CaseData['gorevlendirme']
   for (const e of out.factorEntries) { if (!e.tespit) e.tespit = { yontemler: [], puanlar: [] }; if (!Array.isArray(e.tespit.puanlar)) e.tespit.puanlar = []; if (!Array.isArray(e.tespit.yontemler)) e.tespit.yontemler = [] }
   return out
 }
