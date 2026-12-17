@@ -50,17 +50,23 @@ export function classify(theta: number, bands: ThetaBand[] = DEFAULT_BANDS): The
 }
 
 export interface GlareVehicleInput { heading: number; pitch?: number; hizKmS?: number; reaksiyonS?: number }
-export interface GlareVehicleResult { theta: number; sinif: string; K: number; reaksiyonMesafesiNormal: number; reaksiyonMesafesiGlare: number; algiKaybi: number }
+export interface GlareVehicleResult { theta: number; sinif: string; K: number; reaksiyonMesafesiNormal: number; reaksiyonMesafesiGlare: number; algiKaybi: number; /** Güneş ufkun altında (elevasyon ≤ 0°): kamaşma yok, θ sınıflandırılmaz */ ufukAltinda: boolean }
+
+/** Güneş ufkun altındayken (gece / alacakaranlık) verilen sınıf: θ ne olursa olsun kamaşma yoktur, K = 1. */
+export const UFUK_ALTI_SINIF = 'Güneş ufkun altında (etki yok)'
 
 export function glareForVehicle(sun: SolarPosition, v: GlareVehicleInput, bands = DEFAULT_BANDS, defaults = { pitch: 0, hiz: 50, reaksiyon: 1.5 }): GlareVehicleResult {
   const theta = thetaDeg(sun, v.heading, v.pitch ?? defaults.pitch)
-  const b = classify(theta, bands)
+  // Güneş ufkun altındaysa doğrudan güneş ışığı yoktur: θ küçük çıksa da kamaşma sınıfı verilmez
+  const ufukAltinda = sun.elevation <= 0
+  const b = ufukAltinda ? { sinif: UFUK_ALTI_SINIF, K: 1 } : classify(theta, bands)
   const hiz = v.hizKmS ?? defaults.hiz, t = v.reaksiyonS ?? defaults.reaksiyon
   const normal = (hiz / 3.6) * t
-  return { theta, sinif: b.sinif, K: b.K, reaksiyonMesafesiNormal: normal, reaksiyonMesafesiGlare: normal / b.K, algiKaybi: 1 / b.K }
+  return { theta, sinif: b.sinif, K: b.K, reaksiyonMesafesiNormal: normal, reaksiyonMesafesiGlare: normal / b.K, algiKaybi: 1 / b.K, ufukAltinda }
 }
 
 export function raporCumlesi(sun: SolarPosition, g: GlareVehicleResult): string {
   const f = (x: number) => x.toFixed(1).replace('.', ',')
+  if (g.ufukAltinda) return `Kaza anında güneş elevasyon ${f(sun.elevation)}°, azimut ${f(sun.azimuth)}° olup güneş ufkun altındadır; doğrudan güneş ışığı bulunmadığından sürücü görüşünde güneş kamaşması (glare) etkisi söz konusu değildir.`
   return `Kaza anında güneş elevasyon ${f(sun.elevation)}°, azimut ${f(sun.azimuth)}° olup sürücü görüş doğrultusu ile güneş arasındaki 3B açı farkı θ=${f(g.theta)}° hesaplanmıştır. Bu değer ${g.sinif} sınıfında değerlendirilmiştir (K=${String(g.K).replace('.', ',')}).`
 }

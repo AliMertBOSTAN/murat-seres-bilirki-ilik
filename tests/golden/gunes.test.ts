@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { solarPosition, glareForVehicle, classify } from '../../src/modules/gunes-etkenligi/solar'
+import { solarPosition, glareForVehicle, classify, raporCumlesi, UFUK_ALTI_SINIF } from '../../src/modules/gunes-etkenligi/solar'
 import { parseNumberTR } from '../../src/engine/excel-compat'
 
 describe('Güneş modülü altın değerleri (NOAA ±0,5°)', () => {
@@ -25,6 +25,18 @@ describe('Güneş modülü altın değerleri (NOAA ±0,5°)', () => {
     expect(g.theta).toBeCloseTo(21.03, 1)
     expect(g.sinif).toBe('Orta'); expect(g.K).toBe(0.8)
     expect(g.reaksiyonMesafesiGlare).toBeCloseTo(26.04, 2)
+  })
+  it('güneş ufkun altında (gün batımı sonrası, batıya gidiş): θ küçük olsa da kamaşma sınıfı verilmez', () => {
+    const s = solarPosition({ date: '2025-09-01', time: '20:15', utcOffset: 3, lat: 40.0806, lon: 29.5097 })
+    expect(s.elevation).toBeLessThan(0)
+    const g = glareForVehicle(s, { heading: 280, hizKmS: 50, reaksiyonS: 1.5 })
+    expect(g.theta).toBeLessThan(20) // geometrik olarak güneşe doğru — eskiden "Yüksek"/"Tam körlük" çıkıyordu
+    expect(g.ufukAltinda).toBe(true)
+    expect(g.sinif).toBe(UFUK_ALTI_SINIF); expect(g.K).toBe(1)
+    expect(g.reaksiyonMesafesiGlare).toBeCloseTo(g.reaksiyonMesafesiNormal, 6)
+    expect(raporCumlesi(s, g)).toContain('güneş ufkun altındadır')
+    // Gün içinde ufkun üstündeyken bayrak kapalı
+    expect(glareForVehicle(solarPosition({ date: '2025-09-01', time: '17:45', utcOffset: 3, lat: 40.0806, lon: 29.5097 }), { heading: 270 }).ufukAltinda).toBe(false)
   })
   it('sınıf bantları ve yerel ayar güvenli sayı', () => {
     expect(classify(3).sinif).toBe('Tam körlük'); expect(classify(7).K).toBe(0.4); expect(classify(15).sinif).toBe('Yüksek'); expect(classify(30).K).toBe(0.8); expect(classify(90).K).toBe(1)

@@ -168,7 +168,7 @@ export const gunesModule: ModuleDefinition = {
     const g = (worst ?? a).g!
     return {
       moduleId: manifest.id, moduleVersion: manifest.version, title: 'Güneş modülü önerisi',
-      incelemeDurumu: settings.gunes.oneriEslemesi[g.sinif], muteala: (worst ?? a).cumle,
+      incelemeDurumu: settings.gunes.oneriEslemesi[g.ufukAltinda ? (settings.gunes.thetaBands.at(-1)?.sinif ?? '') : g.sinif], muteala: (worst ?? a).cumle,
       summary: (worst ?? a).cumle ?? '', details: [{ label: 'θ', value: `${f1(g.theta)}°` }, { label: 'Sınıf', value: g.sinif }, { label: 'K', value: String(g.K) }, { label: 'Elevasyon / Azimut', value: `${f1(r.sun.elevation)}° / ${f1(r.sun.azimuth)}°` }],
     }
   },
