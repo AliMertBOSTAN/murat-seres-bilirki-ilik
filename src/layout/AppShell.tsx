@@ -34,6 +34,9 @@ export function AppShell() {
   const [navOpen, setNavOpen] = useState(false)
   // Geniş ekranda sol menü daraltılabilir (yalnız logo + açma işareti); tercih bu tarayıcıda hatırlanır
   const [dar, setDar] = useState(() => { try { return localStorage.getItem('seres-menu-dar') === '1' } catch { return false } })
+  // Menü grupları (Dosya, Rapor, Modüller …) ayrı ayrı kapatılıp açılır; tercih bu tarayıcıda hatırlanır
+  const [kapaliGruplar, setKapaliGruplar] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem('seres-menu-kapali') ?? '[]') as string[] } catch { return [] } })
+  const grupAcKapat = (t: string) => setKapaliGruplar((x) => { const y = x.includes(t) ? x.filter((v) => v !== t) : [...x, t]; try { localStorage.setItem('seres-menu-kapali', JSON.stringify(y)) } catch { /* yok say */ } return y })
   const darAyarla = (v: boolean) => { setDar(v); try { localStorage.setItem('seres-menu-dar', v ? '1' : '0') } catch { /* yok say */ } }
   const [warn, setWarn] = useState<string | null>(null)
   const sync = useSettingsStore((s) => s.sync)
@@ -147,10 +150,20 @@ export function AppShell() {
           <button type="button" data-testid="menu-daralt" className="ml-auto hidden h-9 w-9 items-center justify-center rounded-md text-lg text-white/70 hover:bg-white/10 hover:text-white lg:flex" onClick={() => darAyarla(true)} aria-label="Menüyü daralt" title="Menüyü daralt">«</button>
         </div>
         <nav className={cn('scroll-thin flex-1 overflow-y-auto px-2 py-3', dar && 'lg:hidden')}>
-          {groups.map((g) => (
-            <div key={g.title} className="mb-3">
-              <div className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-white/65">{g.title}</div>
-              {g.items.map((it) => (
+          {groups.map((g) => {
+            const kapali = kapaliGruplar.includes(g.title)
+            const aktifMi = (to: string) => loc.pathname === to || loc.pathname.startsWith(to.replace(/\/1$/, ''))
+            // Kapalı grupta yalnız açık olan sayfanın satırı görünür (nerede olduğunuz kaybolmasın)
+            const gorunen = kapali ? g.items.filter((it) => aktifMi(it.to)) : g.items
+            return (
+            <div key={g.title} className="mb-3" data-grup={g.title}>
+              <button type="button" onClick={() => grupAcKapat(g.title)} aria-expanded={!kapali} data-testid="menu-grup"
+                className="flex w-full items-center justify-between rounded px-3 pb-1 pt-0.5 text-left text-[10px] font-semibold uppercase tracking-widest text-white/65 hover:text-white max-lg:min-h-11"
+                title={kapali ? `${g.title} grubunu aç` : `${g.title} grubunu kapat`}>
+                <span>{g.title}{kapali && <span className="ml-1.5 normal-case tracking-normal text-white/45">({g.items.length})</span>}</span>
+                <span aria-hidden="true" className={cn('text-xs transition-transform', kapali ? '-rotate-90' : '')}>▾</span>
+              </button>
+              {gorunen.map((it) => (
                 <NavLink key={it.to} to={it.to} title={menuAciklamasi(it.to, it.label)} onClick={() => setNavOpen(false)} className={({ isActive }) => cn(it.alt ? 'ml-4 border-l border-white/15 !rounded-l-none' : '', 'flex min-h-11 items-center justify-between gap-2 rounded-md px-3 py-1.5 text-sm transition-colors lg:min-h-0', isActive || loc.pathname.startsWith(it.to.replace(/\/1$/, '')) ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
                   <span className={cn('block leading-tight', it.alt && 'text-[13px]')}>{it.alt ? '↳ ' : ''}{it.label}</span>
                   <span className="flex shrink-0 items-center gap-1">
@@ -160,7 +173,8 @@ export function AppShell() {
                 </NavLink>
               ))}
             </div>
-          ))}
+            )
+          })}
         </nav>
         <div className={cn('border-t border-white/10 px-4 py-3 text-[10px] text-white/70', dar && 'lg:hidden')}>
           İçerik v{c.contentVersion} · ayar v{settings.version} #{settings.lastHash}
