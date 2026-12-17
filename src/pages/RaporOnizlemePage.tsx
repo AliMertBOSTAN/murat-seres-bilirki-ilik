@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { aranmadiMi, kartAranmadi } from '@/engine/aranma'
 import { flushSync } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
@@ -360,7 +361,8 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
 /** Rapora dahil bölümlerdeki boş alanları toplar; her satır ilgili sayfaya bağlanır. */
 function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => boolean, kartlar: EvaluatedCard[], moduller: ModuleDefinition[]): Eksik[] {
   const out: Eksik[] = []
-  const ekle = (id: string, level: Eksik['level'], label: string, to: string, v: unknown) => { if (bos(v)) out.push({ id, level, label, to }) }
+  // Veri Girişi'nde "Aranmadı" yapılan alan eksik sayılmaz (src/engine/aranma.ts)
+  const ekle = (id: string, level: Eksik['level'], label: string, to: string, v: unknown) => { if (bos(v) && !aranmadiMi(c, id)) out.push({ id, level, label, to }) }
   if (dahil('kapak') || dahil('taraflar') || dahil('yer-zaman')) {
     ekle('dosya.dosyaNo', 'hata', 'Dosya no', '/dosya/giris', c.dosya.dosyaNo)
     ekle('dosya.mahkemeAdi', 'hata', 'Mahkeme adı', '/dosya/giris', c.dosya.mahkemeAdi)
@@ -382,6 +384,7 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
     ekle('bilirkisi.sicilNo', 'uyari', 'Bilirkişi sicil no', '/dosya/veri#bilirkisi.sicilNo', c.bilirkisi.sicilNo)
   }
   for (const k of kartlar) {
+    if (kartAranmadi(c, k.def, k.entityIndex)) continue
     const ad = `${k.def.displayCode ? k.def.displayCode + ' ' : ''}${k.def.title}${k.entityIndex !== null ? ` — ${ENTITY_KINDS.find((e) => e.factorKind === k.def.perEntity)?.singular ?? ''} ${k.entityIndex + 1}` : ''}`
     const key = keyOf(k.def.id, k.entityIndex), to = kartRotasi(k), e = k.entry, r = k.result
     ekle(`${key}:inceleme`, 'hata', `${ad}: İnceleme Durumu`, to, r.incelemeDurumu)
@@ -392,8 +395,8 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
   for (const m of moduller) {
     if (m.manifest.id === 'gunes-etkenligi') {
       const md = (c.modules['gunes-etkenligi'] ?? {}) as { konum?: { lat?: number; lon?: number } }
-      if (!konumOku(c.kazaYeri.konum) && !konumOku(md.konum)) out.push({ id: 'gunes:konum', level: 'hata', label: 'Güneş modülü: kaza yeri konumu (enlem / boylam — Veri Girişi, 1.7 Adres yanında)', to: '/dosya/veri#alan-kazaYeri.konum' })
-      c.araclar.forEach((a, i) => { if (parseNumberTR(a.seyirYonu) === undefined) out.push({ id: `gunes:heading${i}`, level: 'hata', label: `Güneş modülü: Araç ${i + 1} seyir yönü (heading)`, to: '/modul/gunes/vaka' }) })
+      if (!konumOku(c.kazaYeri.konum) && !konumOku(md.konum) && !aranmadiMi(c, 'kazaYeri.konum')) out.push({ id: 'gunes:konum', level: 'hata', label: 'Güneş modülü: kaza yeri konumu (enlem / boylam — Veri Girişi, 1.7 Adres yanında)', to: '/dosya/veri#alan-kazaYeri.konum' })
+      c.araclar.forEach((a, i) => { if (parseNumberTR(a.seyirYonu) === undefined && !aranmadiMi(c, `araclar[${i}].seyirYonu`)) out.push({ id: `gunes:heading${i}`, level: 'hata', label: `Güneş modülü: Araç ${i + 1} seyir yönü (heading)`, to: '/modul/gunes/vaka' }) })
     }
     if (m.manifest.id === 'kacinma-mutalaa') {
       const md = (c.modules['kacinma-mutalaa'] ?? {}) as { suruculer?: { aldigiYol?: unknown; yolunZamani?: unknown; temelKusurPuani?: unknown }[] }

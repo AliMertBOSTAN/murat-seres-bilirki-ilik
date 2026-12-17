@@ -1,4 +1,5 @@
 /** İstatistik ve Risk modülü arayüzü: Veri Girişi bloğu, modül sayfası, rapor bölümü (A4). */
+import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
@@ -47,12 +48,12 @@ function IrVeriBlogu() {
         {IR_ALANLARI.map((a) => {
           const v = getPath(c, a.path) as string | number | undefined
           return (
-            <div key={a.key} id={`alan-${a.path}`}>
+            <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={a.path}>
               <Field label={a.label} hint={a.ipucu}>
                 {a.tur === 'secim' ? <Select options={a.secenekler ?? []} value={v ?? ''} onChange={(x) => setField(a.path, x)} aria-label={a.label} />
                   : <TextInput type={a.tur === 'tarih' ? 'date' : 'text'} inputMode={a.tur === 'sayi' ? 'decimal' : undefined} value={v ?? ''} onChange={(x) => setField(a.path, x)} aria-label={a.label} />}
               </Field>
-            </div>
+            </AranmaKutusu>
           )
         })}
       </div>

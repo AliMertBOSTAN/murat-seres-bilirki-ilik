@@ -163,6 +163,7 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
     ['ST-02: "Değer / Sınıf" Veri Girişi alanındaki sınıfla başlar, burada değiştirilirse kartta geçerli olur; "Nedensellik Derecesi" durumu belirler.'],
     ['v1: Veri Girişi alanına bağlı kartlarda "Değer / Sınıf" bilgi amaçlıdır (değer Veri Girişi\'nden okunur); kart üstü seçimli kartlarda geçerlidir.'],
     ['Etkili Maddeler: veri girişini yapan kişinin kazada etkili olabileceğini düşündüğü maddeler (Alan Kodu = Dosya / varlık sayfalarındaki kod; varlık alanlarında Varlık No). İlgili kartta uyarı gösterilir.'],
+    ['Aranmadı: dosyada aranmayan / bulunmayan alanlar (Alan Kodu + varlık alanlarında Varlık No). Bu alanlar uygulamada devre dışı görünür ve eksik sayılmaz.'],
     ['"—" o satırda uygulanmayan hücredir (ör. dosya düzeyindeki kartta Varlık No, Evet/Hayır listelerinde Seviye); içe aktarmada boş sayılır.'],
     ['Seçime bağlı kartlar ("Açılma Koşulu" dolu olanlar, ör. 2.23.3 Düz Yol) yalnız üst kartta ilgili seçim yapılınca rapora girer (2.23.1 Karakteristik yol yapısı: Düz yol / Eğimli yol / Viraj …).'],
     ['Tarih hücreleri Excel tarihi ya da "15.03.2026" metni olabilir; saat "14:30" ya da "14.30".'],
@@ -198,6 +199,11 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
   sheets['Etkili Maddeler'] = [['Alan Kodu', 'Varlık No', 'Madde', 'Açıklama'], ...(c.etkili ?? []).map((p) => {
     const m = /\[(\d+)\]/.exec(p)
     return [sablonYolu(p), m ? Number(m[1]) + 1 : UYGULANMAZ, kodluEtiket(p), ETKILI_NOTU]
+  })]
+  // Veri girişinde "Aranmadı" yapılan alanlar
+  sheets['Aranmadı'] = [['Alan Kodu', 'Varlık No', 'Madde'], ...(c.aranmadi ?? []).map((p) => {
+    const m = /\[(\d+)\]/.exec(p)
+    return [sablonYolu(p), m ? Number(m[1]) + 1 : UYGULANMAZ, kodluEtiket(p)]
   })]
   // İz Analizi: satır başına bir iz kaydı
   const izAyar = IZ_VARSAYILAN
@@ -409,6 +415,15 @@ export function sheetsToCase(XLSX: typeof import('xlsx'), wb: { Sheets: Record<s
     if (!etkili.includes(yol)) etkili.push(yol)
   }
   if (etkili.length) c.etkili = etkili
+  // Aranmadı işaretleri (varlık alanında Varlık No)
+  const aranmadi: string[] = []
+  for (const r of rowsOf(XLSX, wb.Sheets['Aranmadı'] as WS)) {
+    const kod = str(r['Alan Kodu']).trim()
+    if (!kod) continue
+    const yol = kod.includes('[]') ? kod.replace('[]', `[${Math.max(0, (Number(r['Varlık No']) || 1) - 1)}]`) : kod
+    if (!aranmadi.includes(yol)) aranmadi.push(yol)
+  }
+  if (aranmadi.length) c.aranmadi = aranmadi
   // İz Analizi kayıtları
   const izler: IzKaydi[] = []
   for (const r of rowsOf(XLSX, wb.Sheets['İzler'] as WS)) {

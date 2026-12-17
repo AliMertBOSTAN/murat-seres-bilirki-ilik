@@ -136,6 +136,36 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await page.locator('aside nav').getByRole('link', { name: /2\. Yol ve Çevre Elemanları/ }).click()
     await expect(page.locator('[data-etkili]')).toHaveCount(0)
   })
+  test('veri girişinde "Aranmadı" yapılan alan devre dışı kalır ve rapor önizlemede eksik sayılmaz; "Arandı" ile geri açılır', async ({ page }) => {
+    await page.goto('/dosya/giris')
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    const eksikSayisi = async () => {
+      await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
+      const t = await page.getByText(/\d+ eksik alan/).first().textContent()
+      return Number(/(\d+)/.exec(t ?? '')![1])
+    }
+    const once = await eksikSayisi()
+    await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
+    await page.getByRole('tab', { name: /Gün, Hava ve Yol/ }).click()
+    const alan = page.locator('[id="alan-yolCevre.gunDurumu"]')
+    const anahtar = alan.getByTestId('aranma-anahtari')
+    await expect(anahtar).toHaveText('Arandı')
+    await expect(alan.locator('fieldset')).toBeEnabled()
+    await anahtar.click()
+    await expect(anahtar).toHaveText('Aranmadı')
+    await expect(anahtar).toHaveAttribute('aria-checked', 'false')
+    await expect(alan.locator('fieldset')).toBeDisabled()
+    await expect(alan.getByLabel(/Etkili olabilir/)).toHaveCount(0)
+    // Kartın tek beslendiği alan aranmadı: kartın eksikleri listeden düşer
+    const sonra = await eksikSayisi()
+    expect(sonra).toBeLessThan(once)
+    // Geri aç
+    await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
+    await page.getByRole('tab', { name: /Gün, Hava ve Yol/ }).click()
+    await page.locator('[id="alan-yolCevre.gunDurumu"]').getByTestId('aranma-anahtari').click()
+    await expect(page.locator('[id="alan-yolCevre.gunDurumu"] fieldset')).toBeEnabled()
+    expect(await eksikSayisi()).toBe(once)
+  })
 
   test('Görüş – Fren izi – Hız: girdiler Veri Girişi › Sürücüler, sonuç ve detay inceleme 1. Kazanın Yeri sayfasında, rapora girer', async ({ page }) => {
     await page.goto('/dosya/giris')

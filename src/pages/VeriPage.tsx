@@ -11,7 +11,7 @@ import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { kosulSecimEslesir } from '@/engine/selectors'
 import { isaretlenebilir } from '@/engine/etkili'
-import { EtkiliIsaret } from '@/components/EtkiliUyari'
+import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { GfhVeriGirisi } from '@/modules/gorus-fren-hiz/ui'
 import { IzVeriGirisi } from '@/modules/iz-analizi/ui'
 import { IZ_MODUL_ID } from '@/modules/iz-analizi/ayar'
@@ -44,15 +44,13 @@ const ENTITY_COL = (f: { entityCols?: string[] | null }, idx: number) => f.entit
 const ADRES_BLOGU = new Set(['dosya.ilce', 'kazaYeri.mahalle', 'kazaYeri.adres'])
 const INPUT_LABELS_V: Record<string, string> = Object.fromEntries((INPUT_FIELDS as unknown as { grs1: { path: string; label: string }[] }).grs1.map((x) => [x.path, x.label]))
 
-/** Alan + "Etkili olabilir" işareti (taraf bilgileri hariç). İşaretli alan sarı çerçeveyle vurgulanır. */
-function AlanKutusu({ f, path, children }: { f: { path: string }; path: string; children: React.ReactNode }) {
-  const on = useCaseStore((s) => (s.caseData.etkili ?? []).includes(path))
-  return (
-    <div id={`alan-${f.path}`} className={on ? '-m-1.5 rounded-lg border border-amber-400 bg-amber-50/60 p-1.5' : undefined}>
-      {children}
-      {isaretlenebilir(f.path) && <EtkiliIsaret path={path} />}
-    </div>
-  )
+/** Alan + "Arandı / Aranmadı" anahtarı + "Etkili olabilir" işareti (taraf bilgileri hariç). İşaretli alan sarı çerçeveyle vurgulanır.
+ *  Hesaplanan alanlarda (gün adı, saat yansıması) girdi olmadığından anahtar yoktur. */
+function AlanKutusu({ f, path, children }: { f: { path: string; kind?: string }; path: string; children: React.ReactNode }) {
+  const on = useCaseStore((s) => (s.caseData.etkili ?? []).includes(path) && !(s.caseData.aranmadi ?? []).includes(path))
+  const cls = on ? '-m-1.5 rounded-lg border border-amber-400 bg-amber-50/60 p-1.5' : undefined
+  if (f.kind === 'derived' || f.kind === 'mirror') return <div id={`alan-${f.path}`} className={cls}>{children}</div>
+  return <AranmaKutusu id={`alan-${f.path}`} className={cls} path={path} etkili={isaretlenebilir(f.path)}>{children}</AranmaKutusu>
 }
 
 export function VeriPage() {

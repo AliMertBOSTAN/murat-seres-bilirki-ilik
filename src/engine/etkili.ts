@@ -44,12 +44,16 @@ export function kodluEtiket(yol: string): string {
 export function kartIsaretleri(c: CaseData, def: FactorDef, entityIndex: number | null | undefined): string[] {
   const isaret = c.etkili ?? []
   if (!isaret.length) return []
+  return kartAlanlari(def, entityIndex).filter((p) => isaret.includes(p))
+}
+
+/** Kartın beslendiği Veri Girişi alanlarının somut yolları (valueSource.path ya da alanın ST-02 karşılığı). */
+export function kartAlanlari(def: FactorDef, entityIndex: number | null | undefined): string[] {
   const vs = def.valueSource as { kind: string; path?: string }
   const sablon = new Set<string>()
   if (vs.kind === 'input' && vs.path) sablon.add(vs.path)
   for (const f of ALANLAR) if (f.st02FactorId === def.id) sablon.add(f.path)
-  const somut = [...sablon].map((p) => p.replace('[]', `[${entityIndex ?? 0}]`))
-  return somut.filter((p) => isaret.includes(p))
+  return [...sablon].map((p) => p.replace('[]', `[${entityIndex ?? 0}]`))
 }
 
 /** Bölüm sayfası için: o bölümün (ve varlığın) işaretli alanları. */

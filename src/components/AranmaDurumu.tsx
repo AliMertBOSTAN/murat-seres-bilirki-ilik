@@ -1,0 +1,46 @@
+/**
+ * Veri Girişi alanlarında "Arandı / Aranmadı" anahtarı.
+ *
+ * Bazı bilgiler dosyada bulunmaz ya da aranmaz; bilirkişi alanı "Aranmadı" yapınca kutu devre dışı kalır
+ * (girdi kilitlenir, soluk görünür) ve Rapor Önizleme'nin "eksik alan" listesine girmez. Alanın kayıtlı değeri
+ * silinmez; anahtar yeniden "Arandı" yapılınca kutu açılır. İşaret alanın somut yoluyla `caseData.aranmadi`
+ * dizisinde tutulur (bkz. src/engine/aranma.ts).
+ */
+import type { ReactNode } from 'react'
+import { useCaseStore } from '@/store/caseStore'
+import { cn } from '@/ui/cn'
+import { EtkiliIsaret } from '@/components/EtkiliUyari'
+
+/** Küçük anahtar: açık = Arandı (varsayılan), kapalı = Aranmadı */
+export function AranmaAnahtari({ path }: { path: string }) {
+  const aranmadi = useCaseStore((s) => (s.caseData.aranmadi ?? []).includes(path))
+  const toggle = useCaseStore((s) => s.toggleAranmadi)
+  const arandi = !aranmadi
+  return (
+    <button type="button" role="switch" aria-checked={arandi} data-testid="aranma-anahtari" data-path={path} onClick={() => toggle(path)}
+      title={arandi ? 'Bu bilgi dosyada yoksa / aranmadıysa kapatın: kutu devre dışı kalır, eksik alan sayılmaz.' : 'Kutuyu yeniden açmak için tıklayın.'}
+      className={cn('mt-1 inline-flex select-none items-center gap-1.5 rounded px-1 py-0.5 text-[11px] max-sm:min-h-11 max-sm:text-xs', arandi ? 'text-gri hover:text-lacivert' : 'bg-krem-200 font-semibold text-murekkep')}>
+      <span aria-hidden="true" className={cn('relative h-3.5 w-6 shrink-0 rounded-full transition-colors', arandi ? 'bg-camgobegi' : 'bg-gri/50')}>
+        <span className={cn('absolute top-0.5 h-2.5 w-2.5 rounded-full bg-white shadow transition-all', arandi ? 'left-3' : 'left-0.5')} />
+      </span>
+      {arandi ? 'Arandı' : 'Aranmadı'}
+    </button>
+  )
+}
+
+/**
+ * Alanı saran kutu: üstte girdi (Aranmadı ise `fieldset disabled` ile kilitli), altta Arandı/Aranmadı anahtarı ve
+ * (istenirse) "Etkili olabilir" işareti. Aranmadı alanda etkili işareti gösterilmez.
+ */
+export function AranmaKutusu({ path, etkili, id, className, children }: { path: string; etkili?: boolean; id?: string; className?: string; children: ReactNode }) {
+  const aranmadi = useCaseStore((s) => (s.caseData.aranmadi ?? []).includes(path))
+  return (
+    <div id={id} className={className} data-aranmadi={aranmadi || undefined}>
+      <fieldset disabled={aranmadi} aria-disabled={aranmadi || undefined} className={cn('m-0 min-w-0 border-0 p-0', aranmadi && 'pointer-events-none opacity-45')}>{children}</fieldset>
+      <div className="flex flex-wrap items-center gap-x-3">
+        <AranmaAnahtari path={path} />
+        {etkili && !aranmadi && <EtkiliIsaret path={path} />}
+      </div>
+    </div>
+  )
+}

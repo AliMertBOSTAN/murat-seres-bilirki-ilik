@@ -8,7 +8,7 @@ import type { Settings } from '@/store/settingsStore'
 import type { RaporBlok } from '../types'
 import { getPath } from '@/engine/path'
 import { Badge, Field, Select, TextInput } from '@/ui/primitives'
-import { EtkiliIsaret } from '@/components/EtkiliUyari'
+import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { KATEGORI_AD, type AynaAyar, type Etiket } from './ayar'
 import { AYNA_ALANLARI, AYNA_GRUP_BASLIK, AYNA_MODUL_ID, type AynaAlan } from './alanlar'
 import { aynaVerisi, duzlemler, fmt, kategoriBelirle, sinifEtiketi, sinifKutulari, type AynaAnalizi, type Kutu } from './compute'
@@ -29,14 +29,13 @@ function AlanGirdisi({ a, idx, placeholder }: { a: AynaAlan; idx: number; placeh
   const v = useCaseStore((s) => getPath(s.caseData, path)) as string | number | undefined
   const setField = useCaseStore((s) => s.setField)
   return (
-    <div id={`alan-${a.path}`}>
+    <AranmaKutusu id={`alan-${a.path}`} path={path} etkili={a.key !== 'not'}>
       <Field label={<span>{a.label}{a.birim ? <span className="font-normal text-gri"> ({a.birim})</span> : null}</span>} hint={a.ipucu}>
         {a.tur === 'secim'
           ? <Select options={[...(a.secenekler ?? [])]} value={v ?? ''} onChange={(x) => setField(path, x)} placeholder={placeholder ?? '— seçin —'} aria-label={a.label} />
           : <TextInput value={v ?? ''} onChange={(x) => setField(path, x)} inputMode={a.tur === 'sayi' ? 'decimal' : undefined} placeholder={placeholder} aria-label={a.label} />}
       </Field>
-      {a.key !== 'not' && <EtkiliIsaret path={path} />}
-    </div>
+    </AranmaKutusu>
   )
 }
 

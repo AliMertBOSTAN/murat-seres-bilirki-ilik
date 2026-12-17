@@ -17,6 +17,7 @@ interface CaseStore {
   setField: (path: string, value: unknown) => void
   setFields: (patch: Record<string, unknown>) => void
   toggleEtkili: (path: string) => void
+  toggleAranmadi: (path: string) => void
   updateEntry: (factorId: string, entityIndex: number | null, patch: Partial<FactorEntry>) => void
   addEntity: (kind: EntityKind) => void
   removeEntity: (kind: EntityKind, index: number) => void
@@ -90,6 +91,12 @@ export const useCaseStore = create<CaseStore>()(
       st.caseData.etkili = a.includes(path) ? a.filter((p) => p !== path) : [...a, path]
       schedulePersist(st.caseData as CaseData)
     }),
+    toggleAranmadi: (path) => set((st) => {
+      const a = st.caseData.aranmadi ?? []
+      st.caseData.aranmadi = a.includes(path) ? a.filter((p) => p !== path) : [...a, path]
+      st.caseData.updatedAt = new Date().toISOString()
+      schedulePersist(st.caseData as CaseData)
+    }),
     setFields: (patch) => set((st) => {
       for (const [p, v] of Object.entries(patch)) setPath(st.caseData as unknown as Record<string, unknown>, p, v)
       st.caseData.updatedAt = new Date().toISOString()
@@ -111,6 +118,7 @@ export const useCaseStore = create<CaseStore>()(
     removeEntity: (kind, index) => set((st) => {
       st.caseData[kind].splice(index, 1)
       if (st.caseData.etkili?.length) st.caseData.etkili = varlikSilindi(st.caseData.etkili, kind, index)
+      if (st.caseData.aranmadi?.length) st.caseData.aranmadi = varlikSilindi(st.caseData.aranmadi, kind, index)
       const fk: Record<EntityKind, string> = { araclar: 'arac', suruculer: 'surucu', yayalar: 'yaya', yolcular: 'yolcu' }
       st.caseData.factorEntries = st.caseData.factorEntries.filter((e) => !(e.factorId.startsWith(fk[kind] + '.') && (e.entityIndex ?? 0) === index))
       schedulePersist(st.caseData as CaseData)

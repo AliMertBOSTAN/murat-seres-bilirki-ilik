@@ -34,6 +34,8 @@ export interface CaseData {
   rapor?: RaporSecimi
   /** Veri girişinde "etkili olabilir" diye işaretlenen alanların somut yolları (ör. yolCevre.gunDurumu, suruculer[0].alkolDerecesi). */
   etkili?: string[]
+  /** Veri girişinde "Aranmadı" yapılan alanların somut yolları: kutu devre dışı, eksik alan sayılmaz (src/engine/aranma.ts). */
+  aranmadi?: string[]
   [k: string]: unknown
 }
 

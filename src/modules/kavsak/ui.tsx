@@ -1,4 +1,5 @@
 /** Kavşak Analizi arayüzü: Veri Girişi blokları (dosya / araç / yaya), kavşak önizlemesi (SVG), modül sayfası, rapor bölümü. */
+import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
@@ -29,7 +30,7 @@ function Alan({ a, path, compact }: { a: KavsakAlan; path: string; compact?: boo
     ? <Select options={[...a.secenekler]} value={v === undefined ? '' : String(v)} onChange={set} className={compact ? '!py-0.5 !text-xs' : ''} aria-label={a.label} />
     : <TextInput inputMode={a.sayi ? 'decimal' : undefined} value={v ?? ''} onChange={set} className={compact ? '!py-0.5 !text-xs' : ''} aria-label={a.label} placeholder={compact ? a.ipucu : undefined} />
   if (compact) return input
-  return <div id={`alan-${path.replace(/\[\d+\]/, '[]')}`}><Field label={a.label} hint={a.ipucu} source={path.replace(/\[\d+\]/, '[]')}>{input}</Field></div>
+  return <AranmaKutusu id={`alan-${path.replace(/\[\d+\]/, '[]')}`} path={path}><Field label={a.label} hint={a.ipucu} source={path.replace(/\[\d+\]/, '[]')}>{input}</Field></AranmaKutusu>
 }
 
 /** Kavşak önizlemesi: kollar azimutlarına göre, araçların geldiği kollar işaretli (kuzey yukarı). */

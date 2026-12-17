@@ -7,7 +7,7 @@ import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import { getPath } from '@/engine/path'
 import { Badge, Field, Select, TextArea, TextInput } from '@/ui/primitives'
-import { EtkiliIsaret } from '@/components/EtkiliUyari'
+import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { CIKTI_SUTUNLARI, GFH, GIRDI_SUTUNLARI, cozumleHepsi, kontrolSatiri, sayi, type Hucre, type SurucuAnalizi } from './compute'
 import { GFH_GIRDI_ALANLARI, GFH_INCELEME_ALANLARI, GFH_MODUL_ID } from './alanlar'
 import { GFH_RAPOR_BASLIK, GFH_RAPOR_BOS, GFH_TABLO_NOTU, gfhBosMetni, gfhCiktiMetni, gfhDipnot, gfhGirdiMetni, gfhIncelemeSatirlari, gfhSurucuBasligi, incelemeVar, surucuAdi } from './rapor'
@@ -49,14 +49,13 @@ export function GfhVeriGirisi({ idx }: { idx: number }) {
           const v = getPath(c, path) as string | number | undefined
           const s = GIRDI_SUTUNLARI.find((x) => x.key === a.key)!
           return (
-            <div key={a.key} id={`alan-${a.path}`}>
+            <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={path} etkili>
               <Field label={<span>{a.label}</span>} source={`${s.kaynak.replace(/4$/, String(5 + idx))}${a.tur === 'parametre' ? ' · sarı (ayarlanabilir)' : ' · mavi (ölçüm)'}`}
                 hint={s.yorum ?? (a.min !== null || a.max !== null ? `Excel sınırı: ${a.min ?? '−∞'} – ${a.max ?? '∞'}` : undefined)}>
                 <TextInput className={TON[a.tur]} inputMode="decimal" value={v ?? ''} onChange={(x) => setField(path, x)}
                   placeholder={a.tur === 'parametre' ? `varsayılan ${String(vars[a.key]).replace('.', ',')}${a.key === 'tepkiSuresi' && analiz?.kaynak.tepkiSuresi === 'surucu' ? ` (sürücü: ${String(analiz.girdi.tepkiSuresi).replace('.', ',')})` : ''}` : 'boş'} />
               </Field>
-              <EtkiliIsaret path={path} />
-            </div>
+            </AranmaKutusu>
           )
         })}
       </div>
