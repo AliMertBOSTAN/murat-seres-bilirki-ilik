@@ -43,6 +43,9 @@ const SECTION_KIND: Record<string, EntityKind | undefined> = { suruculer: 'suruc
 const ENTITY_COL = (f: { entityCols?: string[] | null }, idx: number) => f.entityCols?.[idx] ?? ['D', 'E', 'F'][idx] ?? 'D'
 
 /** Yapısal adres bloğunda (KazaYeriGirisi) gösterilen alanlar; blok dosya.il satırının yerinde durur */
+/** Yan yana gösterilen alan çiftleri (ilk alanın yerinde ikisi birlikte): 3.1 Yolun sınıfı (idari) | 3.3 Yolun tipi */
+const YAN_YANA: Record<string, string> = { 'yolCevre.yolSinifi': 'yolCevre.yolTipi' }
+const YAN_YANA_IKINCI = new Set(Object.values(YAN_YANA))
 /** Birden çok seçenek seçilebilen alanlar: değer "A; B; C" metni olarak saklanır (kart her parçayı ayrı sınıflar). */
 const COKLU_SECIMLI = new Set(['yolCevre.havaDurumu'])
 const ADRES_BLOGU = new Set(['dosya.ilce', 'kazaYeri.mahalle', 'kazaYeri.adres'])
@@ -245,7 +248,14 @@ export function VeriPage() {
         {entityKind && c[entityKind.kind].length === 0 ? <p className="text-sm text-gri">Henüz {entityKind.singular.toLocaleLowerCase('tr-TR')} yok. "+ Ekle" ile başlayın.</p> : (
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {rows.filter((f) => f.kind !== 'header' && f.path && !ADRES_BLOGU.has(f.path)).map((f) => f.path === 'dosya.il'
+              {rows.filter((f) => f.kind !== 'header' && f.path && !ADRES_BLOGU.has(f.path) && !YAN_YANA_IKINCI.has(f.path)).map((f) => YAN_YANA[f.path]
+                // 3.1 Yolun sınıfı | 3.3 Yolun tipi yan yana (iki sütun)
+                ? (() => { const g = rows.find((x) => x.path === YAN_YANA[f.path]); return (
+                    <div key={f.row} className="grid gap-4 sm:col-span-2 sm:grid-cols-2" data-testid={`yan-yana-${f.path}`}>
+                      <AlanKutusu f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>
+                      {g && <AlanKutusu f={g} path={withIdx(g.path)}>{renderField(g, withIdx(g.path))}</AlanKutusu>}
+                    </div>) })()
+                : f.path === 'dosya.il'
                 ? <KazaYeriGirisi key="kaza-yeri-adres" kutu={(p, node) => <AlanKutusu f={{ path: p }} path={p}>{node}</AlanKutusu>} />
                 : f.path === 'araclar[].markaRenkTip'
                   ? <div key={f.row} className="sm:col-span-2 lg:col-span-3"><AlanKutusu f={f} path={withIdx(f.path)}><MarkaRenkTipGirisi idx={idx} label={f.label} source={settings.showExcelRefs ? `Grş 1!${ENTITY_COL(f, idx)}${f.row} ← ST.02 vtbn1 (5.1 / 5.2 / 5.3)` : undefined} /></AlanKutusu></div>

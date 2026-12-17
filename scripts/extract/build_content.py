@@ -28,6 +28,7 @@ from openpyxl.utils import column_index_from_string as col_idx, get_column_lette
 import build_v2  # noqa: E402
 import build_yerlesim  # noqa: E402
 import build_st02_guncelleme  # noqa: E402
+import urun_sahibi_kararlari  # noqa: E402
 import build_yol_birlesik  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -838,7 +839,8 @@ def main():
     print("  ✓ docs/excel-v2-degisiklikler.auto.md")
     out("scripts/extract/out/build-report.json", REPORT)
     print("Bitti.")
-
+    print("[son] Ürün sahibi kararları (scripts/extract/urun_sahibi_kararlari.py)")
+    urun_sahibi_kararlari.apply(note)
 
 if __name__ == "__main__":
     main()

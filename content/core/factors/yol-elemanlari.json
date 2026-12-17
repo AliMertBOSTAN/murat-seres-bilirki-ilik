@@ -2470,74 +2470,44 @@
     {
      "label": "İl yolu",
      "kod": "YOL-01.03",
-     "nedensellik": "",
+     "nedensellik": "İl merkezlerini ilçe merkezlerine, ilçe merkezlerini birbirine bağlayan; Karayolları Genel Müdürlüğü ağındaki yollardır.",
      "row": 115
     },
     {
-     "label": "Belediye / şehir içi ana arter",
-     "kod": "YOL-01.04",
-     "nedensellik": "",
+     "label": "Köy yolu",
+     "kod": "YOL-01.11",
+     "nedensellik": "Köyleri ilçe / il yollarına bağlayan, il özel idaresi veya ilgili idare sorumluluğundaki yollardır.",
      "row": 116
     },
     {
-     "label": "Bulvar",
-     "kod": "YOL-01.05",
-     "nedensellik": "",
+     "label": "Belediye yolu (şehir içi)",
+     "kod": "YOL-01.04",
+     "nedensellik": "Belediye sınırları içinde kalan, yapımı ve bakımı belediyeye ait yollardır.",
      "row": 117
     },
     {
-     "label": "Cadde",
-     "kod": "YOL-01.06",
-     "nedensellik": "Genellikle şehir içinde yer alan, daha geniş ve çok şeritli olabilen ana yollardır. İşlek ve merkezi alanlarda bulunurlar.",
+     "label": "Orman yolu",
+     "kod": "YOL-01.15",
+     "nedensellik": "Orman alanlarında orman idaresince yapılan ve bakılan yollardır.",
      "row": 118
-    },
-    {
-     "label": "Sokak",
-     "kod": "YOL-01.07",
-     "nedensellik": "Caddelere göre daha dar olan, genellikle tek şeritli ve daha çok yerleşim bölgelerinde bulunan yollardır.",
-     "row": 119
-    },
-    {
-     "label": "Toplayıcı / dağıtıcı yol",
-     "kod": "YOL-01.08",
-     "nedensellik": "",
-     "row": 120
-    },
-    {
-     "label": "Servis yolu",
-     "kod": "YOL-01.09",
-     "nedensellik": "Ana yola paralel olarak uzanan ve yerel erişim noktalarına hizmet veren yoldur.",
-     "row": 121
-    },
-    {
-     "label": "Bağlantı yolu",
-     "kod": "YOL-01.10",
-     "nedensellik": "Otoyollara veya ana yollara kolayca giriş-çıkış yapılmasını sağlayan kısa yollardır.",
-     "row": 122
-    },
-    {
-     "label": "Köy / kırsal yerel yol",
-     "kod": "YOL-01.11",
-     "nedensellik": "",
-     "row": 123
     },
     {
      "label": "Özel kullanım / tesis içi yol",
      "kod": "YOL-01.12",
      "nedensellik": "",
-     "row": 124
+     "row": 119
     },
     {
      "label": "Diğer",
      "kod": "YOL-01.13",
      "nedensellik": "Yukarıdaki kategorilere girmeyen, özel bir tanım gerektiren yol ve alanlar.",
-     "row": 125
+     "row": 120
     },
     {
      "label": "Belirlenemedi",
      "kod": "YOL-01.14",
      "nedensellik": "",
-     "row": 126
+     "row": 121
     }
    ],
    "extraBlocks": [],
@@ -2620,86 +2590,51 @@
      {
       "kod": "YOL-01.03",
       "ad": "İl yolu",
-      "aciklama": "",
+      "aciklama": "İl merkezlerini ilçe merkezlerine, ilçe merkezlerini birbirine bağlayan; Karayolları Genel Müdürlüğü ağındaki yollardır.",
       "grup": "",
       "row": 115
      },
      {
-      "kod": "YOL-01.04",
-      "ad": "Belediye / şehir içi ana arter",
-      "aciklama": "",
+      "kod": "YOL-01.11",
+      "ad": "Köy yolu",
+      "aciklama": "Köyleri ilçe / il yollarına bağlayan, il özel idaresi veya ilgili idare sorumluluğundaki yollardır.",
       "grup": "",
       "row": 116
      },
      {
-      "kod": "YOL-01.05",
-      "ad": "Bulvar",
-      "aciklama": "",
+      "kod": "YOL-01.04",
+      "ad": "Belediye yolu (şehir içi)",
+      "aciklama": "Belediye sınırları içinde kalan, yapımı ve bakımı belediyeye ait yollardır.",
       "grup": "",
       "row": 117
      },
      {
-      "kod": "YOL-01.06",
-      "ad": "Cadde",
-      "aciklama": "Genellikle şehir içinde yer alan, daha geniş ve çok şeritli olabilen ana yollardır. İşlek ve merkezi alanlarda bulunurlar.",
+      "kod": "YOL-01.15",
+      "ad": "Orman yolu",
+      "aciklama": "Orman alanlarında orman idaresince yapılan ve bakılan yollardır.",
       "grup": "",
       "row": 118
-     },
-     {
-      "kod": "YOL-01.07",
-      "ad": "Sokak",
-      "aciklama": "Caddelere göre daha dar olan, genellikle tek şeritli ve daha çok yerleşim bölgelerinde bulunan yollardır.",
-      "grup": "",
-      "row": 119
-     },
-     {
-      "kod": "YOL-01.08",
-      "ad": "Toplayıcı / dağıtıcı yol",
-      "aciklama": "",
-      "grup": "",
-      "row": 120
-     },
-     {
-      "kod": "YOL-01.09",
-      "ad": "Servis yolu",
-      "aciklama": "Ana yola paralel olarak uzanan ve yerel erişim noktalarına hizmet veren yoldur.",
-      "grup": "",
-      "row": 121
-     },
-     {
-      "kod": "YOL-01.10",
-      "ad": "Bağlantı yolu",
-      "aciklama": "Otoyollara veya ana yollara kolayca giriş-çıkış yapılmasını sağlayan kısa yollardır.",
-      "grup": "",
-      "row": 122
-     },
-     {
-      "kod": "YOL-01.11",
-      "ad": "Köy / kırsal yerel yol",
-      "aciklama": "",
-      "grup": "",
-      "row": 123
      },
      {
       "kod": "YOL-01.12",
       "ad": "Özel kullanım / tesis içi yol",
       "aciklama": "",
       "grup": "",
-      "row": 124
+      "row": 119
      },
      {
       "kod": "YOL-01.13",
       "ad": "Diğer",
       "aciklama": "Yukarıdaki kategorilere girmeyen, özel bir tanım gerektiren yol ve alanlar.",
       "grup": "",
-      "row": 125
+      "row": 120
      },
      {
       "kod": "YOL-01.14",
       "ad": "Belirlenemedi",
       "aciklama": "",
       "grup": "",
-      "row": 126
+      "row": 121
      }
     ],
     "somutTespitler": [
@@ -2914,7 +2849,8 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [],
+    "kademeli": null
    },
    "tamamlayicilar": [
     {
@@ -2994,7 +2930,8 @@
      "kosullu": []
     }
    ],
-   "libraryRowCount": 17
+   "libraryRowCount": 17,
+   "urunSahibiKarari": "17.12.2026: 3.1 Yolun sınıfı (idari) / 3.3 Yolun tipi ayrımı — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yol-cevre.yolun-sinifi",
@@ -4115,100 +4052,64 @@
    "fields": {},
    "options": [
     {
-     "label": "1. Tek Yönlü Yol",
-     "kod": "YOL-01",
-     "nedensellik": "Tanım: Trafik akışının yalnızca tek bir yöne müsaade edildiği, karşı yönden gelen araç trafiğinin bulunmadığı karayolu kesimidir.",
+     "label": "Ana arter",
+     "kod": "YOL-02.01",
+     "nedensellik": "Şehir içinde yüksek trafik hacmini taşıyan, bölgeleri birbirine bağlayan ana yollardır.",
      "row": 294
     },
     {
-     "label": "2. Çift Yönlü Yol",
-     "kod": "YOL-02",
-     "nedensellik": "Tanım: Gidiş ve geliş yönlerindeki trafik akışlarının aynı taşıt yolu platformunu paylaştığı, ortasında fiziki bir ayırıcı bulunmayan standart yol kesimidir.",
+     "label": "Bulvar",
+     "kod": "YOL-02.02",
+     "nedensellik": "Genellikle orta refüjlü, geniş ve çok şeritli, şehir içi ana yollardır.",
      "row": 295
     },
     {
-     "label": "3. Bölünmüş Yol",
-     "kod": "YOL-03",
-     "nedensellik": "Tanım: Gidiş ve geliş yönlerinin orta refüj veya bariyer gibi fiziki bir unsurla birbirinden kesin olarak ayrıldığı karayolu düzenidir.",
+     "label": "Cadde",
+     "kod": "YOL-02.03",
+     "nedensellik": "Genellikle şehir içinde yer alan, daha geniş ve çok şeritli olabilen ana yollardır. İşlek ve merkezi alanlarda bulunurlar.",
      "row": 296
     },
     {
-     "label": "4. Çok Şeritli Yol",
-     "kod": "YOL-04",
-     "nedensellik": "Tanım: Her iki yönde veya tek yönde ikiden fazla trafik şeridine sahip, yüksek taşıt kapasiteli geniş platformlu yollardır.",
+     "label": "Sokak",
+     "kod": "YOL-02.04",
+     "nedensellik": "Caddelere göre daha dar olan, genellikle tek şeritli ve daha çok yerleşim bölgelerinde bulunan yollardır.",
      "row": 297
     },
     {
-     "label": "5. Kavşak Kolu / Bağlantı Kolu",
-     "kod": "YOL-05",
-     "nedensellik": "Tanım: Farklı seviyeli veya hemzemin kavşaklarda akışları yönlendiren, ana yolları birbirine bağlayan kurp ve rampalardır.",
+     "label": "Toplayıcı / dağıtıcı yol",
+     "kod": "YOL-02.05",
+     "nedensellik": "Yerel yollardan gelen trafiği ana arterlere toplayan ve dağıtan yollardır.",
      "row": 298
     },
     {
-     "label": "6. Eğimli Yol / Rampalı Yol",
-     "kod": "YOL-06",
-     "nedensellik": "Tanım: Boyuna eksende belirli bir yüzde (%) tırmanma veya iniş eğimine sahip karayolu kesimidir.",
+     "label": "Servis yolu",
+     "kod": "YOL-02.06",
+     "nedensellik": "Ana yola paralel olarak uzanan ve yerel erişim noktalarına hizmet veren yoldur.",
      "row": 299
     },
     {
-     "label": "7. Yatay Kurp / Viraj",
-     "kod": "YOL-07",
-     "nedensellik": "Tanım: Güzergâhın yatay düzlemde yön değiştirdiği, merkezkaç kuvvetinin etkili olduğu kavisli yol kesimleridir.",
+     "label": "Bağlantı yolu / kavşak kolu",
+     "kod": "YOL-02.07",
+     "nedensellik": "Otoyollara veya ana yollara kolayca giriş-çıkış yapılmasını sağlayan kısa yollardır.",
      "row": 300
     },
     {
-     "label": "Belirlenemedi",
-     "kod": "YOL-08",
-     "nedensellik": "",
+     "label": "Şehirlerarası / kırsal yol kesimi",
+     "kod": "YOL-02.08",
+     "nedensellik": "Yerleşim yeri dışında kalan, şehirlerarası veya kırsal karayolu kesimidir.",
      "row": 301
     },
     {
-     "label": "Kuru asfalt / beton yüzey",
-     "kod": "YOL-09",
-     "nedensellik": "",
-     "row": 304
-    },
-    {
-     "label": "Islak / nemli yüzey",
-     "kod": "YOL-10",
-     "nedensellik": "",
-     "row": 305
-    },
-    {
-     "label": "Buzlu / karlı yüzey",
-     "kod": "YOL-11",
-     "nedensellik": "",
-     "row": 306
-    },
-    {
-     "label": "Bozuk / deforme kaplama",
-     "kod": "YOL-12",
-     "nedensellik": "",
-     "row": 307
-    },
-    {
-     "label": "Aydınlatma yetersiz / karanlık ortam",
-     "kod": "YOL-13",
-     "nedensellik": "",
-     "row": 308
-    },
-    {
-     "label": "Görüşü engelleyen fiziki çevre unsurları / parklanma mevcut",
-     "kod": "YOL-14",
-     "nedensellik": "",
-     "row": 309
-    },
-    {
-     "label": "Yol çalışması / geçici fiziki daralma",
-     "kod": "YOL-15",
-     "nedensellik": "",
-     "row": 310
+     "label": "Diğer",
+     "kod": "YOL-02.09",
+     "nedensellik": "Yukarıdaki tiplere girmeyen yol.",
+     "row": 302
     },
     {
      "label": "Belirlenemedi",
-     "kod": "YOL-16",
+     "kod": "YOL-02.10",
      "nedensellik": "",
-     "row": 311
+     "row": 303
     }
    ],
    "extraBlocks": [],
@@ -4362,116 +4263,74 @@
     "uygulamaBasligi": "Yol / Fiziksel Altyapı Bakımından",
     "siniflar": [
      {
-      "kod": "YOL-01",
-      "ad": "1. Tek Yönlü Yol",
-      "aciklama": "Tanım: Trafik akışının yalnızca tek bir yöne müsaade edildiği, karşı yönden gelen araç trafiğinin bulunmadığı karayolu kesimidir.",
-      "grup": "5.1 — Yol Geometrisi ve Tipi",
+      "kod": "YOL-02.01",
+      "ad": "Ana arter",
+      "aciklama": "Şehir içinde yüksek trafik hacmini taşıyan, bölgeleri birbirine bağlayan ana yollardır.",
+      "grup": "",
       "row": 294
      },
      {
-      "kod": "YOL-02",
-      "ad": "2. Çift Yönlü Yol",
-      "aciklama": "Tanım: Gidiş ve geliş yönlerindeki trafik akışlarının aynı taşıt yolu platformunu paylaştığı, ortasında fiziki bir ayırıcı bulunmayan standart yol kesimidir.",
-      "grup": "5.1 — Yol Geometrisi ve Tipi",
+      "kod": "YOL-02.02",
+      "ad": "Bulvar",
+      "aciklama": "Genellikle orta refüjlü, geniş ve çok şeritli, şehir içi ana yollardır.",
+      "grup": "",
       "row": 295
      },
      {
-      "kod": "YOL-03",
-      "ad": "3. Bölünmüş Yol",
-      "aciklama": "Tanım: Gidiş ve geliş yönlerinin orta refüj veya bariyer gibi fiziki bir unsurla birbirinden kesin olarak ayrıldığı karayolu düzenidir.",
-      "grup": "5.1 — Yol Geometrisi ve Tipi",
+      "kod": "YOL-02.03",
+      "ad": "Cadde",
+      "aciklama": "Genellikle şehir içinde yer alan, daha geniş ve çok şeritli olabilen ana yollardır. İşlek ve merkezi alanlarda bulunurlar.",
+      "grup": "",
       "row": 296
      },
      {
-      "kod": "YOL-04",
-      "ad": "4. Çok Şeritli Yol",
-      "aciklama": "Tanım: Her iki yönde veya tek yönde ikiden fazla trafik şeridine sahip, yüksek taşıt kapasiteli geniş platformlu yollardır.",
-      "grup": "5.1 — Yol Geometrisi ve Tipi",
+      "kod": "YOL-02.04",
+      "ad": "Sokak",
+      "aciklama": "Caddelere göre daha dar olan, genellikle tek şeritli ve daha çok yerleşim bölgelerinde bulunan yollardır.",
+      "grup": "",
       "row": 297
      },
      {
-      "kod": "YOL-05",
-      "ad": "5. Kavşak Kolu / Bağlantı Kolu",
-      "aciklama": "Tanım: Farklı seviyeli veya hemzemin kavşaklarda akışları yönlendiren, ana yolları birbirine bağlayan kurp ve rampalardır.",
-      "grup": "5.1 — Yol Geometrisi ve Tipi",
+      "kod": "YOL-02.05",
+      "ad": "Toplayıcı / dağıtıcı yol",
+      "aciklama": "Yerel yollardan gelen trafiği ana arterlere toplayan ve dağıtan yollardır.",
+      "grup": "",
       "row": 298
      },
      {
-      "kod": "YOL-06",
-      "ad": "6. Eğimli Yol / Rampalı Yol",
-      "aciklama": "Tanım: Boyuna eksende belirli bir yüzde (%) tırmanma veya iniş eğimine sahip karayolu kesimidir.",
-      "grup": "5.1 — Yol Geometrisi ve Tipi",
+      "kod": "YOL-02.06",
+      "ad": "Servis yolu",
+      "aciklama": "Ana yola paralel olarak uzanan ve yerel erişim noktalarına hizmet veren yoldur.",
+      "grup": "",
       "row": 299
      },
      {
-      "kod": "YOL-07",
-      "ad": "7. Yatay Kurp / Viraj",
-      "aciklama": "Tanım: Güzergâhın yatay düzlemde yön değiştirdiği, merkezkaç kuvvetinin etkili olduğu kavisli yol kesimleridir.",
-      "grup": "5.1 — Yol Geometrisi ve Tipi",
+      "kod": "YOL-02.07",
+      "ad": "Bağlantı yolu / kavşak kolu",
+      "aciklama": "Otoyollara veya ana yollara kolayca giriş-çıkış yapılmasını sağlayan kısa yollardır.",
+      "grup": "",
       "row": 300
      },
      {
-      "kod": "YOL-08",
-      "ad": "Belirlenemedi",
-      "aciklama": "",
-      "grup": "5.1 — Yol Geometrisi ve Tipi",
+      "kod": "YOL-02.08",
+      "ad": "Şehirlerarası / kırsal yol kesimi",
+      "aciklama": "Yerleşim yeri dışında kalan, şehirlerarası veya kırsal karayolu kesimidir.",
+      "grup": "",
       "row": 301
      },
      {
-      "kod": "YOL-09",
-      "ad": "Kuru asfalt / beton yüzey",
-      "aciklama": "",
-      "grup": "5.2 — Yol Yüzeyi ve Çevre Durumu",
-      "row": 304
+      "kod": "YOL-02.09",
+      "ad": "Diğer",
+      "aciklama": "Yukarıdaki tiplere girmeyen yol.",
+      "grup": "",
+      "row": 302
      },
      {
-      "kod": "YOL-10",
-      "ad": "Islak / nemli yüzey",
-      "aciklama": "",
-      "grup": "5.2 — Yol Yüzeyi ve Çevre Durumu",
-      "row": 305
-     },
-     {
-      "kod": "YOL-11",
-      "ad": "Buzlu / karlı yüzey",
-      "aciklama": "",
-      "grup": "5.2 — Yol Yüzeyi ve Çevre Durumu",
-      "row": 306
-     },
-     {
-      "kod": "YOL-12",
-      "ad": "Bozuk / deforme kaplama",
-      "aciklama": "",
-      "grup": "5.2 — Yol Yüzeyi ve Çevre Durumu",
-      "row": 307
-     },
-     {
-      "kod": "YOL-13",
-      "ad": "Aydınlatma yetersiz / karanlık ortam",
-      "aciklama": "",
-      "grup": "5.2 — Yol Yüzeyi ve Çevre Durumu",
-      "row": 308
-     },
-     {
-      "kod": "YOL-14",
-      "ad": "Görüşü engelleyen fiziki çevre unsurları / parklanma mevcut",
-      "aciklama": "",
-      "grup": "5.2 — Yol Yüzeyi ve Çevre Durumu",
-      "row": 309
-     },
-     {
-      "kod": "YOL-15",
-      "ad": "Yol çalışması / geçici fiziki daralma",
-      "aciklama": "",
-      "grup": "5.2 — Yol Yüzeyi ve Çevre Durumu",
-      "row": 310
-     },
-     {
-      "kod": "YOL-16",
+      "kod": "YOL-02.10",
       "ad": "Belirlenemedi",
       "aciklama": "",
-      "grup": "5.2 — Yol Yüzeyi ve Çevre Durumu",
-      "row": 311
+      "grup": "",
+      "row": 303
      }
     ],
     "somutTespitler": [
@@ -4747,9 +4606,11 @@
      "sinif": true,
      "somut": true,
      "inceleme": true
-    }
+    },
+    "kademeli": null
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "urunSahibiKarari": "17.12.2026: 3.1 Yolun sınıfı (idari) / 3.3 Yolun tipi ayrımı — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yol-elemanlari.yolun-kaplama-cinsi",

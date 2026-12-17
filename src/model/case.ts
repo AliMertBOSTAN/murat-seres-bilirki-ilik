@@ -88,6 +88,7 @@ export function normalizeCase(c: Partial<CaseData>): CaseData {
   if (yer && /me[sş]?k[uû]n/i.test(yer) && !/^Meskûn mahal (içi|dışı)$/.test(yer)) {
     out.kazaYeri = { ...out.kazaYeri, yerlesim: /d[ıi]ş/i.test(yer) ? 'Meskûn mahal dışı' : 'Meskûn mahal içi' }
   }
+  yolSinifTipGoc(out)
   // KGM kara nokta sorusunun seçenekleri veri durumu listesine geçti (17.12.2026): eski "Bilinmiyor" → "BELİRSİZ", "Sorulmadı" → boş.
   // Eski Evet / Hayır cevapları sonuç bildirdiği için korunur (raporda eski cümle kurulur).
   const risk = (out.istatistik as Record<string, unknown>).risk as Record<string, unknown> | undefined
@@ -99,4 +100,48 @@ export function normalizeCase(c: Partial<CaseData>): CaseData {
   }
   for (const e of out.factorEntries) { if (!e.tespit) e.tespit = { yontemler: [], puanlar: [] }; if (!Array.isArray(e.tespit.puanlar)) e.tespit.puanlar = []; if (!Array.isArray(e.tespit.yontemler)) e.tespit.yontemler = [] }
   return out
+}
+
+/**
+ * 3.1 Yolun sınıfı / 3.3 Yolun tipi ayrımı (17.12.2026, scripts/extract/urun_sahibi_kararlari.py).
+ * Eski dosyada sınıf alanına yazılmış yol tipleri (Cadde, Sokak, Bulvar…) tip alanına taşınır (tip boşsa); sınıf
+ * tahmin edilmez (yalnız "Belediye / şehir içi ana arter" açıkça belediye yoludur). Eski tip listesindeki
+ * "Tek / Çift Yönlü Yol" 3.2 Akış yönü boşsa oraya taşınır. Kartta bu eski değerlerle yapılmış sınıf seçimi kaldırılır.
+ */
+const ESKI_SINIF_TIP: Record<string, { tip?: string; sinif?: string }> = {
+  'belediye / şehir içi ana arter': { tip: 'Ana arter', sinif: 'Belediye yolu (şehir içi)' },
+  bulvar: { tip: 'Bulvar' }, cadde: { tip: 'Cadde' }, sokak: { tip: 'Sokak' },
+  'toplayıcı / dağıtıcı yol': { tip: 'Toplayıcı / dağıtıcı yol' }, 'servis yolu': { tip: 'Servis yolu' }, 'bağlantı yolu': { tip: 'Bağlantı yolu / kavşak kolu' },
+  'köy / kırsal yerel yol': { sinif: 'Köy yolu' },
+}
+const ESKI_TIP_AKIS: Record<string, string> = { 'tek yönlü yol': 'Tek yönlü', 'çift yönlü yol': 'Çift yönlü' }
+const yalinAd = (v: unknown) => String(v ?? '').replace(/^\s*\d+[.)]?\s*/, '').trim().toLocaleLowerCase('tr-TR')
+
+function yolSinifTipGoc(out: CaseData) {
+  const yc = { ...(out.yolCevre as Record<string, unknown>) }
+  let degisti = false
+  // Önce eski tip (tek / çift yönlü) 3.2'ye, sonra sınıfa yazılmış tip boşalan tip alanına
+  const akis = ESKI_TIP_AKIS[yalinAd(yc.yolTipi)]
+  if (akis) {
+    if (!String(yc.akisYonu ?? '').trim()) yc.akisYonu = akis
+    delete yc.yolTipi
+    degisti = true
+  }
+  const eskiSinif = ESKI_SINIF_TIP[yalinAd(yc.yolSinifi)]
+  if (eskiSinif) {
+    if (eskiSinif.tip && !String(yc.yolTipi ?? '').trim()) yc.yolTipi = eskiSinif.tip
+    yc.yolSinifi = eskiSinif.sinif ?? ''
+    if (!yc.yolSinifi) delete yc.yolSinifi
+    degisti = true
+  }
+  if (degisti) out.yolCevre = yc as CaseData['yolCevre']
+  // Kart (2.4 / 2.5.1) üzerinde eski listeden yapılmış sınıf seçimleri: yeni listede yoksa kaldırılır (Veri Girişi değeri geçerli olur)
+  const eskiKartSinif = (id: string, v: unknown) => (id === 'yol-elemanlari.yolun-sinifi' && !!ESKI_SINIF_TIP[yalinAd(v)]) || (id === 'yol-elemanlari.yolun-tipi' && /^\s*\d+[.)]?\s|^YOL-\d\d$|yüzey|aydınlatma|çalışması|parklanma|kaplama/i.test(String(v ?? '')))
+  if (out.factorEntries.some((e) => e.st02?.sinif && eskiKartSinif(e.factorId, e.st02.sinif))) {
+    out.factorEntries = out.factorEntries.map((e) => {
+      if (!e.st02?.sinif || !eskiKartSinif(e.factorId, e.st02.sinif)) return e
+      const { sinif: _s, ...st02 } = e.st02
+      return { ...e, st02 }
+    })
+  }
 }
