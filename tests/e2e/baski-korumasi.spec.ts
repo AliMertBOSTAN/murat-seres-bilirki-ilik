@@ -83,6 +83,11 @@ test('test kullanıcısı: Ctrl+P raporu basmaz (yalnız uyarı) ve sayılmaz; d
   // Onaylı baskı ortamında rapor görünür
   await page.emulateMedia({ media: 'print' })
   expect((await baskiDurumu(page)).kokGorunur).toBe(true)
+  // Baskıda yalnız A4 sayfaları: sayfa başlığı (başlık, düğmeler, "eksik alan" rozeti) basılmaz
+  await expect(page.getByRole('heading', { name: /Rapor Önizleme/ })).toBeHidden()
+  await expect(page.getByRole('button', { name: 'PDF / Yazdır' })).toBeHidden()
+  await expect(page.getByText(/eksik alan|Tüm alanlar dolu/)).toBeHidden()
+  await expect(page.locator('.a4').first()).toBeVisible()
   // afterprint → onay ve damga kalkar; bir sonraki Ctrl+P yine yalnız uyarı basar
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')))
   await expect(page.locator('body')).not.toHaveClass(/cikti-onayli/)

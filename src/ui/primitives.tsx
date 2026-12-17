@@ -109,7 +109,7 @@ export function Drawer({ open, onClose, title, children, width = 'md' }: { open:
 export function PageHeader({ title, subtitle, sheet, actions, next }: { title: ReactNode; subtitle?: ReactNode; sheet?: string; actions?: ReactNode; next?: { to: string; label: string } }) {
   const showRefs = useSettingsStore((s) => s.settings.showExcelRefs)
   return (
-    <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <header className="no-print mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
         {sheet && showRefs && <div className="etiket">Excel sayfası: {sheet}</div>}
         <h1 className="text-2xl font-semibold leading-tight text-lacivert sm:text-3xl">{title}</h1>
