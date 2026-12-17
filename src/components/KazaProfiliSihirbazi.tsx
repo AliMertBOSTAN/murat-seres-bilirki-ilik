@@ -6,7 +6,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { listItems, INPUT_FIELDS } from '@/content'
-import { SORULAR, baslangicProfili, profilPlani, type KazaProfili, type Soru } from '@/engine/kazaProfili'
+import { SORULAR, baslangicProfili, profilPlani, modulOnerisi, modulRapordaMi, type EH, type KazaProfili, type Soru } from '@/engine/kazaProfili'
+import { MODULE_DEFS } from '@/modules/registry'
 import { cn } from '@/ui/cn'
 
 const ETIKET: Record<string, string> = Object.fromEntries(
@@ -23,20 +24,24 @@ function alanAdi(yol: string): string {
 }
 
 export function KazaProfiliSihirbazi({ acik, onKapat }: { acik: boolean; onKapat: () => void }) {
+  // Her açılışta yeniden kurulur: başlangıç cevapları ilk çizimde hazır (sonradan ezilmez)
+  return acik ? <Pencere onKapat={onKapat} /> : null
+}
+
+function Pencere({ onKapat }: { onKapat: () => void }) {
   const c = useCaseStore((s) => s.caseData)
   const uygula = useCaseStore((s) => s.kazaProfiliUygula)
   const sinir = useSettingsStore((s) => s.settings.entityLimit)
-  const [p, setP] = useState<KazaProfili>({})
+  const enabled = useSettingsStore((s) => s.settings.enabledModules)
+  const moduller = MODULE_DEFS.filter((m) => enabled.includes(m.manifest.id) && (m.manifest.status ?? 'hazir') === 'hazir')
+  const [p, setP] = useState<KazaProfili>(() => baslangicProfili(c))
   const [bitti, setBitti] = useState<string | null>(null)
-  useEffect(() => { if (acik) { setP(baslangicProfili(c)); setBitti(null) } }, [acik]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (!acik) return
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onKapat() }
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
-  }, [acik, onKapat])
+  }, [onKapat])
   const plan = useMemo(() => profilPlani(c, p, sinir), [c, p, sinir])
-  if (!acik) return null
 
   const set = (id: keyof KazaProfili, v: unknown) => setP((x) => {
     const y = { ...x, [id]: v } as KazaProfili
@@ -46,7 +51,10 @@ export function KazaProfiliSihirbazi({ acik, onKapat }: { acik: boolean; onKapat
     return y
   })
   const gruplar = [...new Set(SORULAR.map((s) => s.grup))]
-  const degisiklikSayisi = plan.varliklar.reduce((a, v) => a + v.eklenecek + v.silinecek, 0) + plan.kapatilacak.length + plan.acilacak.length + plan.doldurulacak.length
+  const degisiklikSayisi = plan.varliklar.reduce((a, v) => a + v.eklenecek + v.silinecek, 0) + plan.kapatilacak.length + plan.acilacak.length + plan.doldurulacak.length + plan.moduller.length
+  const modulAdi = (id: string) => moduller.find((m) => m.manifest.id === id)?.manifest.name ?? id
+  const setModul = (id: string, v: EH | undefined) => setP((x) => ({ ...x, moduller: { ...(x.moduller ?? {}), [id]: v } as Record<string, EH> }))
+  const oneriler = moduller.map((m) => ({ id: m.manifest.id, o: modulOnerisi(m.manifest.id, p) })).filter((x) => x.o && x.o.deger !== p.moduller?.[x.id])
 
   const uygulaVeKapat = () => {
     uygula(p, plan)
@@ -79,6 +87,33 @@ export function KazaProfiliSihirbazi({ acik, onKapat }: { acik: boolean; onKapat
                 </div>
               </section>
             ))}
+            {moduller.length > 0 && (
+              <section data-testid="profil-moduller">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="etiket">Rapora girecek modüller</h3>
+                  {oneriler.length > 0 && <button type="button" className="btn-outline !py-0.5 text-xs" onClick={() => setP((x) => ({ ...x, moduller: { ...(x.moduller ?? {}), ...Object.fromEntries(oneriler.map((o) => [o.id, o.o!.deger])) } }))}>Önerileri uygula ({oneriler.length})</button>}
+                </div>
+                <p className="mb-2 text-[11px] text-gri">Modül kapatılmaz; yalnız bu dosyanın raporunda bölüm olarak yer alıp almayacağı seçilir (Rapor Önizleme › İçerik'te de değiştirilebilir). Verisi girilmemiş modül zaten rapora girmez.</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {moduller.map((m) => {
+                    const id = m.manifest.id, deger = p.moduller?.[id], o = modulOnerisi(id, p), simdi = modulRapordaMi(c, id)
+                    return (
+                      <div key={id} className="rounded-lg border border-krem-200 bg-white p-3" data-modul={id}>
+                        <div className="text-sm font-semibold text-lacivert">{m.manifest.name}</div>
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label={`${m.manifest.name} raporda`}>
+                          {(['evet', 'hayir'] as const).map((v) => (
+                            <button key={v} type="button" role="radio" aria-checked={deger === v}
+                              className={cn('rounded-md border px-2.5 py-1 text-xs max-sm:min-h-11', deger === v ? 'border-lacivert bg-lacivert text-white' : 'border-krem-200 bg-white text-lacivert hover:bg-krem')}
+                              onClick={() => setModul(id, deger === v ? undefined : v)}>{v === 'evet' ? 'Raporda olsun' : 'Raporda olmasın'}</button>
+                          ))}
+                        </div>
+                        <p className="mt-1.5 text-[11px] leading-snug text-gri">Şu an: {simdi ? 'raporda' : 'raporda değil'}{o && <> · <span className="text-camgobegi">Önerilen: {o.deger === 'evet' ? 'raporda olsun' : 'raporda olmasın'}</span> ({o.neden})</>}</p>
+                      </div>
+                    )
+                  })}
+                </div>
+              </section>
+            )}
           </div>
 
           <div className="border-t border-krem-200 bg-white/60 px-5 py-3 text-xs" data-testid="profil-ozet">
@@ -93,6 +128,8 @@ export function KazaProfiliSihirbazi({ acik, onKapat }: { acik: boolean; onKapat
                 ))}
                 {plan.kapatilacak.length > 0 && <li><b>Aranmadı yapılacak ({plan.kapatilacak.length}):</b> <span className="text-gri">{plan.kapatilacak.map((k) => alanAdi(k.yol)).join(' · ')}</span></li>}
                 {plan.acilacak.length > 0 && <li><b>Yeniden açılacak ({plan.acilacak.length}):</b> <span className="text-gri">{plan.acilacak.map(alanAdi).join(' · ')}</span></li>}
+                {plan.moduller.some((m) => m.dahil) && <li><b>Rapora eklenecek modül:</b> <span className="text-gri">{plan.moduller.filter((m) => m.dahil).map((m) => modulAdi(m.id)).join(' · ')}</span></li>}
+                {plan.moduller.some((m) => !m.dahil) && <li><b>Rapordan çıkarılacak modül:</b> <span className="text-gri">{plan.moduller.filter((m) => !m.dahil).map((m) => modulAdi(m.id)).join(' · ')}</span></li>}
                 {plan.doldurulacak.length > 0 && <li><b>Doldurulacak:</b> <span className="text-gri">{plan.doldurulacak.map((d) => `${alanAdi(d.yol)} = ${d.deger}`).join(' · ')}</span></li>}
               </ul>
             )}

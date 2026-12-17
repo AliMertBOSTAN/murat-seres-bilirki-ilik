@@ -26,6 +26,32 @@ export interface KazaProfili {
   yolCalisma?: EH; yuk?: EH; ticari?: EH; yabanci?: EH; sigorta?: EH; kamera?: EH; iz?: EH
   /** Sayılar sihirbazda cevaplandı mı (dosyadaki mevcut sayıdan gelmedi): araç sayısına göre kaza türü ve "Yolcu bulunmuyor" yalnız o zaman yazılır */
   sayilarCevaplandi?: boolean
+  /** Modül → bu dosyanın raporunda yer alsın mı (modül kapatılmaz; yalnız rapor bölümü). Cevapsız modüle dokunulmaz. */
+  moduller?: Record<string, EH>
+}
+
+/** Rapor bölümü anahtarı (src/lib/rapor.ts › modulBolumId ile aynı) */
+export const modulBolumu = (id: string) => `modul-${id}`
+/** Modül şu an bu dosyanın raporunda mı (Sorumluluk Puanlaması ayrıca "rapora ekle" ister) */
+export function modulRapordaMi(c: CaseData, id: string): boolean {
+  if ((c.rapor?.bolumler ?? {})[modulBolumu(id)] === false) return false
+  if (id === 'sorumluluk') return !!(c.modules?.sorumluluk as { raporaEkle?: boolean } | undefined)?.raporaEkle
+  return true
+}
+
+/** Önceki cevaplara göre modül önerisi (yalnız ipucu / "Önerileri uygula"; kendiliğinden seçilmez). */
+export function modulOnerisi(id: string, p: KazaProfili): { deger: EH; neden: string } | undefined {
+  const gece = p.gun ? /^gece/i.test(p.gun) : undefined
+  switch (id) {
+    case 'kavsak': return p.yer ? (p.yer === 'kavsak' ? { deger: 'evet', neden: 'kaza kavşakta' } : { deger: 'hayir', neden: 'kaza kavşakta değil' }) : undefined
+    case 'iz-analizi': return p.iz ? (p.iz === 'evet' ? { deger: 'evet', neden: 'iz tespit edilmiş' } : { deger: 'hayir', neden: 'iz yok' }) : undefined
+    case 'gorus-fren-hiz': return p.iz === 'evet' ? { deger: 'evet', neden: 'fren izinden hız hesabı' } : undefined
+    case 'gunes-etkenligi': return gece === undefined ? undefined : gece ? { deger: 'hayir', neden: 'gece — güneş etkisi yok' } : { deger: 'evet', neden: 'gün ışığında güneş kamaşması incelenebilir' }
+    case 'istatistik-risk': return p.sonuc ? (p.sonuc === 'maddi' ? { deger: 'hayir', neden: 'KGM istatistiği ölümlü-yaralanmalı kazalar içindir' } : { deger: 'evet', neden: 'ölümlü / yaralanmalı kaza' }) : undefined
+    case 'ayna': return p.olusSekli && /yan|arkadan/i.test(p.olusSekli) ? { deger: 'evet', neden: 'yandan / arkadan çarpma — ayna görüşü' } : undefined
+    case 'kacinma-mutalaa': return typeof p.arac === 'number' && p.sayilarCevaplandi ? (p.arac + (p.yaya ?? 0) >= 2 ? { deger: 'evet', neden: 'birden çok taraf' } : undefined) : undefined
+    default: return undefined
+  }
 }
 
 export interface Soru {
@@ -96,6 +122,8 @@ export interface ProfilPlani {
   kapatilacak: { yol: string; neden: string }[]
   acilacak: string[]
   doldurulacak: { yol: string; deger: string }[]
+  /** Rapordaki yeri değişecek modüller */
+  moduller: { id: string; dahil: boolean }[]
 }
 
 /** Cevaplardan uygulanacak değişiklikleri hesaplar (dosyayı değiştirmez). */
@@ -136,7 +164,8 @@ export function profilPlani(c: CaseData, p: KazaProfili, sinir = 6): ProfilPlani
     doldur('kaza.aracSayisinaGore', tur.find((t) => t.toLocaleLowerCase('tr-TR').includes(anahtar)))
   }
   if (p.sayilarCevaplandi && p.yolcu === 0) for (let i = 0; i < sonSayi('araclar'); i++) doldur(`araclar[${i}].yolcuAdedi`, 'Yolcu bulunmuyor')
-  return { varliklar, kapatilacak, acilacak, doldurulacak }
+  const moduller = Object.entries(p.moduller ?? {}).filter(([id, v]) => v && (v === 'evet') !== modulRapordaMi(c, id)).map(([id, v]) => ({ id, dahil: v === 'evet' }))
+  return { varliklar, kapatilacak, acilacak, doldurulacak, moduller }
 }
 
 /** Dosyanın şu anki durumundan sihirbaz için başlangıç cevapları (önceki cevaplar + sayılar + dosya türü). */

@@ -117,6 +117,12 @@ export const useCaseStore = create<CaseStore>()(
       for (const y of plan.acilacak) ar.delete(y)
       c.aranmadi = [...ar]
       for (const d of plan.doldurulacak) setPath(c as unknown as Record<string, unknown>, d.yol, d.deger)
+      // Modüller: yalnız bu dosyanın rapor bölümü (modül kapatılmaz); Sorumluluk Puanlaması ayrıca "rapora ekle" bayrağı
+      for (const m of plan.moduller) {
+        if (!c.rapor) c.rapor = { bolumler: {}, haricKartlar: [] }
+        c.rapor.bolumler[`modul-${m.id}`] = m.dahil
+        if (m.id === 'sorumluluk') c.modules.sorumluluk = { ...((c.modules.sorumluluk as Record<string, unknown> | undefined) ?? {}), raporaEkle: m.dahil }
+      }
       c.kazaProfili = { ...profil, uygulandi: new Date().toISOString() }
       c.updatedAt = new Date().toISOString()
       schedulePersist(c as CaseData)

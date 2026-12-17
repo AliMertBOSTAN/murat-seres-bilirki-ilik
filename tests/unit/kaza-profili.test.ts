@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { newCase } from '../../src/model/case'
-import { profilPlani, baslangicProfili, SORULAR, KURALLAR } from '../../src/engine/kazaProfili'
+import { profilPlani, baslangicProfili, SORULAR, KURALLAR, modulOnerisi, modulRapordaMi } from '../../src/engine/kazaProfili'
 import { INPUT_FIELDS } from '../../src/content'
 import { useCaseStore } from '../../src/store/caseStore'
 
@@ -58,6 +58,20 @@ describe('Kaza Profili sihirbazı', () => {
     c.dosya.dosyaTuru = 'hukuk'
     expect(baslangicProfili(c).sigorta).toBe('evet')
   })
+  it('modüller: yalnız rapordaki yeri değişen modül plana girer; cevapsız modüle dokunulmaz', () => {
+    const c = bos()
+    expect(modulRapordaMi(c, 'kavsak')).toBe(true)
+    expect(modulRapordaMi(c, 'sorumluluk')).toBe(false) // ayrıca "rapora ekle" ister
+    const p = profilPlani(c, { moduller: { kavsak: 'hayir', 'gorus-fren-hiz': 'evet', sorumluluk: 'evet' } })
+    expect(p.moduller).toEqual([{ id: 'kavsak', dahil: false }, { id: 'sorumluluk', dahil: true }])
+  })
+  it('modül önerileri önceki cevaplardan', () => {
+    expect(modulOnerisi('kavsak', { yer: 'kavsakDisi' })?.deger).toBe('hayir')
+    expect(modulOnerisi('gunes-etkenligi', { gun: 'Gece – yapay aydınlatma yok' })?.deger).toBe('hayir')
+    expect(modulOnerisi('iz-analizi', { iz: 'evet' })?.deger).toBe('evet')
+    expect(modulOnerisi('istatistik-risk', { sonuc: 'maddi' })?.deger).toBe('hayir')
+    expect(modulOnerisi('kavsak', {})).toBeUndefined()
+  })
   describe('uygulama (store)', () => {
     beforeEach(() => useCaseStore.setState({ caseData: bos() }))
     it('varlıklar eklenir, işaretler ve değerler yazılır, cevaplar saklanır', () => {
@@ -69,6 +83,14 @@ describe('Kaza Profili sihirbazı', () => {
       expect(c.kazaYeri.yerlesim).toBe('Meskûn mahal içi')
       expect(c.araclar[1].yolcuAdedi).toBe('Yolcu bulunmuyor')
       expect(c.kazaProfili).toMatchObject({ arac: 2, yer: 'kavsakDisi' })
+    })
+    it('modül rapor seçimi yazılır (modül kapatılmaz)', () => {
+      const prof = { moduller: { kavsak: 'hayir' as const, sorumluluk: 'evet' as const } }
+      useCaseStore.getState().kazaProfiliUygula(prof, profilPlani(useCaseStore.getState().caseData, prof))
+      const c = useCaseStore.getState().caseData
+      expect(c.rapor!.bolumler['modul-kavsak']).toBe(false)
+      expect(c.rapor!.bolumler['modul-sorumluluk']).toBe(true)
+      expect((c.modules.sorumluluk as { raporaEkle?: boolean }).raporaEkle).toBe(true)
     })
   })
 })
