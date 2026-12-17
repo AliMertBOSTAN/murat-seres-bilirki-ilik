@@ -51,7 +51,7 @@ function KacinmaPage() {
       <div className="mb-4 grid gap-3 sm:grid-cols-4">
         <Field label="Yolun hızı (mahal) km" source="19!M8"><TextInput type="number" value={data.yolHizi ?? ''} onChange={(v) => save({ yolHizi: v })} /></Field>
         <Field label="Yolun kavşak hızı km" source="19!AB8"><TextInput type="number" value={data.kavsakHizi ?? ''} onChange={(v) => save({ kavsakHizi: v })} /></Field>
-        <div className="sm:col-span-2 text-xs text-gri self-end">Formül: <code>V = ((Tt × y) / t) / m</code>, Tt=3600 s, m=1000. Senaryo kusuru: AR12/5 × çarpan {settings.duzeltmeler.kacinmaCarpan ? '(düzeltilmiş: puan)' : '(Excel: 1→5, 2→2, 3→3, 4→4)'}.</div>
+        <div className="sm:col-span-2 text-xs text-gri self-end">Formül: <code>V = ((Tt × y) / t) / m</code>, Tt=3600 s, m=1000. Senaryo kusuru: temel kusur puanı / 5 × çarpan {settings.duzeltmeler.kacinmaCarpan ? '(düzeltilmiş: puan)' : '(eşleme: 1→5, 2→2, 3→3, 4→4)'}.</div>
       </div>
 
       {suruculer.map((s, i) => {
@@ -89,7 +89,7 @@ function KacinmaPage() {
 
       <section className="kart p-5">
         <div className="mb-3 flex items-center justify-between"><h3 className="text-lg font-semibold text-lacivert">Sorumlu kurum / kuruluş kaçınmaları</h3><button className="btn-outline !py-1 text-xs" onClick={() => save({ kurumlar: [...kurumlar, { bilgiSuresi: 'Belirsiz' }] })}>+ Kurum ekle</button></div>
-        {kurumlar.length === 0 && <p className="text-sm text-gri">Kurum eklenmedi (Excel: Kayseri Büyükşehir / Kocasinan Belediyesi, Müteahhit firma örnekleri).</p>}
+        {kurumlar.length === 0 && <p className="text-sm text-gri">Kurum eklenmedi. Yol, işaretleme ya da bakım sorumluluğu incelenen belediye, müteahhit firma gibi kurumları buradan ekleyin.</p>}
         {kurumlar.map((k, i) => {
           const r = computeKurumKacinma({ temelKusur: Number(k.temelKusur), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
           return (
@@ -105,7 +105,7 @@ function KacinmaPage() {
                 <div className="flex items-center gap-2 text-sm"><Badge tone="altin">AR = {formatNumberTR(r.AR, 1)}</Badge><Badge tone={r.durum === 'KAZADAN KAÇINMA' ? 'kirmizi' : 'gri'}>{r.durum || '—'}</Badge><Badge tone="cam">Kusur {formatNumberTR(r.kusur, 1)}</Badge></div>
               </div>
               <TextArea className="mt-2" value={k.muteala ?? ''} onChange={(v) => setK(i, { muteala: v })} placeholder="Tehlike mütalaası (19!G88)" />
-              <p className="mt-1 text-[11px] text-amber-800">⚠ Excel'de kurum satırlarında 0→KAÇINMA, 5→KAÇINAMAZ (sürücünün tersi) — tutarsızlık #7. {settings.duzeltmeler.kurumAnlam ? 'Düzeltilmiş anlam uygulanıyor.' : 'Excel uyumlu mod.'}</p>
+              <p className="mt-1 text-[11px] text-amber-800">⚠ Kurum satırlarında puan anlamı sürücünün tersidir (0 = kaçınabilirdi, 5 = kaçınamazdı). {settings.duzeltmeler.kurumAnlam ? 'Düzeltilmiş anlam uygulanıyor.' : 'Kaynak tablodaki anlam uygulanıyor.'}</p>
             </div>
           )
         })}

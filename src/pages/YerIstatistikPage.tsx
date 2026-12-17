@@ -34,7 +34,7 @@ export function YerIstatistikPage() {
 
   return (
     <div className="mx-auto max-w-7xl">
-      <PageHeader sheet="2." title="1. Kazanın Yeri, Zamanı, İstatistik ve Risk" subtitle="Nüfus / taşıt / km kaza oranları (Rn, Rt, Rk), KGM kesim bilgisi ve risk-sıklık zinciri Excel formülleriyle birebir hesaplanır. Referans veriler Ayarlar'dan güncellenebilir." next={{ to: '/analiz/yol-cevre', label: '3. Yol ve Çevre' }}
+      <PageHeader sheet="2." title="1. Kazanın Yeri, Zamanı, İstatistik ve Risk" subtitle="Kaza yerinin il / ilçe istatistikleri (nüfusa, taşıta ve yol uzunluğuna göre kaza oranları), KGM kesim bilgisi ve risk-sıklık değerlendirmesi. Değerler Veri Girişi'ndeki yer ve zaman bilgilerinden hesaplanır." next={{ to: '/analiz/yol-cevre', label: '3. Yol ve Çevre' }}
         actions={<button className="btn-outline" onClick={() => setWhy(true)}>Neden?</button>} />
       <BolumEtkiliOzet bolumler={['yer-zaman']} entityIndex={null} />
       <div className="grid gap-5 lg:grid-cols-3">
@@ -94,7 +94,7 @@ export function YerIstatistikPage() {
               <ResponsiveContainer><BarChart data={[{ k: 'AC13', v: res.AC13 }, { k: 'AC14', v: res.AC14 }, { k: 'AD14', v: res.AD14 }, { k: 'AC15', v: res.AC15 }, { k: 'AD15', v: res.AD15 }]}><XAxis dataKey="k" fontSize={11} /><YAxis fontSize={10} /><Tooltip formatter={(v) => formatNumberTR(Number(v), 5)} /><Bar dataKey="v" radius={[4, 4, 0, 0]}>{['#0E2A47', '#1FA9D6', '#C9A24A', '#1FA9D6', '#C9A24A'].map((col, i) => <Cell key={i} fill={col} />)}</Bar></BarChart></ResponsiveContainer>
             </div>
           )}
-          <p className="text-[11px] text-gri">AC13 = yön × hareket × 0,0035 · AC14 = AC13 × yaya kats. · AD14 = AC14 × sıklık × J63 · AC15 = araç kats. × AC13 · AD15 = AC15 × J64. {settings.duzeltmeler.siklikEslemesi ? 'Düzeltilmiş sıklık eşlemesi.' : 'Excel eşlemesi (5 Yıl→Günlük, 10 Yıl→5 Yıllık; tutarsızlık #5).'}</p>
+          <p className="text-[11px] text-gri">Temel risk = yön × hareket × 0,0035 · yaya riski = temel risk × yaya katsayısı (× sıklık) · araç riski = temel risk × araç katsayısı. {settings.duzeltmeler.siklikEslemesi ? 'Düzeltilmiş sıklık eşlemesi.' : 'Kaynak tablo eşlemesi (5 Yıl→Günlük, 10 Yıl→5 Yıllık).'}</p>
         </section>
         <section className="kart p-4">
           <h3 className="mb-3 text-base font-semibold text-lacivert">Metin blokları (seçilebilir)</h3>
@@ -110,7 +110,7 @@ export function YerIstatistikPage() {
       </div>
       <GfhDetay />
       <Drawer open={why} onClose={() => setWhy(false)} title="Neden? — Sayfa 2 hesapları">
-        <ol className="space-y-2 text-sm">{res?.provenance.map((p, i) => <li key={i}><b>{p.step}:</b> {p.detail}{p.source && <div className="font-mono text-[11px] text-camgobegi">Excel: {p.source}</div>}</li>)}</ol>
+        <ol className="space-y-2 text-sm">{res?.provenance.map((p, i) => <li key={i}><b>{p.step}:</b> {p.detail}{p.source && <div className="font-mono text-[11px] text-camgobegi">Kaynak: {p.source}</div>}</li>)}</ol>
       </Drawer>
     </div>
   )

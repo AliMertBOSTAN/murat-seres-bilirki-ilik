@@ -42,7 +42,7 @@ function OneriCipi({ o, uygulandi, onUygula }: { o: NormatifOneri; uygulandi: bo
 }
 
 function ListeBolumu({ liste, kayit, yolHizi, onChange, onRemove, oneriler = {} }: { liste: NormatifListe; kayit: NormatifKayit; yolHizi: unknown; onChange: (k: NormatifKayit) => void; onRemove?: () => void; oneriler?: Record<string, NormatifOneri> }) {
-  const showRefs = useSettingsStore((s) => s.settings.showExcelRefs)
+  const showRefs = false // kaynak hücre izleri gösterilmez
   const r = hesaplaListe(liste, kayit, yolHizi)
   const set = (patch: Partial<NormatifKayit>) => onChange({ ...kayit, ...patch })
   const setCevap = (key: string, v: NormatifCevap) => set({ cevaplar: { ...(kayit.cevaplar ?? {}), [key]: v } })
@@ -59,11 +59,11 @@ function ListeBolumu({ liste, kayit, yolHizi, onChange, onRemove, oneriler = {} 
         {onRemove && <button className="btn-ghost ml-auto !py-0.5 text-xs text-red-700" onClick={onRemove} title="Listeyi bu kayıttan çıkar (cevaplar silinmez)">Çıkar</button>}
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
-        {liste.kd && <Field label={liste.kd.etiket ?? 'Kusur değeri (KD)'} hint={`${KD_UYGULAMA[liste.kd.uygulama]}. Excel'de ${liste.kd.kaynak} hücresine ${NORMATIF.kusurDegerleriKaynak} listesinden seçilir.`}>
+        {liste.kd && <Field label={liste.kd.etiket ?? 'Kusur değeri (KD)'} hint={`${KD_UYGULAMA[liste.kd.uygulama]}. Kusurun ağırlığını gösteren katsayı; listeden seçilir.`}>
           <Select options={kdOps} value={String(kayit.kd ?? liste.kd.varsayilan)} onChange={(v) => set({ kd: v === '' ? undefined : Number(v) })} />
         </Field>}
         {liste.bant.tur === 'hiz' ? (
-          <Field label={liste.hizKaynagi === 'arac' ? 'Araç hızı (km/s)' : 'Yolun azami hızı (km/s)'} hint={<>Bant: <b>{HIZ_BANTLARI[r.band]}</b>. {liste.hizKaynagi === 'arac' ? "Excel: HZD4!I64 (araç hızı); boşsa yol hızı." : <>Veri Girişi › kaza yeri azami hızı; burada ayrıca girilebilir. <Link to="/dosya/veri#kazaYeri.azamiHiz" className="text-camgobegi hover:underline">Veri Girişi</Link></>}</>}>
+          <Field label={liste.hizKaynagi === 'arac' ? 'Araç hızı (km/s)' : 'Yolun azami hızı (km/s)'} hint={<>Bant: <b>{HIZ_BANTLARI[r.band]}</b>. {liste.hizKaynagi === 'arac' ? "Aracın kaza anındaki hızı; boş bırakılırsa yolun azami hızı kullanılır." : <>Veri Girişi › kaza yeri azami hızı; burada ayrıca girilebilir. <Link to="/dosya/veri#kazaYeri.azamiHiz" className="text-camgobegi hover:underline">Veri Girişi</Link></>}</>}>
             <TextInput type="number" value={kayit.hiz ?? ''} onChange={(v) => set({ hiz: v === '' ? undefined : Number(v) })} placeholder={yolHizi === undefined || yolHizi === '' ? '—' : `${String(yolHizi)} (yol)`} />
           </Field>
         ) : <div className="text-xs text-gri sm:pt-5">Puan sabit sütundan: <b>{HIZ_BANTLARI[liste.bant.indeks ?? 2]}</b></div>}

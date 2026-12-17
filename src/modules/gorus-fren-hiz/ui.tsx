@@ -51,7 +51,7 @@ export function GfhVeriGirisi({ idx }: { idx: number }) {
           return (
             <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={path} etkili>
               <Field label={<span>{a.label}</span>} source={`${s.kaynak.replace(/4$/, String(5 + idx))}${a.tur === 'parametre' ? ' · sarı (ayarlanabilir)' : ' · mavi (ölçüm)'}`}
-                hint={s.yorum ?? (a.min !== null || a.max !== null ? `Excel sınırı: ${a.min ?? '−∞'} – ${a.max ?? '∞'}` : undefined)}>
+                hint={s.yorum ?? (a.min !== null || a.max !== null ? `Geçerli aralık: ${a.min ?? '−∞'} – ${a.max ?? '∞'}` : undefined)}>
                 <TextInput className={TON[a.tur]} inputMode="decimal" value={v ?? ''} onChange={(x) => setField(path, x)}
                   placeholder={a.tur === 'parametre' ? `varsayılan ${String(vars[a.key]).replace('.', ',')}${a.key === 'tepkiSuresi' && analiz?.kaynak.tepkiSuresi === 'surucu' ? ` (sürücü: ${String(analiz.girdi.tepkiSuresi).replace('.', ',')})` : ''}` : 'boş'} />
               </Field>

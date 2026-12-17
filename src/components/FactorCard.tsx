@@ -57,9 +57,9 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
   const entries = useCaseStore((s) => s.caseData.factorEntries)
   const dosyadaKullanilan = useMemo(() => [...new Set(entries.flatMap((x) => delilKodlariOku(x.tespit?.delilKodu)))], [entries])
   const warnings: string[] = []
-  if (!result.durumDefined) warnings.push('Bu İnceleme Durumu için Excel kuralı tanımsız (FALSE).')
+  if (!result.durumDefined) warnings.push('Bu İnceleme Durumu için durum kuralı tanımlı değil; durumu belirlemek için başka bir seçenek seçin ya da yöneticiye bildirin.')
   const ek = def.ekDosya as { on?: string }
-  if (ek.on === 'sorumlu') warnings.push('Excel: Ek dosya bayrağı Sorumlu satırına bakıyor (tutarsızlık #28).')
+  if (ek.on === 'sorumlu') warnings.push('Ek dosya işareti bu kartta Sorumlu alanına göre açılır.')
   const draft = def.draft
   const code = def.displayCode || ''
 
@@ -73,7 +73,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
           <div className="flex flex-wrap items-center gap-2">
             {code && <span className="font-mono text-xs font-semibold text-camgobegi">{code}</span>}
             <h3 className="text-lg font-semibold text-lacivert sm:truncate" title={def.title}>{def.title.replace(/^\s*[\d.]+\s*/, '')}</h3>
-            {draft && <Badge tone="altin" title="Excel rapor sayfalarında kullanılmayan kütüphane başlığı">taslak</Badge>}
+            {draft && <Badge tone="altin" title="Henüz rapor şablonuna bağlanmamış bilgi bankası başlığı">taslak</Badge>}
             {def.perEntity && <Badge tone="gri">{def.perEntity} {(entityIndex ?? 0) + 1}</Badge>}
           </div>
           {def.aranan && <p className="mt-0.5 truncate text-xs text-gri" title={def.aranan}>{def.aranan}</p>}
@@ -94,7 +94,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
             <div>
               <div className="mb-1 flex items-center justify-between"><span className="etiket">{def.subTitle || 'Değer'}</span>{isInput && <Badge tone="cam" title={settings.showExcelRefs ? `Kaynak: ${vs.cell}` : 'Veri Girişi sayfasından gelir'}>{settings.showExcelRefs ? "Grş 1'den" : 'Veri Girişi'}</Badge>}</div>
               {isInput ? (
-                <Link to={`/dosya/veri#${inputPath}`} className="input block truncate bg-krem text-left hover:border-camgobegi" title={`${INPUT_LABELS[vs.path ?? ''] ?? vs.path} alanına git`}>{result.valueText || <span className="text-gri">— Grş 1'de doldurulmamış —</span>}</Link>
+                <Link to={`/dosya/veri#${inputPath}`} className="input block truncate bg-krem text-left hover:border-camgobegi" title={`${INPUT_LABELS[vs.path ?? ''] ?? vs.path} alanına git`}>{result.valueText || <span className="text-gri">— Veri Girişi'nde doldurulmamış —</span>}</Link>
               ) : valueOptions.length ? (
                 <ComboInput options={valueOptions} value={entry?.selectedValue ?? ''} onChange={(v) => patch({ selectedValue: v })} placeholder="Seçin veya yazın" />
               ) : (
@@ -130,7 +130,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
           <div>
             <span className="etiket mb-1 block">Müteala <span className="font-normal normal-case tracking-normal text-gri">(bilirkişi)</span></span>
             <TextArea value={entry?.muteala ?? ''} onChange={(v) => patch({ muteala: v })} placeholder="Bilirkişi mütalaası…" />
-            {entry?.excelMuteala && !entry.muteala && <button className="mt-1 text-[11px] text-camgobegi hover:underline" onClick={() => patch({ muteala: String(entry.excelMuteala) })}>Excel örneğindeki metni al: “{String(entry.excelMuteala).slice(0, 60)}”</button>}
+            {entry?.excelMuteala && !entry.muteala && <button className="mt-1 text-[11px] text-camgobegi hover:underline" onClick={() => patch({ muteala: String(entry.excelMuteala) })}>Örnek dosyadaki metni al: “{String(entry.excelMuteala).slice(0, 60)}”</button>}
           </div>
 
           <TextBlock label="Sorun açıklama" text={result.sorunAciklama} auto />
@@ -199,7 +199,7 @@ export function Ekler({ def, entityIndex, entry }: { def: FactorDef; entityIndex
   }
   return (
     <div id={`ekler-${def.id}-${entityIndex ?? 0}`}>
-      <EkListesi ekler={entry?.ekler ?? []} guncelle={guncelle} baslik="Ekler / kanıt" bosMetin={'Fotoğraf, kroki, tutanak… (Excel\'deki "Ek dosya hazırla" karşılığı). Görseller küçültülür; rapora ekle işaretliyse raporda gösterilir.'} />
+      <EkListesi ekler={entry?.ekler ?? []} guncelle={guncelle} baslik="Ekler / kanıt" bosMetin={'Bu kartla ilgili fotoğraf, kroki ya da tutanak ekleyin. Görseller küçültülür; "rapora ekle" işaretliyse raporun ekler bölümünde gösterilir.'} />
     </div>
   )
 }

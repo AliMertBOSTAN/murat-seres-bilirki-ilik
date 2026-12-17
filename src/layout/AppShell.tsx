@@ -17,6 +17,7 @@ import { syncFromCentral } from '@/lib/centralSync'
 import { oturumBilgisi } from '@/lib/central'
 import { esitlemeyiBaslat } from '@/lib/caseSync'
 import { ekEsitlemesiniBaslat } from '@/lib/ekDepo'
+import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
 
 interface NavItem { to: string; label: string; sheet?: string; badge?: string }
 interface NavGroup { title: string; items: NavItem[] }
@@ -129,11 +130,10 @@ export function AppShell() {
             <div key={g.title} className="mb-3">
               <div className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-white/65">{g.title}</div>
               {g.items.map((it) => (
-                <NavLink key={it.to} to={it.to} onClick={() => setNavOpen(false)} className={({ isActive }) => cn('flex min-h-11 items-center justify-between rounded-md px-3 py-1.5 text-sm transition-colors lg:min-h-0', isActive || loc.pathname.startsWith(it.to.replace(/\/1$/, '')) ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
+                <NavLink key={it.to} to={it.to} title={menuAciklamasi(it.to, it.label)} onClick={() => setNavOpen(false)} className={({ isActive }) => cn('flex min-h-11 items-center justify-between rounded-md px-3 py-1.5 text-sm transition-colors lg:min-h-0', isActive || loc.pathname.startsWith(it.to.replace(/\/1$/, '')) ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
                   <span>
                     <span className="block leading-tight">{it.label}</span>
-                    {it.sheet && settings.showExcelRefs && <span className="block text-[10px] text-white/70">Sayfa: {it.sheet}</span>}
-                  </span>
+                                  </span>
                   {it.badge && <span className="rounded bg-altin/20 px-1.5 py-0.5 text-[9px] uppercase text-altin">{it.badge}</span>}
                 </NavLink>
               ))}
@@ -186,8 +186,38 @@ export function AppShell() {
           {yolIzinli(user, loc.pathname) ? <Outlet /> : <Navigate to="/dosya/giris" replace state={{ warn: YETKISIZ_SAYFA }} />}
         </main>
       </div>
+      <ProfilSihirbazi />
     </div>
   )
+}
+
+/** Menü öğesinin üzerine gelince görünen açıklama: sayfa ne işe yarar */
+const MENU_ACIKLAMA: [RegExp, string][] = [
+  [/^\/dosya\/giris/, 'Kapak ve dosya kimliği: mahkeme, dosya no, il / ilçe. Yeni dosya buradan açılır.'],
+  [/^\/dosya\/veri/, 'Kazaya ait tüm bilgiler: taraflar, yer ve zaman, yol, sürücü, araç, yaya, yolcu. Kaza Profili de buradadır.'],
+  [/^\/dosya\/ekler/, 'Olay yeri fotoğrafları, kroki, tutanak ve diğer belgeler; rapora eklenecekleri seçin.'],
+  [/^\/rapor\/aciklamalar/, 'Raporun giriş açıklamaları: görevlendirme, inceleme yöntemi ve deliller.'],
+  [/^\/analiz\/yer-istatistik/, 'Kaza yeri ve zamanının incelemesi; il / ilçe istatistikleri ve modül sonuçları.'],
+  [/^\/analiz\/yol-elemanlari/, 'Yol, hava ve çevre maddeleri: her madde için nedensellik derecesi seçilir, mütalaa yazılır.'],
+  [/^\/sonuc/, 'Etken ve incelenmeli maddelerin özeti; raporun sonuç bölümünün taslağı.'],
+  [/^\/analiz\/grup\/arac/, 'Araçlara ait maddeler: her araç için ayrı değerlendirme.'],
+  [/^\/analiz\/grup\/surucu|^\/analiz\/surucu/, 'Sürücülere ait maddeler: belge, alkol, dikkat, kural ihlalleri.'],
+  [/^\/analiz\/grup\/yolcu|^\/analiz\/yolcu/, 'Yolculara ait maddeler.'],
+  [/^\/analiz\/grup\/yaya|^\/analiz\/yaya/, 'Yayalara ait maddeler.'],
+  [/^\/modul\//, 'Hesap modülü: girdiler Veri Girişi\'nden gelir; sonuçlar ilgili kartlara öneri olarak ve rapora bölüm olarak eklenir.'],
+  [/^\/bag-haritasi/, 'Kartların hangi veriden beslendiğini ve eksik / tutarsız alanları gösterir.'],
+  [/^\/rapor\/onizleme/, 'Raporun A4 görünümü: bölümleri seçin, eksikleri tamamlayın, PDF / DOCX / UYAP çıktısı alın.'],
+  [/^\/ayarlar/, 'Yönetici ayarları: listeler, katsayılar, kullanıcılar, yayın.'],
+  [/^\/hesabim/, 'Hesap bilgileri ve aldığınız raporların listesi (suret yazdırma).'],
+  [/^\/atama/, 'Veri girişi tamamlanan dosyayı bir bilirkişiye devreder.'],
+]
+const menuAciklamasi = (to: string, label: string) => MENU_ACIKLAMA.find(([r]) => r.test(to))?.[1] ?? label
+
+/** Kaza Profili sihirbazı tek yerde: Veri Girişi'ndeki düğme ya da "Yeni dosya" açar (useCaseStore.profilSihirbazi) */
+function ProfilSihirbazi() {
+  const acik = useCaseStore((s) => s.profilSihirbazi)
+  const ac = useCaseStore((s) => s.profilSihirbaziAc)
+  return <KazaProfiliSihirbazi acik={acik} onKapat={() => ac(false)} />
 }
 
 function Kimlik({ label, value, className, etiketClass }: { label: string; value: string; className?: string; etiketClass?: string }) {

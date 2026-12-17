@@ -56,14 +56,13 @@ function GunesPage() {
   const res = useMemo(() => computeGunes(c, settings), [c, settings])
   const m = (c.modules['gunes-etkenligi'] ?? {}) as { utcOfset?: number; konum?: { lat?: number; lon?: number } }
   const konum = (c.kazaYeri.konum?.lat !== undefined ? c.kazaYeri.konum : m.konum) ?? undefined
-  const [showExcelBug, setShowExcelBug] = useState(false)
   const tabs = manifest.pages.map((p) => ({ id: p.route.split('/').pop() === 'gunes' ? 'model' : p.route.split('/').pop()!, label: p.title }))
   const cnt = content as { model: { baslik: string; aciklama: string; kullanim: string[]; notlarKaynak: string }; kurumsalModel: string[]; hesapSatirlari: { row: number; cells: Record<string, unknown>; formulas: Record<string, string> }[]; siniflandirma: { row: number; cells: Record<string, unknown> }[] }
   const go = (id: string) => { window.history.pushState({}, '', id === 'model' ? '/modul/gunes' : `/modul/gunes/${id}`); window.dispatchEvent(new PopStateEvent('popstate')) }
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="2.2 Gunes_Etkenligi_Model.xlsx" title="Güneş Etkenliği (Solar Glare)" subtitle="Eklenti modülü. Güneş konumu ortak, θ her araç/sürücü için ayrı hesaplanır. Excel'deki yerel ayar ve satır kayması hataları burada düzeltilmiştir; Excel uyumlu mod bu modülde yoktur." next={{ to: '/sonuc', label: 'Sonuç' }} />
+      <PageHeader sheet="2.2 Gunes_Etkenligi_Model.xlsx" title="Güneş Etkenliği (Solar Glare)" subtitle="Kaza anında güneşin sürücünün görüşünü kamaştırıp kamaştırmadığını inceler. Tarih, saat ve konum Veri Girişi › 1. Kaza Yer ve Zamanı'ndan, araçların seyir yönü Araçlar sekmesinden gelir; güneş konumu ortak, görüş açısı (θ) her araç için ayrı hesaplanır." next={{ to: '/sonuc', label: 'Sonuç' }} />
       <Tabs tabs={tabs} value={tab} onChange={go} />
       <div className="kart mt-4 p-5">
         {tab === 'model' && (
@@ -72,10 +71,8 @@ function GunesPage() {
             <p>{cnt.model.aciklama}</p>
             <h4 className="etiket mt-4">Kullanım</h4><ol className="list-decimal pl-5 text-sm">{cnt.model.kullanim.map((k, i) => <li key={i}>{k.replace(/^\d\)\s*/, '')}</li>)}</ol>
             <h4 className="etiket mt-4">Notlar / Kaynak</h4><p className="text-sm">{cnt.model.notlarKaynak}</p>
-            <div className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-              <b>Düzeltilen Excel hataları:</b> `VALUE("41.0082")` → 410082 (yerel ayar), TST/HA/zenit/elevasyon/vektör satır kaymaları, iç çarpım yanlış üçlü, tek araç varsayımı. Ayrıntı: docs/tutarsizlik-raporu.md #20–22. Excel'in kayıtlı örnek sonucu "Tam körlük" iken doğru sonuç "Düşük/önemsiz"dir (G-1 altın testi).
-              <button className="ml-2 underline" onClick={() => setShowExcelBug((v) => !v)}>{showExcelBug ? 'gizle' : 'Excel formüllerini göster'}</button>
-              {showExcelBug && <table className="mt-2 w-full text-[10px]"><tbody>{cnt.hesapSatirlari.filter((r) => r.formulas.I).map((r) => <tr key={r.row}><td className="pr-2 font-mono text-gri">I{r.row}</td><td>{String(r.cells.B ?? '')}</td><td className="font-mono">={r.formulas.I}</td></tr>)}</tbody></table>}
+            <div className="mt-4 rounded-lg border border-camgobegi/40 bg-camgobegi-100/50 p-3 text-xs text-lacivert">
+              <b>Nasıl okunur:</b> θ, sürücünün bakış doğrultusu ile güneş arasındaki açıdır; küçüldükçe kamaşma artar. Güneş ufkun altındaysa (gece) kamaşma sınıfı verilmez. Sınıf ve K katsayısı Ayarlar › Katsayılar'dan yönetilir.
             </div>
           </div>
         )}
@@ -84,8 +81,8 @@ function GunesPage() {
             <div className="space-y-3">
               <h3 className="text-lg font-semibold text-lacivert">Vaka girişi</h3>
               <div className="grid grid-cols-2 gap-3">
-                <Field label="Tarih" source="kazaYeri.tarih (Grş 1!D27)"><TextInput type="date" value={String(c.kazaYeri.tarih ?? '').slice(0, 10)} onChange={(v) => setField('kazaYeri.tarih', v)} /></Field>
-                <Field label="Saat (yerel)" source="kazaYeri.saat (Grş 1!D29)"><TextInput type="time" value={String(c.kazaYeri.saat ?? '').slice(0, 5)} onChange={(v) => setField('kazaYeri.saat', v)} /></Field>
+                <Field label="Tarih"><TextInput type="date" value={String(c.kazaYeri.tarih ?? '').slice(0, 10)} onChange={(v) => setField('kazaYeri.tarih', v)} /></Field>
+                <Field label="Saat (yerel)"><TextInput type="time" value={String(c.kazaYeri.saat ?? '').slice(0, 5)} onChange={(v) => setField('kazaYeri.saat', v)} /></Field>
                 <Field label="UTC ofset" hint={`varsayılan ${settings.gunes.varsayilanUtcOfset}`}><TextInput type="number" value={m.utcOfset ?? settings.gunes.varsayilanUtcOfset} onChange={(v) => setModuleData('gunes-etkenligi', { ...m, utcOfset: Number(v) })} /></Field>
                 <Field label="Enlem (°)"><TextInput value={konum?.lat ?? ''} onChange={(v) => setField('kazaYeri.konum', { lat: parseNumberTR(v) ?? 0, lon: konum?.lon ?? 0 })} placeholder="40,0806" /></Field>
                 <Field label="Boylam (°)"><TextInput value={konum?.lon ?? ''} onChange={(v) => setField('kazaYeri.konum', { lat: konum?.lat ?? 0, lon: parseNumberTR(v) ?? 0 })} placeholder="29,5097" /></Field>
@@ -101,7 +98,7 @@ function GunesPage() {
                   <Field label="Pitch °"><TextInput value={(c.suruculer[i]?.bakisEgimi as string) ?? ''} onChange={(v) => setField(`suruculer[${i}].bakisEgimi`, v)} placeholder={String(settings.gunes.varsayilanPitch)} /></Field>
                 </div>
               ))}
-              <p className="text-[11px] text-gri">Koordinat ve seyir yönü çekirdek Excel'de yoktu; yeni alanlar (kazaYeri.konum, araclar[].seyirYonu). Sayılarda `,` ve `.` kabul edilir.</p>
+              <p className="text-[11px] text-gri">Konum Veri Girişi › 1. Kaza Yer ve Zamanı'nda, seyir yönü Araçlar sekmesinde girilir. Sayılarda virgül ve nokta kabul edilir.</p>
             </div>
             <div>
               <div className="etiket mb-1">Konum ve yön (harita)</div>

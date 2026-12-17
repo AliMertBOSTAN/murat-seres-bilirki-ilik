@@ -28,6 +28,9 @@ interface CaseStore {
   loadCase: (c: CaseData) => void
   loadSample: () => void
   newCase: () => void
+  /** Kaza Profili sihirbazı açık mı (yeni dosyada kendiliğinden açılır; kalıcı değil) */
+  profilSihirbazi: boolean
+  profilSihirbaziAc: (acik: boolean) => void
   setTitle: (t: string) => void
 }
 
@@ -153,6 +156,8 @@ export const useCaseStore = create<CaseStore>()(
       st.caseData.factorEntries = st.caseData.factorEntries.filter((e) => !(e.factorId.startsWith(fk[kind] + '.') && (e.entityIndex ?? 0) === index))
       schedulePersist(st.caseData as CaseData)
     }),
+    profilSihirbazi: false,
+    profilSihirbaziAc: (acik) => set((st) => { st.profilSihirbazi = acik }),
     setModuleData: (moduleId, data) => set((st) => { st.caseData.modules[moduleId] = data; schedulePersist(st.caseData as CaseData) }),
     loadCase: (c) => set((st) => { st.caseData = normalizeCase(c); localStorage.setItem('seres-last-case', c.id); schedulePersist() }),
     loadSample: () => set((st) => { st.caseData = sampleCase(); localStorage.setItem('seres-last-case', st.caseData.id); schedulePersist() }),

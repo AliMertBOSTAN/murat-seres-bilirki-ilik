@@ -19,9 +19,9 @@ export function SonucPage() {
   const shown = rows.filter((r) => filter === 'hepsi' || r.durum === filter)
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="sonuç1" title="Sonuç Özeti" subtitle="Excel'de FILTER formülü yalnız '3.' sayfasını (ST-02 yol elemanları) özetler. Burada kapsam seçilebilir; Excel uyumlu görünümde yalnız yol kartları." next={{ to: '/analiz/arac/1', label: '4. Araç' }}
+      <PageHeader sheet="sonuç1" title="Sonuç Özeti" subtitle="İncelenen kartların durum özeti: kaç madde ETKEN, İNCELENMELİ ya da ETKEN DEĞİL. Kapsamı yalnız yol elemanları ya da tüm gruplar olarak seçebilirsiniz; bir karta tıklayarak ayrıntısına gidin." next={{ to: '/analiz/arac/1', label: '4. Araç' }}
         actions={<>
-          <Segmented options={['excel', 'all'] as const} value={settings.summaryScope} onChange={(v) => v && update({ summaryScope: v })} labels={{ excel: "Excel uyumlu (sayfa '3.')", all: 'Tüm gruplar' }} />
+          <Segmented options={['excel', 'all'] as const} value={settings.summaryScope} onChange={(v) => v && update({ summaryScope: v })} labels={{ excel: 'Yol elemanları', all: 'Tüm gruplar' }} />
           <Toggle checked={showAll} onChange={setShowAll} label={<span className="text-xs">Tüm durumları göster</span>} />
         </>} />
       {/* Telefonda sayaçlar 2×2 */}

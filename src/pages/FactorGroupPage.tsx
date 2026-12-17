@@ -78,7 +78,7 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
     <div className="mx-auto max-w-7xl">
       <PageHeader sheet={meta?.sheet ?? 'Tanım'} title={groupTitle(settings, group)} next={nextOf(group, settings.showLegacy)}
         subtitle={meta?.template === 'st02'
-          ? `${defs.length} ST-02 kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. İçerik bilgi bankası bloklarından; durum nedensellik derecesine göre ('3.'!V formülü).${meta.sheet !== '3.' ? " Bu grup için '3.' sayfasında henüz kart yok; Excel'de hazırlanıyor." : ''}`
+          ? `${defs.length} inceleme kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. Her kartta Veri Girişi'nden gelen durumu kontrol edin, nedensellik derecesini seçin (kartın durumu buna göre ETKEN / İNCELENMELİ / ETKEN DEĞİL olur), gerekirse tespit, mütalaa ve sorumlu ekleyin.`
           : `${defs.length} etken kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. Her kart tek şablondan, kütüphane verisiyle üretilir.`}
         actions={<>
           <div className="seg">{(['hepsi', 'ETKEN', 'İNCELENMELİ', 'bos'] as const).map((f) => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'hepsi' ? `Hepsi ${cards.length}` : f === 'bos' ? `Boş ${stats.bos}` : `${f} ${f === 'ETKEN' ? stats.etken : stats.inc}`}</button>)}</div>
@@ -128,7 +128,7 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
       </div>
       {(group === 'surucu' || group === 'yaya' || group === 'yolcu') && idx !== null && <NormatifPanel key={`${group}-${idx}`} kapsam={group} index={idx} />}
       {group === 'yol-elemanlari' && <NormatifPanel kapsam="dosya" index={null} />}
-      {group === 'arac' && <p className="mt-4 text-xs text-gri"><Badge tone="altin">Not</Badge> Excel'de Araç 2 sütunu kırık referanslar içeriyordu (il verisi çekiyordu). Burada her araç aynı şablondan doğru verilerle üretilir (tutarsızlık #1).</p>}
+      {group === 'arac' && <p className="mt-4 text-xs text-gri"><Badge tone="altin">Not</Badge> Her araç aynı şablondan, kendi Veri Girişi bilgileriyle değerlendirilir; araç değiştirmek için üstteki araç seçimini kullanın.</p>}
     </div>
   )
 }

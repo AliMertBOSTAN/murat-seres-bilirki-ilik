@@ -2,13 +2,32 @@ import { type ReactNode, type SelectHTMLAttributes, type InputHTMLAttributes, ty
 import { cn } from './cn'
 import { useSettingsStore } from '@/store/settingsStore'
 
-export function Field({ label, hint, children, className, source }: { label: ReactNode; hint?: ReactNode; children: ReactNode; className?: string; source?: string }) {
+/**
+ * Açıklama balonu: başlığın yanında ⓘ; fareyle üzerine gelince (ya da dokunup odaklanınca) o maddenin ne olduğunu,
+ * neyi incelediğini anlatan metin açılır. Ekran okuyucu için aria-describedby ile bağlıdır.
+ */
+export function Bilgi({ children, className }: { children: ReactNode; className?: string }) {
+  const id = useId()
+  if (!children) return null
+  return (
+    <span className={cn('group/bilgi relative inline-flex align-middle hover:z-[100] focus-within:z-[100]', className)}>
+      <span tabIndex={0} role="button" aria-label="Açıklama" aria-describedby={id} onClick={(e) => e.preventDefault()}
+        className="inline-flex h-4 w-4 cursor-help items-center justify-center rounded-full border border-camgobegi/60 text-[10px] font-bold leading-none text-camgobegi hover:bg-camgobegi hover:text-white focus:bg-camgobegi focus:text-white focus:outline-none max-sm:h-6 max-sm:w-6 max-sm:text-xs">i</span>
+      <span id={id} role="tooltip"
+        className="pointer-events-none invisible absolute bottom-full left-1/2 z-[100] mb-1.5 w-72 max-w-[80vw] -translate-x-1/2 rounded-lg border border-krem-200 bg-white p-2.5 text-left text-[11.5px] font-normal normal-case leading-snug tracking-normal text-murekkep opacity-0 shadow-kart transition-opacity group-hover/bilgi:visible group-hover/bilgi:opacity-100 group-focus-within/bilgi:visible group-focus-within/bilgi:opacity-100">
+        {children}
+      </span>
+    </span>
+  )
+}
+
+export function Field({ label, hint, children, className, source, bilgi }: { label: ReactNode; hint?: ReactNode; children: ReactNode; className?: string; source?: string; bilgi?: ReactNode }) {
   const showRefs = useSettingsStore((s) => s.settings.showExcelRefs)
   return (
     <label className={cn('block', className)}>
       <span className="mb-1 flex items-baseline justify-between gap-2">
-        <span className="text-xs font-semibold text-lacivert">{label}</span>
-        {source && showRefs && <span className="font-mono text-[10px] text-gri" title="Excel kaynağı">{source}</span>}
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-lacivert">{label}{bilgi && <Bilgi>{bilgi}</Bilgi>}</span>
+        {source && showRefs && <span className="font-mono text-[10px] text-gri" title="Kaynak">{source}</span>}
       </span>
       {children}
       {hint && <span className="mt-1 block text-[11px] text-gri">{hint}</span>}

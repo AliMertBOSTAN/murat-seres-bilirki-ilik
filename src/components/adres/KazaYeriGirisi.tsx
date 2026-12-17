@@ -140,15 +140,15 @@ export function KazaYeriGirisi({ kutu }: { kutu: Kutu }) {
         <span className="text-[11px] text-gri">İl / ilçe / mahalle Giriş sayfasıyla ortaktır.</span>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {kutu('dosya.il', <Field label={LABEL['dosya.il'] ?? 'İl'} source="Grş 1!D30 = Giriş!M8"><AramaliSecim options={ILLER} value={il} onChange={ilSec} placeholder="İl yazın / seçin" aria-label="İl" /></Field>)}
-        {kutu('dosya.ilce', <Field label={LABEL['dosya.ilce'] ?? 'İlçe'} source="Grş 1!D31 = Giriş!M9"><AramaliSecim options={getIlceler(il)} value={ilce} onChange={ilceSec} disabled={!il} placeholder={il ? 'İlçe yazın / seçin' : 'Önce il'} aria-label="İlçe" /></Field>)}
-        {kutu('kazaYeri.mahalle', <Field label={LABEL['kazaYeri.mahalle'] ?? 'Mahalle / köy'} source="Grş 1!D32 = Giriş!M10"
+        {kutu('dosya.il', <Field label={LABEL['dosya.il'] ?? 'İl'} ><AramaliSecim options={ILLER} value={il} onChange={ilSec} placeholder="İl yazın / seçin" aria-label="İl" /></Field>)}
+        {kutu('dosya.ilce', <Field label={LABEL['dosya.ilce'] ?? 'İlçe'} ><AramaliSecim options={getIlceler(il)} value={ilce} onChange={ilceSec} disabled={!il} placeholder={il ? 'İlçe yazın / seçin' : 'Önce il'} aria-label="İlçe" /></Field>)}
+        {kutu('kazaYeri.mahalle', <Field label={LABEL['kazaYeri.mahalle'] ?? 'Mahalle / köy'} 
           hint={!mahalle && eskiMahalle ? <>Eski kayıt (1.6): <b>{eskiMahalle}</b> <button type="button" className="text-camgobegi hover:underline" onClick={() => setField('dosya.mahalle', eskiMahalle)}>Bunu kullan</button></> : mahalleler.length ? `${mahalleler.length} mahalle / köy; listede yoksa elle yazın` : undefined}>
           <AramaliSecim serbest options={mahalleler} value={mahalle} onChange={(v) => setField('dosya.mahalle', v)} placeholder={eskiMahalle || 'Mahalle / köy'} aria-label="Mahalle / köy" />
         </Field>)}
         {kutu('kazaYeri.caddeSokak', <Field label="1.7 · CADDE / SOKAK / YOL" source="kazaYeri.caddeSokak"><TextInput value={String(parcalar.caddeSokak ?? '')} onChange={(v) => parcaYaz('caddeSokak', v)} placeholder="Atatürk Bulvarı · Ankara–Konya yolu" aria-label="Cadde / sokak" autoComplete="off" /></Field>)}
         {kutu('kazaYeri.noKmMevki', <Field label="1.7 · NO / KM / MEVKİ" source="kazaYeri.noKmMevki" hint="Sayı yazılırsa “No:” eklenir."><TextInput value={String(parcalar.noKmMevki ?? '')} onChange={(v) => parcaYaz('noKmMevki', v)} placeholder="120 · km 12+300 · Kırkpınar mevkii" aria-label="No / km / mevki" autoComplete="off" /></Field>)}
-        {kutu('kazaYeri.adres', <Field label={LABEL['kazaYeri.adres'] ?? 'Adres'} source="Grş 1!D33"
+        {kutu('kazaYeri.adres', <Field label={LABEL['kazaYeri.adres'] ?? 'Adres'} 
           hint={elle ? <>Elle düzeltildi; parçalar değişince korunur. <button type="button" className="text-camgobegi hover:underline" onClick={() => setField('kazaYeri.adres', adresBirlestir(parcalar))}>Parçalardan yeniden oluştur</button></> : 'Cadde / sokak ve no / km / mevkiden oluşur; elle düzeltilebilir.'}>
           <TextInput value={String(c.kazaYeri.adres ?? '')} onChange={(v) => setField('kazaYeri.adres', v)} aria-label="Adres" />
         </Field>)}

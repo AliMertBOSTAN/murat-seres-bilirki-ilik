@@ -25,7 +25,6 @@ export function ProvenancePanel({ def, result }: { def: FactorDef; result: Facto
             <div>
               <div className="font-medium text-lacivert">{p.step}</div>
               <div className="text-gri">{p.detail}</div>
-              {p.source && <div className="font-mono text-[11px] text-camgobegi">Excel: {p.source}</div>}
             </div>
           </li>
         ))}
@@ -40,10 +39,9 @@ export function ProvenancePanel({ def, result }: { def: FactorDef; result: Facto
                   <td className="border-b border-krem-200 py-1 pr-3">{k || '(boş)'}</td><td className="border-b border-krem-200 py-1"><StatusChip value={v} size="sm" /></td>
                 </tr>
               ))}
-              <tr><td className="py-1 pr-3 text-gri">diğer</td><td className="py-1 text-gri">{profile.else === 'FALSE' ? '⚠ tanımsız (Excel FALSE)' : profile.else || '""'}</td></tr>
+              <tr><td className="py-1 pr-3 text-gri">diğer</td><td className="py-1 text-gri">{profile.else === 'FALSE' ? '⚠ tanımsız (kural yok)' : profile.else || '""'}</td></tr>
             </tbody>
           </table>
-          {profile.excelFormula && <pre className="mt-2 whitespace-pre-wrap break-all rounded bg-krem p-2 font-mono text-[10px] text-gri">={profile.excelFormula}</pre>}
         </div>
       )}
       {def.kazadaDurumu.formula && <div><div className="etiket mb-1">Kazada durumu formülü</div><pre className="whitespace-pre-wrap break-all rounded bg-krem p-2 font-mono text-[10px] text-gri">={def.kazadaDurumu.formula}</pre></div>}

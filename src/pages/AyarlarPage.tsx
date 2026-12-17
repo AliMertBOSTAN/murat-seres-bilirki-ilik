@@ -138,15 +138,15 @@ function Genel({ settings, update }: P) {
     <div className="grid gap-4 lg:grid-cols-2">
       <div className="kart space-y-3 p-4">
         <h3 className="font-semibold text-lacivert">Motor</h3>
-        <div><div className="etiket mb-1">Metin birleştirme</div><Segmented options={['excel', 'okunur'] as const} value={e.renderMode} onChange={(v) => v && update({ engine: { ...e, renderMode: v } })} labels={{ excel: 'Excel (boşluksuz birleştirme)', okunur: 'Okunur mod' }} /><p className="mt-1 text-[11px] text-gri">Kazada Durumu ve parça metinleri Excel gibi (boşluksuz) ya da okunur biçimde birleştirilir (tutarsızlık KAZADA-BOSLUK).</p></div>
-        <Field label="Durum profili ön ayarı" hint="Boş: her etken kendi profilini kullanır (Excel uyumlu, sayfa bazlı). Bir profil seçilirse tüm kartlar o profille değerlendirilir.">
-          <Select options={profiles.map((p) => ({ value: p.id, label: p.id === 'birlesik' ? 'birlesik — birleştirilmiş kural (onay bekler)' : p.id }))} value={e.statusProfileOverride ?? ''} onChange={(v) => update({ engine: { ...e, statusProfileOverride: v || null } })} placeholder="— etkenin kendi profili (Excel uyumlu) —" />
+        <div><div className="etiket mb-1">Metin birleştirme</div><Segmented options={['excel', 'okunur'] as const} value={e.renderMode} onChange={(v) => v && update({ engine: { ...e, renderMode: v } })} labels={{ excel: 'Kaynak metin gibi (boşluksuz)', okunur: 'Okunur mod' }} /><p className="mt-1 text-[11px] text-gri">Kartlardaki "Kazada Durumu" cümlesi parçalardan kurulur. Okunur mod parçaların arasına boşluk koyar ve raporda düzgün cümle verir; diğer seçenek parçaları olduğu gibi yan yana ekler.</p></div>
+        <Field label="Durum profili ön ayarı" hint="Boş bırakılırsa her kart kendi bölümünün kural profilini kullanır (önerilen). Bir profil seçilirse bütün kartların durumu (ETKEN / İNCELENMELİ …) o profille hesaplanır.">
+          <Select options={profiles.map((p) => ({ value: p.id, label: p.id === 'birlesik' ? 'birlesik — birleştirilmiş kural (onay bekler)' : p.id }))} value={e.statusProfileOverride ?? ''} onChange={(v) => update({ engine: { ...e, statusProfileOverride: v || null } })} placeholder="— her kart kendi bölümünün profili (önerilen) —" />
         </Field>
         <Toggle checked={e.vlookupExactAlways} onChange={(v) => update({ engine: { ...e, vlookupExactAlways: v } })} label="Seçenek tablolarında daima tam eşleşme (VLOOKUP exact)" />
       </div>
       <div className="kart space-y-3 p-4">
         <h3 className="font-semibold text-lacivert">Sonuç özeti ve varlıklar</h3>
-        <div><div className="etiket mb-1">Sonuç özeti kapsamı</div><Segmented options={['excel', 'all'] as const} value={settings.summaryScope} onChange={(v) => v && update({ summaryScope: v })} labels={{ excel: 'Excel uyumlu (yalnız 2. Yol ve Çevre)', all: 'Tüm gruplar' }} /><p className="mt-1 text-[11px] text-gri">ETKEN / İNCELENMELİ sayaçlarının hangi gruplardan toplandığını belirler (sonuç1 sayfası karşılığı).</p></div>
+        <div><div className="etiket mb-1">Sonuç özeti kapsamı</div><Segmented options={['excel', 'all'] as const} value={settings.summaryScope} onChange={(v) => v && update({ summaryScope: v })} labels={{ excel: 'Yalnız 2. Yol ve Çevre', all: 'Tüm gruplar' }} /><p className="mt-1 text-[11px] text-gri">Üst çubuktaki ETKEN / İNCELENMELİ sayaçlarının ve Sonuç Özeti sayfasının hangi bölümlerin kartlarından toplandığını belirler.</p></div>
         <Field label="Varlık üst sınırı (araç / sürücü / yaya / yolcu)"><TextInput type="number" min={1} max={20} value={settings.entityLimit} onChange={(v) => update({ entityLimit: Math.max(1, Number(v) || 6) })} className="!w-24" /></Field>
       </div>
       <div className="kart space-y-3 p-4">
@@ -158,7 +158,6 @@ function Genel({ settings, update }: P) {
         <h3 className="font-semibold text-lacivert">Görünüm</h3>
         <Toggle checked={settings.showDrafts} onChange={(v) => update({ showDrafts: v })} label="Taslak etken gruplarını (6., 7., 10., 11., dorse, 8.11+, 9.9+) navigasyonda göster" />
         <p className="text-[11px] text-gri">"Yol Elemanları" ve eski "Yol ve Çevre" tek bölümdür (2. Yol ve Çevre Elemanları): eski kartların metinleri ST-02 kartlarında "tamamlayıcı açıklama" olarak görünür.</p>
-        <Toggle checked={settings.showExcelRefs} onChange={(v) => update({ showExcelRefs: v })} label="Excel kaynak izlerini göster (sayfa adları, hücre referansları)" />
         <p className="text-[11px] text-gri">Numaralandırma şeması ayrı sekmede; düzeltme anahtarları Katsayılar ve Tutarsızlık Raporu sekmelerinde.</p>
       </div>
       <IletisimKarti settings={settings} update={update} />
@@ -173,7 +172,7 @@ const REHBER: { alan: string; ne: string; etki: string; yer: string[] }[] = [
   { alan: 'Başlık / Alt başlık', ne: 'Etkenin adı ("2.1. GÜN DURUMU") ve değer etiketi ("Gün/Gece Durumu:").', etki: 'Kart başlığı ve değer etiketi; rapor kart başlığı; sonuç özeti satırı; menüdeki etken çipi.', yer: ['Kart', 'Rapor', 'Sonuç özeti', 'Menü'] },
   { alan: 'Görünen numara', ne: 'Numaralandırma şeması "Özel" iken kullanılan kod.', etki: 'Kart başlığı önündeki kod, rapor ve DOCX başlıkları.', yer: ['Kart', 'Rapor'] },
   { alan: 'Aranan', ne: 'Etkende neyin arandığını anlatan kısa cümle.', etki: 'Kart üst satırı (başlığın altı) ve rapor kart bloğu.', yer: ['Kart', 'Rapor'] },
-  { alan: 'Değer kaynağı', ne: 'Değer Veri Girişi alanından mı (input: Grş 1 hücresi) kart üstündeki seçimden mi (cardSelect) gelir; cardSelect için seçenek listesi.', etki: 'Kart değer alanı (bağlantı ya da seçim kutusu), Kazada Durumu cümlesindeki değer, seçeneğe özel metinlerin anahtarı; Bağ haritasında girdi → kart oku.', yer: ['Kart', 'Rapor', 'Bağ haritası'] },
+  { alan: 'Değer kaynağı', ne: 'Değer Veri Girişi alanından mı (input) kart üstündeki seçimden mi (cardSelect) gelir; cardSelect için seçenek listesi.', etki: 'Kart değer alanı (bağlantı ya da seçim kutusu), Kazada Durumu cümlesindeki değer, seçeneğe özel metinlerin anahtarı; Bağ haritasında girdi → kart oku.', yer: ['Kart', 'Rapor', 'Bağ haritası'] },
   { alan: 'Seçenekler', ne: 'Seçilebilir değerler ve her seçeneğe özel Açıklama / Nedensellik metni (VLOOKUP tablosu).', etki: 'Kart seçim kutusu; seçeneğe göre Açıklama ve Nedensellik gövdesi.', yer: ['Kart', 'Rapor'] },
   { alan: 'Açıklama / Nedensellik / Sorun açıklama', ne: 'Etken düzeyi sabit metinler (seçeneğe özel değilse).', etki: 'Kart gövdesi ("Açıklama ve Nedensellik", "Sorun açıklama") ve rapor kart bloğu.', yer: ['Kart', 'Rapor'] },
   { alan: 'Sonuç / Sorumlular / Tespit yöntemi metni', ne: 'Kütüphanedeki ek metin alanları (fields.sonuc, sorumlular, tespitYontemi).', etki: 'Raporda kartın ek satırları; kartta ek bloklar.', yer: ['Kart', 'Rapor'] },
@@ -183,7 +182,7 @@ const REHBER: { alan: string; ne: string; etki: string; yer: string[] }[] = [
   { alan: 'Varlık türü', ne: 'Kartın hangi varlık (araç, sürücü, yolcu, yaya) için tekrarlandığı.', etki: 'Her varlık için ayrı kart ve rapor sayfası; menü sekmeleri (1. Araç, 2. Araç…).', yer: ['Kart', 'Rapor', 'Menü'] },
   { alan: 'Grup / Sıra', ne: 'Etkenin bölümü (2. Yol ve Çevre Elemanları, 4. Araç…) ve grup içindeki sırası.', etki: 'Grup sayfasındaki kart sırası, rapor bölümü ve sırası.', yer: ['Kart', 'Rapor', 'Menü'] },
   { alan: 'Raporda göster', ne: 'Kart rapor ve DOCX çıktısına girer mi.', etki: 'Rapor Önizleme ve DOCX; kapalıysa kart yalnız analiz ekranında kalır.', yer: ['Rapor', 'DOCX'] },
-  { alan: 'Taslak', ne: 'Excel rapor sayfalarında olmayan kütüphane başlığı.', etki: 'Yalnız "Taslakları göster" açıkken menü ve analizde; "Taslak kartları raporda göster" açıkken raporda.', yer: ['Menü', 'Kart', 'Rapor'] },
+  { alan: 'Taslak', ne: 'Raporun ana bölümlerinde yer almayan, henüz hazırlık aşamasındaki etken başlığı.', etki: 'Yalnız "Taslakları göster" açıkken menü ve analizde; "Taslak kartları raporda göster" açıkken raporda.', yer: ['Menü', 'Kart', 'Rapor'] },
 ]
 
 const FIELD_LABELS: Record<'aciklama' | 'nedensellik' | 'sorun' | 'sonuc' | 'sorumlular' | 'tespitYontemi', string> = { aciklama: 'Açıklama', nedensellik: 'Nedensellik', sorun: 'Sorun açıklama', sonuc: 'Sonuç', sorumlular: 'Sorumlular', tespitYontemi: 'Tespit yöntemi (genel metin)' }
@@ -300,7 +299,7 @@ function St02Editor({ eff, setOv }: { eff: FactorDef; setOv: (p: Partial<FactorD
   return (
     <div className="space-y-4">
       <div className="rounded-lg border border-camgobegi/40 bg-camgobegi-100/60 p-3 text-xs">
-        <b>ST-02 bloğu</b> ({eff.sourceRef.library.sheet}!{eff.sourceRef.library.cell}). Buradaki değişiklikler önce taslaktır; <b>Yayın</b> sekmesinden yayınlanınca herkes için geçerli olur. Excel'e geri yazılmaz. Durum kuralı Kural Profilleri › <code>st02</code>.
+        <b>Kart içeriği</b> (tanım, nedensellik, sınıflar, dereceler, tespit ve tedbir listeleri). Buradaki değişiklikler önce taslaktır; <b>Yayın</b> sekmesinden yayınlanınca herkes için geçerli olur. Durum kuralı Kural Profilleri › <code>st02</code>.
       </div>
       <Field label="1. Tanım"><TextArea value={st.tanim} onChange={(v) => set({ tanim: v })} /></Field>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -412,11 +411,11 @@ function EtkenEditoru({ settings, update }: P) {
             <div className="rounded-lg border border-camgobegi/40 bg-camgobegi-100/60 p-3 text-xs">
               <div className="etiket mb-1">Etki alanı</div>
               <dl className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-                <div><dt className="text-gri">Değer kaynağı</dt><dd className="font-medium">{vs.kind === 'input' ? `Veri Girişi › ${INPUT_LABELS[vs.path ?? ''] ?? vs.path}${settings.showExcelRefs && vs.cell ? ` (${vs.cell})` : ''}` : vs.kind === 'cardSelect' ? `Kart seçimi${vs.listId ? ` · liste: ${vs.listId}` : ` · ${eff.options.length} seçenek`}` : vs.kind === 'card' ? 'Alt başlık' : vs.kind}</dd></div>
+                <div><dt className="text-gri">Değer kaynağı</dt><dd className="font-medium">{vs.kind === 'input' ? `Veri Girişi › ${INPUT_LABELS[vs.path ?? ''] ?? vs.path}` : vs.kind === 'cardSelect' ? `Kart seçimi${vs.listId ? ` · liste: ${vs.listId}` : ` · ${eff.options.length} seçenek`}` : vs.kind === 'card' ? 'Alt başlık' : vs.kind}</dd></div>
                 <div><dt className="text-gri">Varlık türü</dt><dd className="font-medium">{eff.perEntity ? `Her ${eff.perEntity} için ayrı kart` : 'Tek kart (dosya düzeyi)'}</dd></div>
                 <div><dt className="text-gri">Öneri üreten modüller</dt><dd className="font-medium">{hooks.length ? hooks.map((m) => `${m.manifest.name}${settings.enabledModules.includes(m.manifest.id) ? '' : ' (kapalı)'}`).join(', ') : '—'}</dd></div>
                 <div><dt className="text-gri">Rapor bölümü</dt><dd className="font-medium">{groupTitle(settings, eff.group)} · {eff.showInReport ? 'raporda' : 'raporda gizli'}{eff.draft ? ' · taslak' : ''}</dd></div>
-                <div className="sm:col-span-2"><dt className="text-gri">Sonuç özeti</dt><dd className="font-medium">{settings.summaryScope === 'excel' && eff.group !== 'yol-elemanlari' ? 'Excel kapsamı (yalnız 2. Yol ve Çevre) dışında — sayılmaz.' : `Sayılır; profil ${profile?.id ?? '?'}: ${sayilanlar.join(', ') || 'hiçbir durum ETKEN/İNCELENMELİ vermez'}`}</dd></div>
+                <div className="sm:col-span-2"><dt className="text-gri">Sonuç özeti</dt><dd className="font-medium">{settings.summaryScope === 'excel' && eff.group !== 'yol-elemanlari' ? 'Sonuç özeti yalnız 2. Yol ve Çevre bölümünü sayıyor — bu kart sayılmaz.' : `Sayılır; profil ${profile?.id ?? '?'}: ${sayilanlar.join(', ') || 'hiçbir durum ETKEN/İNCELENMELİ vermez'}`}</dd></div>
               </dl>
             </div>
 
@@ -556,7 +555,7 @@ function Bolumler({ settings, update }: P) {
           })}
         </tbody></table></div>
       </div>
-      <p className="text-[11px] text-gri">Paket bölümleri Excel'den gelir ve silinemez; içlerindeki etkenler tek tek "Bilgi bankasından kaldır" ile gizlenebilir.</p>
+      <p className="text-[11px] text-gri">Paket bölümleri sistemle birlikte gelir ve silinemez; içlerindeki etkenler tek tek "Bilgi bankasından kaldır" ile gizlenebilir.</p>
     </div>
   )
 }
@@ -603,7 +602,7 @@ function Kurallar({ settings, update }: P) {
   return (
     <div className="space-y-4">
       <div className="kart flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
-        <div className="text-xs text-gri">Her hücre İnceleme Durumu → Durum eşlemesidir. Değişiklikler yerel katmana (profileOverrides) yazılır; sarı hücreler paketten farklıdır. Motor ön ayarı (Excel uyumlu / birleşik, metin modu) <b>Genel</b> sekmesinde.</div>
+        <div className="text-xs text-gri">Her hücre İnceleme Durumu → Durum eşlemesidir. Değişiklikler yerel katmana (profileOverrides) yazılır; sarı hücreler paketten farklıdır. Motor ön ayarı (profil seçimi, metin modu) <b>Genel</b> sekmesinde.</div>
         {err && <span className="text-xs text-red-700">{err}</span>}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
@@ -629,14 +628,13 @@ function Kurallar({ settings, update }: P) {
                   const changed = cur !== baseV
                   return <tr key={k} className="border-t border-krem-200"><td className="py-1 pr-2">{k || '(boş)'}</td><td className={`py-1 ${changed ? 'bg-altin-100' : ''}`}><select className="input !py-0.5 !text-xs" value={cur} onChange={(e) => setCell(p.id, k, e.target.value)}>{outputs.map((o) => <option key={o} value={o}>{o === 'FALSE' ? '⚠ tanımsız' : o || '""'}</option>)}</select></td><td className="py-1 pl-2">{v !== undefined && v !== 'FALSE' && v !== '' ? <StatusChip value={v} size="sm" /> : v === '' ? <Badge tone="gri">""</Badge> : <Badge tone="altin">tanımsız</Badge>}</td></tr>
                 })}
-                <tr className="border-t border-krem-200"><td className="py-1 pr-2 text-gri">aksi (diğer)</td><td className={`py-1 ${base && (ov?.else ?? base.else) !== base.else ? 'bg-altin-100' : ''}`}><select className="input !py-0.5 !text-xs" value={p.else ?? 'FALSE'} onChange={(e) => setElse(p.id, e.target.value)}>{outputs.map((o) => <option key={o} value={o}>{o === 'FALSE' ? '⚠ tanımsız (Excel FALSE)' : o || '""'}</option>)}</select></td><td></td></tr>
+                <tr className="border-t border-krem-200"><td className="py-1 pr-2 text-gri">aksi (diğer)</td><td className={`py-1 ${base && (ov?.else ?? base.else) !== base.else ? 'bg-altin-100' : ''}`}><select className="input !py-0.5 !text-xs" value={p.else ?? 'FALSE'} onChange={(e) => setElse(p.id, e.target.value)}>{outputs.map((o) => <option key={o} value={o}>{o === 'FALSE' ? '⚠ tanımsız (kural yok)' : o || '""'}</option>)}</select></td><td></td></tr>
               </tbody></table></div>
-              {p.excelFormula && <pre className="mt-2 whitespace-pre-wrap break-all rounded bg-krem p-2 font-mono text-[9px] text-gri">={p.excelFormula}</pre>}
             </div>
           )
         })}
       </div>
-      <p className="text-xs text-gri">Matris, Excel'in V sütunu IF zincirlerinden otomatik çıkarıldı (content/core/rules/status-profiles.json). Paket profilleri {STATUS_PROFILES.map((p) => p.id).join(', ')}; "birleşik" profil ürün sahibi onayına tabidir (açık soru #1). Yeni profiller etken editöründeki "Durum profili" seçicisinde görünür.</p>
+      <p className="text-xs text-gri">Her satır, kartta seçilen inceleme durumunun / nedensellik derecesinin hangi sonuca (ETKEN, İNCELENMELİ, ETKEN DEĞİL …) karşılık geldiğini gösterir; değiştirilen hücre bütün dosyalarda o bölümün kartlarını etkiler. Paket profilleri {STATUS_PROFILES.map((p) => p.id).join(', ')}; "birleşik" profil ürün sahibi onayına tabidir (açık soru #1). Yeni profiller etken editöründeki "Durum profili" seçicisinde görünür.</p>
     </div>
   )
 }
@@ -658,7 +656,7 @@ function Katsayilar({ settings, update }: P) {
       </div>
       <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">Sayfa 19 — kaçınma puanlaması</h3>
         <div className="tablo-kap"><table className="w-full text-xs"><tbody>{c.kacinma.puanTablosu.map((r) => <tr key={r.durum} className="border-t border-krem-200"><td className="py-1">{r.durum}</td><td className="py-1 text-right font-mono">AF {r.AF} · AG {r.AG}</td></tr>)}</tbody></table></div>
-        <div className="mt-2 text-xs text-gri">Senaryo çarpanları (Excel): {Object.entries(c.kacinma.senaryoCarpanlari).map(([k, v]) => `${k}→×${v}`).join(', ')}</div>
+        <div className="mt-2 text-xs text-gri">Senaryo çarpanları: {Object.entries(c.kacinma.senaryoCarpanlari).map(([k, v]) => `${k}→×${v}`).join(', ')}</div>
         <div className="mt-2 text-xs text-gri">Kurum çarpanları: {c.kacinma.kurumCarpanlari.map((k) => `${k.etiket}: ${k.carpan}`).join(' · ')}</div>
         <div className="mt-3 space-y-2 text-sm">
           <Toggle checked={settings.duzeltmeler.kacinmaCarpan} onChange={(v) => update({ duzeltmeler: { ...settings.duzeltmeler, kacinmaCarpan: v } })} label="Düzeltilmiş senaryo çarpanı (AR12/5 × puan; AS=1→×1) — #7" />
@@ -684,7 +682,7 @@ function Katsayilar({ settings, update }: P) {
       <IzAyarEditor settings={settings} update={update} />
       <IstatistikRiskEditor settings={settings} update={update} />
       <div className="kart p-4 lg:col-span-2" id="sorumluluk-ayar"><h3 className="mb-1 font-semibold text-lacivert">Sorumluluk Puanlaması — hesap anahtarları (KNAT)</h3>
-        <p className="mb-2 text-xs text-gri">Excel KNAT sayfasındaki anahtarlar. Kanaat puanı = S·(1 + KD·Ç) − S·W/100; Ç = ORTALAMA(suçun nevi, kaza hareketleri) × katsayı. Son oranı her zaman bilirkişi verir.</p>
+        <p className="mb-2 text-xs text-gri">Sorumluluk puanlamasındaki kanaat anahtarları. Kanaat puanı = S·(1 + KD·Ç) − S·W/100; Ç = ORTALAMA(suçun nevi, kaza hareketleri) × katsayı. Son oranı her zaman bilirkişi verir.</p>
         <div className="grid gap-3 sm:grid-cols-4 sm:items-end">
           <Field label="Çarpan katsayısı (TKSR!Y148)"><TextInput type="number" step="0.01" value={settings.sorumluluk.carpanKatsayisi} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, carpanKatsayisi: Number(v) } })} /></Field>
           <Toggle checked={settings.sorumluluk.carpanKullan} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, carpanKullan: v } })} label={<span className="text-xs">Suçun nevi çarpanı (AP7)</span>} />
@@ -709,11 +707,11 @@ function Katsayilar({ settings, update }: P) {
 function Referans() {
   const [info, setInfo] = useState<string | null>(null)
   const sets = [
-    { id: 'il-ilce', title: 'İl → ilçe', file: 'data/reference/il-ilce.json', version: '2025', source: 'data/source/turkiye-il-ilce-mahalle-koy.json (güncel yerleşim listesi; Excel Tanım!AG:AI listesi il-ilce-excel-v1.json olarak arşivde — tutarsızlık #42)', rows: '81 il, 973 ilçe' },
-    { id: 'mahalle', title: 'İl > ilçe > mahalle / köy', file: 'data/reference/mahalle/*.json', version: '2025', source: 'data/source/turkiye-il-ilce-mahalle-koy.json (Excel Tanım!CU:CZ tablosu artık kullanılmıyor)', rows: '74.389 mahalle/köy/mezra (il başına parça, gerektiğinde yüklenir)' },
-    { id: 'il-istatistik', title: 'İl istatistikleri (nüfus, taşıt, kaza)', file: 'data/reference/il-istatistik-2023.json', version: '2023/2024', source: 'v1 Tanım!G2:AA85, BY3:CN85 (v2 BA:BU, DS:EH)', rows: '82 satır' },
-    { id: 'ilce-nufus', title: 'İlçe nüfusu', file: 'data/reference/ilce-nufus-2023.json', version: '2023', source: 'v1 Tanım!DD2:DI975 (v2 EX:FC, Kalecik eksik); 973 ilçenin tamamı güncel ilçe listesiyle eşleşir', rows: '973 satır' },
-    { id: 'kgm', title: 'KGM trafik sayımı', file: 'data/reference/kgm-trafik-sayim.json', version: 'KGM (yıl belirtilmemiş)', source: 'v1 Tanım!AT3:BX4099 (v2 CN:DR, 625-03.0 eksik)', rows: '4.097 kesim' },
+    { id: 'il-ilce', title: 'İl → ilçe', file: 'data/reference/il-ilce.json', version: '2025', source: 'Türkiye il–ilçe–mahalle–köy listesi (güncel yerleşim verisi)', rows: '81 il, 973 ilçe' },
+    { id: 'mahalle', title: 'İl > ilçe > mahalle / köy', file: 'data/reference/mahalle/*.json', version: '2025', source: 'Türkiye il–ilçe–mahalle–köy listesi (güncel yerleşim verisi)', rows: '74.389 mahalle/köy/mezra (il başına parça, gerektiğinde yüklenir)' },
+    { id: 'il-istatistik', title: 'İl istatistikleri (nüfus, taşıt, kaza)', file: 'data/reference/il-istatistik-2023.json', version: '2023/2024', source: 'TÜİK il istatistikleri (nüfus, taşıt sayısı, trafik kazaları)', rows: '82 satır' },
+    { id: 'ilce-nufus', title: 'İlçe nüfusu', file: 'data/reference/ilce-nufus-2023.json', version: '2023', source: 'TÜİK 2023 ilçe nüfusları; 973 ilçenin tamamı güncel ilçe listesiyle eşleşir', rows: '973 satır' },
+    { id: 'kgm', title: 'KGM trafik sayımı', file: 'data/reference/kgm-trafik-sayim.json', version: 'KGM (yıl belirtilmemiş)', source: 'KGM trafik sayımı (kesim bazında yıllık ortalama günlük trafik ve hız)', rows: '4.097 kesim' },
     { id: 'ilce-koordinat', title: 'İl / ilçe merkez koordinatları (harita ortalama, güneş modülü)', file: 'data/reference/ilce-koordinat.json', version: '2026-11-29', source: 'Wikidata (CC0), scripts/extract/build_ilce_koordinat.py; yaklaşık merkez, dış istek yok', rows: '81 il, 973 ilçe' },
   ]
   const onUpload = async (id: string, f: File) => {
@@ -728,7 +726,7 @@ function Referans() {
   return (
     <div className="space-y-3">
       {info && <div className="rounded-lg bg-camgobegi-100 p-3 text-sm">{info}</div>}
-      <div className="kart overflow-hidden"><div className="tablo-kap"><table className="w-full text-sm"><thead className="bg-krem text-left text-xs uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">Veri seti</th><th className="px-3 py-2">Sürüm / yıl</th><th className="px-3 py-2">Excel kaynağı</th><th className="px-3 py-2">Boyut</th><th className="px-3 py-2">Güncelle</th></tr></thead><tbody>
+      <div className="kart overflow-hidden"><div className="tablo-kap"><table className="w-full text-sm"><thead className="bg-krem text-left text-xs uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">Veri seti</th><th className="px-3 py-2">Sürüm / yıl</th><th className="px-3 py-2">Kaynak</th><th className="px-3 py-2">Boyut</th><th className="px-3 py-2">Güncelle</th></tr></thead><tbody>
         {sets.map((s) => <tr key={s.id} className="border-t border-krem-200"><td className="px-3 py-2"><div className="font-medium">{s.title}</div><div className="font-mono text-[10px] text-gri">{s.file}</div></td><td className="px-3 py-2"><Badge tone="altin">{s.version}</Badge></td><td className="px-3 py-2 font-mono text-xs">{s.source}</td><td className="px-3 py-2 text-xs">{s.rows}</td><td className="px-3 py-2"><label className="btn-outline !py-1 text-xs cursor-pointer">CSV / XLSX yükle<input type="file" accept=".csv,.xlsx,.xls" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void onUpload(s.id, f) }} /></label></td></tr>)}
       </tbody></table></div></div>
       <p className="text-xs text-gri">Referans veriler sürüm/yıl etiketiyle saklanır. Yeni yıl verisi geldiğinde CSV/XLSX yüklenir; derleme zamanı paketine `scripts/extract` ile işlenir.</p>
@@ -771,7 +769,7 @@ function Delil({ settings, update }: P) {
     <div className="space-y-4">
       <div className="kart p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-semibold text-lacivert">Delil kodları <span className="text-xs font-normal text-gri">(Tanım!C2000:E2080 + yerel katman) · {all.length} kod</span></h3>
+          <h3 className="font-semibold text-lacivert">Delil kodları <span className="text-xs font-normal text-gri">(paket + yönetici eklemeleri) · {all.length} kod</span></h3>
           <div className="flex flex-wrap items-center gap-2"><TextInput value={q} onChange={setQ} placeholder="Kod, ad, not, grup ara…" className="!w-full sm:!w-64" /><button className="btn-primary !py-1 text-xs" onClick={() => { setShowNew((v) => !v); setErr(null) }}>+ Yeni kod</button></div>
         </div>
         {showNew && (
@@ -813,7 +811,7 @@ function Delil({ settings, update }: P) {
         )}
         <p className="mt-2 text-[11px] text-gri">Kartlardaki Delil Kodu seçicisi bu listeyi kullanır. Mevcut dosyalarda seçili ancak gizlenmiş bir kod "(listede yok)" olarak korunur.</p>
       </div>
-      <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">Eşleme: eski kod → Türkçe kod (Sayfa5)</h3><div className="scroll-thin max-h-[40vh] overflow-y-auto"><div className="tablo-kap"><table className="w-full text-xs"><tbody>{ec.mapping.map((m) => <tr key={m.eskiKod} className="border-t border-krem-200"><td className="py-1 font-mono text-gri">{m.eskiKod}</td><td className="py-1 font-mono font-semibold">{m.turkceKod}</td><td className="py-1">{m.ad}</td></tr>)}</tbody></table></div></div></div>
+      <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">Eşleme: eski kod → Türkçe kod</h3><div className="scroll-thin max-h-[40vh] overflow-y-auto"><div className="tablo-kap"><table className="w-full text-xs"><tbody>{ec.mapping.map((m) => <tr key={m.eskiKod} className="border-t border-krem-200"><td className="py-1 font-mono text-gri">{m.eskiKod}</td><td className="py-1 font-mono font-semibold">{m.turkceKod}</td><td className="py-1">{m.ad}</td></tr>)}</tbody></table></div></div></div>
     </div>
   )
 }
@@ -836,7 +834,7 @@ function Meta({ settings, update }: P) {
   const keys = ['firma', 'birimRapor', 'konu', 'dokNo', 'hazTarihi', 'isoBelge', 'revizyonNo', 'revizyonTarihi', 'klasorNo', 'arsivYeri', 'yenileyenRapor', 'yenileyen', 'onaylayan', 'altbilgiNotu']
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
-      <div className="kart grid gap-3 p-4 sm:grid-cols-2">{keys.map((k) => <Field key={k} label={k} source="Tanım!B2:C23"><TextInput value={settings.reportMetaOverrides[k] ?? m[k] ?? ''} onChange={(v) => update((s) => ({ reportMetaOverrides: { ...s.reportMetaOverrides, [k]: v } }))} /></Field>)}</div>
+      <div className="kart grid gap-3 p-4 sm:grid-cols-2">{keys.map((k) => <Field key={k} label={k}><TextInput value={settings.reportMetaOverrides[k] ?? m[k] ?? ''} onChange={(v) => update((s) => ({ reportMetaOverrides: { ...s.reportMetaOverrides, [k]: v } }))} /></Field>)}</div>
       <div className="kart space-y-3 p-4"><h3 className="font-semibold text-lacivert">Logolar</h3>{['logo.jpg', 'logo-kucuk.jpg', 'tubir.png'].map((f) => <div key={f} className="flex items-center gap-3 text-xs"><img src={`/brand/${f}`} alt="" className="h-14 w-14 rounded bg-white object-contain p-1" /><div><div className="font-mono">{f}</div><div className="text-gri">public/brand/ — değiştirmek için dosyayı aynı adla yenileyin</div></div></div>)}</div>
     </div>
   )
@@ -865,7 +863,7 @@ function Numaralandirma({ settings, update }: P) {
     <div className="space-y-3">
       <div className="kart space-y-2 p-4 text-sm">
         <p>Her etkenin değişmez bir <b>kimliği</b> (ör. <code>yol-elemanlari.yolun-tipi</code>) ve ekranda görünen bir <b>numarası</b> (ör. <code>3.3.</code>) vardır. Dosyalar kimliğe bağlıdır; numarayı değiştirmek mevcut dosyaları bozmaz, yalnız kart başlığındaki, menü şeridindeki, rapor ve DOCX başlıklarındaki numarayı değiştirir.</p>
-        <p className="text-xs text-gri">Excel'deki numara sorunları (aynı bölümde iki "2.22", 9Y'de "4.3", sürücü kartlarında numarasız başlıklar — tutarsızlık #9) burada düzeltilebilir. Aynı bölümde tekrar eden numaralar kırmızıyla işaretlenir. Kartların sırası numaradan değil, Etken editöründeki "Sıra" alanından gelir.</p>
+        <p className="text-xs text-gri">Kartların rapordaki numaraları (ör. 2.4, 5.12) burada değiştirilebilir; bir numarayı düzeltince menüde, kartta ve raporda aynı numara görünür. Aynı bölümde tekrar eden numaralar kırmızıyla işaretlenir. Kartların sırası numaradan değil, Etken editöründeki "Sıra" alanından gelir.</p>
       </div>
       <div className="kart overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 bg-krem px-3 py-2">
@@ -945,10 +943,10 @@ function Tutarsizlik({ settings, update }: P) {
   const toggles: Record<string, keyof typeof d> = { 'SIKLIK-ESLEME': 'siklikEslemesi', 'KACINMA-AM122': 'kurumAnlam', 'RK-ETIKET': 'rkEtiket', 'EKDOSYA-SORUMLU': 'ekDosyaIncelemeDurumu' }
   return (
     <div className="kart overflow-hidden">
-      <div className="tablo-kap"><table className="w-full text-sm"><thead className="bg-krem text-left text-xs uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">#</th><th className="px-3 py-2">Kod</th><th className="px-3 py-2">Başlık</th><th className="px-3 py-2">Excel davranışı</th><th className="px-3 py-2">Web / ayar</th><th className="px-3 py-2">Düzeltme</th></tr></thead><tbody>
-        {INCONSISTENCIES.map((r) => <tr key={r.n} className="border-t border-krem-200 align-top text-xs"><td className="px-3 py-2">{r.n}</td><td className="px-3 py-2 font-mono">{r.code}</td><td className="px-3 py-2 font-medium">{r.title}</td><td className="px-3 py-2 text-gri">{r.excel}</td><td className="px-3 py-2">{r.web}</td><td className="px-3 py-2">{toggles[r.code] ? <Toggle checked={d[toggles[r.code]]} onChange={(v) => update({ duzeltmeler: { ...d, [toggles[r.code]]: v } })} label={d[toggles[r.code]] ? 'düzeltilmiş' : 'Excel'} /> : r.code === 'DURUM-KURAL' ? <Toggle checked={!!settings.engine.statusProfileOverride} onChange={(v) => update({ engine: { ...settings.engine, statusProfileOverride: v ? 'birlesik' : null } })} label={settings.engine.statusProfileOverride ? 'birleşik' : 'Excel'} /> : r.code === 'KAZADA-BOSLUK' ? <Toggle checked={settings.engine.renderMode === 'okunur'} onChange={(v) => update({ engine: { ...settings.engine, renderMode: v ? 'okunur' : 'excel' } })} label={settings.engine.renderMode} /> : <span className="text-gri">{r.fixed ? 'webde yapısal olarak giderildi' : '—'}</span>}</td></tr>)}
+      <div className="tablo-kap"><table className="w-full text-sm"><thead className="bg-krem text-left text-xs uppercase tracking-wider text-gri"><tr><th className="px-3 py-2">#</th><th className="px-3 py-2">Kod</th><th className="px-3 py-2">Başlık</th><th className="px-3 py-2">Kaynaktaki durum</th><th className="px-3 py-2">Web / ayar</th><th className="px-3 py-2">Düzeltme</th></tr></thead><tbody>
+        {INCONSISTENCIES.map((r) => <tr key={r.n} className="border-t border-krem-200 align-top text-xs"><td className="px-3 py-2">{r.n}</td><td className="px-3 py-2 font-mono">{r.code}</td><td className="px-3 py-2 font-medium">{r.title}</td><td className="px-3 py-2 text-gri">{r.excel}</td><td className="px-3 py-2">{r.web}</td><td className="px-3 py-2">{toggles[r.code] ? <Toggle checked={d[toggles[r.code]]} onChange={(v) => update({ duzeltmeler: { ...d, [toggles[r.code]]: v } })} label={d[toggles[r.code]] ? 'düzeltilmiş' : 'kaynaktaki gibi'} /> : r.code === 'DURUM-KURAL' ? <Toggle checked={!!settings.engine.statusProfileOverride} onChange={(v) => update({ engine: { ...settings.engine, statusProfileOverride: v ? 'birlesik' : null } })} label={settings.engine.statusProfileOverride ? 'birleşik' : 'kaynaktaki gibi'} /> : r.code === 'KAZADA-BOSLUK' ? <Toggle checked={settings.engine.renderMode === 'okunur'} onChange={(v) => update({ engine: { ...settings.engine, renderMode: v ? 'okunur' : 'excel' } })} label={settings.engine.renderMode === 'okunur' ? 'okunur' : 'kaynaktaki gibi'} /> : <span className="text-gri">{r.fixed ? 'webde yapısal olarak giderildi' : '—'}</span>}</td></tr>)}
       </tbody></table></div>
-      <p className="p-3 text-xs text-gri">Kaynak: docs/tutarsizlik-raporu.md. Varsayılan: Excel uyumlu. Her anahtar ürün sahibi kararına bağlıdır. (Varsayılan ayarlar: {JSON.stringify(DEFAULT_SETTINGS.duzeltmeler)})</p>
+      <p className="p-3 text-xs text-gri">Her satır, kaynak içerikte bulunan bir hatayı ve uygulamanın bunu nasıl ele aldığını gösterir. Düzeltme anahtarları ürün sahibi kararına bağlıdır; varsayılan, kaynaktaki davranışı korumaktır. (Varsayılan ayarlar: {JSON.stringify(DEFAULT_SETTINGS.duzeltmeler)})</p>
     </div>
   )
 }

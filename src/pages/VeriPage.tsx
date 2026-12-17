@@ -28,8 +28,8 @@ import { tamAdresBirlestir } from '@/engine/adres'
 import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
 import { getPath } from '@/engine/path'
 import { weekdayTR, formatDateTR, formatTimeTR } from '@/engine/excel-compat'
-import { Field, TextInput, ComboInput, Tabs, PageHeader, Badge, Segmented } from '@/ui/primitives'
-import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
+import { Field, TextInput, ComboInput, Tabs, PageHeader, Badge, Segmented, Bilgi } from '@/ui/primitives'
+import { alanAciklamasi } from '@/content/alanAciklamalari'
 import { ENTITY_KINDS, type EntityKind } from '@/model/case'
 
 interface FieldDef { row: number; path: string; kind: string; section: string; label: string; labelFromV1?: boolean; listId: string | null; options: string[] | null; st02FactorId?: string | null; entityCols?: string[] | null }
@@ -85,7 +85,7 @@ export function VeriPage() {
   const loc = useLocation()
   const [tab, setTab] = useState<string>('taraflar')
   const [entityIdx, setEntityIdx] = useState<Record<EntityKind, number>>({ araclar: 0, suruculer: 0, yayalar: 0, yolcular: 0 })
-  const [profilAcik, setProfilAcik] = useState(false)
+  const profilAc = useCaseStore((s) => s.profilSihirbaziAc)
   const izAcik = settings.enabledModules.includes(IZ_MODUL_ID)
 
   useEffect(() => {
@@ -164,13 +164,14 @@ export function VeriPage() {
     const value = getPath(c, path) as string | number | undefined
     const set = (v: unknown) => setField(path, v)
     let label = f.label || path.split('.').pop() || ''
+    const bilgi = alanAciklamasi(f.path)
     const slot = /^taraflar\.slot(\d+)$/.exec(path)
     if (slot) label = labelSet.labels[+slot[1] - 1] || label
     const col = f.kind === 'scalar' || f.kind === 'derived' || f.kind === 'mirror' ? 'D' : ENTITY_COL(f, Number(/\[(\d+)\]/.exec(path)?.[1] ?? 0))
     const source = legacy ? `Tanım ek alanı (satır ${f.v1Row})` : `Grş 1!${col}${f.row}`
     // Taraflar: tarih alanları takvimden; taraf alanlarına "+" ile birden fazla kişi
     if (slot) {
-      if (/TARİH/i.test(label)) return <Field label={label} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
+      if (/TARİH/i.test(label)) return <Field label={label} bilgi={bilgi} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
       if (TARAF_RE.test(label)) {
         const ekPath = `${path}_ek`
         const ekler = (getPath(c, ekPath) as string[] | undefined) ?? []
@@ -188,16 +189,16 @@ export function VeriPage() {
         )
       }
     }
-    if (f.kind === 'derived') return <Field label={label} source={source}><div className="input bg-krem">{weekdayTR(c.kazaYeri.tarih) || '—'}</div></Field>
-    if (f.kind === 'mirror') return <Field label={label} source={source} hint="1.3 Saat/Dakika alanından gelir (Excel'de aynı değer iki satırda)."><div className="input bg-krem">{formatTimeTR(c.kazaYeri.saat) || '—'}</div></Field>
+    if (f.kind === 'derived') return <Field label={label} bilgi={bilgi} source={source}><div className="input bg-krem">{weekdayTR(c.kazaYeri.tarih) || '—'}</div></Field>
+    if (f.kind === 'mirror') return <Field label={label} bilgi={bilgi} source={source} hint="1.3 Saat/Dakika alanından kendiliğinden gelir."><div className="input bg-krem">{formatTimeTR(c.kazaYeri.saat) || '—'}</div></Field>
     if (path === 'kazaYeri.tamAdres') {
       const oneri = tamAdresBirlestir({ il: c.dosya.il, ilce: c.dosya.ilce, mahalle: c.dosya.mahalle || c.kazaYeri.mahalle, adres: c.kazaYeri.adres })
-      return <Field label={label} source={source} hint={oneri && oneri !== String(value ?? '') ? <>Öneri: {oneri} · <button type="button" className="text-camgobegi hover:underline" onClick={() => set(oneri)}>Bileşenlerden doldur</button></> : undefined}><TextInput value={value ?? ''} onChange={set} /></Field>
+      return <Field label={label} bilgi={bilgi} source={source} hint={oneri && oneri !== String(value ?? '') ? <>Öneri: {oneri} · <button type="button" className="text-camgobegi hover:underline" onClick={() => set(oneri)}>Bileşenlerden doldur</button></> : undefined}><TextInput value={value ?? ''} onChange={set} /></Field>
     }
-    if (path === 'bilirkisi.ad') return <Field label={label} source={source} hint="Excel: =Giriş!M7 (personel adı). Boş bırakılırsa personel adı kullanılır."><ComboInput options={listItems('personel', settings.listOverrides)} value={value ?? ''} onChange={set} placeholder={c.dosya.personel ?? ''} /></Field>
-    if (path === 'kazaYeri.tarih') return <Field label={label} source={source} hint={formatDateTR(c.kazaYeri.tarih)}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
-    if (path === 'kazaYeri.saat' || /^istatistik\.saatler\./.test(path)) return <Field label={label} source={source}><TextInput type="time" value={String(value ?? '').slice(0, 5)} onChange={set} /></Field>
-    if (/dogumTarihi|Bitis$|fenniMuayene/i.test(path)) return <Field label={label} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
+    if (path === 'bilirkisi.ad') return <Field label={label} bilgi={bilgi} source={source} hint="Boş bırakılırsa Giriş sayfasındaki personel adı kullanılır."><ComboInput options={listItems('personel', settings.listOverrides)} value={value ?? ''} onChange={set} placeholder={c.dosya.personel ?? ''} /></Field>
+    if (path === 'kazaYeri.tarih') return <Field label={label} bilgi={bilgi} source={source} hint={formatDateTR(c.kazaYeri.tarih)}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
+    if (path === 'kazaYeri.saat' || /^istatistik\.saatler\./.test(path)) return <Field label={label} bilgi={bilgi} source={source}><TextInput type="time" value={String(value ?? '').slice(0, 5)} onChange={set} /></Field>
+    if (/dogumTarihi|Bitis$|fenniMuayene/i.test(path)) return <Field label={label} bilgi={bilgi} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
     const options = f.listId ? (listItems(f.listId, settings.listOverrides)) : (f.options ?? f.localOptions ?? [])
     const st02 = f.st02FactorId ? FACTOR_BY_ID.get(f.st02FactorId) : undefined
     // Seçime bağlı alan (ör. Düz yol / Eğimli yol / Virajlı yol): yalnız üst alandaki seçim gerektiriyorsa açılır
@@ -206,13 +207,13 @@ export function VeriPage() {
       const ustYol = (ust?.valueSource as { path?: string } | undefined)?.path
       const ustDeger = ustYol ? getPath(c, ustYol) : undefined
       if (ustYol && !kosulSecimEslesir(st02, ustDeger)) {
-        return <Field label={label} source={source} hint={<>Yalnız <a className="text-camgobegi hover:underline" href={`#${ustYol}`}>{INPUT_LABELS_V[ustYol] ?? ust?.title}</a> alanında "{st02.kosul.siniflar.join(' / ')}" (ya da birleşik yapı) seçilince açılır.</>}>
+        return <Field label={label} bilgi={bilgi} source={source} hint={<>Yalnız <a className="text-camgobegi hover:underline" href={`#${ustYol}`}>{INPUT_LABELS_V[ustYol] ?? ust?.title}</a> alanında "{st02.kosul.siniflar.join(' / ')}" (ya da birleşik yapı) seçilince açılır.</>}>
           <div className="rounded-md border border-dashed border-krem-200 px-2 py-1.5 text-xs italic text-gri">{ustDeger ? `Üst seçim: ${String(ustDeger)} — bu alan gerekmiyor` : 'Üst seçim yapılmadı'}{value ? ` (kayıtlı değer korunuyor: ${String(value)})` : ''}</div>
         </Field>
       }
     }
     const hint = st02 && !veriGirisi ? <span>ST-02 kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{st02.title}</a></span> : undefined
-    if (f.listId === 'inceleme-durumu' || f.listId === 'tanim-d23-d32' || f.listId === 'tanim-d23-d30') return <Field label={label} source={source} hint={hint}><Segmented options={listItems('inceleme-durumu', settings.listOverrides)} value={String(value ?? '')} onChange={set} size="xs" /></Field>
+    if (f.listId === 'inceleme-durumu' || f.listId === 'tanim-d23-d32' || f.listId === 'tanim-d23-d30') return <Field label={label} bilgi={bilgi} source={source} hint={hint}><Segmented options={listItems('inceleme-durumu', settings.listOverrides)} value={String(value ?? '')} onChange={set} size="xs" /></Field>
     if (COKLU_SECIMLI.has(f.path) && options.length > 0) {
       // ST-02 sınıf kodları (ÇEV-01.04 …): eski dosyalarda kod olarak saklanmış değer de işaretli görünür
       const items = options.map((o) => ({ kod: '', metin: String(o) }))
@@ -222,7 +223,7 @@ export function VeriPage() {
       // Field bir <label>; iç içe label kutucuk tıklamasını bozar → başlık ayrı
       return (
         <div>
-          <span className="mb-1 flex items-baseline justify-between gap-2"><span className="text-xs font-semibold text-lacivert">{label}</span>{settings.showExcelRefs && <span className="font-mono text-[10px] text-gri">{source} · çoklu seçim</span>}</span>
+          <span className="mb-1 flex items-baseline justify-between gap-2"><span className="inline-flex items-center gap-1 text-xs font-semibold text-lacivert">{label}{bilgi && <Bilgi>{bilgi}</Bilgi>}</span>{settings.showExcelRefs && <span className="font-mono text-[10px] text-gri">{source} · çoklu seçim</span>}</span>
           <div className="rounded-md border border-krem-200 bg-white p-2" data-testid="coklu-secim" data-path={path}>
             <CokluSecim items={items} value={secili} cols={2} placeholder="Listede yoksa yazın…" unitLabel="seçili"
               onChange={(list) => { const t = [...new Set(list.map(metne))]; set(t.length ? t.join(COKLU_AYRAC) : undefined) }} />
@@ -231,21 +232,19 @@ export function VeriPage() {
         </div>
       )
     }
-    if (options.length > 0) return <Field label={label} source={`${source}${f.listId ? ' ← ' + f.listId : st02 ? ' ← Tanım bloğu' : ''}`} hint={hint}><ComboInput options={options} value={value ?? ''} onChange={set} /></Field>
-    return <Field label={label} source={source} hint={hint}><TextInput value={value ?? ''} onChange={set} type={/modelYili|motorGucu|hiz$|frenUzunlugu|azamiHiz|daireNo|yolcuAdedi|belgeNo|boy$|kilo$/i.test(path) ? 'number' : 'text'} /></Field>
+    if (options.length > 0) return <Field label={label} bilgi={bilgi} source={`${source}${f.listId ? ' ← ' + f.listId : st02 ? ' ← Tanım bloğu' : ''}`} hint={hint}><ComboInput options={options} value={value ?? ''} onChange={set} /></Field>
+    return <Field label={label} bilgi={bilgi} source={source} hint={hint}><TextInput value={value ?? ''} onChange={set} type={/modelYili|motorGucu|hiz$|frenUzunlugu|azamiHiz|daireNo|yolcuAdedi|belgeNo|boy$|kilo$/i.test(path) ? 'number' : 'text'} /></Field>
   }
 
   const withIdx = (path: string) => (entityKind ? path.replace('[]', `[${idx}]`) : path)
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="Grş 1" title="Ana Veri Girişi" subtitle="Etiketler Excel'in 'Bil List' sayfasındaki numaralı şablondan (1.x yer-zaman, 2–3.x gün/hava/yol, 4.x sürücü, 5.x araç, 6.x yaya, 7.x yolcu). Taraf etiketleri dosya türüne göre değişir; varlık sayısı dinamiktir." next={veriGirisi ? { to: '/atama', label: 'Bilirkişiye Ata' } : { to: '/rapor/aciklamalar', label: '1. Açıklamalar' }}
-        actions={<><Link to="/dosya/ekler" className="btn-outline !py-1 text-xs" title="Olay yeri fotoğrafları, kroki, tutanak">Fotoğraflar · Ekler{c.ekler?.length ? ` (${c.ekler.length})` : ''}</Link><button type="button" className="btn-primary !py-1 text-xs" data-testid="kaza-profili-ac" onClick={() => setProfilAcik(true)} title="Birkaç soruyla araç / kişi sayısını hazırlar, gerekmeyen kutucukları Aranmadı yapar">Kaza Profili{c.kazaProfili ? ' ✓' : ''}</button></>} />
-      <KazaProfiliSihirbazi acik={profilAcik} onKapat={() => setProfilAcik(false)} />
+      <PageHeader title="Ana Veri Girişi" subtitle={<>Kazaya ait bilgileri sekmeler hâlinde girin: taraflar, yer ve zaman, gün / hava / yol, sürücüler, araçlar, yayalar, yolcular. Yeni bir dosyada önce <b>Kaza Profili</b>'ni doldurun: araç ve kişileri hazırlar, bu kazada gerekmeyen kutucukları kapatır. Başlıkların yanındaki <b>i</b> işaretine gelince o maddenin ne olduğu görünür; dosyada bulunmayan bir bilgi için kutucuğun altındaki anahtarı <b>Aranmadı</b> yapın.</>} next={veriGirisi ? { to: '/atama', label: 'Bilirkişiye Ata' } : { to: '/rapor/aciklamalar', label: '1. Açıklamalar' }}
+        actions={<><Link to="/dosya/ekler" className="btn-outline !py-1 text-xs" title="Olay yeri fotoğrafları, kroki, tutanak">Fotoğraflar · Ekler{c.ekler?.length ? ` (${c.ekler.length})` : ''}</Link><button type="button" className="btn-primary !py-1 text-xs" data-testid="kaza-profili-ac" onClick={() => profilAc(true)} title="Birkaç soruyla araç / kişi sayısını hazırlar, gerekmeyen kutucukları Aranmadı yapar">Kaza Profili{c.kazaProfili ? ' ✓' : ''}</button></>} />
       <Tabs tabs={[...SECTIONS.map((s) => ({ id: s.id, label: s.title, count: SECTION_KIND[s.id] ? c[SECTION_KIND[s.id]!].length : undefined })), ...(izAcik ? [{ id: 'izler', label: 'İzler', count: izVerisi(c).izler.length }] : [])]} value={tab} onChange={setTab} />
       {tab === 'izler' ? <div className="kart mt-4 p-5"><IzVeriGirisi /></div> : <div className="kart mt-4 p-5">
-        {tab === 'taraflar' && <div className="mb-4 flex items-center gap-2 text-xs text-gri">Etiket seti: <Badge tone="altin">{labelSet.title}</Badge> <span>(Giriş sayfasındaki dosya türü · Excel: Grş 1!B1)</span></div>}
-        {section.excelHeader && tab !== 'taraflar' && <div className="mb-3 text-xs text-gri">Excel bölüm başlığı: <b>{section.excelHeader}</b></div>}
+        {tab === 'taraflar' && <div className="mb-4 flex items-center gap-2 text-xs text-gri">Etiket seti: <Badge tone="altin">{labelSet.title}</Badge> <span>(Giriş sayfasındaki dosya türüne göre: ceza, hukuk, savcılık, icra)</span></div>}
         {entityKind && (
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className="etiket">{entityKind.title}</span>
@@ -254,7 +253,7 @@ export function VeriPage() {
             </div>
             <button className="btn-outline !py-1 text-xs" disabled={c[entityKind.kind].length >= limit} onClick={() => { addEntity(entityKind.kind); setEntityIdx((p) => ({ ...p, [entityKind.kind]: c[entityKind.kind].length })) }}>+ Ekle</button>
             {c[entityKind.kind].length > 0 && <button className="btn-ghost !py-1 text-xs text-red-700" onClick={() => { removeEntity(entityKind.kind, idx); setEntityIdx((p) => ({ ...p, [entityKind.kind]: 0 })) }}>Sil</button>}
-            <span className="text-[11px] text-gri">üst sınır {limit} (Ayarlar) · Excel sütunları {rows[0]?.entityCols?.join(' / ') ?? 'D / E / F'}</span>
+            <span className="text-[11px] text-gri">en fazla {limit} kayıt · her {entityKind.singular.toLocaleLowerCase('tr-TR')} için bilgileri ayrı girin</span>
           </div>
         )}
         {entityKind && c[entityKind.kind].length === 0 ? <p className="text-sm text-gri">Henüz {entityKind.singular.toLocaleLowerCase('tr-TR')} yok. "+ Ekle" ile başlayın.</p> : (
@@ -284,7 +283,7 @@ export function VeriPage() {
             {tab === 'yol-cevre' && <KavsakDosyaGirisi />}
             {tab === 'yer-zaman' && (
               <div className="mt-5">
-                <div className="etiket mb-2">Yer bilgisi — Tanım!K52:K54 ek alanları</div>
+                <div className="etiket mb-2">Yerleşim ve hız sınırı</div>
                 <div className="grid gap-4 sm:grid-cols-3">
                   {legacyRows.map((f) => <AlanKutusu key={f.path} f={f} path={f.path}>{renderField({ ...f, label: YER_ZAMAN_EK[`K${52 + ['kazaYeri.yerlesim', 'kazaYeri.azamiHiz', 'kazaYeri.azamiHizOnerisi'].indexOf(f.path)}`] || f.label }, f.path, true)}</AlanKutusu>)}
                 </div>

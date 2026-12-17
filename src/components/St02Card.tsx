@@ -69,13 +69,13 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
             {code && <span className="font-mono text-xs font-semibold text-camgobegi">{code}</span>}
             <h3 className="text-lg font-semibold text-lacivert sm:truncate" title={def.title}>{def.title.replace(/^\s*[\d.]+\s*/, '')}</h3>
             <Badge tone="cam" title="SERES TEKNİK ST-02 şablonu (Tanım 40 satırlık blok)">ST-02</Badge>
-            {def.draft && <Badge tone="altin" title="Tanım bloğu eksik (derece/sınıf listesi tamamlanmamış)">taslak</Badge>}
-            {!def.sourceRef.sheet && !def.draft && <Badge tone="gri" title="'3.' sayfasında bu blok için henüz kart yok; içerik bilgi bankası bloğundan">yalnız bilgi bankası</Badge>}
+            {def.draft && <Badge tone="altin" title="Bu kartın bilgi bankası içeriği eksik (derece / sınıf listesi tamamlanmamış)">taslak</Badge>}
+            {!def.sourceRef.sheet && !def.draft && <Badge tone="gri" title="Bu madde rapor şablonunda henüz ayrı kart olarak yer almıyor; içerik bilgi bankasından gelir">yalnız bilgi bankası</Badge>}
             {def.perEntity && <Badge tone="gri">{def.perEntity} {(entityIndex ?? 0) + 1}</Badge>}
           </div>
           {st.aranan && <p className="mt-0.5 truncate text-xs text-gri" title={st.aranan}>{st.aranan}</p>}
         </div>
-        {result.ekDosyaBayragi && <span className="rounded-full border border-altin/60 bg-altin-100 px-2.5 py-1 text-[11px] font-semibold text-bronz" title="Ek dosya bayrağı ('3.'!V başlık satırı)">📎 Ek dosya: {result.ekDosyaBayragi}</span>}
+        {result.ekDosyaBayragi && <span className="rounded-full border border-altin/60 bg-altin-100 px-2.5 py-1 text-[11px] font-semibold text-bronz" title="Durum ETKEN ya da İNCELENMELİ olduğu için bu madde için ek dosya / kanıt hazırlanmalıdır">📎 Ek dosya: {result.ekDosyaBayragi}</span>}
         <StatusChip value={result.durum} defined={result.durumDefined} size="lg" />
         <button className="btn-outline !py-1 text-xs" onClick={() => setWhy(true)} title="Bu sonuç hangi seçim ve kuraldan geldi?">Neden?</button>
       </header>
@@ -119,10 +119,10 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
                 {coklaParcala(secilenSinif).map((x) => <span key={x} className="rounded bg-camgobegi-100 px-2 py-0.5 text-xs text-lacivert">{x}</span>)}
                 <span className="text-[11px] text-gri">(çoklu seçim — Veri Girişi'nde değiştirilir)</span>
               </div>
-            ) : <Select options={sinifOptions} value={String(secilenSinif ?? '')} onChange={(v) => patchSt({ sinif: v })} placeholder="— sınıf seçin (Grş 1 değeri varsayılan) —" />}
+            ) : <Select options={sinifOptions} value={String(secilenSinif ?? '')} onChange={(v) => patchSt({ sinif: v })} placeholder="— sınıf seçin (Veri Girişi değeri varsayılan) —" />}
             {altKartlar.length > 0 && <p className="mt-1 text-[11px] text-gri">Seçime göre açılan ayrıntı: {altKartlar.map((a) => `${a.kosul!.siniflar.join('/')} → ${a.displayCode} ${a.title.replace(/^\s*[\d.]+\s*/, '')}`).join(' · ')}. "Birleşik karakteristik yapı" hepsini açar.</p>}
             <div className="mt-2 flex items-start justify-between gap-2 text-sm">
-              <p className="leading-relaxed">{r.sinifAciklama || <span className="text-gri">Seçilen sınıfın açıklaması burada görünür (Excel F{t ? t + 13 : '…'} VLOOKUP).</span>}</p>
+              <p className="leading-relaxed">{r.sinifAciklama || <span className="text-gri">Veri Girişi'nde ya da yukarıda seçilen durumun açıklaması burada görünür.</span>}</p>
               {r.sinifKod && <span className="shrink-0 rounded bg-krem px-2 py-0.5 font-mono text-[11px] text-lacivert" title="Sınıf kodu">{r.sinifKod}</span>}
             </div>
           </div>
@@ -147,7 +147,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           <div>
             <span className="etiket mb-1 block">Mütalaa <span className="font-normal normal-case tracking-normal text-gri">(bilirkişi)</span></span>
             <TextArea value={entry?.muteala ?? ''} onChange={(v) => patch({ muteala: v })} placeholder="Bilirkişi mütalaası…" />
-            {entry?.excelMuteala && !entry.muteala && <button className="mt-1 text-[11px] text-camgobegi hover:underline" onClick={() => patch({ muteala: String(entry.excelMuteala) })}>Excel örneğindeki metni al: “{String(entry.excelMuteala).slice(0, 60)}”</button>}
+            {entry?.excelMuteala && !entry.muteala && <button className="mt-1 text-[11px] text-camgobegi hover:underline" onClick={() => patch({ muteala: String(entry.excelMuteala) })}>Örnek dosyadaki metni al: “{String(entry.excelMuteala).slice(0, 60)}”</button>}
           </div>
         </div>
 

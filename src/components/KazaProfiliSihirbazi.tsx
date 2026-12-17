@@ -75,7 +75,7 @@ function Pencere({ onKapat }: { onKapat: () => void }) {
         {bitti ? (
           <div className="space-y-4 px-5 py-6">
             <p role="status" className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-800" data-testid="profil-sonuc">{bitti}</p>
-            <div className="flex justify-end"><button className="btn-primary" onClick={onKapat}>Veri Girişine dön</button></div>
+            <div className="flex justify-end"><button className="btn-primary" onClick={onKapat}>Devam et</button></div>
           </div>
         ) : <>
           <div className="space-y-5 px-5 py-4">

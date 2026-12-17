@@ -90,7 +90,7 @@ export const VARSAYILAN_MODULLER = ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus
 
 export const DEFAULT_SETTINGS: Settings = {
   engine: { renderMode: 'excel', statusProfileOverride: null, vlookupExactAlways: true },
-  summaryScope: 'all', showDrafts: false, showLegacy: false, showExcelRefs: true, entityLimit: 6, enabledModules: [...VARSAYILAN_MODULLER], knownModules: [...VARSAYILAN_MODULLER], gfh: GFH_VARSAYILAN, sorumluluk: SORUMLULUK_VARSAYILAN, istatistikRisk: IR_VARSAYILAN, iz: IZ_VARSAYILAN, kavsak: KAVSAK_VARSAYILAN, ayna: AYNA_VARSAYILAN, iletisim: ILETISIM_VARSAYILAN, adres: ADRES_AYAR_VARSAYILAN,
+  summaryScope: 'all', showDrafts: false, showLegacy: false, showExcelRefs: false, entityLimit: 6, enabledModules: [...VARSAYILAN_MODULLER], knownModules: [...VARSAYILAN_MODULLER], gfh: GFH_VARSAYILAN, sorumluluk: SORUMLULUK_VARSAYILAN, istatistikRisk: IR_VARSAYILAN, iz: IZ_VARSAYILAN, kavsak: KAVSAK_VARSAYILAN, ayna: AYNA_VARSAYILAN, iletisim: ILETISIM_VARSAYILAN, adres: ADRES_AYAR_VARSAYILAN,
   reportAranmadi: 'tam', reportShowDrafts: false, numberingScheme: 'v1',
   duzeltmeler: { siklikEslemesi: false, kacinmaCarpan: false, kurumAnlam: false, rkEtiket: false, ekDosyaIncelemeDurumu: false },
   gunes: { thetaBands: [{ max: 5, sinif: 'Tam körlük', K: 0.1 }, { max: 10, sinif: 'Çok yüksek', K: 0.4 }, { max: 20, sinif: 'Yüksek', K: 0.6 }, { max: 45, sinif: 'Orta', K: 0.8 }, { max: 180, sinif: 'Düşük/önemsiz', K: 1 }],
@@ -109,6 +109,8 @@ export function mergeSettings(partial: Partial<Settings> | null | undefined): Se
     ...DEFAULT_SETTINGS, ...p,
     // Eski şablon (v1) kartları kaldırıldı (17.12.2026): kayıtlı / yayımlanmış ayarda açık kalmış olsa da kapalı
     showLegacy: false,
+    // Excel kaynak izleri (hücre adresleri, sayfa adları) kullanıcıya gösterilmez (17.12.2026)
+    showExcelRefs: false,
     engine: { ...DEFAULT_SETTINGS.engine, ...(p.engine ?? {}) },
     duzeltmeler: { ...DEFAULT_SETTINGS.duzeltmeler, ...(p.duzeltmeler ?? {}) },
     gunes: { ...DEFAULT_SETTINGS.gunes, ...(p.gunes ?? {}) },

@@ -8,7 +8,7 @@ import { gfhRaporModeli } from './rapor'
 
 export const manifest: ModuleManifest = {
   id: GFH_MODUL_ID, name: 'Görüş Mesafesi – Fren İzi – Hız', version: '1.0.0', kind: 'compute',
-  description: 'Sürücü başına görüş mesafesi, fren izi ve kamera zaman/mesafe verilerinden kamera hızı, fren izi hızı, durma mesafesi ve görüşe göre azami teorik hızı ayrı ayrı hesaplar (Excel formülleriyle birebir).',
+  description: 'Sürücü başına görüş mesafesi, fren izi ve kamera zaman/mesafe verilerinden kamera hızı, fren izi hızı, durma mesafesi ve görüşe göre azami teorik hızı ayrı ayrı hesaplar.',
   inputs: [
     ...GFH_GIRDI_ALANLARI.map((a) => ({ key: `${a.key}[]`, from: a.path, required: false, fallback: a.tur === 'parametre' ? ('setting' as const) : ('manual' as const) })),
     { key: 'tepkiOrtak[]', from: 'suruculer[].reaksiyonSuresi', required: false, fallback: 'setting' },

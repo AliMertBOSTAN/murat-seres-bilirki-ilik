@@ -47,7 +47,7 @@ export function BagHaritasiPage() {
           <div className="kart h-[70vh] overflow-hidden">
             <ReactFlow nodes={nodes} edges={edges} fitView minZoom={0.1} nodesDraggable={false}><Background color="#e8dfd0" /><Controls /><MiniMap pannable zoomable /></ReactFlow>
           </div>
-          <p className="mt-2 text-xs text-gri">Düğümler: krem = girdi (Grş 1 / kart), beyaz = etken kartı, camgöbeği = modül, altın = kural profili. Döngü: {validation.cycles.length} · sahipsiz girdi: {validation.orphanInputs.length}</p>
+          <p className="mt-2 text-xs text-gri">Düğümler: krem = girdi (Veri Girişi alanı / kart), beyaz = etken kartı, camgöbeği = modül, altın = kural profili. Döngü: {validation.cycles.length} · sahipsiz girdi: {validation.orphanInputs.length}</p>
         </div>
       )}
       {tab === 'kontroller' && (

@@ -54,7 +54,7 @@ export function NormatifEditor({ settings, update }: { settings: Settings; updat
           <h3 className="text-lg font-semibold text-lacivert">{liste.ad}</h3>
           <Badge tone="gri">{liste.tur === 'olcekli' ? 'ölçekli (seviye × ağırlık)' : 'ikili (tehlike × risk)'}</Badge>
           <Badge tone="gri">ihlal: {liste.ihlal}</Badge>
-          {ov && <button className="btn-ghost ml-auto !py-0.5 text-xs" onClick={sifirla}>Excel'deki hâline dön</button>}
+          {ov && <button className="btn-ghost ml-auto !py-0.5 text-xs" onClick={sifirla}>Paketteki hâline dön</button>}
         </div>
         <p className="rounded-lg border border-camgobegi/40 bg-camgobegi-100/60 p-2 text-xs">{liste.formul}. Değişiklikler taslaktır; <b>Yayın</b> sekmesinden yayınlanınca tüm kullanıcılarda geçerli olur. Dosyalardaki cevaplar madde anahtarına bağlıdır; metni değiştirmek eski cevapları bozmaz.</p>
         <div className="grid gap-3 sm:grid-cols-2">
