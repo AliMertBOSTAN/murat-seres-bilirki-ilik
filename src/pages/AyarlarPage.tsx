@@ -8,7 +8,10 @@ import { IstatistikRiskEditor } from './ayarlar/IstatistikRiskEditor'
 import { AdresAyarEditor } from './ayarlar/AdresAyarEditor'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useSettingsStore, DEFAULT_SETTINGS, type Settings, type EvidenceOverrides, type CustomGroup } from '@/store/settingsStore'
-import { ALL_FACTORS, FACTOR_BY_ID, LISTS, STATUS_PROFILES, STATUS_PROFILE_BY_ID, STATUS_INPUTS, CONSTANTS, EVIDENCE_CODES, LEGAL_TEXTS, REPORT_META, CONTENT_VERSION, effectiveEvidenceCodes, packageEvidenceCodes, evidenceGroupOf, effectiveProfileList, type EvidenceCode } from '@/content'
+import { bilinenGirdiYollari } from '@/lib/girdiYollari'
+import { alanEtiketi, cumleDuzeni } from '@/content/alanEtiketleri'
+import { numarasiz } from '@/lib/etiket'
+import { ALL_FACTORS, INPUT_FIELDS, FACTOR_BY_ID, LISTS, STATUS_PROFILES, STATUS_PROFILE_BY_ID, STATUS_INPUTS, CONSTANTS, EVIDENCE_CODES, LEGAL_TEXTS, REPORT_META, CONTENT_VERSION, effectiveEvidenceCodes, packageEvidenceCodes, evidenceGroupOf, effectiveProfileList, type EvidenceCode } from '@/content'
 import { MODULES, MODULE_DEFS, validateRegistry } from '@/modules/registry'
 import { INCONSISTENCIES } from '@/data/inconsistencies'
 import { PageHeader, Tabs, Field, TextInput, TextArea, Toggle, Badge, Select, Segmented } from '@/ui/primitives'
@@ -156,7 +159,7 @@ function Genel({ settings, update }: P) {
       </div>
       <div className="kart space-y-3 p-4">
         <h3 className="font-semibold text-lacivert">Görünüm</h3>
-        <Toggle checked={settings.showDrafts} onChange={(v) => update({ showDrafts: v })} label="Taslak etken gruplarını (6., 7., 10., 11., dorse, 8.11+, 9.9+) navigasyonda göster" />
+        <Toggle checked={settings.showDrafts} onChange={(v) => update({ showDrafts: v })} label="Taslak etken gruplarını ve kartlarını (İzler, Ölü-yaralıya ait izler, Kaza nedeni, Dorse; taslak araç / yolcu / yaya kartları) göster" />
         <p className="text-[11px] text-gri">"Yol Elemanları" ve eski "Yol ve Çevre" tek bölümdür (2. Yol ve Çevre Elemanları): eski kartların metinleri ST-02 kartlarında "tamamlayıcı açıklama" olarak görünür.</p>
         <p className="text-[11px] text-gri">Numaralandırma şeması ayrı sekmede; düzeltme anahtarları Katsayılar ve Tutarsızlık Raporu sekmelerinde.</p>
       </div>
@@ -356,7 +359,8 @@ function EtkenEditoru({ settings, update }: P) {
   const [yeni, setYeni] = useState(false)
   const groups = effectiveGroups(settings)
   const removed = useMemo(() => new Set(settings.removedFactors), [settings.removedFactors])
-  const pool = useMemo(() => [...ALL_FACTORS, ...settings.customFactors], [settings.customFactors])
+  // Eski şablon (kaldırılmış) kartlar listelenmez: hiçbir sayfada ve raporda kullanılmıyorlar
+  const pool = useMemo(() => [...ALL_FACTORS.filter((f) => !f.legacy), ...settings.customFactors], [settings.customFactors])
   const isCustom = (id: string) => settings.customFactors.some((f) => f.id === id)
   const factors = useMemo(() => pool.filter((f) => (settings.contentOverrides[f.id]?.group ?? f.group) === group && (!q || (settings.contentOverrides[f.id]?.title ?? f.title).toLocaleLowerCase('tr-TR').includes(q.toLocaleLowerCase('tr-TR')))), [pool, group, q, settings.contentOverrides])
   const def = sel ? pool.find((f) => f.id === sel) : null
@@ -497,7 +501,7 @@ function YeniEtken({ settings, update, group, kaynak, onDone }: P & { group: str
   }
   return (
     <div className="mb-3 space-y-2 rounded-lg border border-camgobegi/40 bg-camgobegi-100/50 p-2 text-xs">
-      <Field label="Başlık (ör. 3.38 YOL AYDINLATMASI)"><TextInput value={title} onChange={setTitle} autoFocus /></Field>
+      <Field label="Başlık (ör. 2.35 YOL AYDINLATMASI)"><TextInput value={title} onChange={setTitle} autoFocus /></Field>
       <Segmented options={['bos', 'kopya'] as const} value={mode} onChange={(v) => v && setMode(v)} labels={{ bos: g?.template === 'st02' ? 'Boş ST-02 kartı' : 'Boş kart', kopya: 'Seçili etkenden kopyala' }} size="xs" />
       <p className="text-[10px] text-gri">{mode === 'kopya' ? (kaynak ? `Kaynak: ${kaynak.title} — tüm metinleri, seçenekleri ve kuralıyla kopyalanır.` : 'Önce listeden kopyalanacak etkeni seçin.') : g?.template === 'st02' ? 'Nedensellik dereceleri ve inceleme durumları bölümün ilk kartından alınır; tanım, sınıflar ve tespitler boş başlar.' : 'Kart üstünde seçim kutusu olan, seçeneğe özel Açıklama/Nedensellik metinli boş kart.'}</p>
       <div className="flex items-center gap-2"><button className="btn-primary !py-0.5 text-xs" onClick={create}>Ekle</button><button className="btn-ghost !py-0.5 text-xs" onClick={() => onDone(null)}>Vazgeç</button>{err && <span className="text-red-700">{err}</span>}</div>
@@ -560,21 +564,60 @@ function Bolumler({ settings, update }: P) {
   )
 }
 
+/** Kural profili kullanım bölümleri (eski Excel sayfa adı → menüdeki bölüm) */
+const PROFIL_BOLUMU: Record<string, string> = { '3': 'Yol ve çevre', "'3.'": 'Yol ve çevre', '3.': 'Yol ve çevre', '4': 'Araçlar', vtbn1: 'Araçlar', '5': 'Sürücüler', '6': 'Yolcular', '9Y': 'Yayalar' }
+const profilBolumu = (sayfa: string) => PROFIL_BOLUMU[sayfa] ?? sayfa
+/** İstatistik oran sabitleri: anahtar → okunur ad */
+const oranSabitiAdi = (k: string) => ({ sabit1_D23: 'Oran çarpanı (×1)', sabit2_G23: 'Oran çarpanı (×10.000)', sabit3_K23: 'Oran çarpanı (×100.000)', sabit4_O23: 'Oran çarpanı (×10.000.000)' } as Record<string, string>)[k] ?? k.replace(/_[A-Z]+\d+$/, '')
+/** Kodda adıyla kullanılan listelerin okunur adları */
+const ADLI_LISTE: Record<string, string> = {
+  'inceleme-durumu': 'İnceleme durumu', 'hakim-savci-tespit': 'Hâkim / savcı tespiti', sorumlu: 'Sorumlu', 'tespit-yontemi': 'Tespit yöntemi',
+  'tespit-dogrulama': 'Tespit doğrulama', 'delil-kodu': 'Delil kodu', 'skala-5': 'Beşli skala', 'gun-skala': 'Gün skalası', siklik: 'Sıklık',
+  'yol-kesim': 'KGM yol / kesim no', mahkeme: 'Mahkeme', 'rapor-turu': 'Rapor türü', firma: 'Firma', personel: 'Personel', 'suc-turu': 'Suç türü',
+  il: 'İl', 'inceleme-turu': 'İnceleme türü', 'gorevlendirme-dayanagi': 'Görevlendirme / talep dayanağı', 'st02-derece': 'Nedensellik derecesi', 'gun-durumu-v2': 'Gün durumu',
+}
+/** Liste → kullanıldığı Veri Girişi alanları ve kartlar (okunur adlarla) */
+const LISTE_KULLANIMI: Map<string, string[]> = (() => {
+  const m = new Map<string, Set<string>>()
+  const ekle = (id: unknown, ad: string) => { if (typeof id === 'string' && id) { const s = m.get(id) ?? new Set<string>(); s.add(ad); m.set(id, s) } }
+  const gez = (o: unknown, ad: (x: Record<string, unknown>) => string | null) => {
+    if (Array.isArray(o)) { for (const x of o) gez(x, ad); return }
+    if (!o || typeof o !== 'object') return
+    const r = o as Record<string, unknown>
+    if (typeof r.listId === 'string') { const a = ad(r); if (a) ekle(r.listId, a) }
+    for (const v of Object.values(r)) if (v && typeof v === 'object') gez(v, ad)
+  }
+  gez(INPUT_FIELDS, (r) => (typeof r.label === 'string' && r.label ? `Veri Girişi › ${typeof r.path === 'string' && r.path ? alanEtiketi(r.path, r.label) : cumleDuzeni(numarasiz(r.label))}` : null))
+  for (const f of ALL_FACTORS) if (!f.legacy) gez(f, () => `Kart ${f.title}`)
+  return new Map([...m].map(([k, v]) => [k, [...v]]))
+})()
+const listeKullanimi = (id: string): string[] => LISTE_KULLANIMI.get(id) ?? []
+/** Listenin ekranda görünen adı: kod adı, ilk kullanıldığı alan ya da ilk öğeleri */
+function listeAdi(id: string, items: (string | number)[]): string {
+  if (ADLI_LISTE[id]) return ADLI_LISTE[id]
+  const k = listeKullanimi(id)[0]
+  if (k) return k.replace(/^Veri Girişi › /, '').replace(/^Kart /, '')
+  const ilk = items.slice(0, 3).map(String).join(', ')
+  return ilk ? `${ilk}${items.length > 3 ? '…' : ''}` : '(boş liste)'
+}
+const listeKullaniliyor = (id: string) => !!ADLI_LISTE[id] || listeKullanimi(id).length > 0
+
 function Listeler({ settings, update }: P) {
   const [sel, setSel] = useState<string>('inceleme-durumu')
-  const lists = Object.values(LISTS)
+  // Kullanılan listeler önce; hiçbir alanda kullanılmayan (kaynaktan kalan) listeler sonda ve soluk
+  const lists = Object.values(LISTS).sort((x, y) => Number(listeKullaniliyor(y.id)) - Number(listeKullaniliyor(x.id)))
   const l = LISTS[sel]
   const items = settings.listOverrides[sel] ?? l?.items.map(String) ?? []
   return (
     <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
       <aside className="kart scroll-thin max-h-[70vh] overflow-y-auto p-2 text-sm">
-        {lists.map((x) => <button key={x.id} onClick={() => setSel(x.id)} className={`block w-full rounded px-2 py-1 text-left ${sel === x.id ? 'bg-camgobegi-100' : 'hover:bg-krem'}`}><span className="font-mono text-[11px]">{x.id}</span><span className="block text-[10px] text-gri">{x.source} · {x.items.length} öğe · {x.usedBy.map((u) => `${u.sheet}!${u.cells}`).join(', ').slice(0, 60)}</span></button>)}
+        {lists.map((x) => <button key={x.id} onClick={() => setSel(x.id)} className={`block w-full rounded px-2 py-1 text-left ${sel === x.id ? 'bg-camgobegi-100' : 'hover:bg-krem'}`}><span className={`text-[12px] ${listeKullaniliyor(x.id) ? '' : 'text-gri'}`}>{listeAdi(x.id, x.items)}</span><span className="block text-[10px] text-gri">{(settings.listOverrides[x.id] ?? x.items).length} öğe{listeKullaniliyor(x.id) ? '' : ' · kullanılmıyor'}</span></button>)}
       </aside>
       <section className="kart p-4">
         {l && <>
-          <div className="mb-2 flex items-center justify-between"><h3 className="font-semibold text-lacivert">{l.id} <Badge tone="gri">{l.source}</Badge></h3>{settings.listOverrides[sel] && <button className="btn-ghost !py-0.5 text-xs" onClick={() => update((s) => { const o = { ...s.listOverrides }; delete o[sel]; return { listOverrides: o } })}>Varsayılana dön</button>}</div>
+          <div className="mb-2 flex items-center justify-between"><h3 className="font-semibold text-lacivert">{listeAdi(l.id, l.items)}</h3>{settings.listOverrides[sel] && <button className="btn-ghost !py-0.5 text-xs" onClick={() => update((s) => { const o = { ...s.listOverrides }; delete o[sel]; return { listOverrides: o } })}>Varsayılana dön</button>}</div>
           <TextArea value={items.join('\n')} onChange={(v) => update((s) => ({ listOverrides: { ...s.listOverrides, [sel]: v.split('\n') } }))} className="!min-h-[50vh] font-mono !text-xs" />
-          <p className="mt-1 text-[11px] text-gri">Her satır bir öğe. Kullanıldığı hücreler: {l.usedBy.map((u) => `${u.sheet}!${u.cells}`).join('; ') || '(adlandırılmış liste)'}</p>
+          <p className="mt-1 text-[11px] text-gri">Her satır bir öğe. {listeKullanimi(l.id).length ? <>Kullanıldığı yerler: {listeKullanimi(l.id).join(' · ')}.</> : ADLI_LISTE[l.id] ? 'Kart ve form seçeneklerinde kullanılır.' : 'Bu liste şu an hiçbir giriş alanında ya da kartta kullanılmıyor (kaynak içerikten kalan liste).'} Liste kimliği: <code>{l.id}</code></p>
         </>}
       </section>
     </div>
@@ -615,7 +658,7 @@ function Kurallar({ settings, update }: P) {
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-semibold text-lacivert">{p.id} {isNew && <Badge tone="cam">yeni (kopya: {ov?.copiedFrom})</Badge>}{!isNew && ov && <Badge tone="altin">düzenli</Badge>}</h3>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-gri">{p.firstSeen ? `ilk: ${p.firstSeen} · sayfalar ${p.sheets?.join(', ')}` : isNew ? 'yerel profil' : 'öneri (onay bekler)'}</span>
+                  <span className="text-[10px] text-gri">{p.sheets?.length ? `kullanıldığı bölümler: ${p.sheets.map(profilBolumu).join(', ')}` : isNew ? 'yerel profil' : 'öneri (onay bekler)'}</span>
                   <button className="btn-ghost !py-0.5 text-xs" onClick={() => copyProfile(p)}>Yeni profil (kopyala)</button>
                   {ov && <button className="btn-ghost !py-0.5 text-xs text-red-700" onClick={() => { if (isNew ? confirm(`"${p.id}" profili silinsin mi? Bu profili kullanan etkenler kendi paket profiline düşer.`) : true) resetProfile(p.id) }}>{isNew ? 'Profili sil' : 'Varsayılana dön'}</button>}
                 </div>
@@ -645,21 +688,21 @@ function Katsayilar({ settings, update }: P) {
   const setBand = (i: number, patch: Partial<{ max: number; sinif: string; K: number }>) => update({ gunes: { ...g, thetaBands: g.thetaBands.map((b, j) => (j === i ? { ...b, ...patch } : b)) } })
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">Sayfa 2 — oran sabitleri ve risk</h3>
-        <div className="tablo-kap"><table className="w-full text-xs"><tbody>{Object.entries(c.oranSabitleri).map(([k, v]) => <tr key={k} className="border-t border-krem-200"><td className="py-1">{k}</td><td className="py-1 text-right font-mono">{v.toLocaleString('tr-TR')}</td></tr>)}<tr className="border-t border-krem-200"><td className="py-1">Risk katsayısı AC12</td><td className="py-1 text-right font-mono">{c.riskKatsayisi_AC12}</td></tr></tbody></table></div>
-        <h4 className="etiket mt-3 mb-1">Sıklık tablosu (AD2:AE10)</h4>
-        <div className="tablo-kap"><table className="w-full text-xs"><tbody>{c.siklikTablosu.map((r) => <tr key={r.cell} className="border-t border-krem-200"><td className="py-1">{r.etiket}</td><td className="py-1 text-right font-mono">{r.katsayi}</td><td className="py-1 pl-2 text-gri">{r.cell}</td></tr>)}</tbody></table></div>
+      <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">İstatistik ve Risk — oran sabitleri</h3>
+        <div className="tablo-kap"><table className="w-full text-xs"><tbody>{Object.entries(c.oranSabitleri).map(([k, v]) => <tr key={k} className="border-t border-krem-200"><td className="py-1">{oranSabitiAdi(k)}</td><td className="py-1 text-right font-mono">{v.toLocaleString('tr-TR')}</td></tr>)}<tr className="border-t border-krem-200"><td className="py-1">Risk katsayısı</td><td className="py-1 text-right font-mono">{c.riskKatsayisi_AC12}</td></tr></tbody></table></div>
+        <h4 className="etiket mt-3 mb-1">Sıklık tablosu</h4>
+        <div className="tablo-kap"><table className="w-full text-xs"><tbody>{c.siklikTablosu.map((r) => <tr key={r.cell} className="border-t border-krem-200"><td className="py-1">{r.etiket}</td><td className="py-1 text-right font-mono">{r.katsayi}</td></tr>)}</tbody></table></div>
         <div className="mt-3 space-y-2 text-sm">
-          <Toggle checked={settings.duzeltmeler.siklikEslemesi} onChange={(v) => update({ duzeltmeler: { ...settings.duzeltmeler, siklikEslemesi: v } })} label="Düzeltilmiş sıklık eşlemesi (5 Yıl→5 Yıllık, 10 Yıl→10 Yıllık; yaya sıklığı E64 kullanılır) — tutarsızlık #5" />
+          <Toggle checked={settings.duzeltmeler.siklikEslemesi} onChange={(v) => update({ duzeltmeler: { ...settings.duzeltmeler, siklikEslemesi: v } })} label="Düzeltilmiş sıklık eşlemesi (5 Yıl→5 Yıllık, 10 Yıl→10 Yıllık; yaya sıklığı da kullanılır) — tutarsızlık #5" />
           <Toggle checked={settings.duzeltmeler.rkEtiket} onChange={(v) => update({ duzeltmeler: { ...settings.duzeltmeler, rkEtiket: v } })} label="Rk etiket formülünü kullan (D×100×10 000 000 / S×M×365) — #6 (henüz yalnız işaret)" />
         </div>
       </div>
-      <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">Sayfa 19 — kaçınma puanlaması</h3>
-        <div className="tablo-kap"><table className="w-full text-xs"><tbody>{c.kacinma.puanTablosu.map((r) => <tr key={r.durum} className="border-t border-krem-200"><td className="py-1">{r.durum}</td><td className="py-1 text-right font-mono">AF {r.AF} · AG {r.AG}</td></tr>)}</tbody></table></div>
+      <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">Kazadan Kaçınma — puanlama</h3>
+        <div className="tablo-kap"><table className="w-full text-xs"><tbody>{c.kacinma.puanTablosu.map((r) => <tr key={r.durum} className="border-t border-krem-200"><td className="py-1">{r.durum}<span className="block text-[10px] text-gri">{(r as { aciklama?: string }).aciklama}</span></td><td className="py-1 text-right font-mono">kod {r.AF} · katsayı {r.AG}</td></tr>)}</tbody></table></div>
         <div className="mt-2 text-xs text-gri">Senaryo çarpanları: {Object.entries(c.kacinma.senaryoCarpanlari).map(([k, v]) => `${k}→×${v}`).join(', ')}</div>
         <div className="mt-2 text-xs text-gri">Kurum çarpanları: {c.kacinma.kurumCarpanlari.map((k) => `${k.etiket}: ${k.carpan}`).join(' · ')}</div>
         <div className="mt-3 space-y-2 text-sm">
-          <Toggle checked={settings.duzeltmeler.kacinmaCarpan} onChange={(v) => update({ duzeltmeler: { ...settings.duzeltmeler, kacinmaCarpan: v } })} label="Düzeltilmiş senaryo çarpanı (AR12/5 × puan; AS=1→×1) — #7" />
+          <Toggle checked={settings.duzeltmeler.kacinmaCarpan} onChange={(v) => update({ duzeltmeler: { ...settings.duzeltmeler, kacinmaCarpan: v } })} label="Düzeltilmiş senaryo çarpanı (senaryo puanıyla orantılı; 1 → ×1) — #7" />
           <Toggle checked={settings.duzeltmeler.kurumAnlam} onChange={(v) => update({ duzeltmeler: { ...settings.duzeltmeler, kurumAnlam: v } })} label="Kurum senaryolarında 0/5 anlamını sürücü ile aynı yap — #7" />
           <Toggle checked={settings.duzeltmeler.ekDosyaIncelemeDurumu} onChange={(v) => update({ duzeltmeler: { ...settings.duzeltmeler, ekDosyaIncelemeDurumu: v } })} label="Ek dosya bayrağı her kartta İnceleme Durumu'na baksın — #28 (yalnız işaret)" />
         </div>
@@ -667,7 +710,7 @@ function Katsayilar({ settings, update }: P) {
         <div className="text-xs">{c.onlenebilecekKazalar.map((k) => `${k.ad}: ${k.agirlik}`).join(' · ')}</div>
       </div>
       <div className="kart p-4 lg:col-span-2"><h3 className="mb-1 font-semibold text-lacivert">Görüş – Fren izi – Hız modülü — varsayılanlar</h3>
-        <p className="mb-2 text-xs text-gri">Veri Girişi'nde boş bırakılan sarı (parametre) hücrelerde ve Hız Kontrol Tablosu'nda kullanılır. Paket değerleri {GFH.kaynak} dosyasından: μ {GFH_VARSAYILAN.mu} · tepki {GFH_VARSAYILAN.tepkiSuresi} sn · eğim %{GFH_VARSAYILAN.egim} · g {GFH_VARSAYILAN.g} · kontrol görüşü {GFH_VARSAYILAN.kontrolGorus} m.</p>
+        <p className="mb-2 text-xs text-gri">Veri Girişi'nde boş bırakılan parametre alanlarında ve Hız Kontrol Tablosu'nda kullanılır. Paket varsayılanları: μ {GFH_VARSAYILAN.mu} · tepki {GFH_VARSAYILAN.tepkiSuresi} sn · eğim %{GFH_VARSAYILAN.egim} · g {GFH_VARSAYILAN.g} · kontrol görüşü {GFH_VARSAYILAN.kontrolGorus} m.</p>
         <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {([['mu', 'Yedek μ (tablodan belirlenemezse)', '0.01'], ['tepkiSuresi', 'Tepki süresi (sn)', '0.1'], ['egim', 'Yol eğimi (%)', '0.5'], ['g', 'Yerçekimi g (m/sn²)', '0.01'], ['kontrolGorus', 'Kontrol tablosu görüş (m)', '1']] as const).map(([k, l, st]) => (
             <Field key={k} label={l}><TextInput type="number" step={st} value={settings.gfh[k]} onChange={(v) => update({ gfh: { ...settings.gfh, [k]: Number(v) } })} className={settings.gfh[k] !== GFH_VARSAYILAN[k] ? 'bg-altin-100' : ''} /></Field>
@@ -862,8 +905,8 @@ function Numaralandirma({ settings, update }: P) {
   return (
     <div className="space-y-3">
       <div className="kart space-y-2 p-4 text-sm">
-        <p>Her etkenin değişmez bir <b>kimliği</b> (ör. <code>yol-elemanlari.yolun-tipi</code>) ve ekranda görünen bir <b>numarası</b> (ör. <code>3.3.</code>) vardır. Dosyalar kimliğe bağlıdır; numarayı değiştirmek mevcut dosyaları bozmaz, yalnız kart başlığındaki, menü şeridindeki, rapor ve DOCX başlıklarındaki numarayı değiştirir.</p>
-        <p className="text-xs text-gri">Kartların rapordaki numaraları (ör. 2.4, 5.12) burada değiştirilebilir; bir numarayı düzeltince menüde, kartta ve raporda aynı numara görünür. Aynı bölümde tekrar eden numaralar kırmızıyla işaretlenir. Kartların sırası numaradan değil, Etken editöründeki "Sıra" alanından gelir.</p>
+        <p>Her etkenin değişmez bir <b>kimliği</b> (ör. <code>yol-elemanlari.yolun-tipi</code>) ve ekranda görünen bir <b>numarası</b> (ör. <code>2.5.1.</code>) vardır. Dosyalar kimliğe bağlıdır; numarayı değiştirmek mevcut dosyaları bozmaz, yalnız kart başlığındaki, menü şeridindeki, rapor ve DOCX başlıklarındaki numarayı değiştirir.</p>
+        <p className="text-xs text-gri">Numaralar sol menüdeki bölüm numaralarıyla kendiliğinden verilir: 2. Yol ve Çevre Elemanları (2.x), 3. Araçlar (3.x; Araç Ek Tespitleri 3. bölümün devamı), 4. Sürücüler (4.x), 5. Yolcular (5.x), 6. Yayalar (6.x); taslak kartlar görünenlerden sonra numaralanır. Gerekirse bir kartın numarası burada elle değiştirilebilir (ör. 2.4, 4.12); bir numarayı düzeltince menüde, kartta ve raporda aynı numara görünür. Aynı bölümde tekrar eden numaralar kırmızıyla işaretlenir. Kartların sırası numaradan değil, Etken editöründeki "Sıra" alanından gelir.</p>
       </div>
       <div className="kart overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 bg-krem px-3 py-2">
@@ -892,7 +935,7 @@ function Numaralandirma({ settings, update }: P) {
 }
 
 function Moduller({ settings, update }: P) {
-  const checks = validateRegistry(settings.enabledModules, new Set())
+  const checks = validateRegistry(settings.enabledModules, bilinenGirdiYollari())
   const onPack = async (f: File) => {
     try {
       const j = JSON.parse(await f.text()) as { id?: string; factors?: FactorDef[]; lists?: Record<string, string[]> }

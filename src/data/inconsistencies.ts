@@ -9,7 +9,7 @@ export const INCONSISTENCIES: Inconsistency[] = [
   { n: 6, code: 'RK-ETIKET', title: 'Rk etiketi ile formül uyuşmuyor', excel: 'Etiket D×100×10 000 000/S×M×365; formül R15×D23/O15×100.', web: 'Excel formülü; alternatif anahtar.' },
   { n: 7, code: 'KACINMA-AM122', title: 'Sayfa 19 kurum senaryo anlamı ters; AS=1→×5', excel: 'Sürücü 0→KAÇINAMAZ/5→KAÇINMA, kurum tersi; çarpan 1→5.', web: 'Excel uyumlu; düzeltme anahtarları.' },
   { n: 8, code: 'REF-KIRIK', title: 'Kırık referanslar', excel: '3!V281 #REF!, 5/6/9Y T3 DV #REF!, 5!I11=Giriş!C99, 2.→\'3.\' köprüsü, 3!E293 #N/A.', web: 'Kalıcı etken ID; kırık hücreler taşınmadı.', fixed: true },
-  { n: 9, code: 'NUMARA', title: 'Numaralandırma tutarsız', excel: 'Tanım 4.x/5.x ↔ BİLGİ HESAP 5.x/4.x; iki 2.22, iki 2.22.5; 9Y "4.3"; 18 numarasız sürücü kartı.', web: 'Değişmez ID + numaralandırma şeması.' },
+  { n: 9, code: 'NUMARA', title: 'Numaralandırma tutarsız', excel: 'Tanım 4.x/5.x ↔ BİLGİ HESAP 5.x/4.x; iki 2.22, iki 2.22.5; 9Y "4.3"; 18 numarasız sürücü kartı.', web: 'Değişmez ID; kart numaraları sol menüdeki bölüm numaralarıyla kendiliğinden ve boşluksuz verilir (2.x yol, 3.x araç, 4.x sürücü, 5.x yolcu, 6.x yaya), numarasız kartlar da numaralanır.', fixed: true },
   { n: 10, code: 'KOPYA-METIN', title: 'Müteala alanında kopya metin', excel: '3!E34 ve E44 aynı metin; E14 "murat rasim seres".', web: 'Müteala boş başlar; Excel değeri excelMuteala olarak saklanır.', fixed: true },
   { n: 11, code: 'V39-ELLE', title: '3!V39 elle girilmiş', excel: '"İki Yönlü Yol" sabit metin.', web: 'altSecim alanı.', fixed: true },
   { n: 12, code: 'KART-SAYISI', title: 'Kart sayısı envanterden farklı', excel: 'Envanter 30 / 252; bulunan 28 kart / 230 başlık.', web: 'docs/excel-analysis.md §5.' },

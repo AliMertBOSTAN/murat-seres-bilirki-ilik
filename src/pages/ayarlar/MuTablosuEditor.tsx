@@ -40,7 +40,7 @@ export function MuTablosuEditor({ settings, update }: { settings: Settings; upda
         <h3 className="font-semibold text-lacivert">Sürtünme katsayısı μ — araç grubu × yüzey koşulu</h3>
         {t.taslak ? <Badge tone="altin">taslak · literatür</Badge> : <Badge tone="yesil">doğrulandı</Badge>}
       </div>
-      <p className="mb-3 text-xs text-gri">Görüş – Fren İzi – Hız modülünde μ veri girişinde yazılmaz: sürücünün aracının cinsi (5.1) hangi gruptaysa o satır, 3.5 Yol yüzeyi (boşsa 2.3 Hava durumu) hangi koşula eşleniyorsa o sütun kullanılır. Eşlenemezse yedek μ ({settings.gfh.mu}) ile uyarı verilir. Sarı hücreler paket değerinden farklıdır.</p>
+      <p className="mb-3 text-xs text-gri">Görüş – Fren İzi – Hız modülünde μ veri girişinde yazılmaz: sürücünün aracının cinsi (Veri Girişi › Araçlar) hangi gruptaysa o satır, yolun yüzeyi (boşsa hava durumu; Veri Girişi › Gün, Hava ve Yol Elemanları) hangi koşula eşleniyorsa o sütun kullanılır. Eşlenemezse yedek μ ({settings.gfh.mu}) ile uyarı verilir. Sarı hücreler paket değerinden farklıdır.</p>
       <div className="mb-3 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
         <label className="block text-xs"><span className="mb-1 block font-semibold text-lacivert">Kaynak</span><TextInput value={t.kaynak} onChange={(v) => kaydet({ kaynak: v })} placeholder="ör. KGM … tablosu (yıl)" /></label>
         <Toggle checked={!t.taslak} onChange={(v) => kaydet({ taslak: !v })} label={<span className="text-xs">Değerler doğrulandı (taslak uyarısını kaldır)</span>} />

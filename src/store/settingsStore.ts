@@ -99,7 +99,7 @@ export const DEFAULT_SETTINGS: Settings = {
   evidenceOverrides: { added: [], edited: {}, removed: [] },
   profileOverrides: {},
   customFactors: [], removedFactors: [], customGroups: [], changeNotes: {}, overrideBase: {}, normatifOverrides: {},
-  version: `${CONTENT_VERSION}`, history: [{ version: CONTENT_VERSION, note: 'Paketle gelen varsayılan içerik (EĞİTİM 001 v2 + v1 arşivi)', at: '2026-10-25T00:00:00Z', hash: 'paket' }], lastHash: 'paket',
+  version: `${CONTENT_VERSION}`, history: [{ version: CONTENT_VERSION, note: 'Paketle gelen varsayılan içerik', at: '2026-10-25T00:00:00Z', hash: 'paket' }], lastHash: 'paket',
 }
 
 /** Eski (persist edilmiş ya da dışa aktarılmış) ayarları DEFAULT_SETTINGS ile tamamlar; eksik alanlar varsayılandan gelir. */

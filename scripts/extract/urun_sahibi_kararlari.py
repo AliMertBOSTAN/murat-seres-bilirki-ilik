@@ -9,6 +9,10 @@ build_content.py sonunda çalışır; tek başına da çalıştırılabilir (`py
   eğim/viraj = 3.13/3.14/3.25, yüzey = 3.5, aydınlatma = 3.21, yol çalışması = 3.18) ve iki kez "Belirlenemedi" içeriyordu.
   Sınıf = idari sınıf (yolun ait olduğu ağ / sorumlu kurum); Tip = yolun türü (arter, cadde, sokak…).
   Veri Girişi seçenekleri ile ST-02 kartlarının (2.4 / 2.5.1) sınıf listeleri birlikte güncellenir.
+
+18.12.2026 — "D-R Plakası Modeli" (Araç Ek Tespitleri) kartının değer etiketi
+  Excel'de bu kartın değer etiketi başka bir kartın başlığıydı ("4.34.2. Çarpışmadan sonra aracın durumu");
+  kartın kendi konusuna göre "Plakası / modeli" yapılır.
 """
 import json
 import os
@@ -95,6 +99,14 @@ def apply(note=print):
             f["listId"] = None
     if _yaz("content/core/input-fields.json", raw_i, idata):
         note("[ürün sahibi] input-fields: 3.1 / 3.3 seçenekleri güncellendi")
+
+    raw_a, adata = _oku("content/core/factors/arac.json")
+    for f in adata["factors"]:
+        if f["id"] == "arac.d-r-plakasi-plakasi-modeli":
+            f["subTitle"] = "Plakası / modeli"
+            f["urunSahibiKarari"] = "18.12.2026: değer etiketi başka kartın başlığıydı — scripts/extract/urun_sahibi_kararlari.py"
+    if _yaz("content/core/factors/arac.json", raw_a, adata):
+        note("[ürün sahibi] arac: D-R plakası kartının değer etiketi düzeltildi")
 
 
 if __name__ == "__main__":

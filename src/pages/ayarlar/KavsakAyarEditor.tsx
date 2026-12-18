@@ -48,7 +48,7 @@ export function KavsakAyarEditor({ settings, update }: { settings: Settings; upd
         <Field label="Eğim eşiği (%)"><TextInput type="number" value={k.tgEgimEk.esik} onChange={(v) => kaydet({ tgEgimEk: { ...k.tgEgimEk, esik: num(v) } })} /></Field>
       </div>
 
-      <h4 className="etiket mt-4 mb-1">Araç cinsi (5.1) grupları — kalanlar binek / motorlu sayılır</h4>
+      <h4 className="etiket mt-4 mb-1">Araç cinsi grupları — kalanlar binek / motorlu sayılır</h4>
       <div className="grid gap-2 md:grid-cols-2">{(Object.keys(GRUP_AD) as (keyof KavsakAyar['aracGrubu'])[]).map((g) => (
         <div key={g} className="rounded border border-krem-200 p-2 text-xs"><div className="mb-1 font-semibold">{GRUP_AD[g]}</div>
           <div className="flex flex-wrap items-center gap-1">{k.aracGrubu[g].map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-full bg-krem px-2 py-0.5">{x}<button type="button" aria-label={`${x} kaldır`} className="text-gri hover:text-red-700" onClick={() => grupDeg(g, k.aracGrubu[g].filter((y) => y !== x))}>×</button></span>)}

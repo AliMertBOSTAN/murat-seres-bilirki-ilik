@@ -81,7 +81,7 @@ export function IstatistikRiskEditor({ settings, update }: { settings: Settings;
           </div>
           <p className="mt-1 text-[11px] text-gri">ETKEN'e eşlenen durumlar listelenmez. ST-02 kartlarında durum önerilmez (nedensellik derecesini bilirkişi seçer).</p>
         </Kart>
-        <Kart baslik="Olası sıklık (tekrarlanma süresi T → etiket)" aciklama="Sayfa 2 sıklık ölçeği. T yıl cinsinden üst sınır (varsayım).">
+        <Kart baslik="Olası sıklık (tekrarlanma süresi T → etiket)" aciklama="İstatistik ve Risk sıklık ölçeği. T yıl cinsinden üst sınır (varsayım).">
           <div className="tablo-kap"><table className="w-full text-xs"><tbody>
             {a.siklikEsikleri.map((e, i) => <tr key={i} className="border-t border-krem-200"><td className="w-28"><Sayi value={+e.T.toFixed(6)} onChange={(v) => v !== null && kaydet((x) => ({ siklikEsikleri: x.siklikEsikleri.map((y, j) => (j === i ? { ...y, T: v } : y)) }))} /></td><td><TextInput className="!py-0.5 !text-xs" value={e.etiket} onChange={(v) => kaydet((x) => ({ siklikEsikleri: x.siklikEsikleri.map((y, j) => (j === i ? { ...y, etiket: v } : y)) }))} /></td></tr>)}
             <tr className="border-t border-krem-200"><td className="text-gri">üstü</td><td><TextInput className="!py-0.5 !text-xs" value={a.siklikSeyrekEtiket} onChange={(v) => kaydet({ siklikSeyrekEtiket: v })} /></td></tr>

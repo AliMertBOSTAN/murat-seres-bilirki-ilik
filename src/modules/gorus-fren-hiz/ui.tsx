@@ -80,7 +80,7 @@ function MuKutusu({ a, idx }: { a: SurucuAnalizi | undefined; idx: number }) {
     <div data-mu className={`mt-3 rounded-lg border px-3 py-2 text-xs ${m.mu !== null ? 'border-[#e5d7a8] bg-[#FFF2CC]/60' : 'border-amber-300 bg-amber-50 text-amber-900'}`}>
       <b>Sürtünme katsayısı μ (sistem): {m.mu !== null ? m.mu.toLocaleString('tr-TR') : `belirlenemedi — yedek ${a.girdi.mu?.toLocaleString('tr-TR')}`}</b>
       {m.mu !== null ? <span> · {m.aciklama}</span> : <span> · {m.eksik.join('; ')}</span>}
-      <div className="mt-0.5 text-[11px] text-gri">Veri girişinde yazılmaz: {idx + 1}. aracın cinsi (5.1) ve 3.5 Yol yüzeyi (boşsa 2.3 Hava durumu) ile Ayarlar › Katsayılar tablosundan belirlenir.{tablo?.taslak ? ' Tablo şu an literatür değerli taslaktır.' : ''}</div>
+      <div className="mt-0.5 text-[11px] text-gri">Veri girişinde yazılmaz: {idx + 1}. aracın cinsi ve yolun yüzeyi (boşsa hava durumu) ile Ayarlar › Katsayılar tablosundan belirlenir.{tablo?.taslak ? ' Tablo şu an literatür değerli taslaktır.' : ''}</div>
     </div>
   )
 }

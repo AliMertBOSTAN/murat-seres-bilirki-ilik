@@ -110,7 +110,7 @@ export function YayinPanel({ token, username }: { token: string; username: strin
       </div>
 
       <div className="kart space-y-3 p-4">
-        <Field label="Yayın notu (zorunlu)" hint="Sürüm geçmişinde görünür; kim, ne zaman, neden."><TextArea value={note} onChange={setNote} placeholder="ör. 3.3 Yolun tipi seçenekleri ve mahkeme listesi güncellendi" className="!min-h-[56px]" /></Field>
+        <Field label="Yayın notu (zorunlu)" hint="Sürüm geçmişinde görünür; kim, ne zaman, neden."><TextArea value={note} onChange={setNote} placeholder="ör. Yolun tipi seçenekleri ve mahkeme listesi güncellendi" className="!min-h-[56px]" /></Field>
         <div className="flex flex-wrap items-center gap-2">
           <button className="btn-primary" disabled={busy || !changes.length} onClick={() => void publish()}>{busy ? 'Yayınlanıyor…' : `Yayınla (${changes.length})`}</button>
           <button className="btn-ghost text-red-700" disabled={busy} onClick={() => void discard()}>Taslağı at (merkezdekini yükle)</button>

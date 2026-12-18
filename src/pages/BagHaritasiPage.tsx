@@ -9,7 +9,7 @@ import { MODULE_DEFS, validateRegistry } from '@/modules/registry'
 import { PageHeader, Tabs, Badge } from '@/ui/primitives'
 import { runConsistencyChecks } from '@/engine/checks'
 import { StatusChip } from '@/ui/StatusChip'
-import inputFields from '@content/core/input-fields.json'
+import { bilinenGirdiYollari } from '@/lib/girdiYollari'
 
 export function BagHaritasiPage() {
   const settings = useSettingsStore((s) => s.settings)
@@ -34,7 +34,7 @@ export function BagHaritasiPage() {
     return { nodes, edges }
   }, [graph, all])
   const validation = useMemo(() => validateGraph(graph), [graph])
-  const registry = useMemo(() => validateRegistry(settings.enabledModules, new Set([...(inputFields.grs1 as { path: string }[]).filter((f) => f.path).map((f) => f.path.replace('[]', '[0]')), ...((inputFields as { legacy?: { path: string }[] }).legacy ?? []).map((f) => f.path.replace('[]', '[0]')), 'kazaYeri.konum', 'araclar[0].seyirYonu', 'araclar[0].hiz', 'suruculer[0].bakisEgimi', 'suruculer[0].reaksiyonSuresi'])), [settings.enabledModules])
+  const registry = useMemo(() => validateRegistry(settings.enabledModules, bilinenGirdiYollari()), [settings.enabledModules])
   const checks = useMemo(() => runConsistencyChecks(c, all, settings), [c, all, settings])
 
   return (

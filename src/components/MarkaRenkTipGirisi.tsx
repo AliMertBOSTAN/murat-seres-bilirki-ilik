@@ -1,4 +1,4 @@
-/** Veri Girişi › Araçlar › 5.3 Marka – Renk – Tip: iki form — kayıt alanları (metin) ve seçimler (renk durumu, araç tipi). */
+/** Veri Girişi › Araçlar › Marka / renk / tip: iki form — kayıt alanları (metin) ve seçimler (renk durumu, araç tipi). */
 import { numarasiz } from '@/lib/etiket'
 import { useCaseStore } from '@/store/caseStore'
 import { getPath } from '@/engine/path'
@@ -30,7 +30,7 @@ export function MarkaRenkTipGirisi({ idx, label, source }: { idx: number; label:
           <legend className="etiket mb-1">A · Kayıt bilgileri (yazarak)</legend>
           {yapi.metinGruplari.map((g) => (
             <div key={g.grup}>
-              <div className="mb-1 text-xs font-semibold text-bronz">{g.grup}</div>
+              <div className="mb-1 text-xs font-semibold text-bronz">{g.baslik}</div>
               <div className="grid gap-2 sm:grid-cols-2">
                 {g.alanlar.map((a) => (
                   <label key={a.key} className="block min-w-0">

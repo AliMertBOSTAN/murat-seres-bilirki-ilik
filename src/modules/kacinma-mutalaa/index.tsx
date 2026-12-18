@@ -10,7 +10,7 @@ import { CONSTANTS } from '@/content'
 import { KacinmaReportSection, kacinmaRaporModeli } from './ReportSection'
 
 export const manifest: ModuleManifest = {
-  id: 'kacinma-mutalaa', name: 'Kazadan Kaçınma ve Kusur (Sayfa 19)', version: '1.0.0', kind: 'compute',
+  id: 'kacinma-mutalaa', name: 'Kazadan Kaçınma ve Kusur', version: '1.0.0', kind: 'compute',
   description: 'Sürücü hız hesabı (V = ((y×3600)/t)/1000), 5 kaçınma senaryosu puanlaması, kurum/kuruluş kaçınma çarpanları.',
   inputs: [
     { key: 'suruculer[].aldigiYol', from: 'modules.kacinma-mutalaa.suruculer[].aldigiYol', required: true, fallback: 'manual' },

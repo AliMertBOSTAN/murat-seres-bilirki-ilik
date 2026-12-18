@@ -194,7 +194,7 @@ export function VeriPage() {
       }
     }
     if (f.kind === 'derived') return <Field label={label} bilgi={bilgi} source={source}><div className="input bg-krem">{weekdayTR(c.kazaYeri.tarih) || '—'}</div></Field>
-    if (f.kind === 'mirror') return <Field label={label} bilgi={bilgi} source={source} hint="1.3 Saat/Dakika alanından kendiliğinden gelir."><div className="input bg-krem">{formatTimeTR(c.kazaYeri.saat) || '—'}</div></Field>
+    if (f.kind === 'mirror') return <Field label={label} bilgi={bilgi} source={source} hint="Kaza Yer ve Zamanı sekmesindeki Saat / dakika alanından kendiliğinden gelir."><div className="input bg-krem">{formatTimeTR(c.kazaYeri.saat) || '—'}</div></Field>
     if (path === 'kazaYeri.tamAdres') {
       const oneri = tamAdresBirlestir({ il: c.dosya.il, ilce: c.dosya.ilce, mahalle: c.dosya.mahalle || c.kazaYeri.mahalle, adres: c.kazaYeri.adres })
       return <Field label={label} bilgi={bilgi} source={source} hint={oneri && oneri !== String(value ?? '') ? <>Öneri: {oneri} · <button type="button" className="text-camgobegi hover:underline" onClick={() => set(oneri)}>Bileşenlerden doldur</button></> : undefined}><TextInput value={value ?? ''} onChange={set} /></Field>
@@ -216,7 +216,7 @@ export function VeriPage() {
         </Field>
       }
     }
-    const hint = st02 && !veriGirisi ? <span>İnceleme kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{cumleDuzeni(numarasiz(st02.title))}</a></span> : undefined
+    const hint = st02 && !veriGirisi ? <span>İnceleme kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{st02.displayCode ? `${st02.displayCode.replace(/\.$/, '')} ` : ''}{cumleDuzeni(numarasiz(st02.title))}</a></span> : undefined
     if (f.listId === 'inceleme-durumu' || f.listId === 'tanim-d23-d32' || f.listId === 'tanim-d23-d30') return <Field label={label} bilgi={bilgi} source={source} hint={hint}><Segmented options={listItems('inceleme-durumu', settings.listOverrides)} value={String(value ?? '')} onChange={set} size="xs" /></Field>
     if (COKLU_SECIMLI.has(f.path) && options.length > 0) {
       // ST-02 sınıf kodları (ÇEV-01.04 …): eski dosyalarda kod olarak saklanmış değer de işaretli görünür

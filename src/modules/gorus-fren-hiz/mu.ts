@@ -60,8 +60,8 @@ export function muBelirle(t: MuTablosu, ortam: { aracCinsi?: unknown; yolYuzeyi?
   const grup = grupBul(t, ortam.aracCinsi)
   const k = kosulBul(t, ortam.yolYuzeyi, ortam.havaDurumu)
   const eksik: string[] = []
-  if (!grup) eksik.push(ortam.aracCinsi ? `araç cinsi "${String(ortam.aracCinsi)}" hiçbir araç grubuna eşlenmemiş` : 'araç cinsi (5.1) girilmemiş')
-  if (!k) eksik.push(ortam.yolYuzeyi || ortam.havaDurumu ? `yol yüzeyi / hava durumu ("${String(ortam.yolYuzeyi || ortam.havaDurumu)}") bir yüzey koşuluna eşlenmemiş` : 'yol yüzeyi (3.5) ve hava durumu (2.3) girilmemiş')
+  if (!grup) eksik.push(ortam.aracCinsi ? `araç cinsi "${String(ortam.aracCinsi)}" hiçbir araç grubuna eşlenmemiş` : 'araç cinsi girilmemiş')
+  if (!k) eksik.push(ortam.yolYuzeyi || ortam.havaDurumu ? `yol yüzeyi / hava durumu ("${String(ortam.yolYuzeyi || ortam.havaDurumu)}") bir yüzey koşuluna eşlenmemiş` : 'yol yüzeyi ve hava durumu girilmemiş')
   const v = grup && k ? grup.degerler[k.kosul.id] : null
   if (grup && k && (v === null || v === undefined)) eksik.push(`tabloda "${grup.ad} × ${k.kosul.ad}" değeri boş`)
   const mu = typeof v === 'number' && Number.isFinite(v) ? v : null

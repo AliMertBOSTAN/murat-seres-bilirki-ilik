@@ -79,7 +79,7 @@ export function mrtOzetiniGuncelle(arac: Record<string, unknown>): void {
 export function mrtSablonAlanlari(): { path: string; label: string; options: string[] }[] {
   const y = mrtYapisi()
   const out: { path: string; label: string; options: string[] }[] = []
-  for (const g of y.metinGruplari) for (const a of g.alanlar) out.push({ path: `araclar[].${MRT_AYRINTI}.${a.key}`, label: `5.3 ${g.baslik} — ${a.label}`, options: [] })
-  for (const s of y.secimler) out.push({ path: `araclar[].${MRT_AYRINTI}.${s.key}`, label: `5.3 ${s.baslik}`, options: s.secenekler.map((x) => x.ad) })
+  for (const g of y.metinGruplari) for (const a of g.alanlar) out.push({ path: `araclar[].${MRT_AYRINTI}.${a.key}`, label: `Marka / renk / tip › ${g.baslik} — ${a.label}`, options: [] })
+  for (const s of y.secimler) out.push({ path: `araclar[].${MRT_AYRINTI}.${s.key}`, label: `Marka / renk / tip › ${s.baslik}`, options: s.secenekler.map((x) => x.ad) })
   return out
 }

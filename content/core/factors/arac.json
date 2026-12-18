@@ -6232,7 +6232,7 @@
    "group": "arac",
    "displayCode": "4.35.1.",
    "title": "4.35.1. D-R Plakası Plakası Modeli",
-   "subTitle": "4.34.2. Çarpışmadan sonra aracın durumu",
+   "subTitle": "Plakası / modeli",
    "aranan": "",
    "perEntity": "arac",
    "sourceRef": {
@@ -6371,7 +6371,8 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 3
+   "libraryRowCount": 3,
+   "urunSahibiKarari": "18.12.2026: değer etiketi başka kartın başlığıydı — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "arac.kapali-kasa-dorse-dry-van-box-trailer",
