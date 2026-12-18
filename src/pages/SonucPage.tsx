@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import { Link } from 'react-router-dom'
 import { useAllResults, useSummary, groupTitle } from '@/engine/selectors'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -7,6 +8,7 @@ import { StatusChip } from '@/ui/StatusChip'
 import { cardRoute } from '@/engine/routes'
 
 export function SonucPage() {
+  const sonraki = useSonrakiRaporBolumu('/sonuc')
   const summary = useSummary()
   const all = useAllResults()
   const settings = useSettingsStore((s) => s.settings)
@@ -19,7 +21,7 @@ export function SonucPage() {
   const shown = rows.filter((r) => filter === 'hepsi' || r.durum === filter)
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="sonuç1" title="Sonuç Özeti" subtitle="İncelenen kartların durum özeti: kaç madde ETKEN, İNCELENMELİ ya da ETKEN DEĞİL. Kapsamı yalnız yol elemanları ya da tüm gruplar olarak seçebilirsiniz; bir karta tıklayarak ayrıntısına gidin." next={{ to: '/analiz/arac/1', label: '4. Araç' }}
+      <PageHeader sheet="sonuç1" title="Sonuç Özeti" subtitle="İncelenen kartların durum özeti: kaç madde ETKEN, İNCELENMELİ ya da ETKEN DEĞİL. Kapsamı yalnız yol elemanları ya da tüm gruplar olarak seçebilirsiniz; bir karta tıklayarak ayrıntısına gidin." next={sonraki}
         actions={<>
           <Segmented options={['excel', 'all'] as const} value={settings.summaryScope} onChange={(v) => v && update({ summaryScope: v })} labels={{ excel: 'Yol elemanları', all: 'Tüm gruplar' }} />
           <Toggle checked={showAll} onChange={setShowAll} label={<span className="text-xs">Tüm durumları göster</span>} />

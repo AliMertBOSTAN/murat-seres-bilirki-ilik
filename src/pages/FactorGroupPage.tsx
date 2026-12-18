@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { GROUP_TITLES, GROUP_META_BY_ID, GROUP_META } from '@/content'
+import { GROUP_META_BY_ID, GROUP_META } from '@/content'
 import { groupBase } from '@/engine/routes'
 import { useAllResults, keyOf, effectiveFactors, groupTitle } from '@/engine/selectors'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { FactorCard } from '@/components/FactorCard'
 import { NormatifPanel } from '@/components/NormatifPanel'
+import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import { PageHeader, Badge, Toggle, Empty } from '@/ui/primitives'
 import { BolumEtkiliOzet } from '@/components/EtkiliUyari'
 import { grupBolumleri, kartIsaretleri } from '@/engine/etkili'
@@ -20,20 +21,6 @@ export function kisaBaslik(title: string): string {
   return cased.length > 34 ? cased.slice(0, 32) + '…' : cased
 }
 
-/** Sayfa sırası: 2. Yol ve Çevre Elemanları → Sonuç → 4. Araç → Araç — Ek Tespitler → 5. Sürücü → 8. Yolcu → 9. Yaya. */
-const AKIS = ['yol-elemanlari', 'arac-st02', 'arac', 'surucu', 'yolcu', 'yaya']
-function nextOf(group: string, showLegacy: boolean): { to: string; label: string } | undefined {
-  const i = AKIS.indexOf(group)
-  if (i < 0) return undefined
-  if (group === 'yol-elemanlari') return { to: '/sonuc', label: 'Sonuç' }
-  for (const g of AKIS.slice(i + 1)) {
-    const m = GROUP_META_BY_ID.get(g)
-    if (!m || m.count === m.drafts || (m.legacy && !showLegacy)) continue
-    return { to: m.perEntity ? `${groupBase(g)}/1` : groupBase(g), label: GROUP_TITLES[g] ?? g }
-  }
-  return { to: '/modul/kacinma', label: '19. Kaçınma' }
-}
-
 export function FactorGroupPage({ group: groupProp }: { group?: string }) {
   const params = useParams()
   const navigate = useNavigate()
@@ -42,6 +29,7 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
   const addEntity = useCaseStore((s) => s.addEntity)
   const settings = useSettingsStore((s) => s.settings)
   const all = useAllResults()
+  const sonraki = useSonrakiRaporBolumu(groupBase(group))
   const defs = useMemo(() => effectiveFactors(settings).filter((d) => d.group === group && (!d.draft || settings.showDrafts)), [group, settings])
   const custom = settings.customGroups.find((g) => g.id === group)
   const meta = GROUP_META_BY_ID.get(group) ?? (custom ? { group, file: '', count: 0, drafts: 0, template: 'v1' as const, legacy: false, sheet: 'Yönetici bölümü', perEntity: custom.perEntity } : GROUP_META[0])
@@ -76,7 +64,7 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
 
   return (
     <div className="mx-auto max-w-7xl">
-      <PageHeader sheet={meta?.sheet ?? 'Tanım'} title={groupTitle(settings, group)} next={nextOf(group, settings.showLegacy)}
+      <PageHeader sheet={meta?.sheet ?? 'Tanım'} title={groupTitle(settings, group)} next={sonraki}
         subtitle={meta?.template === 'st02'
           ? `${defs.length} inceleme kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. Her kartta Veri Girişi'nden gelen durumu kontrol edin, nedensellik derecesini seçin (kartın durumu buna göre ETKEN / İNCELENMELİ / ETKEN DEĞİL olur), gerekirse tespit, mütalaa ve sorumlu ekleyin.`
           : `${defs.length} etken kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. Her kart tek şablondan, kütüphane verisiyle üretilir.`}

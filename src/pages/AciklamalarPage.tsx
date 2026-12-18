@@ -1,3 +1,4 @@
+import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import { LEGAL_TEXTS } from '@/content'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -16,6 +17,7 @@ export function legalParagraphs(variant: number, overrides: Record<string, strin
 }
 
 export function AciklamalarPage() {
+  const sonraki = useSonrakiRaporBolumu('/rapor/aciklamalar')
   const c = useCaseStore((s) => s.caseData)
   const settings = useSettingsStore((s) => s.settings)
   const lt = LEGAL_TEXTS as { variants: string[] }
@@ -23,7 +25,7 @@ export function AciklamalarPage() {
   const paragraphs = legalParagraphs(variant, settings.textOverrides)
   return (
     <div className="mx-auto max-w-5xl">
-      <PageHeader sheet="1." title="Açıklamalar" subtitle="Yargıtay 15. HD 10.11.2016, 2015/5127 E. – 2016/4635 K.; HMK 27, Anayasa 36, AİHS 6 atıflı dayanak metni. Varyant rapor türünden seçilir, metinler Ayarlar › Hukuki Metinler'den düzenlenir." next={{ to: '/analiz/yer-istatistik', label: '2. Yer ve İstatistik' }} />
+      <PageHeader sheet="1." title="Açıklamalar" subtitle="Yargıtay 15. HD 10.11.2016, 2015/5127 E. – 2016/4635 K.; HMK 27, Anayasa 36, AİHS 6 atıflı dayanak metni. Varyant rapor türünden seçilir, metinler Ayarlar › Hukuki Metinler'den düzenlenir." next={sonraki} />
       <div className="belge-kaydir">
       <div className="a4 belge !min-h-0">
         <ReportHeader pageNo={1} />

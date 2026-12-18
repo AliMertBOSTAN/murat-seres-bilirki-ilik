@@ -2,6 +2,7 @@
 import { modulAlanAciklamasi } from '@/content/modulAlanAciklamalari'
 import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { useMemo, useState } from 'react'
+import { useRaporBolumu } from '@/layout/raporMenusu'
 import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -151,6 +152,7 @@ function Matris({ olasilik, siddet }: { olasilik: number | null; siddet: number 
 }
 
 export function IrPage() {
+  const yerBolumu = useRaporBolumu('/analiz/yer-istatistik')
   const { c, settings, r, g, ayar, ref } = useIr()
   const setField = useCaseStore((s) => s.setField)
   const [neden, setNeden] = useState(false)
@@ -161,7 +163,7 @@ export function IrPage() {
   return (
     <div className="mx-auto max-w-7xl">
       <PageHeader sheet="Kesim istatistiği" title="İstatistik ve Risk Modülü" subtitle="KGM trafik sayımı ve kesim kaza verisinden etkilenime dayalı kaza oranı, KGM Oran–Kalite–Kontrol kritik değerleri, Poisson / ampirik Bayes, tekrarlanma süresi ve zaman bağlamı. İstatistik bağlam bilgisidir; nedensellik veya kusur sonucu doğurmaz."
-        next={{ to: '/analiz/yer-istatistik', label: '1. Kazanın Yeri' }} actions={<button className="btn-outline" onClick={() => setNeden(true)}>Neden?</button>} />
+        next={yerBolumu} actions={<button className="btn-outline" onClick={() => setNeden(true)}>Neden?</button>} />
       {!ref && <p className="mb-3 text-xs text-gri">KGM sayım ve il istatistikleri yükleniyor…</p>}
       {r.uyarilar.length > 0 && <ul className="mb-4 space-y-1 text-[11px]">{r.uyarilar.map((u) => <li key={u} className="rounded bg-amber-50 px-2 py-1 text-amber-900">⚠ {u}</li>)}</ul>}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-ir-sonuc>

@@ -1,5 +1,6 @@
 import type { ModuleDefinition, ModuleManifest } from '../types'
 import { PageHeader } from '@/ui/primitives'
+import { useRaporBolumu } from '@/layout/raporMenusu'
 import { BolumEtkiliOzet } from '@/components/EtkiliUyari'
 import { GFH } from './compute'
 import { GfhDetay, GfhReportSection } from './ui'
@@ -22,10 +23,11 @@ export const manifest: ModuleManifest = {
 }
 
 function Page() {
+  const yerBolumu = useRaporBolumu('/analiz/yer-istatistik#gfh')
   return (
     <div className="mx-auto max-w-7xl">
       <PageHeader sheet="Sürücü Analizi · Açıklamalar · Hız Kontrol Tablosu" title={manifest.name} subtitle={`${manifest.description} Aynı bölüm "1. Kazanın Yeri, Zamanı ve İstatistik" sayfasında da yer alır.`}
-        next={{ to: '/analiz/yer-istatistik#gfh', label: '1. Kazanın Yeri' }} />
+        next={yerBolumu} />
       <BolumEtkiliOzet bolumler={['suruculer']} entityIndex={0} />
       <GfhDetay />
     </div>

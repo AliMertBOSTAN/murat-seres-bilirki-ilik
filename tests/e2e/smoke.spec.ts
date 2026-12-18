@@ -257,6 +257,21 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await page.getByTestId('menu-ac').click()
     await expect(page.locator('aside nav')).toBeVisible()
   })
+  test('rapor sayfalarındaki "sonraki bölüm" düğmeleri sol menüdeki sıra ve numarayı kullanır', async ({ page }) => {
+    await page.goto('/dosya/giris')
+    const ileri = page.locator('main a.btn-outline', { hasText: '→' }).first()
+    const adimlar: [string, RegExp][] = [
+      ['/rapor/aciklamalar', /^1\. Kazanın Yeri, Zamanı ve İstatistik →$/],
+      ['/analiz/yer-istatistik', /^2\. Yol ve Çevre Elemanları →$/],
+      ['/analiz/yol-elemanlari', /^3\. Araçlar →$/],
+      ['/analiz/arac/1', /^4\. Sürücüler →$/],
+      ['/sonuc', /^Rapor Önizleme →$/],
+    ]
+    for (const [yol, beklenen] of adimlar) {
+      await page.locator('aside nav').locator(`a[href^="${yol}"]`).first().click()
+      await expect(ileri).toHaveText(beklenen)
+    }
+  })
   test('veri girişinde "Aranmadı" yapılan alan devre dışı kalır ve rapor önizlemede eksik sayılmaz; "Arandı" ile geri açılır', async ({ page }) => {
     await page.goto('/dosya/giris')
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
@@ -431,7 +446,7 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await expect(page.getByText('ETKEN 0')).toBeVisible()
     await page.getByRole('link', { name: /Sonuç Özeti/ }).click()
     await expect(page.getByText('Toplam (sonuç1!A1)')).toBeVisible()
-    await page.getByRole('link', { name: /Rapor Önizleme/ }).click()
+    await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
     await expect(page.getByRole('heading', { name: /Rapor Önizleme/ })).toBeVisible()
     await expect(page.getByText('2. Yol ve Çevre Elemanları').first()).toBeVisible()
     await page.goto('/modul/gunes/hesap')

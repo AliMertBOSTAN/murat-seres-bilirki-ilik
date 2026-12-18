@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -15,6 +16,7 @@ const C = CONSTANTS as { oranSabitleri: Record<string, number>; riskKatsayisi_AC
 const SIKLIK_SECENEK = Object.keys(C.siklikEslemesi_AD14)
 
 export function YerIstatistikPage() {
+  const sonraki = useSonrakiRaporBolumu('/analiz/yer-istatistik')
   const c = useCaseStore((s) => s.caseData)
   const setField = useCaseStore((s) => s.setField)
   const settings = useSettingsStore((s) => s.settings)
@@ -34,7 +36,7 @@ export function YerIstatistikPage() {
 
   return (
     <div className="mx-auto max-w-7xl">
-      <PageHeader sheet="2." title="1. Kazanın Yeri, Zamanı, İstatistik ve Risk" subtitle="Kaza yerinin il / ilçe istatistikleri (nüfusa, taşıta ve yol uzunluğuna göre kaza oranları), KGM kesim bilgisi ve risk-sıklık değerlendirmesi. Değerler Veri Girişi'ndeki yer ve zaman bilgilerinden hesaplanır." next={{ to: '/analiz/yol-cevre', label: '3. Yol ve Çevre' }}
+      <PageHeader sheet="2." title="1. Kazanın Yeri, Zamanı, İstatistik ve Risk" subtitle="Kaza yerinin il / ilçe istatistikleri (nüfusa, taşıta ve yol uzunluğuna göre kaza oranları), KGM kesim bilgisi ve risk-sıklık değerlendirmesi. Değerler Veri Girişi'ndeki yer ve zaman bilgilerinden hesaplanır." next={sonraki}
         actions={<button className="btn-outline" onClick={() => setWhy(true)}>Neden?</button>} />
       <BolumEtkiliOzet bolumler={['yer-zaman']} entityIndex={null} />
       <div className="grid gap-5 lg:grid-cols-3">
