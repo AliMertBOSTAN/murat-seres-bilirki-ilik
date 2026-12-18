@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { kartSayfalari, type SayfaOlcumu } from '@/lib/sayfalama'
 import { ARANMADI_BOLUMU, raporaGirenAranmadilar } from '@/engine/aranma'
 import { aranmadiMi, kartAranmadi } from '@/engine/aranma'
 import { flushSync } from 'react-dom'
@@ -179,6 +180,24 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const tumunuSec = () => setFields({ 'rapor.bolumler': {}, 'rapor.haricKartlar': [], 'rapor.haricDurumlar': [] })
   const hicbiriniSecme = () => setFields({ 'rapor.bolumler': Object.fromEntries(tumBolumIdleri.map((id) => [id, false])), 'rapor.haricKartlar': tumKartAnahtarlari })
 
+  // Kart sayfaları ölçülerek doldurulur: her kart bloğunun yüksekliği ekranda ölçülür (A4 içerik genişliği yazdırmayla
+  // aynı: 182 mm), kartlar yazdırılabilir alana sığdığı kadar aynı sayfaya konur (bkz. lib/sayfalama). Ölçüm gelene kadar 3'er kart.
+  const belgeRef = useRef<HTMLDivElement>(null)
+  const [olcum, setOlcum] = useState<SayfaOlcumu | null>(null)
+  const olc = () => {
+    const kok = belgeRef.current
+    if (!kok) return
+    const kart: Record<string, number> = {}
+    kok.querySelectorAll<HTMLElement>('[data-olc]').forEach((e) => { kart[e.dataset.olc!] = e.offsetHeight })
+    const ust = kok.querySelector<HTMLElement>('[data-sayfa-ust]')?.offsetHeight ?? 0
+    const alt = kok.querySelector<HTMLElement>('.a4 > .absolute')?.offsetHeight ?? 0
+    const baslik = kok.querySelector<HTMLElement>('[data-grup-baslik]')?.offsetHeight ?? 0
+    if (!ust || !Object.keys(kart).length) return
+    setOlcum((o) => (o && o.ust === ust && o.alt === alt && o.baslik === baslik && Object.keys(kart).every((k) => Math.abs((o.kart[k] ?? -9) - kart[k]) < 1) ? o : { kart: { ...o?.kart, ...kart }, ust, alt, baslik }))
+  }
+  useLayoutEffect(olc)
+  useEffect(() => { void document.fonts?.ready.then(olc) }, [])
+
   /** tekSayfa: içerik tek A4'e sığacak biçimde esner (kapak); yazdırmada bir sonraki sayfaya taşmaz */
   const pages: { title: string; logo?: string; body: React.ReactNode; tekSayfa?: boolean }[] = []
 
@@ -216,13 +235,14 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     // Kart grupları (3'er kart bir sayfa)
     else if (b.tur === 'kartlar') {
       const { g, idx, ek, list } = b
-      for (let i = 0; i < list.length; i += 3) {
+      const kartKey = (k: EvaluatedCard) => keyOf(k.def.id, k.entityIndex)
+      kartSayfalari(list.map(kartKey), olcum).forEach(([bas, son], i) => {
         pages.push({ title: `${groupTitle(settings, g)}${idx !== null ? ` — ${ek?.singular} ${idx + 1}` : ''}`, logo: LOGO[g], body: (
           <div className="text-[11px]">
-            {i === 0 && <h2 className="my-2 text-center text-sm font-bold">{title}{idx !== null ? ` — ${(ek?.singular ?? '').toLocaleUpperCase('tr-TR')} ${idx + 1}` : ''}</h2>}
-            {list.slice(i, i + 3).map((k) => <KartBlok key={k.def.id} k={k} kisa={settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı')} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo(k)} />)}
+            {i === 0 && <h2 data-grup-baslik className="my-2 text-center text-sm font-bold">{title}{idx !== null ? ` — ${(ek?.singular ?? '').toLocaleUpperCase('tr-TR')} ${idx + 1}` : ''}</h2>}
+            {list.slice(bas, son).map((k) => <div key={k.def.id} data-olc={kartKey(k)} className="rapor-kart flow-root"><KartBlok k={k} kisa={settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı')} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo(k)} /></div>)}
           </div>) })
-      }
+      })
     }
     // Normatif kurallar: sürücü / yaya / yolcu kartlarının ardından; yol ve çevre (dosya) 2. Yol Elemanları'nın ardından
     // Ekler — Fotoğraflar: sayfa başına 4 görsel (2 × 2); diğer dosyalar son sayfada adıyla
@@ -350,12 +370,14 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
           )}
         </aside>}
 
-        <div className={cn('belge belge-kaydir min-w-0', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
+        <div ref={belgeRef} className={cn('belge belge-kaydir min-w-0', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
           {pages.map((p, i) => (
             <div key={i} className={cn('a4', p.tekSayfa && 'a4-tek')}>
               {salt && <div className="suret-isaret mb-1 border-2 border-black px-2 py-0.5 text-center text-[11px] font-bold tracking-wide" data-testid="suret-isaret">{suretMetni(salt.kayit)}</div>}
-              <ReportHeader pageNo={i + 1} total={pages.length} logo={p.logo} frozenDate={generatedAt} caseData={c} />
-              <div className="mt-2 flex items-center justify-between text-[9px] text-gray-600"><span>{p.title}</span><span>{c.dosya.dosyaNo}</span></div>
+              <div data-sayfa-ust className="flow-root">
+                <ReportHeader pageNo={i + 1} total={pages.length} logo={p.logo} frozenDate={generatedAt} caseData={c} />
+                <div className="mt-2 flex items-center justify-between text-[9px] text-gray-600"><span>{p.title}</span><span>{c.dosya.dosyaNo}</span></div>
+              </div>
               {p.body}
               <div className="absolute inset-x-[14mm] bottom-[8mm]"><ReportFooter />{damga && <div className="rapor-damga mt-0.5 text-center font-mono text-[7.5px]" data-testid="rapor-damga">{damga}</div>}</div>
             </div>

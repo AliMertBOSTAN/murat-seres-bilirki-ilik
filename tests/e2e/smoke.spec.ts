@@ -473,7 +473,7 @@ test.describe('Eski şablon kaldırıldı (yönetici)', () => {
 
 test.describe('PDF / yazdırma sayfa düzeni', () => {
   test.beforeEach(async ({ page }) => { await login(page) })
-  test('kapak yazdırmada tek sayfaya sığar (logolar ve altbilgi taşmaz, sonraki sayfalar kaymaz)', async ({ page }) => {
+  test('kapak yazdırmada tek sayfaya sığar; kart sayfaları ölçülerek dolar ve yazdırılabilir alanı aşmaz', async ({ page }) => {
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
     await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
     await expect(page.locator('.a4').first()).toBeVisible()
@@ -488,6 +488,10 @@ test.describe('PDF / yazdırma sayfa düzeni', () => {
     expect(kapak.mm).toBeLessThanOrEqual(277) // @page 10 mm kenarla yazdırılabilir yükseklik
     expect(kapak.tasma).toBeLessThanOrEqual(1)
     expect(kapak.enAltMm).toBeLessThan(kapak.mm)
+    // Kart sayfaları ölçülerek doldurulur: hiçbir kart sayfası yazdırılabilir alanı (277 mm) aşmaz
+    const kartSayfalari = await page.locator('.a4').evaluateAll((els) => els.filter((e) => e.querySelector('[data-olc]')).map((e) => e.getBoundingClientRect().height / 3.7795))
+    expect(kartSayfalari.length).toBeGreaterThan(10)
+    expect(Math.max(...kartSayfalari)).toBeLessThanOrEqual(277)
   })
 })
 
