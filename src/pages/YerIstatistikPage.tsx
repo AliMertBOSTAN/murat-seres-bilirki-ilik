@@ -36,7 +36,7 @@ export function YerIstatistikPage() {
 
   return (
     <div className="mx-auto max-w-7xl">
-      <PageHeader sheet="2." title="1. Kazanın Yeri, Zamanı, İstatistik ve Risk" subtitle="Kaza yerinin il / ilçe istatistikleri (nüfusa, taşıta ve yol uzunluğuna göre kaza oranları), KGM kesim bilgisi ve risk-sıklık değerlendirmesi. Değerler Veri Girişi'ndeki yer ve zaman bilgilerinden hesaplanır." next={sonraki}
+      <PageHeader sheet="2." title="1. Kazanın Yeri, Zamanı ve İstatistik" subtitle="Kaza yerinin il / ilçe istatistikleri (nüfusa, taşıta ve yol uzunluğuna göre kaza oranları), KGM kesim bilgisi ve risk-sıklık değerlendirmesi. Değerler Veri Girişi'ndeki yer ve zaman bilgilerinden hesaplanır." next={sonraki}
         actions={<button className="btn-outline" onClick={() => setWhy(true)}>Neden?</button>} />
       <BolumEtkiliOzet bolumler={['yer-zaman']} entityIndex={null} />
       <div className="grid gap-5 lg:grid-cols-3">

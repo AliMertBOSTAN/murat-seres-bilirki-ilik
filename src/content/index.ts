@@ -16,6 +16,7 @@ import inputFields from '@content/core/input-fields.json'
 import inputFieldsV1 from '@content/core/input-fields-v1.json'
 import istatistikMetinleri from '@content/core/knowledge/istatistik-metinleri.json'
 import type { FactorDef, StatusProfile } from '@/engine/types'
+import { BOLUM_BASLIKLARI, numaraUygula, yeniKodlar } from './numaralandirma'
 
 /** Etken grubu dosyaları index.json'daki sırayla yüklenir (yeni grup = yeni dosya; kod değişikliği gerekmez). */
 const groupModules = import.meta.glob('../../content/core/factors/*.json', { eager: true }) as Record<string, { default: { factors?: unknown[] } }>
@@ -24,12 +25,15 @@ for (const g of factorsIndex.groups) {
   const key = Object.keys(groupModules).find((p) => p.endsWith(`/${g.file}`))
   if (key) groupFiles[g.group] = { factors: groupModules[key].default.factors ?? [] }
 }
+// Kart kodları menüdeki bölüm numaralarıyla (bkz. numaralandirma.ts)
+const KODLAR = yeniKodlar(Object.fromEntries(Object.entries(groupFiles).map(([g, v]) => [g, v.factors as FactorDef[]])))
+for (const v of Object.values(groupFiles)) v.factors = (v.factors as FactorDef[]).map((f) => numaraUygula(f, KODLAR.get(f.id)))
 
 export interface GroupMeta { group: string; file: string; count: number; drafts: number; template: 'v1' | 'st02'; legacy: boolean; sheet: string; perEntity: 'arac' | 'surucu' | 'yolcu' | 'yaya' | null }
 export const GROUP_META: GroupMeta[] = factorsIndex.groups as GroupMeta[]
 export const GROUP_META_BY_ID: Map<string, GroupMeta> = new Map(GROUP_META.map((g) => [g.group, g]))
 export const GROUP_ORDER = factorsIndex.groups.map((g) => g.group)
-export const GROUP_TITLES: Record<string, string> = factorsIndex.groupTitles as Record<string, string>
+export const GROUP_TITLES: Record<string, string> = { ...(factorsIndex.groupTitles as Record<string, string>), ...BOLUM_BASLIKLARI }
 /** Bir Excel sayfasına karşılık gelen (raporda yer alan) gruplar; taslak-yalnız gruplar ve v1 legacy ayrı. */
 export const GROUP_PAGES: GroupMeta[] = GROUP_META.filter((g) => g.count > g.drafts)
 export const SECTION_TITLES: Record<string, string> = (sections as { sections: Record<string, string> }).sections

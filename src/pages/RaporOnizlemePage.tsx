@@ -393,7 +393,7 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
   }
   for (const k of kartlar) {
     if (kartAranmadi(c, k.def, k.entityIndex)) continue
-    const ad = `${k.def.displayCode ? k.def.displayCode + ' ' : ''}${k.def.title}${k.entityIndex !== null ? ` — ${ENTITY_KINDS.find((e) => e.factorKind === k.def.perEntity)?.singular ?? ''} ${k.entityIndex + 1}` : ''}`
+    const ad = `${k.def.title}${k.entityIndex !== null ? ` — ${ENTITY_KINDS.find((e) => e.factorKind === k.def.perEntity)?.singular ?? ''} ${k.entityIndex + 1}` : ''}`
     const key = keyOf(k.def.id, k.entityIndex), to = kartRotasi(k), e = k.entry, r = k.result
     ekle(`${key}:inceleme`, 'hata', `${ad}: İnceleme Durumu`, to, r.incelemeDurumu)
     if (r.durum === 'ETKEN' || r.durum === 'İNCELENMELİ') ekle(`${key}:muteala`, 'hata', `${ad}: Müteala (${r.durum})`, to, e?.muteala)
@@ -511,7 +511,7 @@ function GrupSecimi({ g, cards, dahil, onGrup, kartDahil, durumDisi, onKart }: {
       <ul className="ml-6 mt-1 space-y-0.5 border-l border-krem-200 pl-2 text-xs">
         {cards.map((k) => {
           const ek = ENTITY_KINDS.find((e) => e.factorKind === k.def.perEntity)
-          return <li key={keyOf(k.def.id, k.entityIndex)} className={durumDisi(k) ? 'opacity-50' : undefined} title={durumDisi(k) ? `Durum filtresiyle hariç (${k.result.durum || 'boş'})` : undefined}><BolumKutusu checked={dahil && kartDahil(k)} onChange={(v) => !durumDisi(k) && onKart(k, v)} label={<><DurumNokta durum={k.result.durum} defined={k.result.durumDefined} />{k.def.displayCode && <span className="font-mono text-gri">{k.def.displayCode} </span>}{k.def.title}{k.entityIndex !== null && <span className="text-gri"> — {ek?.singular} {k.entityIndex + 1}</span>}</>} /></li>
+          return <li key={keyOf(k.def.id, k.entityIndex)} className={durumDisi(k) ? 'opacity-50' : undefined} title={durumDisi(k) ? `Durum filtresiyle hariç (${k.result.durum || 'boş'})` : undefined}><BolumKutusu checked={dahil && kartDahil(k)} onChange={(v) => !durumDisi(k) && onKart(k, v)} label={<><DurumNokta durum={k.result.durum} defined={k.result.durumDefined} />{k.def.displayCode && <span className="font-mono text-gri">{k.def.displayCode.replace(/\.$/, '')} </span>}{k.def.title.replace(/^\s*[\d.]+\s*/, '')}{k.entityIndex !== null && <span className="text-gri"> — {ek?.singular} {k.entityIndex + 1}</span>}</>} /></li>
         })}
       </ul>
     </details>

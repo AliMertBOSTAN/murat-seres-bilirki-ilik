@@ -62,7 +62,10 @@ describe('Etken kartları — Excel kayıtlı değerleri (tüm rapor sayfaları)
       if (def.ekDosya.kind === 'rule' && hasCell(card.sheet, `V${card.titleRow}`)) {
         const expF = normText(cached(card.sheet, `V${card.titleRow}`))
         // Birleşik bölümde v1 Saat/Dakika (Excel 1.4.) 2.2 numarasını taşır
-        const beklenen = def.id === 'yol-cevre.saat-dakika' ? expF.replace(/^1\.4\./, '2.2.') : expF
+        // Kart kodları menü numarasıyla yeniden üretildiğinden (numaralandirma.ts) Excel'deki kod öneki
+        // ("5.1.S" = başlığın ilk 5 karakteri) kartın yeni kodu olur; metnin geri kalanı Excel'le aynı kalmalı
+        const ekMetin = (def.ekDosya as { metin?: string }).metin ?? ''
+        const beklenen = def.id === 'yol-cevre.saat-dakika' ? expF.replace(/^1\.4\./, '2.2.') : !def.legacy && expF && ekMetin && expF.endsWith(ekMetin) ? `${def.displayCode} ${ekMetin}` : expF
         if (!expF.startsWith('#')) expect(r.ekDosyaBayragi).toBe(beklenen)
       }
       // Açıklama / Nedensellik / Sorun
@@ -96,8 +99,8 @@ describe('Sayfa 3 örnek beklentileri (§11.1)', () => {
     const okunur = evaluateFactor(byTitle('2.1. GÜN DURUMU'), entryById.get(byTitle('2.1. GÜN DURUMU').id), { ...ctx, settings: { renderMode: 'okunur', vlookupExactAlways: true } })
     expect(okunur.kazadaDurumu).toBe('Şafak Vakti Yönetmeliğe uygun güvenlik önleminin alınması')
   })
-  it('5.1 sürücü kartı', () => {
-    const f = ALL_FACTORS.find((x) => x.sourceRef.sheet === '5' && x.title.startsWith('5.1'))!
+  it('4.1 sürücü kartı (Excel 5.1)', () => {
+    const f = ALL_FACTORS.find((x) => x.sourceRef.sheet === '5' && x.title.startsWith('4.1 '))!
     const r = evaluateFactor(f, entryById.get(f.id), ctx)
     expect(r.durum).toBe('ETKEN DEĞİL')
     expect(r.kazadaDurumu).toBe('Reşit ')

@@ -78,8 +78,8 @@ describe('ST-02 içerik bütünlüğü (Tanım 40 satırlık bloklar)', () => {
     expect(st02.filter((f) => f.group === 'yol-elemanlari').length).toBe(45)
     expect(st02.filter((f) => f.group === 'arac-st02').length).toBe(49)
     // 2.2 Saat/Dakika: ST.02'de karşılığı yok, v2 içeriği (eksik blok) korundu. 2.23.3 Düz Yol ("7. İnceleme durumu" bölümü yok)
-    // artık 2.23.1 seçimine bağlı ayrıntı kartı olarak kullanılır (taslak değil)
-    expect(st02.filter((f) => f.draft).map((f) => f.displayCode)).toEqual(['2.2.'])
+    // artık 2.23.1 seçimine bağlı ayrıntı kartı olarak kullanılır (taslak değil). Taslak kartlar görünenlerden sonra numara alır.
+    expect(st02.filter((f) => f.draft).map((f) => f.title)).toEqual(['2.35 SAAT/DAKİKA'])
     for (const f of st02.filter((f) => !f.draft)) {
       expect(f.st02!.tanim.length).toBeGreaterThan(40)
       expect(f.st02!.dereceler.length).toBeGreaterThanOrEqual(4)

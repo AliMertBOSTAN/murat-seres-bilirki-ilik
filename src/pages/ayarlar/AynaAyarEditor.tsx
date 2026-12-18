@@ -86,7 +86,7 @@ export function AynaAyarEditor({ settings, update }: { settings: Settings; updat
       </details>
 
       <details className="mt-3 rounded-lg border border-krem-200 p-2">
-        <summary className="cursor-pointer text-xs font-semibold text-lacivert">Etiketler ve 4.29 kartı öneri eşlemesi (bilirkişi "Uygula" demeden karta yazılmaz)</summary>
+        <summary className="cursor-pointer text-xs font-semibold text-lacivert">Etiketler ve “Araç aynaları ve dolaylı görüş sistemleri” kartı öneri eşlemesi (bilirkişi "Uygula" demeden karta yazılmaz)</summary>
         <div className="tablo-kap"><table className="mt-2 w-full text-xs"><thead><tr className="text-left text-gri"><th>Kod</th><th>Etiket</th><th>Nedensellik derecesi</th><th>Durum sınıfı</th><th>İnceleme durumu</th><th>Somut tespit kodları</th></tr></thead><tbody>
           {ETIKETLER.map((e: Etiket) => { const m = a.oneriEslemesi[e]; const set = (p: Partial<typeof m>) => kaydet({ oneriEslemesi: { ...a.oneriEslemesi, [e]: { ...m, ...p } } }); return (
             <tr key={e} className="border-t border-krem-200 align-top">
