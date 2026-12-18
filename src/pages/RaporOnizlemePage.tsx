@@ -179,7 +179,8 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const tumunuSec = () => setFields({ 'rapor.bolumler': {}, 'rapor.haricKartlar': [], 'rapor.haricDurumlar': [] })
   const hicbiriniSecme = () => setFields({ 'rapor.bolumler': Object.fromEntries(tumBolumIdleri.map((id) => [id, false])), 'rapor.haricKartlar': tumKartAnahtarlari })
 
-  const pages: { title: string; logo?: string; body: React.ReactNode }[] = []
+  /** tekSayfa: içerik tek A4'e sığacak biçimde esner (kapak); yazdırmada bir sonraki sayfaya taşmaz */
+  const pages: { title: string; logo?: string; body: React.ReactNode; tekSayfa?: boolean }[] = []
 
   const plan = raporPlani(c, settings, all, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum })
   const raporKartlari: EvaluatedCard[] = plan.flatMap((b) => b.tur === 'kartlar' ? b.list : [])
@@ -189,11 +190,11 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const fotoNo = (k: EvaluatedCard) => ekBolumu?.kartFoto[keyOf(k.def.id, k.entityIndex)]
   for (const b of plan) {
     // Kapak
-    if (b.tur === 'kapak') pages.push({ title: 'Kapak', body: (
-      <div className="flex h-[250mm] flex-col items-center justify-between py-10 text-center">
-        <img src="/brand/logo.jpg" alt="" className="h-60 object-contain" />
+    if (b.tur === 'kapak') pages.push({ title: 'Kapak', tekSayfa: true, body: (
+      <div className="kapak-govde flex min-h-0 flex-1 flex-col items-center justify-between gap-6 py-8 text-center">
+        <img src="/brand/logo.jpg" alt="" className="h-60 max-h-[38%] min-h-0 object-contain" />
         <div><div className="text-3xl font-bold">{c.dosya.firma}</div><div className="mt-2 text-xl">{c.dosya.raporTuru}</div><div className="mt-8 text-lg">{title}</div><div className="mt-2 text-sm">Dosya No: {c.dosya.dosyaNo || '—'} · {c.dosya.suc}</div><div className="mt-1 text-sm">{[c.dosya.il, c.dosya.ilce, c.dosya.mahalle].filter(Boolean).join(' / ')}</div></div>
-        <img src="/brand/tubir.png" alt="" className="h-24 object-contain" />
+        <img src="/brand/tubir.png" alt="" className="h-24 min-h-0 object-contain" />
       </div>) })
     // Taraflar
     else if (b.tur === 'taraflar') pages.push({ title: 'Taraflar ve Görevlendirme', body: (
@@ -351,7 +352,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
 
         <div className={cn('belge belge-kaydir min-w-0', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
           {pages.map((p, i) => (
-            <div key={i} className="a4">
+            <div key={i} className={cn('a4', p.tekSayfa && 'a4-tek')}>
               {salt && <div className="suret-isaret mb-1 border-2 border-black px-2 py-0.5 text-center text-[11px] font-bold tracking-wide" data-testid="suret-isaret">{suretMetni(salt.kayit)}</div>}
               <ReportHeader pageNo={i + 1} total={pages.length} logo={p.logo} frozenDate={generatedAt} caseData={c} />
               <div className="mt-2 flex items-center justify-between text-[9px] text-gray-600"><span>{p.title}</span><span>{c.dosya.dosyaNo}</span></div>

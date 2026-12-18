@@ -471,6 +471,26 @@ test.describe('Eski şablon kaldırıldı (yönetici)', () => {
   })
 })
 
+test.describe('PDF / yazdırma sayfa düzeni', () => {
+  test.beforeEach(async ({ page }) => { await login(page) })
+  test('kapak yazdırmada tek sayfaya sığar (logolar ve altbilgi taşmaz, sonraki sayfalar kaymaz)', async ({ page }) => {
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
+    await expect(page.locator('.a4').first()).toBeVisible()
+    await page.setViewportSize({ width: 718, height: 1000 }) // A4 − 2 × 10 mm kenar ≈ 190 mm
+    await page.emulateMedia({ media: 'print' })
+    const kapak = await page.locator('.a4-tek').evaluate((e) => {
+      const a = e.getBoundingClientRect()
+      const g = e.querySelector('.kapak-govde') as HTMLElement
+      const enAlt = Math.max(...[...e.querySelectorAll('img')].map((i) => i.getBoundingClientRect().bottom - a.top))
+      return { mm: a.height / 3.7795, tasma: g.scrollHeight - g.clientHeight, enAltMm: enAlt / 3.7795 }
+    })
+    expect(kapak.mm).toBeLessThanOrEqual(277) // @page 10 mm kenarla yazdırılabilir yükseklik
+    expect(kapak.tasma).toBeLessThanOrEqual(1)
+    expect(kapak.enAltMm).toBeLessThan(kapak.mm)
+  })
+})
+
 test.describe('Rapor durum filtresi ve dosya kalıcılığı', () => {
   test('yalnız ETKEN seçilince yalnız ETKEN kartlar rapora girer; seçim ve düzenlemeler yenilemeden sonra kalır', async ({ page }) => {
     await login(page)
