@@ -93,6 +93,7 @@ export function normalizeCase(c: Partial<CaseData>): CaseData {
     out.kazaYeri = { ...out.kazaYeri, yerlesim: /d[ıi]ş/i.test(yer) ? 'Meskûn mahal dışı' : 'Meskûn mahal içi' }
   }
   yolSinifTipGoc(out)
+  birlesenGoc(out)
   // KGM kara nokta sorusunun seçenekleri veri durumu listesine geçti (17.12.2026): eski "Bilinmiyor" → "BELİRSİZ", "Sorulmadı" → boş.
   // Eski Evet / Hayır cevapları sonuç bildirdiği için korunur (raporda eski cümle kurulur).
   const risk = (out.istatistik as Record<string, unknown>).risk as Record<string, unknown> | undefined
@@ -104,6 +105,49 @@ export function normalizeCase(c: Partial<CaseData>): CaseData {
   }
   for (const e of out.factorEntries) { if (!e.tespit) e.tespit = { yontemler: [], puanlar: [] }; if (!Array.isArray(e.tespit.puanlar)) e.tespit.puanlar = []; if (!Array.isArray(e.tespit.yontemler)) e.tespit.yontemler = [] }
   return out
+}
+
+/**
+ * Aynı başlıklı kartlar / alanlar birleşti (19.12.2026, scripts/extract/urun_sahibi_kararlari.py › BIRLESEN_KARTLAR).
+ * Kaldırılan kopyanın kart kaydı korunan karta taşınır (korunan kartta aynı varlık için kayıt varsa boş alanları
+ * tamamlanır); "Yolun özelliği (yüzey durumu)" değeri boş "Yolun yüzeyi" alanına taşınır.
+ */
+export const BIRLESEN_KARTLAR: Record<string, string> = {
+  'yol-elemanlari.saat-dakika': 'yol-cevre.saat-dakika',
+  'yol-elemanlari.yolun-yuzeyi-2': 'yol-elemanlari.yolun-yuzeyi',
+  'yolcu.yolcuda-inis-binis-anindaki-hareketler-oturma-esnasinda-yer-degistirme-2': 'yolcu.yolcuda-inis-binis-anindaki-hareketler-oturma-esnasinda-yer-degistirme',
+  'iz.lastik-imal-2': 'iz.lastik-imal',
+}
+export const BIRLESEN_ALANLAR: Record<string, string> = { 'yolCevre.yolunOzelligi': 'yolCevre.yolYuzeyi' }
+
+function birlesenGoc(out: CaseData) {
+  const bos = (v: unknown) => v === undefined || v === null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length)
+  const yeni: FactorEntry[] = []
+  for (const e of out.factorEntries) {
+    const hedef = BIRLESEN_KARTLAR[e.factorId]
+    if (!hedef) { yeni.push(e); continue }
+    const var_ = out.factorEntries.find((x) => x.factorId === hedef && (x.entityIndex ?? null) === (e.entityIndex ?? null))
+    if (!var_) { yeni.push({ ...e, factorId: hedef }); continue }
+    // Korunan kartta kayıt var: yalnız iki kart türünde ortak alanlar (mütalaa, sorumlu, tespit) boşsa tamamlanır
+    const h = var_ as unknown as Record<string, unknown>, k = e as unknown as Record<string, unknown>
+    for (const alan of ['muteala', 'excelMuteala', 'sorumlu', 'hakimSavciTespit']) if (bos(h[alan]) && !bos(k[alan])) h[alan] = k[alan]
+    if ((!var_.tespit || !var_.tespit.yontemler?.length) && e.tespit?.yontemler?.length) var_.tespit = e.tespit
+  }
+  out.factorEntries = yeni
+  for (const [eski, hedef] of Object.entries(BIRLESEN_ALANLAR)) {
+    const [bolum, alan] = eski.split('.'), [hb, ha] = hedef.split('.')
+    const kaynak = out[bolum as 'yolCevre'] as Record<string, unknown>
+    if (!kaynak || bos(kaynak[alan])) continue
+    const h = out[hb as 'yolCevre'] as Record<string, unknown>
+    const yeniH = { ...h }
+    if (bos(h[ha])) yeniH[ha] = kaynak[alan]
+    if (hb === bolum) { delete yeniH[alan]; (out as Record<string, unknown>)[hb] = yeniH }
+    else { (out as Record<string, unknown>)[hb] = yeniH; const k2 = { ...kaynak }; delete k2[alan]; (out as Record<string, unknown>)[bolum] = k2 }
+    for (const liste of ['aranmadi', 'etkili'] as const) {
+      const l = (out as Record<string, unknown>)[liste]
+      if (Array.isArray(l) && l.includes(eski)) (out as Record<string, unknown>)[liste] = [...new Set(l.map((x: string) => (x === eski ? hedef : x)))]
+    }
+  }
 }
 
 /**

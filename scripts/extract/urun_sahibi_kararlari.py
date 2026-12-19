@@ -13,6 +13,15 @@ build_content.py sonunda çalışır; tek başına da çalıştırılabilir (`py
 18.12.2026 — "D-R Plakası Modeli" (Araç Ek Tespitleri) kartının değer etiketi
   Excel'de bu kartın değer etiketi başka bir kartın başlığıydı ("4.34.2. Çarpışmadan sonra aracın durumu");
   kartın kendi konusuna göre "Plakası / modeli" yapılır.
+
+19.12.2026 — Aynı başlıklı kartların birleştirilmesi (mantık çevresinde)
+  - 2.2 SAAT/DAKİKA: ST-02 kopyası içeriksiz taslaktı (yalnız "Aranmadı"); eski şablonlu görünen kart kalır, ST-02 kopyası
+    kaldırılır (legacy + birlestigiKart). Veri Girişi'nde saat yalnız Kaza Yer ve Zamanı'nda (ayna alan gösterilmez).
+  - YOLUN YÜZEYİ: Excel'de iki ayrı blok (3.5 ve 3.23; tutarsızlık #40) ve iki giriş alanı (yolYuzeyi, yolunOzelligi).
+    Tek kart (yolun-yuzeyi) ve tek alan (yolYuzeyi) kalır; ikinci bloğun bulunmayan sınıfları (Kırağılı / donmuş,
+    Kirlenmiş / yabancı madde bulunan) ve tamamlayıcı metni birinci karta eklenir. Eski dosyalarda değer ve kart
+    kaydı taşınır (src/model/case.ts › normalizeCase).
+  - Taslak kopyalar: yolcu "İniş-biniş anındaki hareketler" ve iz "Lastik İmal" ikinci kopyaları kaldırılır.
 """
 import json
 import os
@@ -107,6 +116,69 @@ def apply(note=print):
             f["urunSahibiKarari"] = "18.12.2026: değer etiketi başka kartın başlığıydı — scripts/extract/urun_sahibi_kararlari.py"
     if _yaz("content/core/factors/arac.json", raw_a, adata):
         note("[ürün sahibi] arac: D-R plakası kartının değer etiketi düzeltildi")
+
+    _birlestir(note)
+
+
+# Kaldırılan kopya → korunan kart (19.12.2026)
+BIRLESEN_KARTLAR = {
+    "yol-elemanlari": {"yol-elemanlari.saat-dakika": "yol-cevre.saat-dakika", "yol-elemanlari.yolun-yuzeyi-2": "yol-elemanlari.yolun-yuzeyi"},
+    "yolcu": {"yolcu.yolcuda-inis-binis-anindaki-hareketler-oturma-esnasinda-yer-degistirme-2": "yolcu.yolcuda-inis-binis-anindaki-hareketler-oturma-esnasinda-yer-degistirme"},
+    "iz": {"iz.lastik-imal-2": "iz.lastik-imal"},
+}
+# Yolun yüzeyi: ikinci bloktan eklenen sınıflar (kod, ad, ikinci bloktaki ad)
+YUZEY_EK_SINIFLAR = [("YÜZ-13", "Kırağılı / donmuş", "Kırağılı / donmuş"), ("YÜZ-14", "Kirlenmiş / yabancı madde bulunan", "Kirlenmiş / yabancı madde bulunan")]
+
+
+def _birlestir(note):
+    for grup, esleme in BIRLESEN_KARTLAR.items():
+        rel = f"content/core/factors/{grup}.json"
+        raw, data = _oku(rel)
+        by_id = {f["id"]: f for f in data["factors"]}
+        for kopya, hedef in esleme.items():
+            f = by_id.get(kopya)
+            if not f:
+                continue
+            f["legacy"] = True
+            f["birlestigiKart"] = hedef
+        if grup == "yol-elemanlari":
+            ana, ikinci = by_id["yol-elemanlari.yolun-yuzeyi"], by_id["yol-elemanlari.yolun-yuzeyi-2"]
+            ikinci_siniflar = {s["ad"]: s for s in ikinci["st02"]["siniflar"]}
+            mevcut = {s["ad"] for s in ana["st02"]["siniflar"]}
+            son_row = max([s.get("row") or 0 for s in ana["st02"]["siniflar"]] or [0])
+            for i, (kod, ad, kaynak_ad) in enumerate(YUZEY_EK_SINIFLAR):
+                if ad in mevcut:
+                    continue
+                ac = ikinci_siniflar.get(kaynak_ad, {}).get("aciklama", "")
+                r = son_row + i + 1 if son_row else None
+                ana["st02"]["siniflar"].append({"kod": kod, "ad": ad, "aciklama": ac, "grup": "", "row": r})
+                if isinstance(ana.get("options"), list):
+                    ana["options"].append({"label": ad, "kod": kod, "nedensellik": ac, "row": r})
+            basliklar = {t.get("baslik") for t in (ana.get("tamamlayicilar") or [])}
+            for t in ikinci.get("tamamlayicilar") or []:
+                if t.get("baslik") not in basliklar:
+                    ana.setdefault("tamamlayicilar", []).append(t)
+            ana["urunSahibiKarari"] = "19.12.2026: iki YOLUN YÜZEYİ bloğu birleştirildi — scripts/extract/urun_sahibi_kararlari.py"
+        if _yaz(rel, raw, data):
+            note(f"[ürün sahibi] {grup}: aynı başlıklı kopya kartlar birleştirildi")
+
+    raw_i, idata = _oku("content/core/input-fields.json")
+    yuzey = next(c for c in by_id_all("yol-elemanlari") if c["id"] == "yol-elemanlari.yolun-yuzeyi")
+    for f in idata["grs1"]:
+        if f.get("path") == "kazaYeri.saat":
+            f["st02FactorId"] = "yol-cevre.saat-dakika"
+        if f.get("path") == "yolCevre.yolYuzeyi":
+            f["options"] = [s["ad"] for s in yuzey["st02"]["siniflar"]]
+            f["listId"] = None
+        if f.get("path") == "yolCevre.yolunOzelligi":
+            f["st02FactorId"] = "yol-elemanlari.yolun-yuzeyi"
+            f["birlestigiAlan"] = "yolCevre.yolYuzeyi"
+    if _yaz("content/core/input-fields.json", raw_i, idata):
+        note("[ürün sahibi] input-fields: saat / yolun yüzeyi alanları birleştirildi")
+
+
+def by_id_all(grup):
+    return _oku(f"content/core/factors/{grup}.json")[1]["factors"]
 
 
 if __name__ == "__main__":

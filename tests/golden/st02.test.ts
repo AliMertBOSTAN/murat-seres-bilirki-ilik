@@ -79,7 +79,11 @@ describe('ST-02 içerik bütünlüğü (Tanım 40 satırlık bloklar)', () => {
     expect(st02.filter((f) => f.group === 'arac-st02').length).toBe(49)
     // 2.2 Saat/Dakika: ST.02'de karşılığı yok, v2 içeriği (eksik blok) korundu. 2.23.3 Düz Yol ("7. İnceleme durumu" bölümü yok)
     // artık 2.23.1 seçimine bağlı ayrıntı kartı olarak kullanılır (taslak değil). Taslak kartlar görünenlerden sonra numara alır.
-    expect(st02.filter((f) => f.draft).map((f) => f.title)).toEqual(['2.35 SAAT/DAKİKA'])
+    expect(st02.filter((f) => f.draft && !f.legacy).map((f) => f.title)).toEqual([])
+    // Aynı başlıklı kopyalar birleşti (19.12.2026): ST-02 Saat/Dakika taslağı → görünen 2.2 kartı; ikinci Yolun yüzeyi → 2.7
+    expect((defById.get('yol-elemanlari.saat-dakika') as unknown as { legacy: boolean; birlestigiKart: string })).toMatchObject({ legacy: true, birlestigiKart: 'yol-cevre.saat-dakika' })
+    expect((defById.get('yol-elemanlari.yolun-yuzeyi-2') as unknown as { legacy: boolean; birlestigiKart: string })).toMatchObject({ legacy: true, birlestigiKart: 'yol-elemanlari.yolun-yuzeyi' })
+    expect(defById.get('yol-elemanlari.yolun-yuzeyi')!.st02!.siniflar.map((x) => x.ad)).toEqual(expect.arrayContaining(['Kuru', 'Kırağılı / donmuş', 'Kirlenmiş / yabancı madde bulunan']))
     for (const f of st02.filter((f) => !f.draft)) {
       expect(f.st02!.tanim.length).toBeGreaterThan(40)
       expect(f.st02!.dereceler.length).toBeGreaterThanOrEqual(4)
@@ -97,8 +101,13 @@ describe('ST-02 içerik bütünlüğü (Tanım 40 satırlık bloklar)', () => {
     const c = normalizeCase(JSON.parse(JSON.stringify(SAMPLE_CASE)))
     const a = evaluateAll(c, DEFAULT_SETTINGS)
     const ye = [...a.values()].filter((k) => k.def.group === 'yol-elemanlari')
-    // 44 tam ST-02 + v1 2.2 Saat/Dakika − 5 seçime bağlı ayrıntı kartı (örnekte 2.23.1 Karakteristik yol yapısı seçilmemiş)
-    expect(ye.length).toBe(40)
+    // 44 tam ST-02 − birleşen 2. Yolun yüzeyi + v1 2.2 Saat/Dakika − 5 seçime bağlı ayrıntı kartı (örnekte 2.23.1 seçilmemiş)
+    expect(ye.length).toBe(39)
+    // Birleşen kopyaların kaydı korunan karta taşınır; aynı başlık iki kez görünmez
+    expect(c.factorEntries.some((e) => e.factorId === 'yol-elemanlari.saat-dakika')).toBe(false)
+    const basliklar = ye.map((k) => k.def.title.replace(/^[\d.]+\s*/, ''))
+    expect(basliklar.filter((t) => t === 'YOLUN YÜZEYİ')).toHaveLength(1)
+    expect(basliklar.filter((t) => /SAAT\/DAK/.test(t))).toHaveLength(1)
     expect(ye.filter((k) => k.def.template !== 'st02').map((k) => k.def.id)).toEqual(['yol-cevre.saat-dakika'])
     expect(GROUP_META.some((g) => g.group === 'yol-cevre')).toBe(false)
     const b = evaluateAll(c, { ...DEFAULT_SETTINGS, showLegacy: true })

@@ -300,7 +300,7 @@
    "options": [
     "Aranmadı"
    ],
-   "st02FactorId": "yol-elemanlari.saat-dakika",
+   "st02FactorId": "yol-cevre.saat-dakika",
    "entityCols": null
   },
   {
@@ -497,7 +497,7 @@
    "options": [
     "Aranmadı"
    ],
-   "st02FactorId": "yol-elemanlari.saat-dakika",
+   "st02FactorId": "yol-cevre.saat-dakika",
    "entityCols": null
   },
   {
@@ -646,7 +646,9 @@
     "Toprak / malzeme taşınımı mevcut",
     "Karma yüzey durumu",
     "Diğer",
-    "Belirlenemedi"
+    "Belirlenemedi",
+    "Kırağılı / donmuş",
+    "Kirlenmiş / yabancı madde bulunan"
    ],
    "st02FactorId": "yol-elemanlari.yolun-yuzeyi",
    "entityCols": null
@@ -1214,8 +1216,9 @@
     "Birleşik yüzey durumu",
     "Belirlenemedi"
    ],
-   "st02FactorId": "yol-elemanlari.yolun-yuzeyi-2",
-   "entityCols": null
+   "st02FactorId": "yol-elemanlari.yolun-yuzeyi",
+   "entityCols": null,
+   "birlestigiAlan": "yolCevre.yolYuzeyi"
   },
   {
    "row": 70,

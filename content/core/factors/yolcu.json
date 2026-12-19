@@ -1140,7 +1140,9 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 6
+   "libraryRowCount": 6,
+   "legacy": true,
+   "birlestigiKart": "yolcu.yolcuda-inis-binis-anindaki-hareketler-oturma-esnasinda-yer-degistirme"
   },
   {
    "id": "yolcu.ayakta-durma-veya-kalkmaya-calisma-hareketleri",

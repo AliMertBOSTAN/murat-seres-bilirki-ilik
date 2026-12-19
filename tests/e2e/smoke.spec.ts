@@ -803,9 +803,9 @@ test.describe("Excel'den içe aktar", () => {
     const dosya = 'ornek-dosyalar/SERES_ornek_dolu.xlsx'
     const giris = page.locator('label', { hasText: "Excel'den içe aktar" }).locator('input[type=file]')
     await giris.setInputFiles(dosya)
-    await expect(page.getByText(/alan, 306 kart girişi/)).toBeVisible()
+    await expect(page.getByText(/alan, 305 kart girişi/)).toBeVisible()
     await giris.setInputFiles(dosya)
-    await expect(page.getByText(/alan, 306 kart girişi/)).toBeVisible()
+    await expect(page.getByText(/alan, 305 kart girişi/)).toBeVisible()
     await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
     await expect(page.locator('input[type=date]').first()).toHaveValue('2025-06-14')
   })

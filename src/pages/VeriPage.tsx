@@ -3,6 +3,7 @@
  * bölümler Excel'deki sırayla: Taraflar · 1. Kaza yer ve zamanı · 2–3. Gün, hava, yol elemanları · 4. Sürücüler · 5. Araçlar · 6. Yayalar · 7. Yolcular.
  * Yeni Excel'de bulunmayan v1 alanları (plaka, model yılı, oluş şekli…) "v1 alanları" anahtarıyla açılır; v1 kartları ve modüller bunları okumaya devam eder.
  */
+import { BIRLESEN_ALANLAR } from '@/model/case'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
@@ -158,7 +159,8 @@ export function VeriPage() {
   const section = SECTIONS.find((s) => s.id === tab) ?? SECTIONS[0]
   const kind = SECTION_KIND[tab]
   const entityKind = ENTITY_KINDS.find((k) => k.kind === kind)
-  const rows = FIELDS.filter((f) => f.section === section.id)
+  // Birleşen alanlar (19.12.2026): ayna alan (Saat / dakika tekrarı) ve başka alana katılan alanlar gösterilmez
+  const rows = FIELDS.filter((f) => f.section === section.id && f.kind !== 'mirror' && !BIRLESEN_ALANLAR[f.path])
   const legacyRows = LEGACY.filter((f) => f.section === section.id && !EK_GIZLI.has(f.path))
   const idx = entityKind ? entityIdx[entityKind.kind] : 0
 

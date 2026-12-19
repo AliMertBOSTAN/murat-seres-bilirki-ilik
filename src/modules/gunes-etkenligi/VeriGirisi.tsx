@@ -55,14 +55,14 @@ export function GunesAracGirisi({ idx }: { idx: number }) {
   return (
     <section id="gunes-arac" className="mt-6 rounded-lg border border-camgobegi/40 bg-white p-4">
       <h3 className="mb-3 font-semibold text-lacivert">{idx + 1}. araç — seyir bilgisi <Badge tone="cam" className="ml-1">Güneş Etkenliği</Badge></h3>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         <AranmaKutusu id="alan-araclar[].seyirYonu" path={`araclar[${idx}].seyirYonu`}><Field label="Seyir yönü (°)" bilgi={modulAlanAciklamasi('gunes', 'seyirYonu')} source="araclar[].seyirYonu" hint="0 = Kuzey, 90 = Doğu, 180 = Güney, 270 = Batı (haritada okla da seçilir)">
           <TextInput inputMode="decimal" value={(a.seyirYonu as number | string | undefined) ?? ''} onChange={(v) => setField(`araclar[${idx}].seyirYonu`, v === '' ? undefined : parseNumberTR(v) ?? v)} aria-label="Seyir yönü" /></Field></AranmaKutusu>
-        <AranmaKutusu id="alan-araclar[].hiz" path={`araclar[${idx}].hiz`}><Field label="Aracın hızı (km/sa)" bilgi={modulAlanAciklamasi('gunes', 'hiz')} source="araclar[].hiz" hint="Reaksiyon mesafesi hesabında; boşsa 50 km/sa">
-          <TextInput inputMode="decimal" value={(a.hiz as number | string | undefined) ?? ''} onChange={(v) => setField(`araclar[${idx}].hiz`, v === '' ? undefined : parseNumberTR(v) ?? v)} aria-label="Aracın hızı" /></Field></AranmaKutusu>
         <div className="rounded-lg bg-krem p-2 text-xs">{g
           ? <>θ <b>{formatNumberTR(g.theta, 1)}°</b> · {g.sinif} · K = {g.K}</>
-          : <span className="text-gri">{res?.ok ? 'Seyir yönü girilince güneş etkisi hesaplanır.' : `Güneş hesabı için: ${res?.reason ?? ''}`}</span>}</div>
+          : <span className="text-gri">{res?.ok ? 'Seyir yönü girilince güneş etkisi hesaplanır.' : `Güneş hesabı için: ${res?.reason ?? ''}`}</span>}
+          {/* Hız tek alandır (bu sekmedeki “Aracın hızı”); güneş hesabı oradan okur (19.12.2026, aynı başlıklar birleşti) */}
+          <span className="mt-1 block text-gri" data-testid="gunes-hiz">Reaksiyon mesafesi için hız: <a href="#alan-araclar[].hiz" className="text-camgobegi hover:underline">{a.hiz === undefined || a.hiz === '' ? 'girilmemiş (50 km/sa alınır)' : `${String(a.hiz)} km/sa`}</a></span></div>
       </div>
     </section>
   )

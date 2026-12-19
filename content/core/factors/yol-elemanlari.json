@@ -1308,7 +1308,9 @@
      "inceleme": true
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "legacy": true,
+   "birlestigiKart": "yol-cevre.saat-dakika"
   },
   {
    "id": "yol-elemanlari.hava-durumu",
@@ -5444,6 +5446,18 @@
      "kod": "YÜZ-14",
      "nedensellik": "Tanım: Kaza sonrasında olay yeri inceleme tutanaklarının tutulmaması, fotoğraf veya video kayıtlarının bulunmaması, hava ve ortam şartlarının geçmişe dönük olarak teknik verilerle doğrulanamaması sebebiyle yol yüzeyinin kaza anındaki fiziksel durumunun bilimsel olarak saptanamadığı belirsizlik durumudur.",
      "row": 236
+    },
+    {
+     "label": "Kırağılı / donmuş",
+     "kod": "YÜZ-13",
+     "nedensellik": "",
+     "row": 237
+    },
+    {
+     "label": "Kirlenmiş / yabancı madde bulunan",
+     "kod": "YÜZ-14",
+     "nedensellik": "",
+     "row": 238
     }
    ],
    "extraBlocks": [],
@@ -5655,6 +5669,20 @@
       "aciklama": "Tanım: Kaza sonrasında olay yeri inceleme tutanaklarının tutulmaması, fotoğraf veya video kayıtlarının bulunmaması, hava ve ortam şartlarının geçmişe dönük olarak teknik verilerle doğrulanamaması sebebiyle yol yüzeyinin kaza anındaki fiziksel durumunun bilimsel olarak saptanamadığı belirsizlik durumudur.",
       "grup": "",
       "row": 236
+     },
+     {
+      "kod": "YÜZ-13",
+      "ad": "Kırağılı / donmuş",
+      "aciklama": "",
+      "grup": "",
+      "row": 237
+     },
+     {
+      "kod": "YÜZ-14",
+      "ad": "Kirlenmiş / yabancı madde bulunan",
+      "aciklama": "",
+      "grup": "",
+      "row": 238
      }
     ],
     "somutTespitler": [
@@ -5911,9 +5939,35 @@
      ],
      "genel": {},
      "kosullu": []
+    },
+    {
+     "id": "yol-cevre.yolun-ozelligi",
+     "baslik": "YOLUN ÖZELLİĞİ",
+     "kaynak": "Tanım!B664",
+     "aranan": "",
+     "secenekler": [],
+     "genel": {},
+     "kosullu": [
+      {
+       "alan": "aciklama",
+       "kosul": "sheet-cell = ",
+       "metin": "Nedensellik bağı aranmamıştır."
+      },
+      {
+       "alan": "nedensellik",
+       "kosul": "sheet-cell = ",
+       "metin": "Nedensellik bağı aranmamıştır."
+      },
+      {
+       "alan": "nedensellik",
+       "kosul": "diğer",
+       "metin": "Nedensellik bağı Köprülü kavşağın yapılması ve sorumlu kurum tarafından seyir haline geçirilmesi ile başlar, kazanın köprülü kavşağın yapımından veya ekonomik gelişimler sonucu ETKEN olması halinde nedensellik bağı biter. Ayrıca tespit edilen eksikliklere gerekli önlemler alınmaması halinde nedensellik bağı kusur oranı artarak devam eder."
+      }
+     ]
     }
    ],
-   "libraryRowCount": 17
+   "libraryRowCount": 17,
+   "urunSahibiKarari": "19.12.2026: iki YOLUN YÜZEYİ bloğu birleştirildi — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yol-cevre.yolun-yuzeyi",
@@ -23031,7 +23085,9 @@
      ]
     }
    ],
-   "libraryRowCount": 20
+   "libraryRowCount": 20,
+   "legacy": true,
+   "birlestigiKart": "yol-elemanlari.yolun-yuzeyi"
   },
   {
    "id": "yol-cevre.yolun-ozelligi",

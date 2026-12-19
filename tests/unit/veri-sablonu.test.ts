@@ -17,7 +17,7 @@ describe('SERES veri şablonu', () => {
   it('örnek dolu dosya tanınır ve tamamı içeri alınır', () => {
     expect(isVeriSablonu(wb)).toBe(true)
     expect([c.araclar.length, c.suruculer.length, c.yayalar.length, c.yolcular.length]).toEqual([3, 3, 3, 3])
-    expect(report.entries).toBe(306)
+    expect(report.entries).toBe(305) // 19.12.2026: aynı başlıklı ikinci "Yolun yüzeyi" kartı birleşti
     expect(c.kazaYeri.tarih).toBe('2025-06-14'); expect(c.kazaYeri.saat).toBe('18:35'); expect(c.kazaYeri.azamiHiz).toBe(50)
     expect(c.dosya.il).toBe('Ankara'); expect(c.dosya.mahkemeNo).toBe(2)
     expect([c.kazaYeri.caddeSokak, c.kazaYeri.noKmMevki, c.kazaYeri.adres]).toEqual(['Atatürk Bulvarı', '120', 'Atatürk Bulvarı No: 120']) // yapısal adres parçaları

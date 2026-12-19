@@ -419,7 +419,9 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 7
+   "libraryRowCount": 7,
+   "legacy": true,
+   "birlestigiKart": "iz.lastik-imal"
   },
   {
    "id": "iz.lastik-dis-derinlikleri",
