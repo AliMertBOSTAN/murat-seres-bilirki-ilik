@@ -6,11 +6,10 @@ import { Badge, TextArea } from '@/ui/primitives'
 
 export function MutalaaAlani({ def, entityIndex, entry, result }: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; result: FactorResult }) {
   const updateEntry = useCaseStore((s) => s.updateEntry)
-  const dosyaTuru = useCaseStore((s) => s.caseData.dosya.dosyaTuru)
   const patch = (p: Partial<FactorEntry>) => updateEntry(def.id, entityIndex, p)
   const isaret = entry?.mutalaaTaslak ?? null
   const k = { def, entityIndex, entry, result }
-  const taslak = mutalaaTaslagi(k, isaret ?? 'kisa', dosyaTuru)
+  const taslak = mutalaaTaslagi(k, isaret ?? 'kisa')
   const kendi = isaret ? '' : entry?.muteala ?? ''
   const metin = isaret ? taslak.metin : kendi
   const yedek = entry?.mutalaaYedek ?? ''

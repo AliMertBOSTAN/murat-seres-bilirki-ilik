@@ -12,7 +12,6 @@
  *  - Kusur ve hukuki nitelendirme yapılmaz.
  */
 import type { FactorDef, FactorEntry, FactorResult } from '@/engine/types'
-import type { DosyaTuru } from '@/model/case'
 
 export type TaslakTuru = 'kisa' | 'ayrintili'
 export interface Taslak { metin: string; /** seçimlerde çelişki ya da dikkat edilecek nokta (rapora girmez) */ uyari?: string }
@@ -28,7 +27,8 @@ const baslik = (t: string) => { const k = kucuk(temiz(t).replace(/^\d+(\.\d+)*\.
 const VARLIK: Record<string, string> = { arac: 'araç', surucu: 'sürücü', yolcu: 'yolcu', yaya: 'yaya' }
 const varlik = (k: Kart) => (k.entityIndex !== null && k.def.perEntity ? `${k.entityIndex + 1}. ${VARLIK[k.def.perEntity] ?? 'kayıt'} bakımından ` : '')
 const bas = (s: string) => s.charAt(0).toLocaleUpperCase('tr-TR') + s.slice(1)
-const MERCI: Record<DosyaTuru, string> = { ceza: 'mahkemeye', hukuk: 'mahkemeye', savcilik: 'soruşturma makamına', icra: 'icra merciine' }
+/** Her hazır mütalaanın son cümlesi (ürün sahibinin metni, aynen) */
+export const TAKDIR = 'Kesin hukuki nitelendirme ve sorumluluk takdiri Sayın Mahkemenin/Hâkimin takdirindedir.'
 
 /* ── Seçenek adlarının anlamı (bilgi bankasındaki bütün adlar üzerinde sınandı: tests/unit/mutalaa-taslagi.test.ts) ── */
 const eslesir = (re: RegExp) => (s: string) => re.test(kucuk(temiz(s)))
@@ -52,7 +52,7 @@ const yazilabilir = (s: string) => !/\?$/.test(temiz(s)) && /\p{L}{2}/u.test(s)
 
 const CELISKI = 'Seçimler birbiriyle çelişiyor; bu yüzden hazır mütalaa yazılmadı'
 
-function st02Taslagi(k: Kart, tur: TaslakTuru, dosya: DosyaTuru): Taslak {
+function st02Taslagi(k: Kart, tur: TaslakTuru): Taslak {
   const r = k.result, s = r.st02!, e = k.entry?.st02 ?? {}
   const derece = kucuk(temiz(s.derece))
   const tip = derece === 'bağ yok' ? 'yok' : derece === 'ortam belirleyici' ? 'ortam' : derece === 'katkı sağlayıcı' ? 'katki' : derece === 'doğrudan etkili' ? 'dogrudan' : derece === 'kritik / zorunlu bağ' ? 'kritik' : derece === 'belirlenemedi' ? 'belirsiz' : null
@@ -113,7 +113,7 @@ function st02Taslagi(k: Kart, tur: TaslakTuru, dosya: DosyaTuru): Taslak {
   }[tip]
   const kapali = !!incelenmeyen || !!uygulanmayan
   const siddet = siddetVar ? ' Sonucun ağırlığına etkisi yönündeki tespit, olayın oluşumundan ayrı olarak değerlendirilmelidir.' : ''
-  if (tur === 'kisa') return { metin: `${bas(giris)} ${sonuc}${siddet}`, uyari }
+  if (tur === 'kisa') return { metin: `${bas(giris)} ${sonuc}${siddet} ${TAKDIR}`, uyari }
 
   const orta: string[] = []
   if (somut.length && !kapali) orta.push(`İncelemede kaydedilen somut tespitler: ${sirala(somut.map(tirnak))}.`)
@@ -121,8 +121,8 @@ function st02Taslagi(k: Kart, tur: TaslakTuru, dosya: DosyaTuru): Taslak {
   if (s.delilKodlari && !kapali) orta.push(`Değerlendirmede dikkate alınan deliller: ${s.delilKodlari.replace(/\s*;\s*/g, ', ').replace(/\.+$/, '')}.`)
   const son = [`${sonuc}${siddet}`]
   if (!kapali && !eksik && tip !== 'belirsiz') son.push(`Nedensellik derecesi ${tirnak(s.derece)} olarak belirlenmiştir.`)
-  if (k.entry?.ekBilirkisi?.length) son.push(`Bu husus ayrıca ${sirala(k.entry.ekBilirkisi.map(tirnak))} alanında ayrıca uzman incelemesi yapılması gerektiği değerlendirilmektedir.`)
-  if (etkiliTip) son.push(`Değerlendirme teknik niteliktedir; hukuki nitelendirme ${MERCI[dosya]} aittir.`)
+  if (k.entry?.ekBilirkisi?.length) son.push(`Bu hususta ${sirala(k.entry.ekBilirkisi.map(tirnak))} alanında ayrıca uzman incelemesi yapılması gerektiği değerlendirilmektedir.`)
+  son.push(TAKDIR)
   return { metin: [bas(giris), orta.join(' '), son.join(' ')].filter(Boolean).join('\n'), uyari }
 }
 
@@ -190,12 +190,12 @@ function kisiTaslagi(k: Kart, tur: TaslakTuru): Taslak {
       : `Kart kuralı “Yok” seçimini ETKEN sayıyor. ${konuAdi} konusunda kaydın bulunmaması tek başına kazanın nedeni sayılamaz; durumu kontrol edin, mütalaada gerekçenizi yazın.`
   }
   const kisa = `${bas(giris)} ${sonuc}`
-  if (tur === 'kisa') return { metin: kisa, uyari }
+  if (tur === 'kisa') return { metin: `${kisa} ${TAKDIR}`, uyari }
   const yontem = (k.entry?.tespit?.yontemler ?? []).map((y) => temiz(y).replace(/,$/, '')).filter((y) => y && !/^(belirsiz|tespit edilemedi)$/i.test(y))
   const orta = yontem.length && inceleme !== 'Aranmadı' ? `Tespitin dayandığı kaynaklar: ${sirala(yontem.map(tirnak))}.` : ''
-  const ek = k.entry?.ekBilirkisi?.length ? ` Bu husus ayrıca ${sirala(k.entry.ekBilirkisi.map(tirnak))} alanında ayrıca uzman incelemesi yapılması gerektiği değerlendirilmektedir.` : ''
-  return { metin: [bas(giris), orta, `${sonuc}${ek}`].filter(Boolean).join('\n'), uyari }
+  const ek = k.entry?.ekBilirkisi?.length ? ` Bu hususta ${sirala(k.entry.ekBilirkisi.map(tirnak))} alanında ayrıca uzman incelemesi yapılması gerektiği değerlendirilmektedir.` : ''
+  return { metin: [bas(giris), orta, `${sonuc}${ek} ${TAKDIR}`].filter(Boolean).join('\n'), uyari }
 }
 
 /** Kartın hazır mütalaası; seçim yetersizse metin boştur */
-export const mutalaaTaslagi = (k: Kart, tur: TaslakTuru, dosya: DosyaTuru = 'ceza'): Taslak => (k.result.st02 ? st02Taslagi(k, tur, dosya) : kisiTaslagi(k, tur))
+export const mutalaaTaslagi = (k: Kart, tur: TaslakTuru): Taslak => (k.result.st02 ? st02Taslagi(k, tur) : kisiTaslagi(k, tur))

@@ -90,7 +90,7 @@ export function evaluateAll(caseData: CaseData, settings: Settings): Map<string,
       const entry = findEntry(caseData.factorEntries, def.id, idx)
       const k: EvaluatedCard = { def, entityIndex: idx, entry, result: evaluateFactor(def, entry, ctx) }
       // Hazır mütalaa: metin kayıtta değil, güncel seçimlerden kurulur
-      if (entry?.mutalaaTaslak) k.entry = { ...entry, muteala: mutalaaTaslagi(k, entry.mutalaaTaslak, caseData.dosya?.dosyaTuru).metin }
+      if (entry?.mutalaaTaslak) k.entry = { ...entry, muteala: mutalaaTaslagi(k, entry.mutalaaTaslak).metin }
       out.set(keyOf(def.id, idx), k)
     }
   }

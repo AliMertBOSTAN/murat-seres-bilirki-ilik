@@ -7,7 +7,7 @@ import { INCELEME_DURUMLARI, type FactorDef, type FactorEntry, type FactorResult
 import { normalizeCase } from '@/model/case'
 import { decideStatus } from '@/engine/status'
 import { STATUS_PROFILE_BY_ID } from '@/content'
-import { bagVarDer, bagYokDer, belirsizDer, mutalaaTaslagi, siddetVarDer, tamamlanmadiDer } from '@/lib/mutalaaTaslagi'
+import { bagVarDer, bagYokDer, belirsizDer, mutalaaTaslagi, siddetVarDer, tamamlanmadiDer, TAKDIR } from '@/lib/mutalaaTaslagi'
 import { doldurulabilir, taslaklariYaz } from '@/lib/mutalaaYaz'
 import { oneriYamasi } from '@/engine/oneri'
 import { raporIstegi } from '@/lib/raporKayitlari'
@@ -27,7 +27,7 @@ const YASAK = /undefined|\bnull\b|(?<![a-zçğıöşü])nan(?![a-zçğıöşü])
 const KUSUR = /kusur|suçlu|sayılı .*kanun/i
 const tirnaksiz = (m: string) => m.replace(/“[^”]*”/g, '')
 const ETKILI = /etken niteliği taşıdığı|katkı sağlayan nitelikte|zorunlu unsur/
-const BICIM = (m: string) => { for (const p of m.split('\n')) { expect(p).toMatch(/^[“A-ZÇĞİÖŞÜ0-9]/); expect(p).toMatch(/\.$/) } }
+const BICIM = (m: string) => { expect(m.endsWith(TAKDIR)).toBe(true); expect(m.split(TAKDIR).length).toBe(2); for (const p of m.split('\n')) { expect(p).toMatch(/^[“A-ZÇĞİÖŞÜ0-9]/); expect(p).toMatch(/\.$/) } }
 
 describe('Hazır mütalaa — bütün seçenek birleşimleri', () => {
   it('ST-02: her kart × derece × inceleme durumu × sınıf: cümle seçilen dereceyle uyumlu, yasak ifade yok', () => {
@@ -90,7 +90,7 @@ describe('Hazır mütalaa — mantık', () => {
   const tip = FACTOR_BY_ID.get('yol-elemanlari.yolun-kaplama-cinsi')!
   const metin = (e: St02Entry, t: 'kisa' | 'ayrintili' = 'kisa') => mutalaaTaslagi(st02Kart(tip, e), t)
   it('sorun yoksa etken olmadığı; varsa derecesine göre; belirlenemediyse kanaat yok', () => {
-    expect(metin({ derece: 'Bağ yok', sinif: 'Asfalt' }).metin).toBe('“Yolun kaplama cinsi” hususunda yapılan incelemede “Asfalt” kaydedilmiştir. Bu hususun olayın oluşumuyla teknik bağlantısı tespit edilmemiş olup olaya etken olmadığı değerlendirilmiştir.')
+    expect(metin({ derece: 'Bağ yok', sinif: 'Asfalt' }).metin).toBe('“Yolun kaplama cinsi” hususunda yapılan incelemede “Asfalt” kaydedilmiştir. Bu hususun olayın oluşumuyla teknik bağlantısı tespit edilmemiş olup olaya etken olmadığı değerlendirilmiştir. Kesin hukuki nitelendirme ve sorumluluk takdiri Sayın Mahkemenin/Hâkimin takdirindedir.')
     expect(metin({ derece: 'Doğrudan etkili', sinif: 'Asfalt' }).metin).toContain('olayda etken niteliği taşıdığı')
     expect(metin({ derece: 'Belirlenemedi', sinif: 'Asfalt' }).metin).toContain('kesin kanaat bildirilememiştir')
     expect(metin({ sinif: 'Asfalt' }).metin).toBe('')
