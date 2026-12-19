@@ -49,10 +49,10 @@ h1, h2, h3 { @apply font-display; }
 @media screen {
   .belge-duzenle [data-yer] { cursor: text; border-radius: 2px; }
   .belge-duzenle [data-yer]:hover { outline: 1px dashed #6b9fb5; outline-offset: 1px; }
-  .belge-duzenle [data-degisti] { text-decoration: underline dotted #b08d3c; text-underline-offset: 3px; }
+  .belge-duzenle [data-degisti]:not([contenteditable]) { background: #fbf3dc; }
   .belge-duzenle [data-yer]:empty { display: inline-block; min-width: 5rem; }
   .belge-duzenle [data-yer]:empty:not([contenteditable])::before { content: attr(data-bos) "\00a0"; color: #92600a; }
-  .belge-duzenle [data-yer][contenteditable] { white-space: pre-wrap; outline: 1px solid #1d7a99; outline-offset: 2px; background: #f3fafc; text-decoration: none; }
+  .belge-duzenle [data-yer][contenteditable] { white-space: pre-wrap; outline: 1px solid #1d7a99; outline-offset: 2px; background: #f3fafc; }
   .yazi-ekle { position: relative; height: 0; }
   .yazi-ekle::before { content: ""; position: absolute; inset: -11px 0 auto; height: 14px; }
   .yazi-ekle button { position: absolute; left: 50%; top: -14px; width: 20px; height: 20px; margin-left: -10px; border-radius: 999px; background: #1d7a99; color: #fff; font: 700 14px/18px sans-serif; opacity: 0; }

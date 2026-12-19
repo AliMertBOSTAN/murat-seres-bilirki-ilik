@@ -3,8 +3,9 @@ import { BELGE_BASLIGI, belgeBasligiVar } from '@/lib/belgeBasligi'
 import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import { Link } from 'react-router-dom'
 import { PARTY_LABELS } from '@/content'
-import { ACIKLAMA_SECENEKLERI, aciklamaParagraflari, aciklamaSecimi, alanDegeri, duzenAnahtari, duzenlendiMi, duzenlenecekMetin, kayitMetni, METIN_TURLERI, metinTuru, VERI_ALANLARI, type AciklamaSecimi } from '@/lib/aciklamaMetinleri'
+import { ACIKLAMA_SECENEKLERI, aciklamaParagraflari, aciklamaSecimi, alanDegeri, bicimliAciklama, duzenAnahtari, duzenlendiMi, duzenlenecekMetin, kayitMetni, METIN_TURLERI, metinTuru, VERI_ALANLARI, type AciklamaSecimi } from '@/lib/aciklamaMetinleri'
 import { GIRIS_YAZISI, girisYazisiVar, mahkemeSablonuMu } from '@/lib/mahkemeSablonu'
+import { Bicimli } from '@/components/OnizlemeDuzenle'
 import { MahkemeSayfaBasi } from '@/components/MahkemeRapor'
 import { cn } from '@/ui/cn'
 import { cumleDuzeni } from '@/content/alanEtiketleri'
@@ -72,7 +73,7 @@ export function AciklamalarPage() {
       <div className={cn('a4 belge !min-h-0', mahkeme && 'belge-mahkeme')} data-testid="aciklama-onizleme">
         {baslikVar && <ReportHeader pageNo={1} />}{mahkeme && <div className={cn(baslikVar && 'mt-2')}><MahkemeSayfaBasi c={c} /></div>}
         <h2 className="mb-4 mt-6 text-center text-lg font-bold">AÇIKLAMALAR</h2>
-        {paragraflar.map((p, i) => <p key={i} className="mb-3 indent-8 text-justify text-[13px] leading-relaxed">{p}</p>)}
+        {bicimliAciklama(c, ov).map((p, i) => <p key={i} className="mb-3 indent-8 text-justify text-[13px] leading-relaxed"><Bicimli metin={p} /></p>)}
       </div>
       </div>
     </div>

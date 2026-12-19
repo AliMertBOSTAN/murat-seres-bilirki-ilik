@@ -10,6 +10,7 @@ import { keyOf } from '@/engine/selectors'
 import type { CaseData } from '@/model/case'
 import type { RaporBlok } from '@/modules/types'
 import { numarasiz } from './etiket'
+import { bicimle } from './yaziBicimi'
 
 export const EK_BILIRKISI_BOLUMU = { id: 'ek-bilirkisi', label: 'Ek bilirkişi ihtiyacı / heyet' }
 export const EK_BILIRKISI_YOLU = '/rapor/bilirkisiler'
@@ -76,7 +77,7 @@ export function ekBilirkisiBloklari(c: CaseData, all: Map<string, EvaluatedCard>
     : [['uzmanlik', 'Uzmanlık alanı'], ['bolum', 'İncelediği bölüm'], ['gorev', 'Görevi'], ['ad', 'Bilirkişi Adı Soyadı']]
   const imza = bicimi(c) === 'heyet'
   return [
-    { tur: 'paragraf', metin: girisMetni(c), yer: 'ekb-giris' },
-    { tur: 'tablo', basliklar: [...alanlar.map(([, b]) => b), ...(imza ? ['İmza'] : [])], satirlar: rows.map((r) => [...alanlar.map(([a]) => r[a]), ...(imza ? [''] : [])]), yerler: rows.map((r) => [...alanlar.map(([a]) => `ekb|${r.id}|${a}`), ...(imza ? [null] : [])]) },
+    { tur: 'paragraf', metin: bicimle(c, 'ekb-giris', girisMetni(c)), yer: 'ekb-giris' },
+    { tur: 'tablo', basliklar: [...alanlar.map(([, b]) => b), ...(imza ? ['İmza'] : [])], satirlar: rows.map((r) => [...alanlar.map(([a]) => bicimle(c, `ekb|${r.id}|${a}`, r[a])), ...(imza ? [''] : [])]), yerler: rows.map((r) => [...alanlar.map(([a]) => `ekb|${r.id}|${a}`), ...(imza ? [null] : [])]) },
   ]
 }

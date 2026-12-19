@@ -25,13 +25,14 @@ import type { RaporSecimi } from './rapor'
 import { download } from './io'
 import type { RaporMetin } from '@/modules/types'
 import { gorselBilgisi, sigdir } from './ekler'
+import { parcala, RENKLER, YAZI_TIPLERI } from './yaziBicimi'
 
 export const UDF_FONT = 'Times New Roman'
 /** A4, punto. Kenar boşlukları: sol 2,5 cm, sağ / üst / alt 2 cm. */
 export const SAYFA = { genislik: 595.28, sol: 70.87, sag: 56.69, ust: 56.69, alt: 56.69 }
 export const ICERIK_GENISLIGI = Math.round((SAYFA.genislik - SAYFA.sol - SAYFA.sag) * 100) / 100
 
-export interface UdfParca { metin: string; kalin?: boolean; italik?: boolean; boyut?: number }
+export interface UdfParca { metin: string; kalin?: boolean; italik?: boolean; boyut?: number; altCizgi?: boolean; ustCizgi?: boolean; font?: string; /** RRGGBB */ renk?: string }
 export interface UdfParagrafAyar { hiza?: 'sol' | 'orta' | 'sag' | 'iki-yana'; ustBosluk?: number; altBosluk?: number; boyut?: number }
 export type GorselHaritasi = Map<string, ArrayBuffer | Uint8Array>
 
@@ -64,7 +65,7 @@ export class UdfYazici {
   private parcaEleman(p: UdfParca, varsayilanBoyut: number): string {
     const s = temiz(p.metin)
     const bas = this.ekle(s)
-    return `<content startOffset="${bas}" length="${uzunluk(s)}" family="${UDF_FONT}" size="${p.boyut ?? varsayilanBoyut}"${p.kalin ? ' bold="true"' : ''}${p.italik ? ' italic="true"' : ''} />`
+    return `<content startOffset="${bas}" length="${uzunluk(s)}" family="${p.font ?? UDF_FONT}" size="${p.boyut ?? varsayilanBoyut}"${p.kalin ? ' bold="true"' : ''}${p.italik ? ' italic="true"' : ''}${p.altCizgi ? ' underline="true"' : ''}${p.ustCizgi ? ' strikethrough="true"' : ''}${p.renk ? ` foreground="${(0xff000000 | parseInt(p.renk, 16)) | 0}"` : ''} />`
   }
 
   private paragrafEleman(parcalar: UdfParca[], a: UdfParagrafAyar = {}, hucrede = false): string {
@@ -147,9 +148,14 @@ export interface UdfHucre { paragraflar?: UdfParca[][]; resim?: { veri: Uint8Arr
 
 /** Başlık satırı dolgusu (açık gri, işaretli ARGB). */
 const BASLIK_DOLGU = (0xffeeeeee | 0)
+/** Önizlemede verilen biçim (lib/yaziBicimi) UYAP özniteliklerine çevrilir */
+const bicimliParca = (s: string, t: Omit<UdfParca, 'metin'>): UdfParca[] => {
+  const ps = parcala(s)
+  return ps.length ? ps.map((p) => ({ ...t, metin: p.metin, kalin: t.kalin || p.k, italik: t.italik || p.i, boyut: p.p ?? t.boyut, altCizgi: p.a, ustCizgi: p.u, font: p.f !== undefined ? YAZI_TIPLERI[p.f] : undefined, renk: p.r !== undefined ? RENKLER[p.r]?.kod : undefined })) : [{ ...t, metin: '' }]
+}
 const metinParcalari = (m: string | RaporMetin[], boyut: number, italik?: boolean): UdfParca[] =>
-  (typeof m === 'string' ? [{ metin: m }] : m).map((x) => ({ metin: x.metin, kalin: x.kalin, italik: x.italik || italik, boyut }))
-const hucreMetni = (t: string, kalin = false): UdfHucre => ({ paragraflar: String(t ?? '').split('\n').map((s) => [{ metin: s, kalin }]) })
+  (typeof m === 'string' ? [{ metin: m }] : m).flatMap((x) => bicimliParca(x.metin, { kalin: x.kalin, italik: x.italik || italik, boyut }))
+const hucreMetni = (t: string, kalin = false): UdfHucre => ({ paragraflar: String(t ?? '').split('\n').map((s) => bicimliParca(s, { kalin })) })
 /** Fotoğraf kutusu (iki sütunlu ızgarada), punto */
 const FOTO_W = ICERIK_GENISLIGI / 2 - 14, FOTO_H = 200
 

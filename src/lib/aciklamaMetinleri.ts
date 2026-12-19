@@ -7,6 +7,7 @@
 import { LEGAL_TEXTS } from '@/content'
 import { formatDateTR, formatTimeTR } from '@/engine/excel-compat'
 import type { CaseData, DosyaTuru } from '@/model/case'
+import { bicimle } from './yaziBicimi'
 import { kurumSatiri, mahkemeSablonuMu, sayfaBasi, soruListesi } from './mahkemeSablonu'
 
 export type AciklamaSecimi = 'kisa' | 'ayrintili' | 'itiraz' | 'ozel'
@@ -145,6 +146,9 @@ export function aciklamaParagraflari(c: CaseData, ov: Record<string, string>, se
   if (y === undefined && secim === 'itiraz') return legalParagraphs(legalVariant(c.dosya.raporTuru), ov).map((p) => p.trim()).filter(Boolean)
   return bol(doldur(c, y ?? hazirHam(metinTuru(c), secim as HazirSecim, ov)).replace(/ {2,}/g, ' '))
 }
+
+/** Rapora yazılacak paragraflar, önizlemede verilen biçimleriyle */
+export const bicimliAciklama = (c: CaseData, ov: Record<string, string>): string[] => aciklamaParagraflari(c, ov).map((p, i) => bicimle(c, `aciklama|${i}`, p))
 
 /** Açıklamalar metninin tamamını kaydetmek için dosya yolu ve değer (Açıklamalar sayfasındaki düzenlemeyle aynı yer) */
 export const aciklamaKaydi = (c: CaseData, metin: string): { yol: string; metin: string } => {

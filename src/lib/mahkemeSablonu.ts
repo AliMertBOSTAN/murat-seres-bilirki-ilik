@@ -17,6 +17,7 @@ import type { RaporBlok } from '@/modules/types'
 import type { Settings } from '@/store/settingsStore'
 import { EKLER_BOLUMU, bolumDahil, raporEkleri, raporPlani, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
 import { ekYazilariBagla, kartlariDuzelt, satirlariDuzelt } from './onizlemeDuzeni'
+import { bicimle } from './yaziBicimi'
 import { TESPIT_EDILEMEDI, YONTEM_BELIRSIZ, yontemleriOku } from './tespit'
 
 export const ANA_BOLUMLER = [
@@ -52,7 +53,7 @@ const dolu = (v: unknown) => { const s = metin(v); return /[\p{L}\d]/u.test(s) ?
 const numarasiz = (t: string) => t.replace(/^\s*(?:\d+(?:[.–-]\d+)+\.?|\d+\.)\s*/, '').trim()
 /** Satırları paragraf olan metin (önizlemede n. paragraf düzenlenince aynı bölünüş kullanılır) */
 export const satirlar = (v: unknown): string[] => metin(v).split(/\n+/).map((p) => p.trim()).filter(Boolean)
-const ozelMetin = (c: CaseData, id: MahkemeMetni): RaporBlok[] => satirlar(c.rapor?.metinler?.[id]).map((p, i) => ({ tur: 'paragraf', metin: p, yer: `metin|${id}|${i}` }))
+const ozelMetin = (c: CaseData, id: MahkemeMetni): RaporBlok[] => satirlar(c.rapor?.metinler?.[id]).map((p, i) => ({ tur: 'paragraf', metin: bicimle(c, `metin|${id}|${i}`, p), yer: `metin|${id}|${i}` }))
 const belirtilmemis = (yer: string): RaporBlok => ({ tur: 'paragraf', metin: 'Belirtilmemiştir.', italik: true, yer })
 
 /** Kapaktaki kurum satırı: "ANKARA 1. AĞIR CEZA MAHKEMESİ"; Başsavcılıkta numara yoktur */
@@ -129,7 +130,7 @@ function sonucBloklari(c: CaseData, kartlar: EvaluatedCard[], tarih: string): Ra
 
 /** Raporun bölüm planı, dosyada seçili düzene göre (önizleme / PDF, DOCX ve UYAP aynı planı kullanır). */
 export function sablonluRaporPlani(c: CaseData, settings: Settings, all: Map<string, EvaluatedCard>, secim: RaporSecimi, uretim = new Date()): RaporBolumu[] {
-  const plan = kartlariDuzelt(raporPlani(c, settings, all, secim), c)
+  const plan = kartlariDuzelt(raporPlani(c, settings, all, secim), c, settings)
   const dahil = (id: string) => bolumDahil(secim.bolumler, id)
   const ekb = dahil(EK_BILIRKISI_BOLUMU.id) ? ekBilirkisiBloklari(c, all) : []
   const ekBilirkisi: RaporBolumu[] = ekb.length ? [{ tur: 'ek-bilirkisi', baslik: RAPOR_BASLIGI[bicimi(c)], bloklar: ekb }] : []
@@ -158,7 +159,7 @@ export function sablonluRaporPlani(c: CaseData, settings: Settings, all: Map<str
   const blok = (bloklar: RaporBlok[]): RaporBolumu[] => (bloklar.length ? [{ tur: 'blok', bloklar }] : [])
   const icerik: Record<(typeof ANA_BOLUMLER)[number]['id'], () => RaporBolumu[]> = {
     'mb-konu': () => blok(konuBloklari(c, aranmadi)),
-    'mb-sorular': () => { const s = soruListesi(c); return blok(s.length ? s.map((x, i) => ({ tur: 'paragraf', metin: `${i + 1}. ${x}`, yer: `soru|${i}` })) : [belirtilmemis('soru|0')]) },
+    'mb-sorular': () => { const s = soruListesi(c); return blok(s.length ? s.map((x, i) => ({ tur: 'paragraf', metin: `${i + 1}. ${bicimle(c, `soru|${i}`, x)}`, yer: `soru|${i}` })) : [belirtilmemis('soru|0')]) },
     'mb-maddi': () => { const m = ozelMetin(c, 'maddi'); return [...blok(m.length || maddi.length ? m : [belirtilmemis('metin|maddi|0')]), ...maddi] },
     'mb-yontem': () => blok(yontemBloklari(c, kartlar, analizIci)),
     'mb-analiz': () => { const m = ozelMetin(c, 'analiz'); return [...blok(m.length || analiz.length || (ekBilirkisi.length && !heyet) ? m : [belirtilmemis('metin|analiz|0')]), ...analiz, ...(heyet ? [] : ekBilirkisi)] },

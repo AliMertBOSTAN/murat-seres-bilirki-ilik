@@ -1,3 +1,5 @@
+import { BicimCubugu } from '@/components/BicimCubugu'
+import { bicimYaz, type Parca } from '@/lib/yaziBicimi'
 import { bicimi, bilirkisiSatirlari, EK_BILIRKISI_BOLUMU, EK_BILIRKISI_YOLU, satirYaz } from '@/lib/ekBilirkisi'
 import { BELGE_BASLIGI, belgeBasligiVar } from '@/lib/belgeBasligi'
 import { raporBasligi } from '@/lib/mahkeme'
@@ -24,7 +26,7 @@ import { PageHeader, Toggle, Tabs, Badge, Segmented } from '@/ui/primitives'
 import { StatusChip } from '@/ui/StatusChip'
 import { cn } from '@/ui/cn'
 import { formatDateTR, parseNumberTR, eqTR } from '@/engine/excel-compat'
-import { aciklamaKaydi, aciklamaParagraflari } from '@/lib/aciklamaMetinleri'
+import { aciklamaKaydi, aciklamaParagraflari, bicimliAciklama } from '@/lib/aciklamaMetinleri'
 import { ENTITY_KINDS, type CaseData } from '@/model/case'
 import type { ModuleDefinition } from '@/modules/types'
 import { bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, modulYeri, raporModulleri, raporSirasi, raporGruplari, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, type RaporEkOgesi } from '@/lib/rapor'
@@ -266,7 +268,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
         </tbody></table>
       </div>) })
     // Açıklamalar
-    else if (b.tur === 'aciklamalar') pages.push({ title: 'Açıklamalar', body: <div><h2 className="my-3 text-center text-base font-bold">AÇIKLAMALAR</h2>{aciklamaParagraflari(c, settings.textOverrides).map((p, i) => <p key={i} className="mb-2 indent-8 text-justify text-[12px] leading-relaxed"><Yazi yer={`aciklama|${i}`} metin={p.trim()} /></p>)}</div> })
+    else if (b.tur === 'aciklamalar') pages.push({ title: 'Açıklamalar', body: <div><h2 className="my-3 text-center text-base font-bold">AÇIKLAMALAR</h2>{bicimliAciklama(c, settings.textOverrides).map((p, i) => <p key={i} className="mb-2 indent-8 text-justify text-[12px] leading-relaxed"><Yazi yer={`aciklama|${i}`} metin={p.trim()} /></p>)}</div> })
     // 1. Yer zaman
     else if (b.tur === 'yer-zaman') pages.push({ title: '1. Kazanın Yeri ve Zamanı', body: (
       <table className="w-full text-[12px]"><tbody>
@@ -378,7 +380,9 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const updateEntry = useCaseStore((s) => s.updateEntry)
   const duzeltmeYaz = (d: Record<string, Duzeltme>) => setField('rapor.duzeltmeler', Object.keys(d).length ? d : undefined)
   const ekYaz = (x: EkYazi[]) => setField('rapor.ekYazilar', x.length ? x : undefined)
-  const yaziKaydet = (yer: string, onceki: string, yeni: string) => {
+  const yaziKaydet = (yer: string, onceki: string, yeni: string, parcalar: Parca[] | null) => {
+    if (parcalar || !yeni) setField('rapor.bicimler', bicimYaz(c.rapor?.bicimler, yer, onceki, parcalar ?? []))
+    if (yeni === onceki && yeni) return // yalnız biçim değişti
     const [tur, a, n] = yer.split('|')
     /** Çok paragraflı kaynağın i. paragrafı değişir (satır eklenirse yeni paragraf, boşaltılırsa silinir) */
     const degistir = (l: string[], i: number) => [...l.slice(0, i), ...yeni.split('\n').filter(Boolean), ...l.slice(i + 1)]
@@ -404,7 +408,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   /** Düzeltmelerin güncel asılları: kaynağı sonradan değişen düzeltme işaretlenir */
   const asillar = useMemo(() => {
     if (salt || duzeltmeler === BOS_DUZEN) return null
-    const yalin: CaseData = { ...c, rapor: { ...c.rapor!, duzeltmeler: undefined } }
+    const yalin: CaseData = { ...c, rapor: { ...c.rapor!, duzeltmeler: undefined, bicimler: undefined } }
     const hepsi = { bolumler: {}, haricKartlar: new Set<string>() }
     return yaziHaritasi(sablonluRaporPlani(yalin, settings, all, hepsi), { taraflar: tarafSatirlari(c), 'yer-zaman': [...yerZamanSatirlari(c), ...mahkemeYerZaman(c)] }, settings)
   }, [salt, c, settings, all, duzeltmeler])
@@ -515,7 +519,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
           )}
         </aside>}
 
-        <DuzenBaglami.Provider value={duzenBaglami}><div ref={belgeRef} onClick={belgeTikla} className={cn('belge belge-kaydir min-w-0', duzenle && 'belge-duzenle', mahkeme && 'belge-mahkeme', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
+        <DuzenBaglami.Provider value={duzenBaglami}>{duzenle && <BicimCubugu />}<div ref={belgeRef} onClick={belgeTikla} className={cn('belge belge-kaydir min-w-0', duzenle && 'belge-duzenle', mahkeme && 'belge-mahkeme', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
           {pages.map((p, i) => (
             <div key={i} className={cn('a4', p.tekSayfa && 'a4-tek')}>
               {salt && <div className="suret-isaret mb-1 border-2 border-black px-2 py-0.5 text-center text-[11px] font-bold tracking-wide" data-testid="suret-isaret">{suretMetni(salt.kayit)}</div>}

@@ -1,5 +1,5 @@
 /** Word (DOCX) dışa aktarımı. `docx` kütüphanesi büyük olduğundan bu dosya yalnız DOCX düğmesine basılınca dinamik yüklenir. */
-import { Document, Footer, Packer, Paragraph, Table, TableRow, TableCell, TextRun, HeadingLevel, WidthType, AlignmentType, ImageRun, BorderStyle, Header, PageBreak, PageNumber, TableOfContents } from 'docx'
+import { Document, Footer, Packer, Paragraph, Table, TableRow, TableCell, TextRun, HeadingLevel, WidthType, AlignmentType, ImageRun, BorderStyle, Header, PageBreak, PageNumber, TableOfContents, UnderlineType } from 'docx'
 import type { CaseData } from '@/model/case'
 import type { EvaluatedCard } from '@/engine/selectors'
 import type { Settings } from '@/store/settingsStore'
@@ -9,14 +9,22 @@ import { raporModeli, type DocxBlok, type RaporOzeti } from './raporModeli'
 import type { RaporSecimi } from './rapor'
 import { belgeBasligiVar, belgeBasligiVerisi } from './belgeBasligi'
 import { mahkemeSablonuMu, sayfaBasi } from './mahkemeSablonu'
+import { parcala, RENKLER, YAZI_TIPLERI, type Parca } from './yaziBicimi'
 import { gorselBilgisi, sigdir } from './ekler'
 
 // Eski içe aktarımlar için (saf yardımcılar artık lib/rapor'da)
 export { bolumDahil, DURUM_KATEGORILERI, durumKategori, durumDahil, type RaporSecimi } from './rapor'
 
 const FONT = 'Times New Roman'
-const run = (m: RaporMetin, size: number, italik?: boolean) => new TextRun({ text: m.metin, bold: m.kalin, italics: m.italik || italik, font: FONT, size })
-const cell = (t: string, bold = false, width?: number) => new TableCell({ width: width ? { size: width, type: WidthType.PERCENTAGE } : undefined, children: String(t).split('\n').map((satir) => new Paragraph({ children: [new TextRun({ text: satir, bold, font: FONT, size: 20 })] })) })
+/** Metin → Word parçaları; önizlemede verilen biçim (lib/yaziBicimi) varsa uygulanır */
+const runlar = (m: RaporMetin, size: number, italik?: boolean): TextRun[] => {
+  const ps = parcala(m.metin)
+  return (ps.length ? ps : [{ metin: '' } as Parca]).map((p) => new TextRun({
+    text: p.metin, bold: m.kalin || p.k, italics: m.italik || italik || p.i, font: p.f !== undefined ? YAZI_TIPLERI[p.f] ?? FONT : FONT, size: p.p ? p.p * 2 : size,
+    ...(p.a ? { underline: { type: UnderlineType.SINGLE } } : {}), ...(p.u ? { strike: true } : {}), ...(p.r !== undefined && RENKLER[p.r] ? { color: RENKLER[p.r].kod } : {}),
+  }))
+}
+const cell = (t: string, bold = false, width?: number) => new TableCell({ width: width ? { size: width, type: WidthType.PERCENTAGE } : undefined, children: String(t).split('\n').map((satir) => new Paragraph({ children: runlar({ metin: satir, kalin: bold }, 20) })) })
 
 /** Ek görselleri: id → bayt (Dexie / sunucudan önceden getirilir; oluşturucu eşzamanlı ve test edilebilir kalır). */
 export type GorselHaritasi = Map<string, ArrayBuffer | Uint8Array>
@@ -60,7 +68,7 @@ export function docxOgeleri(bloklar: DocxBlok[], gorseller?: GorselHaritasi): (P
       case 'paragraf': {
         const size = b.kucuk ? 16 : 22
         const parcalar = typeof b.metin === 'string' ? [{ metin: b.metin }] : b.metin
-        return new Paragraph({ alignment: b.hiza === 'sag' ? AlignmentType.RIGHT : b.kucuk ? undefined : AlignmentType.JUSTIFIED, children: parcalar.map((m) => run(m, size, b.italik)) })
+        return new Paragraph({ alignment: b.hiza === 'sag' ? AlignmentType.RIGHT : b.kucuk ? undefined : AlignmentType.JUSTIFIED, children: parcalar.flatMap((m) => runlar(m, size, b.italik)) })
       }
       case 'tablo': {
         const sutun = Math.max(b.basliklar?.length ?? 0, ...b.satirlar.map((r) => r.length), 1)

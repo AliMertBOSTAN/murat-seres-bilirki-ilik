@@ -5,7 +5,7 @@ import type { CaseData } from '@/model/case'
 import type { RaporBlok } from '@/modules/types'
 import { cn } from '@/ui/cn'
 import { satirYeri } from '@/lib/onizlemeDuzeni'
-import { Yazi } from './OnizlemeDuzenle'
+import { Bicimli, Yazi } from './OnizlemeDuzenle'
 import { TextArea } from '@/ui/primitives'
 
 const td = 'border border-black px-2 py-0.5 align-top whitespace-pre-wrap'
@@ -42,11 +42,11 @@ export const AnaBaslik = ({ baslik }: { baslik: string }) => <h2 className="pb-2
 /** Metin blokları (DOCX / UYAP modeliyle aynı içerik) */
 export function RaporBlokGorunumu({ b }: { b: RaporBlok }) {
   if (b.tur === 'baslik' || b.tur === 'altbaslik') return <h3 className="pb-1 pt-2 text-[12px] font-bold">{b.metin}</h3>
-  if (b.tur === 'paragraf') return <p className={cn('pb-2 text-[12px] leading-relaxed', b.italik && 'italic', b.hiza === 'sag' ? 'pt-4 text-right' : 'text-justify')}>{typeof b.metin === 'string' ? (b.yer ? <Yazi yer={b.yer} metin={b.metin} /> : b.metin) : b.metin.map((m, i) => <span key={i} className={cn(m.kalin && 'font-bold', m.italik && 'italic')}>{m.metin}</span>)}</p>
+  if (b.tur === 'paragraf') return <p className={cn('pb-2 text-[12px] leading-relaxed', b.italik && 'italic', b.hiza === 'sag' ? 'pt-4 text-right' : 'text-justify')}>{typeof b.metin === 'string' ? (b.yer ? <Yazi yer={b.yer} metin={b.metin} /> : <Bicimli metin={b.metin} />) : b.metin.map((m, i) => <span key={i} className={cn(m.kalin && 'font-bold', m.italik && 'italic')}>{m.metin}</span>)}</p>
   return (
     <div className="pb-3"><table className="w-full border-collapse text-[12px]">
       {b.basliklar && <thead><tr>{b.basliklar.map((h) => <th key={h} className={cn(td, 'text-left')}>{h}</th>)}</tr></thead>}
-      <tbody>{b.satirlar.map((r, i) => <tr key={i}>{r.map((h, j) => <td key={j} className={cn(td, b.etiketSutunu && j === 0 && 'w-56 font-bold')}>{b.yerler?.[i]?.[j] ? <Yazi yer={b.yerler[i][j]!} metin={h} satirli /> : b.yer && j === 1 ? <Yazi yer={satirYeri(b.yer, r[0])} metin={h} satirli /> : h}</td>)}</tr>)}</tbody>
+      <tbody>{b.satirlar.map((r, i) => <tr key={i}>{r.map((h, j) => <td key={j} className={cn(td, b.etiketSutunu && j === 0 && 'w-56 font-bold')}>{b.yerler?.[i]?.[j] ? <Yazi yer={b.yerler[i][j]!} metin={h} satirli /> : b.yer && j === 1 ? <Yazi yer={satirYeri(b.yer, r[0])} metin={h} satirli /> : <Bicimli metin={h} />}</td>)}</tr>)}</tbody>
     </table></div>
   )
 }

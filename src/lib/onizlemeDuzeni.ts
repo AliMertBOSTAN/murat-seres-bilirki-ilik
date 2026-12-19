@@ -16,6 +16,7 @@ import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import type { RaporBolumu } from './rapor'
 import { tespitCumlesi } from './tespit'
+import { bicimle } from './yaziBicimi'
 
 export interface Duzeltme { asil: string; metin: string }
 export interface EkYazi { id: string; yer: string; metin: string }
@@ -38,26 +39,35 @@ const alanAdi = (a: string) => ALAN_ADI[a] ?? (a.startsWith('st02.tamamlayici') 
 export const tespitMetni = (k: EvaluatedCard, settings: Parameters<typeof effectiveEvidenceCodes>[0]) => k.tespitMetni ?? tespitCumlesi(k.entry?.tespit, effectiveEvidenceCodes(settings))
 
 /** Kart düzeltmeleri kartın sonuç metinlerine uygulanır (hesaplanan durum ve puanlara dokunulmaz) */
-export function kartlariDuzelt(plan: RaporBolumu[], c: CaseData): RaporBolumu[] {
+export function kartlariDuzelt(plan: RaporBolumu[], c: CaseData, settings: Parameters<typeof effectiveEvidenceCodes>[0]): RaporBolumu[] {
   const d = c.rapor?.duzeltmeler
   const kart = new Map<string, [string, string][]>()
   for (const [yer, x] of Object.entries(d ?? {})) { const [tur, key, alan] = yer.split('|'); if (tur === 'kart') kart.set(key, [...(kart.get(key) ?? []), [alan, x.metin]]) }
-  if (!kart.size) return plan
+  /** Biçim verilmiş alanlar (metni değişmemiş olabilir): kart → alanlar; mütalaa ayrı */
+  const bicim = new Map<string, Set<string>>()
+  for (const yer of Object.keys(c.rapor?.bicimler ?? {})) { const [tur, key, alan] = yer.split('|'); if (tur === 'kart' || tur === 'muteala') bicim.set(key, (bicim.get(key) ?? new Set()).add(tur === 'kart' ? alan : 'muteala')) }
+  if (!kart.size && !bicim.size) return plan
   return plan.map((b) => b.tur !== 'kartlar' ? b : {
     ...b, list: b.list.map((k) => {
-      const ds = kart.get(keyOf(k.def.id, k.entityIndex))
-      if (!ds) return k
+      const key = keyOf(k.def.id, k.entityIndex), ds = kart.get(key) ?? [], bs = bicim.get(key)
+      if (!ds.length && !bs) return k
       const result = structuredClone(k.result)
       let tespit: string | undefined
       for (const [alan, m] of ds) if (alan === 'tespit') tespit = m; else if (getPath(result, alan) !== undefined) setPath(result as unknown as Record<string, unknown>, alan, m)
-      return { ...k, result, ...(tespit !== undefined ? { tespitMetni: tespit } : {}) }
+      let entry = k.entry
+      for (const alan of bs ?? []) {
+        if (alan === 'muteala') { if (entry?.muteala) entry = { ...entry, muteala: bicimle(c, `muteala|${key}`, entry.muteala) } }
+        else if (alan === 'tespit') tespit = bicimle(c, kartYeri(k, alan), tespit ?? tespitMetni(k, settings))
+        else { const t = getPath(result, alan); if (typeof t === 'string') setPath(result as unknown as Record<string, unknown>, alan, bicimle(c, kartYeri(k, alan), t)) }
+      }
+      return { ...k, entry, result, ...(tespit !== undefined ? { tespitMetni: tespit } : {}) }
     }),
   })
 }
 /** Etiket–değer tablosu satırlarına düzeltmeler */
 export const satirlariDuzelt = (c: CaseData, tablo: string, rows: [string, string][]): [string, string][] => {
   const d = c.rapor?.duzeltmeler
-  return d ? rows.map(([l, v]) => [l, d[satirYeri(tablo, l)]?.metin ?? v]) : rows
+  return d || c.rapor?.bicimler ? rows.map(([l, v]) => [l, bicimle(c, satirYeri(tablo, l), d?.[satirYeri(tablo, l)]?.metin ?? v)]) : rows
 }
 
 /** Bölümün kimliği (altına yazı eklenebilen bölümler); yoksa null */
@@ -74,7 +84,7 @@ export function bolumYeri(b: RaporBolumu): string | null {
 export function ekYazilariBagla(plan: RaporBolumu[], c: CaseData): RaporBolumu[] {
   const ek = c.rapor?.ekYazilar
   if (!ek?.length) return plan
-  const yerdeki = (yer: string) => ek.filter((e) => e.yer === yer)
+  const yerdeki = (yer: string) => ek.filter((e) => e.yer === yer).map((e) => ({ ...e, metin: bicimle(c, `ek|${e.id}`, e.metin) }))
   return plan.map((b) => {
     if (b.tur === 'kartlar') {
       const kartEk = Object.fromEntries(b.list.map((k) => keyOf(k.def.id, k.entityIndex)).map((key) => [key, yerdeki(`kart|${key}`)]).filter(([, x]) => x.length))
