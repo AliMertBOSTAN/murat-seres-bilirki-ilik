@@ -471,6 +471,28 @@ test.describe('Eski şablon kaldırıldı (yönetici)', () => {
   })
 })
 
+test.describe('ST-02 kart çoklu seçimleri', () => {
+  test.beforeEach(async ({ page }) => { await login(page) })
+  test('delil kodu, somut tespit ve tedbir seçilip geri kaldırılabilir (kod olarak kaydedilen delil kodu dahil)', async ({ page }) => {
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await page.locator('aside nav').locator('a[href^="/analiz/yol-elemanlari"]').first().click()
+    const kart = page.locator('[id="kart-yol-elemanlari.yolun-tipi-0"]')
+    await kart.scrollIntoViewIfNeeded()
+    for (const bolum of ['8. Delil kodlaması', '6. Somut tespitler', '8. Tedbir alma durumu']) {
+      const blok = kart.locator('div.mb-2', { has: page.getByText(bolum, { exact: true }) })
+      const n = await blok.getByRole('checkbox').evaluateAll((els) => els.findIndex((e) => !(e as HTMLInputElement).checked))
+      const kutu = blok.getByRole('checkbox').nth(n)
+      const once = await blok.getByRole('checkbox').evaluateAll((els) => els.filter((e) => (e as HTMLInputElement).checked).length)
+      await expect(kutu).not.toBeChecked()
+      await kutu.check()
+      await expect(kutu).toBeChecked()
+      await kutu.uncheck()
+      await expect(kutu, `${bolum}: kaldırılabilmeli`).not.toBeChecked()
+      expect(await blok.getByRole('checkbox').evaluateAll((els) => els.filter((e) => (e as HTMLInputElement).checked).length)).toBe(once)
+    }
+  })
+})
+
 test.describe('Kazadan Kaçınma ↔ normatif kurallar', () => {
   test.beforeEach(async ({ page }) => { await login(page) })
   test('sürücünün normatif ihlali eşlendiği kaçınma senaryolarına dağılır; önerilen senaryo puanı uygulanır', async ({ page }) => {

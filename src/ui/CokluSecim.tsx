@@ -11,6 +11,9 @@ export function CokluSecim({ label, items, value, onChange, source, placeholder 
   const listed = items.filter((i) => i.metin)
   const isListed = (v: string) => listed.some((i) => i.metin === v || (!!i.kod && i.kod === v))
   const custom = value.filter((v) => !isListed(v))
+  // Kayıtta öğe metniyle ya da koduyla durabilir (ör. delil kodları kod olarak yazılır): kaldırırken ikisi de silinir
+  const ayni = (v: string, i: KodluOge) => v === i.metin || (!!i.kod && v === i.kod)
+  const toggleOge = (i: KodluOge, on: boolean) => { const kalan = value.filter((v) => !ayni(v, i)); onChange(on ? [...kalan, i.metin] : kalan) }
   const toggle = (metin: string, on: boolean) => onChange(on ? [...value.filter((v) => v !== metin), metin] : value.filter((v) => v !== metin))
   const add = () => { const t = yeni.replace(/\s+/g, ' ').trim(); if (!t) return; if (!value.includes(t)) onChange([...value, t]); setYeni('') }
   return (
@@ -19,10 +22,10 @@ export function CokluSecim({ label, items, value, onChange, source, placeholder 
       {listed.length > 0 ? (
         <div className={cn('mt-1 grid gap-0.5', cols === 2 && 'sm:grid-cols-2')}>
           {listed.map((i) => {
-            const on = value.includes(i.metin) || (!!i.kod && value.includes(i.kod))
+            const on = value.some((v) => ayni(v, i))
             return (
               <label key={`${i.kod}|${i.metin}`} className={cn('flex cursor-pointer items-start gap-2 rounded-md px-1.5 py-1 text-xs leading-snug hover:bg-krem/70', on && 'bg-camgobegi-100 text-lacivert')}>
-                <input type="checkbox" className="mt-0.5 shrink-0 accent-lacivert" checked={on} onChange={(ev) => toggle(i.metin, ev.target.checked)} />
+                <input type="checkbox" className="mt-0.5 shrink-0 accent-lacivert" checked={on} onChange={(ev) => toggleOge(i, ev.target.checked)} />
                 <span>{i.kod && <span className="mr-1 font-mono text-[10px] text-gri">{i.kod}</span>}{i.metin}{i.ek && <span className="ml-1 text-[10px] text-gri">· {i.ek}</span>}</span>
               </label>
             )
