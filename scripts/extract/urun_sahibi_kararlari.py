@@ -161,7 +161,7 @@ def _gorevlendirme_tarihi(note):
         note("[ürün sahibi] input-fields: görevlendirme tarihi etiketi")
 
 
-# 9. İlgili mühendislik alanı (19.12.2026): kartlarda Örnek uygulama'nın yerine gelen seçim; "Ad: kapsam"
+# Mühendislik alanları (19.12.2026): kartlardaki "Ek bilirkişi gerekli" seçeneklerini besler; "Ad: kapsam"
 UZMANLIK_ALANLARI = [
     "Makine Mühendisliği: Araç kinematiği, hız (v), duruş/fren mesafesi, çarpışma dinamiği, fren-ABS-lastik davranışı, deformasyon analizi ve araç bakım/teknik arıza incelemeleri.",
     "İnşaat Mühendisliği: Yol geometrisi, kurp/eğim/dever, üstyapı ve kaplama (BSK, parke, taş, karma, toprak), zemin/şev/drenaj, sanat yapıları (köprü, tünel, menfez), yüzey hataları ve proje–uygulama uygunluğu.",

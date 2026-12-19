@@ -1,3 +1,4 @@
+import { TAKDIR, TAKDIR_TURLERI, takdirAnahtari } from '@/lib/mutalaaTaslagi'
 import { hazirAnahtar, hazirHam, METIN_TURLERI, VERI_ALANLARI, type MetinTuru } from '@/lib/aciklamaMetinleri'
 import { useEffect, useMemo, useState } from 'react'
 import { GFH, GFH_VARSAYILAN } from '@/modules/gorus-fren-hiz/compute'
@@ -220,7 +221,7 @@ function buildChangeLog(settings: Settings, update: P['update']): LogRow[] {
   }
   for (const [key, text] of Object.entries(settings.textOverrides)) {
     const m = /^legal\.(\d+)\.(\d+)$/.exec(key), h = /^aciklama\.(ceza|hukuk|savcilik|icra|uzman)\.(kisa|ayrintili)$/.exec(key)
-    const def = m ? lt.blocks[Number(m[1]) === 0 ? 1 : 0]?.paragraphs[Number(m[2])] : h ? hazirHam(h[1] as MetinTuru, h[2] as 'kisa' | 'ayrintili') : undefined
+    const def = m ? lt.blocks[Number(m[1]) === 0 ? 1 : 0]?.paragraphs[Number(m[2])] : h ? hazirHam(h[1] as MetinTuru, h[2] as 'kisa' | 'ayrintili') : TAKDIR_TURLERI.map((t) => [takdirAnahtari(t.id), TAKDIR[t.id]]).find(([a]) => a === key)?.[1]
     rows.push({ kaynak: 'Hukuki metin', alan: key, eski: short(def), yeni: short(text), undo: () => update((s) => { const o = { ...s.textOverrides }; delete o[key]; return { textOverrides: o } }) })
   }
   for (const [key, text] of Object.entries(settings.reportMetaOverrides)) {
@@ -580,7 +581,7 @@ const oranSabitiAdi = (k: string) => ({ sabit1_D23: 'Oran çarpanı (×1)', sabi
 const ADLI_LISTE: Record<string, string> = {
   'inceleme-durumu': 'İnceleme durumu', 'hakim-savci-tespit': 'Hâkim / savcı tespiti', sorumlu: 'Sorumlu', 'tespit-yontemi': 'Tespit yöntemi',
   'tespit-dogrulama': 'Tespit doğrulama', 'delil-kodu': 'Delil kodu', 'skala-5': 'Beşli skala', 'gun-skala': 'Gün skalası', siklik: 'Sıklık',
-  'yol-kesim': 'KGM yol / kesim no', mahkeme: 'Mahkeme', 'uzmanlik-alani': 'İlgili mühendislik alanı (Ad: kapsamı)', 'ek-bilirkisi-turu': 'Ek bilirkişi türü', 'bilirkisi-gorevi': 'Bilirkişinin görevi', 'rapor-turu': 'Rapor türü', firma: 'Firma', personel: 'Personel', 'suc-turu': 'Suç türü',
+  'yol-kesim': 'KGM yol / kesim no', mahkeme: 'Mahkeme', 'uzmanlik-alani': 'Mühendislik alanı (Ad: kapsamı)', 'ek-bilirkisi-turu': 'Ek bilirkişi türü', 'bilirkisi-gorevi': 'Bilirkişinin görevi', 'rapor-turu': 'Rapor türü', firma: 'Firma', personel: 'Personel', 'suc-turu': 'Suç türü',
   il: 'İl', 'inceleme-turu': 'İnceleme türü', 'gorevlendirme-dayanagi': 'Görevlendirme / talep dayanağı', 'st02-derece': 'Nedensellik derecesi', 'gun-durumu-v2': 'Gün durumu', 'surucu-belge-durumu': 'Sürücü belgesi durumu', 'grs-1-i137-m137': 'Cinsiyet',
 }
 /** Liste → kullanıldığı Veri Girişi alanları ve kartlar (okunur adlarla) */
@@ -872,6 +873,12 @@ function Hukuki({ settings, update }: P) {
             <div key={s} className="mt-2"><div className="flex items-center justify-between"><span className="etiket">{s === 'kisa' ? 'Kısa' : 'Ayrıntılı'}</span>{settings.textOverrides[k] !== undefined && <button className="btn-ghost !py-0 text-xs" onClick={() => update((x) => { const o = { ...x.textOverrides }; delete o[k]; return { textOverrides: o } })}>Varsayılana dön</button>}</div>
               <TextArea className="!min-h-[120px] !text-xs" value={hazirHam(t.id, s, settings.textOverrides)} onChange={(v) => update((x) => ({ textOverrides: { ...x.textOverrides, [k]: v } }))} aria-label={`${t.ad} ${s === 'kisa' ? 'kısa' : 'ayrıntılı'} metin`} /></div>) })}
         </details>)}
+      </div>
+      <div className="kart p-4" data-testid="takdir-cumleleri"><h3 className="font-semibold text-lacivert">Hazır mütalaanın son cümlesi</h3>
+        <p className="mb-2 text-xs text-gri">Dosya türü Giriş sayfasında seçilen mahkemeye göre belirlenir; kartlardaki her hazır mütalaa o türün cümlesiyle biter. Boş bırakılan türde cümle yazılmaz. Bilirkişinin kendi yazdığı mütalaalara dokunulmaz.</p>
+        {TAKDIR_TURLERI.map((t) => { const k = takdirAnahtari(t.id); return (
+          <div key={t.id} className="mt-2"><div className="flex items-center justify-between"><span className="etiket">{t.ad}</span>{settings.textOverrides[k] !== undefined && <button className="btn-ghost !py-0 text-xs" onClick={() => update((x) => { const o = { ...x.textOverrides }; delete o[k]; return { textOverrides: o } })}>Varsayılana dön</button>}</div>
+            <TextArea className="!text-xs" rows={2} value={settings.textOverrides[k] ?? TAKDIR[t.id]} onChange={(v) => update((x) => ({ textOverrides: { ...x.textOverrides, [k]: v } }))} aria-label={`${t.ad} son cümlesi`} /></div>) })}
       </div>
       <h3 className="font-semibold text-lacivert">Rapora itiraz metni (rapor türüne göre)</h3>
       {lt.variants.map((v, vi) => (

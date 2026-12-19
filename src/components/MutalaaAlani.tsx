@@ -1,15 +1,18 @@
 /** Kartın mütalaa kutusu: seçimlerden kurulan hazır metinle dolar, bilirkişi üstüne yazınca kendi metni olur (lib/mutalaaTaslagi). */
 import type { FactorDef, FactorEntry, FactorResult } from '@/engine/types'
-import { mutalaaTaslagi, type TaslakTuru } from '@/lib/mutalaaTaslagi'
+import { mutalaaTaslagi, takdirCumlesi, type TaslakTuru } from '@/lib/mutalaaTaslagi'
 import { useCaseStore } from '@/store/caseStore'
+import { useSettingsStore } from '@/store/settingsStore'
 import { Badge, TextArea } from '@/ui/primitives'
 
 export function MutalaaAlani({ def, entityIndex, entry, result }: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; result: FactorResult }) {
   const updateEntry = useCaseStore((s) => s.updateEntry)
+  const dosya = useCaseStore((s) => s.caseData.dosya)
+  const takdir = takdirCumlesi(dosya, useSettingsStore((s) => s.settings.textOverrides))
   const patch = (p: Partial<FactorEntry>) => updateEntry(def.id, entityIndex, p)
   const isaret = entry?.mutalaaTaslak ?? null
   const k = { def, entityIndex, entry, result }
-  const taslak = mutalaaTaslagi(k, isaret ?? 'kisa')
+  const taslak = mutalaaTaslagi(k, isaret ?? 'kisa', takdir)
   const kendi = isaret ? '' : entry?.muteala ?? ''
   const metin = isaret ? taslak.metin : kendi
   const yedek = entry?.mutalaaYedek ?? ''
@@ -22,7 +25,7 @@ export function MutalaaAlani({ def, entityIndex, entry, result }: { def: FactorD
         <span className="etiket">Mütalaa <span className="font-normal normal-case tracking-normal text-gri">(bilirkişi)</span>{isaret && metin && <Badge tone="altin" className="ml-1.5">hazır metin</Badge>}</span>
         {(taslak.metin || isaret) && <span className="flex items-center gap-2 text-[11px] text-gri max-sm:min-h-11">{kendi.trim() ? 'Hazır metne dön:' : 'Hazır metin:'} {bag('kisa', 'kısa')} · {bag('ayrintili', 'ayrıntılı')}</span>}
       </div>
-      <TextArea value={metin} rows={isaret === 'ayrintili' ? 8 : 4} onChange={(v) => patch({ muteala: v, mutalaaTaslak: null })} placeholder="Bilirkişi mütalaası…" aria-label="Mütalaa" />
+      <TextArea value={metin} rows={isaret === 'ayrintili' ? 10 : 5} onChange={(v) => patch({ muteala: v, mutalaaTaslak: null })} placeholder="Bilirkişi mütalaası…" aria-label="Mütalaa" />
       {isaret && yedek && <button type="button" className="mt-1 text-[11px] font-semibold text-camgobegi hover:underline" onClick={() => patch({ muteala: yedek, mutalaaTaslak: null, mutalaaYedek: undefined })}>↩ Yazdığım metne dön: “{yedek.slice(0, 60)}{yedek.length > 60 ? '…' : ''}”</button>}
       {isaret && metin && <p className="mt-1 text-[11px] text-gri">Seçimlerinizden kuruldu, seçim değişince güncellenir. Üstüne yazınca sizin metniniz olur ve değişmez. Rapora girer; okuyup onaylamadan bırakmayın.</p>}
       {!kendi.trim() && taslak.uyari && <p className="mt-1 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900" data-testid="mutalaa-uyari">⚠ {taslak.uyari}</p>}

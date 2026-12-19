@@ -13,7 +13,6 @@ import { somutListesi, tedbirListesi, delilListesi, coklaParcala } from '@/engin
 import { CokluSecim } from '@/ui/CokluSecim'
 import { DelilSecici } from './DelilSecici'
 import { EkBilirkisiIste } from './EkBilirkisiIste'
-import { UzmanlikSecici } from './UzmanlikSecici'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { StatusChip } from '@/ui/StatusChip'
@@ -163,7 +162,6 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           <div className="rounded-lg border border-krem-200 bg-white p-3">
             <DelilSecici def={def} label="8. Delil kodlaması" value={delilListesi(e)} onChange={(list) => patchSt({ delilKodlari: list })} />
           </div>
-          <UzmanlikSecici value={e.uzmanlik ?? []} onChange={(uzmanlik) => patchSt({ uzmanlik })} />
           <EkBilirkisiIste def={def} entityIndex={entityIndex} entry={entry} />
           <div className="grid gap-2 sm:grid-cols-2">
             <div><span className="etiket">Sorumlu Tespiti<ListeBaglantisi liste="sorumlu" /></span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>

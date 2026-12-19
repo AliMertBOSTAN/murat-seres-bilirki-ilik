@@ -7,7 +7,7 @@ import { test, expect, type Page, type Route } from '@playwright/test'
  */
 const json = (r: Route, body: unknown, status = 200) => r.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(body) })
 const KAYIT = { id: 'R000001-abc123', no: 1, tarih: '2026-11-20T09:30:00.000Z', olay: 'pdf', caseId: 'gecmis-1', dosyaAdi: 'Geçmiş Kaza Dosyası', dosyaNo: '2026/77', mahkeme: '5. Asliye Ceza', hash: 'a'.repeat(64), boyut: 300, kopya: true }
-const KOPYA = { id: 'gecmis-1', title: 'Geçmiş Kaza Dosyası', dosya: { dosyaNo: '2026/77', mahkemeNo: '5.', mahkemeAdi: 'Asliye Ceza', firma: 'DONMUŞ FİRMA ADI', raporTuru: 'Bilirkişi Raporu', il: 'Ankara' }, factorEntries: [] }
+const KOPYA = { id: 'gecmis-1', title: 'Geçmiş Kaza Dosyası', dosya: { dosyaNo: '2026/77', mahkemeNo: '5.', mahkemeAdi: 'Asliye Ceza', firma: 'DONMUŞ FİRMA ADI', raporTuru: 'Bilirkişi Raporu', il: 'Ankara' }, factorEntries: [{ factorId: 'yol-elemanlari.yolun-tipi', entityIndex: null, muteala: 'Dondurulmuş mütalaa.', st02: { derece: 'Doğrudan etkili', sinif: 'Cadde', uzmanlik: ['İnşaat Mühendisliği', 'Adli Tıp'] } }] }
 
 async function testKullanicisi(page: Page, me: Record<string, unknown>, usage?: Record<string, unknown>) {
   await page.route('**/api/auth-login', (r) => json(r, { token: 'test.token', role: 'kullanici', username: 'deneme', test: true, rol: 'bilirkisi', kalanPdf: me.kalanPdf, pdfSiniri: me.pdfSiniri }))
@@ -45,6 +45,11 @@ test('Hesabım: bilgiler, rapor hakkı (az kaldı uyarısı), rapor listesi; Gö
   await expect(page.getByRole('heading', { name: 'Geçmiş Rapor R-0001' })).toBeVisible()
   await expect(page.getByTestId('salt-okunur')).toContainText('a'.repeat(64))
   await expect(page.getByText('DONMUŞ FİRMA ADI').first()).toBeVisible()
+  // Karttan kaldırılan "9. İlgili mühendislik alanı" satırı, üretildiği gün onu taşıyan surette durur
+  const eskiKart = page.locator('[data-olc="yol-elemanlari.yolun-tipi#0"]')
+  await expect(eskiKart).toContainText('9. İlgili mühendislik alanı')
+  await expect(eskiKart).toContainText('İnşaat Mühendisliği, Adli Tıp')
+  await expect(eskiKart).toContainText('Dondurulmuş mütalaa.')
   // Çıktı düğmeleri ve içerik seçimi yok; açık dosya kopya ile değişmedi
   await expect(page.getByRole('button', { name: 'PDF / Yazdır' })).toHaveCount(0)
   await expect(page.getByText('Rapor İçeriği')).toHaveCount(0)

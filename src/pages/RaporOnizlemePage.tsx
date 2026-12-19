@@ -406,7 +406,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const [yazmaAcik, setYazmaAcik] = useState(true)
   const duzenle = !salt && yazmaAcik
   const belgeTikla = useYerindeYaz({ acik: duzenle, kaydet: yaziKaydet, ekle: yaziEkle })
-  const duzenBaglami = useMemo(() => ({ acik: duzenle, duzeltmeler }), [duzenle, duzeltmeler])
+  const duzenBaglami = useMemo(() => ({ acik: duzenle, duzeltmeler, suret: !!salt }), [duzenle, duzeltmeler, salt])
   /** Düzeltmelerin güncel asılları: kaynağı sonradan değişen düzeltme işaretlenir */
   const asillar = useMemo(() => {
     if (salt || duzeltmeler === BOS_DUZEN) return null
@@ -628,7 +628,7 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
 /** ST-02 kartının rapor bloğu ('3.' sayfası düzeni: 1. Tanım … 8. Tedbir, Mütalaa, Sorumlu). */
 function St02Blok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; kisa: boolean; showProv: boolean; vurgula: boolean; fotoNo?: number[] }) {
   const r = k.result, d = k.def, e = k.entry, s = r.st02!
-  const { acik, duzeltmeler } = useContext(DuzenBaglami)
+  const { acik, duzeltmeler, suret } = useContext(DuzenBaglami)
   const Y = (alan: string, metin: string) => <Yazi yer={kartYeri(k, alan)} metin={metin} />
   const degisti = (alan: string) => kartYeri(k, alan) in duzeltmeler
   const dereceBos = !s.derece
@@ -648,7 +648,8 @@ function St02Blok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
         {!kisa && <>
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">7. İnceleme durumu</td><td className="border-t border-black px-2 py-0.5">{[s.incelemeKod, s.incelemeDurumu].filter(Boolean).join(' — ')}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">8. Tedbir alma durumu</td><td className="border-t border-black px-2 py-0.5">{s.tedbirKod}{s.tedbirKod && s.tedbir && ' — '}{Y('st02.tedbir', s.tedbir)}</td></tr>
           {s.delilKodlari && <Row l="Delil kodları" v={Y('st02.delilKodlari', s.delilKodlari)} />}
-          {s.uzmanlik && <Row l="9. İlgili mühendislik alanı" v={Y('st02.uzmanlik', s.uzmanlik)} />}
+          {/* Karttan kaldırılan eski seçim: yalnız üretildiği gün bu satırı taşıyan dondurulmuş kopyada görünür */}
+          {suret && s.uzmanlik && <Row l="9. İlgili mühendislik alanı" v={Y('st02.uzmanlik', s.uzmanlik)} />}
           {(s.tamamlayici ?? []).map((t, i) => <Row key={`tm${i}`} l={`Tamamlayıcı açıklama${t.ad ? ` (${t.ad})` : ''}`} v={<>{t.aciklama && <p>{Y(`st02.tamamlayici[${i}].aciklama`, t.aciklama)}</p>}{t.nedensellik && <p><b>Nedensellik:</b> {Y(`st02.tamamlayici[${i}].nedensellik`, t.nedensellik)}</p>}{t.sorun && <p><b>Sorun:</b> {Y(`st02.tamamlayici[${i}].sorun`, t.sorun)}</p>}{t.sonuc && <p><b>Sonuç:</b> {Y(`st02.tamamlayici[${i}].sonuc`, t.sonuc)}</p>}</>} />)}
           {e?.muteala && <Row l="Mütalaa" v={<Yazi yer={`muteala|${keyOf(d.id, k.entityIndex)}`} metin={e?.muteala ?? ''} bos="— doldurulmadı, yazmak için tıklayın —" satirli />} />}
           {vurgula && mutealaBos && <Row l="Mütalaa" v={acik ? <Yazi yer={`muteala|${keyOf(d.id, k.entityIndex)}`} metin={e?.muteala ?? ''} bos="— doldurulmadı, yazmak için tıklayın —" satirli /> : <span className="print:hidden">— doldurulmadı —</span>} cls={eksikSinif} />}

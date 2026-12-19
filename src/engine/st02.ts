@@ -140,6 +140,7 @@ export function evaluateSt02(def: FactorDef, entry: FactorEntry | undefined, ctx
     somutTespit: somutlar.map((x) => x.metin).join('; '), somutKod: somutlar.map((x) => x.kod).filter(Boolean).join(', '), incelemeDurumu: inc?.metin ?? norm(e.incelemeDurumu), incelemeKod: inc?.kod ?? '',
     tedbir: tedbirler.map((x) => x.metin).join('; '), tedbirKod: tedbirler.map((x) => x.kod).filter(Boolean).join(', '),
     delilKodlari: deliller.join('; '),
+    // Eski seçim: yalnız dondurulmuş suretin önizlemesinde gösterilir (RaporOnizlemePage)
     ...(e?.uzmanlik?.length ? { uzmanlik: e.uzmanlik.join(', ') } : {}),
     ...(tamamlayici.length ? { tamamlayici } : {}),
   }

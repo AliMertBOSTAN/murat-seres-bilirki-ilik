@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import * as XLSX from 'xlsx'
 import { test, expect, type Page } from '@playwright/test'
 
 /** Giriş kapısı: /giris → bilirkisi/seres123 → kapak sayfası. Demo hesapları README › "Giriş ve roller". */
@@ -753,27 +755,49 @@ test.describe('Önizlemede üstüne yazarak düzenleme', () => {
   })
 })
 
-test.describe('İlgili mühendislik alanı ve örnek uygulama', () => {
-  test('örnek uygulama Neden / Nasıl penceresinde; yerine mühendislik alanı seçilir, rapora girer', async ({ page }) => {
+test.describe('Örnek uygulama ve kaldırılan mühendislik alanı', () => {
+  test('mühendislik alanı kutusu yol, araç ve sürücü kartlarında yok; "Ek bilirkişi gerekli" duruyor; örnek uygulama Neden / Nasıl penceresinde', async ({ page }) => {
     await login(page)
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
-    await page.locator('aside nav').locator('a[href^="/analiz/yol-elemanlari"]').first().click()
+    const menu = page.locator('aside nav')
+    for (const [bolum, kartId] of [['yol-elemanlari', 'kart-yol-elemanlari.yolun-tipi-0'], ['grup/arac-st02', 'kart-arac-st02.'], ['arac/', 'kart-arac.arac-ici-kamera-0'], ['surucu', 'kart-surucu.emniyet-kemeri-0']]) {
+      await menu.locator(`a[href^="/analiz/${bolum}"]`).first().click()
+      const kart = page.locator(`[id^="${kartId}"]`).first()
+      await kart.scrollIntoViewIfNeeded()
+      await expect(kart.getByTestId('ek-bilirkisi-iste').getByLabel('Bu konu için ek bilirkişi gerekli')).toBeVisible()
+      await expect(page.getByTestId('uzmanlik-alani')).toHaveCount(0)
+      await expect(page.getByText(/İlgili mühendislik alanı/i)).toHaveCount(0)
+    }
+    await menu.locator('a[href^="/analiz/yol-elemanlari"]').first().click()
     const kart = page.locator('[id="kart-yol-elemanlari.yolun-tipi-0"]')
-    await kart.scrollIntoViewIfNeeded()
     await expect(kart.getByText(/Örnek uygulama/i)).toHaveCount(0)
-    const alan = kart.getByTestId('uzmanlik-alani')
-    await expect(alan.getByRole('button', { name: /Mühendisliği$/ })).toHaveCount(8)
-    await alan.getByRole('button', { name: 'İnşaat Mühendisliği' }).click()
-    await expect(alan.locator('dl').first()).toContainText('Yol geometrisi, kurp/eğim/dever')
-    await alan.getByRole('button', { name: 'Çevre Mühendisliği' }).click()
-    await alan.getByRole('button', { name: 'Çevre Mühendisliği' }).click()
-    await alan.getByLabel('Başka alan').fill('Adli Tıp')
-    await alan.getByRole('button', { name: '+ Ekle' }).click()
+    // Öteki numaralar yerinde
+    await expect(kart.getByText('8. Delil kodlaması')).toBeVisible()
     await kart.getByRole('button', { name: 'Neden / Nasıl?' }).click()
     await expect(page.getByTestId('ornek-uygulama').locator('dt').first()).toBeVisible()
     await page.getByRole('dialog').getByRole('button', { name: 'Kapat' }).click()
-    await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
-    await expect(page.locator('[data-olc="yol-elemanlari.yolun-tipi#0"]')).toContainText('İnşaat Mühendisliği, Adli Tıp')
+  })
+  test('"İlgili Mühendislik Alanı" sütunu dolu eski Excel içe aktarılır; eski değer karta, hazır mütalaaya ve canlı rapora girmez', async ({ page }) => {
+    await login(page)
+    const wb = XLSX.read(readFileSync('ornek-dosyalar/SERES_ornek_dolu.xlsx'), { type: 'buffer', cellDates: true })
+    for (const ad of ['Kartlar ST-02', 'Kartlar v1']) {
+      const satirlar = XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets[ad], { header: 1, defval: '' })
+      wb.Sheets[ad] = XLSX.utils.aoa_to_sheet(satirlar.map((r, i) => [...r, i === 0 ? 'İlgili Mühendislik Alanı' : 'Jeoloji Mühendisliği ; Adli Tıp']))
+    }
+    const giris = page.locator('label', { hasText: "Excel'den içe aktar" }).locator('input[type=file]')
+    await giris.setInputFiles({ name: 'eski-sablon.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }) })
+    await expect(page.getByText(/alan, 305 kart girişi/)).toBeVisible()
+    const menu = page.locator('aside nav')
+    await menu.locator('a[href^="/analiz/yol-elemanlari"]').first().click()
+    const kart = page.locator('[id="kart-yol-elemanlari.yolun-tipi-0"]')
+    await kart.scrollIntoViewIfNeeded()
+    await expect(kart).not.toContainText('Jeoloji Mühendisliği')
+    await kart.getByTestId('mutalaa').getByRole('button', { name: 'ayrıntılı' }).click()
+    await expect(kart.getByLabel('Mütalaa')).toHaveValue(/takdirindedir\.$/)
+    await expect(kart.getByLabel('Mütalaa')).not.toHaveValue(/Jeoloji|Adli Tıp/)
+    await menu.getByRole('link', { name: /Rapor Önizleme/ }).click()
+    await expect(page.locator('[data-olc="yol-elemanlari.yolun-tipi#0"]')).toBeVisible()
+    await expect(page.locator('.belge')).not.toContainText(/Jeoloji Mühendisliği|İlgili mühendislik alanı/i)
   })
 })
 
@@ -1362,5 +1386,57 @@ test.describe('Hazır mütalaa', () => {
     for (const [k, v] of yazili) expect(sonra[k], k).toBe(v)
     expect(Object.values(sonra).filter((v) => /değerlendiril|kanaat/.test(v)).length).toBeGreaterThan(0)
     if (process.env.EKRAN) { const y = page.locator('[data-yer^="muteala|"]', { hasText: 'değerlendiril' }).first(); await y.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.EKRAN}/mutalaa-rapor.png` }) }
+  })
+})
+
+test.describe('Hazır mütalaa — seçimler, dosya türü ve yönetici metni', () => {
+  test('ek bilirkişi isteği ve dosya türü metne etki eder (yol ve sürücü kartı); önizleme aynı metni gösterir', async ({ page }) => {
+    await login(page)
+    const menu = page.locator('aside nav')
+    await page.getByRole('combobox', { name: /^Mahkeme(?! no|nin)/ }).selectOption('CUMHURİYET BAŞSAVCILIĞI')
+    await menu.locator('a[href^="/analiz/yol-elemanlari"]').first().click()
+    const yol = page.locator('[id="kart-yol-elemanlari.yolun-tipi-0"]'), metin = yol.getByLabel('Mütalaa')
+    await yol.getByRole('button', { name: 'Bağ yok', exact: true }).click()
+    await expect(metin).toHaveValue(/Sayın Cumhuriyet Başsavcılığının takdirindedir\.$/)
+    const iste = yol.getByTestId('ek-bilirkisi-iste')
+    await iste.getByLabel('Bu konu için ek bilirkişi gerekli').check()
+    const alan = iste.getByRole('button', { name: 'İnşaat Mühendisliği' })
+    await alan.click()
+    await expect(metin).not.toHaveValue(/İnşaat Mühendisliği/)
+    await yol.getByTestId('mutalaa').getByRole('button', { name: 'ayrıntılı' }).click()
+    await expect(metin).toHaveValue(/Bu hususta ek bilirkişi incelemesi \(“İnşaat Mühendisliği”\) yapılması gerektiği değerlendirilmektedir\./)
+    await alan.click()
+    await expect(metin).not.toHaveValue(/bilirkişi/i)
+    await alan.click()
+    const yazi = await metin.inputValue()
+    // Kişi kartında da aynı kutu ve aynı davranış
+    await menu.locator('a[href^="/analiz/surucu"]').first().click()
+    const kemer = page.locator('[id="kart-surucu.emniyet-kemeri-0"]')
+    await kemer.getByRole('radio', { name: 'Yok', exact: true }).or(kemer.getByRole('button', { name: 'Yok', exact: true })).first().click()
+    const kIste = kemer.getByTestId('ek-bilirkisi-iste')
+    await kIste.getByLabel('Bu konu için ek bilirkişi gerekli').check()
+    await kIste.getByRole('button', { name: 'Makine Mühendisliği' }).click()
+    await kemer.getByTestId('mutalaa').getByRole('button', { name: 'ayrıntılı' }).click()
+    await expect(kemer.getByLabel('Mütalaa')).toHaveValue(/1\. sürücünün emniyet kemeri kullanımının bulunmadığı[^]*ek bilirkişi incelemesi \(“Makine Mühendisliği”\)[^]*Başsavcılığının takdirindedir\.$/)
+    if (process.env.EKRAN) await kemer.screenshot({ path: `${process.env.EKRAN}/mutalaa-surucu.png` })
+    await menu.getByRole('link', { name: /Rapor Önizleme/ }).click()
+    const duz = (s: string) => s.replace(/\s+/g, '')
+    await expect.poll(async () => duz((await page.locator('[data-yer^="muteala|yol-elemanlari.yolun-tipi"]').first().textContent()) ?? '')).toBe(duz(yazi))
+    await expect.poll(async () => (await page.locator('[data-yer^="muteala|surucu.emniyet-kemeri"]').first().textContent()) ?? '').toContain('ek bilirkişi incelemesi (“Makine Mühendisliği”)')
+  })
+  test('yönetici son cümleyi dosya türüne göre değiştirir, varsayılana döner', async ({ page }) => {
+    await login(page, 'admin', 'seres')
+    const menu = page.locator('aside nav')
+    const ayar = async () => { await menu.getByRole('link', { name: /Ayarlar/ }).click(); await page.getByText('Hukuki Metinler', { exact: true }).click(); return page.getByTestId('takdir-cumleleri') }
+    let kutu = await ayar()
+    await kutu.getByLabel('Ceza mahkemesi son cümlesi').fill('Takdir Yüce Mahkemenindir.')
+    await menu.locator('a[href^="/analiz/yol-elemanlari"]').first().click()
+    const yol = page.locator('[id="kart-yol-elemanlari.yolun-tipi-0"]')
+    await yol.getByRole('button', { name: 'Bağ yok', exact: true }).click()
+    await expect(yol.getByLabel('Mütalaa')).toHaveValue(/Takdir Yüce Mahkemenindir\.$/)
+    kutu = await ayar()
+    if (process.env.EKRAN) await kutu.screenshot({ path: `${process.env.EKRAN}/takdir-ayar.png` })
+    await kutu.getByRole('button', { name: 'Varsayılana dön' }).click()
+    await expect(kutu.getByLabel('Ceza mahkemesi son cümlesi')).toHaveValue(/Sayın Mahkemenin\/Hâkimin takdirindedir\.$/)
   })
 })

@@ -1,4 +1,4 @@
-import { mutalaaTaslagi } from '@/lib/mutalaaTaslagi'
+import { mutalaaTaslagi, takdirCumlesi } from '@/lib/mutalaaTaslagi'
 import { useMemo } from 'react'
 import { ALL_FACTORS, GROUP_ORDER, GROUP_META, GROUP_TITLES, CONTENT_VERSION, effectiveProfiles, listItems } from '@/content'
 import type { CaseData } from '@/model/case'
@@ -90,7 +90,7 @@ export function evaluateAll(caseData: CaseData, settings: Settings): Map<string,
       const entry = findEntry(caseData.factorEntries, def.id, idx)
       const k: EvaluatedCard = { def, entityIndex: idx, entry, result: evaluateFactor(def, entry, ctx) }
       // Hazır mütalaa: metin kayıtta değil, güncel seçimlerden kurulur
-      if (entry?.mutalaaTaslak) k.entry = { ...entry, muteala: mutalaaTaslagi(k, entry.mutalaaTaslak).metin }
+      if (entry?.mutalaaTaslak) k.entry = { ...entry, muteala: mutalaaTaslagi(k, entry.mutalaaTaslak, takdirCumlesi(caseData.dosya, settings.textOverrides)).metin }
       out.set(keyOf(def.id, idx), k)
     }
   }

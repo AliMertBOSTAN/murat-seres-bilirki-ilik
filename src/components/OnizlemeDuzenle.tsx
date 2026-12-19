@@ -14,8 +14,8 @@ import { aktifYazi } from './BicimCubugu'
 
 const bicimliMi = (s: string) => s.includes('\uE000')
 
-/** acik: tıklanınca düzenlenir; duzeltmeler: bu rapora özel değiştirilmiş yazılar */
-export const DuzenBaglami = createContext<{ acik: boolean; duzeltmeler: Record<string, Duzeltme> }>({ acik: false, duzeltmeler: {} })
+/** acik: tıklanınca düzenlenir; duzeltmeler: bu rapora özel değiştirilmiş yazılar; suret: sunucudaki dondurulmuş kopya gösteriliyor */
+export const DuzenBaglami = createContext<{ acik: boolean; duzeltmeler: Record<string, Duzeltme>; suret?: boolean }>({ acik: false, duzeltmeler: {} })
 
 /** Düzenlenebilir yazı. `bos`: metin yokken yalnız ekranda görünen ipucu. `satirli`: satır sonları zaten korunuyor. */
 export function Yazi({ yer, metin, bos, satirli, className }: { yer: string; metin: string; bos?: string; satirli?: boolean; className?: string }) {

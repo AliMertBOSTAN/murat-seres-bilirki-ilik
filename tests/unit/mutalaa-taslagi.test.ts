@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { ALL_FACTORS, FACTOR_BY_ID } from '@/content'
+import { ALL_FACTORS, FACTOR_BY_ID, listItems } from '@/content'
 import { DEFAULT_SETTINGS as S } from '@/store/settingsStore'
 import { useCaseStore } from '@/store/caseStore'
 import { evaluateAll, keyOf } from '@/engine/selectors'
@@ -7,7 +7,8 @@ import { INCELEME_DURUMLARI, type FactorDef, type FactorEntry, type FactorResult
 import { normalizeCase } from '@/model/case'
 import { decideStatus } from '@/engine/status'
 import { STATUS_PROFILE_BY_ID } from '@/content'
-import { bagVarDer, bagYokDer, belirsizDer, mutalaaTaslagi, siddetVarDer, tamamlanmadiDer, TAKDIR } from '@/lib/mutalaaTaslagi'
+import { bagVarDer, bagYokDer, belirsizDer, mutalaaTaslagi, siddetVarDer, tamamlanmadiDer, TAKDIR, takdirAnahtari, takdirCumlesi, tedbirAdi } from '@/lib/mutalaaTaslagi'
+import { ilgiEki, KONULAR, konuAdi } from '@/lib/mutalaaKonulari'
 import { doldurulabilir, taslaklariYaz } from '@/lib/mutalaaYaz'
 import { oneriYamasi } from '@/engine/oneri'
 import { raporIstegi } from '@/lib/raporKayitlari'
@@ -27,7 +28,7 @@ const YASAK = /undefined|\bnull\b|(?<![a-zçğıöşü])nan(?![a-zçğıöşü])
 const KUSUR = /kusur|suçlu|sayılı .*kanun/i
 const tirnaksiz = (m: string) => m.replace(/“[^”]*”/g, '')
 const ETKILI = /etken niteliği taşıdığı|katkı sağlayan nitelikte|zorunlu unsur/
-const BICIM = (m: string) => { expect(m.endsWith(TAKDIR)).toBe(true); expect(m.split(TAKDIR).length).toBe(2); for (const p of m.split('\n')) { expect(p).toMatch(/^[“A-ZÇĞİÖŞÜ0-9]/); expect(p).toMatch(/\.$/) } }
+const BICIM = (m: string) => { expect(m.endsWith(TAKDIR.ceza)).toBe(true); expect(m.split(TAKDIR.ceza).length).toBe(2); for (const p of m.split('\n')) { expect(p).toMatch(/^[“A-ZÇĞİÖŞÜ0-9]/); expect(p).toMatch(/\.$/) } }
 
 describe('Hazır mütalaa — bütün seçenek birleşimleri', () => {
   it('ST-02: her kart × derece × inceleme durumu × sınıf: cümle seçilen dereceyle uyumlu, yasak ifade yok', () => {
@@ -90,7 +91,7 @@ describe('Hazır mütalaa — mantık', () => {
   const tip = FACTOR_BY_ID.get('yol-elemanlari.yolun-kaplama-cinsi')!
   const metin = (e: St02Entry, t: 'kisa' | 'ayrintili' = 'kisa') => mutalaaTaslagi(st02Kart(tip, e), t)
   it('sorun yoksa etken olmadığı; varsa derecesine göre; belirlenemediyse kanaat yok', () => {
-    expect(metin({ derece: 'Bağ yok', sinif: 'Asfalt' }).metin).toBe('“Yolun kaplama cinsi” hususunda yapılan incelemede “Asfalt” kaydedilmiştir. Bu hususun olayın oluşumuyla teknik bağlantısı tespit edilmemiş olup olaya etken olmadığı değerlendirilmiştir. Kesin hukuki nitelendirme ve sorumluluk takdiri Sayın Mahkemenin/Hâkimin takdirindedir.')
+    expect(metin({ derece: 'Bağ yok', sinif: 'Asfalt' }).metin).toBe('Yolun kaplama cinsi “Asfalt” olarak kaydedilmiştir. Yolun kaplama cinsinin olayın oluşumuyla teknik bağlantısı tespit edilmemiş olup olaya etken olmadığı değerlendirilmiştir. Kesin hukuki nitelendirme ve sorumluluk takdiri Sayın Mahkemenin/Hâkimin takdirindedir.')
     expect(metin({ derece: 'Doğrudan etkili', sinif: 'Asfalt' }).metin).toContain('olayda etken niteliği taşıdığı')
     expect(metin({ derece: 'Belirlenemedi', sinif: 'Asfalt' }).metin).toContain('kesin kanaat bildirilememiştir')
     expect(metin({ sinif: 'Asfalt' }).metin).toBe('')
@@ -106,7 +107,7 @@ describe('Hazır mütalaa — mantık', () => {
     for (const sinif of ['Teknik veri bulunamadı', 'Veri yetersiz', 'Plaka belirlenememiş']) expect(metin({ derece: 'Bağ yok', sinif }).metin, sinif).toContain('kesin kanaat bildirilememiştir')
     for (const e of [{ derece: 'Doğrudan etkili', incelemeDurumu: 'Ek inceleme gerekli' }, { derece: 'Doğrudan etkili', sinif: 'Uygulanamaz' }, { derece: 'Bağ yok', sinif: 'Kontrol kaybına katkı' }, { derece: 'Katkı sağlayıcı', sinif: 'Asfalt', incelemeDurumu: 'Yok' }, { derece: 'Kritik / zorunlu bağ', incelemeDurumu: 'Teknik kusur bulunmadı' }]) expect(metin(e).metin, JSON.stringify(e)).toBe('')
     expect(metin({ derece: 'Kritik / zorunlu bağ', sinif: 'Asfalt' }).metin).not.toContain('bulunmasaydı')
-    expect(metin({ derece: 'Doğrudan etkili', incelemeDurumu: 'Yok' }, 'ayrintili').metin).toContain('bulunmadığı kaydedilmiştir')
+    expect(metin({ derece: 'Doğrudan etkili', incelemeDurumu: 'Yok' }, 'ayrintili').metin).toContain('incelemede “Yok” kaydedilmiştir')
     expect(metin({ derece: 'Belirlenemedi', incelemeDurumu: 'Uygulanamaz' }).metin).not.toContain('Mevcut veriler')
     expect(metin({ derece: 'Bağ yok', sinif: 'Diğer: ........' }, 'ayrintili').metin).not.toContain('Diğer')
     expect(metin({ derece: 'Bağ yok', incelemeDurumu: 'Sonuç şiddetine teknik etkisi mevcut' }).metin).toContain('olayın oluşumu yönünden etken olmadığı')
@@ -150,7 +151,7 @@ describe('Hazır mütalaa — dosyadaki yaşamı', () => {
     expect(kart().entry!.muteala).toBe('')
   })
   it('yazılmış mütalaaya, seçim dışı değişikliğe ve modül önerisine dokunmaz', () => {
-    st().updateEntry(ID, null, { st02: { uzmanlik: ['İnşaat Mühendisliği'] } })
+    st().updateEntry(ID, null, { st02: { tedbirler: ['Güneş gözlüğü'] }, sorumlu: 'Sürücü', ekBilirkisi: ['İnşaat Mühendisliği'] })
     expect(st().caseData.factorEntries[0].mutalaaTaslak).toBeUndefined()
     st().updateEntry(ID, null, { st02: { derece: 'Bağ yok' }, muteala: 'Modül metni' })
     expect(kart().entry!.muteala).toBe('Modül metni')
@@ -180,5 +181,120 @@ describe('Hazır mütalaa — dosyadaki yaşamı', () => {
     const d = { ...c, factorEntries: [{ ...c.factorEntries[0], mutalaaTaslak: 'kisa' as const }] }
     const kopya = (raporIstegi(d).snapshot as typeof d).factorEntries[0]
     expect(kopya.muteala).toContain('etken olmadığı'); expect('mutalaaTaslak' in kopya).toBe(false)
+  })
+})
+
+describe('Hazır mütalaa — başlığa özel ve bütün seçimlere duyarlı', () => {
+  const ALAN = ['Makine Mühendisliği', 'İnşaat Mühendisliği']
+  const EKB = 'Bu hususta ek bilirkişi incelemesi (“Makine Mühendisliği” ve “İnşaat Mühendisliği”) yapılması gerektiği değerlendirilmektedir.'
+  it('etkin her ST-02 kartının kendi adı var; adlar benzersiz; varlığa bağlı ad numarayla başlar', () => {
+    expect(ST.filter((f) => !KONULAR[f.id]).map((f) => f.id)).toEqual([])
+    expect(Object.keys(KONULAR).filter((id) => !FACTOR_BY_ID.get(id)?.st02)).toEqual([])
+    expect(new Set(Object.values(KONULAR).map((k) => k.ad)).size).toBe(Object.keys(KONULAR).length)
+    for (const f of [...ST, ...KISI]) if (f.perEntity) {
+      const m = mutalaaTaslagi(f.st02 ? st02Kart(f, { derece: 'Bağ yok' }) : kisiKart(f, 'Aranmadı'), 'kisa').metin
+      expect(m, f.id).toMatch(/^1\. (aracın|araçtaki|araca|sürücünün|yolcunun|yayanın) /)
+    }
+    expect(konuAdi('Özel kart', true, 'arac', 1)).toEqual({ yalin: '2. araç bakımından “Özel kart” hususu', ilgi: '2. araç bakımından “Özel kart” hususunun' })
+  })
+  it('ilgi eki', () => {
+    for (const [a, b] of [['kaplama cinsi', 'kaplama cinsinin'], ['durumu', 'durumunun'], ['görülebilirlik', 'görülebilirliğin'], ['son hâli', 'son hâlinin'], ['hususlar', 'hususların'], ['bulunduğu yer', 'bulunduğu yerin'], ['görüş', 'görüşün']]) expect(ilgiEki(a)).toBe(b)
+  })
+  it('ST-02: her kartta her seçim alanı ayrıntılı metni değiştirir, kaldırılınca eski hâline döner', () => {
+    for (const def of ST) {
+      const taban: St02Entry = { derece: 'Belirlenemedi' }, m = (e: St02Entry, ek: Partial<FactorEntry> = {}) => { const k = st02Kart(def, { ...taban, ...e }, ek); k.result.st02!.delilKodlari = (e.delilKodlari ?? []).join('; '); return mutalaaTaslagi(k, 'ayrintili').metin }
+      const once = m({})
+      const haller = [m({ tedbirler: ['Güneş gözlüğü'] }), m({ delilKodlari: ['D-001'] }), m({ somutTespitler: ['Tespit örneği'] }), m({ incelemeDurumu: 'Tespit edildi' }), m({ derece: 'Ortam belirleyici' }), m({ sinif: 'Örnek sınıf' }), m({}, { sorumlu: 'Sürücü' }), m({}, { hakimSavciTespit: 'Dosya Üzerinden' }), m({}, { ekBilirkisi: ['Yol Bilirkişisi'] })]
+      expect(new Set([once, ...haller]).size, def.id).toBe(haller.length + 1)
+      for (const h of haller) { expect(h).not.toMatch(YASAK); BICIM(h) }
+      expect(m({})).toBe(once)
+      // Karttan kaldırılan eski seçim metni değiştirmez
+      expect(m({ uzmanlik: ALAN })).toBe(once)
+    }
+  })
+  it('kişi kartları: her kartta her seçim alanı ayrıntılı metni değiştirir', () => {
+    for (const def of KISI) {
+      const m = (ek: Partial<FactorEntry>) => { const k = kisiKart(def, 'Belirsiz'); Object.assign(k.entry, ek); return mutalaaTaslagi(k, 'ayrintili').metin }
+      const t = { yontemler: [], puanlar: [] }
+      const haller = [{}, { sorumlu: 'Sürücü' }, { hakimSavciTespit: 'Dosya Üzerinden' }, { ekBilirkisi: ['Sağlık Bilirkişisi'] }, { altSecim: 'Seçim' }, { tespit: { ...t, yontemler: ['Kamera kayıtları,'] } }, { tespit: { ...t, delilKodu: 'D-001' } }, { tespit: { ...t, dogrulama: 'Doğrulandı' } }].map(m)
+      expect(new Set(haller).size, def.id).toBe(haller.length)
+      for (const h of haller) { expect(h).not.toMatch(YASAK); BICIM(h) }
+    }
+  })
+  it('ek bilirkişi isteği ayrıntılı metne girer, seçilmeyen bir şey eklemez; kısa metne girmez; mühendislik adı da bilirkişi adı da cümleye uyar', () => {
+    const f = FACTOR_BY_ID.get('arac-st02.arac-fren-sistemleri')!, m = (derece: string, t: 'kisa' | 'ayrintili' = 'ayrintili', ekBilirkisi = ALAN) => mutalaaTaslagi(st02Kart(f, { derece }, { ekBilirkisi }), t).metin
+    for (const d of ['Bağ yok', 'Doğrudan etkili', 'Katkı sağlayıcı', 'Ortam belirleyici', 'Belirlenemedi']) { expect(m(d), d).toContain(EKB); expect(m(d), d).not.toContain('yeniden ele alınmalıdır') }
+    expect(m('Bağ yok', 'kisa')).not.toContain('Mühendisliği')
+    expect(m('Bağ yok', 'ayrintili', ['Yol Bilirkişisi', 'Yol Bilirkişisi'])).toContain('ek bilirkişi incelemesi (“Yol Bilirkişisi”) yapılması')
+    expect(m('Bağ yok', 'ayrintili', [])).not.toMatch(/bilirkişi/i)
+    for (const durum of ['Yok', 'Var']) { const k = kisiKart(FACTOR_BY_ID.get('surucu.psikoteknik')!, durum); k.entry.ekBilirkisi = ['Sağlık Bilirkişisi']
+    expect(mutalaaTaslagi(k, 'ayrintili').metin).toMatch(/ek bilirkişi incelemesi \(“Sağlık Bilirkişisi”\) yapılması gerektiği değerlendirilmektedir\.\n/) }
+  })
+  it('denetim bulguları (2): tedbir adı, çok gruplu sınıf, not / yokluk / uygulanamaz sınıfı, araştırılmayan kayıt, doğrulama', () => {
+    // Muhatabıyla başlayan madde muhatabın adına kısalmaz; cümle kısaltmada ve noktalı virgülde kesilmez
+    expect(tedbirAdi('Islak — İdare: Yolun eğimini standartta tutmak (drenaj). İkinci cümle.')).toBe('Islak — İdare: Yolun eğimini standartta tutmak (drenaj)')
+    expect(tedbirAdi('Çok şeritli yol — Şerit genişliklerinin standartlara (genellikle min. 3.25 - 3.50 m) uygun olması gereklidir.')).toContain('3.50 m) uygun olması gereklidir')
+    expect(tedbirAdi('Minibüs — Sürücü hız limitlerine riayet etmek; işletmeci ise emniyet donanımını sağlamak zorundadır.')).toContain('işletmeci ise')
+    expect(tedbirAdi('Gündüz — Görüş Alanının Açık Tutulması: Trafik sahasında görüşü engelleyen unsurlar kaldırılmalıdır.')).toBe('Görüş Alanının Açık Tutulması')
+    for (const t of new Set(ST.flatMap((x) => x.st02!.tedbirler.map((y) => y.metin)))) expect(tedbirAdi(t), t).not.toMatch(/^(İdare|Sürücü|Yol|Kolluk)( \/ [\p{L} ]+)?$|\(genellikle min$/u)
+    const kart = (id: string, e: St02Entry, t: 'kisa' | 'ayrintili' = 'kisa') => mutalaaTaslagi(st02Kart(FACTOR_BY_ID.get(id)!, e), t)
+    expect(kart('yol-elemanlari.yolun-yuzeyi', { derece: 'Bağ yok', tedbirler: ['Islak — İdare: Yolun eğimini standartta tutmak.'] }, 'ayrintili').metin).toContain('Tedbir yönünden kaydedilen maddeler: “Islak — İdare: Yolun eğimini standartta tutmak”.')
+    // Grubu olmadan anlamsız kalan sınıf grubuyla yazılır; birden çok grupta geçen ad yalın kalır
+    const lastik = kart('arac-st02.lastik-ve-jant-incelemesi', { derece: 'Katkı sağlayıcı', sinif: 'Sol ön; Düşük; Belirlenemedi' }).metin
+    expect(lastik).toContain('“Lastik Konumu: Sol ön” ve “Lastik Basıncı: Düşük” kaydedilmiştir'); expect(lastik).not.toContain('Belirlenemedi')
+    expect(kart('yol-elemanlari.virajli-yol', { derece: 'Bağ yok', sinif: 'Sağa viraj' }).metin).toContain('“Sağa viraj” olarak')
+    // Sınıf listesine karışmış kullanım notu sınıf gibi yazılmaz
+    expect(kart('yol-elemanlari.yolun-kesitsel-yapisal-duzeni', { derece: 'Bağ yok', sinif: 'Bölünmüş yol; Bu alan da gerektiğinde çoklu seçimli kullanılmalıdır.' }).metin).not.toContain('kullanılmalıdır')
+    // Konunun olayda bulunmadığını söyleyen sınıf olayın koşulu ya da etkeni olamaz
+    for (const derece of ['Ortam belirleyici', 'Doğrudan etkili']) expect(kart('yol-elemanlari.yolda-calisma', { derece, sinif: 'Çalışma bulunmuyor' }), derece).toMatchObject({ metin: '' })
+    expect(kart('yol-elemanlari.yolda-calisma', { derece: 'Bağ yok', sinif: 'Çalışma bulunmuyor' }).metin).toContain('etken olmadığı')
+    expect(kart('yol-elemanlari.yolda-aydinlatma-durumu', { derece: 'Doğrudan etkili', sinif: 'Aydınlatma mevcut değil' }).metin).toContain('doğrudan etkili')
+    // Bir grubun "Uygulanamaz"ı öteki sınıfları örtmez
+    const korna = kart('arac-st02.korna-ve-sesli-ikaz-sistemi-incelemesi', { derece: 'Bağ yok', sinif: 'Elektrikli korna; İşlevsel; Uygulanamaz' }).metin
+    expect(korna).toContain('Elektrikli korna'); expect(korna).not.toContain('uygulanabilir nitelikte değildir')
+    // Araştırılmayan / aktarılacak kayıtta kesin olumsuz kanaat yok
+    expect(kart('arac-st02.zorunlu-trafik-sigortasi', { derece: 'Bağ yok', sinif: 'Araştırılmadı' }).metin).toContain('kesin kanaat bildirilememiştir')
+    expect(kart('arac-st02.zorunlu-trafik-sigortasi', { derece: 'Bağ yok', incelemeDurumu: 'İlgili teknik inceleme alanına aktarılacak' }).metin).toContain('Bu aşamada')
+    // Kayıt başlığı "ortam" seçilince de, koruyucu donanım oluşuma bağlanınca da uyarılır
+    expect(kart('yol-elemanlari.kaza-yeri-isaretleme', { derece: 'Ortam belirleyici' }).uyari).toContain('kayıt veya belge')
+    expect(kart('arac-st02.aracin-fenni-muayenesi', { derece: 'Doğrudan etkili' }).uyari).toContain('kayıt veya belge')
+    expect(kart('arac-st02.aracin-emniyet-kemeri', { derece: 'Kritik / zorunlu bağ' }).uyari).toContain('sonucunun ağırlığını')
+    expect(kart('arac-st02.aracin-emniyet-kemeri', { derece: 'Bağ yok' }).uyari).toBeUndefined()
+    // Kişi kartı
+    const f = (id: string) => FACTOR_BY_ID.get(id)!, kisi = (id: string, inc: string, ek: Partial<FactorEntry> = {}, deger = '') => { const k = kisiKart(f(id), inc, deger); Object.assign(k.entry, ek); return mutalaaTaslagi(k, 'ayrintili').metin }
+    const dog = { tespit: { yontemler: [], puanlar: [], dogrulama: 'Doğrulandı' } }
+    expect(kisi('surucu.psikoteknik', 'Belirsiz', dog)).toContain('Tespit doğrulama kaydı: “Doğrulandı”.'); expect(kisi('surucu.psikoteknik', 'Belirsiz', dog)).not.toContain('Tespit doğrulanmıştır')
+    expect(kisi('surucu.psikoteknik', 'Var', dog)).toContain('Tespit doğrulanmıştır.')
+    expect(kisi('surucu.emniyet-kemeri', 'Yok')).toContain('1. sürücünün emniyet kemeri kullanımının bulunmadığı kaydedilmiştir')
+    expect(kisi('surucu.surucunun-cinsiyeti-yasi', 'Yok')).toContain('Bu kaydın bulunmaması tek başına olayın oluşumuna ilişkin bir tespit içermemektedir.')
+    for (const d of ['2. Kapalı Kasa Dorse (Dry Van/Box Trailer)', '5. Tanker Dorse']) expect(kisi('arac.kapali-kasa-dorse-dry-van-box-trailer', 'Var', {}, d), d).toContain(`Kaydedilen değer: “${d.slice(3)}”.`)
+  })
+  it('her tedbir, sorumlu ve hâkim / savcı seçeneği düzgün cümle kurar', () => {
+    const liste = (id: string) => listItems(id, {})
+    const tedbirler = new Set(ST.flatMap((f) => f.st02!.tedbirler.map((t) => t.metin)))
+    for (const t of tedbirler) { const a = tedbirAdi(t); expect(a.length, t).toBeGreaterThan(2); const m = mutalaaTaslagi(st02Kart(ST[0], { derece: 'Bağ yok', tedbirler: [t] }), 'ayrintili').metin; expect(m, t).not.toMatch(YASAK); BICIM(m) }
+    for (const derece of ['Bağ yok', 'Doğrudan etkili', 'Belirlenemedi']) {
+      for (const sorumlu of liste('sorumlu')) { const m = mutalaaTaslagi(st02Kart(ST[0], { derece }, { sorumlu }), 'ayrintili').metin; expect(m).toMatch(/sorumlu/i); expect(m).not.toMatch(YASAK); BICIM(m) }
+      for (const hakimSavciTespit of liste('hakim-savci-tespit')) { const m = mutalaaTaslagi(st02Kart(ST[0], { derece }, { hakimSavciTespit }), 'ayrintili').metin; expect(m).not.toMatch(/Trafından|yapılasına|bölümünde/); BICIM(m) }
+    }
+  })
+  it('incelenmeyen konuda "tespit dosya üzerinden yapılmıştır" yazılmaz', () => {
+    expect(mutalaaTaslagi(st02Kart(ST[0], { derece: 'Bağ yok', incelemeDurumu: 'Aranmadı / İncelenmedi' }, { hakimSavciTespit: 'Dosya Üzerinden' }), 'ayrintili').metin).not.toContain('yapılmıştır')
+  })
+  it('kayıt / belge başlığı etkili seçilirse uyarır', () => {
+    const u = (id: string) => mutalaaTaslagi(st02Kart(FACTOR_BY_ID.get(id)!, { derece: 'Doğrudan etkili' }), 'kisa').uyari
+    expect(u('arac-st02.kasko-sigortasi')).toContain('kayıt veya belge'); expect(u('arac-st02.arac-fren-sistemleri')).toBeUndefined()
+  })
+  it('son cümle dosya türüne göre, yöneticinin metniyle ve her çıktıda aynı; boş bırakılırsa yazılmaz', () => {
+    expect(takdirCumlesi({ dosyaTuru: 'ceza' })).toContain('Sayın Mahkemenin/Hâkimin'); expect(takdirCumlesi({ dosyaTuru: 'savcilik' })).toContain('Sayın Cumhuriyet Başsavcılığının'); expect(takdirCumlesi(undefined)).toBe(TAKDIR.ceza)
+    const ID = 'yol-elemanlari.yolun-tipi'
+    for (const tur of ['ceza', 'hukuk', 'savcilik', 'icra'] as const) for (const t of ['kisa', 'ayrintili'] as const) {
+      const c = normalizeCase({ dosya: { dosyaTuru: tur }, factorEntries: [{ factorId: ID, entityIndex: null, st02: { derece: 'Bağ yok' }, mutalaaTaslak: t }] } as never)
+      const oku = (s: typeof S) => evaluateAll(c, s).get(keyOf(ID, null))!.entry!.muteala!
+      expect(oku(S).endsWith(TAKDIR[tur])).toBe(true)
+      expect(taslaklariYaz(c, S).factorEntries[0].muteala).toBe(oku(S))
+      expect(oku({ ...S, textOverrides: { [takdirAnahtari(tur)]: 'Yöneticinin cümlesi.' } }).endsWith('Yöneticinin cümlesi.')).toBe(true)
+      expect(oku({ ...S, textOverrides: { [takdirAnahtari(tur)]: '' } })).not.toContain('takdir')
+    }
   })
 })

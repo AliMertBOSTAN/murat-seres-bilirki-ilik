@@ -20,9 +20,7 @@ export function EkBilirkisiIste({ def, entityIndex, entry }: { def: FactorDef; e
   const turler = useBilirkisiTurleri()
   const secili = entry?.ekBilirkisi ?? []
   const [acik, setAcik] = useState(secili.length > 0)
-  // Kartta seçilmiş mühendislik alanları başta gelir
-  const oneri = entry?.st02?.uzmanlik ?? []
-  const hepsi = [...new Set([...secili, ...oneri, ...turler])]
+  const hepsi = [...new Set([...secili, ...turler])]
   const patch = (p: Partial<FactorEntry>) => updateEntry(def.id, entityIndex, p)
   const toggle = (u: string) => patch({ ekBilirkisi: secili.includes(u) ? secili.filter((x) => x !== u) : [...secili, u] })
   return (
