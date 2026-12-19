@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BELGE_BASLIGI, belgeBasligiVar } from '@/lib/belgeBasligi'
 import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import { Link } from 'react-router-dom'
 import { PARTY_LABELS } from '@/content'
@@ -21,6 +22,7 @@ export function AciklamalarPage() {
   const setField = useCaseStore((s) => s.setField)
   const ov = useSettingsStore((s) => s.settings.textOverrides)
   const mahkeme = mahkemeSablonuMu(c)
+  const baslikVar = belgeBasligiVar(c)
   const secim = aciklamaSecimi(c)
   const paragraflar = aciklamaParagraflari(c, ov)
   const raporda = mahkeme ? girisYazisiVar(c.rapor?.bolumler ?? {}) : c.rapor?.bolumler?.aciklamalar !== false
@@ -37,7 +39,7 @@ export function AciklamalarPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <PageHeader sheet="1." title="Açıklamalar" subtitle="Raporun giriş yazısı. Seçilen mahkemeden ve Veri Girişi'ndeki bilgilerden dolan hazır metinlerden birini kullanın ya da metni kendiniz yazın." next={sonraki}
-        actions={<Toggle checked={raporda} onChange={(v) => setField(`rapor.bolumler.${mahkeme ? GIRIS_YAZISI.id : 'aciklamalar'}`, v)} label={<span className="text-sm font-semibold">Raporda yer alsın</span>} />} />
+        actions={<><Toggle checked={baslikVar} onChange={(v) => setField(`rapor.bolumler.${BELGE_BASLIGI.id}`, v)} label={<span className="text-sm" title="Firma, Dok.No, revizyon… tablosu; bütün rapor sayfalarına uygulanır">Belge başlığı (tüm sayfalar)</span>} /><Toggle checked={raporda} onChange={(v) => setField(`rapor.bolumler.${mahkeme ? GIRIS_YAZISI.id : 'aciklamalar'}`, v)} label={<span className="text-sm font-semibold">Raporda yer alsın</span>} /></>} />
       <MahkemeBilgisi c={c} />
       <section className="kart mb-4 p-4" data-testid="aciklama-secimi">
         <h2 className="mb-2 text-lg font-semibold text-lacivert">Giriş yazısı <Badge tone="altin">{METIN_TURLERI.find((t) => t.id === metinTuru(c))?.ad}</Badge></h2>
@@ -68,7 +70,7 @@ export function AciklamalarPage() {
       </section>
       <div className="belge-kaydir">
       <div className={cn('a4 belge !min-h-0', mahkeme && 'belge-mahkeme')} data-testid="aciklama-onizleme">
-        {mahkeme ? <MahkemeSayfaBasi c={c} /> : <ReportHeader pageNo={1} />}
+        {baslikVar && <ReportHeader pageNo={1} />}{mahkeme && <div className={cn(baslikVar && 'mt-2')}><MahkemeSayfaBasi c={c} /></div>}
         <h2 className="mb-4 mt-6 text-center text-lg font-bold">AÇIKLAMALAR</h2>
         {paragraflar.map((p, i) => <p key={i} className="mb-3 indent-8 text-justify text-[13px] leading-relaxed">{p}</p>)}
       </div>

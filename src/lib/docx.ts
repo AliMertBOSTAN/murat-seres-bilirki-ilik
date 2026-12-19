@@ -7,6 +7,7 @@ import type { RaporMetin } from '@/modules/types'
 import { download } from './io'
 import { raporModeli, type DocxBlok, type RaporOzeti } from './raporModeli'
 import type { RaporSecimi } from './rapor'
+import { belgeBasligiVar, belgeBasligiVerisi } from './belgeBasligi'
 import { mahkemeSablonuMu, sayfaBasi } from './mahkemeSablonu'
 import { gorselBilgisi, sigdir } from './ekler'
 
@@ -81,21 +82,38 @@ export function buildDocxChildren(c: CaseData, summary: RaporOzeti, all: Map<str
  * DOCX belgesi. `damga` (sunucunun verdiği rapor kayıt no; bkz. lib/raporKayitlari › damgaMetni) her sayfanın altbilgisine
  * ve belge özelliklerine (Açıklama) yazılır: her meşru çıktı doğrulanabilir bir numara taşır.
  */
-export function docxBelgesi(children: ReturnType<typeof buildDocxChildren>, damga?: string, mahkemeBasi?: string): Document {
-  if (mahkemeBasi) return mahkemeBelgesi(children, mahkemeBasi, damga)
+export function docxBelgesi(children: ReturnType<typeof buildDocxChildren>, damga?: string, mahkemeBasi?: string, baslik?: Table): Document {
+  if (mahkemeBasi) return mahkemeBelgesi(children, mahkemeBasi, damga, baslik)
+  const ust = baslik ? { headers: { default: new Header({ children: [baslik, new Paragraph({ children: [] })] }) } } : {}
   const altbilgi = damga ? { footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: damga, size: 14, font: 'Courier New' })] })] }) } } : {}
-  return new Document({ ...(damga ? { description: damga } : {}), sections: [{ children, ...altbilgi }] })
+  return new Document({ ...(damga ? { description: damga } : {}), sections: [{ children, ...ust, ...altbilgi }] })
+}
+
+/** Belge başlığı tablosu (her sayfanın üstbilgisinde): önizlemedeki tabloyla aynı hücreler */
+export function docxBelgeBasligi(c: CaseData, metaOv: Record<string, string>, tarih = new Date(), logo?: ArrayBuffer): Table {
+  const v = belgeBasligiVerisi(c, metaOv, tarih)
+  const h = (icerik: (TextRun | ImageRun)[][], w: number, o: { rowSpan?: number; columnSpan?: number; orta?: boolean } = {}) =>
+    new TableCell({ width: { size: w, type: WidthType.PERCENTAGE }, rowSpan: o.rowSpan, columnSpan: o.columnSpan, children: icerik.map((r) => new Paragraph({ alignment: o.orta ? AlignmentType.CENTER : undefined, children: r })) })
+  const t = (text: string, bold = false, size = 14) => new TextRun({ text, bold, size, font: FONT })
+  const sag = (i: number) => v.sag[i].flatMap(([l, d]) => [h([[t(l, true)]], 10), h([[d === null ? new TextRun({ size: 14, font: FONT, children: [PageNumber.CURRENT, ' / ', PageNumber.TOTAL_PAGES] }) : t(d ?? '')]], 10)])
+  return new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
+    new TableRow({ children: [h([logo ? [new ImageRun({ type: 'jpg', data: logo, transformation: { width: 84, height: 56 } })] : []], 16, { rowSpan: 4, orta: true }), h([[t(v.firma, true, 20)], [t(v.raporTuru, false, 16)]], 44, { rowSpan: 2, columnSpan: 2, orta: true }), ...sag(0)] }),
+    new TableRow({ children: sag(1) }),
+    new TableRow({ children: [h([[t('Birim :', true)]], 10), h([[t(v.birim ?? '')]], 34), ...sag(2)] }),
+    new TableRow({ children: [h([[t('Konu', true)]], 10), h([[t(v.konu ?? '')]], 34), ...sag(3)] }),
+    new TableRow({ children: [h([[t('Yenileyen', true)]], 16), h([[t(v.yenileyen ?? '')]], 44, { columnSpan: 2 }), ...sag(4)] }),
+  ] })
 }
 
 /** Mahkeme şablonu: sayfa başında ESAS NO / SORUŞTURMA NO, altta "Sayfa n / N"; başlıklar siyah Times New Roman. */
-function mahkemeBelgesi(children: ReturnType<typeof buildDocxChildren>, basi: string, damga?: string): Document {
+function mahkemeBelgesi(children: ReturnType<typeof buildDocxChildren>, basi: string, damga?: string, ustTablo?: Table): Document {
   const baslik = (size: number, before: number) => ({ run: { font: FONT, size, bold: true, color: '000000' }, paragraph: { spacing: { before, after: 120 }, keepNext: true } })
   return new Document({
     ...(damga ? { description: damga } : {}), features: { updateFields: true },
     styles: { default: { document: { run: { font: FONT, size: 22 } }, heading1: baslik(24, 360), heading2: baslik(22, 240), heading3: baslik(21, 160) } },
     sections: [{
       children,
-      headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: basi, bold: true, font: FONT, size: 20 })] })] }) },
+      headers: { default: new Header({ children: [...(ustTablo ? [ustTablo] : []), new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: basi, bold: true, font: FONT, size: 20 })] })] }) },
       footers: { default: new Footer({ children: [
         new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ font: FONT, size: 20, children: ['Sayfa ', PageNumber.CURRENT, ' / ', PageNumber.TOTAL_PAGES] })] }),
         ...(damga ? [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: damga, size: 14, font: 'Courier New' })] })] : []),
@@ -105,6 +123,8 @@ function mahkemeBelgesi(children: ReturnType<typeof buildDocxChildren>, basi: st
 }
 
 export async function exportDocx(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim: RaporSecimi = { bolumler: {}, haricKartlar: new Set() }, gorseller?: GorselHaritasi, damga?: string) {
-  const doc = docxBelgesi(buildDocxChildren(c, summary, all, settings, secim, gorseller), damga, mahkemeSablonuMu(c) ? sayfaBasi(c) : undefined)
+  // Logo alınamazsa (çevrimdışı) başlık logosuz yazılır
+  const baslik = belgeBasligiVar(c) ? docxBelgeBasligi(c, settings.reportMetaOverrides, new Date(), await fetch('/brand/logo.jpg').then((r) => (r.ok ? r.arrayBuffer() : undefined)).catch(() => undefined)) : undefined
+  const doc = docxBelgesi(buildDocxChildren(c, summary, all, settings, secim, gorseller), damga, mahkemeSablonuMu(c) ? sayfaBasi(c) : undefined, baslik)
   download(`${(c.dosya.dosyaNo || 'rapor').toString().replace(/[^\w.-]+/g, '_')}.docx`, await Packer.toBlob(doc))
 }

@@ -1,3 +1,4 @@
+import { BELGE_BASLIGI, belgeBasligiVar } from '@/lib/belgeBasligi'
 import { raporBasligi } from '@/lib/mahkeme'
 import { kusurGirildi, type SorumlulukVeri } from '@/modules/sorumluluk/compute'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -179,6 +180,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const etkinModuller = raporModulleri(settings)
   /** Mahkeme şablonu mu, mahkemeden bağımsız kendi düzeni mi (dosyada saklanır: rapor.sablon) */
   const mahkeme = mahkemeSablonuMu(c)
+  const baslikVar = belgeBasligiVar(c)
   const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
   const tumKartAnahtarlari = groups.flatMap((x) => x.cards.map((k) => keyOf(k.def.id, k.entityIndex)))
   const setHaric = (next: Set<string>) => setField('rapor.haricKartlar', [...next])
@@ -398,6 +400,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
                 <div className="etiket mb-1">Rapor düzeni</div>
                 <Segmented options={['mahkeme', 'serbest'] as ('mahkeme' | 'serbest')[]} value={mahkeme ? 'mahkeme' : 'serbest'} onChange={(v) => { if (v) setField('rapor.sablon', v) }} labels={RAPOR_DUZENI} size="xs" />
                 <p className="mt-1 text-[11px] text-gri">{mahkeme ? `${labelSet.title.trim()} şablonu: kapak, içindekiler ve 7 ana bölüm. Aşağıda seçtikleriniz ilgili bölüme yerleşir.` : 'Mahkemeden bağımsız: SERESLER kendi rapor düzeni.'}</p>
+                <div className="mt-2"><Toggle checked={baslikVar} onChange={(v) => setField(`rapor.bolumler.${BELGE_BASLIGI.id}`, v)} label={<span className="text-xs">{BELGE_BASLIGI.label}</span>} /></div>
               </div>
               <div className="mb-2 flex items-center justify-between gap-2">
                 <span className="etiket">Rapor İçeriği</span>
@@ -457,10 +460,9 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
             <div key={i} className={cn('a4', p.tekSayfa && 'a4-tek')}>
               {salt && <div className="suret-isaret mb-1 border-2 border-black px-2 py-0.5 text-center text-[11px] font-bold tracking-wide" data-testid="suret-isaret">{suretMetni(salt.kayit)}</div>}
               <div data-sayfa-ust className="flow-root">
-                {mahkeme ? <MahkemeSayfaBasi c={c} /> : <>
-                <ReportHeader pageNo={i + 1} total={pages.length} logo={p.logo} frozenDate={generatedAt} caseData={c} />
-                <div className="mt-2 flex items-center justify-between text-[9px] text-gray-600"><span>{p.title}</span><span>{c.dosya.dosyaNo}</span></div>
-                </>}
+                {baslikVar && <ReportHeader pageNo={i + 1} total={pages.length} logo={p.logo} frozenDate={generatedAt} caseData={c} />}
+                {mahkeme ? <div className={cn(baslikVar && 'mt-2')}><MahkemeSayfaBasi c={c} /></div>
+                  : <div className="mt-2 flex items-center justify-between text-[9px] text-gray-600"><span>{p.title}</span><span>{c.dosya.dosyaNo}{!baslikVar && ` · Sayfa ${i + 1} / ${pages.length}`}</span></div>}
               </div>
               {p.body}
               <div className="absolute inset-x-[14mm] bottom-[8mm]">{mahkeme ? <MahkemeSayfaAlti no={i + 1} toplam={pages.length} /> : <ReportFooter />}{damga && <div className="rapor-damga mt-0.5 text-center font-mono text-[7.5px]" data-testid="rapor-damga">{damga}</div>}</div>
