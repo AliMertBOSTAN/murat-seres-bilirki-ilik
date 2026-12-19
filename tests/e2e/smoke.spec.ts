@@ -492,6 +492,9 @@ test.describe('PDF / yazdırma sayfa düzeni', () => {
     const kartSayfalari = await page.locator('.a4').evaluateAll((els) => els.filter((e) => e.querySelector('[data-olc]')).map((e) => e.getBoundingClientRect().height / 3.7795))
     expect(kartSayfalari.length).toBeGreaterThan(10)
     expect(Math.max(...kartSayfalari)).toBeLessThanOrEqual(277)
+    // Uzun modül bölümü (Kazadan Kaçınma) bloklara bölünür: örnek dosyada hiçbir sayfa yazdırılabilir alanı aşmaz
+    const tum = await page.locator('.a4').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height / 3.7795))
+    expect(Math.max(...tum)).toBeLessThanOrEqual(277)
   })
 })
 
@@ -504,12 +507,12 @@ test.describe('Rapor durum filtresi ve dosya kalıcılığı', () => {
     await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
     const f = page.getByRole('group', { name: 'Durum filtresi' })
     await f.locator('li').nth(0).getByRole('button', { name: 'yalnız' }).click()
-    await expect(page.getByText(/^10 sayfa\./)).toBeVisible() // kapak, taraflar, açıklamalar, yer-zaman, görüş–fren–hız, istatistik ve risk, 2.1 kartı, modüller, sonuç
+    await expect(page.getByText(/^11 sayfa\./)).toBeVisible() // kapak, taraflar, açıklamalar, yer-zaman, görüş–fren–hız, istatistik ve risk, 2.1 kartı, modüller (Kazadan Kaçınma 2 sayfa), sonuç
     await expect(f.getByRole('checkbox').nth(2)).not.toBeChecked()
     await page.waitForTimeout(800) // dosya kaydı 400 ms gecikmeli
     await page.reload()
     await expect(page.getByRole('group', { name: 'Durum filtresi' }).getByRole('checkbox').nth(2)).not.toBeChecked()
-    await expect(page.getByText(/^10 sayfa\./)).toBeVisible() // 2.1 kartının ETKEN durumu da kalıcı
+    await expect(page.getByText(/^11 sayfa\./)).toBeVisible() // 2.1 kartının ETKEN durumu da kalıcı
   })
 })
 

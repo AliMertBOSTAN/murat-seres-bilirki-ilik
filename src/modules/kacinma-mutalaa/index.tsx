@@ -7,7 +7,7 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { PageHeader, Field, TextInput, TextArea, Select, Badge, Segmented } from '@/ui/primitives'
 import { formatNumberTR } from '@/engine/excel-compat'
 import { CONSTANTS } from '@/content'
-import { KacinmaReportSection, kacinmaRaporModeli } from './ReportSection'
+import { KacinmaReportSection, kacinmaRaporBloklari, kacinmaRaporModeli } from './ReportSection'
 
 export const manifest: ModuleManifest = {
   id: 'kacinma-mutalaa', name: 'Kazadan Kaçınma ve Kusur', version: '1.0.0', kind: 'compute',
@@ -114,4 +114,4 @@ function KacinmaPage() {
   )
 }
 
-export const kacinmaModule: ModuleDefinition = { manifest, Page: KacinmaPage, ReportSection: KacinmaReportSection, raporModeli: kacinmaRaporModeli }
+export const kacinmaModule: ModuleDefinition = { manifest, Page: KacinmaPage, ReportSection: KacinmaReportSection, reportBloklari: kacinmaRaporBloklari, raporModeli: kacinmaRaporModeli }

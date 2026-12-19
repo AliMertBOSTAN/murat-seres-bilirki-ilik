@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import type { RaporBlok } from '../types'
@@ -33,11 +34,15 @@ export function kacinmaRaporVerisi(caseData: CaseData, settings: Settings) {
 }
 
 export function KacinmaReportSection({ caseData, settings }: { caseData: CaseData; settings: Settings }) {
+  return <>{kacinmaRaporBloklari(caseData, settings)}</>
+}
+
+/** Sayfalara bölünebilir bloklar: başlık ilk sürücüyle birlikte, sonra her sürücü ve kurum ayrı blok. */
+export function kacinmaRaporBloklari(caseData: CaseData, settings: Settings): ReactNode[] {
   const v = kacinmaRaporVerisi(caseData, settings)
-  return (
-    <div className="text-[12px]">
-      <h2 className="my-3 text-center text-base font-bold">{BASLIK}</h2>
-      {v.suruculer.map(({ i, s, ozet, senaryolar, kusur }) => (
+  const baslik = <h2 className="my-3 text-center text-base font-bold">{BASLIK}</h2>
+  const bloklar: ReactNode[] = [
+    ...v.suruculer.map(({ i, s, ozet, senaryolar, kusur }) => (
         <div key={i} className="mb-3 border border-black p-2">
           <b>{i + 1}. Sürücü</b>{ozet}
           {s.muteala && <p className="mt-1 indent-6 text-justify">{s.muteala}</p>}
@@ -45,10 +50,11 @@ export function KacinmaReportSection({ caseData, settings }: { caseData: CaseDat
           <div className="mt-1"><b>Kusur puanı:</b> {kusur}</div>
           {s.sonucMuteala && <p className="mt-1 indent-6 text-justify">{s.sonucMuteala}</p>}
         </div>
-      ))}
-      {v.kurumlar.map(({ i, k, ozet }) => <div key={i} className="mb-2 border border-black p-2"><b>Sorumlu kurum:</b>{ozet}{k.muteala && <p className="mt-1 indent-6 text-justify">{k.muteala}</p>}</div>)}
-    </div>
-  )
+    )),
+    ...v.kurumlar.map(({ i, k, ozet }) => <div key={`k${i}`} className="mb-2 border border-black p-2"><b>Sorumlu kurum:</b>{ozet}{k.muteala && <p className="mt-1 indent-6 text-justify">{k.muteala}</p>}</div>),
+  ]
+  const ilk = bloklar[0] ?? null
+  return [<div key="b0" className="flow-root text-[12px]">{baslik}{ilk}</div>, ...bloklar.slice(1).map((b, n) => <div key={`b${n + 1}`} className="flow-root text-[12px]">{b}</div>)]
 }
 
 /** Rapor modeli (DOCX): KacinmaReportSection ile aynı içerik. */

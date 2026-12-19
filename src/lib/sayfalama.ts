@@ -23,7 +23,8 @@ export interface SayfaOlcumu {
 }
 
 /** Kart anahtarlarını sayfalara böler: [başlangıç, bitiş) dizin aralıkları */
-export function kartSayfalari(anahtarlar: string[], olcum: SayfaOlcumu | null, varsayilan = 3): [number, number][] {
+/** `ilkEk`: ilk sayfada blokların üstünde ayrılan yükseklik (px); verilmezse grup başlığı (olcum.baslik). */
+export function kartSayfalari(anahtarlar: string[], olcum: SayfaOlcumu | null, varsayilan = 3, ilkEk?: number): [number, number][] {
   const out: [number, number][] = []
   const olculmus = olcum && anahtarlar.every((k) => olcum.kart[k] !== undefined)
   if (!olculmus) {
@@ -32,7 +33,7 @@ export function kartSayfalari(anahtarlar: string[], olcum: SayfaOlcumu | null, v
   }
   const kapasite = (YAZDIRMA_YUKSEKLIGI_MM - ALTBILGI_BOSLUGU_MM - PAY_MM) * MM - olcum.ust - olcum.alt
   let bas = 0
-  let dolu = olcum.baslik // grubun ilk sayfasında başlık
+  let dolu = ilkEk ?? olcum.baslik // grubun ilk sayfasında başlık
   for (let i = 0; i < anahtarlar.length; i++) {
     const h = olcum.kart[anahtarlar[i]]
     if (i > bas && dolu + h > kapasite) { out.push([bas, i]); bas = i; dolu = 0 }

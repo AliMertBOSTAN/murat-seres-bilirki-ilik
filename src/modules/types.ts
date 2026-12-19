@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import type { FactorDef, FactorResult } from '@/engine/types'
@@ -54,6 +54,11 @@ export interface ModuleDefinition {
   suggest?: (ctx: { caseData: CaseData; settings: Settings; def: FactorDef; entityIndex: number | null; result: FactorResult }) => ModuleSuggestion | null
   /** Rapor bölümü (A4 belge modunda). */
   ReportSection?: ComponentType<{ caseData: CaseData; settings: Settings }>
+  /**
+   * Uzun rapor bölümleri için isteğe bağlı: bölümün sayfalara bölünebilir blokları (ReportSection ile aynı içerik,
+   * sırayla). Varsa A4 önizleme / PDF blokları ölçer, bir sayfaya sığdığı kadarını koyar (lib/sayfalama).
+   */
+  reportBloklari?: (caseData: CaseData, settings: Settings) => ReactNode[]
   /** Aynı rapor bölümünün biçimden bağımsız modeli (DOCX). */
   raporModeli?: (caseData: CaseData, settings: Settings) => RaporBlok[]
   /** Bölüm bu dosyada rapora girer mi (yoksa her zaman). Ör. veri girilmemişse boş bölüm basılmaz. */

@@ -231,7 +231,15 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
         {yerZamanSatirlari(c).map(([l, v]) => <tr key={l}><td className="w-56 border border-black px-2 py-0.5 font-bold">{l}</td><td className="border border-black px-2 py-0.5">{v}</td></tr>)}
       </tbody></table>) })
     // Modül bölümleri (1. bölüme / ilgili gruba bağlı ya da sonuçtan önce)
-    else if (b.tur === 'modul') { const Sec = b.m.ReportSection!; pages.push({ title: b.baslik, body: <Sec caseData={c} settings={settings} /> }) }
+    else if (b.tur === 'modul') {
+      const bloklar = b.m.reportBloklari?.(c, settings)
+      if (bloklar?.length) {
+        // Uzun modül bölümü: bloklar ölçülerek sayfalara bölünür (ölçüm gelene kadar tek sayfa)
+        const anahtar = (n: number) => `modul-${b.m.manifest.id}-${n}`
+        kartSayfalari(bloklar.map((_, n) => anahtar(n)), olcum, bloklar.length, 0).forEach(([bas, son]) => pages.push({ title: b.baslik, body: (
+          <div>{bloklar.slice(bas, son).map((x, n) => <div key={anahtar(bas + n)} data-olc={anahtar(bas + n)} className="rapor-kart flow-root">{x}</div>)}</div>) }))
+      } else { const Sec = b.m.ReportSection!; pages.push({ title: b.baslik, body: <Sec caseData={c} settings={settings} /> }) }
+    }
     // Kart grupları (3'er kart bir sayfa)
     else if (b.tur === 'kartlar') {
       const { g, idx, ek, list } = b
