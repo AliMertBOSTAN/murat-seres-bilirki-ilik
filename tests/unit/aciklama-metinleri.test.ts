@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { normalizeCase, type CaseData, type DosyaTuru } from '@/model/case'
-import { aciklamaParagraflari, aciklamaSecimi, hazirHam, METIN_TURLERI } from '@/lib/aciklamaMetinleri'
+import { aciklamaParagraflari, aciklamaSecimi, duzenlendiMi, duzenlenecekMetin, hazirHam, kayitMetni, METIN_TURLERI } from '@/lib/aciklamaMetinleri'
 
 const dosya = (tur: DosyaTuru, mahkemeAdi: string, ek: Partial<CaseData['dosya']> = {}, rapor: Partial<NonNullable<CaseData['rapor']>> = {}) => {
   const c = normalizeCase({})
@@ -41,6 +41,20 @@ describe('Açıklamalar metinleri', () => {
     for (const y of ['tarafından 02.10.2025 tarihinde 2025/216', '01.09.2025 tarihinde saat 17:45 sıralarında Ankara ili, Ayaş ilçesi sınırlarında meydana gelen ve 2 aracın karıştığı trafik kazasıdır.', 'İnceleme konusu: Kazanın oluş şekli.', 'istenen 2 soru', '20.10.2025 tarihinde keşif', 'Mahkeme ara kararı.', 'Rapor, ek rapor niteliğindedir.']) expect(x).toContain(y)
     c.rapor!.aciklama = { secim: 'ozel', metin: 'Not. {konu} {bilinmeyen}' }
     expect(aciklamaParagraflari(c, {})).toEqual(['Not. İnceleme konusu: Kazanın oluş şekli. {bilinmeyen}'])
+  })
+  it('düzenlenen hazır metin: dokunulmayan dosya cümleleri güncellenmeye devam eder; tür değişince o türün metni gelir', () => {
+    const c = dosya('ceza', 'AĞIR CEZA MAHKEMESİ', { il: 'Ankara', ilce: 'Ayaş' }, { aciklama: { secim: 'kisa' } })
+    const kutu = duzenlenecekMetin(c, {}, 'kisa')
+    expect(kutu).not.toMatch(/[{}]/)
+    const yeni = `${kutu.replace('Raporda yalnızca', 'Bu raporda yalnızca')}\n\nEk paragraf. `
+    c.rapor!.aciklama!.duzen = { 'ceza-kisa': kayitMetni(c, yeni) }
+    // Kutuda yazılan harfi harfine geri gelir (imleç sıçramaz)
+    expect(duzenlenecekMetin(c, {}, 'kisa')).toBe(yeni)
+    expect(duzenlendiMi(c, 'kisa')).toBe(true); expect(duzenlendiMi(c, 'ayrintili')).toBe(false)
+    c.dosya.dosyaNo = '2026/9'; c.dosya.ilce = 'Çankaya'
+    expect(metin(c)).toContain('2026/9 esas sayılı'); expect(metin(c)).toContain('Çankaya ilçesi'); expect(metin(c)).toContain('Bu raporda yalnızca'); expect(metin(c)).toContain('Ek paragraf.')
+    c.dosya = { ...c.dosya, dosyaTuru: 'icra', mahkemeAdi: 'İCRA MAHKEMESİ-İCRA DAİRESİ' }
+    expect(metin(c)).not.toContain('Ek paragraf.')
   })
   it('seçim yoksa: mahkeme şablonunda kısa metin, eski dosyada eski itiraz metni', () => {
     expect(aciklamaSecimi(dosya('ceza', 'AĞIR CEZA MAHKEMESİ'))).toBe('kisa')

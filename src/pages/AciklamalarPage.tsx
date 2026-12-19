@@ -1,7 +1,8 @@
+import { useState } from 'react'
 import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import { Link } from 'react-router-dom'
 import { PARTY_LABELS } from '@/content'
-import { ACIKLAMA_SECENEKLERI, aciklamaParagraflari, aciklamaSecimi, hazirHam, METIN_TURLERI, metinTuru, VERI_ALANLARI } from '@/lib/aciklamaMetinleri'
+import { ACIKLAMA_SECENEKLERI, aciklamaParagraflari, aciklamaSecimi, alanDegeri, duzenAnahtari, duzenlendiMi, duzenlenecekMetin, kayitMetni, METIN_TURLERI, metinTuru, VERI_ALANLARI, type AciklamaSecimi } from '@/lib/aciklamaMetinleri'
 import { GIRIS_YAZISI, girisYazisiVar, mahkemeSablonuMu } from '@/lib/mahkemeSablonu'
 import { MahkemeSayfaBasi } from '@/components/MahkemeRapor'
 import { cn } from '@/ui/cn'
@@ -22,13 +23,16 @@ export function AciklamalarPage() {
   const mahkeme = mahkemeSablonuMu(c)
   const secim = aciklamaSecimi(c)
   const paragraflar = aciklamaParagraflari(c, ov)
-  /** Düzenlemeye hazır metnin alanlı hâliyle başlanır: veriler değişince kendi metnindeki alanlar da güncellenir */
-  const taslak = () => (secim === 'kisa' || secim === 'ayrintili' ? hazirHam(metinTuru(c), secim, ov).split('\n').join('\n\n') : paragraflar.join('\n\n'))
   const raporda = mahkeme ? girisYazisiVar(c.rapor?.bolumler ?? {}) : c.rapor?.bolumler?.aciklamalar !== false
-  const kendim = () => {
+  const [duzenle, setDuzenle] = useState(false)
+  const duzenlendi = duzenlendiMi(c, secim)
+  const kutuAcik = secim === 'ozel' || duzenle
+  const yaz = (v: string) => setField(secim === 'ozel' ? 'rapor.aciklama.metin' : `rapor.aciklama.duzen.${duzenAnahtari(c, secim)}`, kayitMetni(c, v))
+  const metin = duzenlenecekMetin(c, ov, secim)
+  const sec = (id: AciklamaSecimi) => {
     // Kendi metni ilk kez açılırken ekrandaki metinden başlar; daha önce yazdığı varsa o gelir
-    if (!c.rapor?.aciklama?.metin?.trim()) setField('rapor.aciklama.metin', taslak())
-    setField('rapor.aciklama.secim', 'ozel')
+    if (id === 'ozel' && !c.rapor?.aciklama?.metin?.trim()) setField('rapor.aciklama.metin', kayitMetni(c, metin))
+    setField('rapor.aciklama.secim', id)
   }
   return (
     <div className="mx-auto max-w-5xl">
@@ -40,20 +44,26 @@ export function AciklamalarPage() {
         <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Giriş yazısı">
           {ACIKLAMA_SECENEKLERI.map((s) => (
             <label key={s.id} className={cn('flex cursor-pointer items-start gap-2 rounded-lg border p-2.5 text-sm', secim === s.id ? 'border-lacivert bg-camgobegi-100/50' : 'border-krem-200 bg-white hover:bg-krem/60')}>
-              <input type="radio" name="aciklama" className="mt-1 accent-lacivert" checked={secim === s.id} onChange={() => (s.id === 'ozel' ? kendim() : setField('rapor.aciklama.secim', s.id))} />
-              <span><b className="text-lacivert">{s.ad}</b><span className="block text-xs text-gri">{s.aciklama}</span></span>
+              <input type="radio" name="aciklama" className="mt-1 accent-lacivert" checked={secim === s.id} onChange={() => sec(s.id)} />
+              <span><b className="text-lacivert">{s.ad}</b>{duzenlendiMi(c, s.id) && <Badge tone="yesil" className="ml-1.5">düzenlendi</Badge>}<span className="block text-xs text-gri">{s.aciklama}</span></span>
             </label>
           ))}
         </div>
-        {secim === 'ozel' ? (
-          <div className="mt-3">
-            <TextArea rows={14} value={c.rapor?.aciklama?.metin ?? ''} onChange={(v) => setField('rapor.aciklama.metin', v)} aria-label="Kendi açıklama metnim" />
-            <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px]"><span className="text-gri">Dosyadan gelen bilgi ekle:</span>
-              {VERI_ALANLARI.map((a) => <button key={a.id} type="button" className="rounded-full border border-krem-200 bg-white px-2 py-0.5 hover:border-camgobegi" onClick={() => setField('rapor.aciklama.metin', `${(c.rapor?.aciklama?.metin ?? '').trimEnd()} {${a.id}}`.trimStart())}>{a.ad}</button>)}
-            </div>
-            <p className="mt-1 text-[11px] text-gri">Süslü parantezli alanlar ({'{olay}'}, {'{konu}'} …) mahkeme seçiminden ve Veri Girişi'nden dolar; sonucu aşağıda görürsünüz. Alanı silip yerine kendi cümlenizi yazabilirsiniz. Her satır sonu yeni paragraftır; metin yalnız bu raporda geçerlidir. Hazır metinlerden birini seçerseniz yazdıklarınız silinmez, «Kendi metnim» ile geri gelir.</p>
+        {secim !== 'ozel' && (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button type="button" className="btn-outline text-xs" aria-expanded={duzenle} onClick={() => setDuzenle((v) => !v)}>{duzenle ? 'Düzenlemeyi kapat' : duzenlendi ? 'Düzenlemeye devam et' : 'Bu metni düzenle'}</button>
+            {duzenlendi && <button type="button" className="btn-ghost text-xs text-red-700" onClick={() => { if (confirm('Bu metinde yaptığınız değişiklikler silinip hazır hâline dönülsün mü?')) setField(`rapor.aciklama.duzen.${duzenAnahtari(c, secim)}`, undefined) }}>Hazır hâline dön</button>}
           </div>
-        ) : <button type="button" className="btn-outline mt-3 text-xs" onClick={() => { setField('rapor.aciklama.metin', taslak()); setField('rapor.aciklama.secim', 'ozel') }} hidden={!!c.rapor?.aciklama?.metin?.trim()}>Bu metni düzenle</button>}
+        )}
+        {kutuAcik && (
+          <div className="mt-2">
+            <TextArea rows={14} value={metin} onChange={yaz} aria-label="Açıklama metni" />
+            <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px]"><span className="text-gri">Dosyadan gelen bilgi ekle:</span>
+              {VERI_ALANLARI.map((a) => { const d = alanDegeri(c, a.id); return <button key={a.id} type="button" disabled={!d} title={d || "Veri Girişi'nde bu bilgi girilmemiş"} className="rounded-full border border-krem-200 bg-white px-2 py-0.5 hover:border-camgobegi disabled:cursor-not-allowed disabled:opacity-40" onClick={() => yaz(`${metin.trimEnd()} ${d}`.trimStart())}>{a.ad}</button> })}
+            </div>
+            <p className="mt-1 text-[11px] text-gri">Değişiklikler kendiliğinden kaydedilir ve yalnız bu raporda geçerlidir. Dokunmadığınız mahkeme, olay ve konu cümleleri, dosyadaki bilgiler değişince güncellenir. Her satır sonu yeni paragraftır.</p>
+          </div>
+        )}
         {!raporda && <p className="mt-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900" data-testid="aciklama-raporda-degil">Bu yazı şu an raporda yer almıyor{mahkeme ? ' (mahkeme şablonunda giriş yazısı isteğe bağlıdır)' : ''}. Eklemek için yukarıdaki «Raporda yer alsın» anahtarını açın.</p>}
       </section>
       <div className="belge-kaydir">

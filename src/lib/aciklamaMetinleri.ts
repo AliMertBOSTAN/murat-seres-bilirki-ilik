@@ -19,7 +19,7 @@ export const ACIKLAMA_SECENEKLERI: { id: AciklamaSecimi; ad: string; aciklama: s
   { id: 'kisa', ad: 'Tarafsız — kısa', aciklama: 'Görevlendirme, kapsam ve takdirin kime ait olduğu; üç kısa paragraf.' },
   { id: 'ayrintili', ad: 'Tarafsız — ayrıntılı', aciklama: 'Bunlara ek olarak tarafsızlık ilkesi, yöntem ve sınırlar.' },
   { id: 'itiraz', ad: 'Rapora itiraz metni', aciklama: 'Önceki bilirkişi raporuna itiraz eden taraf metni (Yargıtay 15. HD). Tarafsız raporda kullanılmamalı.' },
-  { id: 'ozel', ad: 'Kendi metnim', aciklama: 'Seçili metinden başlayıp istediğiniz gibi yazarsınız; yalnız bu raporda geçerlidir.' },
+  { id: 'ozel', ad: 'Kendi metnim', aciklama: 'Hazır metinlerden ayrı, kendi yazdığınız metin; yalnız bu raporda geçerlidir.' },
 ]
 
 /** Metinlere eklenebilen, mahkeme seçiminden ve Veri Girişi'nden dolan alanlar. Verisi girilmemiş cümle hiç yazılmaz. */
@@ -118,10 +118,30 @@ export function legalParagraphs(variant: number, overrides: Record<string, strin
 /** Geçerli seçim. Seçim yapılmamışsa: mahkeme şablonunda kısa tarafsız metin, bağımsız düzende (eski dosyalar) eskiden olduğu gibi itiraz metni. */
 export const aciklamaSecimi = (c: CaseData): AciklamaSecimi => c.rapor?.aciklama?.secim ?? (mahkemeSablonuMu(c) ? 'kisa' : 'itiraz')
 
+/** Hazır metnin düzenlenmiş hâlinin anahtarı: mahkeme türü değişince o türün metni gelir, geri dönünce düzenleme korunur */
+export const duzenAnahtari = (c: CaseData, secim: AciklamaSecimi) => `${metinTuru(c)}-${secim}`
+export const duzenlendiMi = (c: CaseData, secim: AciklamaSecimi) => secim !== 'ozel' && c.rapor?.aciklama?.duzen?.[duzenAnahtari(c, secim)] !== undefined
+/** Bilirkişinin bu seçim için yazdığı metin (yoksa undefined) */
+const yazilan = (c: CaseData, secim: AciklamaSecimi) => (secim === 'ozel' ? c.rapor?.aciklama?.metin ?? '' : c.rapor?.aciklama?.duzen?.[duzenAnahtari(c, secim)])
+
+const doldur = (c: CaseData, ham: string) => { const y = yerTutucular(c); return ham.replace(/\{(\w+)\}/g, (t, k: string) => (k in y ? y[k as Alan] : t)) }
+/** Alanın dosyadaki karşılığı (boşsa verisi girilmemiş) */
+export const alanDegeri = (c: CaseData, id: Alan) => yerTutucular(c)[id]
+
+/** Düzenleme kutusunda görünen metin: alanlar cümleye çevrilmiş olarak */
+export const duzenlenecekMetin = (c: CaseData, ov: Record<string, string>, secim: AciklamaSecimi): string => {
+  const y = yazilan(c, secim)
+  return y !== undefined ? doldur(c, y) : aciklamaParagraflari(c, ov, secim).join('\n\n')
+}
+/** Kutudan kayda: dosyadan gelen ve değiştirilmemiş cümleler alan olarak saklanır; veriler değişince metinde de güncellenir */
+export function kayitMetni(c: CaseData, v: string): string {
+  const degerler = Object.entries(yerTutucular(c)).filter(([, d]) => d).sort((a, b) => b[1].length - a[1].length)
+  return degerler.reduce((t, [k, d]) => t.split(d).join(`{${k}}`), v)
+}
+
 /** Rapora yazılacak açıklama paragrafları (önizleme, PDF, DOCX ve UYAP ortak) */
 export function aciklamaParagraflari(c: CaseData, ov: Record<string, string>, secim: AciklamaSecimi = aciklamaSecimi(c)): string[] {
-  if (secim === 'itiraz') return legalParagraphs(legalVariant(c.dosya.raporTuru), ov).map((p) => p.trim()).filter(Boolean)
-  const y = yerTutucular(c)
-  const ham = secim === 'ozel' ? c.rapor?.aciklama?.metin ?? '' : hazirHam(metinTuru(c), secim, ov)
-  return bol(ham.replace(/\{(\w+)\}/g, (t, k: string) => (k in y ? y[k as Alan] : t)).replace(/ {2,}/g, ' '))
+  const y = yazilan(c, secim)
+  if (y === undefined && secim === 'itiraz') return legalParagraphs(legalVariant(c.dosya.raporTuru), ov).map((p) => p.trim()).filter(Boolean)
+  return bol(doldur(c, y ?? hazirHam(metinTuru(c), secim as HazirSecim, ov)).replace(/ {2,}/g, ' '))
 }
