@@ -9,6 +9,7 @@ import type { FactorDef, FactorEntry, FactorResult, St02Entry } from '@/engine/t
 import { listItems, loadLibraryRows, ALL_FACTORS, FACTOR_BY_ID } from '@/content'
 import { somutListesi, tedbirListesi, delilListesi, coklaParcala } from '@/engine/st02'
 import { CokluSecim } from '@/ui/CokluSecim'
+import { DelilSecici } from './DelilSecici'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { StatusChip } from '@/ui/StatusChip'
@@ -161,11 +162,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           </div>
           {/* 8. Delil kodlaması: seçilen kodlar rapora/PDF'e girer; 9. Örnek uygulama yalnız rehberdir, kart bazında kaldırılabilir */}
           <div className="rounded-lg border border-krem-200 bg-white p-3">
-            <CokluSecim label="8. Delil kodlaması" source={settings.showExcelRefs ? `Tanım bloğu · ${st.delilKodlama.length} kod` : undefined}
-              items={st.delilKodlama.filter((d) => d.kod || d.alan).map((d) => ({ kod: d.kod, metin: d.alan || d.kod, ek: d.kaynak }))}
-              value={delilListesi(e)}
-              onChange={(list) => patchSt({ delilKodlari: list.map((v) => { const hit = st.delilKodlama.find((d) => d.alan === v || d.kod === v); return hit ? (hit.kod || hit.alan) : v }) })}
-              placeholder="Elle delil kodu ekle (ör. D-012 / KMR-03 — kamera kaydı)…" emptyText="Bu blokta delil kodu listesi yok; elle ekleyin." manualTag="kod" unitLabel="delil kodu seçili · rapora eklenir" />
+            <DelilSecici def={def} label="8. Delil kodlaması" value={delilListesi(e)} onChange={(list) => patchSt({ delilKodlari: list })} />
           </div>
           {st.ornekUygulama.length > 0 && (
             e.ornekGizli

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { FactorDef, FactorEntry, FactorResult } from '@/engine/types'
 import { INCELEME_DURUMLARI } from '@/engine/types'
-import { listItems, listIdForCell, effectiveEvidenceCodes, loadLibraryRows } from '@/content'
+import { listItems, listIdForCell, loadLibraryRows } from '@/content'
 import { findEntry, useCaseStore } from '@/store/caseStore'
 import type { EkMeta } from '@/model/ek'
 import { EkListesi } from './EkListesi'
@@ -16,8 +16,10 @@ import { ModuleSuggestionStrip } from './ModuleSuggestionStrip'
 import { excelText } from '@/engine/excel-compat'
 import { INPUT_FIELDS, INPUT_FIELDS_V1 } from '@/content'
 import { St02Card } from './St02Card'
-import { DelilKoduSecici, YontemSecimi } from './TespitSecimi'
-import { delilKodlariOku, yontemleriOku } from '@/lib/tespit'
+import { YontemSecimi } from './TespitSecimi'
+import { DelilSecici } from './DelilSecici'
+import { yontemleriOku } from '@/lib/tespit'
+import { delilKodlariOku, delilKodlariYaz } from '@/lib/delil'
 
 const INPUT_LABELS: Record<string, string> = Object.fromEntries([...(INPUT_FIELDS_V1.grs1 as { path: string; label: string }[]), ...(INPUT_FIELDS.grs1 as { path: string; label: string }[])].map((f) => [f.path, f.label]))
 
@@ -51,11 +53,6 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
   const sorumluList = listItems('sorumlu', settings.listOverrides)
   const hakimList = listItems('hakim-savci-tespit', settings.listOverrides)
   const dogrulamaList = listItems('tespit-dogrulama', settings.listOverrides)
-  // Delil kodları: paket + Ayarlar › Delil Kodları katmanı (eklenen/düzenlenen/gizlenen).
-  const delilList = useMemo(() => effectiveEvidenceCodes(settings), [settings])
-  // Bu dosyanın öteki kartlarında seçilmiş delil kodları (seçicide başta gösterilir)
-  const entries = useCaseStore((s) => s.caseData.factorEntries)
-  const dosyadaKullanilan = useMemo(() => [...new Set(entries.flatMap((x) => delilKodlariOku(x.tespit?.delilKodu)))], [entries])
   const warnings: string[] = []
   if (!result.durumDefined) warnings.push('Bu İnceleme Durumu için durum kuralı tanımlı değil; durumu belirlemek için başka bir seçenek seçin ya da yöneticiye bildirin.')
   const ek = def.ekDosya as { on?: string }
@@ -143,8 +140,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
             <span className="etiket mb-2 block">Tespit Yöntemi</span>
             <YontemSecimi secenekler={yontemList} value={yontemleriOku(tespit.yontemler)} onChange={(y) => patch({ tespit: { ...tespit, yontemler: y } })} />
             <div className="mt-3">
-              <DelilKoduSecici kodlar={delilList} value={delilKodlariOku(tespit.delilKodu)} dosyadaKullanilan={dosyadaKullanilan}
-                onChange={(list) => patch({ tespit: { ...tespit, delilKodu: list.length ? list.join(', ') : null } })} />
+              <DelilSecici def={def} label="Delil kodu" value={delilKodlariOku(tespit.delilKodu)} onChange={(list) => patch({ tespit: { ...tespit, delilKodu: delilKodlariYaz(list) } })} />
             </div>
             <div className="mt-2">
               <span className="etiket">Puan</span>

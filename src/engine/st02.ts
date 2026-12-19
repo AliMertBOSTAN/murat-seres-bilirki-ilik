@@ -9,6 +9,7 @@
  *   V{t}     ek dosya bayrağı                 → durum ETKEN/İNCELENMELİ ise başlık
  *   F{t+16} / F{t+18} / F{t+20}               → somut tespit / inceleme durumu / tedbir (liste seçimleri)
  */
+import { delilMetni } from '@/lib/delilMetni'
 import type { FactorDef, FactorEntry, FactorResult, ProvenanceStep, St02Content, St02Entry, TamamlayiciEslesme } from './types'
 import { DEFAULT_ENGINE_SETTINGS } from './types'
 import type { EvalContext } from './factor'
@@ -114,7 +115,7 @@ export function evaluateSt02(def: FactorDef, entry: FactorEntry | undefined, ctx
   const somutlar = somutListesi(e).map((v) => { const hit = findKodlu(st.somutTespitler, v); return { kod: hit?.kod ?? '', metin: hit?.metin ?? v } })
   const inc = findKodlu(st.incelemeDurumlari, e.incelemeDurumu)
   const tedbirler = tedbirListesi(e).map((v) => { const hit = findKodlu(st.tedbirler, v); return { kod: hit?.kod ?? '', metin: hit?.metin ?? v } })
-  const deliller = delilListesi(e).map((v) => { const hit = st.delilKodlama.find((d) => (d.kod && eqTR(d.kod, v)) || eqTR(d.alan, v)); return hit ? `${hit.kod || hit.alan}${hit.kod && hit.alan ? ` (${hit.alan}${hit.kaynak ? ` · ${hit.kaynak}` : ''})` : ''}` : v })
+  const deliller = delilListesi(e).map((v) => { const hit = st.delilKodlama.find((d) => (d.kod && eqTR(d.kod, v)) || eqTR(d.alan, v)); return hit ? `${hit.kod || hit.alan}${hit.kod && hit.alan ? ` (${hit.alan}${hit.kaynak ? ` · ${hit.kaynak}` : ''})` : ''}` : delilMetni(v) })
   prov.push({ step: 'Kütüphane', detail: `İçerik v${ctx.contentVersion ?? '2.0.0'} › ${def.id} (${def.sourceRef.library.sheet ?? "Tanım"}!${def.sourceRef.library.cell ?? "?"})`, source: `${def.sourceRef.library.sheet}!${def.sourceRef.library.cell}` })
 
   // Birleşik bölüm: eski şablonun (v1 Yol ve Çevre) seçilen sınıfa ait metinleri

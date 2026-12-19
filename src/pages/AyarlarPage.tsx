@@ -229,7 +229,7 @@ function buildChangeLog(settings: Settings, update: P['update']): LogRow[] {
   for (const a of ev.added) rows.push({ kaynak: 'Delil kodu', alan: `${a.kod} (yeni)`, eski: '—', yeni: short(`${a.kod} — ${a.ad}`), undo: () => update((s) => ({ evidenceOverrides: { ...s.evidenceOverrides, added: s.evidenceOverrides.added.filter((x) => x.kod !== a.kod) } })) })
   for (const [kod, e] of Object.entries(ev.edited)) {
     const p = pkg.get(kod)
-    for (const k of Object.keys(e) as ('ad' | 'not' | 'grup')[]) rows.push({ kaynak: 'Delil kodu', alan: `${kod} › ${k}`, eski: short(p?.[k]), yeni: short(e[k]), undo: () => update((s) => { const ed = { ...s.evidenceOverrides.edited }; const f = { ...ed[kod] }; delete f[k]; if (Object.keys(f).length) ed[kod] = f; else delete ed[kod]; return { evidenceOverrides: { ...s.evidenceOverrides, edited: ed } } }) })
+    for (const k of Object.keys(e) as ('ad' | 'not' | 'grup' | 'kartlar')[]) rows.push({ kaynak: 'Delil kodu', alan: `${kod} › ${k}`, eski: short(p?.[k]), yeni: short(e[k]), undo: () => update((s) => { const ed = { ...s.evidenceOverrides.edited }; const f = { ...ed[kod] }; delete f[k]; if (Object.keys(f).length) ed[kod] = f; else delete ed[kod]; return { evidenceOverrides: { ...s.evidenceOverrides, edited: ed } } }) })
   }
   for (const kod of ev.removed) rows.push({ kaynak: 'Delil kodu', alan: `${kod}`, eski: 'görünür', yeni: 'gizli', undo: () => update((s) => ({ evidenceOverrides: { ...s.evidenceOverrides, removed: s.evidenceOverrides.removed.filter((x) => x !== kod) } })) })
   for (const [pid, o] of Object.entries(settings.profileOverrides)) {
@@ -781,18 +781,33 @@ function Referans() {
 
 /* ───────────── Delil kodları: ekle / düzenle / gizle ───────────── */
 
+/** Delil kodunun ilgili olduğu kartlar: aranarak eklenir, × ile çıkarılır */
+function BaslikSecimi({ basliklar, value, onChange }: { basliklar: { id: string; ad: string }[]; value: string[]; onChange: (v: string[]) => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-1">
+      {value.map((id) => <button key={id} type="button" title="Çıkar" className="rounded-full border border-krem-200 bg-white px-2 py-0.5 text-left text-[11px] hover:border-camgobegi" onClick={() => onChange(value.filter((x) => x !== id))}>{basliklar.find((b) => b.id === id)?.ad.split(' › ').pop() ?? id} ×</button>)}
+      <select aria-label="İlgili başlık ekle" className="input !w-44 !py-0.5 !text-xs" value="" onChange={(e) => { if (e.target.value) onChange([...value, e.target.value]) }}>
+        <option value="">+ başlık ekle…</option>
+        {basliklar.filter((b) => !value.includes(b.id)).map((b) => <option key={b.id} value={b.id}>{b.ad}</option>)}
+      </select>
+    </div>
+  )
+}
+
 function Delil({ settings, update }: P) {
   const [q, setQ] = useState('')
   const [editing, setEditing] = useState<string | null>(null)
   const [showNew, setShowNew] = useState(false)
-  const [form, setForm] = useState({ kod: '', ad: '', not: '', grup: '' })
+  const [form, setForm] = useState<{ kod: string; ad: string; not: string; grup: string; kartlar: string[] }>({ kod: '', ad: '', not: '', grup: '', kartlar: [] })
+  // Kodun bağlanabileceği başlıklar: sol menüdeki etkenler
+  const basliklar = useMemo(() => effectiveFactors(settings).filter((f) => !f.legacy && !f.draft).map((f) => ({ id: f.id, ad: `${groupTitle(settings, f.group)} › ${f.title}` })), [settings])
   const [err, setErr] = useState<string | null>(null)
   const ov = settings.evidenceOverrides
   const all = useMemo(() => effectiveEvidenceCodes(settings), [settings])
   const pkg = useMemo(() => packageEvidenceCodes(), [])
   const rows = useMemo(() => { const n = q.trim().toLocaleLowerCase('tr-TR'); return n ? all.filter((c) => [c.kod, c.ad, c.not, c.grup].some((x) => x.toLocaleLowerCase('tr-TR').includes(n))) : all }, [all, q])
   const setEv = (fn: (e: EvidenceOverrides) => Partial<EvidenceOverrides>) => update((s) => ({ evidenceOverrides: { ...s.evidenceOverrides, ...fn(s.evidenceOverrides) } }))
-  const editField = (c: EvidenceCode, patch: { ad?: string; not?: string; grup?: string }) => c.kaynak === 'eklendi'
+  const editField = (c: EvidenceCode, patch: { ad?: string; not?: string; grup?: string; kartlar?: string[] }) => c.kaynak === 'eklendi'
     ? setEv((e) => ({ added: e.added.map((a) => (a.kod === c.kod ? { ...a, ...patch } : a)) }))
     : setEv((e) => ({ edited: { ...e.edited, [c.kod]: { ...e.edited[c.kod], ...patch } } }))
   const remove = (c: EvidenceCode) => c.kaynak === 'eklendi' ? setEv((e) => ({ added: e.added.filter((a) => a.kod !== c.kod) })) : setEv((e) => ({ removed: e.removed.includes(c.kod) ? e.removed : [...e.removed, c.kod] }))
@@ -805,8 +820,8 @@ function Delil({ settings, update }: P) {
     if (ov.removed.includes(kod)) { setErr(`"${kod}" paket kodu gizlenmiş; eklemek yerine aşağıdan geri getirin.`); return }
     if (all.some((c) => c.kod === kod) || pkg.some((c) => c.kod === kod)) { setErr(`"${kod}" zaten var; kod benzersiz olmalı.`); return }
     setErr(null)
-    setEv((e) => ({ added: [...e.added, { kod, ad: form.ad.trim(), not: form.not.trim() || undefined, grup: form.grup.trim() || evidenceGroupOf(kod) }] }))
-    setForm({ kod: '', ad: '', not: '', grup: '' }); setShowNew(false)
+    setEv((e) => ({ added: [...e.added, { kod, ad: form.ad.trim(), not: form.not.trim() || undefined, grup: form.grup.trim() || evidenceGroupOf(kod), kartlar: form.kartlar }] }))
+    setForm({ kod: '', ad: '', not: '', grup: '', kartlar: [] }); setShowNew(false)
   }
   const ec = EVIDENCE_CODES as { mapping: { eskiKod: string; turkceKod: string; ad: string }[] }
   const tone = (k: EvidenceCode['kaynak']) => (k === 'paket' ? 'gri' : k === 'eklendi' ? 'yesil' : 'altin')
@@ -825,12 +840,13 @@ function Delil({ settings, update }: P) {
               <Field label="Not"><TextInput value={form.not} onChange={(v) => setForm({ ...form, not: v })} /></Field>
               <Field label="Grup / önek" hint={`Boşsa koddan türetilir (${evidenceGroupOf(form.kod.toLocaleUpperCase('tr-TR')) || '—'})`}><TextInput value={form.grup} onChange={(v) => setForm({ ...form, grup: v })} /></Field>
             </div>
+            <Field label="İlgili başlıklar" hint="Kod yalnız bu kartlarda doğrudan görünür; boşsa «+ Delil kodu ekle» aramasından bulunur."><BaslikSecimi basliklar={basliklar} value={form.kartlar} onChange={(kartlar) => setForm({ ...form, kartlar })} /></Field>
             <div className="mt-2 flex items-center gap-2"><button className="btn-primary !py-1 text-xs" onClick={addNew}>Ekle</button><button className="btn-ghost !py-1 text-xs" onClick={() => { setShowNew(false); setErr(null) }}>Vazgeç</button>{err && <span className="text-xs text-red-700">{err}</span>}</div>
           </div>
         )}
         {!showNew && err && <p className="mb-2 text-xs text-red-700">{err}</p>}
         <div className="scroll-thin max-h-[60vh] overflow-y-auto">
-          <div className="tablo-kap"><table className="w-full text-xs"><thead className="sticky top-0 bg-krem text-left uppercase tracking-wider text-gri"><tr><th className="px-2 py-1">Kod</th><th className="px-2 py-1">Ad</th><th className="px-2 py-1">Not</th><th className="px-2 py-1">Grup</th><th className="px-2 py-1">Kaynak</th><th className="px-2 py-1"></th></tr></thead><tbody>
+          <div className="tablo-kap"><table className="w-full text-xs"><thead className="sticky top-0 bg-krem text-left uppercase tracking-wider text-gri"><tr><th className="px-2 py-1">Kod</th><th className="px-2 py-1">Ad</th><th className="px-2 py-1">Not</th><th className="px-2 py-1">Grup</th><th className="px-2 py-1">İlgili başlıklar</th><th className="px-2 py-1">Kaynak</th><th className="px-2 py-1"></th></tr></thead><tbody>
             {rows.map((c) => {
               const ed = editing === c.kod
               return (
@@ -839,6 +855,7 @@ function Delil({ settings, update }: P) {
                   <td className="px-2 py-1">{ed ? <TextInput value={c.ad} onChange={(v) => editField(c, { ad: v })} className="!py-0.5 !text-xs" /> : c.ad || <span className="text-gri">—</span>}</td>
                   <td className="px-2 py-1 text-gri">{ed ? <TextInput value={c.not} onChange={(v) => editField(c, { not: v })} className="!py-0.5 !text-xs" /> : <span title={c.not}>{c.not.slice(0, 60)}{c.not.length > 60 ? '…' : ''}</span>}</td>
                   <td className="px-2 py-1">{ed ? <TextInput value={c.grup} onChange={(v) => editField(c, { grup: v })} className="!w-28 !py-0.5 !text-xs" /> : <Badge tone="gri">{c.grup || '—'}</Badge>}</td>
+                  <td className="px-2 py-1">{ed ? <BaslikSecimi basliklar={basliklar} value={c.kartlar} onChange={(kartlar) => editField(c, { kartlar })} /> : c.kartlar.length ? c.kartlar.map((id) => <div key={id}>{basliklar.find((b) => b.id === id)?.ad.split(' › ').pop() ?? id}</div>) : <span className="text-gri">yalnız aramada</span>}</td>
                   <td className="px-2 py-1"><Badge tone={tone(c.kaynak)}>{c.kaynak}</Badge></td>
                   <td className="px-2 py-1 text-right whitespace-nowrap">
                     <button className="btn-ghost !py-0.5 text-xs" onClick={() => setEditing(ed ? null : c.kod)}>{ed ? 'Bitti' : 'Düzenle'}</button>
@@ -848,13 +865,13 @@ function Delil({ settings, update }: P) {
                 </tr>
               )
             })}
-            {!rows.length && <tr><td colSpan={6} className="px-2 py-3 text-center text-gri">Eşleşen kod yok.</td></tr>}
+            {!rows.length && <tr><td colSpan={7} className="px-2 py-3 text-center text-gri">Eşleşen kod yok.</td></tr>}
           </tbody></table></div>
         </div>
         {ov.removed.length > 0 && (
           <div className="mt-3 text-xs"><span className="etiket">Gizlenen paket kodları ({ov.removed.length})</span><div className="mt-1 flex flex-wrap gap-1">{ov.removed.map((k) => <button key={k} className="rounded-full border border-krem-200 bg-white px-2 py-0.5 font-mono text-[11px] text-gri hover:border-camgobegi hover:text-lacivert" onClick={() => restore(k)} title="Geri getir">{k} ↺</button>)}</div></div>
         )}
-        <p className="mt-2 text-[11px] text-gri">Kartlardaki Delil Kodu seçicisi bu listeyi kullanır. Mevcut dosyalarda seçili ancak gizlenmiş bir kod "(listede yok)" olarak korunur.</p>
+        <p className="mt-2 text-[11px] text-gri">Kod yalnız «İlgili başlıklar»daki kartlarda doğrudan görünür; öteki kartlarda «+ Delil kodu ekle» ile aranıp eklenir. Bilirkişinin kendi yazdığı kod bu listeye girmez, yalnız o raporda kalır. Gizlenen bir kod, seçili olduğu dosyalarda korunur.</p>
       </div>
       <div className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">Eşleme: eski kod → Türkçe kod</h3><div className="scroll-thin max-h-[40vh] overflow-y-auto"><div className="tablo-kap"><table className="w-full text-xs"><tbody>{ec.mapping.map((m) => <tr key={m.eskiKod} className="border-t border-krem-200"><td className="py-1 font-mono text-gri">{m.eskiKod}</td><td className="py-1 font-mono font-semibold">{m.turkceKod}</td><td className="py-1">{m.ad}</td></tr>)}</tbody></table></div></div></div>
     </div>

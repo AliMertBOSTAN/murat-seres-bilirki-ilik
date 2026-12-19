@@ -21,8 +21,9 @@ export interface CustomGroup { id: string; title: string; perEntity: 'arac' | 's
 
 /** Delil kodu geçersiz kılmaları: paket kodlarının üstüne eklenen / düzenlenen / gizlenen kodlar. */
 export interface EvidenceOverrides {
-  added: { kod: string; ad: string; not?: string; grup?: string }[]
-  edited: Record<string, { ad?: string; not?: string; grup?: string }>
+  /** kartlar: kodun doğrudan görüneceği başlıklar (kart kimlikleri) */
+  added: { kod: string; ad: string; not?: string; grup?: string; kartlar?: string[] }[]
+  edited: Record<string, { ad?: string; not?: string; grup?: string; kartlar?: string[] }>
   removed: string[]
 }
 

@@ -511,6 +511,35 @@ test.describe('ST-02 kart çoklu seçimleri', () => {
   })
 })
 
+test.describe('Delil kodları başlığa göre', () => {
+  test('kart kendi kodlarını gösterir; sistemden eklenir; bilirkişinin yazdığı kod yalnız bu raporda kalır', async ({ page }) => {
+    await login(page)
+    await page.goto('/analiz/yol-elemanlari')
+    const delil = page.locator('[id="kart-yol-elemanlari.yolun-yuzeyi-0"]').getByTestId('delil-kodu')
+    await delil.scrollIntoViewIfNeeded()
+    await expect(delil.getByTestId('delil-ilgili')).toContainText('YÜZ-01')
+    await expect(delil.getByTestId('delil-ilgili')).not.toContainText('HIZ-01')
+    // Sistemde var → Ekle
+    await delil.getByRole('button', { name: '+ Delil kodu ekle' }).click()
+    await delil.getByLabel('Delil kodu ara').fill('HIZ-01')
+    await delil.getByRole('button', { name: 'HIZ-01 ekle' }).click()
+    await expect(delil.getByTestId('delil-eklenen')).toContainText('HIZ-01')
+    // Sistemde yok → kendisi yazar
+    await delil.getByLabel('Delil kodu ara').fill('drone zzz')
+    await delil.getByLabel('Yeni delil kodu').fill('drn-01')
+    await delil.getByLabel('Yeni delil açıklaması').fill('Drone çekimi; kuzey yaklaşımı')
+    await delil.getByRole('button', { name: 'Bu rapora ekle' }).click()
+    await expect(delil.getByTestId('delil-eklenen')).toContainText('DRN-01')
+    // Aynı raporun başka kartında önerilir
+    const diger = page.locator('[id="kart-yol-elemanlari.yolun-tipi-0"]').getByTestId('delil-kodu')
+    await diger.getByRole('button', { name: '+ Delil kodu ekle' }).click()
+    await expect(diger.getByText('Bu rapora özel eklenenler')).toBeVisible()
+    await expect(diger.getByRole('button', { name: 'DRN-01 ekle' })).toBeVisible()
+    await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
+    await expect(page.getByText('DRN-01 (Drone çekimi, kuzey yaklaşımı)', { exact: false }).first()).toBeAttached({ timeout: 15000 })
+  })
+})
+
 test.describe('Kazadan Kaçınma ↔ normatif kurallar', () => {
   test.beforeEach(async ({ page }) => { await login(page) })
   test('sürücünün normatif ihlali eşlendiği kaçınma senaryolarına dağılır; önerilen senaryo puanı uygulanır', async ({ page }) => {
@@ -866,13 +895,15 @@ test.describe('Etken kartı tespit bölümü', () => {
     await expect(yontem.getByLabel('Tespit edilemedi')).not.toBeChecked()
     await yontem.getByLabel('Kamera kayıtları').check()
     const delil = kart.getByTestId('delil-kodu')
-    await delil.getByRole('button', { name: /Listeden seç/ }).click()
+    // Kartta yalnız bu başlığın kodları; ötekiler aramayla eklenir
+    await expect(delil.getByTestId('delil-ilgili').getByRole('checkbox')).toHaveCount(2)
+    await expect(delil.getByTestId('delil-ilgili')).toContainText('Kaza anı saati ve zaman kaynağı')
+    await delil.getByRole('button', { name: '+ Delil kodu ekle' }).click()
     for (const kotu of ['OBS-01', 'LIM-01', 'ROAD-FEATURES-01', 'ÇAL-01']) await expect(delil.getByText(kotu, { exact: true })).toHaveCount(0)
-    await expect(delil.getByText('Yol çalışması (YÇL)')).toBeVisible()
     await delil.getByLabel('Delil kodu ara').fill('gorus kesen')
-    await delil.getByText('Görüşü kesen unsurun türü, yeri, boyutu ve tarafı').click()
-    await delil.getByLabel('Delil kodu ara').fill('')
-    await expect(delil.locator('li').filter({ hasText: 'GRŞ-01' })).toBeVisible()
+    await delil.getByRole('button', { name: 'GRŞ-01 ekle' }).click()
+    await expect(delil.getByTestId('delil-eklenen')).toContainText('Görüşü kesen unsurun türü')
+    await delil.getByRole('button', { name: 'Kapat' }).click()
     await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
     await expect(page.getByText('Olay tutanakları ve kamera kayıtları ile tespit edilmiştir. Delil: GRŞ-01 (Görüşü kesen unsurun türü, yeri, boyutu ve tarafı).', { exact: false }).first()).toBeAttached({ timeout: 15000 })
   })

@@ -193,7 +193,7 @@ describe('ST-02 çoklu seçimler (6. somut tespit, 8. tedbir, delil kodları)', 
     expect(r.somutTespit).toBe('Olay anındaki gün durumu tespit edildi; Sokak lambası arızalı'); expect(r.somutKod).toBe('ST-GÜN')
     // ST.02 kitabında 2.1 tedbir listesi: ST.TBR01 Güneş gözlüğü, ST.TBR02 Araç siperliği ("Özel tertibat" ve "Aranmadı" kaldırıldı → elle girilen sayılır)
     expect(r.tedbir).toBe('Güneş gözlüğü; Özel tertibat; Far ayarı'); expect(r.tedbirKod).toBe('ST.TBR01')
-    expect(r.delilKodlari).toBe('TUT-01 (Olay tarihi ve saati · Olay tutanağı); KMR-02 (Yapay aydınlatma durumu · Kamera görüntüsü); D-099 — ek kamera')
+    expect(r.delilKodlari).toBe('TUT-01 (Olay tarihi ve saati · Olay tutanağı); KMR-02 (Yapay aydınlatma durumu · Kamera görüntüsü); D-099 (ek kamera)')
     // eski tek değerli kayıt: liste yoksa string tek öğe
     const r2 = evaluateSt02(def, { factorId: def.id, entityIndex: null, st02: { derece: 'Bağ yok', somutTespit: 'ST-GÜN', tedbir: 'Aranmadı' } } as never, ctx).st02!
     expect(r2.somutTespit).toBe('Olay anındaki gün durumu tespit edildi'); expect(r2.tedbir).toBe('Aranmadı'); expect(r2.tedbirKod).toBe(''); expect(r2.delilKodlari).toBe('')

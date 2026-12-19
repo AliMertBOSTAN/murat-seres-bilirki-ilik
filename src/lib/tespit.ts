@@ -1,5 +1,7 @@
 /** Etken kartı "Tespit" bölümü: yöntem / delil kodu değerlerinin temizlenmesi ve rapordaki okunur cümle. */
-import { delilKoduNormal, type EvidenceCode } from '@/content'
+import type { EvidenceCode } from '@/content'
+import { delilKodlariOku } from './delil'
+import { delilMetni } from './delilMetni'
 
 export const TESPIT_EDILEMEDI = 'Tespit edilemedi'
 /** Eski (v1) yöntem listesindeki "Belirsiz": yöntem değil; doğrulama alanında zaten var. Eski kayıtlarda okunur. */
@@ -15,12 +17,7 @@ export const yontemleriOku = (list: unknown[] | undefined): string[] => {
   return out
 }
 
-/** "ÇEV-02, GRŞ-01" → ["ÇEV-02", "GRŞ-01"] (ÇAL → YÇL eşlemesiyle, tekil). */
-export const delilKodlariOku = (v: unknown): string[] => {
-  const out: string[] = []
-  for (const p of String(v ?? '').split(/\s*[,;]\s*/)) { const k = delilKoduNormal(p); if (k && !out.includes(k)) out.push(k) }
-  return out
-}
+export { delilKodlariOku }
 
 const kucuk = (s: string) => s.charAt(0).toLocaleLowerCase('tr-TR') + s.slice(1)
 const buyuk = (s: string) => s.charAt(0).toLocaleUpperCase('tr-TR') + s.slice(1)
@@ -39,7 +36,7 @@ export function tespitCumlesi(t: { yontemler?: unknown[]; delilKodu?: unknown; p
   else if (yont.includes(YONTEM_BELIRSIZ)) parca.push('Tespit yöntemi belirsiz.')
   const ad = new Map(kodlar.map((k) => [k.kod, k.ad]))
   const delil = delilKodlariOku(t.delilKodu)
-  if (delil.length) parca.push(`Delil: ${delil.map((k) => ad.get(k) ? `${k} (${ad.get(k)})` : k).join(', ')}.`)
+  if (delil.length) parca.push(`Delil: ${delil.map((k) => delilMetni(k, ad.get(k))).join(', ')}.`)
   const puan = (t.puanlar ?? []).filter((p) => p !== null && p !== undefined && p !== '')
   if (puan.length) parca.push(`Puan ${(t.puanlar ?? []).map((p) => p ?? '–').join('/')}.`)
   const dog = String(t.dogrulama ?? '').trim()

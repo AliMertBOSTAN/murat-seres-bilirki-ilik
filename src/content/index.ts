@@ -15,6 +15,7 @@ import sampleCaseV1 from '@content/core/sample-case-v1.json'
 import inputFields from '@content/core/input-fields.json'
 import inputFieldsV1 from '@content/core/input-fields-v1.json'
 import istatistikMetinleri from '@content/core/knowledge/istatistik-metinleri.json'
+import { DELIL_KARTLARI } from './delilBasliklari'
 import type { FactorDef, StatusProfile } from '@/engine/types'
 import { BOLUM_BASLIKLARI, numaraUygula, yeniKodlar } from './numaralandirma'
 
@@ -102,8 +103,8 @@ export async function loadLibraryRows(factor: FactorDef): Promise<{ row: number;
 /* ───────────── Ayar katmanıyla birleşen saf yardımcılar ───────────── */
 
 /** Delil kodu — paket + ayar katmanının birleşimi. */
-export interface EvidenceCode { kod: string; ad: string; not: string; grup: string; kaynak: 'paket' | 'eklendi' | 'düzenlendi' }
-type EvidenceOverridesLike = { added: { kod: string; ad: string; not?: string; grup?: string }[]; edited: Record<string, { ad?: string; not?: string; grup?: string }>; removed: string[] }
+export interface EvidenceCode { kod: string; ad: string; not: string; grup: string; kaynak: 'paket' | 'eklendi' | 'düzenlendi'; /** ilgili başlıklar: kod yalnız bu kartlarda doğrudan görünür */ kartlar: string[] }
+type EvidenceOverridesLike = { added: { kod: string; ad: string; not?: string; grup?: string; kartlar?: string[] }[]; edited: Record<string, { ad?: string; not?: string; grup?: string; kartlar?: string[] }>; removed: string[] }
 
 /** "ÇEV-02" → "ÇEV", "ZMN-KYN-02" → "ZMN-KYN" (son parça sayı ise atılır). */
 export function evidenceGroupOf(kod: string): string {
@@ -141,7 +142,7 @@ export function packageEvidenceCodes(): EvidenceCode[] {
     seen.add(kod)
     const eski = Object.keys(DELIL_KOD_ESLEME).find((k) => DELIL_KOD_ESLEME[k] === kod)
     // Not sütunu Excel'de eski kod / yazışma metni taşıyor; kullanıcıya anlamlı değil, alınmaz.
-    out.push({ kod, ad: ad(kod) || (eski ? ad(eski) : ''), not: '', grup: evidenceGroupOf(kod), kaynak: 'paket' })
+    out.push({ kod, ad: ad(kod) || (eski ? ad(eski) : ''), not: '', grup: evidenceGroupOf(kod), kaynak: 'paket', kartlar: DELIL_KARTLARI[kod] ?? [] })
   }
   return out
 }
@@ -154,14 +155,14 @@ export function effectiveEvidenceCodes(settings: { evidenceOverrides?: EvidenceO
   for (const c of packageEvidenceCodes()) {
     if (removed.has(c.kod)) continue
     const e = ov.edited[c.kod]
-    out.push(e ? { ...c, ad: e.ad ?? c.ad, not: e.not ?? c.not, grup: e.grup ?? c.grup, kaynak: 'düzenlendi' } : c)
+    out.push(e ? { ...c, ad: e.ad ?? c.ad, not: e.not ?? c.not, grup: e.grup ?? c.grup, kartlar: e.kartlar ?? c.kartlar, kaynak: 'düzenlendi' } : c)
   }
   const seen = new Set(out.map((c) => c.kod))
   for (const a of ov.added) {
     const kod = String(a.kod ?? '').trim()
     if (!kod || seen.has(kod) || removed.has(kod)) continue
     seen.add(kod)
-    out.push({ kod, ad: a.ad ?? '', not: a.not ?? '', grup: a.grup ?? evidenceGroupOf(kod), kaynak: 'eklendi' })
+    out.push({ kod, ad: a.ad ?? '', not: a.not ?? '', grup: a.grup ?? evidenceGroupOf(kod), kaynak: 'eklendi', kartlar: a.kartlar ?? [] })
   }
   return out
 }
