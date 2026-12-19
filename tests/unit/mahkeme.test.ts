@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { listItems } from '@/content'
-import { mahkemeTamAdi, raporBasligi } from '@/lib/mahkeme'
+import { mahkemeTamAdi, mahkemeTuru, raporBasligi, taraflariTasi } from '@/lib/mahkeme'
 import { dosyaAlanlari } from '@/lib/veriSablonu'
+import type { CaseData } from '@/model/case'
 import { kusurGirildi } from '@/modules/sorumluluk/compute'
 
 describe('Mahkemenin ili', () => {
@@ -25,4 +26,27 @@ describe('Mahkemenin ili', () => {
 it('kusur girildi mi: oran (0 dahil) ya da mütalaa', () => {
   for (const v of [undefined, {}, { taraflar: { a: { oran: null, muteala: ' ' } }, genelMuteala: '' }]) expect(kusurGirildi(v)).toBe(false)
   for (const v of [{ genelMuteala: 'x' }, { taraflar: { a: { oran: 0 } } }, { taraflar: { a: { muteala: 'x' } } }]) expect(kusurGirildi(v)).toBe(true)
+})
+
+describe('Mahkeme seçimi → dosya türü', () => {
+  it('listedeki her mahkemenin türü bilinir', () => {
+    const tur = Object.fromEntries(listItems('mahkeme').map((m) => [m, mahkemeTuru(m)]))
+    expect(Object.entries(tur).filter(([, t]) => !t)).toEqual([])
+    expect(tur).toMatchObject({ 'AĞIR CEZA MAHKEMESİ': 'ceza', 'SULH CEZA HAKİMLİĞİ': 'ceza', 'ÇOCUK MAHKEMESİ': 'ceza', 'İŞ MAHKEMESİ': 'hukuk', 'ASLİYE TİCARET MAHKEMESİ': 'hukuk', 'SINAYİ HAKLAR HUKUK MAHKEMESİ': 'hukuk', 'İCRA MAHKEMESİ-İCRA DAİRESİ': 'icra', 'CUMHURİYET BAŞSAVCILIĞI': 'savcilik' })
+    for (const x of ['', undefined, 'TAHKİM KURULU']) expect(mahkemeTuru(x)).toBeNull()
+  })
+  it('taraflar aynı role taşınır; gidip dönünce hiçbir bilgi kaybolmaz', () => {
+    const t = { slot2: 'Müşteki', slot3: 'Katılan', slot4: 'M. vekili', slot5: 'Sanık', slot5_ek: ['2. sanık'], slot6: 'S. vekili', slot7: '2025-01-01' }
+    const c = { taraflar: { ...t }, aranmadi: ['taraflar.slot5', 'kazaYeri.saat'] } as unknown as CaseData
+    taraflariTasi(c, 'ceza', 'hukuk')
+    expect(c.taraflar).toEqual({ slot2: 'Müşteki', slot3: 'M. vekili', slot4: 'Sanık', slot4_ek: ['2. sanık'], slot5: 'S. vekili', slot7: '2025-01-01', sakli: { katilan: 'Katılan' } })
+    expect(c.aranmadi).toEqual(['taraflar.slot4', 'kazaYeri.saat'])
+    c.taraflar.slot6 = 'Tazminat'
+    taraflariTasi(c, 'hukuk', 'icra')
+    expect(c.taraflar.slot4).toBe('Sanık')
+    taraflariTasi(c, 'icra', 'ceza')
+    expect(c.taraflar).toEqual({ ...t, sakli: { konu: 'Tazminat' } })
+    taraflariTasi(c, 'ceza', 'savcilik')
+    expect(c.taraflar).toMatchObject({ slot6: 'Tazminat', sakli: { katilan: 'Katılan' } })
+  })
 })

@@ -34,6 +34,9 @@ build_content.py sonunda çalışır; tek başına da çalıştırılabilir (`py
 19.12.2026 — Rapor türü seçenekleri
   Excel listesinde (Tanım!E2:E7) iki tür ile anlamsız 1–4 sayıları vardı. Bilirkişi raporu, uzman görüşü, mahkeme istemi
   ve kolluk istemi kalır; metin kapakta ve sayfa başlığında aynen yazıldığı için resmî yazı diliyle verilir.
+
+19.12.2026 — Mahkeme listesine CUMHURİYET BAŞSAVCILIĞI
+  Taraf başlıklarında (Tanımlar.xlsx E24) savcılık sütunu var ama mahkeme listesinde savcılık yoktu; seçilemiyordu.
 """
 import json
 import os
@@ -144,8 +147,11 @@ RAPOR_TURLERI = ["BİLİRKİŞİ RAPORUDUR", "UZMAN GÖRÜŞÜDÜR", "MAHKEME İ
 def _rapor_turu(note):
     raw_l, ldata = _oku("content/core/lists/index.json")
     ldata["lists"]["rapor-turu"].update(items=RAPOR_TURLERI, source="Ürün sahibi kararı (19.12.2026)")
+    mahkeme = ldata["lists"]["mahkeme"]["items"]
+    if "CUMHURİYET BAŞSAVCILIĞI" not in mahkeme:
+        mahkeme.append("CUMHURİYET BAŞSAVCILIĞI")
     if _yaz("content/core/lists/index.json", raw_l, ldata):
-        note("[ürün sahibi] listeler: rapor türü seçenekleri güncellendi")
+        note("[ürün sahibi] listeler: rapor türü ve mahkeme seçenekleri güncellendi")
 
 
 def _belge_durumu(note):

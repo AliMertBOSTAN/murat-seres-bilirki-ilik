@@ -86,7 +86,7 @@ export function GirisPage() {
               <Field label="Mahkeme no" bilgi="Mahkemenin numarası (ör. 1. Ağır Ceza için 1)."><TextInput type="number" min={1} value={c.dosya.mahkemeNo ?? ''} onChange={(v) => setField('dosya.mahkemeNo', v === '' ? null : Number(v))} /></Field>
               <Field label="Mahkeme" bilgi="Görevlendiren mahkeme veya savcılık; raporun kapağında yazılır."><Select options={listItems('mahkeme', settings.listOverrides)} value={c.dosya.mahkemeAdi ?? ''} onChange={(v) => setField('dosya.mahkemeAdi', v)} /></Field>
             </div>
-            <Field label="Dosya türü" bilgi="Ceza, hukuk, savcılık ya da icra. Taraf başlıkları buna göre değişir (ör. ceza: sanık / müşteki, hukuk: davacı / davalı); hukuk dosyasında sigorta incelemesi önerilir." hint="Taraflar sekmesindeki başlıklar dosya türüne göre değişir.">
+            <Field label="Dosya türü" bilgi="Ceza, hukuk, savcılık ya da icra. Taraf başlıkları buna göre değişir (ör. ceza: sanık / müşteki, hukuk: davacı / davalı); hukuk dosyasında sigorta incelemesi önerilir." hint="Mahkeme seçilince kendiliğinden gelir; gerekirse değiştirin. Taraf başlıkları ve Açıklamalar sayfası buna göre değişir.">
               <Select options={sets.map((s) => ({ value: s.id, label: s.title }))} value={c.dosya.dosyaTuru ?? 'ceza'} onChange={(v) => setField('dosya.dosyaTuru', v as DosyaTuru)} placeholder="Dosya türü" />
             </Field>
             <Field label="Dosya no" bilgi="Mahkeme / savcılık dosya numarası (ör. 2025/216 Esas). Kapakta ve her sayfanın başlığında yazılır."><TextInput value={c.dosya.dosyaNo ?? ''} onChange={(v) => setField('dosya.dosyaNo', v)} placeholder="2025/216 ESAS" /></Field>

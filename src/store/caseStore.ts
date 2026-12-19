@@ -1,3 +1,4 @@
+import { mahkemeTuru, taraflariTasi } from '@/lib/mahkeme'
 import { create } from 'zustand'
 import { GFH } from '@/modules/gorus-fren-hiz/compute'
 import { varlikSilindi } from '@/engine/etkili'
@@ -85,10 +86,15 @@ export const useCaseStore = create<CaseStore>()(
     saving: false,
     setField: (path, value) => set((st) => {
       const oncekiPersonel = String(st.caseData.dosya.personel ?? '')
+      const oncekiTur = st.caseData.dosya.dosyaTuru ?? 'ceza'
       setPath(st.caseData as unknown as Record<string, unknown>, path, value)
       // İl değişince ilçe/mahalle sıfırlanır (bağımlı liste)
       if (path === 'dosya.il') { st.caseData.dosya.ilce = ''; st.caseData.dosya.mahalle = '' }
       if (path === 'dosya.ilce') st.caseData.dosya.mahalle = ''
+      // Mahkeme seçilince dosya türü (taraf başlıkları, Açıklamalar) ona göre gelir; elle de değiştirilebilir
+      if (path === 'dosya.mahkemeAdi') { const tur = mahkemeTuru(value as string); if (tur) st.caseData.dosya.dosyaTuru = tur }
+      const yeniTur = st.caseData.dosya.dosyaTuru ?? 'ceza'
+      if (yeniTur !== oncekiTur) taraflariTasi(st.caseData as CaseData, oncekiTur, yeniTur)
       // Excel v2: Grş 1!D19 (Bilirkişi Ad Soyadı) = Giriş!M7 (personel) — bilirkişi adı boşsa ya da önceki personel adına eşitse birlikte değişir
       if (path === 'dosya.personel') { const prev = (st.caseData.bilirkisi.ad ?? '') as string; if (!prev || prev === oncekiPersonel) st.caseData.bilirkisi.ad = String(value ?? '') }
       st.caseData.updatedAt = new Date().toISOString()

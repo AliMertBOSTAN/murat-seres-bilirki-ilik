@@ -534,6 +534,29 @@ test.describe('Mahkemenin ili', () => {
   })
 })
 
+test.describe('Mahkeme seçimi', () => {
+  test('mahkeme seçilince dosya türü ve Açıklamalar sayfasındaki başlıklar değişir; elle de değiştirilebilir', async ({ page }) => {
+    await login(page)
+    const mahkeme = page.getByRole('combobox', { name: /^Mahkeme(?! no|nin)/ })
+    const tur = page.getByLabel(/Dosya türü/)
+    const bilgi = page.getByTestId('mahkeme-bilgisi')
+    for (const [ad, id, baslik, konu] of [
+      ['İŞ MAHKEMESİ', 'hukuk', 'HUKUK MAHKEMELERİ', 'Davalı vekili'], ['CUMHURİYET BAŞSAVCILIĞI', 'savcilik', 'CUMHURİYET BAŞSAVCILIĞI', 'Şüpheli vekili'],
+      ['İCRA MAHKEMESİ-İCRA DAİRESİ', 'icra', 'İCRA MAHKEMELERİ', 'Borçlu vekili'], ['ASLİYE CEZA MAHKEMESİ', 'ceza', 'CEZA MAHKEMESİ', 'Sanık vekili']]) {
+      await page.locator('aside nav').getByRole('link', { name: 'Giriş ve Kapak' }).click()
+      await mahkeme.selectOption(ad)
+      await expect(tur).toHaveValue(id)
+      await page.locator('aside nav').getByRole('link', { name: 'Açıklamalar', exact: true }).click()
+      await expect(bilgi).toContainText(ad)
+      await expect(bilgi).toContainText(baslik)
+      await expect(bilgi.getByText(konu, { exact: true })).toBeVisible()
+    }
+    await page.locator('aside nav').getByRole('link', { name: 'Giriş ve Kapak' }).click()
+    await tur.selectOption('hukuk')
+    await expect(mahkeme).toHaveValue('ASLİYE CEZA MAHKEMESİ')
+  })
+})
+
 test.describe('Delil kodları başlığa göre', () => {
   test('kart kendi kodlarını gösterir; sistemden eklenir; bilirkişinin yazdığı kod yalnız bu raporda kalır', async ({ page }) => {
     await login(page)
