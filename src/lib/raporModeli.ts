@@ -2,6 +2,7 @@
  * Raporun biçimden bağımsız içerik modeli (DOCX dışa aktarımı bunu Word öğelerine çevirir). Bölüm sırası ve seçimler
  * A4 önizleme ile aynı plandan (raporPlani) gelir; modül bölümleri her modülün `raporModeli` işlevinden gelir.
  */
+import { raporBasligi } from '@/lib/mahkeme'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import type { EvaluatedCard } from '@/engine/selectors'
@@ -41,7 +42,7 @@ export function kartSatirlari(k: EvaluatedCard, kisa = false, delilKodlari: Evid
 
 /** Raporun tüm içeriği, A4 önizlemedeki bölüm sırasıyla. */
 export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim: RaporSecimi = { bolumler: {}, haricKartlar: new Set() }, uretim = new Date()): DocxBlok[] {
-  const title = [c.dosya.mahkemeNo, c.dosya.mahkemeAdi, c.dosya.raporTuru].filter(Boolean).join(' ')
+  const title = raporBasligi(c.dosya)
   const out: DocxBlok[] = []
   const yolHizi = (c.kazaYeri as Record<string, unknown>).azamiHiz
   const plan = raporPlani(c, settings, all, secim)

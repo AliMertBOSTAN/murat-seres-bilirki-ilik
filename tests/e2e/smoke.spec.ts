@@ -234,7 +234,9 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     expect(i(/^1\. Kazanın Yeri/)).toBeLessThan(i(/^2\. Yol ve Çevre/))
     expect(i(/^2\. Yol ve Çevre/)).toBeLessThan(i(/^3\. Araçlar/))
     expect(i(/^3\. Araçlar/)).toBeLessThan(i(/^4\. Sürücüler/))
-    expect(i(/^6\. Yayalar/)).toBeLessThan(i(/^Sonuç Özeti/))
+    expect(i(/^6\. Yayalar/)).toBeLessThan(i(/^7\. Kusur Oranları ve Mütalaa/))
+    expect(i(/^7\. Kusur Oranları/)).toBeLessThan(i(/^Sonuç Özeti/))
+    expect(rapor.filter((t) => /Kusur Oranları/.test(t))).toHaveLength(1)
     // Grup kapatma: Modüller kapanınca öğeleri gizlenir, tercih yenilemeden sonra kalır; açılınca geri gelir
     const moduller = menu.locator('[data-grup="Modüller"]')
     await expect(moduller.getByRole('link', { name: 'Kavşak Analizi' })).toBeVisible()
@@ -266,6 +268,8 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
       ['/analiz/yer-istatistik', /^2\. Yol ve Çevre Elemanları →$/],
       ['/analiz/yol-elemanlari', /^3\. Araçlar →$/],
       ['/analiz/arac/1', /^4\. Sürücüler →$/],
+      ['/analiz/yaya', /^7\. Kusur Oranları ve Mütalaa →$/],
+      ['/modul/sorumluluk', /^Sonuç Özeti →$/],
       ['/sonuc', /^Rapor Önizleme →$/],
     ]
     for (const [yol, beklenen] of adimlar) {
@@ -330,10 +334,10 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await expect(page.getByText('Etkin frenleme izi (tek evre)')).toBeVisible()
   })
 
-  test('Sorumluluk Puanlaması: taraflar, suçun nevi, bilirkişi oranı (%100) ve rapora ekleme', async ({ page }) => {
+  test('Kusur Oranları ve Mütalaa: taraflar, suçun nevi, bilirkişi oranı (%100) ve rapora ekleme', async ({ page }) => {
     await page.goto('/dosya/giris')
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
-    await page.locator('aside nav').getByRole('link', { name: /Sorumluluk Puanlaması/ }).click()
+    await page.locator('aside nav').getByRole('link', { name: /^7\. Kusur Oranları ve Mütalaa/ }).click()
     await expect(page.getByText('Modül geliştiriliyor')).toHaveCount(0)
     const satirlar = page.locator('tr[data-taraf]')
     await expect(satirlar.first()).toBeVisible()
@@ -362,10 +366,14 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     // bilirkişi oranları: ilk tarafa 100 - (n-1)*0, diğerleri 0
     for (let i = 0; i < n; i++) await satirlar.nth(i).getByRole('spinbutton').fill(i === 0 ? '100' : '0')
     await expect(satirlar.first().getByText('ASLİ KUSUR').last()).toBeVisible()
-    await page.getByText('Rapora ekle', { exact: true }).click()
+    // Oran girildi, bölüm raporda değil → uyarı; uyarıdaki düğme ekler
+    const uyari = page.getByTestId('kusur-raporda-degil')
+    await expect(uyari).toBeVisible()
+    await uyari.getByRole('button', { name: 'Rapora ekle' }).click()
+    await expect(uyari).toHaveCount(0)
     await expect(page.getByRole('switch').first()).toHaveAttribute('aria-checked', 'true')
     await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
-    await expect(page.getByText('SORUMLULUK VE KUSUR ORANLARI')).toBeVisible()
+    await expect(page.getByText('KUSUR ORANLARI VE MÜTALAA')).toBeVisible()
     await expect(page.getByRole('cell', { name: '%100' })).toBeVisible()
   })
 
@@ -508,6 +516,21 @@ test.describe('ST-02 kart çoklu seçimleri', () => {
       await expect(kutu, `${bolum}: kaldırılabilmeli`).not.toBeChecked()
       expect(await blok.getByRole('checkbox').evaluateAll((els) => els.filter((e) => (e as HTMLInputElement).checked).length)).toBe(once)
     }
+  })
+})
+
+test.describe('Mahkemenin ili', () => {
+  test('kaza ilinden bağımsız seçilir; seçilince rapor başlığında yazılır, boşken yazılmaz', async ({ page }) => {
+    await login(page)
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    const baslik = page.locator('div.font-display', { hasText: 'BİLİRKİŞİ RAPORUDUR' }).last()
+    await expect(baslik).toHaveText(/^1 /)
+    await page.getByRole('combobox', { name: 'Mahkemenin ili' }).fill('izmir')
+    await page.getByRole('combobox', { name: 'Mahkemenin ili' }).press('Enter')
+    await expect(baslik).toHaveText(/^İZMİR 1 /)
+    await expect(page.getByRole('combobox', { name: 'İl', exact: true })).toHaveValue('Ankara')
+    await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
+    await expect(page.locator('.a4').first()).toContainText('İZMİR 1 ')
   })
 })
 

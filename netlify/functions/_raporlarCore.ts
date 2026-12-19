@@ -97,13 +97,13 @@ export async function raporHazirla(b: Record<string, unknown>): Promise<{ ok: tr
     hash = await sha256Hex(kj)
     kopya = JSON.parse(kj)
   }
-  const s = (kopya ?? {}) as { id?: unknown; title?: unknown; dosya?: { dosyaNo?: unknown; mahkemeNo?: unknown; mahkemeAdi?: unknown } }
+  const s = (kopya ?? {}) as { id?: unknown; title?: unknown; dosya?: { dosyaNo?: unknown; mahkemeIli?: unknown; mahkemeNo?: unknown; mahkemeAdi?: unknown } }
   const ki = (b.kimlik && typeof b.kimlik === 'object' ? b.kimlik : {}) as Record<string, unknown>
   const cid = typeof b.caseId === 'string' && CASE_ID.test(b.caseId) ? b.caseId : typeof s.id === 'string' && CASE_ID.test(s.id) ? s.id : null
   const kimlik: RaporKimlik = {
     dosyaAdi: metinTemizle(ki.dosyaAdi) ?? metinTemizle(s.title),
     dosyaNo: metinTemizle(ki.dosyaNo) ?? metinTemizle(s.dosya?.dosyaNo),
-    mahkeme: metinTemizle(ki.mahkeme) ?? metinTemizle([s.dosya?.mahkemeNo, s.dosya?.mahkemeAdi].filter((x) => typeof x === 'string' && x).join(' ')),
+    mahkeme: metinTemizle(ki.mahkeme) ?? metinTemizle([typeof s.dosya?.mahkemeIli === 'string' ? s.dosya.mahkemeIli.toLocaleUpperCase('tr-TR') : '', s.dosya?.mahkemeNo, s.dosya?.mahkemeAdi].filter((x) => typeof x === 'string' && x).join(' ')),
   }
   return { ok: true, h: { caseId: cid, kimlik, kopya, hash, boyut } }
 }

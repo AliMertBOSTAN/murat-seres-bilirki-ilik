@@ -726,8 +726,8 @@ function Katsayilar({ settings, update }: P) {
       <KavsakAyarEditor settings={settings} update={update} />
       <IzAyarEditor settings={settings} update={update} />
       <IstatistikRiskEditor settings={settings} update={update} />
-      <div className="kart p-4 lg:col-span-2" id="sorumluluk-ayar"><h3 className="mb-1 font-semibold text-lacivert">Sorumluluk Puanlaması — hesap anahtarları (KNAT)</h3>
-        <p className="mb-2 text-xs text-gri">Sorumluluk puanlamasındaki kanaat anahtarları. Kanaat puanı = S·(1 + KD·Ç) − S·W/100; Ç = ORTALAMA(suçun nevi, kaza hareketleri) × katsayı. Son oranı her zaman bilirkişi verir.</p>
+      <div className="kart p-4 lg:col-span-2" id="sorumluluk-ayar"><h3 className="mb-1 font-semibold text-lacivert">Kusur Oranları ve Mütalaa — hesap anahtarları (KNAT)</h3>
+        <p className="mb-2 text-xs text-gri">Kusur oranı hesabındaki kanaat anahtarları. Kanaat puanı = S·(1 + KD·Ç) − S·W/100; Ç = ORTALAMA(suçun nevi, kaza hareketleri) × katsayı. Son oranı her zaman bilirkişi verir.</p>
         <div className="grid gap-3 sm:grid-cols-4 sm:items-end">
           <Field label="Çarpan katsayısı (TKSR!Y148)"><TextInput type="number" step="0.01" value={settings.sorumluluk.carpanKatsayisi} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, carpanKatsayisi: Number(v) } })} /></Field>
           <Toggle checked={settings.sorumluluk.carpanKullan} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, carpanKullan: v } })} label={<span className="text-xs">Suçun nevi çarpanı (AP7)</span>} />

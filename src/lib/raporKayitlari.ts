@@ -11,6 +11,7 @@
  * - Onaylı her çıktıya sunucunun verdiği rapor kayıt no basılır (`damgaMetni`; PDF altbilgisi, DOCX altbilgisi).
  * - Yönetici: `kullaniciRaporlari` / `raporGetir(…, user)` ile her test kullanıcısının kayıtları (denetim).
  */
+import { mahkemeTamAdi } from '@/lib/mahkeme'
 import type { CaseData } from '@/model/case'
 
 /** 'udf': UYAP Doküman Editörü dosyası (düzenlenebilir; DOCX gibi sayılır) */
@@ -43,7 +44,7 @@ export function raporIstegi(c: CaseData): RaporIstegi {
   const metin = (v: unknown) => (v === null || v === undefined ? undefined : String(v).trim() || undefined)
   return {
     caseId: c.id,
-    kimlik: { dosyaAdi: metin(c.title) ?? null, dosyaNo: metin(d.dosyaNo) ?? null, mahkeme: metin([d.mahkemeNo, d.mahkemeAdi].filter(Boolean).join(' ')) ?? null },
+    kimlik: { dosyaAdi: metin(c.title) ?? null, dosyaNo: metin(d.dosyaNo) ?? null, mahkeme: metin(mahkemeTamAdi(d)) ?? null },
     snapshot: c,
   }
 }

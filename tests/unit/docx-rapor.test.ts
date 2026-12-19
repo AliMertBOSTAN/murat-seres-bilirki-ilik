@@ -48,7 +48,7 @@ describe('DOCX raporu: A4 önizlemedeki bölümler', () => {
 
   it('bölüm başlıkları önizleme sırasıyla', () => {
     const h = basliklar(model)
-    const sira = ['TARAFLAR VE GÖREVLENDİRME', 'AÇIKLAMALAR', '1. KAZANIN YERİ VE ZAMANI', 'GÖRÜŞ MESAFESİ – FREN İZİ – HIZ ANALİZİ', 'SÜRÜCÜ KAZADAN KAÇINMA HESAPLAMASI (MÜTALAA)', 'GÜNEŞ ETKENLİĞİ DEĞERLENDİRMESİ', 'SORUMLULUK VE KUSUR ORANLARI', 'SONUÇ']
+    const sira = ['TARAFLAR VE GÖREVLENDİRME', 'AÇIKLAMALAR', '1. KAZANIN YERİ VE ZAMANI', 'GÖRÜŞ MESAFESİ – FREN İZİ – HIZ ANALİZİ', 'SÜRÜCÜ KAZADAN KAÇINMA HESAPLAMASI (MÜTALAA)', 'GÜNEŞ ETKENLİĞİ DEĞERLENDİRMESİ', 'KUSUR ORANLARI VE MÜTALAA', 'SONUÇ']
     for (const x of sira) expect(h, x).toContain(x)
     const konum = sira.map((x) => h.indexOf(x))
     // Görüş–Fren–Hız 1. bölümün hemen ardından; Sorumluluk sonuçtan hemen önce; Sonuç en sonda
@@ -91,12 +91,12 @@ describe('DOCX raporu: A4 önizlemedeki bölümler', () => {
     const h = basliklar(m2)
     expect(h).not.toContain('1. KAZANIN YERİ VE ZAMANI')
     expect(h).not.toContain('GÖRÜŞ MESAFESİ – FREN İZİ – HIZ ANALİZİ')
-    expect(h).not.toContain('SORUMLULUK VE KUSUR ORANLARI')
+    expect(h).not.toContain('KUSUR ORANLARI VE MÜTALAA')
     expect(h).toContain('SONUÇ')
     // modül ayarlarda kapalıysa da girmez
     const m3 = raporModeli(c, summary, all, { ...settings, enabledModules: ['sorumluluk'] })
     expect(basliklar(m3)).not.toContain('GÜNEŞ ETKENLİĞİ DEĞERLENDİRMESİ')
-    expect(basliklar(m3)).toContain('SORUMLULUK VE KUSUR ORANLARI')
+    expect(basliklar(m3)).toContain('KUSUR ORANLARI VE MÜTALAA')
   })
 
   it('Word belgesi üretilir ve metinleri içerir', async () => {
@@ -104,7 +104,7 @@ describe('DOCX raporu: A4 önizlemedeki bölümler', () => {
     const zip = await JSZip.loadAsync(await Packer.toBuffer(doc))
     const xml = await zip.file('word/document.xml')!.async('string')
     expect(xml).toContain('KONUM (ENLEM / BOYLAM)')
-    expect(xml).toContain('SORUMLULUK VE KUSUR ORANLARI')
+    expect(xml).toContain('KUSUR ORANLARI VE MÜTALAA')
     expect(xml).toContain('GÜNEŞ ETKENLİĞİ DEĞERLENDİRMESİ')
   })
 

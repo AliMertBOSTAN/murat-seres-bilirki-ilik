@@ -51,7 +51,7 @@ function KacinmaPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="19" title="Kazadan Kaçınma ve Kusur Puanlaması (Mütalaa)" subtitle="Temel kusur puanı sürücünün normatif kural toplamından otomatik gelir; elle girilirse o kullanılır. İhlal edilen normatif maddeler eşlendikleri kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir (bilirkişi uygular). Kaçınma sonucu Sorumluluk Puanlaması'na aktarılır." next={{ to: '/modul/gunes', label: 'Güneş modülü' }} />
+      <PageHeader sheet="19" title="Kazadan Kaçınma ve Kusur Puanlaması (Mütalaa)" subtitle="Temel kusur puanı sürücünün normatif kural toplamından otomatik gelir; elle girilirse o kullanılır. İhlal edilen normatif maddeler eşlendikleri kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir (bilirkişi uygular). Kaçınma sonucu Kusur Oranları ve Mütalaa'na aktarılır." next={{ to: '/modul/gunes', label: 'Güneş modülü' }} />
       <div className="mb-4 grid gap-3 sm:grid-cols-4">
         <Field label="Yolun hızı (mahal) km" source="19!M8"><TextInput type="number" value={data.yolHizi ?? ''} onChange={(v) => save({ yolHizi: v })} /></Field>
         <Field label="Yolun kavşak hızı km" source="19!AB8"><TextInput type="number" value={data.kavsakHizi ?? ''} onChange={(v) => save({ kavsakHizi: v })} /></Field>

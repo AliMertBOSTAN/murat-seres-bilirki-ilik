@@ -166,7 +166,7 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
     if (g === 'yol-elemanlari' && dahil(g) && normatifRaporVar('dosya', c.normatif)) out.push({ tur: 'normatif', g, idx: null, ek: undefined, kapsam: 'dosya', veri: c.normatif })
     out.push(...modulSonra(g).map(modul))
   }
-  // Sonuçtan önce gelen modül bölümleri (ör. Sorumluluk ve Kusur Oranları — yalnız modülde "Rapora ekle" açıksa)
+  // Sonuçtan önce gelen modül bölümleri (ör. Kusur Oranları ve Mütalaa — yalnız modülde "Rapora ekle" açıksa)
   out.push(...modulSonra('sonuc-oncesi').filter((m) => modulRapordaMi(c, m)).map(modul))
   // Araştırılamayan / tespit edilemeyen hususlar: Veri Girişi'nde "Rapora açıklama ekle" işaretli Aranmadı alanları
   if (dahil(ARANMADI_BOLUMU.id)) {

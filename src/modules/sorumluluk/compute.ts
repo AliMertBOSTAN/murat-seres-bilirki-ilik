@@ -49,6 +49,10 @@ const num = (v: unknown): number | null => { if (v === null || v === undefined |
 const topla = (a: (number | null | undefined)[]) => a.reduce<number>((t, x) => t + (num(x) ?? 0), 0)
 const doluMu = (a: (number | null | undefined)[]) => a.some((x) => num(x) !== null)
 
+/** Bilirkişi bu dosyada oran ya da mütalaa yazdı mı? ("Rapora ekle" kapalıysa uyarı için) */
+export const kusurGirildi = (v: SorumlulukVeri | undefined): boolean =>
+  !!v?.genelMuteala?.trim() || Object.values(v?.taraflar ?? {}).some((t) => (t.oran !== null && t.oran !== undefined) || !!t.muteala?.trim())
+
 /* ---------- Excel formüllerinin karşılıkları (altın test: tests/golden/sorumluluk.test.ts) ---------- */
 
 /** TKSR!AR148 (amaçlanan): ORTALAMA(dolu toplamlar) × katsayı; ikisi de boşsa 0. */

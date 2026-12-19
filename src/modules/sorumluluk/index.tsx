@@ -1,15 +1,16 @@
-/** Sorumluluk Puanlaması modülü — bilirkişi incelemesi ve oran (Trafik Kazası Bilirkişiliği 001.xlsb: TKSR / SKKİ / KŞDZ / KNAT). */
+/** Kusur Oranları ve Mütalaa modülü (eski adı: Sorumluluk Puanlaması) — bilirkişi incelemesi ve oran (Trafik Kazası Bilirkişiliği 001.xlsb: TKSR / SKKİ / KŞDZ / KNAT). */
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { ModuleDefinition, ModuleManifest } from '../types'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { Badge, Field, PageHeader, Select, TextArea, TextInput, Toggle } from '@/ui/primitives'
-import { SR, sorumlulukHesapla, yuzdeYuvarla, type EkTaraf, type SorumlulukVeri, type Taraf, type TarafGirdi } from './compute'
+import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
+import { SR, kusurGirildi, sorumlulukHesapla, yuzdeYuvarla, type EkTaraf, type SorumlulukVeri, type Taraf, type TarafGirdi } from './compute'
 import { SorumlulukReportSection, sorumlulukRaporModeli } from './ReportSection'
 
 export const manifest: ModuleManifest = {
-  id: 'sorumluluk', name: 'Sorumluluk Puanlaması', version: '1.0.0', kind: 'compute',
+  id: 'sorumluluk', name: 'Kusur Oranları ve Mütalaa', version: '1.0.0', kind: 'compute',
   description: 'Normatif kural puanları ve kazadan kaçınma sonucundan taraf başına kusur puanı; suçun nevi ve kaza hareketleri çarpanı, şiddet düzeyi, bilirkişi kanaati ve kusur oranları (ASLİ / TALİ). Rapora eklenebilir.',
   inputs: [
     { key: 'normatif[]', from: 'suruculer[].normatif', required: false, fallback: 'manual' },
@@ -17,9 +18,9 @@ export const manifest: ModuleManifest = {
   ],
   outputs: [{ key: 'taraf[].AA', label: 'Kanaat puanı' }, { key: 'taraf[].oran', label: 'Kusur oranı', unit: '%' }, { key: 'taraf[].etiket', label: 'Kusur durumu' }],
   dependsOn: [{ id: 'kacinma-mutalaa', version: '1' }],
-  pages: [{ route: '/modul/sorumluluk', title: 'Sorumluluk Puanlaması', sheetName: 'TKSR · SKKİ · KŞDZ · KNAT' }],
+  pages: [{ route: '/modul/sorumluluk', title: 'Kusur Oranları ve Mütalaa', sheetName: 'TKSR · SKKİ · KŞDZ · KNAT' }],
   settingsSchema: 'sorumluluk{carpanKatsayisi, carpanKullan (AP7), kdKullan (AQ7), siddetAgirlikli (AO7)}',
-  reportSections: [{ id: 'sorumluluk', title: 'Sorumluluk ve Kusur Oranları', after: 'sonuc-oncesi' }],
+  reportSections: [{ id: 'sorumluluk', title: 'Kusur Oranları ve Mütalaa', after: 'sonuc-oncesi' }],
   goldenTests: 'tests/golden/sorumluluk.test.ts',
 }
 
@@ -105,10 +106,15 @@ function TarafDetay({ t }: { t: Taraf }) {
 }
 
 function SorumlulukPage() {
+  const sonraki = useSonrakiRaporBolumu('/modul/sorumluluk')
+  const setField = useCaseStore((s) => s.setField)
   const { c, veri, kaydet, tarafKaydet } = useVeri()
   const settings = useSettingsStore((s) => s.settings)
   const r = useMemo(() => sorumlulukHesapla(c, settings), [c, settings])
   const [acik, setAcik] = useState<string | null>(r.taraflar[0]?.key ?? null)
+  // Rapor Önizleme'deki bölüm kutusu ile aynı durum: ikisi birlikte açılıp kapanır
+  const raporda = !!veri.raporaEkle && c.rapor?.bolumler?.['modul-sorumluluk'] !== false
+  const raporaEkle = (v: boolean) => { kaydet({ raporaEkle: v }); setField('rapor.bolumler.modul-sorumluluk', v) }
   const aktarHesaplanan = () => {
     const dahil = r.taraflar.filter((t) => t.dahil)
     const y = yuzdeYuvarla(dahil.map((t) => t.hesaplananOran))
@@ -136,7 +142,13 @@ function SorumlulukPage() {
   return (
     <div className="mx-auto max-w-7xl">
       <PageHeader sheet={manifest.pages[0].sheetName} title={manifest.name} subtitle="Normatif kurallar (SRNK) → kazadan kaçınma (SKKİ) → suçun nevi ve kaza hareketleri çarpanı (TKSR) → şiddet düzeyi (KŞDZ) → kanaat ve oran (KNAT). Hesap bilgi amaçlıdır; son oranı bilirkişi verir."
-        actions={<Toggle checked={!!veri.raporaEkle} onChange={(v) => kaydet({ raporaEkle: v })} label={<span className="text-sm font-semibold">Rapora ekle</span>} />} />
+        actions={<Toggle checked={raporda} onChange={raporaEkle} label={<span className="text-sm font-semibold">Rapora ekle</span>} />} next={sonraki} />
+      {!raporda && kusurGirildi(veri) && (
+        <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="kusur-raporda-degil">
+          <span>Kusur oranı ya da mütalaa girdiniz ama bu bölüm şu an <b>raporda yer almıyor</b>.</span>
+          <button type="button" className="btn-primary !py-1 text-xs" onClick={() => raporaEkle(true)}>Rapora ekle</button>
+        </div>
+      )}
 
       <div className="mb-4 grid gap-3 rounded-lg border border-krem-200 bg-white p-3 md:grid-cols-[1fr_1fr_1.4fr]">
         <Field label={SR.siddet.ulkeBaslik} source="KNAT!AR7"><Select options={siddetSecenek} value={veri.ulkeSiddet ? String(veri.ulkeSiddet) : ''} onChange={(v) => kaydet({ ulkeSiddet: v ? Number(v) : null })} /></Field>

@@ -17,7 +17,8 @@ import { oturumBilgisi } from '@/lib/central'
 import { esitlemeyiBaslat } from '@/lib/caseSync'
 import { ekEsitlemesiniBaslat } from '@/lib/ekDepo'
 import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
-import { raporMenusu, type NavItem } from '@/layout/raporMenusu'
+import { mahkemeTamAdi } from '@/lib/mahkeme'
+import { KUSUR_YOLU, raporMenusu, type NavItem } from '@/layout/raporMenusu'
 
 interface NavGroup { title: string; items: NavItem[] }
 
@@ -94,7 +95,7 @@ export function AppShell() {
   const groups: NavGroup[] = veriGirisi ? [dosyaGrubu, { title: 'Atama', items: [{ to: '/atama', label: 'Bilirkişiye Ata ve Atadıklarım' }] }] : [
     dosyaGrubu,
     { title: 'Rapor', items: raporItems },
-    { title: 'Modüller', items: MODULES.map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: modulAdi(m.name), badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
+    { title: 'Modüller', items: MODULES.filter((m) => !(m.id === 'sorumluluk' && raporItems.some((x) => x.to === KUSUR_YOLU))).map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: modulAdi(m.name), badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
     ...(settings.showDrafts ? [{ title: 'Taslak gruplar', items: taslakGruplar.map((g) => ({ to: `/analiz/grup/${g}`, label: GROUP_TITLES[g] ?? g })) }] : []),
     { title: 'Kontrol ve Çıktı', items: [{ to: '/bag-haritasi', label: 'Bağ Haritası ve Kontroller' }, { to: '/rapor/onizleme', label: 'Rapor Önizleme' }, ...(isAdmin ? [{ to: '/ayarlar', label: 'Ayarlar' }] : [])] },
   ]
@@ -162,7 +163,7 @@ export function AppShell() {
           <div className="flex min-w-0 flex-1 items-center gap-x-5 gap-y-1 overflow-hidden text-xs xl:flex-wrap">
             <Kimlik label="Dosya" etiketClass="hidden sm:inline" value={c.title} />
             <Kimlik className="hidden xl:flex" label="Dosya No" value={String(c.dosya.dosyaNo ?? '—')} />
-            <Kimlik className="hidden xl:flex" label="Mahkeme" value={[c.dosya.mahkemeNo, c.dosya.mahkemeAdi].filter(Boolean).join(' ') || '—'} />
+            <Kimlik className="hidden xl:flex" label="Mahkeme" value={mahkemeTamAdi(c.dosya) || '—'} />
             <Kimlik className="hidden xl:flex" label="Yer" value={[c.dosya.il, c.dosya.ilce].filter(Boolean).join(' / ') || '—'} />
             <Kimlik className="hidden xl:flex" label="Tarih" value={formatDateTR(c.kazaYeri.tarih) || '—'} />
           </div>

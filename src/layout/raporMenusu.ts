@@ -1,7 +1,7 @@
 /**
  * Rapor bölümlerinin menü sırası ve numarası — sol menü ile sayfalardaki "sonraki bölüm" düğmeleri aynı listeyi kullanır.
  * Sıra rapordaki sıradır: Açıklamalar → 1. Yer ve zaman → 2. Yol ve çevre → 3. Araçlar (alt: araç ek tespitleri) →
- * 4. Sürücüler → 5. Yolcular → 6. Yayalar → (yönetici bölümleri) → Sonuç Özeti.
+ * 4. Sürücüler → 5. Yolcular → 6. Yayalar → (yönetici bölümleri) → Kusur Oranları ve Mütalaa → Sonuç Özeti.
  */
 import { GROUP_META } from '@/content'
 import { groupBase } from '@/engine/routes'
@@ -10,6 +10,8 @@ import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 
 export interface NavItem { to: string; label: string; sheet?: string; badge?: string; /** kayıt sayısı rozeti (ör. 3 araç) */ sayi?: number; /** alt öğe (girintili) */ alt?: boolean }
+
+export const KUSUR_YOLU = '/modul/sorumluluk'
 
 type Ayarlar = ReturnType<typeof useSettingsStore.getState>['settings']
 const KIND: Record<string, 'araclar' | 'suruculer' | 'yolcular' | 'yayalar'> = { arac: 'araclar', surucu: 'suruculer', yolcu: 'yolcular', yaya: 'yayalar' }
@@ -33,6 +35,8 @@ export function raporMenusu(c: CaseData, settings: Ayarlar): NavItem[] {
     // Yöneticinin bilgi bankasına eklediği bölümler (Ayarlar › Bilgi Bankası › Bölümler)
     ...settings.customGroups.map((g): NavItem => { const kind = g.perEntity ? KIND[g.perEntity] : null; return { to: kind ? `/analiz/grup/${g.id}/1` : `/analiz/grup/${g.id}`, label: g.title.replace(/^\s*\d+(\.\d+)*\.?\s*/, ''), sayi: kind && c[kind].length > 1 ? c[kind].length : undefined, badge: 'yeni' } }),
   ]
+  // Kusur oranları ve mütalaa (modules/sorumluluk): raporda Sonuç'tan hemen önce
+  if (settings.enabledModules.includes('sorumluluk')) numarali.push({ to: KUSUR_YOLU, label: 'Kusur Oranları ve Mütalaa' })
   let no = 0
   return [
     { to: '/rapor/aciklamalar', label: 'Açıklamalar' },

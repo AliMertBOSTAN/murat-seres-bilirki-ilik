@@ -1,4 +1,4 @@
-/** Rapor bölümü: Sorumluluk ve Kusur Oranları (yalnız modülde "Rapora ekle" açıksa). */
+/** Rapor bölümü: Kusur Oranları ve Mütalaa (yalnız modülde "Rapora ekle" açıksa). */
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import type { RaporBlok } from '../types'
@@ -8,7 +8,7 @@ import { SR, kacinmaTemel, sorumlulukHesapla, type SorumlulukVeri } from './comp
 
 const f = (v: number | null | undefined, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? '—' : v.toLocaleString('tr-TR', { maximumFractionDigits: d }))
 const td = 'border border-black px-1.5 py-0.5'
-const BASLIK = 'SORUMLULUK VE KUSUR ORANLARI'
+const BASLIK = 'KUSUR ORANLARI VE MÜTALAA'
 const TABLO_BASLIKLARI = ['Sorumlu taraf', 'Suçun nevi', 'Kanaat puanı', 'Kusur oranı', 'Kusur durumu']
 const HESAPLANAN_NOTU = 'Oranlar hesaplanan değerlerdir; bilirkişi son oranları girilmemiştir.'
 const hakimNotu = () => `${SR.kanaat.hakimNotu} Bu değerlendirme bilgi amaçlıdır; kusur oranının takdiri mahkemeye aittir.`

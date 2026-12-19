@@ -1,3 +1,4 @@
+import { raporBasligi } from '@/lib/mahkeme'
 import { useEffect, useState } from 'react'
 import { useCaseStore } from '@/store/caseStore'
 import { listItems, PARTY_LABELS, REPORT_META } from '@/content'
@@ -75,7 +76,8 @@ export function GirisPage() {
             <Field label="İlçe" bilgi="Önce ili seçin; ilçe listesi seçilen ile göre gelir. İlçe nüfusu istatistik bölümünde kullanılır."><AramaliSecim options={getIlceler(c.dosya.il)} value={c.dosya.ilce ?? ''} onChange={(v) => { if (v !== (c.dosya.ilce ?? '')) setField('dosya.ilce', v) }} disabled={!c.dosya.il} placeholder={c.dosya.il ? 'İlçe yazın / seçin' : 'Önce il'} aria-label="İlçe" /></Field>
             <Field label="Mahalle / köy" bilgi="Seçilen ilçenin mahalle, köy ve mezraları listelenir; listede yoksa elle yazabilirsiniz." hint={mahalleler.length ? `${mahalleler.length} kayıt (mahalle, köy, mezra); listede yoksa elle yazılabilir` : c.dosya.ilce ? 'Bu ilçe için mahalle verisi yok; elle yazın.' : undefined}><AramaliSecim serbest options={mahalleler} value={c.dosya.mahalle ?? ''} onChange={(v) => setField('dosya.mahalle', v)} disabled={!c.dosya.ilce} aria-label="Mahalle / köy" /></Field>
             <p className="text-[11px] text-gri sm:col-span-2">İl / ilçe / mahalle kaza yerinin adresidir. Cadde / sokak, no / km, koordinat ve harita: <Link to="/dosya/veri#kazaYeri.adres" className="text-camgobegi hover:underline">Veri Girişi › Kaza Yer ve Zamanı</Link>.</p>
-            <div className="grid grid-cols-[88px_1fr] gap-2">
+            <div className="grid grid-cols-[120px_1fr] gap-2 sm:col-span-2 sm:grid-cols-[1fr_120px_1.6fr]">
+              <div className="max-sm:col-span-2"><Field label="Mahkemenin ili" bilgi="Görevlendiren mahkemenin bulunduğu il; kaza ilinden farklı olabilir. Seçerseniz rapor başlığında mahkemeden önce yazılır, boş bırakırsanız raporda yer almaz."><AramaliSecim options={ILLER} value={c.dosya.mahkemeIli ?? ''} onChange={(v) => { if (v !== (c.dosya.mahkemeIli ?? '')) setField('dosya.mahkemeIli', v) }} placeholder="İsteğe bağlı" aria-label="Mahkemenin ili" /></Field></div>
               <Field label="Mahkeme no" bilgi="Mahkemenin numarası (ör. 1. Ağır Ceza için 1)."><TextInput type="number" min={1} value={c.dosya.mahkemeNo ?? ''} onChange={(v) => setField('dosya.mahkemeNo', v === '' ? null : Number(v))} /></Field>
               <Field label="Mahkeme" bilgi="Görevlendiren mahkeme veya savcılık; raporun kapağında yazılır."><Select options={listItems('mahkeme', settings.listOverrides)} value={c.dosya.mahkemeAdi ?? ''} onChange={(v) => setField('dosya.mahkemeAdi', v)} /></Field>
             </div>
@@ -89,7 +91,7 @@ export function GirisPage() {
           </div>
           <div className="mt-4 rounded-lg bg-krem p-3 text-sm">
             <span className="etiket">Rapor başlığı (3!B8)</span>
-            <div className="font-display text-lg text-lacivert">{[c.dosya.mahkemeNo, c.dosya.mahkemeAdi, c.dosya.raporTuru].filter(Boolean).join(' ') || '—'}</div>
+            <div className="font-display text-lg text-lacivert">{raporBasligi(c.dosya) || '—'}</div>
           </div>
         </section>
         <aside className="space-y-4">

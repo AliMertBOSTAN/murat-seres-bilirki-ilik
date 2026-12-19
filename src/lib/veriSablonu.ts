@@ -16,6 +16,7 @@
  *   Listeler        her sütun bir seçenek listesi (başlık = Dosya/varlık sayfalarındaki "Liste" değeri)
  * Çoklu değerler " ; " ile ayrılır. Boş hücre "girilmedi" demektir.
  */
+import { ILLER } from '@/data/reference'
 import { BIRLESEN_ALANLAR } from '@/model/case'
 import { CONTENT_VERSION, INPUT_FIELDS, listItems } from '@/content'
 import { getPath, setPath } from '@/engine/path'
@@ -59,6 +60,7 @@ export function dosyaAlanlari(kolSayisi = SABLON_KOL_SAYISI): { path: string; bo
   }
   add('title', 'Dosya', 'Dosya başlığı', null, null)
   for (const g of FIELDS.giris) add(g.path, 'Giriş', g.label, g.listId, g.path === 'dosya.dosyaTuru' ? ['ceza', 'hukuk', 'savcilik', 'icra'] : null)
+  add('dosya.mahkemeIli', 'Giriş', 'Mahkemenin ili (isteğe bağlı)', null, ILLER)
   for (const f of FIELDS.grs1) if (f.kind === 'scalar' && !BIRLESEN_ALANLAR[f.path]) {
     add(f.path, f.section, f.label, f.listId, f.options)
     // yapısal adres parçaları (1.7 Adres bunlardan oluşur) ve konum Veri Girişi'nde 1.7 Adres'in yanında

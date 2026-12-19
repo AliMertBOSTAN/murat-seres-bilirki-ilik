@@ -1,3 +1,5 @@
+import { raporBasligi } from '@/lib/mahkeme'
+import { kusurGirildi, type SorumlulukVeri } from '@/modules/sorumluluk/compute'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { kartSayfalari, type SayfaOlcumu } from '@/lib/sayfalama'
 import { ARANMADI_BOLUMU, raporaGirenAranmadilar } from '@/engine/aranma'
@@ -160,7 +162,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const generatedAt = salt?.kayit.tarih ?? simdi
   const labelSet = (PARTY_LABELS as { sets: { id: string; labels: string[] }[] }).sets.find((s) => s.id === (c.dosya.dosyaTuru ?? 'ceza'))!
   const groups = raporGruplari(all, settings, order)
-  const title = [c.dosya.mahkemeNo, c.dosya.mahkemeAdi, c.dosya.raporTuru].filter(Boolean).join(' ')
+  const title = raporBasligi(c.dosya)
 
   // --- Rapor içeriği seçimi (Dosya'da saklanır: caseData.rapor) ---
   const bolumler = c.rapor?.bolumler ?? {}
@@ -288,6 +290,9 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
 
   // --- Eksikler: rapora dahil bölümler için doldurulmamış alanlar ---
   const eksikler = eksikleriBul(c, labelSet.labels, dahil, raporKartlari, etkinModuller.filter((m) => dahil(modulBolumId(m))))
+  // Oran / mütalaa yazılmış ama bölüm rapora alınmamış
+  const kusurModulu = etkinModuller.find((m) => m.manifest.id === 'sorumluluk')
+  if (kusurModulu && !(dahil(modulBolumId(kusurModulu)) && modulRapordaMi(c, kusurModulu)) && kusurGirildi(c.modules.sorumluluk as SorumlulukVeri | undefined)) eksikler.unshift({ id: 'kusur:raporda-degil', level: 'uyari', label: 'Kusur oranı / mütalaa girildi ama «Rapora ekle» kapalı', to: '/modul/sorumluluk' })
   const hataSayisi = eksikler.filter((e) => e.level === 'hata').length
 
   return (

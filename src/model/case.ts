@@ -12,7 +12,7 @@ export interface CaseData {
   updatedAt?: string
   settingsVersionHash: string
   contentVersion: string
-  dosya: { firma?: string; raporTuru?: string; personel?: string; il?: string; ilce?: string; mahalle?: string; mahkemeNo?: number | null; mahkemeAdi?: string; dosyaTuru?: DosyaTuru; dosyaNo?: string; suc?: string; [k: string]: unknown }
+  dosya: { firma?: string; raporTuru?: string; personel?: string; il?: string; ilce?: string; mahalle?: string; mahkemeNo?: number | null; /** Mahkemenin ili: kaza ilinden bağımsız, isteğe bağlı */ mahkemeIli?: string; mahkemeAdi?: string; dosyaTuru?: DosyaTuru; dosyaNo?: string; suc?: string; [k: string]: unknown }
   taraflar: Record<string, unknown>
   bilirkisi: { ad?: string; uzmanlik?: string; sicilNo?: string | number; [k: string]: unknown }
   gorevlendirme: Record<string, unknown>
