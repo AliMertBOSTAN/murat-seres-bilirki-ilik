@@ -12,6 +12,8 @@ import { listItems, loadLibraryRows, ALL_FACTORS, FACTOR_BY_ID } from '@/content
 import { somutListesi, tedbirListesi, delilListesi, coklaParcala } from '@/engine/st02'
 import { CokluSecim } from '@/ui/CokluSecim'
 import { DelilSecici } from './DelilSecici'
+import { EgimTahmini } from './EgimTahmini'
+import { EGIM_KARTI } from '@/engine/egim'
 import { EkBilirkisiIste } from './EkBilirkisiIste'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -129,6 +131,8 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
               {r.sinifKod && <span className="shrink-0 rounded bg-krem px-2 py-0.5 font-mono text-[11px] text-lacivert" title="Sınıf kodu">{r.sinifKod}</span>}
             </div>
           </div>
+
+          {def.id === EGIM_KARTI && <EgimTahmini />}
 
           {/* 4. NEDENSELLİK DERECESİ */}
           <div className={cn('rounded-lg border p-3', bosDerece ? 'border-amber-300 bg-amber-50/60' : 'border-krem-200 bg-white')}>

@@ -1,3 +1,4 @@
+import { EGIM_KARTI, egimNotu } from './egim'
 import { mutalaaTaslagi, takdirCumlesi } from '@/lib/mutalaaTaslagi'
 import { useMemo } from 'react'
 import { ALL_FACTORS, GROUP_ORDER, GROUP_META, GROUP_TITLES, CONTENT_VERSION, effectiveProfiles, listItems } from '@/content'
@@ -89,6 +90,7 @@ export function evaluateAll(caseData: CaseData, settings: Settings): Map<string,
       if (def.kosul && !kosulAcik(def, out.get(keyOf(def.kosul.ebeveyn, idx)))) continue // seçime bağlı ayrıntı kartı kapalı
       const entry = findEntry(caseData.factorEntries, def.id, idx)
       const k: EvaluatedCard = { def, entityIndex: idx, entry, result: evaluateFactor(def, entry, ctx) }
+      if (def.id === EGIM_KARTI && k.result.st02) { const not = egimNotu(caseData); if (not) k.result = { ...k.result, st02: { ...k.result.st02, egimNotu: not } } }
       // Hazır mütalaa: metin kayıtta değil, güncel seçimlerden kurulur
       if (entry?.mutalaaTaslak) k.entry = { ...entry, muteala: mutalaaTaslagi(k, entry.mutalaaTaslak, takdirCumlesi(caseData.dosya, settings.textOverrides)).metin }
       out.set(keyOf(def.id, idx), k)

@@ -128,12 +128,16 @@ describe('yönetici ayarı: çevrimiçi adres arama', () => {
   it('varsayılan kapalı; eski kayıtlı ayarlar kapalı gelir; yalnız true açar', () => {
     expect(ADRES_AYAR_VARSAYILAN.cevrimiciArama).toBe(false)
     expect(DEFAULT_SETTINGS.adres.cevrimiciArama).toBe(false)
-    expect(mergeSettings({}).adres).toEqual({ cevrimiciArama: false })
-    expect(mergeSettings({ adres: { cevrimiciArama: true } }).adres.cevrimiciArama).toBe(true)
+    expect(mergeSettings({}).adres).toEqual({ cevrimiciArama: false, egimHesabi: true })
+    expect(mergeSettings({ adres: { cevrimiciArama: true, egimHesabi: true } }).adres.cevrimiciArama).toBe(true)
     expect(adresAyarBirlestir({ cevrimiciArama: 'evet' as unknown as boolean }).cevrimiciArama).toBe(false)
   })
+  it('eğim hesabı varsayılan açık; yalnız yönetici kapatınca kapanır', () => {
+    expect(adresAyarBirlestir(undefined).egimHesabi).toBe(true)
+    expect(adresAyarBirlestir({ egimHesabi: false }).egimHesabi).toBe(false)
+  })
   it('değişiklik yayın listesinde etiketli görünür', () => {
-    const d = diffSettings(DEFAULT_SETTINGS, { ...DEFAULT_SETTINGS, adres: { cevrimiciArama: true } })
+    const d = diffSettings(DEFAULT_SETTINGS, { ...DEFAULT_SETTINGS, adres: { cevrimiciArama: true, egimHesabi: true } })
     expect(d.map((x) => x.label).join(' ')).toMatch(/Kaza yeri adresi ve konum/)
   })
 })

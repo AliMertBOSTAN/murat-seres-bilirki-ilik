@@ -6,7 +6,7 @@
 import { alanListesi, girdiSecenekleri } from '@/lib/listeKatalogu'
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { BIRLESEN_ALANLAR } from '@/model/case'
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
 import { veriGirisiMi } from '@/lib/yetki'
@@ -25,6 +25,7 @@ import { GunesAracGirisi, GunesKonumGirisi } from '@/modules/gunes-etkenligi/Ver
 import { AynaVeriGirisi } from '@/modules/ayna/ui'
 import { KavsakAracGirisi, KavsakDosyaGirisi, KavsakYayaGirisi } from '@/modules/kavsak/ui'
 import { IrVeriGirisi, KgmKaraNoktaGirisi } from '@/modules/istatistik-risk/ui'
+import { EgimTahmini } from '@/components/EgimTahmini'
 import { KazaYeriGirisi } from '@/components/adres/KazaYeriGirisi'
 import { MarkaRenkTipGirisi } from '@/components/MarkaRenkTipGirisi'
 import { tamAdresBirlestir } from '@/engine/adres'
@@ -280,6 +281,8 @@ export function VeriPage() {
                     </div>) })()
                 : f.path === 'dosya.il'
                 ? <KazaYeriGirisi key="kaza-yeri-adres" kutu={(p, node) => <AlanKutusu f={{ path: p }} path={p}>{node}</AlanKutusu>} />
+                : f.path === 'guzergah.dikey'
+                  ? <Fragment key={f.row}><AlanKutusu f={f} path={f.path}>{renderField(f, f.path)}</AlanKutusu><div className="sm:col-span-2 lg:col-span-3"><EgimTahmini /></div></Fragment>
                 : f.path === 'araclar[].markaRenkTip'
                   ? <div key={f.row} className="sm:col-span-2 lg:col-span-3"><AlanKutusu f={f} path={withIdx(f.path)}><MarkaRenkTipGirisi idx={idx} label={alanEtiketi(f.path, f.label)} source={settings.showExcelRefs ? `Grş 1!${ENTITY_COL(f, idx)}${f.row} ← ST.02 vtbn1 (5.1 / 5.2 / 5.3)` : undefined} /></AlanKutusu></div>
                   : <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}

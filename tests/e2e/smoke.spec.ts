@@ -1440,3 +1440,78 @@ test.describe('Hazır mütalaa — seçimler, dosya türü ve yönetici metni', 
     await expect(kutu.getByLabel('Ceza mahkemesi son cümlesi')).toHaveValue(/Sayın Mahkemenin\/Hâkimin takdirindedir\.$/)
   })
 })
+
+test.describe('Koordinattan yaklaşık eğim', () => {
+  const LAT = 39.9, LON = 32.8
+  const karo = (z: number) => { const n = 2 ** z, r = (LAT * Math.PI) / 180; return [((LON + 180) / 360) * n, ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n] }
+  /** Doğuya doğru %5 yükselen arazi ve noktadan geçen doğu–batı yolu (gerçek sunucuya gidilmez) */
+  async function sahteVeri(page: Page) {
+    const { deflateSync, crc32 } = await import('node:zlib') as typeof import('node:zlib') & { crc32: (b: Buffer) => number }
+    const { PbfWriter } = await import('pbf')
+    const parca = (tur: string, d: Buffer) => { const g = Buffer.concat([Buffer.from(tur), d]), b = Buffer.alloc(8 + g.length); b.writeUInt32BE(d.length, 0); g.copy(b, 4); b.writeUInt32BE(crc32(g), 4 + g.length); return b }
+    const [px] = karo(13), m = (156543.03392 * Math.cos((LAT * Math.PI) / 180)) / 2 ** 13
+    await page.route('https://s3.amazonaws.com/elevation-tiles-prod/**', (r) => {
+      const x = Number(/\/13\/(\d+)\//.exec(r.request().url())![1]), satir = Buffer.alloc(1 + 256 * 3)
+      for (let i = 0; i < 256; i++) { const v = 1000 + 0.05 * (x * 256 + i + 0.5 - px * 256) * m + 32768; satir[1 + i * 3] = Math.floor(v / 256); satir[2 + i * 3] = Math.floor(v % 256); satir[3 + i * 3] = Math.floor((v % 1) * 256) }
+      const ih = Buffer.alloc(13); ih.writeUInt32BE(256, 0); ih.writeUInt32BE(256, 4); ih.set([8, 2, 0, 0, 0], 8)
+      return r.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), parca('IHDR', ih), parca('IDAT', deflateSync(Buffer.concat(Array(256).fill(satir)))), parca('IEND', Buffer.alloc(0))]) })
+    })
+    const [, vy] = karo(14), zz = (n: number) => (n << 1) ^ (n >> 31)
+    await page.route('https://tiles.openfreemap.org/**', (r) => {
+      if (r.request().url().endsWith('/planet')) return r.fulfill({ json: { tiles: ['https://tiles.openfreemap.org/planet/t/{z}/{x}/{y}.pbf'] }, headers: { 'access-control-allow-origin': '*' } })
+      const y = Number(/\/(\d+)\.pbf$/.exec(r.request().url())![1]), w = new PbfWriter()
+      const katman = (ad: string, p: [string, string][]) => w.writeMessage(3, (_: unknown, l) => {
+        l.writeVarintField(15, 2); l.writeStringField(1, ad); l.writeVarintField(5, 4096)
+        l.writeMessage(2, (_f: unknown, f) => { f.writePackedVarint(2, p.flatMap((_x, i) => [i, i])); f.writeVarintField(3, 2); f.writePackedVarint(4, [9, zz(-64), zz(Math.round((vy - y) * 4096)), 10, zz(4224), zz(0)]) }, null)
+        for (const [k] of p) l.writeStringField(3, k)
+        for (const [, v] of p) l.writeMessage(4, (_v: unknown, q) => q.writeStringField(1, v), null)
+      }, null)
+      katman('transportation', [['class', 'primary']]); katman('transportation_name', [['class', 'primary'], ['name', 'Deneme Bulvarı']])
+      return r.fulfill({ body: Buffer.from(w.finish()), contentType: 'application/x-protobuf', headers: { 'access-control-allow-origin': '*' } })
+    })
+  }
+  test('Veri Girişi ve kartta aynı sonuç; not ve yöntem görünür; seçim değişmez; rapora yalnız işaretlenince girer', async ({ page }) => {
+    await login(page); await sahteVeri(page)
+    const istekler: string[] = []
+    page.on('request', (r) => { if (/amazonaws|openfreemap/.test(r.url())) istekler.push(r.url()) })
+    const blok = await yerZaman(page)
+    await blok.getByLabel('Enlem').fill(`${LAT}, ${LON}`)
+    await page.getByRole('tab', { name: /Yol/ }).first().click()
+    const kutu = page.getByTestId('egim-tahmini')
+    await expect(kutu).toContainText('doğal arazinin yaklaşık eğimidir')
+    await expect(kutu).toContainText('Köprü, viyadük, tünel')
+    await kutu.getByText('Nasıl hesaplanıyor?').click()
+    await expect(kutu).toContainText('açık yükseklik verisi ve internet gerekir')
+    expect(istekler).toEqual([]) // düğmeye basmadan istek yok
+    await kutu.getByRole('button', { name: 'Koordinattan hesapla' }).click()
+    await expect(kutu.getByTestId('egim-sonuc')).toContainText('Yaklaşık %5 — doğu yönünde gidişte çıkış, batı yönünde gidişte iniş')
+    await expect(kutu.getByTestId('egim-sonuc')).toContainText('Deneme Bulvarı')
+    expect(istekler.join(' ')).not.toMatch(/39[.,]9|32[.,]8/) // kesin koordinat gönderilmez
+    if (process.env.EKRAN) await kutu.screenshot({ path: `${process.env.EKRAN}/egim-veri.png` })
+    await page.locator('aside nav').locator('a[href^="/analiz/yol-elemanlari"]').first().click()
+    const kart = page.locator('[id="kart-yol-elemanlari.yolun-dikey-egimi-0"]')
+    await expect(kart.getByTestId('egim-sonuc')).toContainText('Yaklaşık %5')
+    await expect(kart.getByLabel('Mütalaa')).toHaveValue('')
+    const onizle = () => page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
+    const rapor = page.locator('[data-olc="yol-elemanlari.yolun-dikey-egimi#0"]')
+    await onizle(); await expect(rapor).toBeVisible(); await expect(rapor).not.toContainText('Yaklaşık eğim')
+    await page.locator('aside nav').locator('a[href^="/analiz/yol-elemanlari"]').first().click()
+    await kart.getByText(/Rapora not olarak ekle/).click()
+    await onizle(); await expect(rapor).toContainText('Yaklaşık eğim (not)'); await expect(rapor).toContainText('yerinde ölçüm değildir')
+  })
+  test('sunucuya ulaşılamazsa hata yazar, yön girilerek hesaplanır; 320 px taşmaz', async ({ page }) => {
+    await login(page); await sahteVeri(page)
+    await page.route('https://tiles.openfreemap.org/**', (r) => r.abort())
+    const blok = await yerZaman(page)
+    await blok.getByLabel('Enlem').fill(`${LAT}, ${LON}`)
+    await page.getByRole('tab', { name: /Yol/ }).first().click()
+    const kutu = page.getByTestId('egim-tahmini')
+    await kutu.getByRole('button', { name: 'Koordinattan hesapla' }).click()
+    await expect(kutu.getByRole('alert')).toContainText('Eğim hesaplanamadı')
+    await kutu.getByLabel('Yolun yönü').fill('270')
+    await kutu.getByRole('button', { name: 'Bu yönde hesapla' }).click()
+    await expect(kutu.getByTestId('egim-sonuc')).toContainText('Yaklaşık %5 — doğu yönünde gidişte çıkış')
+    await page.setViewportSize({ width: 320, height: 720 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  })
+})

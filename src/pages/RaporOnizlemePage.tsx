@@ -648,6 +648,7 @@ function St02Blok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
         {!kisa && <>
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">7. İnceleme durumu</td><td className="border-t border-black px-2 py-0.5">{[s.incelemeKod, s.incelemeDurumu].filter(Boolean).join(' — ')}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">8. Tedbir alma durumu</td><td className="border-t border-black px-2 py-0.5">{s.tedbirKod}{s.tedbirKod && s.tedbir && ' — '}{Y('st02.tedbir', s.tedbir)}</td></tr>
           {s.delilKodlari && <Row l="Delil kodları" v={Y('st02.delilKodlari', s.delilKodlari)} />}
+          {s.egimNotu && <Row l="Yaklaşık eğim (not)" v={Y('st02.egimNotu', s.egimNotu)} />}
           {/* Karttan kaldırılan eski seçim: yalnız üretildiği gün bu satırı taşıyan dondurulmuş kopyada görünür */}
           {suret && s.uzmanlik && <Row l="9. İlgili mühendislik alanı" v={Y('st02.uzmanlik', s.uzmanlik)} />}
           {(s.tamamlayici ?? []).map((t, i) => <Row key={`tm${i}`} l={`Tamamlayıcı açıklama${t.ad ? ` (${t.ad})` : ''}`} v={<>{t.aciklama && <p>{Y(`st02.tamamlayici[${i}].aciklama`, t.aciklama)}</p>}{t.nedensellik && <p><b>Nedensellik:</b> {Y(`st02.tamamlayici[${i}].nedensellik`, t.nedensellik)}</p>}{t.sorun && <p><b>Sorun:</b> {Y(`st02.tamamlayici[${i}].sorun`, t.sorun)}</p>}{t.sonuc && <p><b>Sonuç:</b> {Y(`st02.tamamlayici[${i}].sonuc`, t.sonuc)}</p>}</>} />)}

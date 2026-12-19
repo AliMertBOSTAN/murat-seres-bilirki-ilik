@@ -21,6 +21,9 @@ export function AdresAyarEditor({ settings, update }: { settings: Settings; upda
         varsayılan <b>kapalıdır</b>; kurumun KVKK değerlendirmesinden sonra açın. Kapalıyken il / ilçe seçimi, harita ortalama ve “Konumumu kullan” yerel çalışır.
         Harita altlığı (karolar) her durumda tile.openstreetmap.org'dan yüklenir.
       </p>
+      <Toggle checked={a.egimHesabi} onChange={(v) => update((s) => ({ adres: { ...adresAyarBirlestir(s.adres), egimHesabi: v } }))}
+        label="Koordinattan yaklaşık eğim hesabına izin ver (dikey eğim alanı ve kartı)" />
+      <p className="text-[11px] text-gri">Yalnız bilirkişi düğmeye basınca çalışır. Kesin koordinat gönderilmez: kaza yerini içeren harita karesi (birkaç km) yurt dışındaki açık veri sunucularından indirilir (AWS Open Data — yükseklik, OpenFreeMap — yol hattı), hesap tarayıcıda yapılır.</p>
     </div>
   )
 }

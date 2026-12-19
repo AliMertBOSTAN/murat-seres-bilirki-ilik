@@ -197,6 +197,8 @@ export interface AdresAyar {
    * koordinatı / sokak adresi üçüncü tarafa (yurt dışı sunucu) gider; kurum kararıyla açılmalıdır.
    */
   cevrimiciArama: boolean
+  /** Koordinattan yaklaşık eğim (engine/egim): yalnız düğmeyle; sunucular kesin koordinatı değil harita karesini görür. Varsayılan açık. */
+  egimHesabi: boolean
 }
-export const ADRES_AYAR_VARSAYILAN: AdresAyar = { cevrimiciArama: false }
-export const adresAyarBirlestir = (p: Partial<AdresAyar> | null | undefined): AdresAyar => ({ ...ADRES_AYAR_VARSAYILAN, ...(p ?? {}), cevrimiciArama: p?.cevrimiciArama === true })
+export const ADRES_AYAR_VARSAYILAN: AdresAyar = { cevrimiciArama: false, egimHesabi: true }
+export const adresAyarBirlestir = (p: Partial<AdresAyar> | null | undefined): AdresAyar => ({ ...ADRES_AYAR_VARSAYILAN, ...(p ?? {}), cevrimiciArama: p?.cevrimiciArama === true, egimHesabi: p?.egimHesabi !== false })

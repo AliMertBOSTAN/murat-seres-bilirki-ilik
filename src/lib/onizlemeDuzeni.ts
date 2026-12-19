@@ -31,7 +31,7 @@ export const satirYeri = (tablo: string, etiket: string) => `satir|${tablo}|${et
 
 const ALAN_ADI: Record<string, string> = {
   aciklama: 'Tanım / açıklama', nedensellik: 'Nedensellik tanımı', sorunAciklama: 'Sorun açıklama', kazadaDurumu: 'Kazada durumu', tespit: 'Tespit yöntemi',
-  'st02.sinifAciklama': 'Sınıf açıklaması', 'st02.teknikTanim': 'Teknik tanım', 'st02.uygulama': 'Uygulama', 'st02.somutTespit': 'Somut tespit', 'st02.tedbir': 'Tedbir', 'st02.delilKodlari': 'Delil kodları', 'st02.uzmanlik': 'İlgili mühendislik alanı',
+  'st02.sinifAciklama': 'Sınıf açıklaması', 'st02.teknikTanim': 'Teknik tanım', 'st02.uygulama': 'Uygulama', 'st02.somutTespit': 'Somut tespit', 'st02.tedbir': 'Tedbir', 'st02.delilKodlari': 'Delil kodları', 'st02.egimNotu': 'Yaklaşık eğim notu', 'st02.uzmanlik': 'İlgili mühendislik alanı',
 }
 const TABLO_ADI: Record<string, string> = { taraflar: 'Taraflar ve görevlendirme', 'yer-zaman': 'Kazanın yeri ve zamanı', kapak: 'Kapak', konu: 'İncelemenin konusu', yontem: 'Yöntem ve dayanaklar' }
 const alanAdi = (a: string) => ALAN_ADI[a] ?? (a.startsWith('st02.tamamlayici') ? 'Tamamlayıcı açıklama' : a)

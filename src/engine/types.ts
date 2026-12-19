@@ -88,7 +88,7 @@ export interface St02Content {
 /** somutTespitler: birden çok tespit (liste öğeleri + elle eklenenler); somutTespit eski tek değer (Excel F{t+16}) — geriye uyumluluk için "; " ile birleştirilmiş kopyası tutulur. */
 /** tedbirler / delilKodlari: çoklu seçim (liste + elle); tedbir eski tek değer (Excel F{t+20}) birleştirilmiş kopya. */
 export interface St02Entry { derece?: string; sinif?: string; somutTespit?: string; somutTespitler?: string[]; incelemeDurumu?: string; tedbir?: string; tedbirler?: string[]; delilKodlari?: string[]; /** eski "9. İlgili mühendislik alanı" seçimi: kartta artık seçilmez, metne ve canlı rapora girmez; eski dosyada ve dondurulmuş surette durur */ uzmanlik?: string[]; /** artık kullanılmıyor (eski dosyalarda bulunabilir) */ ornekGizli?: boolean }
-export interface St02Result { derece: string; teknikTanim: string; uygulama: string; sinifKod: string; sinifAd: string; sinifAciklama: string; somutTespit: string; somutKod: string; incelemeDurumu: string; incelemeKod: string; tedbir: string; tedbirKod: string; delilKodlari: string; uzmanlik?: string; tamamlayici?: TamamlayiciEslesme[] }
+export interface St02Result { derece: string; teknikTanim: string; uygulama: string; sinifKod: string; sinifAd: string; sinifAciklama: string; somutTespit: string; somutKod: string; incelemeDurumu: string; incelemeKod: string; tedbir: string; tedbirKod: string; delilKodlari: string; uzmanlik?: string; /** 2.14.2: koordinattan yaklaşık eğim notu (bilirkişi rapora eklediyse; engine/egim) */ egimNotu?: string; tamamlayici?: TamamlayiciEslesme[] }
 
 /** Birleşik bölümde (2. Yol ve Çevre Elemanları) eski şablon (v1 Yol ve Çevre) kartının ST-02 kartına eklenen metinleri. */
 export interface Tamamlayici {
