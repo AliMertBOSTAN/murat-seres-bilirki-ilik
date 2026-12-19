@@ -59,7 +59,12 @@ export function GirisPage() {
           <div className="w-full text-center">
             <ComboInput options={listItems('firma', settings.listOverrides)} value={c.dosya.firma ?? ''} onChange={(v) => setField('dosya.firma', v)} className="yazi-serbest !border-0 !bg-transparent text-center !font-display !text-2xl !font-semibold sm:!text-3xl !text-lacivert !shadow-none" aria-label="Kurum / firma" />
             <div className="hr-altin my-2" />
-            <Select options={listItems('rapor-turu', settings.listOverrides)} value={c.dosya.raporTuru ?? ''} onChange={(v) => setField('dosya.raporTuru', v)} className="yazi-serbest !border-0 !bg-transparent text-center !font-display !text-xl !text-bronz !shadow-none" aria-label="Rapor türü" />
+            {/* Uzun türler tek satırlık kutuda kesilmesin: metin sarılarak yazılır, seçim kutusu üstünde saydam durur */}
+            <div className="relative rounded-md px-7 py-1 focus-within:ring-2 focus-within:ring-camgobegi hover:bg-krem/60">
+              <div aria-hidden className="text-balance font-display text-xl leading-snug text-bronz">{c.dosya.raporTuru || 'Rapor türünü seçin'}</div>
+              <span aria-hidden className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-bronz">▾</span>
+              <Select options={listItems('rapor-turu', settings.listOverrides)} value={c.dosya.raporTuru ?? ''} onChange={(v) => setField('dosya.raporTuru', v)} className="absolute inset-0 !h-full !w-full cursor-pointer opacity-0" aria-label="Rapor türü" />
+            </div>
             <div className="mt-3 text-xs text-gri">Dok.No {meta.dokNo} · Rev. {meta.revizyonNo}</div>
           </div>
           <img src="/brand/tubir.png" alt="TÜBİR" className="h-16 w-auto object-contain sm:h-28" />

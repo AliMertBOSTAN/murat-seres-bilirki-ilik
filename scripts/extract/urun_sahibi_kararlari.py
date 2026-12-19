@@ -30,6 +30,10 @@ build_content.py sonunda çalışır; tek başına da çalıştırılabilir (`py
 19.12.2026 — Cinsiyet alanları mevcut cinsiyet listesine bağlanır
   Excel'de yaya cinsiyet hücresinin listesi (grs-1-i137-m137: ERKEK / KADIN / …) sürücü ve yaya cinsiyet alanlarına
   bağlanır; liste Ayarlar › Listeler'den düzenlenir (yönetici değişikliği bu listenin üstüne yazılır).
+
+19.12.2026 — Rapor türü seçenekleri
+  Excel listesinde (Tanım!E2:E7) iki tür ile anlamsız 1–4 sayıları vardı. Bilirkişi raporu, uzman görüşü, mahkeme istemi
+  ve kolluk istemi kalır; metin kapakta ve sayfa başlığında aynen yazıldığı için resmî yazı diliyle verilir.
 """
 import json
 import os
@@ -127,10 +131,21 @@ def apply(note=print):
 
     _birlestir(note)
     _belge_durumu(note)
+    _rapor_turu(note)
 
 
 CINSIYET_LISTESI = "grs-1-i137-m137"
 SURUCU_BELGE_DURUMU = ["Belgesi var", "Belge yetersiz", "Belgesi yok", "Geçici alımda", "Daimi iptal", "Belirsiz"]
+
+
+RAPOR_TURLERI = ["BİLİRKİŞİ RAPORUDUR", "UZMAN GÖRÜŞÜDÜR", "MAHKEME İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR", "KOLLUK İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR"]
+
+
+def _rapor_turu(note):
+    raw_l, ldata = _oku("content/core/lists/index.json")
+    ldata["lists"]["rapor-turu"].update(items=RAPOR_TURLERI, source="Ürün sahibi kararı (19.12.2026)")
+    if _yaz("content/core/lists/index.json", raw_l, ldata):
+        note("[ürün sahibi] listeler: rapor türü seçenekleri güncellendi")
 
 
 def _belge_durumu(note):

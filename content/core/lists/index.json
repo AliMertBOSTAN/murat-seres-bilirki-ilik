@@ -5824,14 +5824,12 @@
   },
   "rapor-turu": {
    "id": "rapor-turu",
-   "source": "Tanım!E2:E7",
+   "source": "Ürün sahibi kararı (19.12.2026)",
    "items": [
     "BİLİRKİŞİ RAPORUDUR",
     "UZMAN GÖRÜŞÜDÜR",
-    1,
-    2,
-    3,
-    4
+    "MAHKEME İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR",
+    "KOLLUK İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR"
    ],
    "usedBy": [],
    "named": true,
