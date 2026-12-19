@@ -8,7 +8,8 @@ import { KavsakAyarEditor } from './ayarlar/KavsakAyarEditor'
 import { IzAyarEditor } from './ayarlar/IzAyarEditor'
 import { IstatistikRiskEditor } from './ayarlar/IstatistikRiskEditor'
 import { AdresAyarEditor } from './ayarlar/AdresAyarEditor'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { ListelerPanel } from './ayarlar/ListelerPanel'
 import { useSettingsStore, DEFAULT_SETTINGS, type Settings, type EvidenceOverrides, type CustomGroup } from '@/store/settingsStore'
 import { bilinenGirdiYollari } from '@/lib/girdiYollari'
 import { alanEtiketi, cumleDuzeni } from '@/content/alanEtiketleri'
@@ -93,7 +94,7 @@ export function AyarlarPage() {
         {tab === 'yayin' && <YayinPanel token={token} username={authUser?.username ?? 'admin'} />}
         {tab === 'genel' && <Genel settings={settings} update={update} />}
         {tab === 'bilgi-bankasi' && <BilgiBankasi settings={settings} update={update} />}
-        {tab === 'listeler' && <Listeler settings={settings} update={update} />}
+        {tab === 'listeler' && <ListelerPanel settings={settings} update={update} />}
         {tab === 'kurallar' && <Kurallar settings={settings} update={update} />}
         {tab === 'katsayilar' && <Katsayilar settings={settings} update={update} />}
         {tab === 'referans' && <Referans />}
@@ -215,7 +216,7 @@ function buildChangeLog(settings: Settings, update: P['update']): LogRow[] {
   for (const id of settings.removedFactors) rows.push({ kaynak: 'Kaldırılan etken', alan: FACTOR_BY_ID.get(id)?.title ?? id, eski: 'bilgi bankasında', yeni: 'kaldırıldı', undo: () => update((s) => ({ removedFactors: s.removedFactors.filter((x) => x !== id) })) })
   for (const g of settings.customGroups) rows.push({ kaynak: 'Yeni bölüm', alan: g.title, eski: '—', yeni: 'eklendi', undo: () => update((s) => ({ customGroups: s.customGroups.filter((x) => x.id !== g.id) })) })
   for (const [id, items] of Object.entries(settings.listOverrides)) {
-    rows.push({ kaynak: 'Liste', alan: id, eski: short(LISTS[id]?.items.map(String).join(' | ')), yeni: short(items.join(' | ')), undo: () => update((s) => { const o = { ...s.listOverrides }; delete o[id]; return { listOverrides: o } }) })
+    rows.push({ kaynak: 'Liste', alan: listeAdi(id, LISTS[id]?.items ?? []), eski: short(LISTS[id]?.items.map(String).join(' | ')), yeni: short(items.join(' | ')), undo: () => update((s) => { const o = { ...s.listOverrides }; delete o[id]; return { listOverrides: o } }) })
   }
   for (const [key, text] of Object.entries(settings.textOverrides)) {
     const m = /^legal\.(\d+)\.(\d+)$/.exec(key), h = /^aciklama\.(ceza|hukuk|savcilik|icra|uzman)\.(kisa|ayrintili)$/.exec(key)
@@ -356,8 +357,12 @@ function St02Editor({ eff, setOv }: { eff: FactorDef; setOv: (p: Partial<FactorD
 
 function EtkenEditoru({ settings, update }: P) {
   const [q, setQ] = useState('')
-  const [group, setGroup] = useState<string>('yol-elemanlari')
-  const [sel, setSel] = useState<string | null>(null)
+  // Adresten açılan etken (?etken=…): kartlardaki ve Listeler'deki "düzenle" bağlantıları
+  const [sp] = useSearchParams()
+  const ilk = sp.get('etken')
+  const ilkDef = ilk ? ALL_FACTORS.find((f) => f.id === ilk) ?? settings.customFactors.find((f) => f.id === ilk) : undefined
+  const [group, setGroup] = useState<string>(ilkDef ? settings.contentOverrides[ilkDef.id]?.group ?? ilkDef.group : 'yol-elemanlari')
+  const [sel, setSel] = useState<string | null>(ilkDef?.id ?? null)
   const [yeni, setYeni] = useState(false)
   const groups = effectiveGroups(settings)
   const removed = useMemo(() => new Set(settings.removedFactors), [settings.removedFactors])
@@ -601,29 +606,6 @@ function listeAdi(id: string, items: (string | number)[]): string {
   if (k) return k.replace(/^Veri Girişi › /, '').replace(/^Kart /, '')
   const ilk = items.slice(0, 3).map(String).join(', ')
   return ilk ? `${ilk}${items.length > 3 ? '…' : ''}` : '(boş liste)'
-}
-const listeKullaniliyor = (id: string) => !!ADLI_LISTE[id] || listeKullanimi(id).length > 0
-
-function Listeler({ settings, update }: P) {
-  const [sel, setSel] = useState<string>('inceleme-durumu')
-  // Kullanılan listeler önce; hiçbir alanda kullanılmayan (kaynaktan kalan) listeler sonda ve soluk
-  const lists = Object.values(LISTS).sort((x, y) => Number(listeKullaniliyor(y.id)) - Number(listeKullaniliyor(x.id)))
-  const l = LISTS[sel]
-  const items = settings.listOverrides[sel] ?? l?.items.map(String) ?? []
-  return (
-    <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
-      <aside className="kart scroll-thin max-h-[70vh] overflow-y-auto p-2 text-sm">
-        {lists.map((x) => <button key={x.id} onClick={() => setSel(x.id)} className={`block w-full rounded px-2 py-1 text-left ${sel === x.id ? 'bg-camgobegi-100' : 'hover:bg-krem'}`}><span className={`text-[12px] ${listeKullaniliyor(x.id) ? '' : 'text-gri'}`}>{listeAdi(x.id, x.items)}</span><span className="block text-[10px] text-gri">{(settings.listOverrides[x.id] ?? x.items).length} öğe{listeKullaniliyor(x.id) ? '' : ' · kullanılmıyor'}</span></button>)}
-      </aside>
-      <section className="kart p-4">
-        {l && <>
-          <div className="mb-2 flex items-center justify-between"><h3 className="font-semibold text-lacivert">{listeAdi(l.id, l.items)}</h3>{settings.listOverrides[sel] && <button className="btn-ghost !py-0.5 text-xs" onClick={() => update((s) => { const o = { ...s.listOverrides }; delete o[sel]; return { listOverrides: o } })}>Varsayılana dön</button>}</div>
-          <TextArea value={items.join('\n')} onChange={(v) => update((s) => ({ listOverrides: { ...s.listOverrides, [sel]: v.split('\n') } }))} className="!min-h-[50vh] font-mono !text-xs" />
-          <p className="mt-1 text-[11px] text-gri">Her satır bir öğe. {listeKullanimi(l.id).length ? <>Kullanıldığı yerler: {listeKullanimi(l.id).join(' · ')}.</> : ADLI_LISTE[l.id] ? 'Kart ve form seçeneklerinde kullanılır.' : 'Bu liste şu an hiçbir giriş alanında ya da kartta kullanılmıyor (kaynak içerikten kalan liste).'} Liste kimliği: <code>{l.id}</code></p>
-        </>}
-      </section>
-    </div>
-  )
 }
 
 /* ───────────── Kural profilleri: düzenlenebilir matris ───────────── */

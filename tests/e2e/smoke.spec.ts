@@ -776,6 +776,49 @@ test.describe('İlgili mühendislik alanı ve örnek uygulama', () => {
   })
 })
 
+test.describe('Ayarlar › Listeler', () => {
+  test('arayıp bulunur, satır satır düzenlenir, formda hemen görünür; alandaki ✎ doğrudan listeyi açar', async ({ page }) => {
+    await login(page, 'admin', 'seres')
+    await page.goto('/ayarlar/listeler')
+    const ara = page.getByLabel('Liste ara'), kat = page.getByTestId('liste-katalogu'), duz = page.getByTestId('liste-duzenle')
+    await expect(ara).toBeFocused()
+    await ara.fill('yol tipi')
+    await kat.getByRole('button').first().click()
+    await expect(duz.getByRole('heading')).toContainText(/yolun tipi/i)
+    await duz.getByLabel('Yeni seçenek').fill('Meydan')
+    await duz.getByRole('button', { name: '+ Ekle' }).click()
+    await duz.getByLabel('Yeni seçenek').fill('meydan')
+    await expect(duz.getByRole('button', { name: '+ Ekle' })).toBeDisabled()
+    // Göründüğü yer bağlantısı → formdaki alanda yeni seçenek
+    await duz.getByRole('link', { name: /Veri Girişi/ }).first().click()
+    const alan = page.locator('[id="alan-yolCevre.yolTipi"]')
+    await alan.getByRole('link', { name: 'Seçenekleri düzenle' }).click()
+    await expect(duz.getByLabel(/^\d+\. seçenek$/).last()).toHaveValue('Meydan')
+    // Seçeneğin adıyla arama; değiştirme, sıra, silme
+    await ara.fill('orta okul')
+    await expect(kat).toContainText('içinde: Orta Okul')
+    await kat.getByRole('button').first().click()
+    await expect(duz.getByRole('heading')).toContainText(/öğrenim/i)
+    const satir = duz.getByLabel(/^\d+\. seçenek$/)
+    const n = await satir.count()
+    await satir.first().fill('İlkokul')
+    await duz.getByRole('button', { name: 'Aşağı taşı' }).first().click()
+    await expect(satir.nth(1)).toHaveValue('İlkokul')
+    await duz.getByRole('button', { name: 'İlkokul sil' }).click()
+    await expect(satir).toHaveCount(n - 1)
+    page.once('dialog', (d) => void d.accept())
+    await duz.getByRole('button', { name: 'Varsayılana dön' }).click()
+    await expect(satir).toHaveCount(n)
+    await expect(page.getByRole('button', { name: /^Yalnız değiştirdiklerim \(1\)$/ })).toBeVisible()
+  })
+  test('bilirkişi kalem işaretini görmez', async ({ page }) => {
+    await login(page)
+    await page.goto('/dosya/veri#yolCevre.yolTipi')
+    await expect(page.locator('[id="alan-yolCevre.yolTipi"]')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Seçenekleri düzenle' })).toHaveCount(0)
+  })
+})
+
 test.describe('Delil kodları başlığa göre', () => {
   test('kart kendi kodlarını gösterir; sistemden eklenir; bilirkişinin yazdığı kod yalnız bu raporda kalır', async ({ page }) => {
     await login(page)

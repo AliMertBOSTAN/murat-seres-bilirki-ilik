@@ -3,6 +3,8 @@
  * bölümler Excel'deki sırayla: Taraflar · 1. Kaza yer ve zamanı · 2–3. Gün, hava, yol elemanları · 4. Sürücüler · 5. Araçlar · 6. Yayalar · 7. Yolcular.
  * Yeni Excel'de bulunmayan v1 alanları (plaka, model yılı, oluş şekli…) "v1 alanları" anahtarıyla açılır; v1 kartları ve modüller bunları okumaya devam eder.
  */
+import { alanListesi, girdiSecenekleri } from '@/lib/listeKatalogu'
+import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { BIRLESEN_ALANLAR } from '@/model/case'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -207,7 +209,8 @@ export function VeriPage() {
     if (path === 'kazaYeri.tarih') return <Field label={label} bilgi={bilgi} source={source} hint={formatDateTR(c.kazaYeri.tarih)}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
     if (path === 'kazaYeri.saat' || /^istatistik\.saatler\./.test(path)) return <Field label={label} bilgi={bilgi} source={source}><TextInput type="time" value={String(value ?? '').slice(0, 5)} onChange={set} /></Field>
     if (/dogumTarihi|Bitis$|fenniMuayene/i.test(path)) return <Field label={label} bilgi={bilgi} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
-    const options = f.listId ? (listItems(f.listId, settings.listOverrides)) : (f.options ?? f.localOptions ?? [])
+    const options = girdiSecenekleri({ ...f, st02FactorId: f.st02FactorId ?? null }, settings)
+    const liste = alanListesi({ ...f, st02FactorId: f.st02FactorId ?? null })
     const st02 = f.st02FactorId ? FACTOR_BY_ID.get(f.st02FactorId) : undefined
     // Seçime bağlı alan (ör. Düz yol / Eğimli yol / Virajlı yol): yalnız üst alandaki seçim gerektiriyorsa açılır
     if (st02?.kosul) {
@@ -231,7 +234,7 @@ export function VeriPage() {
       // Field bir <label>; iç içe label kutucuk tıklamasını bozar → başlık ayrı
       return (
         <div>
-          <span className="mb-1 flex items-baseline justify-between gap-2"><span className="inline-flex items-center gap-1 text-xs font-semibold text-lacivert">{label}{bilgi && <Bilgi>{bilgi}</Bilgi>}</span>{settings.showExcelRefs && <span className="font-mono text-[10px] text-gri">{source} · çoklu seçim</span>}</span>
+          <span className="mb-1 flex items-baseline justify-between gap-2"><span className="inline-flex items-center gap-1 text-xs font-semibold text-lacivert">{label}{bilgi && <Bilgi>{bilgi}</Bilgi>}<ListeBaglantisi liste={liste} /></span>{settings.showExcelRefs && <span className="font-mono text-[10px] text-gri">{source} · çoklu seçim</span>}</span>
           <div className="rounded-md border border-krem-200 bg-white p-2" data-testid="coklu-secim" data-path={path}>
             <CokluSecim items={items} value={secili} cols={2} placeholder="Listede yoksa yazın…" unitLabel="seçili"
               onChange={(list) => { const t = [...new Set(list.map(metne))]; set(t.length ? t.join(COKLU_AYRAC) : undefined) }} />
@@ -240,8 +243,8 @@ export function VeriPage() {
         </div>
       )
     }
-    if (options.length > 0 && LISTEDEN_SECIM.has(f.path)) return <Field label={label} bilgi={bilgi} source={source} hint={hint}><Select options={options.map(String)} value={value ?? ''} onChange={(v) => set(v || undefined)} aria-label={label} /></Field>
-    if (options.length > 0) return <Field label={label} bilgi={bilgi} source={`${source}${f.listId ? ' ← ' + f.listId : st02 ? ' ← Tanım bloğu' : ''}`} hint={hint}><ComboInput options={options} value={value ?? ''} onChange={set} /></Field>
+    if (options.length > 0 && LISTEDEN_SECIM.has(f.path)) return <Field liste={liste} label={label} bilgi={bilgi} source={source} hint={hint}><Select options={options.map(String)} value={value ?? ''} onChange={(v) => set(v || undefined)} aria-label={label} /></Field>
+    if (options.length > 0) return <Field liste={liste} label={label} bilgi={bilgi} source={`${source}${f.listId ? ' ← ' + f.listId : st02 ? ' ← Tanım bloğu' : ''}`} hint={hint}><ComboInput options={options} value={value ?? ''} onChange={set} /></Field>
     return <Field label={label} bilgi={bilgi} source={source} hint={hint}><TextInput value={value ?? ''} onChange={set} type={/modelYili|motorGucu|hiz$|frenUzunlugu|azamiHiz|daireNo|yolcuAdedi|belgeNo|boy$|kilo$/i.test(path) ? 'number' : 'text'} /></Field>
   }
 

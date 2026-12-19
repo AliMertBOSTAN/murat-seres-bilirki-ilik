@@ -1,3 +1,4 @@
+import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { raporBasligi } from '@/lib/mahkeme'
 import { mahkemeSablonuMu, RAPOR_DUZENI } from '@/lib/mahkemeSablonu'
 import { useEffect, useState } from 'react'
@@ -66,6 +67,7 @@ export function GirisPage() {
               <span aria-hidden className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-bronz">▾</span>
               <Select options={listItems('rapor-turu', settings.listOverrides)} value={c.dosya.raporTuru ?? ''} onChange={(v) => setField('dosya.raporTuru', v)} className="absolute inset-0 !h-full !w-full cursor-pointer opacity-0" aria-label="Rapor türü" />
             </div>
+            <div className="mt-1"><ListeBaglantisi liste="rapor-turu" metin="Rapor türü seçenekleri" /> <ListeBaglantisi liste="firma" metin="Firma seçenekleri" /></div>
             <div className="mt-3 text-xs text-gri">Dok.No {meta.dokNo} · Rev. {meta.revizyonNo}</div>
           </div>
           <img src="/brand/tubir.png" alt="TÜBİR" className="h-16 w-auto object-contain sm:h-28" />
@@ -77,7 +79,7 @@ export function GirisPage() {
           <h2 className="mb-4 text-xl font-semibold text-lacivert">Dosya kimliği</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Dosya başlığı (uygulama içi)"><TextInput value={c.title} onChange={setTitle} /></Field>
-            <Field label="Personel adı (bilirkişi)" bilgi="Raporu hazırlayan kişi. Veri Girişi'ndeki bilirkişi adı boş bırakılırsa raporda bu ad kullanılır." hint="Bilirkişi adı ayrıca girilmezse raporda bu ad kullanılır."><ComboInput options={listItems('personel', settings.listOverrides)} value={c.dosya.personel ?? ''} onChange={(v) => setField('dosya.personel', v)} /></Field>
+            <Field liste="personel" label="Personel adı (bilirkişi)" bilgi="Raporu hazırlayan kişi. Veri Girişi'ndeki bilirkişi adı boş bırakılırsa raporda bu ad kullanılır." hint="Bilirkişi adı ayrıca girilmezse raporda bu ad kullanılır."><ComboInput options={listItems('personel', settings.listOverrides)} value={c.dosya.personel ?? ''} onChange={(v) => setField('dosya.personel', v)} /></Field>
             <Field label="İl" bilgi={`Kazanın olduğu il. İlçe ve mahalle listeleri buna göre gelir (güncel il / ilçe / mahalle verisi, ${IL_ILCE_VERSION}).`}><AramaliSecim options={ILLER} value={c.dosya.il ?? ''} onChange={(v) => { if (v !== (c.dosya.il ?? '')) setField('dosya.il', v) }} placeholder="İl yazın / seçin" aria-label="İl" /></Field>
             <Field label="İlçe" bilgi="Önce ili seçin; ilçe listesi seçilen ile göre gelir. İlçe nüfusu istatistik bölümünde kullanılır."><AramaliSecim options={getIlceler(c.dosya.il)} value={c.dosya.ilce ?? ''} onChange={(v) => { if (v !== (c.dosya.ilce ?? '')) setField('dosya.ilce', v) }} disabled={!c.dosya.il} placeholder={c.dosya.il ? 'İlçe yazın / seçin' : 'Önce il'} aria-label="İlçe" /></Field>
             <Field label="Mahalle / köy" bilgi="Seçilen ilçenin mahalle, köy ve mezraları listelenir; listede yoksa elle yazabilirsiniz." hint={mahalleler.length ? `${mahalleler.length} kayıt (mahalle, köy, mezra); listede yoksa elle yazılabilir` : c.dosya.ilce ? 'Bu ilçe için mahalle verisi yok; elle yazın.' : undefined}><AramaliSecim serbest options={mahalleler} value={c.dosya.mahalle ?? ''} onChange={(v) => setField('dosya.mahalle', v)} disabled={!c.dosya.ilce} aria-label="Mahalle / köy" /></Field>
@@ -85,7 +87,7 @@ export function GirisPage() {
             <div className="grid grid-cols-[120px_1fr] gap-2 sm:col-span-2 sm:grid-cols-[1fr_120px_1.6fr]">
               <div className="max-sm:col-span-2"><Field label="Mahkemenin ili" bilgi="Görevlendiren mahkemenin bulunduğu il; kaza ilinden farklı olabilir. Seçerseniz rapor başlığında mahkemeden önce yazılır, boş bırakırsanız raporda yer almaz."><AramaliSecim options={ILLER} value={c.dosya.mahkemeIli ?? ''} onChange={(v) => { if (v !== (c.dosya.mahkemeIli ?? '')) setField('dosya.mahkemeIli', v) }} placeholder="İsteğe bağlı" aria-label="Mahkemenin ili" /></Field></div>
               <Field label="Mahkeme no" bilgi="Mahkemenin numarası (ör. 1. Ağır Ceza için 1)."><TextInput type="number" min={1} value={c.dosya.mahkemeNo ?? ''} onChange={(v) => setField('dosya.mahkemeNo', v === '' ? null : Number(v))} /></Field>
-              <Field label="Mahkeme" bilgi="Görevlendiren mahkeme veya savcılık; raporun kapağında yazılır."><Select options={listItems('mahkeme', settings.listOverrides)} value={c.dosya.mahkemeAdi ?? ''} onChange={(v) => setField('dosya.mahkemeAdi', v)} /></Field>
+              <Field liste="mahkeme" label="Mahkeme" bilgi="Görevlendiren mahkeme veya savcılık; raporun kapağında yazılır."><Select options={listItems('mahkeme', settings.listOverrides)} value={c.dosya.mahkemeAdi ?? ''} onChange={(v) => setField('dosya.mahkemeAdi', v)} /></Field>
             </div>
             <Field label="Dosya türü" bilgi="Ceza, hukuk, savcılık ya da icra. Taraf başlıkları buna göre değişir (ör. ceza: sanık / müşteki, hukuk: davacı / davalı); hukuk dosyasında sigorta incelemesi önerilir." hint="Mahkeme seçilince kendiliğinden gelir; gerekirse değiştirin. Taraf başlıkları ve Açıklamalar sayfası buna göre değişir.">
               <Select options={sets.map((s) => ({ value: s.id, label: s.title }))} value={c.dosya.dosyaTuru ?? 'ceza'} onChange={(v) => setField('dosya.dosyaTuru', v as DosyaTuru)} placeholder="Dosya türü" />
@@ -94,7 +96,7 @@ export function GirisPage() {
               <Select options={[{ value: 'mahkeme', label: `${RAPOR_DUZENI.mahkeme} — ${(sets.find((s) => s.id === (c.dosya.dosyaTuru ?? 'ceza')) ?? sets[0]).title.trim()}` }, { value: 'serbest', label: RAPOR_DUZENI.serbest }]} value={mahkemeSablonuMu(c) ? 'mahkeme' : 'serbest'} onChange={(v) => { if (v) setField('rapor.sablon', v) }} />
             </Field>
             <Field label="Dosya no" bilgi="Mahkeme / savcılık dosya numarası (ör. 2025/216 Esas). Kapakta ve her sayfanın başlığında yazılır."><TextInput value={c.dosya.dosyaNo ?? ''} onChange={(v) => setField('dosya.dosyaNo', v)} placeholder="2025/216 ESAS" /></Field>
-            <Field label="Suçun konusu" bilgi="Dosyadaki suç ya da uyuşmazlık konusu (ör. taksirle yaralama). Rapor girişinde yazılır." hint="Listeden seçin; ana başlıklar da seçilebilir.">
+            <Field liste="suc-turu" label="Suçun konusu" bilgi="Dosyadaki suç ya da uyuşmazlık konusu (ör. taksirle yaralama). Rapor girişinde yazılır." hint="Listeden seçin; ana başlıklar da seçilebilir.">
               <Select options={listItems('suc-turu', settings.listOverrides).map((s) => ({ value: s, label: /^\d\./.test(s) ? `▸ ${s}` : `   ${s}` }))} value={c.dosya.suc ?? ''} onChange={(v) => setField('dosya.suc', v)} />
             </Field>
           </div>

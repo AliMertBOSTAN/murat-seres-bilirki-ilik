@@ -5,6 +5,7 @@
 import { useState } from 'react'
 import { listItems } from '@/content'
 import { useSettingsStore } from '@/store/settingsStore'
+import { ListeBaglantisi } from './ListeBaglantisi'
 import { cn } from '@/ui/cn'
 
 const coz = (s: string) => { const i = s.indexOf(':'); return i < 0 ? { ad: s.trim(), kapsam: '' } : { ad: s.slice(0, i).trim(), kapsam: s.slice(i + 1).trim() } }
@@ -18,7 +19,7 @@ export function UzmanlikSecici({ value, onChange }: { value: string[]; onChange:
   const secili = hepsi.filter((a) => a.kapsam && value.includes(a.ad))
   return (
     <div className="rounded-lg border border-krem-200 bg-white p-3" data-testid="uzmanlik-alani">
-      <span className="etiket">9. İlgili mühendislik alanı <span className="font-normal normal-case tracking-normal text-gri">(bu konuyu inceleyecek uzmanlık; birden çok seçilebilir)</span></span>
+      <span className="etiket">9. İlgili mühendislik alanı <span className="font-normal normal-case tracking-normal text-gri">(bu konuyu inceleyecek uzmanlık; birden çok seçilebilir)</span><ListeBaglantisi liste="uzmanlik-alani" /></span>
       <div className="mt-1.5 flex flex-wrap gap-1.5">
         {hepsi.map((a) => {
           const on = value.includes(a.ad)

@@ -146,7 +146,8 @@ function Pencere({ onKapat }: { onKapat: () => void }) {
 }
 
 function SoruKutusu({ s, deger, onChange, sinir }: { s: Soru; deger: unknown; onChange: (v: unknown) => void; sinir: number }) {
-  const secenekler = s.tur === 'liste' ? listItems(s.listId).map((x) => ({ deger: String(x), ad: String(x) })) : s.secenekler ?? []
+  const listeler = useSettingsStore((x) => x.settings.listOverrides)
+  const secenekler = s.tur === 'liste' ? listItems(s.listId, listeler).map((x) => ({ deger: String(x), ad: String(x) })) : s.secenekler ?? []
   return (
     <div className="rounded-lg border border-krem-200 bg-white p-3" data-soru={s.id}>
       <div className="text-sm font-semibold text-lacivert">{s.baslik}</div>

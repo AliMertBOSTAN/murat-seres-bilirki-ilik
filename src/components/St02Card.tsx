@@ -3,6 +3,7 @@
  * Bölümler Excel'deki sırayla: 1. Tanım · 2. Kaç nedenselliği var · 3. Nedensellik tanımı · 4. Nedensellik derecesi (→ durum) ·
  * 5. Durum sınıflandırması · 6. Somut tespitler · 7. İnceleme durumu · 8. Tedbir alma durumu · Mütalaa · Sorumlu / Hâkim-Savcı tespiti.
  */
+import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { FactorDef, FactorEntry, FactorResult, St02Entry } from '@/engine/types'
@@ -106,7 +107,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           {/* 5. DURUM SINIFLANDIRMASI */}
           <div className="rounded-lg border border-krem-200 bg-white p-3">
             <div className="mb-1 flex items-center justify-between">
-              <span className="etiket">5. Durum sınıflandırması</span>
+              <span className="etiket">5. Durum sınıflandırması<ListeBaglantisi liste={def.id} /></span>
               {inputPath && <Link to={`/dosya/veri#${inputPath}`} className="text-[11px] text-camgobegi hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-xs" title={`${INPUT_LABELS[vs.path ?? ''] ?? vs.path} alanına git`}>{settings.showExcelRefs ? `Grş 1 ${vs.cell?.replace("'Grş 1'!", '')}` : 'Veri Girişi'}: {String(result.value ?? '') || '—'}</Link>}
             </div>
             {st.kademeli && gruplar.length > 1 ? (
@@ -156,6 +157,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           <ModuleSuggestionStrip def={def} entityIndex={entityIndex} result={result} entry={entry} />
           {/* 6 / 7 / 8 */}
           <div className="rounded-lg border border-krem-200 bg-white p-3">
+            <ListeBaglantisi etken={def.id} metin="Bu kartın tespit, tedbir ve delil listelerini düzenle" />
             <CokluSecim label="6. Somut tespitler" items={st.somutTespitler} value={somutListesi(e)} onChange={(list) => patchSt({ somutTespitler: list, somutTespit: list.join('; ') })} source={src('F', 16)} placeholder="Elle tespit ekle…" emptyText="Bu blokta liste yok; tespiti elle ekleyin." unitLabel="tespit seçili" />
             <KodluSecim label="7. İnceleme durumu" items={st.incelemeDurumlari} value={e.incelemeDurumu} onChange={(v) => patchSt({ incelemeDurumu: v })} source={src('F', 18)} />
             <CokluSecim label="8. Tedbir alma durumu" items={st.tedbirler} value={tedbirListesi(e)} onChange={(list) => patchSt({ tedbirler: list, tedbir: list.join('; ') })} source={src('F', 20)} placeholder="Elle tedbir ekle…" emptyText="Bu blokta liste yok; tedbiri elle ekleyin." unitLabel="tedbir seçili" />
@@ -166,8 +168,8 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           </div>
           <UzmanlikSecici value={e.uzmanlik ?? []} onChange={(uzmanlik) => patchSt({ uzmanlik })} />
           <div className="grid gap-2 sm:grid-cols-2">
-            <div><span className="etiket">Sorumlu Tespiti</span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>
-            <div><span className="etiket">Hâkim / Savcı Tespit</span><Select options={hakimList} value={entry?.hakimSavciTespit ?? ''} onChange={(v) => patch({ hakimSavciTespit: v })} className="!text-xs" /></div>
+            <div><span className="etiket">Sorumlu Tespiti<ListeBaglantisi liste="sorumlu" /></span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>
+            <div><span className="etiket">Hâkim / Savcı Tespit<ListeBaglantisi liste="hakim-savci-tespit" /></span><Select options={hakimList} value={entry?.hakimSavciTespit ?? ''} onChange={(v) => patch({ hakimSavciTespit: v })} className="!text-xs" /></div>
           </div>
           {def.tamamlayicilar?.length ? <Tamamlayicilar def={def} eslesen={r.tamamlayici ?? []} /> : null}
           {(st.ekTablolar?.length || st.ekMetinler?.length) ? <KontrolTablolari st={st} /> : null}

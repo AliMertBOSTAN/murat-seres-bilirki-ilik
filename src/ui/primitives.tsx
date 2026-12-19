@@ -1,3 +1,4 @@
+import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { type ReactNode, type SelectHTMLAttributes, type InputHTMLAttributes, type TextareaHTMLAttributes, useId } from 'react'
 import { cn } from './cn'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -21,12 +22,12 @@ export function Bilgi({ children, className }: { children: ReactNode; className?
   )
 }
 
-export function Field({ label, hint, children, className, source, bilgi }: { label: ReactNode; hint?: ReactNode; children: ReactNode; className?: string; source?: string; bilgi?: ReactNode }) {
+export function Field({ label, hint, children, className, source, bilgi, liste }: { /** yöneticiye: seçeneklerin düzenlendiği liste */ liste?: string | null; label: ReactNode; hint?: ReactNode; children: ReactNode; className?: string; source?: string; bilgi?: ReactNode }) {
   const showRefs = useSettingsStore((s) => s.settings.showExcelRefs)
   return (
     <label className={cn('block', className)}>
       <span className="mb-1 flex items-baseline justify-between gap-2">
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-lacivert">{label}{bilgi && <Bilgi>{bilgi}</Bilgi>}</span>
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-lacivert">{label}{bilgi && <Bilgi>{bilgi}</Bilgi>}{liste && <ListeBaglantisi liste={liste} />}</span>
         {source && showRefs && <span className="font-mono text-[10px] text-gri" title="Kaynak">{source}</span>}
       </span>
       {children}

@@ -1,3 +1,4 @@
+import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { FactorDef, FactorEntry, FactorResult } from '@/engine/types'
@@ -137,7 +138,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
         <div className="space-y-4">
           <ModuleSuggestionStrip def={def} entityIndex={entityIndex} result={result} entry={entry} />
           <div className="rounded-lg border border-krem-200 bg-white p-3">
-            <span className="etiket mb-2 block">Tespit Yöntemi</span>
+            <span className="etiket mb-2 block">Tespit Yöntemi<ListeBaglantisi liste="tespit-yontemi" /></span>
             <YontemSecimi secenekler={yontemList} value={yontemleriOku(tespit.yontemler)} onChange={(y) => patch({ tespit: { ...tespit, yontemler: y } })} />
             <div className="mt-3">
               <DelilSecici def={def} label="Delil kodu" value={delilKodlariOku(tespit.delilKodu)} onChange={(list) => patch({ tespit: { ...tespit, delilKodu: delilKodlariYaz(list) } })} />
@@ -152,8 +153,8 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
             </div>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
-            <div><span className="etiket">Sorumlu Tespiti</span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>
-            <div><span className="etiket">Hâkim / Savcı Tespit</span><Select options={hakimList} value={entry?.hakimSavciTespit ?? ''} onChange={(v) => patch({ hakimSavciTespit: v })} className="!text-xs" /></div>
+            <div><span className="etiket">Sorumlu Tespiti<ListeBaglantisi liste="sorumlu" /></span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>
+            <div><span className="etiket">Hâkim / Savcı Tespit<ListeBaglantisi liste="hakim-savci-tespit" /></span><Select options={hakimList} value={entry?.hakimSavciTespit ?? ''} onChange={(v) => patch({ hakimSavciTespit: v })} className="!text-xs" /></div>
           </div>
           <Ekler def={def} entityIndex={entityIndex} entry={entry} />
           {warnings.length > 0 && <ul className="space-y-1 text-[11px] text-amber-800">{warnings.map((w, i) => <li key={i}>⚠ {w}</li>)}</ul>}
