@@ -12,7 +12,7 @@ import { groupTitle } from '@/engine/selectors'
 import { CONTENT_VERSION, effectiveEvidenceCodes, type EvidenceCode } from '@/content'
 import { tespitCumlesi } from './tespit'
 import { eqTR, formatDateTR } from '@/engine/excel-compat'
-import { legalParagraphs, legalVariant } from '@/pages/AciklamalarPage'
+import { aciklamaParagraflari } from './aciklamaMetinleri'
 import { normatifRaporModeli } from '@/components/NormatifPanel'
 import { keyOf } from '@/engine/selectors'
 import { fotoEtiketi, fotoNoMetni, tarafSatirlari, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
@@ -79,7 +79,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         break
       }
       case 'aciklamalar':
-        out.push({ tur: 'baslik', metin: 'AÇIKLAMALAR' }, ...legalParagraphs(legalVariant(c.dosya.raporTuru), settings.textOverrides).map((p): DocxBlok => ({ tur: 'paragraf', metin: p.trim() })))
+        out.push({ tur: 'baslik', metin: 'AÇIKLAMALAR' }, ...aciklamaParagraflari(c, settings.textOverrides).map((p): DocxBlok => ({ tur: 'paragraf', metin: p })))
         break
       case 'yer-zaman':
         out.push({ tur: 'baslik', metin: b.baslik ?? '1. KAZANIN YERİ VE ZAMANI' }, { tur: 'tablo', satirlar: mahkeme ? mahkemeYerZaman(c) : yerZamanSatirlari(c), etiketSutunu: true })

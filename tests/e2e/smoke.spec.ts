@@ -591,6 +591,36 @@ test.describe('Mahkeme rapor şablonu', () => {
   })
 })
 
+test.describe('Açıklamalar metni', () => {
+  test('mahkemeye özel hazır metin seçilir; bilirkişi kendi metnini yazar, hazır metne dönüp geri gelebilir; rapora girer', async ({ page }) => {
+    await login(page)
+    await page.getByRole('combobox', { name: /^Mahkeme(?! no|nin)/ }).selectOption('ASLİYE HUKUK MAHKEMESİ')
+    await page.locator('aside nav').getByRole('link', { name: 'Açıklamalar', exact: true }).click()
+    const metin = page.getByTestId('aciklama-onizleme')
+    await expect(page.getByRole('radio', { name: /Tarafsız — kısa/ })).toBeChecked()
+    await expect(metin).toContainText('Asliye Hukuk Mahkemesi tarafından')
+    await expect(metin).not.toContainText('itiraz')
+    await page.getByRole('radio', { name: /Tarafsız — ayrıntılı/ }).check()
+    await expect(metin).toContainText('6100 sayılı Hukuk Muhakemeleri Kanunu’nun 279. maddesinin')
+    await page.getByRole('button', { name: 'Bu metni düzenle' }).click()
+    const kutu = page.getByLabel('Kendi açıklama metnim')
+    await expect(kutu).toHaveValue(/279\. maddesinin/)
+    await kutu.fill('Kendi giriş yazım.')
+    await page.getByRole('button', { name: 'Takdir makamı (“mahkemeye” …)' }).click()
+    await expect(metin).toContainText('Kendi giriş yazım. mahkemeye')
+    await kutu.fill('Kendi giriş yazım.')
+    await page.getByRole('radio', { name: /Tarafsız — kısa/ }).check()
+    await expect(metin).not.toContainText('Kendi giriş yazım.')
+    await page.getByRole('radio', { name: /Kendi metnim/ }).check()
+    await expect(metin).toContainText('Kendi giriş yazım.')
+    await expect(page.getByTestId('aciklama-raporda-degil')).toBeVisible()
+    await page.getByRole('switch').first().click()
+    await expect(page.getByTestId('aciklama-raporda-degil')).toHaveCount(0)
+    await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
+    await expect(page.locator('.belge').getByText('Kendi giriş yazım.')).toBeVisible()
+  })
+})
+
 test.describe('Delil kodları başlığa göre', () => {
   test('kart kendi kodlarını gösterir; sistemden eklenir; bilirkişinin yazdığı kod yalnız bu raporda kalır', async ({ page }) => {
     await login(page)

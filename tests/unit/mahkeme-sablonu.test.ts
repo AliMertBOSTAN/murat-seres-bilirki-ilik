@@ -94,8 +94,8 @@ describe('Mahkeme rapor şablonu', () => {
   it('giriş yazısı yalnız seçilirse girer; metinler ve sorular yerinde; uzman görüşü adı', () => {
     const c = ornek(), all = evaluateAll(c, settings)
     const m = raporModeli(c, ozet, all, settings).map(metin)
-    expect(m.join('\n')).not.toContain('Yargıtay 15. Hukuk Dairesi')
-    expect(raporModeli(c, ozet, all, settings, secim({ 'giris-yazisi': true })).map(metin).join('\n')).toContain('Yargıtay 15. Hukuk Dairesi')
+    expect(m.join('\n')).not.toContain('yapılan görevlendirme üzerine')
+    expect(raporModeli(c, ozet, all, settings, secim({ 'giris-yazisi': true })).map(metin).join('\n')).toContain('yapılan görevlendirme üzerine')
     expect(soruListesi(c)).toEqual(['Hız sınırı aşıldı mı?', 'Görüş engeli var mı?'])
     expect(m.indexOf('Fren izi yöntemi')).toBe(m.indexOf(ANA[3]) + 1)
     expect(m.indexOf('Teknik sonuç metni')).toBe(m.indexOf(ANA[5]) + 1)

@@ -1,43 +1,66 @@
 import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import { Link } from 'react-router-dom'
-import { LEGAL_TEXTS, PARTY_LABELS } from '@/content'
+import { PARTY_LABELS } from '@/content'
+import { ACIKLAMA_SECENEKLERI, aciklamaParagraflari, aciklamaSecimi, hazirHam, METIN_TURLERI, metinTuru, VERI_ALANLARI } from '@/lib/aciklamaMetinleri'
+import { GIRIS_YAZISI, girisYazisiVar, mahkemeSablonuMu } from '@/lib/mahkemeSablonu'
+import { MahkemeSayfaBasi } from '@/components/MahkemeRapor'
+import { cn } from '@/ui/cn'
 import { cumleDuzeni } from '@/content/alanEtiketleri'
 import { mahkemeTamAdi } from '@/lib/mahkeme'
 import { formatDateTR } from '@/engine/excel-compat'
 import type { CaseData } from '@/model/case'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
-import { PageHeader, Badge } from '@/ui/primitives'
+import { PageHeader, Badge, TextArea, Toggle } from '@/ui/primitives'
 import { ReportHeader } from '@/components/ReportHeader'
-
-export function legalVariant(raporTuru: string | undefined): number {
-  const rt = String(raporTuru ?? '')
-  return /UZMAN/i.test(rt) ? 0 : /İTİRAZ/i.test(rt) ? 1 : 2
-}
-
-export function legalParagraphs(variant: number, overrides: Record<string, string>): string[] {
-  const lt = LEGAL_TEXTS as { blocks: { paragraphs: string[] }[] }
-  const block = lt.blocks[variant === 0 ? 1 : 0]
-  return block.paragraphs.map((p, i) => overrides[`legal.${variant}.${i}`] ?? p)
-}
 
 export function AciklamalarPage() {
   const sonraki = useSonrakiRaporBolumu('/rapor/aciklamalar')
   const c = useCaseStore((s) => s.caseData)
-  const settings = useSettingsStore((s) => s.settings)
-  const lt = LEGAL_TEXTS as { variants: string[] }
-  const variant = legalVariant(c.dosya.raporTuru)
-  const paragraphs = legalParagraphs(variant, settings.textOverrides)
+  const setField = useCaseStore((s) => s.setField)
+  const ov = useSettingsStore((s) => s.settings.textOverrides)
+  const mahkeme = mahkemeSablonuMu(c)
+  const secim = aciklamaSecimi(c)
+  const paragraflar = aciklamaParagraflari(c, ov)
+  /** Düzenlemeye hazır metnin alanlı hâliyle başlanır: veriler değişince kendi metnindeki alanlar da güncellenir */
+  const taslak = () => (secim === 'kisa' || secim === 'ayrintili' ? hazirHam(metinTuru(c), secim, ov).split('\n').join('\n\n') : paragraflar.join('\n\n'))
+  const raporda = mahkeme ? girisYazisiVar(c.rapor?.bolumler ?? {}) : c.rapor?.bolumler?.aciklamalar !== false
+  const kendim = () => {
+    // Kendi metni ilk kez açılırken ekrandaki metinden başlar; daha önce yazdığı varsa o gelir
+    if (!c.rapor?.aciklama?.metin?.trim()) setField('rapor.aciklama.metin', taslak())
+    setField('rapor.aciklama.secim', 'ozel')
+  }
   return (
     <div className="mx-auto max-w-5xl">
-      <PageHeader sheet="1." title="Açıklamalar" subtitle="Yargıtay 15. HD 10.11.2016, 2015/5127 E. – 2016/4635 K.; HMK 27, Anayasa 36, AİHS 6 atıflı dayanak metni. Varyant rapor türünden seçilir, metinler Ayarlar › Hukuki Metinler'den düzenlenir." next={sonraki} />
+      <PageHeader sheet="1." title="Açıklamalar" subtitle="Raporun giriş yazısı. Seçilen mahkemeden ve Veri Girişi'ndeki bilgilerden dolan hazır metinlerden birini kullanın ya da metni kendiniz yazın." next={sonraki}
+        actions={<Toggle checked={raporda} onChange={(v) => setField(`rapor.bolumler.${mahkeme ? GIRIS_YAZISI.id : 'aciklamalar'}`, v)} label={<span className="text-sm font-semibold">Raporda yer alsın</span>} />} />
       <MahkemeBilgisi c={c} />
+      <section className="kart mb-4 p-4" data-testid="aciklama-secimi">
+        <h2 className="mb-2 text-lg font-semibold text-lacivert">Giriş yazısı <Badge tone="altin">{METIN_TURLERI.find((t) => t.id === metinTuru(c))?.ad}</Badge></h2>
+        <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Giriş yazısı">
+          {ACIKLAMA_SECENEKLERI.map((s) => (
+            <label key={s.id} className={cn('flex cursor-pointer items-start gap-2 rounded-lg border p-2.5 text-sm', secim === s.id ? 'border-lacivert bg-camgobegi-100/50' : 'border-krem-200 bg-white hover:bg-krem/60')}>
+              <input type="radio" name="aciklama" className="mt-1 accent-lacivert" checked={secim === s.id} onChange={() => (s.id === 'ozel' ? kendim() : setField('rapor.aciklama.secim', s.id))} />
+              <span><b className="text-lacivert">{s.ad}</b><span className="block text-xs text-gri">{s.aciklama}</span></span>
+            </label>
+          ))}
+        </div>
+        {secim === 'ozel' ? (
+          <div className="mt-3">
+            <TextArea rows={14} value={c.rapor?.aciklama?.metin ?? ''} onChange={(v) => setField('rapor.aciklama.metin', v)} aria-label="Kendi açıklama metnim" />
+            <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px]"><span className="text-gri">Dosyadan gelen bilgi ekle:</span>
+              {VERI_ALANLARI.map((a) => <button key={a.id} type="button" className="rounded-full border border-krem-200 bg-white px-2 py-0.5 hover:border-camgobegi" onClick={() => setField('rapor.aciklama.metin', `${(c.rapor?.aciklama?.metin ?? '').trimEnd()} {${a.id}}`.trimStart())}>{a.ad}</button>)}
+            </div>
+            <p className="mt-1 text-[11px] text-gri">Süslü parantezli alanlar ({'{olay}'}, {'{konu}'} …) mahkeme seçiminden ve Veri Girişi'nden dolar; sonucu aşağıda görürsünüz. Alanı silip yerine kendi cümlenizi yazabilirsiniz. Her satır sonu yeni paragraftır; metin yalnız bu raporda geçerlidir. Hazır metinlerden birini seçerseniz yazdıklarınız silinmez, «Kendi metnim» ile geri gelir.</p>
+          </div>
+        ) : <button type="button" className="btn-outline mt-3 text-xs" onClick={() => { setField('rapor.aciklama.metin', taslak()); setField('rapor.aciklama.secim', 'ozel') }} hidden={!!c.rapor?.aciklama?.metin?.trim()}>Bu metni düzenle</button>}
+        {!raporda && <p className="mt-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900" data-testid="aciklama-raporda-degil">Bu yazı şu an raporda yer almıyor{mahkeme ? ' (mahkeme şablonunda giriş yazısı isteğe bağlıdır)' : ''}. Eklemek için yukarıdaki «Raporda yer alsın» anahtarını açın.</p>}
+      </section>
       <div className="belge-kaydir">
-      <div className="a4 belge !min-h-0">
-        <ReportHeader pageNo={1} />
-        <h2 className="mt-6 text-center text-lg font-bold">AÇIKLAMALAR</h2>
-        <div className="mb-2 text-right text-[10px]"><Badge tone="altin">{lt.variants[variant]}</Badge></div>
-        {paragraphs.map((p, i) => <p key={i} className="mb-3 indent-8 text-justify text-[13px] leading-relaxed">{p.trim()}</p>)}
+      <div className={cn('a4 belge !min-h-0', mahkeme && 'belge-mahkeme')} data-testid="aciklama-onizleme">
+        {mahkeme ? <MahkemeSayfaBasi c={c} /> : <ReportHeader pageNo={1} />}
+        <h2 className="mb-4 mt-6 text-center text-lg font-bold">AÇIKLAMALAR</h2>
+        {paragraflar.map((p, i) => <p key={i} className="mb-3 indent-8 text-justify text-[13px] leading-relaxed">{p}</p>)}
       </div>
       </div>
     </div>

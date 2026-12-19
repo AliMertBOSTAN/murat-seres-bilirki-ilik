@@ -1,3 +1,4 @@
+import { hazirAnahtar, hazirHam, METIN_TURLERI, VERI_ALANLARI, type MetinTuru } from '@/lib/aciklamaMetinleri'
 import { useEffect, useMemo, useState } from 'react'
 import { GFH, GFH_VARSAYILAN } from '@/modules/gorus-fren-hiz/compute'
 import { KacinmaEslesmeEditor } from './ayarlar/KacinmaEslesmeEditor'
@@ -217,8 +218,8 @@ function buildChangeLog(settings: Settings, update: P['update']): LogRow[] {
     rows.push({ kaynak: 'Liste', alan: id, eski: short(LISTS[id]?.items.map(String).join(' | ')), yeni: short(items.join(' | ')), undo: () => update((s) => { const o = { ...s.listOverrides }; delete o[id]; return { listOverrides: o } }) })
   }
   for (const [key, text] of Object.entries(settings.textOverrides)) {
-    const m = /^legal\.(\d+)\.(\d+)$/.exec(key)
-    const def = m ? lt.blocks[Number(m[1]) === 0 ? 1 : 0]?.paragraphs[Number(m[2])] : undefined
+    const m = /^legal\.(\d+)\.(\d+)$/.exec(key), h = /^aciklama\.(ceza|hukuk|savcilik|icra|uzman)\.(kisa|ayrintili)$/.exec(key)
+    const def = m ? lt.blocks[Number(m[1]) === 0 ? 1 : 0]?.paragraphs[Number(m[2])] : h ? hazirHam(h[1] as MetinTuru, h[2] as 'kisa' | 'ayrintili') : undefined
     rows.push({ kaynak: 'Hukuki metin', alan: key, eski: short(def), yeni: short(text), undo: () => update((s) => { const o = { ...s.textOverrides }; delete o[key]; return { textOverrides: o } }) })
   }
   for (const [key, text] of Object.entries(settings.reportMetaOverrides)) {
@@ -882,6 +883,15 @@ function Hukuki({ settings, update }: P) {
   const lt = LEGAL_TEXTS as { variants: string[]; blocks: { paragraphs: string[] }[] }
   return (
     <div className="space-y-4">
+      <div className="kart p-4"><h3 className="font-semibold text-lacivert">Açıklamalar — hazır tarafsız metinler</h3>
+        <p className="mb-3 text-xs text-gri">Bilirkişi Açıklamalar sayfasında bunlardan birini seçer ya da kendi metnini yazar. Her satır bir paragraftır. Dosyadan dolan alanlar: {VERI_ALANLARI.map((a, i) => <span key={a.id}>{i > 0 && ' · '}<code>{`{${a.id}}`}</code> {a.ad}</span>)}. Verisi girilmemiş alan hiç yazılmaz.</p>
+        {METIN_TURLERI.map((t) => <details key={t.id} className="mb-2 rounded-lg border border-krem-200 p-2"><summary className="cursor-pointer text-sm font-semibold text-lacivert">{t.ad}</summary>
+          {(['kisa', 'ayrintili'] as const).map((s) => { const k = hazirAnahtar(t.id, s); return (
+            <div key={s} className="mt-2"><div className="flex items-center justify-between"><span className="etiket">{s === 'kisa' ? 'Kısa' : 'Ayrıntılı'}</span>{settings.textOverrides[k] !== undefined && <button className="btn-ghost !py-0 text-xs" onClick={() => update((x) => { const o = { ...x.textOverrides }; delete o[k]; return { textOverrides: o } })}>Varsayılana dön</button>}</div>
+              <TextArea className="!min-h-[120px] !text-xs" value={hazirHam(t.id, s, settings.textOverrides)} onChange={(v) => update((x) => ({ textOverrides: { ...x.textOverrides, [k]: v } }))} aria-label={`${t.ad} ${s === 'kisa' ? 'kısa' : 'ayrıntılı'} metin`} /></div>) })}
+        </details>)}
+      </div>
+      <h3 className="font-semibold text-lacivert">Rapora itiraz metni (rapor türüne göre)</h3>
       {lt.variants.map((v, vi) => (
         <div key={v} className="kart p-4"><h3 className="mb-2 font-semibold text-lacivert">{v}</h3>
           {lt.blocks[vi === 0 ? 1 : 0].paragraphs.map((p, i) => <TextArea key={i} className="mb-2 !min-h-[80px] !text-xs" value={settings.textOverrides[`legal.${vi}.${i}`] ?? p} onChange={(t) => update((s) => ({ textOverrides: { ...s.textOverrides, [`legal.${vi}.${i}`]: t } }))} />)}

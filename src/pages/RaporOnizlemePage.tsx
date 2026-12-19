@@ -22,7 +22,7 @@ import { PageHeader, Toggle, Tabs, Badge, Segmented } from '@/ui/primitives'
 import { StatusChip } from '@/ui/StatusChip'
 import { cn } from '@/ui/cn'
 import { formatDateTR, parseNumberTR, eqTR } from '@/engine/excel-compat'
-import { legalParagraphs, legalVariant } from './AciklamalarPage'
+import { aciklamaParagraflari } from '@/lib/aciklamaMetinleri'
 import { ENTITY_KINDS, type CaseData } from '@/model/case'
 import type { ModuleDefinition } from '@/modules/types'
 import { bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, modulYeri, raporModulleri, raporSirasi, raporGruplari, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, type RaporEkOgesi } from '@/lib/rapor'
@@ -258,7 +258,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
         </tbody></table>
       </div>) })
     // Açıklamalar
-    else if (b.tur === 'aciklamalar') pages.push({ title: 'Açıklamalar', body: <div><h2 className="my-3 text-center text-base font-bold">AÇIKLAMALAR</h2>{legalParagraphs(legalVariant(c.dosya.raporTuru), settings.textOverrides).map((p, i) => <p key={i} className="mb-2 indent-8 text-justify text-[12px] leading-relaxed">{p.trim()}</p>)}</div> })
+    else if (b.tur === 'aciklamalar') pages.push({ title: 'Açıklamalar', body: <div><h2 className="my-3 text-center text-base font-bold">AÇIKLAMALAR</h2>{aciklamaParagraflari(c, settings.textOverrides).map((p, i) => <p key={i} className="mb-2 indent-8 text-justify text-[12px] leading-relaxed">{p.trim()}</p>)}</div> })
     // 1. Yer zaman
     else if (b.tur === 'yer-zaman') pages.push({ title: '1. Kazanın Yeri ve Zamanı', body: (
       <table className="w-full text-[12px]"><tbody>
@@ -409,7 +409,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
                   <li><BolumKutusu checked={dahil('kapak')} onChange={(v) => setField('rapor.bolumler.kapak', v)} label="Kapak" /></li>
                   <li><BolumKutusu checked={dahil('taraflar')} onChange={(v) => setField('rapor.bolumler.taraflar', v)} label="Taraf ve görevlendirme bilgileri" /></li>
                   <li><BolumKutusu checked={dahil(ICINDEKILER_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${ICINDEKILER_BOLUMU.id}`, v)} label={ICINDEKILER_BOLUMU.label} /></li>
-                  <li><BolumKutusu checked={girisYazisiVar(bolumler)} onChange={(v) => setField(`rapor.bolumler.${GIRIS_YAZISI.id}`, v)} label={GIRIS_YAZISI.label} /></li>
+                  <li><BolumKutusu checked={girisYazisiVar(bolumler)} onChange={(v) => setField(`rapor.bolumler.${GIRIS_YAZISI.id}`, v)} label={<>{GIRIS_YAZISI.label} <Link to="/rapor/aciklamalar" className="text-[11px] text-camgobegi hover:underline">metni seç / düzenle</Link></>} /></li>
                   {ANA_BOLUMLER.map((b, i) => <li key={b.id}><BolumKutusu checked={dahil(b.id)} onChange={(v) => setField(`rapor.bolumler.${b.id}`, v)} label={<b className="text-xs">{i + 1}. {b.baslik}</b>} /></li>)}
                   <li className="etiket pt-2">3. ve 5. bölümün içeriği</li>
                 </>}
