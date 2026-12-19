@@ -18,14 +18,16 @@ import { PARTY_LABELS, CONTENT_VERSION, effectiveEvidenceCodes } from '@/content
 import { tespitCumlesi } from '@/lib/tespit'
 import { cardRoute } from '@/engine/routes'
 import { ReportHeader, ReportFooter } from '@/components/ReportHeader'
-import { PageHeader, Toggle, Tabs, Badge } from '@/ui/primitives'
+import { PageHeader, Toggle, Tabs, Badge, Segmented } from '@/ui/primitives'
 import { StatusChip } from '@/ui/StatusChip'
 import { cn } from '@/ui/cn'
 import { formatDateTR, parseNumberTR, eqTR } from '@/engine/excel-compat'
 import { legalParagraphs, legalVariant } from './AciklamalarPage'
 import { ENTITY_KINDS, type CaseData } from '@/model/case'
 import type { ModuleDefinition } from '@/modules/types'
-import { bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, modulYeri, raporModulleri, raporSirasi, raporGruplari, raporPlani, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, type RaporEkOgesi } from '@/lib/rapor'
+import { bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, modulYeri, raporModulleri, raporSirasi, raporGruplari, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, type RaporEkOgesi } from '@/lib/rapor'
+import { ANA_BOLUMLER, GIRIS_YAZISI, girisYazisiVar, ICINDEKILER_BOLUMU, mahkemeSablonuMu, mahkemeYerZaman, RAPOR_DUZENI, sablonluRaporPlani, soruListesi } from '@/lib/mahkemeSablonu'
+import { AnaBaslik, Icindekiler, MahkemeKapagi, MahkemeMetinleri, MahkemeSayfaAlti, MahkemeSayfaBasi, RaporBlokGorunumu } from '@/components/MahkemeRapor'
 import { useEkUrl } from '@/components/EkListesi'
 import { boyutMetni } from '@/lib/ekler'
 import { raporGorselleri } from '@/lib/ekDepo'
@@ -157,10 +159,10 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const summary = useMemo(() => ozetHesapla(all, settings.summaryScope), [all, settings.summaryScope])
   const [showProv, setShowProv] = useState(false)
   const [vurgula, setVurgula] = useState(!salt)
-  const [panel, setPanel] = useState<'icerik' | 'eksikler'>('icerik')
+  const [panel, setPanel] = useState<'icerik' | 'metinler' | 'eksikler'>('icerik')
   const simdi = useMemo(() => new Date().toISOString(), [])
   const generatedAt = salt?.kayit.tarih ?? simdi
-  const labelSet = (PARTY_LABELS as { sets: { id: string; labels: string[] }[] }).sets.find((s) => s.id === (c.dosya.dosyaTuru ?? 'ceza'))!
+  const labelSet = (PARTY_LABELS as { sets: { id: string; title: string; labels: string[] }[] }).sets.find((s) => s.id === (c.dosya.dosyaTuru ?? 'ceza'))!
   const groups = raporGruplari(all, settings, order)
   const title = raporBasligi(c.dosya)
 
@@ -175,7 +177,9 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const toggleDurum = (id: string, on: boolean) => { const next = new Set(haricDurum); if (on) next.delete(id); else next.add(id); setField('rapor.haricDurumlar', [...next]) }
   const yalnizDurum = (id: string) => setField('rapor.haricDurumlar', DURUM_KATEGORILERI.map((d) => d.id).filter((x) => x !== id))
   const etkinModuller = raporModulleri(settings)
-  const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, 'sonuc']
+  /** Mahkeme şablonu mu, mahkemeden bağımsız kendi düzeni mi (dosyada saklanır: rapor.sablon) */
+  const mahkeme = mahkemeSablonuMu(c)
+  const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
   const tumKartAnahtarlari = groups.flatMap((x) => x.cards.map((k) => keyOf(k.def.id, k.entityIndex)))
   const setHaric = (next: Set<string>) => setField('rapor.haricKartlar', [...next])
   const toggleKart = (k: EvaluatedCard, on: boolean) => { const next = new Set(haric); const key = keyOf(k.def.id, k.entityIndex); if (on) next.delete(key); else next.add(key); setHaric(next) }
@@ -202,16 +206,44 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
 
   /** tekSayfa: içerik tek A4'e sığacak biçimde esner (kapak); yazdırmada bir sonraki sayfaya taşmaz */
   const pages: { title: string; logo?: string; body: React.ReactNode; tekSayfa?: boolean }[] = []
+  // Mahkeme şablonu: ana bölüm başlıkları sonraki içerikle aynı sayfada başlar; kısa metin blokları ölçülüp aynı sayfada akar
+  const anaSayfa: Record<string, number> = {}
+  let bekleyen: { id: string; baslik: string }[] = []
+  let akis: { id: string; ana: string[]; node: React.ReactNode }[] = []
+  const ANA_YUKSEKLIK = 46
+  const basliklariAl = () => { const b = bekleyen; bekleyen = []; return { ana: b.map((x) => x.id), node: b.map((x) => <AnaBaslik key={x.id} baslik={x.baslik} />) } }
+  const akisaEkle = (id: string, node: React.ReactNode) => { const b = basliklariAl(); akis.push({ id, ana: b.ana, node: <>{b.node}{node}</> }) }
+  const akisiBas = () => {
+    const xs = akis; akis = []
+    kartSayfalari(xs.map((x) => x.id), olcum, xs.length || 1, 0).forEach(([bas, son]) => {
+      for (const x of xs.slice(bas, son)) for (const id of x.ana) anaSayfa[id] = pages.length + 1
+      pages.push({ title: '', body: <div>{xs.slice(bas, son).map((x) => <div key={x.id} data-olc={x.id} className="rapor-kart flow-root">{x.node}</div>)}</div> })
+    })
+  }
+  /** Kendi sayfalarını kuran bölüm: önce akış basılır, bekleyen ana başlıklar bölümün ilk sayfasının üstüne gelir */
+  const bolumSayfalari = (kur: () => void) => {
+    akisiBas()
+    const b = basliklariAl(), ilk = pages.length
+    kur()
+    if (b.ana.length && pages[ilk]) { for (const id of b.ana) anaSayfa[id] = ilk + 1; pages[ilk] = { ...pages[ilk], body: <>{b.node}{pages[ilk].body}</> } }
+    else if (b.ana.length) akis.push({ id: `ana-${b.ana[0]}`, ana: b.ana, node: b.node })
+  }
+  let icindekilerSayfasi = -1
+  let anaBekliyor = 0
 
-  const plan = raporPlani(c, settings, all, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum })
+  const plan = sablonluRaporPlani(c, settings, all, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, new Date(generatedAt))
   const raporKartlari: EvaluatedCard[] = plan.flatMap((b) => b.tur === 'kartlar' ? b.list : [])
   // Ekler — Fotoğraflar: seçim panelinde kutu yalnız rapora eklenecek ek varken; kartlarda "Ek: Fotoğraf n"
   const ekBolumu = plan.find((b): b is Extract<typeof b, { tur: 'ekler' }> => b.tur === 'ekler')
   const ekAdayVar = raporEkleri(c, raporKartlari).ogeler.length > 0
   const fotoNo = (k: EvaluatedCard) => ekBolumu?.kartFoto[keyOf(k.def.id, k.entityIndex)]
-  for (const b of plan) {
+  const bolumuBas = (b: (typeof plan)[number]) => {
+    /** Ana başlık bekliyorsa ölçülen ilk sayfada ona yer ayrılır */
+    const anaEk = anaBekliyor * ANA_YUKSEKLIK
+    if (b.tur === 'mahkeme-kapak') pages.push({ title: '', tekSayfa: b.satirlar.reduce((a, [, v]) => a + v.length, 0) < 1200, body: <MahkemeKapagi c={c} kapak={b.kapak} satirlar={b.satirlar} /> })
+    else if (b.tur === 'icindekiler') { icindekilerSayfasi = pages.length; pages.push({ title: '', body: null }) }
     // Kapak
-    if (b.tur === 'kapak') pages.push({ title: 'Kapak', tekSayfa: true, body: (
+    else if (b.tur === 'kapak') pages.push({ title: 'Kapak', tekSayfa: true, body: (
       <div className="kapak-govde flex min-h-0 flex-1 flex-col items-center justify-between gap-6 py-8 text-center">
         <img src="/brand/logo.jpg" alt="" className="h-60 max-h-[38%] min-h-0 object-contain" />
         <div><div className="text-3xl font-bold">{c.dosya.firma}</div><div className="mt-2 text-xl">{c.dosya.raporTuru}</div><div className="mt-8 text-lg">{title}</div><div className="mt-2 text-sm">Dosya No: {c.dosya.dosyaNo || '—'} · {c.dosya.suc}</div><div className="mt-1 text-sm">{[c.dosya.il, c.dosya.ilce, c.dosya.mahalle].filter(Boolean).join(' / ')}</div></div>
@@ -238,7 +270,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
       if (bloklar?.length) {
         // Uzun modül bölümü: bloklar ölçülerek sayfalara bölünür (ölçüm gelene kadar tek sayfa)
         const anahtar = (n: number) => `modul-${b.m.manifest.id}-${n}`
-        kartSayfalari(bloklar.map((_, n) => anahtar(n)), olcum, bloklar.length, 0).forEach(([bas, son]) => pages.push({ title: b.baslik, body: (
+        kartSayfalari(bloklar.map((_, n) => anahtar(n)), olcum, bloklar.length, anaEk).forEach(([bas, son]) => pages.push({ title: b.baslik, body: (
           <div>{bloklar.slice(bas, son).map((x, n) => <div key={anahtar(bas + n)} data-olc={anahtar(bas + n)} className="rapor-kart flow-root">{x}</div>)}</div>) }))
       } else { const Sec = b.m.ReportSection!; pages.push({ title: b.baslik, body: <Sec caseData={c} settings={settings} /> }) }
     }
@@ -246,10 +278,10 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     else if (b.tur === 'kartlar') {
       const { g, idx, ek, list } = b
       const kartKey = (k: EvaluatedCard) => keyOf(k.def.id, k.entityIndex)
-      kartSayfalari(list.map(kartKey), olcum).forEach(([bas, son], i) => {
+      kartSayfalari(list.map(kartKey), olcum, 3, anaEk ? anaEk + (olcum?.baslik ?? 0) : undefined).forEach(([bas, son], i) => {
         pages.push({ title: `${groupTitle(settings, g)}${idx !== null ? ` — ${ek?.singular} ${idx + 1}` : ''}`, logo: LOGO[g], body: (
           <div className="text-[11px]">
-            {i === 0 && <h2 data-grup-baslik className="my-2 text-center text-sm font-bold">{title}{idx !== null ? ` — ${(ek?.singular ?? '').toLocaleUpperCase('tr-TR')} ${idx + 1}` : ''}</h2>}
+            {i === 0 && <h2 data-grup-baslik className="my-2 text-center text-sm font-bold">{b.baslik ?? title}{!b.baslik && idx !== null ? ` — ${(ek?.singular ?? '').toLocaleUpperCase('tr-TR')} ${idx + 1}` : ''}</h2>}
             {list.slice(bas, son).map((k) => <div key={k.def.id} data-olc={kartKey(k)} className="rapor-kart flow-root"><KartBlok k={k} kisa={settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı')} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo(k)} /></div>)}
           </div>) })
       })
@@ -261,7 +293,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
       const parca = Math.max(1, Math.ceil(foto.length / 4))
       for (let i = 0; i < parca; i++) pages.push({ title: 'Ekler — Fotoğraflar', body: (
         <div className="text-[11px]" data-testid="rapor-ekler">
-          {i === 0 && <h2 className="my-3 text-center text-base font-bold">EKLER — FOTOĞRAFLAR</h2>}
+          {i === 0 && !mahkeme && <h2 className="my-3 text-center text-base font-bold">EKLER — FOTOĞRAFLAR</h2>}
           {foto.length > 0 && <div className="grid grid-cols-2 gap-4">{foto.slice(i * 4, i * 4 + 4).map((o) => <RaporFoto key={o.meta.id} caseId={c.id} o={o} />)}</div>}
           {i === parca - 1 && diger.length > 0 && <div className="mt-4 break-inside-avoid"><div className="mb-1 font-bold">Diğer ekler</div><table className="w-full border-collapse"><thead><tr><th className="border border-black px-2 py-0.5 text-left">Ek</th><th className="border border-black px-2 py-0.5 text-left">Bölüm</th><th className="border border-black px-2 py-0.5 text-left">Açıklama</th></tr></thead><tbody>
             {diger.map((o) => <tr key={o.meta.id}><td className="border border-black px-2 py-0.5">{o.meta.name} ({boyutMetni(o.meta.size)})</td><td className="border border-black px-2 py-0.5">{o.grup}</td><td className="border border-black px-2 py-0.5">{o.meta.aciklama}</td></tr>)}
@@ -274,8 +306,22 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
         <p className="mb-2 text-justify">Aşağıdaki hususlar dosya kapsamında araştırılamamış, tespit veya belirlenememiş ya da inceleme konusu dışında kalmış olup değerlendirmede bu durum dikkate alınmıştır:</p>
         <ol className="list-decimal space-y-1 pl-6 text-justify">{b.satirlar.map((s) => <li key={s.yol}>{s.cumle}</li>)}</ol>
       </div>) })
-    else if (b.tur === 'normatif') pages.push({ title: b.kapsam === 'dosya' ? `${groupTitle(settings, b.g)} · Yol ve çevre normatif kuralları` : `${groupTitle(settings, b.g)} — ${b.ek?.singular} ${b.idx! + 1} · Normatif kurallar`, logo: LOGO[b.g], body: <NormatifRaporBlok kapsam={b.kapsam} veri={b.veri} yolHizi={(c.kazaYeri as Record<string, unknown>).azamiHiz} overrides={settings.normatifOverrides} /> })
+    else if (b.tur === 'normatif') pages.push({ title: b.kapsam === 'dosya' ? `${groupTitle(settings, b.g)} · Yol ve çevre normatif kuralları` : `${groupTitle(settings, b.g)} — ${b.ek?.singular} ${b.idx! + 1} · Normatif kurallar`, logo: LOGO[b.g], body: <>{b.baslik && <h3 className="pb-1 text-[12px] font-bold">{b.baslik}</h3>}<NormatifRaporBlok kapsam={b.kapsam} veri={b.veri} yolHizi={(c.kazaYeri as Record<string, unknown>).azamiHiz} overrides={settings.normatifOverrides} /></> })
   }
+  plan.forEach((b, n) => {
+    if (b.tur === 'ana') bekleyen.push(b)
+    else if (b.tur === 'blok') b.bloklar.forEach((x, i) => {
+      // Alt başlık kendinden sonraki blokla birlikte taşınır (sayfa sonunda yalnız kalmaz)
+      if (i > 0 && b.bloklar[i - 1].tur === 'altbaslik') return
+      akisaEkle(`blok-${n}-${i}`, <><RaporBlokGorunumu b={x} />{x.tur === 'altbaslik' && b.bloklar[i + 1] && <RaporBlokGorunumu b={b.bloklar[i + 1]} />}</>)
+    })
+    else if (mahkeme && b.tur === 'yer-zaman') akisaEkle('yer-zaman', <><RaporBlokGorunumu b={{ tur: 'altbaslik', metin: b.baslik ?? '' }} /><RaporBlokGorunumu b={{ tur: 'tablo', satirlar: mahkemeYerZaman(c), etiketSutunu: true }} /></>)
+    else { anaBekliyor = bekleyen.length; bolumSayfalari(() => bolumuBas(b)) }
+  })
+  if (bekleyen.length) akisaEkle('ana-son', null)
+  akisiBas()
+  const icindekiler = plan.find((b): b is Extract<typeof b, { tur: 'icindekiler' }> => b.tur === 'icindekiler')
+  if (icindekiler && icindekilerSayfasi >= 0) pages[icindekilerSayfasi].body = <Icindekiler basliklar={icindekiler.basliklar} sayfa={anaSayfa} />
   // Sonuç
   if (plan.some((b) => b.tur === 'sonuc')) pages.push({ title: 'Sonuç', body: (
     <div className="text-[12px]">
@@ -293,6 +339,16 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   // Oran / mütalaa yazılmış ama bölüm rapora alınmamış
   const kusurModulu = etkinModuller.find((m) => m.manifest.id === 'sorumluluk')
   if (kusurModulu && !(dahil(modulBolumId(kusurModulu)) && modulRapordaMi(c, kusurModulu)) && kusurGirildi(c.modules.sorumluluk as SorumlulukVeri | undefined)) eksikler.unshift({ id: 'kusur:raporda-degil', level: 'uyari', label: 'Kusur oranı / mütalaa girildi ama «Rapora ekle» kapalı', to: '/modul/sorumluluk' })
+  // Mahkeme şablonunun beklediği ama boş ya da kapalı olanlar
+  if (mahkeme) {
+    const acik = (id: string, v: unknown) => dahil(id) && bos(v)
+    const ekle = (id: string, label: string, to: string, level: Eksik['level'] = 'hata') => eksikler.unshift({ id: `sablon:${id}`, level, label, to })
+    for (const b of [...ANA_BOLUMLER].reverse()) if (!dahil(b.id)) ekle(`kapali-${b.id}`, `Şablonun beklediği bölüm kapalı: ${b.baslik}`, '/rapor/onizleme', 'uyari')
+    if (acik('sonuc', c.rapor?.metinler?.sonuc)) ekle('sonuc', '6. Gerekçeli sonuç metni («Metinler» sekmesi)', '/rapor/onizleme#metinler')
+    if (acik('mb-yontem', c.rapor?.metinler?.yontem)) ekle('yontem', '4. İnceleme yöntemi ve dayanaklar metni («Metinler» sekmesi)', '/rapor/onizleme#metinler')
+    if (dahil('mb-sorular') && !soruListesi(c).length) ekle('sorular', '2. Bilirkişiye yöneltilen sorular', '/dosya/veri#gorevlendirme.sorular')
+    if (acik('mb-konu', c.gorevlendirme.konu)) ekle('konu', '1. İnceleme konusu', '/dosya/veri#gorevlendirme.konu')
+  }
   const hataSayisi = eksikler.filter((e) => e.level === 'hata').length
 
   return (
@@ -335,16 +391,29 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
 
       <div className={cn('print-block grid gap-4', !salt && 'lg:grid-cols-[320px_1fr]')}>
         {!salt && <aside className="no-print kart self-start p-3 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto scroll-thin">
-          <Tabs value={panel} onChange={setPanel} tabs={[{ id: 'icerik', label: 'İçerik' }, { id: 'eksikler', label: 'Eksikler', count: eksikler.length }]} />
-          {panel === 'icerik' ? (
+          <Tabs value={panel} onChange={setPanel} tabs={[{ id: 'icerik', label: 'İçerik' }, ...(mahkeme ? [{ id: 'metinler' as const, label: 'Metinler' }] : []), { id: 'eksikler', label: 'Eksikler', count: eksikler.length }]} />
+          {panel === 'metinler' && mahkeme ? <MahkemeMetinleri c={c} setField={setField} /> : panel !== 'eksikler' ? (
             <div className="mt-3">
+              <div className="mb-3 rounded-lg border border-krem-200 bg-white/70 p-2" data-testid="rapor-duzeni">
+                <div className="etiket mb-1">Rapor düzeni</div>
+                <Segmented options={['mahkeme', 'serbest'] as ('mahkeme' | 'serbest')[]} value={mahkeme ? 'mahkeme' : 'serbest'} onChange={(v) => { if (v) setField('rapor.sablon', v) }} labels={RAPOR_DUZENI} size="xs" />
+                <p className="mt-1 text-[11px] text-gri">{mahkeme ? `${labelSet.title.trim()} şablonu: kapak, içindekiler ve 7 ana bölüm. Aşağıda seçtikleriniz ilgili bölüme yerleşir.` : 'Mahkemeden bağımsız: SERESLER kendi rapor düzeni.'}</p>
+              </div>
               <div className="mb-2 flex items-center justify-between gap-2">
                 <span className="etiket">Rapor İçeriği</span>
                 <span className="flex gap-1"><button className="btn-outline !px-2 !py-0.5 text-[11px]" onClick={tumunuSec}>Tümünü seç</button><button className="btn-outline !px-2 !py-0.5 text-[11px]" onClick={hicbiriniSecme}>Hiçbirini seçme</button></span>
               </div>
               <DurumFiltresi cards={groups.flatMap((x) => x.cards)} haric={haricDurum} onToggle={toggleDurum} onYalniz={yalnizDurum} onHepsi={() => setField('rapor.haricDurumlar', [])} />
               <ul className="space-y-1 text-sm">
-                {SABIT_BOLUMLER.map((b) => <li key={b.id} className="space-y-1"><BolumKutusu checked={dahil(b.id)} onChange={(v) => setField(`rapor.bolumler.${b.id}`, v)} label={b.label} />
+                {mahkeme && <>
+                  <li><BolumKutusu checked={dahil('kapak')} onChange={(v) => setField('rapor.bolumler.kapak', v)} label="Kapak" /></li>
+                  <li><BolumKutusu checked={dahil('taraflar')} onChange={(v) => setField('rapor.bolumler.taraflar', v)} label="Taraf ve görevlendirme bilgileri" /></li>
+                  <li><BolumKutusu checked={dahil(ICINDEKILER_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${ICINDEKILER_BOLUMU.id}`, v)} label={ICINDEKILER_BOLUMU.label} /></li>
+                  <li><BolumKutusu checked={girisYazisiVar(bolumler)} onChange={(v) => setField(`rapor.bolumler.${GIRIS_YAZISI.id}`, v)} label={GIRIS_YAZISI.label} /></li>
+                  {ANA_BOLUMLER.map((b, i) => <li key={b.id}><BolumKutusu checked={dahil(b.id)} onChange={(v) => setField(`rapor.bolumler.${b.id}`, v)} label={<b className="text-xs">{i + 1}. {b.baslik}</b>} /></li>)}
+                  <li className="etiket pt-2">3. ve 5. bölümün içeriği</li>
+                </>}
+                {SABIT_BOLUMLER.filter((b) => !mahkeme || b.id === 'yer-zaman').map((b) => <li key={b.id} className="space-y-1"><BolumKutusu checked={dahil(b.id)} onChange={(v) => setField(`rapor.bolumler.${b.id}`, v)} label={b.label} />
                   {etkinModuller.filter((m) => modulYeri(m, order) === b.id).map((m) => <BolumKutusu key={m.manifest.id} checked={dahil(modulBolumId(m))} onChange={(v) => setField(`rapor.bolumler.${modulBolumId(m)}`, v)} label={<span>{m.manifest.reportSections![0].title} <Badge tone="cam" className="ml-1">modül</Badge></span>} />)}</li>)}
                 {order.map((g) => {
                   const grp = groups.find((x) => x.g === g)
@@ -359,8 +428,8 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
                 })}
                 {etkinModuller.filter((m) => modulYeri(m, order) === 'sonuc-oncesi').map((m) => <li key={m.manifest.id}><BolumKutusu checked={dahil(modulBolumId(m)) && modulRapordaMi(c, m)} onChange={(v) => { setField(`rapor.bolumler.${modulBolumId(m)}`, v); if (m.manifest.id === 'sorumluluk') setField('modules.sorumluluk.raporaEkle', v) }} label={<span>{m.manifest.reportSections![0].title} <Badge tone="cam" className="ml-1">modül</Badge></span>} /></li>)}
                 {raporaGirenAranmadilar(c).length > 0 && <li><BolumKutusu checked={dahil(ARANMADI_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${ARANMADI_BOLUMU.id}`, v)} label={`${ARANMADI_BOLUMU.label} (${raporaGirenAranmadilar(c).length})`} /></li>}
-                {ekAdayVar && <li><BolumKutusu checked={dahil(EKLER_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${EKLER_BOLUMU.id}`, v)} label={EKLER_BOLUMU.label} /></li>}
-                <li><BolumKutusu checked={dahil('sonuc')} onChange={(v) => setField('rapor.bolumler.sonuc', v)} label="Sonuç ve imza" /></li>
+                {ekAdayVar && !mahkeme && <li><BolumKutusu checked={dahil(EKLER_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${EKLER_BOLUMU.id}`, v)} label={EKLER_BOLUMU.label} /></li>}
+                {!mahkeme && <li><BolumKutusu checked={dahil('sonuc')} onChange={(v) => setField('rapor.bolumler.sonuc', v)} label="Sonuç ve imza" /></li>}
               </ul>
               <p className="mt-3 text-[11px] text-gri">Seçimler Dosya ile birlikte saklanır; DOCX ve yazdırma aynı içeriği kullanır. Hariç tutulan kart: {haric.size}.</p>
             </div>
@@ -373,7 +442,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
                     {eksikler.map((e) => (
                       <li key={e.id} className={cn('flex items-start gap-2 rounded-md px-2 py-1', e.level === 'hata' ? 'bg-red-50' : 'bg-altin-100/60')}>
                         <Badge tone={e.level === 'hata' ? 'kirmizi' : 'altin'} className="mt-0.5 shrink-0">{e.level === 'hata' ? 'Zorunlu' : 'Öneri'}</Badge>
-                        <Link to={e.to} className="text-lacivert underline-offset-2 hover:underline">{e.label}</Link>
+                        <Link to={e.to} onClick={() => { if (e.to.startsWith('/rapor/onizleme')) setPanel(e.to.endsWith('#metinler') ? 'metinler' : 'icerik') }} className="text-lacivert underline-offset-2 hover:underline">{e.label}</Link>
                       </li>
                     ))}
                   </ul>
@@ -383,16 +452,18 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
           )}
         </aside>}
 
-        <div ref={belgeRef} className={cn('belge belge-kaydir min-w-0', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
+        <div ref={belgeRef} className={cn('belge belge-kaydir min-w-0', mahkeme && 'belge-mahkeme', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
           {pages.map((p, i) => (
             <div key={i} className={cn('a4', p.tekSayfa && 'a4-tek')}>
               {salt && <div className="suret-isaret mb-1 border-2 border-black px-2 py-0.5 text-center text-[11px] font-bold tracking-wide" data-testid="suret-isaret">{suretMetni(salt.kayit)}</div>}
               <div data-sayfa-ust className="flow-root">
+                {mahkeme ? <MahkemeSayfaBasi c={c} /> : <>
                 <ReportHeader pageNo={i + 1} total={pages.length} logo={p.logo} frozenDate={generatedAt} caseData={c} />
                 <div className="mt-2 flex items-center justify-between text-[9px] text-gray-600"><span>{p.title}</span><span>{c.dosya.dosyaNo}</span></div>
+                </>}
               </div>
               {p.body}
-              <div className="absolute inset-x-[14mm] bottom-[8mm]"><ReportFooter />{damga && <div className="rapor-damga mt-0.5 text-center font-mono text-[7.5px]" data-testid="rapor-damga">{damga}</div>}</div>
+              <div className="absolute inset-x-[14mm] bottom-[8mm]">{mahkeme ? <MahkemeSayfaAlti no={i + 1} toplam={pages.length} /> : <ReportFooter />}{damga && <div className="rapor-damga mt-0.5 text-center font-mono text-[7.5px]" data-testid="rapor-damga">{damga}</div>}</div>
             </div>
           ))}
           {pages.length === 0 && <div className="kart p-8 text-center text-sm text-gri">Hiçbir bölüm seçilmedi. Soldaki "Rapor İçeriği" panelinden bölüm seçin.</div>}
@@ -477,7 +548,7 @@ function St02Blok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
           {s.delilKodlari && <Row l="Delil kodları" v={s.delilKodlari} />}
           {(s.tamamlayici ?? []).map((t, i) => <Row key={`tm${i}`} l={`Tamamlayıcı açıklama${t.ad ? ` (${t.ad})` : ''}`} v={<>{t.aciklama && <p>{t.aciklama}</p>}{t.nedensellik && <p><b>Nedensellik:</b> {t.nedensellik}</p>}{t.sorun && <p><b>Sorun:</b> {t.sorun}</p>}{t.sonuc && <p><b>Sonuç:</b> {t.sonuc}</p>}</>} />)}
           {e?.muteala && <Row l="Mütalaa" v={<span className="whitespace-pre-wrap">{e.muteala}</span>} />}
-          {vurgula && mutealaBos && <Row l="Mütalaa" v="— doldurulmadı —" cls={eksikSinif} />}
+          {vurgula && mutealaBos && <Row l="Mütalaa" v={<span className="print:hidden">— doldurulmadı —</span>} cls={eksikSinif} />}
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">Sorumlu Tespiti</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Hâkim / Savcı Tespit</td><td className="border-t border-black px-2 py-0.5">{e?.hakimSavciTespit}</td></tr>
         </>}
         {showProv && <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[9px] text-gray-600">{r.provenance.map((p) => `${p.step}: ${p.detail}${p.source ? ` [${p.source}]` : ''}`).join(' · ')}</td></tr>}
@@ -568,12 +639,12 @@ function KartBlok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
       <div className="flex items-center justify-between bg-gray-100 px-2 py-0.5"><b>{d.title}</b><span className="flex items-center gap-2">{r.ekDosyaBayragi && <span className="text-[10px]">{r.ekDosyaBayragi}</span>}<StatusChip value={r.durum} defined={r.durumDefined} size="sm" /></span></div>
       <table className="w-full"><tbody>
         <tr><td className="w-32 border-t border-black px-2 py-0.5 font-bold">{d.subTitle || 'Değer'}</td><td className="border-t border-black px-2 py-0.5">{r.valueText}</td><td className="w-40 border-t border-l border-black px-2 py-0.5 font-bold">Kazada Durumu</td><td className="border-t border-black px-2 py-0.5">{r.kazadaDurumu}</td></tr>
-        <tr><td className="border-t border-black px-2 py-0.5 font-bold">İnceleme Durumu</td><td className={cn('border-t border-black px-2 py-0.5', vurgula && incelemeBos && eksikSinif)}>{vurgula && incelemeBos ? '— doldurulmadı —' : r.incelemeDurumu}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Durum</td><td className="border-t border-black px-2 py-0.5">{r.durumDefined ? r.durum : '⚠ Kural tanımsız'}</td></tr>
+        <tr><td className="border-t border-black px-2 py-0.5 font-bold">İnceleme Durumu</td><td className={cn('border-t border-black px-2 py-0.5', vurgula && incelemeBos && eksikSinif)}>{vurgula && incelemeBos ? <span className="print:hidden">— doldurulmadı —</span> : r.incelemeDurumu}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Durum</td><td className="border-t border-black px-2 py-0.5">{r.durumDefined ? r.durum : '⚠ Kural tanımsız'}</td></tr>
         {!kisa && <>
           {r.aciklama && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Açıklama</td><td colSpan={3} className="border-t border-black px-2 py-0.5 text-justify">{r.aciklama}</td></tr>}
           {r.nedensellik && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Nedensellik</td><td colSpan={3} className="border-t border-black px-2 py-0.5 text-justify">{r.nedensellik}</td></tr>}
           {e?.muteala && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Müteala</td><td colSpan={3} className="border-t border-black px-2 py-0.5 whitespace-pre-wrap">{e.muteala}</td></tr>}
-          {vurgula && mutealaBos && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Müteala</td><td colSpan={3} className={cn('border-t border-black px-2 py-0.5', eksikSinif)}>— doldurulmadı —</td></tr>}
+          {vurgula && mutealaBos && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Müteala</td><td colSpan={3} className={cn('border-t border-black px-2 py-0.5', eksikSinif)}><span className="print:hidden">— doldurulmadı —</span></td></tr>}
           {r.sorunAciklama && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Sorun açıklama</td><td colSpan={3} className="border-t border-black px-2 py-0.5">{r.sorunAciklama}</td></tr>}
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">Tespit Yöntemi</td><td className="border-t border-black px-2 py-0.5">{tespitCumlesi(e?.tespit, delilKodlari)}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Sorumlu</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu} {e?.hakimSavciTespit && <span className="text-[10px]">· {e.hakimSavciTespit}</span>}</td></tr>
         </>}

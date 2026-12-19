@@ -7,7 +7,7 @@ import { ARANMADI_BOLUMU, raporaGirenAranmadilar } from '@/engine/aranma'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import type { EvaluatedCard } from '@/engine/selectors'
-import type { ModuleDefinition } from '@/modules/types'
+import type { ModuleDefinition, RaporBlok } from '@/modules/types'
 import { keyOf } from '@/engine/selectors'
 import { GROUP_META, INPUT_FIELDS, PARTY_LABELS } from '@/content'
 import { ENTITY_KIND_BY_FACTOR, ENTITY_KINDS } from '@/model/case'
@@ -85,15 +85,18 @@ export function tarafSatirlari(c: CaseData): [string, string][] {
 
 export type EntityTanim = (typeof ENTITY_KINDS)[number]
 export type RaporBolumu =
-  | { tur: 'kapak' } | { tur: 'taraflar' } | { tur: 'aciklamalar' } | { tur: 'yer-zaman' }
+  | { tur: 'kapak' } | { tur: 'taraflar' } | { tur: 'aciklamalar' } | { tur: 'yer-zaman'; baslik?: string }
   | { tur: 'modul'; m: ModuleDefinition; baslik: string }
   /** Bir grubun (varlık başına) rapora alınan kartları; list boş değildir */
-  | { tur: 'kartlar'; g: string; idx: number | null; ek: EntityTanim | undefined; list: EvaluatedCard[] }
-  | { tur: 'normatif'; g: string; idx: number | null; ek: EntityTanim | undefined; kapsam: 'surucu' | 'yaya' | 'yolcu' | 'dosya'; veri: unknown }
+  | { tur: 'kartlar'; g: string; idx: number | null; ek: EntityTanim | undefined; list: EvaluatedCard[]; baslik?: string }
+  | { tur: 'normatif'; g: string; idx: number | null; ek: EntityTanim | undefined; kapsam: 'surucu' | 'yaya' | 'yolcu' | 'dosya'; veri: unknown; baslik?: string }
   /** EKLER — FOTOĞRAFLAR (Sonuç'tan hemen önce). kartFoto: kart anahtarı → o kartın fotoğraf numaraları ("Ek: Fotoğraf n") */
   | { tur: 'ekler'; ogeler: RaporEkOgesi[]; kartFoto: Record<string, number[]> }
   | { tur: 'aranmadi'; satirlar: { yol: string; neden: string; cumle: string }[] }
   | { tur: 'sonuc' }
+  // Yalnız mahkeme şablonunda (lib/mahkemeSablonu): kapak + taraf tablosu, içindekiler, numaralı ana bölüm, metin blokları
+  | { tur: 'mahkeme-kapak'; kapak: boolean; satirlar: [string, string][] } | { tur: 'icindekiler'; basliklar: { id: string; baslik: string }[] }
+  | { tur: 'ana'; id: string; baslik: string } | { tur: 'blok'; bloklar: RaporBlok[] }
 
 /** Rapora giren ek: görsellerde `no` (Fotoğraf n) vardır; diğer dosyalar yalnız adıyla listelenir. */
 export interface RaporEkOgesi { meta: EkMeta; grup: string; no?: number; kart?: string }

@@ -1,5 +1,5 @@
 /** Word (DOCX) dışa aktarımı. `docx` kütüphanesi büyük olduğundan bu dosya yalnız DOCX düğmesine basılınca dinamik yüklenir. */
-import { Document, Footer, Packer, Paragraph, Table, TableRow, TableCell, TextRun, HeadingLevel, WidthType, AlignmentType, ImageRun, BorderStyle } from 'docx'
+import { Document, Footer, Packer, Paragraph, Table, TableRow, TableCell, TextRun, HeadingLevel, WidthType, AlignmentType, ImageRun, BorderStyle, Header, PageBreak, PageNumber, TableOfContents } from 'docx'
 import type { CaseData } from '@/model/case'
 import type { EvaluatedCard } from '@/engine/selectors'
 import type { Settings } from '@/store/settingsStore'
@@ -7,6 +7,7 @@ import type { RaporMetin } from '@/modules/types'
 import { download } from './io'
 import { raporModeli, type DocxBlok, type RaporOzeti } from './raporModeli'
 import type { RaporSecimi } from './rapor'
+import { mahkemeSablonuMu, sayfaBasi } from './mahkemeSablonu'
 import { gorselBilgisi, sigdir } from './ekler'
 
 // Eski içe aktarımlar için (saf yardımcılar artık lib/rapor'da)
@@ -38,9 +39,14 @@ function fotoHucresi(o: { id: string; etiket: string; w?: number; h?: number } |
 }
 
 /** Model blokları → Word öğeleri. `gorseller`: ek görsellerinin baytları (yoksa yer tutucu metin yazılır). */
-export function docxOgeleri(bloklar: DocxBlok[], gorseller?: GorselHaritasi): (Paragraph | Table)[] {
-  return bloklar.map((b) => {
+export function docxOgeleri(bloklar: DocxBlok[], gorseller?: GorselHaritasi): (Paragraph | Table | TableOfContents)[] {
+  return bloklar.flatMap((b): (Paragraph | Table | TableOfContents)[] | Paragraph | Table => {
     switch (b.tur) {
+      // Sayfa numaralarını Word açılışta doldurur (updateFields); o zamana kadar başlıklar görünür
+      case 'icindekiler': return [
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 240 }, children: [new TextRun({ text: 'İÇİNDEKİLER', bold: true, font: FONT, size: 26 })] }),
+        new TableOfContents('İçindekiler', { hyperlink: true, headingStyleRange: '1-1', cachedEntries: b.basliklar.map((title) => ({ title, level: 1 })) })]
+      case 'sayfa-sonu': return new Paragraph({ children: [new PageBreak()] })
       case 'gorseller': {
         const rows: TableRow[] = []
         for (let i = 0; i < b.ogeler.length; i += 2) rows.push(new TableRow({ cantSplit: true, children: [fotoHucresi(b.ogeler[i], gorseller), fotoHucresi(b.ogeler[i + 1], gorseller)] }))
@@ -49,11 +55,11 @@ export function docxOgeleri(bloklar: DocxBlok[], gorseller?: GorselHaritasi): (P
       case 'kapak': return new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: b.metin, bold: b.boyut === 'buyuk', font: FONT, size: b.boyut === 'buyuk' ? 32 : b.boyut === 'orta' ? 26 : 22 })] })
       case 'bosluk': return new Paragraph({ children: [] })
       case 'baslik': return new Paragraph({ text: b.metin, heading: HeadingLevel.HEADING_1 })
-      case 'altbaslik': return new Paragraph({ text: b.metin, heading: HeadingLevel.HEADING_2 })
+      case 'altbaslik': return new Paragraph({ text: b.metin, heading: b.duzey === 3 ? HeadingLevel.HEADING_3 : HeadingLevel.HEADING_2 })
       case 'paragraf': {
         const size = b.kucuk ? 16 : 22
         const parcalar = typeof b.metin === 'string' ? [{ metin: b.metin }] : b.metin
-        return new Paragraph({ alignment: b.kucuk ? undefined : AlignmentType.JUSTIFIED, children: parcalar.map((m) => run(m, size, b.italik)) })
+        return new Paragraph({ alignment: b.hiza === 'sag' ? AlignmentType.RIGHT : b.kucuk ? undefined : AlignmentType.JUSTIFIED, children: parcalar.map((m) => run(m, size, b.italik)) })
       }
       case 'tablo': {
         const sutun = Math.max(b.basliklar?.length ?? 0, ...b.satirlar.map((r) => r.length), 1)
@@ -75,12 +81,30 @@ export function buildDocxChildren(c: CaseData, summary: RaporOzeti, all: Map<str
  * DOCX belgesi. `damga` (sunucunun verdiği rapor kayıt no; bkz. lib/raporKayitlari › damgaMetni) her sayfanın altbilgisine
  * ve belge özelliklerine (Açıklama) yazılır: her meşru çıktı doğrulanabilir bir numara taşır.
  */
-export function docxBelgesi(children: ReturnType<typeof buildDocxChildren>, damga?: string): Document {
+export function docxBelgesi(children: ReturnType<typeof buildDocxChildren>, damga?: string, mahkemeBasi?: string): Document {
+  if (mahkemeBasi) return mahkemeBelgesi(children, mahkemeBasi, damga)
   const altbilgi = damga ? { footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: damga, size: 14, font: 'Courier New' })] })] }) } } : {}
   return new Document({ ...(damga ? { description: damga } : {}), sections: [{ children, ...altbilgi }] })
 }
 
+/** Mahkeme şablonu: sayfa başında ESAS NO / SORUŞTURMA NO, altta "Sayfa n / N"; başlıklar siyah Times New Roman. */
+function mahkemeBelgesi(children: ReturnType<typeof buildDocxChildren>, basi: string, damga?: string): Document {
+  const baslik = (size: number, before: number) => ({ run: { font: FONT, size, bold: true, color: '000000' }, paragraph: { spacing: { before, after: 120 }, keepNext: true } })
+  return new Document({
+    ...(damga ? { description: damga } : {}), features: { updateFields: true },
+    styles: { default: { document: { run: { font: FONT, size: 22 } }, heading1: baslik(24, 360), heading2: baslik(22, 240), heading3: baslik(21, 160) } },
+    sections: [{
+      children,
+      headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: basi, bold: true, font: FONT, size: 20 })] })] }) },
+      footers: { default: new Footer({ children: [
+        new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ font: FONT, size: 20, children: ['Sayfa ', PageNumber.CURRENT, ' / ', PageNumber.TOTAL_PAGES] })] }),
+        ...(damga ? [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: damga, size: 14, font: 'Courier New' })] })] : []),
+      ] }) },
+    }],
+  })
+}
+
 export async function exportDocx(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim: RaporSecimi = { bolumler: {}, haricKartlar: new Set() }, gorseller?: GorselHaritasi, damga?: string) {
-  const doc = docxBelgesi(buildDocxChildren(c, summary, all, settings, secim, gorseller), damga)
+  const doc = docxBelgesi(buildDocxChildren(c, summary, all, settings, secim, gorseller), damga, mahkemeSablonuMu(c) ? sayfaBasi(c) : undefined)
   download(`${(c.dosya.dosyaNo || 'rapor').toString().replace(/[^\w.-]+/g, '_')}.docx`, await Packer.toBlob(doc))
 }

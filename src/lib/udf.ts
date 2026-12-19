@@ -160,9 +160,15 @@ export function udfIcerigi(bloklar: DocxBlok[], gorseller?: GorselHaritasi, damg
     switch (b.tur) {
       case 'kapak': y.paragraf([{ metin: b.metin, kalin: b.boyut === 'buyuk', boyut: b.boyut === 'buyuk' ? 16 : b.boyut === 'orta' ? 13 : 11 }], { hiza: 'orta', altBosluk: 4 }); break
       case 'bosluk': y.paragraf(''); break
+      case 'sayfa-sonu': y.sayfaSonu(); break
+      // UYAP Editör sayfa numarası alanı belgelenmediğinden içindekiler yalnız başlıkları sıralar
+      case 'icindekiler':
+        y.paragraf([{ metin: 'İÇİNDEKİLER', kalin: true, boyut: 13 }], { hiza: 'orta', altBosluk: 8 })
+        for (const t of b.basliklar) y.paragraf([{ metin: t, kalin: true, boyut: 11 }], { altBosluk: 4 })
+        break
       case 'baslik': y.paragraf([{ metin: b.metin, kalin: true, boyut: 13 }], { ustBosluk: 12, altBosluk: 6 }); break
-      case 'altbaslik': y.paragraf([{ metin: b.metin, kalin: true, boyut: 11.5 }], { ustBosluk: 8, altBosluk: 4 }); break
-      case 'paragraf': y.paragraf(metinParcalari(b.metin, b.kucuk ? 8 : 11, b.italik), { hiza: b.kucuk ? 'sol' : 'iki-yana', altBosluk: 4 }); break
+      case 'altbaslik': y.paragraf([{ metin: b.metin, kalin: true, boyut: b.duzey === 3 ? 11 : 11.5 }], { ustBosluk: 8, altBosluk: 4 }); break
+      case 'paragraf': y.paragraf(metinParcalari(b.metin, b.kucuk ? 8 : 11, b.italik), { hiza: b.hiza === 'sag' ? 'sag' : b.kucuk ? 'sol' : 'iki-yana', altBosluk: 4 }); break
       case 'tablo': {
         const sutun = Math.max(b.basliklar?.length ?? 0, ...b.satirlar.map((r) => r.length), 1)
         const genislikler = b.etiketSutunu && sutun === 2 ? [ICERIK_GENISLIGI * 0.3, ICERIK_GENISLIGI * 0.7] : undefined

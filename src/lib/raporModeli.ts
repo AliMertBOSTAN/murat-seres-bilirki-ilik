@@ -15,11 +15,14 @@ import { eqTR, formatDateTR } from '@/engine/excel-compat'
 import { legalParagraphs, legalVariant } from '@/pages/AciklamalarPage'
 import { normatifRaporModeli } from '@/components/NormatifPanel'
 import { keyOf } from '@/engine/selectors'
-import { fotoEtiketi, fotoNoMetni, raporPlani, tarafSatirlari, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
+import { fotoEtiketi, fotoNoMetni, tarafSatirlari, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
+import { kurumSatiri, mahkemeRaporAdi, mahkemeSablonuMu, mahkemeYerZaman, sablonluRaporPlani } from './mahkemeSablonu'
 import { boyutMetni } from './ekler'
 
 /** DOCX için ek blok türleri: kapak satırı (ortalı) ve dipnot. Başlık düzeyi: 'baslik' = Başlık 1, 'altbaslik' = Başlık 2. */
 export type DocxBlok = RaporBlok | { tur: 'kapak'; metin: string; boyut: 'buyuk' | 'orta' | 'normal' } | { tur: 'bosluk' }
+  /** Mahkeme şablonu: içindekiler (ana bölüm başlıkları) ve sayfa sonu */
+  | { tur: 'icindekiler'; basliklar: string[] } | { tur: 'sayfa-sonu' }
   /** Fotoğraf ızgarası (satırda 2); içerik DOCX oluşturulurken önceden getirilmiş görsel haritasından (id → bayt) gelir */
   | { tur: 'gorseller'; ogeler: { id: string; etiket: string; w?: number; h?: number }[] }
 export interface RaporOzeti { rows: Pick<SummaryRow, 'title' | 'durum' | 'muteala' | 'entityIndex'>[]; etken: number; incelenmeli: number; count?: number }
@@ -45,10 +48,26 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
   const title = raporBasligi(c.dosya)
   const out: DocxBlok[] = []
   const yolHizi = (c.kazaYeri as Record<string, unknown>).azamiHiz
-  const plan = raporPlani(c, settings, all, secim)
+  const plan = sablonluRaporPlani(c, settings, all, secim, uretim)
   const kartFoto = plan.find((b): b is Extract<RaporBolumu, { tur: 'ekler' }> => b.tur === 'ekler')?.kartFoto ?? {}
+  const mahkeme = mahkemeSablonuMu(c)
   for (const b of plan) {
+    const bas = out.length
     switch (b.tur) {
+      case 'mahkeme-kapak':
+        if (b.kapak) out.push({ tur: 'kapak', metin: 'T.C.', boyut: 'orta' }, { tur: 'kapak', metin: kurumSatiri(c), boyut: 'orta' }, { tur: 'bosluk' }, { tur: 'kapak', metin: mahkemeRaporAdi(c), boyut: 'buyuk' }, { tur: 'bosluk' })
+        if (b.satirlar.length) out.push({ tur: 'tablo', satirlar: b.satirlar, etiketSutunu: true })
+        out.push({ tur: 'sayfa-sonu' })
+        break
+      case 'icindekiler':
+        out.push({ tur: 'icindekiler', basliklar: b.basliklar.map((x) => x.baslik) }, { tur: 'sayfa-sonu' })
+        break
+      case 'ana':
+        out.push({ tur: 'baslik', metin: b.baslik })
+        break
+      case 'blok':
+        out.push(...b.bloklar)
+        break
       case 'kapak':
         out.push({ tur: 'kapak', metin: String(c.dosya.firma ?? ''), boyut: 'buyuk' }, { tur: 'kapak', metin: String(c.dosya.raporTuru ?? ''), boyut: 'orta' }, { tur: 'kapak', metin: title, boyut: 'normal' },
           { tur: 'kapak', metin: `Dosya No: ${c.dosya.dosyaNo || '—'}${c.dosya.suc ? ` · ${c.dosya.suc}` : ''}`, boyut: 'normal' },
@@ -63,7 +82,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         out.push({ tur: 'baslik', metin: 'AÇIKLAMALAR' }, ...legalParagraphs(legalVariant(c.dosya.raporTuru), settings.textOverrides).map((p): DocxBlok => ({ tur: 'paragraf', metin: p.trim() })))
         break
       case 'yer-zaman':
-        out.push({ tur: 'baslik', metin: '1. KAZANIN YERİ VE ZAMANI' }, { tur: 'tablo', satirlar: yerZamanSatirlari(c), etiketSutunu: true })
+        out.push({ tur: 'baslik', metin: b.baslik ?? '1. KAZANIN YERİ VE ZAMANI' }, { tur: 'tablo', satirlar: mahkeme ? mahkemeYerZaman(c) : yerZamanSatirlari(c), etiketSutunu: true })
         break
       case 'modul': {
         const blok = b.m.raporModeli?.(c, settings)
@@ -71,7 +90,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         break
       }
       case 'kartlar':
-        out.push({ tur: 'baslik', metin: `${groupTitle(settings, b.g)}${b.idx !== null ? ` — ${b.ek?.singular ?? ''} ${b.idx + 1}` : ''}` })
+        out.push({ tur: 'baslik', metin: b.baslik ?? `${groupTitle(settings, b.g)}${b.idx !== null ? ` — ${b.ek?.singular ?? ''} ${b.idx + 1}` : ''}` })
         for (const k of b.list) {
           out.push({ tur: 'altbaslik', metin: `${k.def.title}${k.entityIndex !== null ? ` (#${k.entityIndex + 1})` : ''}` })
           const rows = kartSatirlari(k, settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı'), effectiveEvidenceCodes(settings))
@@ -81,11 +100,11 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         }
         break
       case 'normatif':
-        out.push({ tur: 'baslik', metin: b.kapsam === 'dosya' ? `${groupTitle(settings, b.g)} · Yol ve çevre normatif kuralları` : `${groupTitle(settings, b.g)} — ${b.ek?.singular ?? ''} ${b.idx! + 1} · Normatif kurallar` },
+        out.push({ tur: 'baslik', metin: b.baslik ? b.baslik : b.kapsam === 'dosya' ? `${groupTitle(settings, b.g)} · Yol ve çevre normatif kuralları` : `${groupTitle(settings, b.g)} — ${b.ek?.singular ?? ''} ${b.idx! + 1} · Normatif kurallar` },
           ...normatifRaporModeli(b.kapsam, b.veri, yolHizi, settings.normatifOverrides as Record<string, { ad?: string }> | undefined))
         break
       case 'ekler': {
-        out.push({ tur: 'baslik', metin: 'EKLER — FOTOĞRAFLAR' })
+        if (!mahkeme) out.push({ tur: 'baslik', metin: 'EKLER — FOTOĞRAFLAR' })
         const foto = b.ogeler.filter((o) => o.no)
         if (foto.length) out.push({ tur: 'gorseller', ogeler: foto.map((o) => ({ id: o.meta.id, etiket: fotoEtiketi(o), w: o.meta.w, h: o.meta.h })) })
         const diger = b.ogeler.filter((o) => !o.no)
@@ -106,7 +125,13 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
           { tur: 'paragraf', kucuk: true, metin: `Bu rapor SERESLER BİLİRKİŞİLİK sistemi ile üretilmiştir. İçerik v${CONTENT_VERSION} · Ayar sürümü ${settings.version} (#${c.settingsVersionHash || settings.lastHash}) · Üretim zamanı ${uretim.toLocaleString('tr-TR')}.` })
         break
     }
+    // Mahkeme şablonunda yalnız yedi ana bölüm Başlık 1'dir; içerik başlıkları bir düzey iner
+    if (mahkeme && b.tur !== 'ana' && b.tur !== 'blok') for (let i = bas; i < out.length; i++) {
+      const x = out[i]
+      if (x.tur === 'baslik') out[i] = { tur: 'altbaslik', metin: x.metin }
+      else if (x.tur === 'altbaslik') out[i] = { ...x, duzey: 3 }
+    }
   }
-  if (!out.some((b) => b.tur === 'baslik' && b.metin === 'SONUÇ')) out.push({ tur: 'bosluk' }, { tur: 'paragraf', kucuk: true, metin: `İçerik v${CONTENT_VERSION} · Ayar sürümü ${settings.version} (#${c.settingsVersionHash || settings.lastHash}) · ${uretim.toLocaleString('tr-TR')}` })
+  if (!mahkeme && !out.some((b) => b.tur === 'baslik' && b.metin === 'SONUÇ')) out.push({ tur: 'bosluk' }, { tur: 'paragraf', kucuk: true, metin: `İçerik v${CONTENT_VERSION} · Ayar sürümü ${settings.version} (#${c.settingsVersionHash || settings.lastHash}) · ${uretim.toLocaleString('tr-TR')}` })
   return out
 }

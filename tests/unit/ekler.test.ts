@@ -86,7 +86,7 @@ function ekli() {
   else c.factorEntries.push({ factorId: ilkKart.def.id, entityIndex: ilkKart.entityIndex, ekler: kartEkleri })
   return { c, kartAnahtari: keyOf(ilkKart.def.id, ilkKart.entityIndex), kartBasligi: ilkKart.def.title }
 }
-const metin = (b: DocxBlok): string => b.tur === 'bosluk' ? '' : b.tur === 'gorseller' ? b.ogeler.map((o) => o.etiket).join(' | ') : b.tur === 'tablo' ? [...(b.basliklar ?? []), ...b.satirlar.flat()].join(' | ') : typeof b.metin === 'string' ? b.metin : b.metin.map((m) => m.metin).join('')
+const metin = (b: DocxBlok): string => b.tur === 'bosluk' || b.tur === 'sayfa-sonu' ? '' : b.tur === 'icindekiler' ? b.basliklar.join(' | ') : b.tur === 'gorseller' ? b.ogeler.map((o) => o.etiket).join(' | ') : b.tur === 'tablo' ? [...(b.basliklar ?? []), ...b.satirlar.flat()].join(' | ') : typeof b.metin === 'string' ? b.metin : b.metin.map((m) => m.metin).join('')
 
 describe('Rapor planı: EKLER — FOTOĞRAFLAR bölümü', () => {
   it('ek yoksa bölüm yok; rapor çıktısı değişmez', () => {

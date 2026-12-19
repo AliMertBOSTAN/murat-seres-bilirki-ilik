@@ -1,4 +1,5 @@
 import { raporBasligi } from '@/lib/mahkeme'
+import { mahkemeSablonuMu, RAPOR_DUZENI } from '@/lib/mahkemeSablonu'
 import { useEffect, useState } from 'react'
 import { useCaseStore } from '@/store/caseStore'
 import { listItems, PARTY_LABELS, REPORT_META } from '@/content'
@@ -88,6 +89,9 @@ export function GirisPage() {
             </div>
             <Field label="Dosya türü" bilgi="Ceza, hukuk, savcılık ya da icra. Taraf başlıkları buna göre değişir (ör. ceza: sanık / müşteki, hukuk: davacı / davalı); hukuk dosyasında sigorta incelemesi önerilir." hint="Mahkeme seçilince kendiliğinden gelir; gerekirse değiştirin. Taraf başlıkları ve Açıklamalar sayfası buna göre değişir.">
               <Select options={sets.map((s) => ({ value: s.id, label: s.title }))} value={c.dosya.dosyaTuru ?? 'ceza'} onChange={(v) => setField('dosya.dosyaTuru', v as DosyaTuru)} placeholder="Dosya türü" />
+            </Field>
+            <Field label="Rapor düzeni" bilgi="Mahkeme şablonu: seçilen mahkeme türünün beklediği kapak, içindekiler ve 7 ana bölüm. Mahkemeden bağımsız: SERESLER'in kendi rapor düzeni. Rapora girecek bölüm ve kartları iki düzende de Rapor Önizleme'den seçersiniz." hint="Mahkeme seçilince mahkeme şablonu gelir; istediğiniz an değiştirebilirsiniz.">
+              <Select options={[{ value: 'mahkeme', label: `${RAPOR_DUZENI.mahkeme} — ${(sets.find((s) => s.id === (c.dosya.dosyaTuru ?? 'ceza')) ?? sets[0]).title.trim()}` }, { value: 'serbest', label: RAPOR_DUZENI.serbest }]} value={mahkemeSablonuMu(c) ? 'mahkeme' : 'serbest'} onChange={(v) => { if (v) setField('rapor.sablon', v) }} />
             </Field>
             <Field label="Dosya no" bilgi="Mahkeme / savcılık dosya numarası (ör. 2025/216 Esas). Kapakta ve her sayfanın başlığında yazılır."><TextInput value={c.dosya.dosyaNo ?? ''} onChange={(v) => setField('dosya.dosyaNo', v)} placeholder="2025/216 ESAS" /></Field>
             <Field label="Suçun konusu" bilgi="Dosyadaki suç ya da uyuşmazlık konusu (ör. taksirle yaralama). Rapor girişinde yazılır." hint="Listeden seçin; ana başlıklar da seçilebilir.">

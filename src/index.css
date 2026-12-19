@@ -43,6 +43,8 @@ h1, h2, h3 { @apply font-display; }
 
 /* Rapor / belge modu */
 .belge { font-family: var(--font-rapor); color: #000; }
+/* Mahkeme şablonu: başlıklar da gövdeyle aynı yazı tipinde (Times New Roman) */
+.belge-mahkeme :is(h2, h3) { font-family: inherit; }
 .a4 { width: 210mm; min-height: 297mm; padding: 12mm 14mm 16mm; background: white; margin: 0 auto 10mm; box-shadow: 0 2px 12px rgba(0,0,0,.15); position: relative; }
 /* Tek sayfalık bölüm (kapak): gövde kalan yüksekliği doldurur; ekranda A4 boyu, yazdırmada yazdırma alanı kadar */
 .a4-tek { display: flex; flex-direction: column; height: 297mm; }

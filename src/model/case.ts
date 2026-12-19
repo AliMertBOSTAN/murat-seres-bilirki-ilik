@@ -43,7 +43,7 @@ export interface CaseData {
   [k: string]: unknown
 }
 
-export interface RaporSecimi { bolumler: Record<string, boolean>; haricKartlar: string[]; /** Durum filtresi: bu kategorilerdeki kartlar rapora girmez (ETKEN, İNCELENMELİ, ETKEN DEĞİL, diger, bos). */ haricDurumlar?: string[] }
+export interface RaporSecimi { bolumler: Record<string, boolean>; haricKartlar: string[]; /** Rapor düzeni (lib/mahkemeSablonu): yoksa / 'serbest' ise mahkemeden bağımsız kendi düzeni */ sablon?: 'mahkeme' | 'serbest'; /** Mahkeme şablonunun ana bölümlerine yazılan metinler */ metinler?: Record<string, string>; /** Durum filtresi: bu kategorilerdeki kartlar rapora girmez (ETKEN, İNCELENMELİ, ETKEN DEĞİL, diger, bos). */ haricDurumlar?: string[] }
 
 export const ENTITY_KINDS: { kind: EntityKind; factorKind: 'arac' | 'surucu' | 'yaya' | 'yolcu'; title: string; singular: string }[] = [
   { kind: 'araclar', factorKind: 'arac', title: 'Araçlar', singular: 'Araç' },

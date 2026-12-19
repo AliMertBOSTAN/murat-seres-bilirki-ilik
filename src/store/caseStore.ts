@@ -92,7 +92,9 @@ export const useCaseStore = create<CaseStore>()(
       if (path === 'dosya.il') { st.caseData.dosya.ilce = ''; st.caseData.dosya.mahalle = '' }
       if (path === 'dosya.ilce') st.caseData.dosya.mahalle = ''
       // Mahkeme seçilince dosya türü (taraf başlıkları, Açıklamalar) ona göre gelir; elle de değiştirilebilir
-      if (path === 'dosya.mahkemeAdi') { const tur = mahkemeTuru(value as string); if (tur) st.caseData.dosya.dosyaTuru = tur }
+      if (path === 'dosya.mahkemeAdi') { const tur = mahkemeTuru(value as string); if (tur) st.caseData.dosya.dosyaTuru = tur
+        // Mahkeme seçilince rapor o mahkemenin şablonuyla düzenlenir; bilirkişi "bağımsız" seçtiyse dokunulmaz
+        if (value) { const r = (st.caseData.rapor ??= { bolumler: {}, haricKartlar: [] }); r.sablon ??= 'mahkeme' } }
       const yeniTur = st.caseData.dosya.dosyaTuru ?? 'ceza'
       if (yeniTur !== oncekiTur) taraflariTasi(st.caseData as CaseData, oncekiTur, yeniTur)
       // Excel v2: Grş 1!D19 (Bilirkişi Ad Soyadı) = Giriş!M7 (personel) — bilirkişi adı boşsa ya da önceki personel adına eşitse birlikte değişir

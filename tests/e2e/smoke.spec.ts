@@ -557,6 +557,40 @@ test.describe('Mahkeme seçimi', () => {
   })
 })
 
+test.describe('Mahkeme rapor şablonu', () => {
+  test('mahkeme seçilince kapak, içindekiler ve 7 ana bölüm; seçimler geçerli; bağımsız düzene dönülür', async ({ page }) => {
+    await login(page)
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await page.getByRole('combobox', { name: /^Mahkeme(?! no|nin)/ }).selectOption('ASLİYE HUKUK MAHKEMESİ')
+    await expect(page.getByLabel(/Rapor düzeni/)).toHaveValue('mahkeme')
+    await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
+    await expect(page.getByTestId('mahkeme-kapak')).toContainText('ASLİYE HUKUK MAHKEMESİ')
+    await expect(page.getByTestId('mahkeme-kapak')).toContainText('DAVALI VEKİLİ')
+    const ana = page.locator('.belge [data-ana-bolum]')
+    await expect(ana).toHaveCount(7)
+    await expect(ana.first()).toHaveText('1. İNCELEMENİN KONUSU, KAPSAM VE SINIRLARI')
+    await expect(ana.last()).toHaveText('7. EKLER')
+    // İçindekilerdeki sayfa, başlığın gerçekten bulunduğu sayfanın numarası
+    await expect.poll(() => page.evaluate(() => {
+      const sayfalar = [...document.querySelectorAll('.belge .a4')]
+      const gercek = [...document.querySelectorAll('.belge [data-ana-bolum]')].map((h) => `${h.textContent}${sayfalar.findIndex((s) => s.contains(h)) + 1}`)
+      const icindekiler = [...document.querySelectorAll('[data-testid="icindekiler"] li')].map((li) => li.textContent)
+      return JSON.stringify(gercek) === JSON.stringify(icindekiler)
+    })).toBe(true)
+    const panel = page.locator('aside.kart')
+    await panel.getByRole('tab', { name: 'Metinler' }).click()
+    await panel.getByLabel(/Gerekçeli sonuç/).fill('Nihai teknik sonuç')
+    await expect(page.locator('.belge').getByText('Nihai teknik sonuç')).toBeVisible()
+    await panel.getByRole('tab', { name: 'İçerik' }).click()
+    await panel.getByLabel(/^2\. BİLİRKİŞİNİN/).uncheck()
+    await expect(ana).toHaveCount(6)
+    await expect(ana.nth(1)).toHaveText(/^2\. BİLİRKİŞİDEN GÖZLEMLENMESİ/)
+    await panel.getByRole('button', { name: 'Mahkemeden bağımsız' }).click()
+    await expect(ana).toHaveCount(0)
+    await expect(page.locator('.belge').getByRole('heading', { name: 'SONUÇ', exact: true })).toBeAttached()
+  })
+})
+
 test.describe('Delil kodları başlığa göre', () => {
   test('kart kendi kodlarını gösterir; sistemden eklenir; bilirkişinin yazdığı kod yalnız bu raporda kalır', async ({ page }) => {
     await login(page)

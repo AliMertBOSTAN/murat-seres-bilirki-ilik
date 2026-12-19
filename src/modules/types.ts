@@ -27,8 +27,8 @@ export interface ModuleManifest {
 export interface RaporMetin { metin: string; kalin?: boolean; italik?: boolean }
 export type RaporBlok =
   | { tur: 'baslik'; metin: string }
-  | { tur: 'altbaslik'; metin: string }
-  | { tur: 'paragraf'; metin: string | RaporMetin[]; italik?: boolean; kucuk?: boolean }
+  | { tur: 'altbaslik'; metin: string; /** 3: Başlık 3 (ana bölüm → alt bölüm → kart) */ duzey?: 3 }
+  | { tur: 'paragraf'; metin: string | RaporMetin[]; italik?: boolean; kucuk?: boolean; hiza?: 'sag' }
   /** etiketSutunu: ilk sütun kalın (etiket–değer tablosu) */
   | { tur: 'tablo'; basliklar?: string[]; satirlar: string[][]; etiketSutunu?: boolean }
 

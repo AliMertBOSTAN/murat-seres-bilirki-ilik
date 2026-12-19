@@ -97,17 +97,17 @@ function Uyarilar({ a }: { a: SurucuAnalizi }) {
 /** Excel 'Sürücü Analizi' tablosu: tüm sürücüler, I–Q hesap sütunları. */
 export function GfhTablo({ analiz, c, yazdir = false }: { analiz: SurucuAnalizi[]; c: CaseData; yazdir?: boolean }) {
   const satir = analiz.filter((a) => a.veriVar)
-  const th = yazdir ? 'border border-black px-1 py-0.5 text-left align-bottom' : 'border border-krem-200 bg-lacivert px-1.5 py-1 text-left align-bottom text-[10px] font-semibold text-white'
-  const td = yazdir ? 'border border-black px-1 py-0.5' : 'border border-krem-200 px-1.5 py-1'
+  const th = yazdir ? 'border border-black px-0.5 py-0.5 text-left align-bottom' : 'border border-krem-200 bg-lacivert px-1.5 py-1 text-left align-bottom text-[10px] font-semibold text-white'
+  const td = yazdir ? 'border border-black px-0.5 py-0.5' : 'border border-krem-200 px-1.5 py-1'
   if (!satir.length) return <p className="text-sm text-gri">{gfhBosMetni()}</p>
   return (
     <div className="overflow-x-auto">
-      <div className="tablo-kap"><table className={`w-full border-collapse ${yazdir ? 'text-[8.5px]' : 'text-[11px]'}`}>
+      <div className="tablo-kap"><table className={`w-full border-collapse ${yazdir ? 'text-[7.5px] leading-tight' : 'text-[11px]'}`}>
         <thead><tr><th className={th}>Sürücü</th>{[...GIRDI_SUTUNLARI, ...CIKTI_SUTUNLARI].map((s) => <th key={s.key} className={th} title={s.yorum ?? s.excelFormul ?? ''}>{s.label}</th>)}</tr></thead>
         <tbody>
           {satir.map((a) => (
             <tr key={a.index}>
-              <td className={`${td} whitespace-nowrap font-semibold`}>{a.index + 1}. Sürücü{surucuAdi(c, a.index) ? <div className="font-normal">{surucuAdi(c, a.index)}</div> : null}</td>
+              <td className={`${td} ${yazdir ? '' : 'whitespace-nowrap'} font-semibold`}>{a.index + 1}. Sürücü{surucuAdi(c, a.index) ? <div className="font-normal">{surucuAdi(c, a.index)}</div> : null}</td>
               {GIRDI_SUTUNLARI.map((s) => <td key={s.key} className={`${td} text-right ${yazdir ? '' : TON[s.tur]}`}>{gfhGirdiMetni(a, s.key)}</td>)}
               {CIKTI_SUTUNLARI.map((s) => { const v = a.sonuc[s.key as keyof typeof a.sonuc]; return <td key={s.key} className={`${td} ${typeof v === 'string' && s.key === 'onDegerlendirme' ? '' : 'text-right'} ${s.key === 'gorusMarji' ? marjTon(v as Hucre) : yazdir ? '' : TON.hesap}`}>{gfhCiktiMetni(a, s.key)}</td> })}
             </tr>
