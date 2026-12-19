@@ -254,7 +254,7 @@ function Tamamlayicilar({ def, eslesen }: { def: FactorDef; eslesen: NonNullable
   )
 }
 
-const BOLUM_ADI: Record<string, string> = { adet: '2. Kaç nedenselliği var', nedTanim: '3. Nedensellik tanımı', derece: '4. Nedensellik derecesi', sinif: '5. Durum sınıflandırması', somut: '6. Somut tespitler', inceleme: '7. İnceleme durumu', delil: '8. Delil kodlaması', ornek: '9. Örnek uygulama', tedbir: 'Tedbir alma durumu' }
+const BOLUM_ADI: Record<string, string> = { tanim: '1. Tanım', mutalaa: 'Mütalaa şablonu', adet: '2. Kaç nedenselliği var', nedTanim: '3. Nedensellik tanımı', derece: '4. Nedensellik derecesi', sinif: '5. Durum sınıflandırması', somut: '6. Somut tespitler', inceleme: '7. İnceleme durumu', delil: '8. Delil kodlaması', ornek: '9. Örnek uygulama', tedbir: 'Tedbir alma durumu' }
 
 /** ST.02 kontrol tabloları ve bölüm notları: bilirkişiye rehber (Excel'deki '........' alanları raporda doldurulur). */
 function KontrolTablolari({ st }: { st: NonNullable<FactorDef['st02']> }) {

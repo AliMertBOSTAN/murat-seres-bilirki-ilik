@@ -20,7 +20,8 @@ export function CokluSecim({ label, items, value, onChange, source, placeholder 
     <div className="mb-2 last:mb-0">
       {(label || source) && <div className="flex items-center justify-between">{label && <span className="etiket">{label}</span>}{source && <span className="font-mono text-[10px] text-gri">{source}</span>}</div>}
       {listed.length > 0 ? (
-        <div className={cn('mt-1 grid gap-0.5', cols === 2 && 'sm:grid-cols-2')}>
+        // Uzun listeler (ör. sınıfa göre tedbirler) kartı uzatmasın: kendi içinde kayar
+        <div className={cn('mt-1 grid gap-0.5', cols === 2 && 'sm:grid-cols-2', listed.length > 12 && 'scroll-thin max-h-72 overflow-y-auto')}>
           {listed.map((i) => {
             const on = value.some((v) => ayni(v, i))
             return (

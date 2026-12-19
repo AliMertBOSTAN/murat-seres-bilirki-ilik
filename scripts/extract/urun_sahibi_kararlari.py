@@ -159,7 +159,8 @@ BIRLESEN_KARTLAR = {
     "iz": {"iz.lastik-imal-2": "iz.lastik-imal"},
 }
 # Yolun yüzeyi: ikinci bloktan eklenen sınıflar (kod, ad, ikinci bloktaki ad)
-YUZEY_EK_SINIFLAR = [("YÜZ-13", "Kırağılı / donmuş", "Kırağılı / donmuş"), ("YÜZ-14", "Kirlenmiş / yabancı madde bulunan", "Kirlenmiş / yabancı madde bulunan")]
+# YÜZ-13 / YÜZ-14 kitapta "Diğer" / "Belirlenemedi"; eklenenler 15 ve 16 (ilk birleştirmede kodlar çakışıyordu, 19.12.2026 düzeltildi)
+YUZEY_EK_SINIFLAR = [("YÜZ-15", "Kırağılı / donmuş", "Kırağılı / donmuş"), ("YÜZ-16", "Kirlenmiş / yabancı madde bulunan", "Kirlenmiş / yabancı madde bulunan")]
 
 
 def _birlestir(note):
@@ -180,6 +181,9 @@ def _birlestir(note):
             son_row = max([s.get("row") or 0 for s in ana["st02"]["siniflar"]] or [0])
             for i, (kod, ad, kaynak_ad) in enumerate(YUZEY_EK_SINIFLAR):
                 if ad in mevcut:
+                    for x in [*ana["st02"]["siniflar"], *(ana.get("options") or [])]:
+                        if ad in (x.get("ad"), x.get("label")):
+                            x["kod"] = kod
                     continue
                 ac = ikinci_siniflar.get(kaynak_ad, {}).get("aciklama", "")
                 r = son_row + i + 1 if son_row else None

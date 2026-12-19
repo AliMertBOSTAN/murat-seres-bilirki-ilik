@@ -58,151 +58,151 @@
     {
      "label": "Otomobil",
      "kod": "ARC-01",
-     "nedensellik": "",
+     "nedensellik": "Yapısı gereği sürücü dahil en fazla 9 oturma yeri olan, yolcu taşımak için imal edilmiş motorlu taşıttır.",
      "row": 1702
     },
     {
      "label": "Minibüs",
      "kod": "ARC-02",
-     "nedensellik": "",
+     "nedensellik": "Sürücü dahil 9 ila 17 oturma yeri olan, yolcu taşımacılığına mahsus ticari motorlu taşıttır.",
      "row": 1703
     },
     {
      "label": "Otobüs",
      "kod": "ARC-03",
-     "nedensellik": "",
+     "nedensellik": "Sürücü dahil 17'den fazla oturma yeri olan, yolcu taşımacılığında kullanılan ağır vasıta sınıfı taşıttır.",
      "row": 1704
     },
     {
      "label": "Kamyonet",
      "kod": "ARC-04",
-     "nedensellik": "",
+     "nedensellik": "Azami yüklü ağırlığı 3,5 tonu geçmeyen, yük taşımak için imal edilmiş motorlu taşıttır.",
      "row": 1705
     },
     {
      "label": "Kamyon",
      "kod": "ARC-05",
-     "nedensellik": "",
+     "nedensellik": "Azami yüklü ağırlığı 3,5 tondan fazla olan ve yük taşımak için imal edilmiş motorlu ağır taşıttır.",
      "row": 1706
     },
     {
      "label": "Çekici",
      "kod": "ARC-06",
-     "nedensellik": "",
+     "nedensellik": "Römork ve yarı römorkları çekmek için imal edilmiş, yük taşımayan ancak çekme gücüne sahip motorlu ağır taşıttır.",
      "row": 1707
     },
     {
      "label": "Çekici + yarı römork",
      "kod": "ARC-07",
-     "nedensellik": "",
+     "nedensellik": "Çekici kısı ile arkasına mafsallı bağlantıyla iliştirilmiş, yük taşıyan yarı römorkun oluşturduğu kombine ağır taşıt sistemidir.",
      "row": 1708
     },
     {
      "label": "Römorklu araç",
      "kod": "ARC-08",
-     "nedensellik": "",
+     "nedensellik": "Bir motorlu taşıt tarafından çekilen, yük veya yolcu taşıyan motorsuz taşıt (römork) eklenmiş kombine sistemdir.",
      "row": 1709
     },
     {
      "label": "Motosiklet",
      "kod": "ARC-09",
-     "nedensellik": "",
+     "nedensellik": "İki veya üç tekerlekli, karoser koruması olmayan, silindir hacmi ve hızı belirli sınırların üzerinde olan motorlu taşıttır.",
      "row": 1710
     },
     {
      "label": "Motorlu bisiklet",
      "kod": "ARC-10",
-     "nedensellik": "",
+     "nedensellik": "Azami hızı saatte 45 kilometreyi geçmeyen, silindir hacmi veya elektrik motor gücü alt sınırda olan iki veya üç tekerlekli taşıttır.",
      "row": 1711
     },
     {
      "label": "Bisiklet",
      "kod": "ARC-11",
-     "nedensellik": "",
+     "nedensellik": "En az iki tekerleği bulunan, kas gücüyle pedallanarak ilerleyen motorsuz taşıttır.",
      "row": 1712
     },
     {
      "label": "Elektrikli kişisel ulaşım aracı",
      "kod": "ARC-12",
-     "nedensellik": "",
+     "nedensellik": "Genellikle ayakta kullanılan, elektrik motorlu, hız ve ağırlık sınırları yönetmelikle belirlenen bireysel ulaşım aracıdır.",
      "row": 1713
     },
     {
      "label": "Traktör",
      "kod": "ARC-13",
-     "nedensellik": "",
+     "nedensellik": "Tarımsal römorkları ve ekipmanları çekmek, itmek veya tarım işleri yapmak için tasarlanmış düşük hızlı motorlu taşıttır.",
      "row": 1714
     },
     {
      "label": "Tarım aracı/makinesi",
      "kod": "ARC-14",
-     "nedensellik": "",
+     "nedensellik": "Biçerdöver, patates söküm makinesi gibi özel tarımsal faaliyet yürüten hareketli iş makineleridir.",
      "row": 1715
     },
     {
      "label": "İş makinesi",
      "kod": "ARC-15",
-     "nedensellik": "",
+     "nedensellik": "Yol yapım, inşaat, kazı ve kaldırma işlerinde kullanılan (kepçe, greyder, dozer, vinç vb.) özel amaçlı taşıttır.",
      "row": 1716
     },
     {
      "label": "Özel amaçlı araç",
      "kod": "ARC-16",
-     "nedensellik": "",
+     "nedensellik": "Üzerine monte edilen özel tesisat ve ekipmanlarla belirli bir mesleki işi yürüten (mobil vinç, tamir, kar küreme vb.) araçtır.",
      "row": 1717
     },
     {
      "label": "Ambulans/acil yardım aracı",
      "kod": "ARC-17",
-     "nedensellik": "",
+     "nedensellik": "Hasta veya yaralı taşımak, acil tıbbi müdahale yapmak için özel donanıma sahip öncelikli geçiş hakkı olan araçtır.",
      "row": 1718
     },
     {
      "label": "İtfaiye aracı",
      "kod": "ARC-18",
-     "nedensellik": "",
+     "nedensellik": "Yangın söndürme ve arama-kurtarma faaliyetleri için özel donanımlı, öncelikli geçiş hakkına sahip acil müdahale aracıdır.",
      "row": 1719
     },
     {
      "label": "Kolluk/görev aracı",
      "kod": "ARC-19",
-     "nedensellik": "",
+     "nedensellik": "Kamu düzenini ve güvenliğini sağlamak amacıyla emniyet ve asayiş hizmetlerinde tahsis edilen resmi görev aracıdır.",
      "row": 1720
     },
     {
      "label": "Servis aracı",
      "kod": "ARC-20",
-     "nedensellik": "",
+     "nedensellik": "Okul veya personel taşımacılığında kullanılan, üzerinde \"DİKKAT OKUL TAŞITI\" veya \"SERVİS\" levhası bulunduran ticari taşıttır.",
      "row": 1721
     },
     {
      "label": "Taksi",
      "kod": "ARC-21",
-     "nedensellik": "",
+     "nedensellik": "Belirli bir ücret karşılığında yolcuları istenilen yere götüren ticari binek taşıttır.",
      "row": 1722
     },
     {
      "label": "Toplu taşıma aracı",
      "kod": "ARC-22",
-     "nedensellik": "",
+     "nedensellik": "Belirli bir güzergâh ve tarife dahilinde toplu yolcu taşıyan yüksek kapasiteli ticari/kamu taşıtıdır.",
      "row": 1723
     },
     {
      "label": "Yük taşıma aracı",
      "kod": "ARC-23",
-     "nedensellik": "",
+     "nedensellik": "Eşya ve yük nakliyatına tahsis edilmiş tüm kamyon, kamyonet ve ticari nakliye araçlarının genel kategorisidir.",
      "row": 1724
     },
     {
      "label": "Tehlikeli madde taşıyan araç",
      "kod": "ARC-24",
-     "nedensellik": "",
+     "nedensellik": "Parlayıcı, patlayıcı, toksik veya kimyasal tehlikeli maddeleri uluslararası ADR standartlarına göre taşımak üzere tescil edilmiş özel donanımlı araçtır.",
      "row": 1725
     },
     {
      "label": "Diğer",
      "kod": "ARC-25",
-     "nedensellik": "",
+     "nedensellik": "Yukarıdaki standart sınıflandırmalara girmeyen, özel imalat veya istisnai statüdeki motorlu/motorsuz taşıtlardır.",
      "row": 1726
     },
     {
@@ -327,175 +327,175 @@
      {
       "kod": "ARC-01",
       "ad": "Otomobil",
-      "aciklama": "",
+      "aciklama": "Yapısı gereği sürücü dahil en fazla 9 oturma yeri olan, yolcu taşımak için imal edilmiş motorlu taşıttır.",
       "grup": "",
       "row": 1702
      },
      {
       "kod": "ARC-02",
       "ad": "Minibüs",
-      "aciklama": "",
+      "aciklama": "Sürücü dahil 9 ila 17 oturma yeri olan, yolcu taşımacılığına mahsus ticari motorlu taşıttır.",
       "grup": "",
       "row": 1703
      },
      {
       "kod": "ARC-03",
       "ad": "Otobüs",
-      "aciklama": "",
+      "aciklama": "Sürücü dahil 17'den fazla oturma yeri olan, yolcu taşımacılığında kullanılan ağır vasıta sınıfı taşıttır.",
       "grup": "",
       "row": 1704
      },
      {
       "kod": "ARC-04",
       "ad": "Kamyonet",
-      "aciklama": "",
+      "aciklama": "Azami yüklü ağırlığı 3,5 tonu geçmeyen, yük taşımak için imal edilmiş motorlu taşıttır.",
       "grup": "",
       "row": 1705
      },
      {
       "kod": "ARC-05",
       "ad": "Kamyon",
-      "aciklama": "",
+      "aciklama": "Azami yüklü ağırlığı 3,5 tondan fazla olan ve yük taşımak için imal edilmiş motorlu ağır taşıttır.",
       "grup": "",
       "row": 1706
      },
      {
       "kod": "ARC-06",
       "ad": "Çekici",
-      "aciklama": "",
+      "aciklama": "Römork ve yarı römorkları çekmek için imal edilmiş, yük taşımayan ancak çekme gücüne sahip motorlu ağır taşıttır.",
       "grup": "",
       "row": 1707
      },
      {
       "kod": "ARC-07",
       "ad": "Çekici + yarı römork",
-      "aciklama": "",
+      "aciklama": "Çekici kısı ile arkasına mafsallı bağlantıyla iliştirilmiş, yük taşıyan yarı römorkun oluşturduğu kombine ağır taşıt sistemidir.",
       "grup": "",
       "row": 1708
      },
      {
       "kod": "ARC-08",
       "ad": "Römorklu araç",
-      "aciklama": "",
+      "aciklama": "Bir motorlu taşıt tarafından çekilen, yük veya yolcu taşıyan motorsuz taşıt (römork) eklenmiş kombine sistemdir.",
       "grup": "",
       "row": 1709
      },
      {
       "kod": "ARC-09",
       "ad": "Motosiklet",
-      "aciklama": "",
+      "aciklama": "İki veya üç tekerlekli, karoser koruması olmayan, silindir hacmi ve hızı belirli sınırların üzerinde olan motorlu taşıttır.",
       "grup": "",
       "row": 1710
      },
      {
       "kod": "ARC-10",
       "ad": "Motorlu bisiklet",
-      "aciklama": "",
+      "aciklama": "Azami hızı saatte 45 kilometreyi geçmeyen, silindir hacmi veya elektrik motor gücü alt sınırda olan iki veya üç tekerlekli taşıttır.",
       "grup": "",
       "row": 1711
      },
      {
       "kod": "ARC-11",
       "ad": "Bisiklet",
-      "aciklama": "",
+      "aciklama": "En az iki tekerleği bulunan, kas gücüyle pedallanarak ilerleyen motorsuz taşıttır.",
       "grup": "",
       "row": 1712
      },
      {
       "kod": "ARC-12",
       "ad": "Elektrikli kişisel ulaşım aracı",
-      "aciklama": "",
+      "aciklama": "Genellikle ayakta kullanılan, elektrik motorlu, hız ve ağırlık sınırları yönetmelikle belirlenen bireysel ulaşım aracıdır.",
       "grup": "",
       "row": 1713
      },
      {
       "kod": "ARC-13",
       "ad": "Traktör",
-      "aciklama": "",
+      "aciklama": "Tarımsal römorkları ve ekipmanları çekmek, itmek veya tarım işleri yapmak için tasarlanmış düşük hızlı motorlu taşıttır.",
       "grup": "",
       "row": 1714
      },
      {
       "kod": "ARC-14",
       "ad": "Tarım aracı/makinesi",
-      "aciklama": "",
+      "aciklama": "Biçerdöver, patates söküm makinesi gibi özel tarımsal faaliyet yürüten hareketli iş makineleridir.",
       "grup": "",
       "row": 1715
      },
      {
       "kod": "ARC-15",
       "ad": "İş makinesi",
-      "aciklama": "",
+      "aciklama": "Yol yapım, inşaat, kazı ve kaldırma işlerinde kullanılan (kepçe, greyder, dozer, vinç vb.) özel amaçlı taşıttır.",
       "grup": "",
       "row": 1716
      },
      {
       "kod": "ARC-16",
       "ad": "Özel amaçlı araç",
-      "aciklama": "",
+      "aciklama": "Üzerine monte edilen özel tesisat ve ekipmanlarla belirli bir mesleki işi yürüten (mobil vinç, tamir, kar küreme vb.) araçtır.",
       "grup": "",
       "row": 1717
      },
      {
       "kod": "ARC-17",
       "ad": "Ambulans/acil yardım aracı",
-      "aciklama": "",
+      "aciklama": "Hasta veya yaralı taşımak, acil tıbbi müdahale yapmak için özel donanıma sahip öncelikli geçiş hakkı olan araçtır.",
       "grup": "",
       "row": 1718
      },
      {
       "kod": "ARC-18",
       "ad": "İtfaiye aracı",
-      "aciklama": "",
+      "aciklama": "Yangın söndürme ve arama-kurtarma faaliyetleri için özel donanımlı, öncelikli geçiş hakkına sahip acil müdahale aracıdır.",
       "grup": "",
       "row": 1719
      },
      {
       "kod": "ARC-19",
       "ad": "Kolluk/görev aracı",
-      "aciklama": "",
+      "aciklama": "Kamu düzenini ve güvenliğini sağlamak amacıyla emniyet ve asayiş hizmetlerinde tahsis edilen resmi görev aracıdır.",
       "grup": "",
       "row": 1720
      },
      {
       "kod": "ARC-20",
       "ad": "Servis aracı",
-      "aciklama": "",
+      "aciklama": "Okul veya personel taşımacılığında kullanılan, üzerinde \"DİKKAT OKUL TAŞITI\" veya \"SERVİS\" levhası bulunduran ticari taşıttır.",
       "grup": "",
       "row": 1721
      },
      {
       "kod": "ARC-21",
       "ad": "Taksi",
-      "aciklama": "",
+      "aciklama": "Belirli bir ücret karşılığında yolcuları istenilen yere götüren ticari binek taşıttır.",
       "grup": "",
       "row": 1722
      },
      {
       "kod": "ARC-22",
       "ad": "Toplu taşıma aracı",
-      "aciklama": "",
+      "aciklama": "Belirli bir güzergâh ve tarife dahilinde toplu yolcu taşıyan yüksek kapasiteli ticari/kamu taşıtıdır.",
       "grup": "",
       "row": 1723
      },
      {
       "kod": "ARC-23",
       "ad": "Yük taşıma aracı",
-      "aciklama": "",
+      "aciklama": "Eşya ve yük nakliyatına tahsis edilmiş tüm kamyon, kamyonet ve ticari nakliye araçlarının genel kategorisidir.",
       "grup": "",
       "row": 1724
      },
      {
       "kod": "ARC-24",
       "ad": "Tehlikeli madde taşıyan araç",
-      "aciklama": "",
+      "aciklama": "Parlayıcı, patlayıcı, toksik veya kimyasal tehlikeli maddeleri uluslararası ADR standartlarına göre taşımak üzere tescil edilmiş özel donanımlı araçtır.",
       "grup": "",
       "row": 1725
      },
      {
       "kod": "ARC-25",
       "ad": "Diğer",
-      "aciklama": "",
+      "aciklama": "Yukarıdaki standart sınıflandırmalara girmeyen, özel imalat veya istisnai statüdeki motorlu/motorsuz taşıtlardır.",
       "grup": "",
       "row": 1726
      },
@@ -661,7 +661,133 @@
       "row": 1713
      }
     ],
-    "tedbirler": [],
+    "tedbirler": [
+     {
+      "kod": "TEBCİN01",
+      "metin": "Otomobil — Sürücü emniyet kemeri ve aktif güvenlik sistemlerini (ABS, ESP) etkin kullanmakla, işletmeci ise periyodik fren ve lastik bakımlarını yaptırmakla yükümlüdür.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN02",
+      "metin": "Minibüs — Sürücü yolcu kapasitesi ve hız limitlerine riayet etmek; işletmeci ise araç tescil normlarına uygun koltuk ve emniyet donanımını sağlamak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN03",
+      "metin": "Otobüs — Sürücü takograf ve sürüş/dinlenme sürelerine uymak; idare/işletmeci ise ağır vasıta güvenlik sistemlerini ve periyodik fenni muayeneleri eksiksiz tutmak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN04",
+      "metin": "Kamyonet — Sürücü istihap haddi sınırlarına uymak, yükü dengeli sabitlemek; işletmeci ise ağırlık denetimlerini yapmakla yükümlüdür.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN05",
+      "metin": "Kamyon — Sürücü aks yükü ve hız sınırlarına uymak; işletmeci ise yük sabitleme (lashing) ve fren sistemlerinin bakımını denetlemek zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN06",
+      "metin": "Çekici — Sürücü kör nokta, makaslama (jackknife) ve dönüş yarıçapı kurallarına uymak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN07",
+      "metin": "Çekici + yarı römork — Sürücü dingil ağırlıklarına ve geniş dönüş geometrilerine dikkat etmek; işletmeci ise kingpin ve kilit mekanizmalarının emniyetini periyodik kontrol etmek zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN08",
+      "metin": "Römorklu araç — Çeki demiri, emniyet halatları ve fren bağlantılarının teknik şartlara uygunluğu işletmeci ve sürücü tarafından denetlenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN09",
+      "metin": "Motosiklet — Sürücü koruyucu ekipman (kask, koruma gözlüğü, mont) kullanmak; diğer sürücüler ise motosikletlerin kör nokta ve denge hassasiyetine riayet etmek zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN10",
+      "metin": "Motorlu bisiklet — Sürücü kask takmak ve sağ şeritten kuralına uygun seyretmek zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN11",
+      "metin": "Bisiklet — Bisiklet yolu veya banket kullanımı zorunludur; gece sürüşlerinde reflektör ve ışık donanımı bulundurulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN12",
+      "metin": "Elektrikli kişisel ulaşım aracı — Sürücü yaya yollarında hız sınırına uymak, ana yollarda ise koruyucu ekipmanla güvenli şeridi izlemek zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN13",
+      "metin": "Traktör — Arkasında \"Yavaş Seyreden Araç\" (SMV) levhası bulundurmak, ana yola çıkışlarda azami dikkat göstermek zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN14",
+      "metin": "Tarım aracı/makinesi — Karayolunda nakil esnasında tepe lambası yakmak ve refakatçi/eskort tedbiri almak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN15",
+      "metin": "İş makinesi — Karayolunda seyir ve çalışma izinlerine uymak, gabari dışı durumlarda geçiş güvenliği önlemlerini almak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN16",
+      "metin": "Özel amaçlı araç — Görev esnasında sarı/turuncu uyarı lambalarını aktif tutmak ve teknik tescil şartlarına uymak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN17",
+      "metin": "Ambulans/acil yardım aracı — Işıklı ve sesli uyarı sistemlerini usulüne uygun kullanmak; diğer sürücüler ise fermuar sistemiyle yol vermek zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN18",
+      "metin": "İtfaiye aracı — Kavşak ve geçişlerde hızını yol güvenliğine göre ayarlamak; diğer sürücüler derhal yol açmak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN19",
+      "metin": "Kolluk/görev aracı — Görev durumuna göre geçiş üstünlüğü kurallarına riayet etmek, seyir esnasında trafik güvenliğini tehlikeye atmamak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN20",
+      "metin": "Servis aracı — Durdurma ve öğrenci indirme-bindirme esnasında kırmızı \"DUR\" ışığını yakmak; diğer sürücüler bu aracı sollamamak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN21",
+      "metin": "Taksi — Şehiriçi yolcu indirme-bindirme manevralarında ani şerit değişimlerinden kaçınmak, trafik kurallarına uymak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN22",
+      "metin": "Toplu taşıma aracı — Durak yaklaşım ve çıkışlarında kör nokta kurallarına uymak, yolcu güvenliğini ön planda tutmak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN23",
+      "metin": "Yük taşıma aracı — İstihap haddi ve ağırlık kontrol istasyonlarından geçiş zorunluluklarına uymak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN24",
+      "metin": "Tehlikeli madde taşıyan araç — Turuncu levha (kemler kodu) bulundurmak, park ve rota kısıtlamalarına uymak, yangın söndürme ve acil durum teçhizatını eksiksiz taşımak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "TEBCİN25",
+      "metin": "Diğer — Trafik tescil ve karayolu uygunluk belgesinde belirtilen özel kısıtlamalara ve tedbirlere uymak zorundadır.",
+      "row": 0
+     }
+    ],
     "delilKodlama": [
      {
       "alan": "Araç cinsi",
@@ -2201,7 +2327,23 @@
       "row": 1795
      }
     ],
-    "tedbirler": [],
+    "tedbirler": [
+     {
+      "kod": "",
+      "metin": "Otomotiv Boya Spektroskopisi ve Renk Kodu Standardizasyonu: Göz yanılmaları, hava koşulları veya gece görüş kameralarının renk deformasyonları (örn. lacivertin siyah, grinin gümüş tonlarında algılanması) göz önünde bulundurularak orijinal fabrika renk kodları (OEM kodları) üzerinden analiz yapılır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Tip ve Gövde Geometrisi Analizi: Araç tipi (Sedan, Hatchback, SUV, Ticari vb.); çarpışma anında karşı araca veya yayaya aktardığı enerji profili, tampon yüksekliği ve iz genişliği (track width) verileriyle eşleştirilir. Olay yerinde bulunan parça kalıntılarının (stop lambası deseni, radyatör panjur izi) hangi marka/modele ait olduğu katalog verileriyle doğrulanır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "KGYS ve Optik Görüntü Kalibrasyonu: Kamera kayıtlarındaki perspektif bozulmaları ve ışık yansımaları dikkate alınarak araç silüeti, dingil mesafesi ve tekerlek oranları üzerinden marka/model tahkiki gerçekleştirilir.",
+      "row": 0
+     }
+    ],
     "delilKodlama": [
      {
       "alan": "Marka/model",
@@ -2356,7 +2498,40 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": [],
+    "ekMetinler": [
+     {
+      "bolum": "tanim",
+      "metin": "Bilirkişilik pratiklerinde renk, tip ve marka tespiti yalnızca \"tanımlayıcı bir etiket\" değil; kazanın failinin belirlenmesi, kaçış (hit-and-run) olaylarının çözülmesi ve fiziksel illiyet bağının kurulması açısından kritik bir teknik inceleme alanıdır."
+     },
+     {
+      "bolum": "mutalaa",
+      "metin": "Teknik Veriler ve Maddi Delil Uyumu: Kaza mahallinde elde edilen boya transfer izleri, plastik/metal parça kalıntıları ve optik kayıtlar birlikte değerlendirildiğinde; araç renginin yüzey yansımaları ve aydınlatma şartlarından etkilenebileceği, bu nedenle salt tanık beyanlarına değil, kimyasal boya katman analizi ve parça geometrisine itibar edilmesi gerekmektedir.\nKusur ve Sorumluluk Boyutu: Kaçış veya tespiti zor kaza olgularında araç marka ve tipinin yanlış tespiti, masum kişilerin mağduriyetine veya kusurlu faillerin tespitsiz kalmasına yol açar. Bilirkişi raporlarında marka/model/renk tespiti yapılırken mutlak surette parça kodları, katalog verileri ve teknik ölçümler baz alınmalıdır.\nSonuç: Araçların renk, tip ve marka özellikleri; kazanın mekanik ve dinamik analizi kadar olay yeri adaleti açısından da kurucu unsurdur. Yapılacak incelemelerde bu üçlü parametre, teknik materyal delilleriyle desteklenerek rapora yansıtılmalıdır."
+     },
+     {
+      "bolum": "derece",
+      "metin": "Burada “nedensellik derecesi”, aracın renginin kazaya neden olduğu anlamına gelmez. Derece, bu bilgilerin araç kimliğinin ve buna bağlı teknik değerlendirmenin kurulmasındaki önemini gösterir."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Buradaki temel soru “aracın markası nedir?” değildir. Asıl soru, dosyadaki ruhsat, fotoğraf, kamera, tutanak ve teknik kayıtların aynı fiziksel aracı gösterip göstermediğidir. Böylece daha sonraki teknik hesaplamaların yanlış araç verileri üzerinden yapılması önlenir."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Ancak araç tipinin fiziksel yapısı veya yanlış araç kimliklendirmesi teknik incelemeyi etkiliyorsa ayrı teknik ilişkiler ortaya çıkabilir."
+     },
+     {
+      "bolum": "inceleme",
+      "metin": "İnceleme açıklaması: Bir kaynağın bulunması ile bilginin doğrulanması aynı şey değildir. Ruhsatta yazılı renk belge verisidir; olay anındaki aracın aynı renkte olduğunun fotoğraf veya başka delille görülmesi ise fiziksel doğrulamadır."
+     },
+     {
+      "bolum": "somut",
+      "metin": "Somut tespit alanında yorum değil, dosyada gerçekten doğrulanmış özellik kaydedilir. Örneğin “araç koyu renklidir” görüntü tespiti olabilir; bundan doğrudan “araç siyahtır” sonucu çıkarılmamalıdır. Özellikle gece, yapay aydınlatma ve düşük kaliteli kamera görüntülerinde renk tespiti ayrıca sınırlandırılmalıdır."
+     },
+     {
+      "bolum": "sinif",
+      "metin": "Araç cinsi ile araç tipi aynı veri değildir. Örneğin 4.2'de araç “otomobil” olarak sınıflandırılırken burada aynı aracın gövde tipi “sedan” veya “hatchback” olarak kaydedilebilir. Böylece ana sınıf ile fiziksel gövde yapısı birbirine karıştırılmaz."
+     }
+    ],
     "girdiAlanlari": [
      {
       "grup": "5.1 — Marka / Model",
@@ -2438,13 +2613,13 @@
     {
      "label": "Hususi",
      "kod": "KAM-01",
-     "nedensellik": "",
+     "nedensellik": "Kişisel veya ailevi ulaşım amacıyla kullanılan, standart yük ve yolcu kapasitesine sahip binek araç kategorisidir. Dinamik sınırları standart sürücü reaksiyonlarına göre optimize edilmiştir.",
      "row": 1824
     },
     {
      "label": "Ticari",
      "kod": "KAM-02",
-     "nedensellik": "",
+     "nedensellik": "Mülkiyeti veya işletmesi ticari kazanç elde etmeye yönelik olan, kilometre performans yoğunluğu yüksek araçlardır. Aşırı kullanım ve yorulma faktörleri barındırır.",
      "row": 1825
     },
     {
@@ -2474,31 +2649,31 @@
     {
      "label": "Yolcu taşımacılığı",
      "kod": "KAM-07",
-     "nedensellik": "",
+     "nedensellik": "Şehir içi veya şehirler arası toplu insan hareketliliğini sağlayan otobüs ve midibüs gibi yüksek yolcu kapasiteli araçlardır. Durma/kalkma sıklığı ve ağırlık merkezi değişimleri yüksektir.",
      "row": 1825
     },
     {
      "label": "Yük/eşya taşımacılığı",
      "kod": "KAM-08",
-     "nedensellik": "",
+     "nedensellik": "Kamyon, tır ve kamyonet gibi ticari yük nakleden araçlardır. Yükün dingillere dağılımı, tonaj sınırları ve kinetik enerji kaza şiddetini doğrudan belirler.",
      "row": 1826
     },
     {
      "label": "Servis taşımacılığı",
      "kod": "KAM-09",
-     "nedensellik": "",
+     "nedensellik": "Belirli bir personel veya öğrenci grubunu rutin güzergahlarda taşıyan araçlardır. Zaman baskısı ve duraklama manevraları kaza risk faktörleridir.",
      "row": 1827
     },
     {
      "label": "Toplu taşıma",
      "kod": "KAM-10",
-     "nedensellik": "",
+     "nedensellik": "Kamusal veya özel halk taşımacılığı yapan, yoğun trafikte dur-kalk dinamikleriyle çalışan araç sınıfıdır.",
      "row": 1828
     },
     {
      "label": "Taksi taşımacılığı",
      "kod": "KAM-11",
-     "nedensellik": "",
+     "nedensellik": "24 saat esasına göre yoğun şehir içi trafiğinde operasyon yürüten, ani manevra ve duruşlara yatkın araçlardır.",
      "row": 1829
     },
     {
@@ -2510,19 +2685,19 @@
     {
      "label": "Acil sağlık hizmeti",
      "kod": "KAM-13",
-     "nedensellik": "",
+     "nedensellik": "Ambulans, itfaiye, polis ve resmi görev araçlarıdır. Üstün geçiş üstünlüğü ve yüksek hız/ivmelenme gereksinimleri nedeniyle özel risk analizi gerektirir.",
      "row": 1831
     },
     {
      "label": "İtfaiye/acil müdahale",
      "kod": "KAM-14",
-     "nedensellik": "",
+     "nedensellik": "Ambulans, itfaiye, polis ve resmi görev araçlarıdır. Üstün geçiş üstünlüğü ve yüksek hız/ivmelenme gereksinimleri nedeniyle özel risk analizi gerektirir.",
      "row": 1832
     },
     {
      "label": "Kolluk/güvenlik görevi",
      "kod": "KAM-15",
-     "nedensellik": "",
+     "nedensellik": "Ambulans, itfaiye, polis ve resmi görev araçlarıdır. Üstün geçiş üstünlüğü ve yüksek hız/ivmelenme gereksinimleri nedeniyle özel risk analizi gerektirir.",
      "row": 1833
     },
     {
@@ -2534,13 +2709,13 @@
     {
      "label": "Tarımsal faaliyet",
      "kod": "KAM-17",
-     "nedensellik": "",
+     "nedensellik": "Traktör ve tarım makineleridir. Düşük hız, yüksek tork, kırsal yol koşulları ve genellikle aydınlatma/işaretleme eksiklikleriyle karakterizedir.",
      "row": 1835
     },
     {
      "label": "İnşaat/şantiye faaliyeti",
      "kod": "KAM-18",
-     "nedensellik": "",
+     "nedensellik": "Hafriyat kamyonları, vinçler ve iş makineleridir. Ağır tonaj, kör noktaların fazlalığı ve şantiye içi zemin bozuklukları temel riskleridir.",
      "row": 1836
     },
     {
@@ -2558,7 +2733,7 @@
     {
      "label": "Özel amaçlı faaliyet",
      "kod": "KAM-21",
-     "nedensellik": "",
+     "nedensellik": "Cenaze aracı, kar küreme, mobil laboratuvar gibi spesifik donanıma sahip araçlardır.",
      "row": 1839
     },
     {
@@ -2721,14 +2896,14 @@
      {
       "kod": "KAM-01",
       "ad": "Hususi",
-      "aciklama": "",
+      "aciklama": "Kişisel veya ailevi ulaşım amacıyla kullanılan, standart yük ve yolcu kapasitesine sahip binek araç kategorisidir. Dinamik sınırları standart sürücü reaksiyonlarına göre optimize edilmiştir.",
       "grup": "5.1 — Kayıtlı Kullanım",
       "row": 1824
      },
      {
       "kod": "KAM-02",
       "ad": "Ticari",
-      "aciklama": "",
+      "aciklama": "Mülkiyeti veya işletmesi ticari kazanç elde etmeye yönelik olan, kilometre performans yoğunluğu yüksek araçlardır. Aşırı kullanım ve yorulma faktörleri barındırır.",
       "grup": "5.1 — Kayıtlı Kullanım",
       "row": 1825
      },
@@ -2763,35 +2938,35 @@
      {
       "kod": "KAM-07",
       "ad": "Yolcu taşımacılığı",
-      "aciklama": "",
+      "aciklama": "Şehir içi veya şehirler arası toplu insan hareketliliğini sağlayan otobüs ve midibüs gibi yüksek yolcu kapasiteli araçlardır. Durma/kalkma sıklığı ve ağırlık merkezi değişimleri yüksektir.",
       "grup": "5.2 — Fiilî Kullanım Amacı",
       "row": 1825
      },
      {
       "kod": "KAM-08",
       "ad": "Yük/eşya taşımacılığı",
-      "aciklama": "",
+      "aciklama": "Kamyon, tır ve kamyonet gibi ticari yük nakleden araçlardır. Yükün dingillere dağılımı, tonaj sınırları ve kinetik enerji kaza şiddetini doğrudan belirler.",
       "grup": "5.2 — Fiilî Kullanım Amacı",
       "row": 1826
      },
      {
       "kod": "KAM-09",
       "ad": "Servis taşımacılığı",
-      "aciklama": "",
+      "aciklama": "Belirli bir personel veya öğrenci grubunu rutin güzergahlarda taşıyan araçlardır. Zaman baskısı ve duraklama manevraları kaza risk faktörleridir.",
       "grup": "5.2 — Fiilî Kullanım Amacı",
       "row": 1827
      },
      {
       "kod": "KAM-10",
       "ad": "Toplu taşıma",
-      "aciklama": "",
+      "aciklama": "Kamusal veya özel halk taşımacılığı yapan, yoğun trafikte dur-kalk dinamikleriyle çalışan araç sınıfıdır.",
       "grup": "5.2 — Fiilî Kullanım Amacı",
       "row": 1828
      },
      {
       "kod": "KAM-11",
       "ad": "Taksi taşımacılığı",
-      "aciklama": "",
+      "aciklama": "24 saat esasına göre yoğun şehir içi trafiğinde operasyon yürüten, ani manevra ve duruşlara yatkın araçlardır.",
       "grup": "5.2 — Fiilî Kullanım Amacı",
       "row": 1829
      },
@@ -2805,21 +2980,21 @@
      {
       "kod": "KAM-13",
       "ad": "Acil sağlık hizmeti",
-      "aciklama": "",
+      "aciklama": "Ambulans, itfaiye, polis ve resmi görev araçlarıdır. Üstün geçiş üstünlüğü ve yüksek hız/ivmelenme gereksinimleri nedeniyle özel risk analizi gerektirir.",
       "grup": "5.2 — Fiilî Kullanım Amacı",
       "row": 1831
      },
      {
       "kod": "KAM-14",
       "ad": "İtfaiye/acil müdahale",
-      "aciklama": "",
+      "aciklama": "Ambulans, itfaiye, polis ve resmi görev araçlarıdır. Üstün geçiş üstünlüğü ve yüksek hız/ivmelenme gereksinimleri nedeniyle özel risk analizi gerektirir.",
       "grup": "5.2 — Fiilî Kullanım Amacı",
       "row": 1832
      },
      {
       "kod": "KAM-15",
       "ad": "Kolluk/güvenlik görevi",
-      "aciklama": "",
+      "aciklama": "Ambulans, itfaiye, polis ve resmi görev araçlarıdır. Üstün geçiş üstünlüğü ve yüksek hız/ivmelenme gereksinimleri nedeniyle özel risk analizi gerektirir.",
       "grup": "5.2 — Fiilî Kullanım Amacı",
       "row": 1833
      },
@@ -2833,14 +3008,14 @@
      {
       "kod": "KAM-17",
       "ad": "Tarımsal faaliyet",
-      "aciklama": "",
+      "aciklama": "Traktör ve tarım makineleridir. Düşük hız, yüksek tork, kırsal yol koşulları ve genellikle aydınlatma/işaretleme eksiklikleriyle karakterizedir.",
       "grup": "5.2 — Fiilî Kullanım Amacı",
       "row": 1835
      },
      {
       "kod": "KAM-18",
       "ad": "İnşaat/şantiye faaliyeti",
-      "aciklama": "",
+      "aciklama": "Hafriyat kamyonları, vinçler ve iş makineleridir. Ağır tonaj, kör noktaların fazlalığı ve şantiye içi zemin bozuklukları temel riskleridir.",
       "grup": "5.2 — Fiilî Kullanım Amacı",
       "row": 1836
      },
@@ -2861,7 +3036,7 @@
      {
       "kod": "KAM-21",
       "ad": "Özel amaçlı faaliyet",
-      "aciklama": "",
+      "aciklama": "Cenaze aracı, kar küreme, mobil laboratuvar gibi spesifik donanıma sahip araçlardır.",
       "grup": "5.2 — Fiilî Kullanım Amacı",
       "row": 1839
      },
@@ -3053,7 +3228,23 @@
       "row": 1835
      }
     ],
-    "tedbirler": [],
+    "tedbirler": [
+     {
+      "kod": "",
+      "metin": "Fiili Kullanım Denetimleri: Ruhsattaki tescil amacı ile sahadaki fiili kullanım farklılıklarının (özellikle tonaj, yolcu kapasitesi ve tadilatlar) trafik zabıtası ve TÜVTÜRK periyodik muayenelerinde sıkı denetime tabi tutulması.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Amaç Odaklı Sürüş Eğitimleri: Şoförlerin kullandıkları aracın kategorisine (özellikle yük, yolcu, acil görev ve tarımsal kullanım) özgü ağırlık transferi, fren mesafesi ve acil manevra eğitimleri almasının zorunlu kılınması.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Altyapı ve Güzergâh Optimizasyonu: İş/şantiye, tarımsal ve yük taşımacılığı yapan araçların güzergahlarının, yerleşim yeri içi yaya ve hafif taşıt trafiğiyle kesişimini en aza indirecek şekilde \"Affedici Yol\" prensipleriyle düzenlenmesi.",
+      "row": 0
+     }
+    ],
     "delilKodlama": [
      {
       "alan": "Kayıtlı kullanım",
@@ -3193,7 +3384,40 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "adet",
+      "metin": "Kullanım Amacı – Fiilî Kullanım Farklılığı: Aracın ruhsatındaki tescil amacı ile olay anındaki fiili kullanımının (örn. hususi bir otomobille ruhsatsız yük taşınması veya koltuk sökülerek ticari faaliyette bulunulması) uyuşmaması durumudur. Teknik kapasite aşımına yol açar."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Birleşik / Ortak Kullanım Nedenselliği: Kazaya karışan aracın birden fazla kullanım amacının kesiştiği durumlarda (örn. hem ticari yük taşıyan hem de şantiye sahasında özel amaçlı kullanılan bir aracın dinamikleri) ortaya çıkan çok yönlü nedensellik bağıdır."
+     },
+     {
+      "bolum": "mutalaa",
+      "metin": "Teknik Veriler ve İlliyet Bağı: Trafik kaza analizlerinde, aracın yalnızca olay anındaki hızı veya fren izleri değil, kullanım amacına uygunluk durumu ve fiili kullanım farklılıkları titizlikle incelenmelidir. Özellikle \"Kullanım amacı–fiilî kullanım farklılığı\" ve \"Birleşik/ortak kullanım nedenselliği\" durumlarında, aracın fren hidrolik basınçları, süspansiyon kapasitesi ve dingil yükü nominal değerlerin dışına çıktığı için teknik arızalar ve kontrol kayıpları kaçınılmaz hale gelmektedir. Bu durum, kazanın meydana gelmesinde doğrudan illiyet bağı doğurur.\nKusur Dağılımına Yaklaşım: Katı ve ezbere yüzde oranlarıyla kusur tayini yapmak yerine; sürücünün ve işletenin, aracın ruhsatındaki tescil amacı ile olay anındaki fiili operasyonunun uyumsuzluğundan doğan riskleri öngörme yükümlülüğünü ihlal edip etmediği irdelenmelidir.\nSonuç: Araç kullanım amacının doğru tespiti ve fiili kullanım sapmalarının rapora yansıtılması, maddi gerçeğin ortaya çıkarılması ve adil bir kusur dağılımı (SERES TEKNİK ST-02 standartları çerçevesinde) açısından zorunlu bir teknik gerekliliktir."
+     },
+     {
+      "bolum": "derece",
+      "metin": "Özellikle yolcu ve yük taşıyan araçlarda kaza oluşumu ile sonuç şiddeti ayrılmalıdır. Örneğin aracın yolcu taşıması ilk çarpışmanın oluşumunda etkisiz olabilirken yolcu sayısı, oturma/ayakta seyahat düzeni veya taşıma biçimi yaralanma şiddeti bakımından ayrıca etkili olabilir."
+     },
+     {
+      "bolum": "inceleme",
+      "metin": "“Uyumsuz kullanım” tespiti de kendiliğinden kaza nedenselliği veya kusur değildir. Uyumsuzluğun olay mekanizmasında teknik bir sonuç doğurup doğurmadığı ayrıca incelenir."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Temel olarak bir kullanım amacı nedenselliği bulunur. Ancak aracın kullanım amacının yük, yolcu, çalışma biçimi, güzergâh, dur-kalk, manevra veya özel görev gibi farklı fiziksel sonuçlar doğurması hâlinde bunlar ayrı nedensellikler oluşturabilir."
+     },
+     {
+      "bolum": "somut",
+      "metin": "Bu tabloda “ticari kullanım” tespit edildikten sonra doğrudan teknik sonuç kurulmaz. Kullanımın hangi somut fiziksel veya operasyonel sonucu doğurduğu ayrıca gösterilmelidir."
+     },
+     {
+      "bolum": "sinif",
+      "metin": "Kayıtlı kullanım ile fiilî kullanım ayrı alanlarda tutulmalıdır. Hususi kayıtlı bir aracın olay anında ticari taşıma amacıyla kullanılması veya yük taşımaya uygun bir aracın farklı bir faaliyet için kullanılması teknik incelemede görünür kalmalıdır."
+     }
+    ]
    },
    "libraryRowCount": 31
   },
@@ -3953,9 +4177,52 @@
         ""
        ]
       ]
+     },
+     {
+      "bolum": "sinif",
+      "baslik": "Araç grubuna göre muayene / denetim",
+      "sutunlar": [
+       "Araç grubu",
+       "Muayene ve denetim"
+      ],
+      "satirlar": [
+       [
+        "Özel Araçlar (Şahsi Binek)",
+        "Mülkiyeti gerçek kişilere ait olan, ticari kaygı taşımayan araçlardır. Denetim sorumluluğu doğrudan bireysel araç sahibine (sürücüye) aittir. Periyodik muayene takibi genellikle kişisel hafızaya veya hatırlatmalara dayanır."
+       ],
+       [
+        "Özel Araçlar - Ticari Kol (Taksi, Servis, Dolmuş)",
+        "Şahsi veya esnaf adına tescil edilmiş olmasına rağmen kamusal/ticari yolcu taşıyan araçlardır. Yoğun kullanım, dur-kalk stresi ve aşınma oranları çok yüksektir; belediye ruhsatları, taksimetre/kamera denetimleri ve ara periyodik kontroller zorunludur."
+       ],
+       [
+        "Tüzel Araçlar - Tehlikeli Madde ve Özel Yük Taşımacılığı (ADR'li Araçlar)",
+        "Kimyasal, akaryakıt, patlayıcı veya tıbbi atık taşıyan kurumsal filolardır. Firma içi sıkı güvenlik kontrolleri, ADR (Tehlikeli Malların Karayolu ile Uluslararası Taşımacılığına İlişkin Avrupa Anlaşması) uygunluk sertifikaları, özel tank/gövde muayeneleri ve sıkı sızdırmazlık testlerine tabidir."
+       ],
+       [
+        "Tüzel Araçlar - Kamu Filoları ve Resmi Araçlar",
+        "Devlet kurumlarına, belediyelere veya kamu iktisadi teşebbüslerine ait resmi plakalı araçlardır. Genellikle merkezi filo yönetim sistemleri, resmi bakım ihale şartnameleri ve kurum içi sevk/idare protokolleri ile denetlenir."
+       ],
+       [
+        "Tüzel Araçlar - Özel Sektör Filoları (Şirket Araçları ve Lojistik)",
+        "Şirketlerin kurumsal çalışanlarına tahsis ettiği binek/hafif ticari filolar ile büyük lojistik ve kargo şirketlerinin ağır vasıta filolarıdır. Profesyonel filo yönetim yazımları (Fleet Management), periyodik bakım sözleşmeleri ve kurumsal HSE (Sağlık, Emniyet, Çevre) denetimleriyle yönetilir."
+       ]
+      ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "“Muayenesiz araç = kusurlu araç = kazaya etkili araç” zinciri kurulamaz. İdari durum ile teknik durum ayrılmalı; teknik durum ile kaza arasındaki nedensellik ayrıca gösterilmelidir."
+     },
+     {
+      "bolum": "inceleme",
+      "metin": "Bu bölümden çıkan sonuç gerektiğinde fren, lastik, direksiyon, süspansiyon, aydınlatma veya diğer araç teknik sistemlerinin ayrıntılı inceleme alanlarına aktarılmalıdır. Fenni muayene kaydı, bu teknik incelemelerin yerine geçmez."
+     },
+     {
+      "bolum": "somut",
+      "metin": "Muayene raporunda geçmişte kayıtlı bir kusurun bulunması, o kusurun kaza tarihinde de devam ettiğini otomatik olarak göstermez. Aynı şekilde geçmiş muayenede kusur bulunmaması da kaza tarihinde sonradan oluşmuş bir arızayı dışlamaz."
+     }
+    ]
    },
    "libraryRowCount": 27
   },
@@ -4792,7 +5059,24 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Taşıt sahibinin teknik nedensellik derecesi mülkiyet hakkının ağırlığına göre değil, olay mekanizmasına giren somut kontrol ve müdahale alanına göre belirlenmelidir."
+     },
+     {
+      "bolum": "inceleme",
+      "metin": "“Sahibi olduğu için sorumludur” teknik bir bilirkişi sonucu değildir. Bilirkişilik bakımından kurulabilecek sonuç; sahibin somut kontrol alanı, bilgi imkânı, müdahale yetkisi ve bunların olay mekanizmasına teknik etkisidir."
+     },
+     {
+      "bolum": "somut",
+      "metin": "Özellikle ST-TSH-15–18 kayıtları yalnız beyanla kurulacak sonuçlar değildir. Teknik kusurun ne zaman ortaya çıktığı, sahibin bunu bilip bilmediği veya makul teknik kontrolle bilme imkânının bulunup bulunmadığı ve müdahale yetkisinin gerçekten kendisinde olup olmadığı delillerle gösterilmelidir."
+     },
+     {
+      "bolum": "sinif",
+      "metin": "Bu kayıt yapısı özellikle Zilyetlik–Sorumluluk ayrımının korunmasını sağlar. Taşıtın kime ait olduğu ile taşıtın teknik güvenliğini sağlama imkânının kimde bulunduğu aynı kabul edilmemelidir."
+     }
+    ]
    },
    "libraryRowCount": 27
   },
@@ -5634,7 +5918,28 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Kemer kullanılmamasının tespit edilmesi ile “kemer kullanılsaydı yaralanma/ölüm meydana gelmezdi” sonucu aynı şey değildir. İkinci sonucun kurulabilmesi için çarpışma yönü ve şiddeti, oturma konumu, araç deformasyonu, kişinin hareketi, temas noktaları, diğer koruma sistemleri ve yaralanma bulguları birlikte değerlendirilmelidir."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Burada özellikle “kemer var mı?”, “kemer çalışıyor mu?”, “kemer kullanılmış mı?” ve “kullanım/kullanmama sonucu değiştirmiş mi?” soruları ayrı cevaplandırılmalıdır. Birinin tespiti diğerinin otomatik sonucu değildir."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Emniyet kemeri bakımından tek bir nedensellik kabul edilmez. Sistemin varlığı, teknik çalışabilirliği, kullanım durumu ve sonuç şiddetine etkisi birbirinden ayrılmalıdır."
+     },
+     {
+      "bolum": "somut",
+      "metin": "Kaza sonrasında kemerin tokada bulunması tek başına olay anında kullanıldığını kesinleştirmeyebilir. Aynı şekilde tokada bulunmaması da tek başına kullanılmadığını göstermeyebilir. Kurtarma müdahalesi, kişinin araçtan çıkarılması ve kaza sonrası değişiklikler ayrıca kontrol edilmelidir."
+     },
+     {
+      "bolum": "sinif",
+      "metin": "Her kişi için kayıt oturma konumuna bağlı tutulmalıdır. “Araçta emniyet kemeri kullanılmıştır” şeklindeki genel kayıt yeterli değildir; sürücü, ön yolcu ve her arka yolcu ayrı değerlendirilmelidir."
+     }
+    ]
    },
    "libraryRowCount": 27
   },
@@ -6406,7 +6711,20 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Örneğin kapasite aşımı bulunması tek başına kazaya etkiyi kanıtlamaz. Kapasite aşımının kaza oluşumuna etkisi ayrı; araç içerisindeki kişi sayısının yaralanan kişi sayısı ve yaralanma mekanizmasına etkisi ayrı değerlendirilmelidir."
+     },
+     {
+      "bolum": "inceleme",
+      "metin": "Yolcu sayısı belirlenmiş olsa bile her yolcunun oturma konumu ve koruyucu sistem kullanımı belirlenemeyebilir. Bu durumda sayı kesin, kişi bazlı sonuç şiddeti değerlendirmesi ise sınırlı olabilir."
+     },
+     {
+      "bolum": "somut",
+      "metin": "Yolcu sayısı konusunda tutanak, sağlık kayıtları, kamera görüntüsü ve beyanlar arasında farklılık bulunabilir. Böyle bir durumda tek kaynak seçilerek diğerleri göz ardı edilmemeli; çelişki açıkça gösterilmelidir."
+     }
+    ]
    },
    "libraryRowCount": 26
   },
@@ -7416,7 +7734,28 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Özel tertibatın kaza oluşumundaki etkisi ile sonuç şiddetindeki etkisi farklı olabilir. Örneğin tertibat ilk kazanın oluşumuna etki etmeyebilir; ancak çarpışma sırasında başka bir araç veya kişiyle temas ederek sonuç şiddetini artırabilir."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Bir araçta birden fazla özel tertibat bulunabilir. Örneğin vinç, hidrolik platform ve destek ayağı bulunan bir araçta bu sistemlerin tamamını tek başlık altında “özel tertibat mevcut” şeklinde kaydetmek yeterli değildir. Her tertibatın olay bakımından ayrı teknik etkisi incelenmelidir."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Özel tertibatlar bakımından sabit bir nedensellik sayısı bulunmaz. Araç üzerindeki her bağımsız tertibat, teknik özelliğine ve olay sırasındaki etkisine göre ayrı nedensellik oluşturabilir."
+     },
+     {
+      "bolum": "inceleme",
+      "metin": "Arızalı ile yetersiz burada da ayrılmalıdır. Tertibat çalışmıyorsa arızalı; çalışmasına rağmen gerekli teknik veya güvenlik işlevini yeterli biçimde yerine getiremiyorsa yetersiz olarak kaydedilmelidir."
+     },
+     {
+      "bolum": "somut",
+      "metin": "Özel tertibatın incelenmesinde varlık → teknik durum → olay öncesi konum → olay sırasındaki hareket → temas → sonuç zinciri korunmalıdır. Böylece kaza sonucu meydana gelen hasar ile kazadan önce mevcut olan teknik durum birbirine karıştırılmaz."
+     }
+    ]
    },
    "libraryRowCount": 29
   },
@@ -8234,7 +8573,20 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Kapasite aşımının kaza oluşumuna etkisi ile sonuç şiddetine etkisi ayrı değerlendirilmelidir. Fazla kütle ilk çarpışmayı meydana getirmemiş olabilir; ancak çarpışma enerjisi veya devrilme hareketi üzerinde etkili olabilir."
+     },
+     {
+      "bolum": "inceleme",
+      "metin": "Fiilî ağırlığın doğrudan ölçülemediği olaylarda hesaplama yapılabilir; ancak ölçülmüş değer ile hesaplanan/tahmin edilen değer aynı güvenilirlik düzeyinde gösterilmemelidir."
+     },
+     {
+      "bolum": "somut",
+      "metin": "Yük miktarı kadar yükün nerede bulunduğu da önemlidir. Aynı toplam ağırlık; yükün önde, arkada, tek tarafta veya yüksek konumda bulunmasına göre farklı direksiyon, frenleme ve devrilme davranışı oluşturabilir."
+     }
+    ]
    },
    "libraryRowCount": 28
   },
@@ -9008,7 +9360,108 @@
       "row": 2120
      }
     ],
-    "tedbirler": [],
+    "tedbirler": [
+     {
+      "kod": "",
+      "metin": "Araç genişliği — Yasal sınırlara (gabari) uygun araç seçilmeli, geniş yüklerde eskort araç kullanılmalı ve rota üzerindeki dar yol/köprü geçişleri önceden planlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Araç yüksekliği — Rota üzerindeki köprü, tünel, alt geçit ve elektrik tellerinin yükseklik sınırları kontrol edilmeli ve araca yükseklik ölçer/uyarıcı sistemler kurulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Araç uzunluğu — Dönüşlerde geniş kavis alınmalı, uzun araçlar için belirlenmiş özel rotalar kullanılmalı ve arkadaki araçlar için \"Uzun Araç\" uyarı levhaları asılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yük nedeniyle gabari değişimi — Yükleme işlemi yasal gabari sınırları içinde kalacak şekilde yapılmalı, sınır aşılıyorsa özel izin belgesi (KTY) alınmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yanal taşma — Taşma yapan kısımlar kırmızı reflektör, bayrak veya gece sürüşlerinde kırmızı ışıkla işaretlenmeli; yanal taşma minimumda tutulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Önden/arkadan taşma — Taşma mesafesi yasal sınırları aşmamalı, sarkan uçlara mutlaka görünür uyarı işaretleri (gündüz kırmızı bez, gece kırmızı reflektör/ışık) konulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yükseklik aşımı — Yük yükseklikleri yükleme alanında standart şeritmetre veya lazer sistemlerle ölçülmeli, tünel girişlerindeki yüksekliğe duyarlı sensör uyarıları dikkate alınmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yükün araç üzerindeki konumu — Yük, aracın boyuna ve enine eksenine göre tam ortalanmalı, ön veya arka aksa aşırı yük binişini engelleyecek şekilde konumlandırılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yük dağılımı — Dingil başına düşen azami ağırlık sınırlarına dikkat edilmeli, ağır yükler alta, hafif yükler üste gelecek şekilde dengeli yükleme yapılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yük sabitleme/bağlama — EN 12195 standartlarına uygun sabitleme malzemeleri kullanılmalı, yolculuk esnasında belirli periyotlarla durularak bağların gevşemesi kontrol edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yükün hareket etmesi/kayması — Yük ile zemin arasında sürtünmeyi artıran kaymaz matlar kullanılmalı ve yük aralarındaki boşluklar takozlar veya hava yastıkları (dunnage bag) ile doldurulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yükün düşmesi/dökülmesi — Dökme yükler (kum, çakıl, hafriyat vb.) branda ile tamamen kapatılmalı, sıvı yükler için sızdırmaz tanklar tercih edilmeli ve kapak kilitleri çift emniyetli olmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Görüş alanına etki — Ön cam ve yan aynaların önü hiçbir şekilde yükle kapatılmamalı, gerekirse araca ek dış aynalar veya geri görüş kamera sistemleri entegre edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Manevra/dönüş geometrisine etki — Sürücüler aracın geniş dönme açısı konusunda eğitilmeli, dar sokaklara girilmemeli ve manevra esnasında gerekirse dışarıdan bir işaretçi (gözcü) desteği alınmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Ağırlık merkezi ve denge etkisi — Ağırlık merkezini yükseltecek şekilde üst üste aşırı yüksek yükleme yapılmamalı, sıvı taşımalarında dalgakıranlı tankerler kullanılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yol/yapı açıklığıyla etkileşim — Rota analizi yapılmalı, dar yapıların bulunduğu yollar yerine lojistik açıdan uygun alternatif ana arterler seçilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Diğer yol kullanıcılarıyla temas riski — Trafiğin yoğun olduğu saatlerde şehre giriş kısıtlamalarına uyulmalı, araç çevresinde koruma barları (bisikletlik/yan koruluk) eksiksiz bulundurulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "İşaretleme/uyarı görünürlüğüne etki — Yük yerleştirildikten sonra ışıklandırma ve plakanın görünürlüğü kontrol edilmeli, kapanma varsa yükün arkasına seyyar aydınlatma grubu ve plaka paneli monte edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Sonuç şiddeti etkisi — Tehlikeli maddeler için ADR kurallarına uyulmalı, yangın söndürme tüpleri eksiksiz olmalı ve hız sınırları normal araçlara göre daha düşük tutulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Birleşik/ortak nedensellik — Risk değerlendirmeleri tek bir parametreye göre değil, bütüncül yapılmalı; sürücü, araç, yol ve yük faktörlerinin tamamı denetlenmelidir.",
+      "row": 0
+     }
+    ],
     "delilKodlama": [
      {
       "alan": "Araç standart ölçüleri",
@@ -9211,9 +9664,154 @@
         ""
        ]
       ]
+     },
+     {
+      "bolum": "adet",
+      "baslik": "Nedensellik maddelerine göre tanım, tedbir ve mütalaa",
+      "sutunlar": [
+       "Madde",
+       "Tanım",
+       "Tedbir",
+       "Mütalaa"
+      ],
+      "satirlar": [
+       [
+        "Araç genişliği",
+        "Aracın aynalar hariç veya dahil olmak üzere en sol ve en sağ noktaları arasındaki mesafedir.",
+        "Yasal sınırlara (gabari) uygun araç seçilmeli, geniş yüklerde eskort araç kullanılmalı ve rota üzerindeki dar yol/köprü geçişleri önceden planlanmalıdır.",
+        "Araç genişliğinin sınırda veya standart dışı olması, özellikle bölünmemiş yollarda şerit ihlallerine ve yan aynaların çarpışmasına yol açabileceğinden yüksek risk barındırır."
+       ],
+       [
+        "Araç yüksekliği",
+        "Aracın zeminden en uç üst noktasına (varsa yük dahil) kadar olan dikey mesafesidir.",
+        "Rota üzerindeki köprü, tünel, alt geçit ve elektrik tellerinin yükseklik sınırları kontrol edilmeli ve araca yükseklik ölçer/uyarıcı sistemler kurulmalıdır.",
+        "Yükseklik sınırlarının aşılması, altyapı yapılarına kalıcı zarar verme ve köprü altlarında sıkışarak ciddi durma/devrilme kazalarına yol açma potansiyeline sahiptir."
+       ],
+       [
+        "Araç uzunluğu",
+        "Aracın ön tamponundan arka tamponuna (veya römork ucuna) kadar olan yatay mesafesidir.",
+        "Dönüşlerde geniş kavis alınmalı, uzun araçlar için belirlenmiş özel rotalar kullanılmalı ve arkadaki araçlar için \"Uzun Araç\" uyarı levhaları asılmalıdır.",
+        "Uzun araçlar özellikle dar kavşaklarda ve şehir içi manevralarda kör noktaların artmasına ve yan şeritteki araçların sıkışmasına neden olur."
+       ],
+       [
+        "Yük nedeniyle gabari değişimi",
+        "Aracın orijinal fabrika çıkış boyutlarının, üzerine konulan yükün taşması veya yerleşimi sebebiyle yasal sınırların dışına çıkması durumudur.",
+        "Yükleme işlemi yasal gabari sınırları içinde kalacak şekilde yapılmalı, sınır aşılıyorsa özel izin belgesi (KTY) alınmalıdır.",
+        "Gabari değişimi sürücünün alışkın olduğu araç boyut algısını bozarak öngörülemeyen altyapı çarpmalarına zemin hazırlar."
+       ],
+       [
+        "Yanal taşma",
+        "Yükün, aracın sağ veya sol yan karoser sınırlarının dışına doğru taşması durumudur.",
+        "Taşma yapan kısımlar kırmızı reflektör, bayrak veya gece sürüşlerinde kırmızı ışıkla işaretlenmeli; yanal taşma minimumda tutulmalıdır.",
+        "Yanal taşmalar, yan şeritte seyreden araçlar, yayalar veya yol kenarındaki levhalar için doğrudan bir çarpma tehlikesi oluşturur."
+       ],
+       [
+        "Önden/arkadan taşma",
+        "Yükün, aracın ön tampon sınırından ileriye veya arka kasa sınırından geriye doğru dışarı sarkmasıdır.",
+        "Taşma mesafesi yasal sınırları aşmamalı, sarkan uçlara mutlaka görünür uyarı işaretleri (gündüz kırmızı bez, gece kırmızı reflektör/ışık) konulmalıdır.",
+        "Özellikle arkadan taşmalar, arkadan gelen araçların takip mesafesini yanlış ayarlaması durumunda ölümçül saplanma kazalarına (arka çarpışma) yol açar."
+       ],
+       [
+        "Yükseklik aşımı",
+        "Araç veya yükün, karayolları standartlarında belirlenen maksimum yasal yükseklik sınırını dikey olarak geçmesi durumudur.",
+        "Yük yükseklikleri yükleme alanında standart şeritmetre veya lazer sistemlerle ölçülmeli, tünel girişlerindeki yüksekliğe duyarlı sensör uyarıları dikkate alınmalıdır.",
+        "Doğrudan köprü ve üst geçitlere çarpma riski doğurur; bu durum hem araca hem de kamu malına çok yüksek maliyetli zararlar verir."
+       ],
+       [
+        "Yükün araç üzerindeki konumu",
+        "Yükün aracın kasasına veya platformuna yerleştirildiği geometrik pozisyondur.",
+        "Yük, aracın boyuna ve enine eksenine göre tam ortalanmalı, ön veya arka aksa aşırı yük binişini engelleyecek şekilde konumlandırılmalıdır.",
+        "Yanlış konumlandırılan yük sürüş dinamiğini bozar, direksiyon hakimiyetini zorlaştırır ve fren mesafesini olumsuz etkiler."
+       ],
+       [
+        "Yük dağılımı",
+        "Yükün ağırlığının aracın aksları (tekerlek grupları) ve şasisi üzerine homojen veya planlı olarak paylaştırılmasıdır.",
+        "Dingil başına düşen azami ağırlık sınırlarına dikkat edilmeli, ağır yükler alta, hafif yükler üste gelecek şekilde dengeli yükleme yapılmalıdır.",
+        "Dengesiz yük dağılımı, lastiklerin erken patlamasına, aks kırılmalarına ve özellikle virajlarda aracın kontrolsüz savrulmasına yol açar."
+       ],
+       [
+        "Yük sabitleme/bağlama",
+        "Yükün seyir halindeki sarsıntı, fren ve ivmelenmelerden etkilenmemesi için gergi kayışları (zincir, halat, zincir kilitleri) ile araca sabitlenmesi işlemidir.",
+        "EN 12195 standartlarına uygun sabitleme malzemeleri kullanılmalı, yolculuk esnasında belirli periyotlarla durularak bağların gevşemesi kontrol edilmelidir.",
+        "Yetersiz sabitleme, ani bir frende yükün öne doğru kayarak sürücü kabinini ezmesine veya arkaya kayarak yola saçılmasına neden olan en kritik risk faktörlerindendir."
+       ],
+       [
+        "Yükün hareket etmesi/kayması",
+        "Sürüş esnasında ortaya çıkan merkezkaç veya ivme kuvvetleri nedeniyle yükün araç platformu üzerinde sağa, sola, öne veya arkaya yer değiştirmesidir.",
+        "Yük ile zemin arasında sürtünmeyi artıran kaymaz matlar kullanılmalı ve yük aralarındaki boşluklar takozlar veya hava yastıkları (dunnage bag) ile doldurulmalıdır.",
+        "Hareket eden bir yük aracın ağırlık merkezini aniden değiştireceği için sürücünün toparlayamayacağı ani devrilme (rollover) kazalarına sebep olur."
+       ],
+       [
+        "Yükün düşmesi/dökülmesi",
+        "Araç üzerindeki katı, sıvı veya dökme yüklerin sabitleme hatası ya da açık kasa nedeniyle yola düşmesi veya saçılması olayıdır.",
+        "Dökme yükler (kum, çakıl, hafriyat vb.) branda ile tamamen kapatılmalı, sıvı yükler için sızdırmaz tanklar tercih edilmeli ve kapak kilitleri çift emniyetli olmalıdır.",
+        "Yola düşen malzemeler arkadan gelen araçlar için ani bariyer etkisi yaratır, zincirleme kazalara ve yol zemininde kayganlığa yol açar."
+       ],
+       [
+        "Görüş alanına etki",
+        "Yükün veya araç aparatlarının, sürücünün ön, yan ve dikiz aynalarından arkayı görmesini engellemesi durumudur.",
+        "Ön cam ve yan aynaların önü hiçbir şekilde yükle kapatılmamalı, gerekirse araca ek dış aynalar veya geri görüş kamera sistemleri entegre edilmelidir.",
+        "Görüş alanının kısıtlanması, şerit değiştirme ve geri manevra esnasında sürücüyü tamamen kör bırakarak kaza riskini maksimuma çıkarır."
+       ],
+       [
+        "Manevra/dönüş geometrisine etki",
+        "Aracın boyutları veya ağırlığı nedeniyle dönüş yarıçapının (kurp) büyümesi ve manevra kabiliyetinin değişmesidir.",
+        "Sürücüler aracın geniş dönme açısı konusunda eğitilmeli, dar sokaklara girilmemeli ve manevra esnasında gerekirse dışarıdan bir işaretçi (gözcü) desteği alınmalıdır.",
+        "Dönüş geometrisi hesaba katılmadığında, araç arka veya yan kısımlarıyla kaldırımdaki yayalara, sinyalizasyon direklerine veya duran araçlara çarpar."
+       ],
+       [
+        "Ağırlık merkezi ve denge etkisi",
+        "Yüklemenin ardından araç ve yükün oluşturduğu ortak kütlenin denge noktasının (özellikle yerden yüksekliğinin) değişmesidir.",
+        "Ağırlık merkezini yükseltecek şekilde üst üste aşırı yüksek yükleme yapılmamalı, sıvı taşımalarında dalgakıranlı tankerler kullanılmalıdır.",
+        "Yüksek ağırlık merkezi virajlarda, rüzgarlı köprülerde veya ani şerit değiştirmelerde aracın yana doğru devrilme eğilimini (momentini) şiddetle artırır."
+       ],
+       [
+        "Yol/yapı açıklığıyla etkileşim",
+        "Aracın seyir halinde olduğu güzergahtaki tünel genişlikleri, gişeler, iki şerit arasındaki refüjler veya tarihi kapılar gibi dar geçiş alanlarıyla olan fiziksel ilişkisidir.",
+        "Rota analizi yapılmalı, dar yapıların bulunduğu yollar yerine lojistik açıdan uygun alternatif ana arterler seçilmelidir.",
+        "Bu etkileşimin hatalı hesaplanması, aracın dar bir tünelde veya gişede sıkışarak yolun saatlerce trafiğe kapanmasına ve yapısal çökme risklerine yol açar."
+       ],
+       [
+        "Diğer yol kullanıcılarıyla temas riski",
+        "Büyük veya taşan yük taşıyan aracın; otomobiller, motosikletliler, bisikletliler ve yayalar ile fiziksel olarak çarpışma olasılığıdır.",
+        "Trafiğin yoğun olduğu saatlerde şehre giriş kısıtlamalarına uyulmalı, araç çevresinde koruma barları (bisikletlik/yan koruluk) eksiksiz bulundurulmalıdır.",
+        "Ağır ve büyük araçların diğer hafif taşıtlarla teması, genellikle küçük araçların ezilmesi veya altına girmesiyle (underrun) sonuçlandığından ölüm oranı çok yüksektir."
+       ],
+       [
+        "İşaretleme/uyarı görünürlüğüne etki",
+        "Taşınan yükün, aracın kendi stop lambalarını, sinyallerini, plakasını veya yol kenarındaki trafik levhalarını kapatması durumudur.",
+        "Yük yerleştirildikten sonra ışıklandırma ve plakanın görünürlüğü kontrol edilmeli, kapanma varsa yükün arkasına seyyar aydınlatma grubu ve plaka paneli monte edilmelidir.",
+        "Arkadaki sürücülerin fren veya sinyalleri görememesi, durma veya dönüş hareketlerinin algılanamamasına ve arkadan sert çarpmalara sebebiyet verir."
+       ],
+       [
+        "Sonuç şiddeti etkisi",
+        "Olası bir kaza meydana geldiğinde, taşınan yükün ağırlığı, hacmi veya kimyasal yapısı nedeniyle kazanın yaratacağı hasarın ve yaralanmanın boyutunun katlanmasıdır.",
+        "Tehlikeli maddeler için ADR kurallarına uyulmalı, yangın söndürme tüpleri eksiksiz olmalı ve hız sınırları normal araçlara göre daha düşük tutulmalıdır.",
+        "Basit bir arkadan çarpma kazası, yükün niteliğine göre (örneğin yanıcı madde veya tonlarca ağırlıkta rulo sac) kitlesel bir felakete veya patlamaya dönüşebilir."
+       ],
+       [
+        "Birleşik/ortak nedensellik",
+        "Yukarıda sayılan birden fazla risk faktörünün (örn: hem yükün kayması hem de yüksek ağırlık merkezi) aynı anda bir araya gelerek kazayı kaçınılmaz hale getirmesidir.",
+        "Risk değerlendirmeleri tek bir parametreye göre değil, bütüncül yapılmalı; sürücü, araç, yol ve yük faktörlerinin tamamı denetlenmelidir.",
+        "Kazaların çok büyük bir kısmı tek bir nedenden değil, zincirleme ihmallerin (birleşik nedensellik) bir araya gelmesiyle tetiklenir ve yönetilmesi en zor süreçtir."
+       ]
+      ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Gabari/yükleme ihlalinin bulunması ile bunun kazaya neden olması aynı tespit değildir. İhlal → fiziksel etki → olay mekanizması bağlantısı gösterilmelidir."
+     },
+     {
+      "bolum": "inceleme",
+      "metin": "Yükleme incelemesinde “uygunsuz” sonucu mümkün olduğunca somutlaştırılmalıdır: yanlış konum, yetersiz bağlama, yüksek ağırlık merkezi, yanal dengesizlik, taşma veya hareket edebilir yük gibi teknik neden ayrıca kaydedilmelidir."
+     },
+     {
+      "bolum": "somut",
+      "metin": "Kaza sonrası dağılmış veya yer değiştirmiş yük bakımından son konum, olay öncesi yükleme konumu olarak kabul edilmemelidir. Kamera, yükleme kayıtları, sabitleme izleri, hasar ve hareket yönü birlikte değerlendirilerek olay öncesi durum mümkün olduğunca yeniden kurulmalıdır."
+     }
+    ]
    },
    "libraryRowCount": 30
   },
@@ -10193,7 +10791,20 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Zorunlu trafik sigortası bakımından bu tablo poliçeye kusur yüklemek için değil, sigorta incelemesinden doğan teknik verinin olayla bağlantısını sınıflandırmak için kullanılmalıdır."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Bu nedenle bu bölümde zorunlu olarak bir kaza nedenselliği üretilmeyecektir. Bunun yerine sigorta incelemesinden ortaya çıkabilecek teknik olgu ve yeni delil kaynakları ayrıştırılacaktır."
+     },
+     {
+      "bolum": "inceleme",
+      "metin": "Bu alanın temel işlevlerinden biri, sigorta dosyasından ortaya çıkan verinin dosyada kaybolmasını önlemektir. Teknik önem taşıyan veri bulunduğunda “sigorta incelendi” denilerek kapatılmayacak; ilgili teknik inceleme alanına yönlendirilecektir."
+     }
+    ]
    },
    "libraryRowCount": 27
   },
@@ -11190,7 +11801,20 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "adet",
+      "metin": "Kasko poliçesinin bulunması, bulunmaması veya geçerlilik durumu kendi başına trafik kazasının fiziksel nedenselliğini oluşturmaz."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Kasko burada özellikle önemlidir; çünkü aynı araç için farklı tarihlerde oluşmuş hasar–ekspertiz–onarım–parça değişimi zincirinin geriye doğru kurulmasına imkân verebilir."
+     },
+     {
+      "bolum": "inceleme",
+      "metin": "“Hasar geçmişi bulunmadı” ile “hasar geçmişi araştırılmadı” kesinlikle aynı kayıt değildir. Sistem bu iki durumu birbirinden ayırmalıdır."
+     }
+    ]
    },
    "libraryRowCount": 29
   },
@@ -12075,7 +12699,20 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "adet",
+      "metin": "İhtiyari mali sorumluluk sigortasının bulunması veya bulunmaması kazanın fiziksel oluşumu bakımından bağımsız bir nedensellik oluşturmaz."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Bu sigortanın bulunması bir hukuki/sigortacılık ilişkisini gösterir. Teknik nedensellik ancak bu ilişkinin içerisinden çıkan somut bir verinin olay mekanizmasıyla ayrıca ilişkilendirilmesi hâlinde incelenebilir."
+     },
+     {
+      "bolum": "somut",
+      "metin": "Burada da “sigorta dosyasında bulundu” ile “teknik olarak doğrulandı” aynı şey değildir. Sigorta kaydı delil kaynağıdır; içerdiği teknik bilgi gerektiğinde başka delillerle doğrulanmalıdır."
+     }
+    ]
    },
    "libraryRowCount": 25
   },
@@ -13083,7 +13720,20 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Burada özellikle sigorta kapsamındaki kişi ile kazadaki fiziksel kişi konumunu birbirinden ayırmak gerekir. Bir kişinin sigorta kaydında bulunması, araç içerisindeki gerçek oturma/konum yerini tek başına kanıtlamaz."
+     },
+     {
+      "bolum": "nedTanim",
+      "metin": "Zorunlu Koltuk Ferdi Kaza Sigortasının varlığı, yokluğu veya geçerlilik durumu tek başına kazanın oluşumuna veya sonuç şiddetine ilişkin fiziksel nedensellik oluşturmaz."
+     },
+     {
+      "bolum": "nedTanim",
+      "metin": "Ancak bu sigorta kapsamında elde edilen kişi, yolcu, koltuk, sefer, yaralanma ve diğer kayıtlar farklı teknik incelemelere veri sağlayabilir."
+     }
+    ]
    },
    "libraryRowCount": 27
   },
@@ -14150,7 +14800,16 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Burada nedensellik sigorta poliçesine değil, yükün fiziksel özellik ve davranışına verilir."
+     },
+     {
+      "bolum": "somut",
+      "metin": "Olay sonrasında yol üzerine saçılmış yük, yükün olay öncesinde uygunsuz yerleştirildiğini tek başına göstermez. Çarpışmanın kendisi yükün yer değiştirmesine neden olmuş olabilir."
+     }
+    ]
    },
    "libraryRowCount": 34
   },
@@ -14528,7 +15187,7 @@
       "E": "İnceleme / Olası Teknik Bağlantı"
      }
     },
-    "nedensellikTanimi": "",
+    "nedensellikTanimi": "Tehlikeli madde veya özel yükün teknik nedenselliği, maddenin araca yüklenmesi ve fiziksel/kimyasal özelliklerinin taşıma sistemi içerisinde etkili hâle gelmesiyle başlar; taşıma boyunca miktarı, konumu, muhafaza biçimi, sıcaklığı, basıncı, sabitlenmesi ve diğer özellikleriyle devam eder. Muhafaza sisteminin bozulması, yükün hareket etmesi, sızması, dökülmesi, yanması, patlaması veya çevreye yayılması hâlinde nedensellik biçim değiştirir; bu etkilerin aracın hareketi veya kaza eylem alanıyla kesişmesi kaza oluşumu nedenselliğini, ilk çarpışmadan sonra yaralanma, ölüm, yangın, patlama veya diğer zararın artmasına etki etmesi ise sonuç şiddeti nedenselliğini oluşturabilir ve maddenin fiziksel veya kimyasal etkisinin sona ermesiyle ilgili nedensellik sona erer. Sigorta kayıtları bu sürecin kendisi değil, sürecin ortaya çıkarılmasında kullanılabilecek delil kaynaklarıdır.",
     "nedensellikBagi": "",
     "dereceler": [
      {
@@ -16231,7 +16890,20 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "adet",
+      "metin": "Yeşil Kart Sigortasının varlığı, yokluğu veya geçerlilik durumu trafik kazasının fiziksel nedenselliğini oluşturmaz."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Bu bölümün önemli işlevlerinden biri, yabancı plakalı araçlarda yalnız plakaya bağlı kalmayarak VIN/şasi numarası üzerinden araç kimliğinin devamlılığını sağlamaktır."
+     },
+     {
+      "bolum": "derece",
+      "metin": "Yabancı araç veya yabancı sigorta ilişkisi başlı başına teknik farklılık veya kusur göstergesi değildir."
+     }
+    ]
    },
    "libraryRowCount": 28
   },
@@ -17237,7 +17909,16 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "adet",
+      "metin": "Bununla birlikte sınır sigortası kayıtları aracın Türkiye’ye girişinden kazaya kadar uzanan araç–kişi–zaman–kullanım zincirinin kurulmasına yardımcı olabilir."
+     },
+     {
+      "bolum": "adet",
+      "metin": "Sınır sigortası özellikle yabancı aracın hangi araç olduğu ve hangi zaman aralığında Türkiye’de bulunduğu konusunda yardımcı kayıt niteliği taşıyabilir. Bu nedenle yalnız poliçe geçerliliğine bakılmamalıdır."
+     }
+    ]
    },
    "libraryRowCount": 28
   },
@@ -18333,7 +19014,12 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Güvence Hesabına başvuru veya Hesaptan ödeme yapılması, teknik anlamda kusur veya nedensellik kabulü değildir."
+     }
+    ]
    },
    "libraryRowCount": 28
   },
@@ -20484,7 +21170,16 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "adet",
+      "metin": "Araçta bulunan her geçmiş onarım veya parça değişimi ayrı teknik süreç oluşturabilir. Bu nedenle sabit bir nedensellik sayısı yoktur."
+     },
+     {
+      "bolum": "inceleme",
+      "metin": "Sigorta dosyasında “değişti” olarak görünen bir parçanın gerçekten hangi parça ile değiştirildiği mümkünse araç üzerinde veya servis/parça kayıtları üzerinden ayrıca doğrulanmalıdır."
+     }
+    ]
    },
    "libraryRowCount": 33
   },
@@ -24545,7 +25240,108 @@
       "row": 2700
      }
     ],
-    "tedbirler": [],
+    "tedbirler": [
+     {
+      "kod": "",
+      "metin": "Yük kimliği — Taşıma irsaliyesi, fatura ve çeki listesindeki bilgiler ile araçtaki fiziksel yükün etiketleri eşleştirilmeli ve dijital takip sistemlerine (barkod/RFID) kaydedilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yük türü — Malın sınıfına uygun lisanslı araç/sürücü seçilmeli, yük türüne özel yerleşim planı yapılmalı ve uluslararası mevzuat kuralları (ADR, ATP vb.) eksiksiz uygulanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yük miktarı — Yükleme öncesi ve sonrasında kantar ölçümü yapılmalı, çeki listesindeki adetler sayılarak teslim alınmalı ve araç istiap haddi (taşıma kapasitesi) asla aşılmamalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Birim değer — Güncel piyasa fiyatları, döviz kuru hareketleri ve fatura bedelleri lojistik sözleşmesine açıkça yansıtılmalı; birim fiyatlar netleştirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Toplam yük değeri — Toplam değer üzerinden tam kapsamlı emtia nakliyat sigortası (All Risks) yapılmalı ve yüksek değerli taşımalar için ek güvenlik önlemleri alınmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Özel/değerli yük niteliği — Özel koruma/eskort araçları kullanılmalı, zırhlı veya GPS takipli kasalar tercih edilmeli, rota gizli tutulmalı ve bu yüklere özel \"Kıymetli Emtia\" sigortası yapılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Taşıma biçimi — Yükün hassasiyetine en uygun araç tipi seçilmeli (Örn: Nemden etkilenecek yükler için kapalı karoser veya konteyner), araç yalıtımları kontrol edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Koruma/muhafaza biçimi — Soğutucu ünitelerin (Reefer) kalibrasyonu yapılmalı, sıcaklık takip cihazları (Data Logger) kullanılmalı ve ambalajların darbe sönümleme kapasitesi test edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yükleme/sabitleme bağlantısı — Bağlantı noktalarının mukavemet testleri düzenli yapılmalı, araç tipine uygun kilit sistemleri (konteyner kilitleri vb.) tam olarak oturtulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kaza öncesi yük durumu — Yükleme alanından çıkmadan önce yükün fotoğrafları çekilmeli, takograf ve data logger verileri başlatılmalı, ilk teslimat kontrol raporu imzalanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kaza sonrası yük durumu — Kaza yerinde yüke ve araca hiçbir müdahale yapılmadan mevcut durum fotoğraflanmalı, emniyet tedbirleri alınmalı ve sigorta eksperine anlık bildirim yapılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Hasarlı yük miktarı — Ekspertiz gözetiminde sağlam mallar ile hasarlı mallar birbirinden hızla ayrılmalı (ayrıştırma işlemi), hasarlı ürünler tek tek sayılmalı ve tutanak altına alınmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Tam zıya — Tam zıya durumlarında hurda/sovtaj hakları sigorta şirketine devredilmeli, malın piyasaya tekrar sürülmesini engelleyecek imha/geri dönüşüm süreçleri yasal olarak işletilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kısmi hasar — Hasar görmeyen sağlam malların ticari değerini korumak için uygun depolara nakli sağlanmalı, tamir edilebilecek parçalar için hızlı servis/onarım organize edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kurtarılabilir değer — Sovtaj ihaleleri ve uzman eksper değerlendirmeleri şeffaf yapılmalı, hurda değeri yüksek olan malzemeler (demir, bakır, elektronik vb.) koruma altına alınmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Ekonomik zarar — Lojistik sözleşmelerine \"mücbir sebep\" ve \"sorumluluk limitleri\" (CIM/CMR limitleri) maddeleri eklenmeli, dolaylı zararlar için de ek teminatlar alınmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Sigorta/ekspertiz bağlantısı — Kazanın ardından sigorta şirketine yasal süreler içinde (genelde ihbar süresi dahilinde) resmi başvuru yapılmalı, eksperin talep ettiği tüm teknik belgeler eksiksiz sunulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yeni teknik delil — Kazaya karışan araçların kara kutu/telematik verileri güvenli bulut sistemlerinde arşivlenmeli ve hukuki süreç tamamlanana kadar delil karartılmasının önüne geçilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "İlgili teknik modüle aktarım — Veri aktarımları otomatik API bağlantılarıyla yapılmalı, manuel veri girişi hataları engellenmeli ve siber güvenlik protokolleri (KVKK dahil) uygulanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Ortak/birleşik bağlantı — Risk ve finans ekipleri koordineli çalışmalı, poliçe limitleri ile taşınan anlık yük değerleri canlı yazılımlar üzerinden sürekli çapraz kontrole tabi tutulmalıdır.",
+      "row": 0
+     }
+    ],
     "delilKodlama": [
      {
       "alan": "Fatura",
@@ -24815,9 +25611,146 @@
         ""
        ]
       ]
+     },
+     {
+      "bolum": "adet",
+      "baslik": "Nedensellik maddelerine göre tanım, tedbir ve mütalaa",
+      "sutunlar": [
+       "Madde",
+       "Tanım",
+       "Tedbir",
+       "Mütalaa"
+      ],
+      "satirlar": [
+       [
+        "Yük kimliği",
+        "Taşınan ticari malın cinsi, markası, parti/seri numarası veya barkod bilgisi gibi onu diğer mallardan ayıran resmi tanımlayıcı özellikleridir.",
+        "Taşıma irsaliyesi, fatura ve çeki listesindeki bilgiler ile araçtaki fiziksel yükün etiketleri eşleştirilmeli ve dijital takip sistemlerine (barkod/RFID) kaydedilmelidir.",
+        "Yük kimliğinin net olmaması veya yanlış girilmesi, kaza ya da hasar durumunda yasal sorumlunun belirlenmesini zorlaştırır ve sigorta hasar tazminat süreçlerinin kilitlenmesine neden olur."
+       ],
+       [
+        "Yük türü",
+        "Malın lojistik ve güvenlik gereksinimlerini belirleyen genel sınıflandırmasıdır (Örn: Tehlikeli madde, bozulabilir gıda, tekstil, endüstriyel makine, dökme yük vb.).",
+        "Malın sınıfına uygun lisanslı araç/sürücü seçilmeli, yük türüne özel yerleşim planı yapılmalı ve uluslararası mevzuat kuralları (ADR, ATP vb.) eksiksiz uygulanmalıdır.",
+        "Yük türünün doğru analiz edilmemesi, yanlış taşıma koşullarına (örn: soğuk zincir kırılması) veya kaza anında ikincil felaketlere (kimyasal sızıntı, yangın) zemin hazırlar."
+       ],
+       [
+        "Yük miktarı",
+        "Taşınan emtianın adet, koli, hacim (m³) veya ağırlık (ton/kg) cinsinden toplam büyüklüğüdür.",
+        "Yükleme öncesi ve sonrasında kantar ölçümü yapılmalı, çeki listesindeki adetler sayılarak teslim alınmalı ve araç istiap haddi (taşıma kapasitesi) asla aşılmamalıdır.",
+        "Yük miktarının beyan edilenden eksik veya fazla olması, yasal cezaların yanı sıra kaza durumunda sigorta şirketlerinin \"eksik sigorta\" gerekçesiyle tazminattan kesinti yapmasına yol açar."
+       ],
+       [
+        "Birim değer",
+        "Taşınan yükün tek bir ölçü birimi (adet, kilogram, metre vb.) başına düşen piyasa veya fatura bazlı parasal karşılığıdır.",
+        "Güncel piyasa fiyatları, döviz kuru hareketleri ve fatura bedelleri lojistik sözleşmesine açıkça yansıtılmalı; birim fiyatlar netleştirilmelidir.",
+        "Birim değer, olası bir hasar durumunda ödenecek tazminatın temel yapı taşıdır; buradaki bir belirsizlik taraflar arasında hukuki uyuşmazlıklara yol açar."
+       ],
+       [
+        "Toplam yük değeri",
+        "Taşınan tüm emtianın toplam miktarının, birim değer ile çarpılması sonucu elde edilen ve aracın üzerindeki toplam mali riski gösteren finansal tutardır.",
+        "Toplam değer üzerinden tam kapsamlı emtia nakliyat sigortası (All Risks) yapılmalı ve yüksek değerli taşımalar için ek güvenlik önlemleri alınmalıdır.",
+        "Toplam yük değerinin yüksek olması, kaza anında oluşacak mali hasarın boyutunu doğrudan belirler; sigorta poliçe limitlerinin bu değeri tam karşılaması şarttır."
+       ],
+       [
+        "Özel/değerli yük niteliği",
+        "Taşınan malın yüksek maddi değere (altın, sanat eseri, nakit para vb.) veya özel taşıma şartlarına (organ nakli, yüksek hassasiyetli askeri cihazlar) sahip olması durumudur.",
+        "Özel koruma/eskort araçları kullanılmalı, zırhlı veya GPS takipli kasalar tercih edilmeli, rota gizli tutulmalı ve bu yüklere özel \"Kıymetli Emtia\" sigortası yapılmalıdır.",
+        "Bu tür yükler hırsızlık, gasp ve sabotaj gibi güvenlik risklerine doğrudan açık olduğundan, operasyonel süreç normal taşımalara göre çok daha sıkı denetlenmelidir."
+       ],
+       [
+        "Taşıma biçimi",
+        "Yükün lojistik olarak hangi yöntemle taşındığıdır (Konteyner, açık kasa, tenteli araç, parsiyel veya komple taşımacılık).",
+        "Yükün hassasiyetine en uygun araç tipi seçilmeli (Örn: Nemden etkilenecek yükler için kapalı karoser veya konteyner), araç yalıtımları kontrol edilmelidir.",
+        "Yanlış taşıma biçimi seçimi, yol şartlarının (yağmur, rüzgar vb.) yüke doğrudan zarar vermesine ve sürüş esnasında malın fiziki yapısının bozulmasına neden olur."
+       ],
+       [
+        "Koruma/muhafaza biçimi",
+        "Yükün yolculuk boyunca dış etkenlerden korunması için uygulanan teknik yöntemlerdir (Sıcaklık kontrolü/frigorifik, sabitleme takozları, paletleme, koruyucu ambalaj).",
+        "Soğutucu ünitelerin (Reefer) kalibrasyonu yapılmalı, sıcaklık takip cihazları (Data Logger) kullanılmalı ve ambalajların darbe sönümleme kapasitesi test edilmelidir.",
+        "Yetersiz muhafaza, kaza olmasa bile seyir esnasındaki sıcaklık değişimleri veya sarsıntılar nedeniyle yükün tamamen kullanılmaz hale gelmesine (ticari kayba) yol açabilir."
+       ],
+       [
+        "Yükleme/sabitleme bağlantısı",
+        "Yükün araç içine yerleştirilme geometrisi ile bu yükü araca bağlayan mekanik unsurlar (zincir, gergi kolu, kilitler) arasındaki lojistik ilişkidir.",
+        "Bağlantı noktalarının mukavemet testleri düzenli yapılmalı, araç tipine uygun kilit sistemleri (konteyner kilitleri vb.) tam olarak oturtulmalıdır.",
+        "Bağlantı hataları, ani frenleme veya keskin virajlarda yükün araçtan koparak ayrılmasına, hem araca hem de çevreye devasa zararlar vermesine neden olur."
+       ],
+       [
+        "Kaza öncesi yük durumu",
+        "Olası bir kazadan hemen önce, yükün araç üzerindeki fiziksel bütünlüğü, yerleşimi, sıcaklığı ve herhangi bir kusurunun bulunup bulunmadığı durumdur.",
+        "Yükleme alanından çıkmadan önce yükün fotoğrafları çekilmeli, takograf ve data logger verileri başlatılmalı, ilk teslimat kontrol raporu imzalanmalıdır.",
+        "Kaza öncesi durumun belgelenmesi; kazadan sonra ortaya çıkan hasarın kazadan mı kaynaklandığını yoksa yükleme hatasından mı doğduğunu ayırt etmek için en kritik delildir."
+       ],
+       [
+        "Kaza sonrası yük durumu",
+        "Olası bir kaza gerçekleştikten sonra, yükün uğradığı fiziksel değişim, dağılma, kırılma, yanma veya çevreye saçılma durumunun tespitidir.",
+        "Kaza yerinde yüke ve araca hiçbir müdahale yapılmadan mevcut durum fotoğraflanmalı, emniyet tedbirleri alınmalı ve sigorta eksperine anlık bildirim yapılmalıdır.",
+        "Kaza sonrası durum, olayın oluş şeklini (kusur oranını) ve yükün maruz kaldığı darbenin şiddetini gösteren en birincil teknik veriyi sağlar."
+       ],
+       [
+        "Hasarlı yük miktarı",
+        "Kaza veya olay neticesinde fiziksel olarak bozulan, kırılan, değer kaybeden veya tamamen kullanılamaz hale gelen malın net miktarıdır (adet, ton vb.).",
+        "Ekspertiz gözetiminde sağlam mallar ile hasarlı mallar birbirinden hızla ayrılmalı (ayrıştırma işlemi), hasarlı ürünler tek tek sayılmalı ve tutanak altına alınmalıdır.",
+        "Mali zarar hesaplamalarının resmi tabanını oluşturur; hasarlı miktarın abartılması veya eksik gösterilmesi sigorta sahtekarlığı ya da hak kaybı doğurur."
+       ],
+       [
+        "Tam zıya",
+        "Taşınan yükün kaza, yangın veya hırsızlık neticesinde tamamen yok olması, kullanılamaz hale gelmesi veya kurtarma maliyetinin malın kendi değerini aşması durumudur.",
+        "Tam zıya durumlarında hurda/sovtaj hakları sigorta şirketine devredilmeli, malın piyasaya tekrar sürülmesini engelleyecek imha/geri dönüşüm süreçleri yasal olarak işletilmelidir.",
+        "İşletme için en ağır finansal senaryodur; şirketin likidite krizine girmemesi için sigorta şirketinden hızlı fon akışı (tazminat ödemesi) sağlanmalıdır."
+       ],
+       [
+        "Kısmi hasar",
+        "Yükün tamamının değil, sadece bir kısmının zarar görmesi veya malın genelinde tamir edilerek giderilebilecek düzeyde bir değer kaybı oluşmasıdır.",
+        "Hasar görmeyen sağlam malların ticari değerini korumak için uygun depolara nakli sağlanmalı, tamir edilebilecek parçalar için hızlı servis/onarım organize edilmelidir.",
+        "Kısmi hasarlarda lojistik süreç operasyonel olarak devam edebilir; ancak müşteri memnuniyeti ve eksik kalan malın tedarik süreci iyi yönetilmelidir."
+       ],
+       [
+        "Kurtarılabilir değer",
+        "Hasar görmüş yükün, hurdasının satılması, geri dönüştürülmesi veya ikincil piyasada değerlendirilmesi yoluyla geri kazanılabilecek ekonomik değeridir.",
+        "Sovtaj ihaleleri ve uzman eksper değerlendirmeleri şeffaf yapılmalı, hurda değeri yüksek olan malzemeler (demir, bakır, elektronik vb.) koruma altına alınmalıdır.",
+        "Kurtarılabilir değer, toplam ekonomik zarardan düşüldüğü için hem sigorta şirketinin ödeyeceği tazminatı azaltır hem de milli servetin çöpe gitmesini engeller."
+       ],
+       [
+        "Ekonomik zarar",
+        "Mal bedeli, kurtarma masrafları, çekici/vinç ücretleri, kaza nedeniyle geciken teslimat cezaları ve iş durması dahil olmak üzere meydana gelen toplam finansal kayıptır.",
+        "Lojistik sözleşmelerine \"mücbir sebep\" ve \"sorumluluk limitleri\" (CIM/CMR limitleri) maddeleri eklenmeli, dolaylı zararlar için de ek teminatlar alınmalıdır.",
+        "Gerçek zarar sadece malın faturası ile sınırlı değildir; operasyonun durması, pazar kaybı ve lojistik prestij kaybı şirketin uzun vadeli geleceğini tehdit edebilir."
+       ],
+       [
+        "Sigorta/ekspertiz bağlantısı",
+        "Hasarın boyutunun, nedeninin ve kusur durumunun tarafsız sigorta eksperleri tarafından incelenerek resmi bir rapora (Ekspertiz Raporu) bağlanması sürecidir.",
+        "Kazanın ardından sigorta şirketine yasal süreler içinde (genelde ihbar süresi dahilinde) resmi başvuru yapılmalı, eksperin talep ettiği tüm teknik belgeler eksiksiz sunulmalıdır.",
+        "Bu bağlantının güçlü ve şeffaf yürütülmesi, hukuki süreçlerin hızlanmasını sağlar; eksik veya çelişkili beyanlar tazminat almayı imkansız kılabilir."
+       ],
+       [
+        "Yeni teknik delil",
+        "Kaza sonrasında ortaya çıkan araç içi kamera görüntüleri, dijital takograf dökümleri, yeni tanık ifadeleri veya detaylı laboratuvar incelemeleri gibi kusur durumunu değiştirebilecek güncel bulgulardır.",
+        "Kazaya karışan araçların kara kutu/telematik verileri güvenli bulut sistemlerinde arşivlenmeli ve hukuki süreç tamamlanana kadar delil karartılmasının önüne geçilmelidir.",
+        "İlk etapta haksız görünen sürücü veya lojistik firmasının, teknik deliller (örn: frendeki fabrikasyon hata) sayesinde sorumluluktan kurtulmasını sağlayabilecek en önemli hukuki dayanaktır."
+       ],
+       [
+        "İlgili teknik modüle aktarım",
+        "Hasar, yük ve kaza verilerinin; şirketin risk yönetimi, filo yönetimi, finans ve bakım-onarım gibi diğer dijital sistemlerine (ERP/CRM) entegre edilerek aktarılmasıdır.",
+        "Veri aktarımları otomatik API bağlantılarıyla yapılmalı, manuel veri girişi hataları engellenmeli ve siber güvenlik protokolleri (KVKK dahil) uygulanmalıdır.",
+        "Kazadan elde edilen derslerin ve mali verilerin diğer modüllere aktarılması, gelecekteki taşımaların prim oranlarını düşürmek ve kurumsal risk analitiği yapmak için şarttır."
+       ],
+       [
+        "Ortak/birleşik bağlantı",
+        "Yükün değerini, hasarını ve maliyetini etkileyen süreçlerin birden fazlasının (örn: hem yüksek yük değeri hem de eksik sigorta yapılmış olması) bir araya gelerek finansal krizi büyütmesidir.",
+        "Risk ve finans ekipleri koordineli çalışmalı, poliçe limitleri ile taşınan anlık yük değerleri canlı yazılımlar üzerinden sürekli çapraz kontrole tabi tutulmalıdır.",
+        "Tek başına yönetilebilecek küçük bir hasar, birleşik riskler (yanlış taşıma biçimi + yetersiz koruma + eksik beyan) bir araya geldiğinde firmayı iflasa kadar sürükleyebilecek devasa bir finansal domino etkisi yaratır."
+       ]
+      ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "sinif",
+      "metin": "Sigorta beyan değeri, tek başına gerçek ekonomik değer olarak kabul edilmemeli; gerektiğinde diğer ekonomik belgelerle doğrulanmalıdır."
+     }
+    ]
    },
    "libraryRowCount": 37
   },
@@ -26132,7 +27065,12 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Örneğin yanıcı bir yük ilk çarpışmanın oluşumunda Bağ yok, çarpışmadan sonra meydana gelen yangının sonuç şiddetinde ise Doğrudan etkili olabilir."
+     }
+    ]
    },
    "libraryRowCount": 28
   },
@@ -27441,7 +28379,16 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "adet",
+      "metin": "Yükün son hali çoğunlukla nedenselliğin sonucu niteliğindedir. Bununla birlikte yükün olay sırasında hareket etmesi veya araçtan ayrılması kaza oluşumuna ve sonuç şiddetine ilişkin ayrı nedenselliklerin göstergesi olabilir."
+     },
+     {
+      "bolum": "sinif",
+      "metin": "Bu zaman ayrımı özellikle önemlidir. Çünkü olay yeri fotoğrafında görülen yük dağılımının hangi aşamada oluştuğu bilinmeden teknik sonuç oluşturulmamalıdır."
+     }
+    ]
    },
    "libraryRowCount": 28
   },
@@ -28708,7 +29655,12 @@
       ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Avadanlık bakımından özellikle ilk kaza ile ikincil kaza/sonuç birbirinden ayrılmalıdır."
+     }
+    ]
    },
    "libraryRowCount": 28
   },
@@ -45096,7 +46048,128 @@
       "row": 3273
      }
     ],
-    "tedbirler": [],
+    "tedbirler": [
+     {
+      "kod": "",
+      "metin": "Otomobil — Fren hidrolik seviyeleri ve balata aşınmaları periyodik muayenelerde kontrol edilmeli, mevsimine uygun lastik seçimi yapılmalı ve yasal hız sınırlarına riayet edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Minibüs — İstiap haddinden fazla yolcu (ayakta yolcu) alınmamalı, ani şerit değişimlerinden kaçınılmalı ve ani duruşlar için takip mesafesi geniş tutulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Otobüs — Uzun dik inişlerde sadece ayak freni kullanılmamalı, Retarder devreye sokulmalı; lastik kaplamaları standartlara uygun olmalı ve takograf kayıtları denetlenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kamyonet — Yükün kasanın arkasından veya yanlarından taşmamasına dikkat edilmeli, yük tabana dengeli yayılmalı ve yük sabitleme ekipmanları kullanılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kamyon — Hava kompresörü ve kurutucu filtre bakımları zamanında yapılmalı, aks (dingil) başına düşen azami tonaj sınırları (kantar değerleri) asla aşılmamalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Çekici — Arkasında yük/römork yokken (boş seyrederken) ani ve sert frenlemeden kaçınılmalı, ön ve arka fren gücü dengeleyici sistemleri aktif tutulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Çekici + Yarı Römork — Çekici ile dorse arasındaki sarı ve kırmızı hava hortumu bağlantıları ile ABS/EBS sinyal kabloları yola çıkmadan önce mutlaka fiziki olarak kontrol edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Römorklu Araç — Römork bağlantı kilidi emniyet zinciri ile desteklenmeli, römorkun ağırlığı çeken aracın kapasitesine uygun olmalı ve arkada ek sinyalizasyon bulunmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Motosiklet — ABS veya kombine fren (CBS) sistemleri tercih edilmeli, frenleme gücü yol şartlarına göre ön ve arka tekerlek arasında (%70 ön - %30 arka) dengeli dağıtılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Motorlu Bisiklet (Moped) — Yasal hız limitleri dahilinde sürülmeli, fren teli gevşemeleri sık sık kontrol edilmeli ve ağır yük veya artçı yolcu taşınmamalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Bisiklet — Jant yüzeyleri yağdan ve çamurdan temiz tutulmalı, fren telleri periyodik olarak yenilenmeli ve ıslak zeminlerde durma mesafesinin uzayacağı öngörülmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Elektrikli Kişisel Ulaşım Aracı (E-Scooter vb.) — Küçük tekerlek yapısı nedeniyle yol sarsıntılarına karşı gidon sıkı tutulmalı, ani duruşlarda vücut ağırlığı arkaya verilmeli ve yasal hız sınırına (örn: 20 km/s) uyulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Traktör — Karayoluna çıkmadan önce sağ ve sol fren pedallarını birbirine kilitleyen fren mandalı kesinlikle kapatılmalı ve tek taraflı frenleme önlenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Tarım Aracı / Makinesi — Karayolu geçişlerinde genişlik kurallarına uyulmalı, arkada reflektörlü \"Ağır ve Geniş Araç\" tabelaları bulunmalı ve hidrolik fren hatları çekici araca bağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "İş Makinesi — Karayolunda kendi gücüyle seyrederken azami hız sınırlarına uyulmalı, dönüşlerde döner aksamlar kilitlenmeli ve dik eğimlerde hidrolik motor freni kullanılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Özel Amaçlı Araç — Araç üzerindeki özel ekipmanların sarsıntıya karşı kilitli olduğu kontrol edilmeli, tonaj ve yükseklik gabarilerine dikkat edilerek sürülmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Ambulans / Acil Yardım Aracı — Geçiş üstünlüğü kullanılırken bile kavşaklarda diğer araçların durduğu teyit edilerek yavaşlanmalı, siren ve tepe lambaları aktif olmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "İtfaiye Aracı — Su tanklarındaki çalkantıyı önleyen dalgakıranların sağlamlığı kontrol edilmeli, virajlara ve kavşaklara girerken hız normal ağır vasıtalardan daha düşük tutulmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kolluk / Görev Aracı (Polis, Jandarma vb.) — Taktik sürüş eğitimleri alınmalı, takip ve kovalama esnasında çevre güvenliği (üçüncü kişilerin can güvenliği) öncelikli olarak gözetilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Servis Aracı — Okul servis kurallarına ve hız limitlerine tam uyulmalı, kapıların seyir halinde açılmasını engelleyen fren/kapı kilit entegrasyonu çalışır durumda olmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Taksi — Yoğun dur-kalk operasyonundan dolayı balata ömürleri sık sık kontrol edilmeli, ani yolcu indirme-bindirme manevralarından ve ani frenlerden kaçınılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Toplu Taşıma Aracı (Belediye Otobüsü/Metrobüs) — Araç içi yolcuların tutunma barlarını kullanması sağlanmalı, duraklara yaklaşırken ve kalkarken sert/ivmeli fren ve hızlanmalardan kaçınılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yük Taşıma Aracı (Genel Sınıf / Lowbed vb.) — Rota üzerinde bulunan köprü statik yük sınırları kontrol edilmeli, eskort eşliğinde gidilmeli ve çoklu aks grubunun fren senkronizasyonu test edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Tehlikeli Madde Taşıyan Araç (Tanker/ADR) — Egzoz susturucuları ve kıvılcım tutucular kontrol edilmeli, ani frenlemede tank içi basınç dalgalanmasını önleyici kurallara uyulmalı ve hız normal tanker limitlerinin altında tutulmalıdır.",
+      "row": 0
+     }
+    ],
     "delilKodlama": [
      {
       "alan": "Fren sistemi genel fotoğrafları",
@@ -45574,9 +46647,170 @@
         "........"
        ]
       ]
+     },
+     {
+      "bolum": "tedbir",
+      "baslik": "Araç türüne göre fren sistemi: tanım, tedbir ve mütalaa",
+      "sutunlar": [
+       "Araç türü",
+       "Tanım",
+       "Tedbir",
+       "Mütalaa"
+      ],
+      "satirlar": [
+       [
+        "Otomobil",
+        "En fazla 9 oturma yeri olan, insan taşımak için imal edilmiş, genellikle hidrolik disk fren ve ABS/ESP gibi elektronik sürüş destek sistemlerine sahip motorlu taşıttır.",
+        "Fren hidrolik seviyeleri ve balata aşınmaları periyodik muayenelerde kontrol edilmeli, mevsimine uygun lastik seçimi yapılmalı ve yasal hız sınırlarına riayet edilmelidir.",
+        "Otomobillerde yüksek hızlarda panik frenleme esnasında kaza yerinde kesik kesik izler olması ABS sisteminin çalıştığını, doğrusal ve sürekli izler olması ise sistem arızasını veya kilitlenmeyi gösterir; kusur oranında bu teknik veri esastır."
+       ],
+       [
+        "Minibüs",
+        "Sürücüsü dahil oturma yeri 10 ila 17 arasında olan, yolcu taşımacılığı için imal edilmiş, binek araçlara kıyasla ağırlık merkezi daha yüksek yük taşıyan ticari araçtır.",
+        "İstiap haddinden fazla yolcu (ayakta yolcu) alınmamalı, ani şerit değişimlerinden kaçınılmalı ve ani duruşlar için takip mesafesi geniş tutulmalıdır.",
+        "Minibüslerin tam kapasite doluyken ağırlık merkezinin yukarı kayması, ani frenleme veya sert virajlarda aracın savrularak devrilme (rollover) riskini ciddi ölçüde tetikler."
+       ],
+       [
+        "Otobüs",
+        "Sürücüsü dahil oturma yeri 17'den fazla olan, havalı (pnömatik) fren sistemine ve geciktirici (Retarder) donanımlara sahip büyük yolcu taşıma aracıdır.",
+        "Uzun dik inişlerde sadece ayak freni kullanılmamalı, Retarder devreye sokulmalı; lastik kaplamaları standartlara uygun olmalı ve takograf kayıtları denetlenmelidir.",
+        "Otobüs kazalarında fren solması (frenlerin şişmesi) balataların aşırı ısınmasından kaynaklanır; bu durum, sürücünün yardımcı fren sistemlerini (retarder) etkin kullanmadığının teknik bir delilidir."
+       ],
+       [
+        "Kamyonet",
+        "Azami yüklü ağırlığı 3.500 kilogramı geçmeyen, yük taşımak için imal edilmiş, arkası açık veya kapalı kasa hafif ticari araçtır.",
+        "Yükün kasanın arkasından veya yanlarından taşmamasına dikkat edilmeli, yük tabana dengeli yayılmalı ve yük sabitleme ekipmanları kullanılmalıdır.",
+        "Kamyonetler boşken ve doluyken fren mesafeleri radikal şekilde değişir; arkadaki yük dengesizse ani frende arka tekerleklerin yerle teması kesilerek aracın kendi etrafında dönmesine (spin) sebep olur."
+       ],
+       [
+        "Kamyon",
+        "Azami yüklü ağırlığı 3.500 kilogramdan fazla olan, yük taşımak için imal edilmiş, tam havalı fren sistemi kullanan ağır ticari araçtır.",
+        "Hava kompresörü ve kurutucu filtre bakımları zamanında yapılmalı, aks (dingil) başına düşen azami tonaj sınırları (kantar değerleri) asla aşılmamalıdır.",
+        "Kamyonlarda aşırı tonaj, fren sisteminin hidrolik/pnömatik kapasitesini aşarak durma mesafesini geometrik olarak artırır; bu durum kazalarda asli kusur sebebi sayılır."
+       ],
+       [
+        "Çekici",
+        "Kendi üzerine yük almayan, arkasına yarı römork (doris) bağlayarak çekmek üzere imal edilmiş, yüksek torka ve gelişmiş havalı fren dağıtım valflerine sahip ağır vasıtadır.",
+        "Arkasında yük/römork yokken (boş seyrederken) ani ve sert frenlemeden kaçınılmalı, ön ve arka fren gücü dengeleyici sistemleri aktif tutulmalıdır.",
+        "Çekiciler tek başınayken arka aks üzerindeki ağırlık az olduğundan, kaygan zemindeki ani frenlemelerde arka tekerleklerin kilitlenmesiyle aracın kontrolden çıkması sık karşılaşılan bir durumdur."
+       ],
+       [
+        "Çekici + Yarı Römork",
+        "Çekici araç ile ona mafsallı bir pim (beşinci teker) vasıtasıyla bağlanan yarı römorkun oluşturduğu, fren sistemleri birbirine hava hortumları ile entegre tır kombinasyonudur.",
+        "Çekici ile dorse arasındaki sarı ve kırmızı hava hortumu bağlantıları ile ABS/EBS sinyal kabloları yola çıkmadan önce mutlaka fiziki olarak kontrol edilmelidir.",
+        "Frenleme anında dorsenin frenlerinin çekiciden milisaniyeler sonra devreye girmesi veya dorsenin fren yapmaması durumunda, dorsenin çekiciyi arkadan iterek katlaması (makaslama - jackknifing) olayı gerçekleşir."
+       ],
+       [
+        "Römorklu Araç",
+        "Bir motorlu aracın (otomobil, kamyonet vb.) arkasına çeki demiri vasıtasıyla takılan, kendine ait bağımsız fren (genellikle eylemsizlik/koşma freni) donanımı bulunabilen çekilen araç kombinasyonudur.",
+        "Römork bağlantı kilidi emniyet zinciri ile desteklenmeli, römorkun ağırlığı çeken aracın kapasitesine uygun olmalı ve arkada ek sinyalizasyon bulunmalıdır.",
+        "Römorkun bağımsız fren sisteminin arızalı olması, ani duruşlarda ana araca arkadan darbe etkisi yaratarak tüm kombinasyonun çizgiden çıkmasına ve savrulmasına neden olur."
+       ],
+       [
+        "Motosiklet",
+        "İki veya üç tekerlekli, sepetli veya sepetsiz, sürücüsünün fiziksel dengesiyle yönlendirilen ve ön/arka bağımsız hidrolik disk fren kullanan motorlu araçtır.",
+        "ABS veya kombine fren (CBS) sistemleri tercih edilmeli, frenleme gücü yol şartlarına göre ön ve arka tekerlek arasında (%70 ön - %30 arka) dengeli dağıtılmalıdır.",
+        "Motosiklet kazalarında sadece arka frenin sıkılarak tekerleğin kilitlenmesi (yan kayma) ya da ön frenin aşırı sıkılarak motorun üzerinden fırlama (high-side) olgusu sürücü reaksiyon kusuru olarak incelenir."
+       ],
+       [
+        "Motorlu Bisiklet (Moped)",
+        "Silindir hacmi 50 cc'yi veya azami gücü 4 kW'ı geçmeyen, düşük hızlı ve genellikle kampana tipi basit mekanik fren yapısına sahip iki tekerlekli taşıttır.",
+        "Yasal hız limitleri dahilinde sürülmeli, fren teli gevşemeleri sık sık kontrol edilmeli ve ağır yük veya artçı yolcu taşınmamalıdır.",
+        "Mopedlerin fren kapasitesi düşük hızlara göre tasarlandığından, modifikasyonla hızı artırılan mopedlerde fren mesafesinin yetersiz kalması kazanın birincil teknik sebebidir."
+       ],
+       [
+        "Bisiklet",
+        "Üzerinde bulunan insanın kas gücüyle pedal çevirerek hareket ettirdiği, telli pabuç (V-fren) veya mekanik/hidrolik disk fren mekanizması olan motorsuz taşıttır.",
+        "Jant yüzeyleri yağdan ve çamurdan temiz tutulmalı, fren telleri periyodik olarak yenilenmeli ve ıslak zeminlerde durma mesafesinin uzayacağı öngörülmelidir.",
+        "Bisiklet kazalarında ön frenin aniden ve tam güçle sıkılması, ağırlık merkezinin hızla öne geçerek bisikletin arkasının havaya kalkmasına ve sürücünün kafa üstü düşmesine (takla) yol açar."
+       ],
+       [
+        "Elektrikli Kişisel Ulaşım Aracı (E-Scooter vb.)",
+        "Elektrik motoruyla çalışan, tekerlek çapı küçük, genellikle rejeneratif (motor) fren ve arka mekanik/disk fren kombinasyonuna sahip mikro mobilite taşıtıdır.",
+        "Küçük tekerlek yapısı nedeniyle yol sarsıntılarına karşı gidon sıkı tutulmalı, ani duruşlarda vücut ağırlığı arkaya verilmeli ve yasal hız sınırına (örn: 20 km/s) uyulmalıdır.",
+        "E-scooter'ların küçük tekerlek çapı, yoldaki küçük bir çukur veya tümsekte fren yapıldığında tekerleğin aniden kilitlenmesine ve sürücünün doğrudan yola savrulmasına sebep olur."
+       ],
+       [
+        "Traktör",
+        "Tarla ve bahçe işlerinde kullanılmak üzere imal edilmiş, arkada sağ ve sol tekerlek için bağımsız iki ayrı fren pedalı bulunduran düşük hızlı tarım aracıdır.",
+        "Karayoluna çıkmadan önce sağ ve sol fren pedallarını birbirine kilitleyen fren mandalı kesinlikle kapatılmalı ve tek taraflı frenleme önlenmelidir.",
+        "Yüksek hızda veya karayolunda seyir halindeyken fren mandalının açık unutulması ve panikle tek pedala basılması, traktörün aniden o yöne saparak devrilmesine yol açan klasik bir bilirkişi bulgusudur."
+       ],
+       [
+        "Tarım Aracı / Makinesi",
+        "Biçerdöver, çapa makinesi veya traktöre bağlanan ilaçlama/ekim makineleri gibi tarımsal faaliyetlerde kullanılan özel donanımlı araçlardır.",
+        "Karayolu geçişlerinde genişlik kurallarına uyulmalı, arkada reflektörlü \"Ağır ve Geniş Araç\" tabelaları bulunmalı ve hidrolik fren hatları çekici araca bağlanmalıdır.",
+        "Bu araçların karayolundaki düşük hızları ve devasa boyutları, arkadan gelen hızlı araçların takip mesafesini ve hız farkını ayarlayamayarak arkadan çarpma kazalarına sebebiyet vermesine yol açar."
+       ],
+       [
+        "İş Makinesi",
+        "Yol inşaat, kazı, kaldırma ve benzeri işlerde kullanılan; paletli veya tekerlekli, hidrolik çoklu fren ve park kilidi sistemlerine sahip ağır iş aracıdır.",
+        "Karayolunda kendi gücüyle seyrederken azami hız sınırlarına uyulmalı, dönüşlerde döner aksamlar kilitlenmeli ve dik eğimlerde hidrolik motor freni kullanılmalıdır.",
+        "İş makinelerinin yüksek kütleleri sebebiyle hidrolik sistemdeki bir kaçak veya basınç düşüşü frenlerin tamamen devre dışı kalmasına ve kontrolsüz bir kaçış rampası ihtiyacına yol açar."
+       ],
+       [
+        "Özel Amaçlı Araç",
+        "İtfaiye, ambulans, naklen yayın aracı veya kütüphane aracı gibi özel bir işi yürütmek üzere üst yapı ile donatılmış, yapısal ağırlık merkezi standart dışı olan araçtır.",
+        "Araç üzerindeki özel ekipmanların sarsıntıya karşı kilitli olduğu kontrol edilmeli, tonaj ve yükseklik gabarilerine dikkat edilerek sürülmelidir.",
+        "Üst yapının getirdiği ek dikey yük, aracın virajlardaki savrulma momentini artırır; ani frenlemede üst yapının öne doğru atalet momenti şasiye ek stres bindirir."
+       ],
+       [
+        "Ambulans / Acil Yardım Aracı",
+        "Hasta taşımak, acil müdahale yapmak üzere donatılmış, trafikte geçiş üstünlüğüne ve takviyeli süspansiyon/fren sistemlerine sahip özel taşıttır.",
+        "Geçiş üstünlüğü kullanılırken bile kavşaklarda diğer araçların durduğu teyit edilerek yavaşlanmalı, siren ve tepe lambaları aktif olmalıdır.",
+        "Geçiş üstünlüğü sürücüye kırmızı ışıkta sınırsız hızla geçme hakkı vermez; kavşakta hızı teknik olarak güvenli seviyeye indirmeden meydana gelen kazalarda ambulans sürücüsüne de kusur atfedilir."
+       ],
+       [
+        "İtfaiye Aracı",
+        "Yangın söndürme ve kurtarma operasyonlarında kullanılan, içinde tonlarca hareketli sıvı (su/köpük) barındıran tam havalı frenli ağır vasıtadır.",
+        "Su tanklarındaki çalkantıyı önleyen dalgakıranların sağlamlığı kontrol edilmeli, virajlara ve kavşaklara girerken hız normal ağır vasıtalardan daha düşük tutulmalıdır.",
+        "Tanktaki suyun ani frenleme veya keskin dönüş anında öne/yana doğru çalkalanarak kütle transferi yaratması, aracın frenleme mesafesini uzatır veya devrilmesine neden olur."
+       ],
+       [
+        "Kolluk / Görev Aracı (Polis, Jandarma vb.)",
+        "Kamu düzenini sağlamak amacıyla görev yapan, durumsal olarak geçiş üstünlüğü bulunan ve operasyonel sürüşe uygun mekanik altyapıya sahip araçtır.",
+        "Taktik sürüş eğitimleri alınmalı, takip ve kovalama esnasında çevre güvenliği (üçüncü kişilerin can güvenliği) öncelikli olarak gözetilmelidir.",
+        "Kovalama esnasında yapılan ani frenleme veya şerit kapatma operasyonlarında, olayın teknik zarureti ile çevre güvenliği dengesi bilirkişilikçe kusur yönünden tartılır."
+       ],
+       [
+        "Servis Aracı",
+        "Personel veya okul öğrencilerini taşımak amacıyla kullanılan, koltuk sensörleri ve dur levhaları gibi ek güvenlik donanımları olan ticari otobüs/minibüstür.",
+        "Okul servis kurallarına ve hız limitlerine tam uyulmalı, kapıların seyir halinde açılmasını engelleyen fren/kapı kilit entegrasyonu çalışır durumda olmalıdır.",
+        "Servis araçlarında kapı emniyet kilitlerinin veya geri görüş/sensör sistemlerinin çalışmaması, özellikle çocukların iniş-biniş esnasında aracın hareket etmesiyle ölümcül kazalara davetiye çıkarır."
+       ],
+       [
+        "Taksi",
+        "Şehir içi yolcu taşımacılığında kullanılan, sürekli dur-kalk operasyonu yaptığı için fren sistemleri yüksek aşınmaya maruz kalan binek ticari araçtır.",
+        "Yoğun dur-kalk operasyonundan dolayı balata ömürleri sık sık kontrol edilmeli, ani yolcu indirme-bindirme manevralarından ve ani frenlerden kaçınılmalıdır.",
+        "Taksilerin ani yolcu görme veya indirme amacıyla sağ şeride ani kırarak durmaları, arkadan gelen araçların takip mesafesini ihlal etmeseler dahi kazaya karışmalarına (asli kusurlu sağa yanaşma) sebep olur."
+       ],
+       [
+        "Toplu Taşıma Aracı (Belediye Otobüsü/Metrobüs)",
+        "Şehir içi yoğun hatlarda ayakta ve oturan çok sayıda yolcu taşıyan, duraklarda hidrolik alçalma ve havalı hat freni (durak freni) kullanan büyük araçtır.",
+        "Araç içi yolcuların tutunma barlarını kullanması sağlanmalı, duraklara yaklaşırken ve kalkarken sert/ivmeli fren ve hızlanmalardan kaçınılmalıdır.",
+        "Sürücünün şehir içinde yaptığı gereksiz ani frenleme neticesinde araç içi yolcuların düşerek yaralanması veya kırık oluşması durumlarında, dışarıda bir çarpışma olmasa bile sürücü doğrudan \"hatalı ve sert frenleme\" nedeniyle kusurlu bulunur."
+       ],
+       [
+        "Yük Taşıma Aracı (Genel Sınıf / Lowbed vb.)",
+        "Standart dışı, çok ağır veya bölünemez yükleri (iş makinesi, rüzgar gülü pervanesi vb.) taşımak için çok sayıda aksa ve hidrolik yönlendirilebilir fren hatlarına sahip özel platformdur.",
+        "Rota üzerinde bulunan köprü statik yük sınırları kontrol edilmeli, eskort eşliğinde gidilmeli ve çoklu aks grubunun fren senkronizasyonu test edilmelidir.",
+        "Aks sayısının fazla olması fren yüzeyini artırsa da, yükün tonajından dolayı durma çizgisi çok uzundur; rampalarda kaçış çizgisi planlaması yapılmaması operasyonel kusurdur."
+       ],
+       [
+        "Tehlikeli Madde Taşıyan Araç (Tanker/ADR)",
+        "Yanıcı, patlayıcı, asidik veya zehirli kimyasalları taşıyan, mekanik kıvılcım önleyici sistemlere, acil fren yardımcısına ve ADR standartlarına sahip yüksek riskli ağır vasıtadır.",
+        "Egzoz susturucuları ve kıvılcım tutucular kontrol edilmeli, ani frenlemede tank içi basınç dalgalanmasını önleyici kurallara uyulmalı ve hız normal tanker limitlerinin altında tutulmalıdır.",
+        "Bu araçların kazalarında fren arızası veya çarpışma sonrası sızıntı/patlama meydana gelmesi, çevre felaketine yol açtığından; teknik incelemede ADR ve periyodik sızdırmazlık-fren test raporlarının varlığı ilk bakılacak delildir."
+       ]
+      ]
      }
     ],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Bir fren yetersizliği; kazayı önleyememiş olabilir veya kazayı önlemek mümkün olmasa dahi; çarpışma hızının daha yüksek kalmasına neden olarak sonuç şiddetini artırmış olabilir. Bu nedenle ikinci bir hesap yapılmalıdır: Teknik olarak beklenen çarpışma hızı ↔ Mevcut fren durumundaki çarpışma hızı"
+     }
+    ]
    },
    "libraryRowCount": 40
   },

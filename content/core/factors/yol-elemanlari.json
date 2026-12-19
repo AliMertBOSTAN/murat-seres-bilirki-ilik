@@ -352,23 +352,98 @@
      },
      {
       "kod": "ST.TBR03",
-      "metin": "",
-      "row": 48
+      "metin": "Gündüz — Görüş Alanının Açık Tutulması: Trafik veya çalışma sahasında görüşü engelleyebilecek bitki örtüsü, tabela veya yasal olmayan yapılaşmaların engellenmesi.",
+      "row": 0
      },
      {
       "kod": "ST.TBR04",
-      "metin": "",
-      "row": 49
+      "metin": "Gündüz — Dikkat ve Özen Yükümlülüğü: Gündüz saatlerinde sürücülerin veya çalışanların \"görüş mesafesi sorunu yok\" algısıyla hız limitlerini aşma veya dikkati elden bırakma eğilimine karşı, hız ve takip mesafesi kurallarına harfiyen uyulması.",
+      "row": 0
      },
      {
       "kod": "ST.TBR05",
-      "metin": "",
-      "row": 50
+      "metin": "Gün doğumu / alacakaranlık — Aydınlatma ve Far Donanımı: Sürücülerin veya çalışanların çevreyi tam olarak seçebilmesi adına araç ve ekipman farlarının (kısa/uzun farlar) veya ikaz lambalarının aktif olarak kullanılması.",
+      "row": 0
      },
      {
       "kod": "ST.TBR06",
-      "metin": "",
-      "row": 51
+      "metin": "Gün doğumu / alacakaranlık — Göz Adaptasyonu: Alacakaranlıkta insan gözünün ışık değişimine adapte olmakta zorlandığı göz önüne alınarak hızın düşürülmesi ve reaksiyon mesafesinin artırılması.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR07",
+      "metin": "Gün doğumu / alacakaranlık — Fark Edilebilirlik: Yayaların veya sahadaki çalışanların reflektörlü yelek/kıyafetler giymesi zorunluluğuna uyulması.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR08",
+      "metin": "Gün batımı / alacakaranlık — Göz Kamaşmasına Karşı Tedbir: Güneşin batış açısının sürücülerin gözünü doğrudan alabileceği güzergahlarda güneşliklerin kullanılması veya hızın azaltılması.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR09",
+      "metin": "Gün batımı / alacakaranlık — Aydınlatma Erken Aktivasyonu: Hava tamamen kararmadan hemen önce araçların farlarının yakılması suretiyle fark edilirliğin artırılması.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR10",
+      "metin": "Gün batımı / alacakaranlık — Yol ve Saha İşaretlemeleri: Kritik dönemeç ve geçişlerde ışığı yansıtan (reflektörlü) yol/saha çizgilerinin standartlara uygun tutulması.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR11",
+      "metin": "Gece – yapay aydınlatma mevcut — Aydınlatma Sürekliliği: Mevcut yapay aydınlatma sistemlerinin bakımının düzenli yapılması, lambaların patlak veya sönük olmasının önlenmesi.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR12",
+      "metin": "Gece – yapay aydınlatma mevcut — Farların Kullanımı: Şehir içi veya aydınlatmalı alanlarda dahi araçların kısa farlarının nizami olarak açık bulundurulması.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR13",
+      "metin": "Gece – yapay aydınlatma mevcut — Dikkat Dağınıklığı Yönetimi: Yapay aydınlatmanın yarattığı gölgeli alanların veya göz alıcı tabela ışıklarının yaya/sürücü dikkatini dağıtma riskine karşı tedbir alınması.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR14",
+      "metin": "Gece – yapay aydınlatma yok — Far ve Donanım Uygunluğu: Araçların uzun ve kısa farlarının tam, faal ve temiz olması; far ayarlarının nizami yapılması zorunludur.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR15",
+      "metin": "Gece – yapay aydınlatma yok — Reflektör ve Uyarıcı Donanım: Seyir halindeki veya arızalanan araçlarda reflektör, üçgen ikaz levhası veya çakar lamba bulundurulması ve kullanılması hayati önem taşır.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR16",
+      "metin": "Gece – yapay aydınlatma yok — Hızın Azaltılması: Görüş mesafesinin sadece farların aydınlattığı alanla sınırlı olması nedeniyle, hızın farların aydınlatma mesafesi içinde durabilecek şekilde (fren mesafesi gözetilerek) ayarlanması gerekir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR17",
+      "metin": "Gece – yapay aydınlatma yetersiz / düzensiz — Kurumsal Sorumluluk ve Bakım: İlgili kurum/kuruluşlarca yetersiz ve düzensiz olan aydınlatma altyapısının acilen standartlara uygun hale getirilmesi.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR18",
+      "metin": "Gece – yapay aydınlatma yetersiz / düzensiz — Artırılmış Dikkat Yükümlülüğü: Sürücü ve çalışanların, aydınlatmanın yanıltıcı gölgeler yaratabileceği bu gibi noktalarda hızlarını düşürmesi ve azami dikkat sarf etmesi.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR19",
+      "metin": "Gece – yapay aydınlatma yetersiz / düzensiz — Geçici Uyarı İşaretleri: Aydınlatmanın düzensiz olduğu kısımlarda geçici uyarı levhalarının konulması.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR20",
+      "metin": "Gün durumu belirlenemedi — Objektif Delil Toplama: Güvenlik kameraları, MOBESE kayıtları, araç içi kameralar, baz istasyonu verileri veya meteorolojik gün ışığı cetvelleri gibi ek teknik delillerin celbedilerek zaman/aydınlatma durumunun netleştirilmesi.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TBR21",
+      "metin": "Gün durumu belirlenemedi — Keşif ve Bilirkişi Uzmanlığı: Mahalde mahallin fiziksel yapısına göre yeniden keşif icra edilerek saat tespiti yapılması.",
+      "row": 0
      }
     ],
     "delilKodlama": [
@@ -482,7 +557,54 @@
      "somut": true,
      "inceleme": true
     },
-    "ekTablolar": [],
+    "ekTablolar": [
+     {
+      "bolum": "mutalaa",
+      "baslik": "Duruma göre hazır tespit ve mütalaa cümleleri",
+      "sutunlar": [
+       "Durum",
+       "Tespit cümlesi",
+       "Mütalaa"
+      ],
+      "satirlar": [
+       [
+        "Gündüz",
+        "Dosya kapsamındaki deliller, olay yeri tutanakları, meteorolojik kayıtlar ve olay saatine ilişkin astronomik veriler neticesinde; olayın meydana geldiği [ tarih ve saat ] itibarıyla gündüz vaktinde, doğal gün ışığı altında gerçekleştiği, görüş mesafesini kısıtlayacak meteorolojik veya çevresel bir engelin bulunmadığı anlaşılmıştır.",
+        "Maddi olgu ve teknik veriler çerçevesinde; Olay anında havanın aydınlık ve görüş mesafesinin tam olması, tarafların birbirlerini, yol kusurlarını veya tehlike unsurlarını engelsiz bir şekilde görebilmelerine imkan tanımıştır. Bu durum, tarafların reaksiyon sürelerini ve kaçınma manevrası yapma imkanlarını artırıcı bir etkendir. Kusur tespiti yapılırken; tarafların gündüz vakti sağlanan bu tam görüş imkanına rağmen tehlikeyi zamanında fark edip etmedikleri, 'dikkat ve özen yükümlülüğünü' yerine getirip getirmediikleri hususlarının esas alınması gerektiği kanaatine varılmıştır."
+       ],
+       [
+        "Gün doğumu / alacakaranlık",
+        "Dosya kapsamındaki deliller, olay yeri ve zamanına ilişkin astronomik/meteorolojik veriler neticesinde; olayın meydana geldiği [ tarih ve saat ] itibarıyla gün doğumu (alacakaranlık / şafak) vaktinde gerçekleştiği; doğal gün ışığının henüz tam olarak yeryüzünü aydınlatmadığı, yatay görüş mesafesinin kısıtlı olduğu ve kontrast farklarının en aza indiği bir geçiş evresinde olduğu anlaşılmıştır.",
+        "Maddi olgu ve teknik veriler çerçevesinde; Tarafların birbirlerini zamanında fark etme imkanları normal gündüz şartlarına nazaran dezavantajlı durumdadır. Kusur tespiti yapılırken; tarafların bu geçiş saatinde doğan görüş zorluğunu bilerek hareket edip etmedikleri, hızlarını yolun ve zamanın şartlarına uyarlayıp uyarlamadıkları hususlarının göz önünde bulundurulması gerektiği kanaatine varılmıştır."
+       ],
+       [
+        "Gün batımı / alacakaranlık",
+        "Dosya kapsamındaki deliller ve astronomik veriler neticesinde; olayın meydana geldiği [ tarih ve saat ] itibarıyla gün batımı (alacakaranlık / gurup) vaktinde gerçekleştiği; güneşin battığı yöne doğru seyreden veya o yöne bakan unsurlar için yoğun güneş parlaması (göz kamaşması), yatay ışık açısının düşmesi ve akabinde kademeli karurma/görüş kaybı yaşandığı anlaşılmıştır.",
+        "Maddi olgu ve teknik veriler çerçevesinde; Gün batımı saatleri, düşük açılı güneş ışınlarının yarattığı göz kamaşması (parlama) ve hemen ardından gelen ışık azalması nedeniyle trafik ve iş güvenliği açısından en riskli geçiş periyotlarından biridir. Olay anındaki bu optik engelin, tarafların önlerindeki tehlikeyi zamanında görmesini engellemiş veya geciktirmiş olabileceği teknik bir gerçektir. Kusur değerlendirmesinde, gün batımı saatine özgü bu kısıtların tarafların dikkat ve özen yükümlülüğünü ne ölçüde etkilediğinin dikkate alınması gerektiği kanaatine varılmıştır."
+       ],
+       [
+        "Gece – yapay aydınlatma mevcut",
+        "Dosya kapsamındaki olay yeri inceleme tutanakları, keşif bulguları ve teknik raporlar neticesinde; olayın gece vaktinde meydana geldiği, olay mahallinde faal durumda sokak/çevre aydınlatma direkleri veya tesis aydınlatması bulunduğu, bu yapay aydınlatmanın mahalli genel hatlarıyla görünür kıldığı anlaşılmıştır.",
+        "Maddi olgu ve teknik veriler çerçevesinde; Olay yerinde yapay aydınlatmanın bulunması, gece karanlığının dezavantajlarını bir nebze bertaraf etse de, insan görüşünün homojen olmaması ve bazı noktaların gölgede kalabilmesi nedeniyle gündüz şartlarıyla aynı güvenlik seviyesini sunmaz. Mevcut yapay aydınlatmanın tarafların görüş mesafesine olan etkisi (aydınlatma şiddeti, lümen değeri) göz önüne alınmalıdır. Kusur tespiti yapılırken; yapay aydınlatmanın sağladığı görüş imkanına rağmen tarafların birbirlerini veya engelleri fark etmemesinde kişisel dikkat eksikliğinin mi yoksa aydınlatmanın yetersiz kalan gölge bölgelerinin mi etkili olduğunun irdelenmesi gerektiği kanaatine varılmıştır."
+       ],
+       [
+        "Gece – yapay aydınlatma yok",
+        "Dosya kapsamındaki deliller, olay yeri tutanakları ve keşif bulguları neticesinde; olayın gece vaktinde ve çevrede hiçbir yapay aydınlatma unsurunun (sokak lambası, tesis ışığı vb.) bulunmadığı zifiri karanlık (kırsal alan, aydınlatmasız otoyol/saha vb.) koşullarında meydana geldiği anlaşılmıştır.",
+        "Maddi olgu ve teknik veriler çerçevesinde; Ortamda hiçbir yapay aydınlatmanın bulunmaması, görüş mesafesini sadece araç veya ekipman donanımının aydınlattığı alanla kısıtlamış, çevresel tehlikelerin önceden algılanmasını imkansız kılmış veya çok ciddi ölçüde zorlaştırmıştır. Bu durum, tarafların reaksiyon sürelerini ve durdurma mesafelerini doğrudan kısıtlayan bir teknik faktördür. Kusur tespiti yapılırken; tarafların bu zifiri karanlık şartlarında hız kurallarına, far kullanım zorunluluklarına ve ikaz tedbirlerine riayet edip etmediklerinin öncelikli olarak değerlendirilmesi gerektiği kanaatine varılmıştır."
+       ],
+       [
+        "Gece – yapay aydınlatma yetersiz / düzensiz",
+        "Dosya kapsamındaki deliller, keşif tutanakları ve teknik incelemeler neticesinde; olay yerinde yapay aydınlatma sistemlerinin mevcut olduğu ancak bu aydınlatmaların arızalı, sönük, aralıklı (düzensiz) veya ışık şiddeti (lümen) bakımından standartların altında kaldığı, bu nedenle mahalde ışık-gölge kontrastlarının yüksek olduğu ve görüşü engelleyen kör noktalar yarattığı anlaşılmıştır.",
+        "Maddi olgu ve teknik veriler çerçevesinde; Yetersiz ve düzensiz aydınlatma, insan gözünü yanıltarak (görüş yanılması / optik aldanma) nesnelerin uzaklığını, hızını veya konumunu yanlış algılamaya neden olabilmektedir. Bu durum, tamamen karanlık olmaktan bile bazen daha tehlikeli bir risk ortamı yaratır. Olay anındaki bu düzensiz aydınlatmanın, tarafların tehlikeyi zamanında ve doğru şekilde algılamasını engellediği teknik bir gerçektir. Kusur tespiti yapılırken; olayın meydana gelmesinde tarafların kişisel kusurlarının yanı sıra, mahaldeki aydınlatmayı tesis etmekle veya bakımıyla yükümlü kurum/şahısların idari/kurumsal kusur oranının da dikkate alınması gerektiği kanaatine varılmıştır."
+       ],
+       [
+        "Gün durumu belirlenemedi",
+        "Dosya kapsamındaki çelişkili tanık beyanları, yetersiz olay yeri tutanakları, zaman ve saat tespitinin kesin olarak yapılamaması veya bu hususu kanıtlayacak objektif dijital/fiziki delillerin bulunmaması nedeniyle; olayın meydana geldiği anki gün ve aydınlatma durumunun (gündüz, gece, alacakaranlık vb.) somut ve kesin verilerle tespiti edilememiştir.",
+        "Maddi olgu ve teknik veriler çerçevesinde; Olay anındaki aydınlatma rejiminin (görüş mesafesinin) kesin olarak tespit edilememiş olması, teknik incelemenin ve kusur tespiti yapmanın dayanak noktasını kısıtlamaktadır. Hukuk ve adli tıp/fen bilirkişiliği ilkeleri gereği, aydınlatma durumunun lehe veya aleyhe kesin varsayımlarla değil, dosyadaki mevcut şüpheli durumun evrensel hukuk kuralları ve hayatın olağan akışı çerçevesinde değerlendirilmesi gerekmektedir. Bu kapsamda; aydınlatma durumunun netleşmesini sağlayacak ek teknik araştırmaların tamamlanmasının ardından kusur mütalaasının nihai hale getirilmesi gerektiği kanaatine varılmıştır."
+       ]
+      ]
+     }
+    ],
     "ekMetinler": []
    },
    "tamamlayicilar": [
@@ -1527,7 +1649,7 @@
      }
     },
     "nedensellikTanimi": "Hava durumuna ilişkin nedensellik, olay çevresinde etkili olabilecek meteorolojik olayın başlamasıyla başlar; meteorolojik olayın şiddeti, süresi ve oluşturduğu fiziksel çevre koşullarıyla devam eder. Meteorolojik olay sona erdiğinde olayın doğrudan nedenselliği sona erebilir; ancak oluşturduğu su birikimi, kar örtüsü, buzlanma veya benzeri sonuçlar varlığını sürdürüyorsa bunlar kendi nedenselliklerini devam ettirir veya yeni bir nedensellik oluşturur. Birden fazla meteorolojik sürecin aynı zaman ve alanda bulunması hâlinde bu nedensellikler birbirini tamamlayabilir, dönüştürebilir veya ortak etki oluşturabilir. Her nedensellik, kendisini oluşturan meteorolojik durumun ve meydana getirdiği sonucun ortadan kalkmasıyla kendi sınırları içerisinde sona erer.",
-    "nedensellikBagi": "",
+    "nedensellikBagi": "Nedensellik bağı sürücü kusuruna (hız, dikkatsizlik) başlar, kazada maddi veya manevi zarar görmesi sonucu olayın harektinin bitmesi ile sonlanır.",
     "dereceler": [
      {
       "ad": "Bağ yok",
@@ -1857,9 +1979,9 @@
       "row": 78
      }
     ],
-    "sonuc": "",
-    "sorumlular": "",
-    "tespitYontemi": "",
+    "sonuc": "Sonuç: Kazanın gerçekleştiği zamanlarda hava durumu olayın oluşumunda etkili bir faktör olabilir.",
+    "sorumlular": "Sorumlular: Doğrudan Günde sorumlu yoktur; ancak Yoldan sorumlu kurumun, riskli tehlike zamanında planlamasını yaparken tedbir almakla yükümlüdür.",
+    "tespitYontemi": "Tespit Yöntemi: Olay tutanakları, kamera kayıtları, tanık ifadeleri, takograf verileri, meteoroloji ve astronomi kayıtları (gün doğumu/batımı saatleri).",
     "ekDosyaMetinleri": {},
     "headers": {
      "tanim": "C71",
@@ -2496,7 +2618,7 @@
     {
      "label": "Özel kullanım / tesis içi yol",
      "kod": "YOL-01.12",
-     "nedensellik": "",
+     "nedensellik": "Bir işletmenin, konutun veya özel mülkün içinde yer alan yollar ve geçiş alanlarıdır.",
      "row": 119
     },
     {
@@ -2534,7 +2656,7 @@
      "altBaslik": null
     },
     "nedensellikTanimi": "Yolun sınıfına ilişkin nedensellik, yolun kullanım amacı ve ulaşım ağı içerisindeki işlevine göre sınıfının belirlenmesiyle başlar; yolun kullanımı süresince trafik yapısı, çevresel kullanım ve yolun fiilî işlevindeki değişimlerle devam eder. Yolun mevcut sınıfı ile fiilî kullanımının uyumu sürdüğü sürece bu nedensellik korunur; kullanım ve işlev değiştiğinde yol sınıfının yeniden değerlendirilmesi gerekir. Yolun yeniden sınıflandırılması, kullanım dışı bırakılması veya yol niteliğinin sona ermesiyle yol sınıfına ilişkin nedensellik sona erer.",
-    "nedensellikBagi": "",
+    "nedensellikBagi": "Nedensellik Bağı: Yolun tip belirmesi sorumlu kurumun yol üzerinde yaptığı çalışma ile başlar, Yolu tipinin belirlenerek Trafiğe açılması ile biter.",
     "dereceler": [
      {
       "ad": "Bağ yok",
@@ -2620,7 +2742,7 @@
      {
       "kod": "YOL-01.12",
       "ad": "Özel kullanım / tesis içi yol",
-      "aciklama": "",
+      "aciklama": "Bir işletmenin, konutun veya özel mülkün içinde yer alan yollar ve geçiş alanlarıdır.",
       "grup": "",
       "row": 119
      },
@@ -2733,7 +2855,143 @@
       "row": 121
      }
     ],
-    "tedbirler": [],
+    "tedbirler": [
+     {
+      "kod": "",
+      "metin": "Tedbir alınamaz",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Belediye ya bilgi aktarma",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Karayoluna bilgi aktarma",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Orman Genel Müdürlüğüne bilgi aktarma",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yol sınıfının doğrulanması: Yolun otoyol, devlet yolu, il yolu, belediye yolu, kırsal yol veya başka bir yol sınıfında olup olmadığı belirlenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yolun işlevine uygunluk: Yolun taşıdığı trafik türü ve trafik işlevi ile mevcut tasarım özelliklerinin uyumu incelenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Tasarım hızı ve işletme hızı: Yolun sınıfına uygun hız düzenlemesi ile gerçek trafik koşullarındaki hızlar karşılaştırılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Şerit sayısı ve şerit genişliği: Yol sınıfına ve trafik türüne göre şerit sayısı, genişlikler ve şerit kullanım düzeni kontrol edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yol geometrisi: Kurp yarıçapları, yatay ve düşey kurplar, eğimler, görüş mesafesi ve geçiş bölgeleri incelenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Görüş mesafesi: Durma görüş mesafesini azaltan tepe üstleri, kurplar, bitki örtüsü, yapılar ve diğer engeller belirlenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kavşak ve bağlantılar: Yol sınıfına uygun kavşak tasarımı, giriş-çıkışlar, bağlantı yolları ve katılım- ayrılma alanları değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yaya ve bisiklet güvenliği: Yolun sınıfı ve bulunduğu çevreye göre yaya geçitleri, kaldırımlar, bisiklet yolları ve güvenli geçiş imkânları sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Ağır taşıt ve özel araç hareketleri: Ağır taşıtların, tehlikeli madde taşıyan araçların ve özel görev araçlarının yol üzerindeki hareketleri için gerekli güvenlik düzenlemeleri incelenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yol kenarı güvenliği: Sabit engeller, şevler, köprü ayakları, bariyerler ve güvenli kaçış alanları değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yol üstyapısı ve yüzey: Kaplama türü, yüzey bozuklukları, tutunma, su birikmesi, drenaj ve yol yüzeyinin bakım durumu kontrol edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "İşaretleme ve trafik kontrolü: Trafik işaretleri, yatay işaretlemeler, yönlendirme levhaları, hız düzenlemeleri ve bunların görünürlüğü incelenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Aydınlatma: Özellikle kavşaklar, yaya geçitleri, tüneller, bağlantı alanları ve kaza yoğunluğu bulunan kesimlerde aydınlatma yeterliliği değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Hava ve iklim koşulları: Sis, kar, buzlanma, yoğun yağış ve kuvvetli rüzgâr gibi koşullara karşı yol sınıfına ve yerel risklere uygun önlemler belirlenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Trafik yoğunluğu ve kapasite: Yolun sınıfı ile gerçek trafik hacmi, ağır taşıt oranı, kuyruk oluşumu ve trafik akışı arasındaki uyum incelenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Geçiş ve sollama güvenliği: Sollama alanları, karşı yön trafiği, şerit değişiklikleri ve görüş kısıtları değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yol çalışmaları: Yol sınıfına uygun geçici trafik düzenlemesi, çalışma alanı işaretlemesi ve çalışanlarla sürücülerin korunması sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kaza yoğunluğu: Aynı yol kesiminde meydana gelen önceki kazalar ve tekrar eden kaza türleri incelenerek iyileştirme ihtiyacı belirlenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Bakım ve işletme sorumluluğu: Yolun bakımından, işaretlemesinden ve işletilmesinden sorumlu birim belirlenmeli; tespit edilen eksiklikler ilgili sorumluluk alanlarıyla eşleştirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Düzeltici tedbirin belirlenmesi: Tespit edilen risk için mühendislik düzenlemesi, bakım, işaretleme, hız yönetimi, denetim veya başka bir tedbir önerilmeli; önerinin gerekçesi kaydedilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Tedbirin uygulanabilirliği: Önerilen tedbirin teknik olarak uygulanabilirliği, beklenen güvenlik etkisi, uygulama süresi ve önceliği değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Nedensellik değerlendirmesi: Yol sınıfı veya yol tasarımıyla ilgili eksikliğin kazanın oluşumuna mı, sonuç şiddetine mi, yoksa her ikisine mi etkide bulunabileceği ayrı ayrı incelenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Delil ve doğrulama: Yol sınıfı, teknik özellikler ve eksikliklere ilişkin tespitler fotoğraf, ölçüm, proje, bakım kaydı, trafik verisi ve ilgili diğer delillerle desteklenmelidir.",
+      "row": 0
+     }
+    ],
     "delilKodlama": [
      {
       "alan": "Yolun resmî sınıfı",
@@ -2829,8 +3087,8 @@
      }
     ],
     "sonuc": "",
-    "sorumlular": "",
-    "tespitYontemi": "",
+    "sorumlular": "Sorumlular: Sürücü (yola uygun hız ve manevra seçmemesi halinde), yol yapım ve bakımından sorumlu kurum/işletme.",
+    "tespitYontemi": "Tespit Yöntemi: Olay yeri inceleme tutanakları ve krokiler. Harita, GPS ve kamera kayıtları. Karayolları Genel Müdürlüğü veya belediye yol verileri.",
     "ekDosyaMetinleri": {},
     "headers": {
      "tanim": "C111",
@@ -2851,7 +3109,20 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": [],
+    "ekMetinler": [
+     {
+      "bolum": "tedbir",
+      "metin": "Yolun sınıfı değerlendirilirken yalnızca yolun adı değil; yolun kullanım amacı, trafik yoğunluğu, araç türleri, hız koşulları, yol geometrisi ve güvenlik ihtiyaçları birlikte ele alınmalıdır."
+     },
+     {
+      "bolum": "tedbir",
+      "metin": "ST-02 açısından temel ayrım: Yol sınıfının kendisi bir kusur veya ihlal olarak kabul edilmemelidir. Yol sınıfına göre beklenen teknik özellik, sahadaki gerçek durum ve varsa güvenlik eksikliği ayrı kaydedilmeli; eksikliğin kazayla nedensellik bağı ayrıca değerlendirilmelidir."
+     },
+     {
+      "bolum": "tedbir",
+      "metin": "İnceleme sonucu: Her madde için uygun, uygunsuz, yetersiz, incelenmedi, belirsiz veya uygulanamaz durumlarından uygun olanı kaydedilmelidir."
+     }
+    ],
     "kademeli": null
    },
    "tamamlayicilar": [
@@ -3463,7 +3734,7 @@
     {
      "label": "Geçici trafik düzenine bağlı yön",
      "kod": "YOL-AKY-05",
-     "nedensellik": "Tanım: Standart geometrik sınıflamalara girmeyen, özel tasarlanmış geçiş yolları, şantiye sahası içi güzergâhlar veya mevcut fiziki delillerle akış karakteristiği net olarak saptanamayan yol kesimleridir.",
+     "nedensellik": "Yol çalışması, kaza, doğal afet veya şerit yönetim sistemleri (reversible lane) nedeniyle, trafik akış yönünün kalıcı olmayacak şekilde geçici olarak değiştirildiği veya saatlik/günlük periyotlarla yön değiştiren dinamik yol kesitidir.",
      "row": 147
     },
     {
@@ -3475,19 +3746,19 @@
     {
      "label": "Fiilî akış ile belirlenmiş yön farklı",
      "kod": "YOL-AKY-07",
-     "nedensellik": "",
+     "nedensellik": "Yolun tescilli veya hukuki statüsünden bağımsız olarak, kaza anında araçların yol üzerindeki gerçek ve pratik hareket yönünü ifade eder (Örn: Tek yönlü yola ters yönden girilmesi durumunda fiilî akışın tescil durumuyla çelişmesi).",
      "row": 149
     },
     {
      "label": "Diğer",
      "kod": "YOL-AKY-08",
-     "nedensellik": "",
+     "nedensellik": "Mevcut standart yol yapısı ve akış tanımlarının dışındaki özel durumları, mülk yollarını, liman/tesis içi özel bağlantı koridorlarını kapsayan kategoridir.",
      "row": 150
     },
     {
      "label": "Belirlenemedi",
      "kod": "YOL-AKY-09",
-     "nedensellik": "",
+     "nedensellik": "Dosyadaki delillerin yetersizliği, kaza yeri krokisindeki eksiklikler veya kamera kayıtlarının yokluğu nedeniyle yolun kaza anındaki akış yönü karakteristiğinin teknik olarak tespit edilemediği durumdur.",
      "row": 151
     }
    ],
@@ -3585,7 +3856,7 @@
      {
       "kod": "YOL-AKY-05",
       "ad": "Geçici trafik düzenine bağlı yön",
-      "aciklama": "Tanım: Standart geometrik sınıflamalara girmeyen, özel tasarlanmış geçiş yolları, şantiye sahası içi güzergâhlar veya mevcut fiziki delillerle akış karakteristiği net olarak saptanamayan yol kesimleridir.",
+      "aciklama": "Yol çalışması, kaza, doğal afet veya şerit yönetim sistemleri (reversible lane) nedeniyle, trafik akış yönünün kalıcı olmayacak şekilde geçici olarak değiştirildiği veya saatlik/günlük periyotlarla yön değiştiren dinamik yol kesitidir.",
       "grup": "",
       "row": 147
      },
@@ -3599,21 +3870,21 @@
      {
       "kod": "YOL-AKY-07",
       "ad": "Fiilî akış ile belirlenmiş yön farklı",
-      "aciklama": "",
+      "aciklama": "Yolun tescilli veya hukuki statüsünden bağımsız olarak, kaza anında araçların yol üzerindeki gerçek ve pratik hareket yönünü ifade eder (Örn: Tek yönlü yola ters yönden girilmesi durumunda fiilî akışın tescil durumuyla çelişmesi).",
       "grup": "",
       "row": 149
      },
      {
       "kod": "YOL-AKY-08",
       "ad": "Diğer",
-      "aciklama": "",
+      "aciklama": "Mevcut standart yol yapısı ve akış tanımlarının dışındaki özel durumları, mülk yollarını, liman/tesis içi özel bağlantı koridorlarını kapsayan kategoridir.",
       "grup": "",
       "row": 150
      },
      {
       "kod": "YOL-AKY-09",
       "ad": "Belirlenemedi",
-      "aciklama": "",
+      "aciklama": "Dosyadaki delillerin yetersizliği, kaza yeri krokisindeki eksiklikler veya kamera kayıtlarının yokluğu nedeniyle yolun kaza anındaki akış yönü karakteristiğinin teknik olarak tespit edilemediği durumdur.",
       "grup": "",
       "row": 151
      }
@@ -3717,7 +3988,188 @@
       "row": 151
      }
     ],
-    "tedbirler": [],
+    "tedbirler": [
+     {
+      "kod": "",
+      "metin": "Tek yönlü trafik akışı: Yolun tek yönlü işletilmesine uygun trafik düzenlemesi, yön işaretleri ve şerit işaretlemeleri sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Çift yönlü trafik akışı: Karşı yönlerden gelen araçların güvenli biçimde ayrılması için yol çizgileri, ayırıcılar ve gerekli diğer önlemler değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Aynı yönde kesintisiz akış: Araçların hız farklılıkları, takip mesafeleri ve şerit kullanımları dikkate alınarak güvenli trafik akışı sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Karşı yönlü akış: Karşı yönden gelen araçlarla çarpışma riskini azaltacak fiziksel veya yatay işaretlemeye dayalı ayrım tedbirleri değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Çok şeritli akış: Şeritlerin kullanım amacı, şerit değiştirme alanları ve şeritler arasındaki geçişler düzenlenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Şerit daralması: Daralan yol kesimlerinde sürücülerin önceden uyarılması, birleşme alanının düzenlenmesi ve ani manevraların azaltılması sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Şerit birleşmesi: Birleşen trafik akımlarının güvenli katılımı için yeterli mesafe, uygun işaretleme ve gerektiğinde hız düzenlemesi sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Şerit ayrılması: Ayrılan trafik akımlarının doğru yönlendirilmesi için yeterli ön uyarı, yön levhası ve yol çizgisi kullanılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Katılım akışı: Bağlantı yollarından ana yola katılan araçların hızlanma ve katılım alanları ile ana yol trafiğinin görüş koşulları değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Ayrılma akışı: Ana yoldan ayrılan araçların son anda şerit değiştirmesini azaltacak yönlendirme ve yeterli ayrılma mesafesi sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kavşak akışı: Kesişen trafik akımlarının geçiş sırası, görüş mesafesi, sinyalizasyon ve kavşak geometrisi birlikte değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Dönüş akışı: Sağa ve sola dönüşlerde karşı yön, yaya ve bisiklet hareketleriyle oluşabilecek çatışmalar azaltılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Dönel kavşak akışı: Kavşağa giriş, kavşak içi dolaşım ve çıkış hareketlerinin anlaşılır ve güvenli olması sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yavaşlayan trafik akışı: Ani yavaşlama ve kuyruk oluşumu riski bulunan kesimlerde erken uyarı, yeterli takip mesafesi ve uygun trafik yönetimi tedbirleri değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Duran trafik ve kuyruklar: Kuyruk sonuna yaklaşan sürücülerin önceden uyarılması ve arkadan çarpma riskinin azaltılması için uygun önlemler alınmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Dur-kalk trafik: Sık durma ve hareket etmenin yaşandığı kesimlerde trafik akışını düzenleyen sinyalizasyon, kavşak yönetimi ve gerekli işaretlemeler incelenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yoğun trafik akışı: Trafik hacmi ve yol kapasitesi arasındaki uyum değerlendirilmeli; kapasite yetersizliği, kuyruk ve ani şerit değişiklikleri için tedbir geliştirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Hız farklılıkları: Ağır taşıtlar, hafif araçlar ve diğer araç grupları arasındaki hız farklılıklarının akış güvenliğine etkisi incelenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Sollama akışı: Sollamanın güvenli olduğu ve yasaklandığı kesimler açıkça belirlenmeli; görüş mesafesi ve karşı yön trafiği dikkate alınmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Trafik akışına katılan yavaş araçlar: Yol kenarından, tesislerden veya tali yollardan katılan yavaş araçların ana trafik akımıyla güvenli biçimde birleşmesi sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yaya akışı: Yaya geçiş noktaları, yaya yoğunluğu ve araç akışı arasındaki çatışmalar değerlendirilerek güvenli geçiş düzenlemeleri yapılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Bisiklet ve mikromobilite akışı: Bisiklet ve uygun mikromobilite hareketleriyle motorlu araç akışının kesiştiği alanlarda güvenli ayrım veya geçiş düzenlemeleri sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Toplu taşıma akışı: Otobüs durakları, dur-kalk hareketleri ve toplu taşıma araçlarının trafik akışına katılımı güvenlik açısından değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Ağır taşıt akışı: Ağır taşıtların katılım, dönüş, şerit değiştirme ve yavaşlama hareketleri için aracın boyutları ve hareket özellikleri dikkate alınmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Tehlikeli madde taşıyan araçların akışı: Taşıma güzergâhı, trafik kısıtlamaları ve acil durum erişimiyle ilgili uygulanabilir özel düzenlemeler kontrol edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Askerî ve özel görev araçlarının akışı: Araçların olağan trafik içindeki hareketleri ile özel görev koşulları birbirinden ayrılmalı; uygulanabilir trafik ve görev düzenlemeleri incelenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Trafik akışının geçici değiştirilmesi: Yol çalışması, kaza, arıza veya başka bir engel nedeniyle akış değiştiğinde geçici yönlendirme ve güvenlik tedbirleri uygulanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Ters yönde hareket riski: Yanlış giriş, yanlış yönlendirme veya fiziksel erişim nedeniyle ters yönde araç hareketi oluşabilecek kesimler belirlenmeli ve risk azaltılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Akışın hava ve yol koşulları nedeniyle değişmesi: Sis, yağış, kar, buzlanma veya görüş azalması durumlarında trafik akışına uygun uyarı, hız yönetimi ve gerekli işletme tedbirleri değerlendirilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Akışın sonlanması veya kesilmesi: Yolun kapanması, şerit engeli, kaza veya beklenmedik duruş nedeniyle trafik akışının kesildiği yerlerde yaklaşan araçların güvenli biçimde uyarılması sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Akış düzenlemesinin görünürlüğü: Yön levhaları, yol çizgileri, sinyalizasyon ve geçici trafik işaretlerinin sürücüler tarafından zamanında görülebilir ve anlaşılabilir olması sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Akış düzenlemesinin sürekliliği: Yol boyunca uygulanan yönlendirmelerin birbiriyle tutarlı olması ve sürücüyü çelişkili manevralara zorlamaması kontrol edilmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Trafik akışının ölçülmesi: Gerektiğinde trafik hacmi, hız, yoğunluk, kuyruk uzunluğu ve çatışma noktalarına ilişkin veriler toplanarak tedbir ihtiyacı belirlenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Tedbirin etkinliğinin kontrolü: Uygulanan düzenlemenin trafik akışını güvenli hâle getirip getirmediği, kaza ve çatışma verileriyle izlenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Nedensellik değerlendirmesi: Akış düzenlemesindeki eksikliğin kazanın oluşumuna, sonuç şiddetine veya her ikisine etkisi ayrı ayrı incelenmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Delil ve kayıt: Trafik akışına ilişkin tespitler; olay yeri fotoğrafları, kamera kayıtları, yol projesi, trafik sayımları, sinyalizasyon kayıtları ve diğer uygun delillerle desteklenmelidir.",
+      "row": 0
+     }
+    ],
     "delilKodlama": [
      {
       "alan": "Yolun belirlenmiş akış yönü",
@@ -3834,8 +4286,52 @@
      "somut": true,
      "inceleme": true
     },
-    "ekTablolar": [],
-    "ekMetinler": []
+    "ekTablolar": [
+     {
+      "bolum": "tedbir",
+      "baslik": "Akış yönüne göre tedbir alınabilirlik",
+      "sutunlar": [
+       "Akış yönü",
+       "Tedbir alınabilirlik"
+      ],
+      "satirlar": [
+       [
+        "Tek yönlü",
+        "Kentsel dar sokaklarda, yoğun kavşak kollarında veya kapasiteyi artırmak amacıyla Karayolları ve belediye trafik komüriteleri kararlarıyla tesis edilir. Giriş noktalarında standart düşey levhalarla (tek yön levhası) açıkça bildirilmesi zorunludur."
+       ],
+       [
+        "Çift yönlü",
+        "Karşı yönlü şerit ihlali riskini barındırdığı için hız limitlerinin ve yatay/düşey işaretlemelerin (devamlı/kesikli yol çizgileri) geometrik görüş mesafelerine göre titizlikle planlanması gerekir."
+       ],
+       [
+        "Bölünmüş yol – tek yönlü taşıt yolu",
+        "Karşı yönlü kafa kafaya çarpışma riskini büyük ölçüde ortadan kaldırdığı için yüksek hızlı ve yüksek hacimli ana arterlerde standart olarak tesis edilmelidir."
+       ],
+       [
+        "Değişken / zaman kontrollü yön",
+        "Sürücülerin yanılgıya düşmesini önlemek için üst düzey optik sinyalizasyon, şerit kontrol lambaları ve net uyarı sistemleri ile desteklenmesi zorunludur."
+       ]
+      ]
+     }
+    ],
+    "ekMetinler": [
+     {
+      "bolum": "tedbir",
+      "metin": "Yolun akışına göre tedbirler belirlenirken araçların aynı yönde veya karşı yönde hareket etmesi, trafik akışının sürekliliği, katılım ve ayrılmalar, kesişmeler, yavaşlamalar ve durmalar dikkate alınmalıdır."
+     },
+     {
+      "bolum": "tedbir",
+      "metin": "ST-02 uygulama ilkesi: Yolun akışına ilişkin her riskte önce beklenen güvenli düzenleme, sonra sahadaki gerçek durum, varsa eksiklik ve son olarak kazayla teknik nedensellik bağı kaydedilmelidir. Trafik akışındaki her düzensizlik, tek başına kazanın nedeni veya hukuki kusur kanıtı sayılmamalıdır."
+     },
+     {
+      "bolum": "tedbir",
+      "metin": "İnceleme durumu: Her tedbir için uygun, uygunsuz, yetersiz, incelenmedi, belirsiz veya uygulanamaz seçeneklerinden uygun olanı kaydedilmelidir."
+     },
+     {
+      "bolum": "mutalaa",
+      "metin": "SERES TEKNİK ST-02 metodolojisinde, yolun akış karakteristiğinin (örneğin tek yön iken gerekli işaretlemenin olmaması, geçici trafik akış değişimlerinin bildirilmemesi veya bölünmüş yol standardının ani daralması) uyumsuzluğu doğrudan \"Dışsal Fiziksel Kısıt ve Algılama Yanılgısı\" olarak ele alınır.\n1. Tespit ve Maddi Gerçek\nDosya kapsamındaki olay yeri incelemeleri neticesinde; kaza mahallindeki trafik akış düzeninin [Örn: Tek Yön / Geçici Akış Değişimi / Bölünmüş Yol] niteliğinde olduğu, ancak sürücünün bu akış karakteristiğini zamanında algılamasını sağlayacak normatif düşey/yatay uyarı ve işaretlemelerin yetersiz veya standart dışı olduğu saptanmıştır.\n2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)\nTrafik akış düzeninin gerektirdiği altyapı ve uyarı sistemleri, sürücünün bilinçli ve güvenli reaksiyon vermesini sağlayan temel emniyet unsurlarıdır. İnceleme konusu olayda yolun akış karakteristiğindeki belirsizlik veya uyarı eksikliği:\nSürücünün ilk teknik algılanabilir an ile gerçek algılama anı arasındaki karar süresini uzatmıştır.\nSürücünün sahip olduğu kullanılabilir zaman penceresini trafik akışının dinamiklerine uyum sağlayamayacak kadar daraltmıştır.\n3. Karşı-Olgusal (ZMN-K) Değerlendirme\nEğer kural ve standartlara uygun olarak akış yönü net bir şekilde işaretlenmiş veya fiziki olarak düzenlenmiş olsaydı, sürücü yaklaşım hızını ve manevra planını buna göre erkenden şekillendirebilecek, çatışma riskini ortadan kaldırabilecekti.\n4. Sonuç ve Hukuki/Teknik Kanaat\nSürücülere atfedilen soyut kusur değerlendirmeleri, yolun akış karakteristiğindeki altyapı ve işaretleme eksikliklerinin yarattığı algılama yanılgıları göz ardı edilerek yapılamaz. SERES TEKNİK ST-02 metodolojisi gereği; kazanın oluşumunda idarenin/yapımcı kuruluşun sorumluluğunda olan akış düzeni ve işaretleme eksikliğinin, sürücünün kaçınma imkânını kısıtlayan tali/asli dışsal etken olduğu teknik ve bilimsel bir gerçeklik olarak mütalaa olunur."
+     }
+    ]
    },
    "tamamlayicilar": [
     {
@@ -4547,43 +5043,48 @@
     "tedbirler": [
      {
       "kod": "",
-      "metin": "8.ALINABİLECEK TEDBİR",
-      "row": 292
+      "metin": "Tek yönlü yol — Kentsel dar dokularda, tek yön uygulamalarında veya kavşak kollarına ait rampalarda Karayolları Tasarım El Kitabı standartlarına göre giriş/çıkış levhaları ile net bir şekilde tesis edilmelidir.",
+      "row": 0
      },
      {
       "kod": "",
-      "metin": "Dosya kapsamındaki olay yeri incelemeleri, kroki ve teknik veriler neticesinde; kaza mahallindeki yol kesiminin [İlgili Geometrik Unsur: Örn. Yatay Kurp / Eğimli Yol / Bölünmüş Yol / Kavşak Kolu] niteliğinde olduğu, ancak yolun geometrisinin gerektirdiğifiziksel ve normatif standartların (görüş mesafesi, dever, şerit genişliği veya uyarı düzeni) olay tarihindeki koşulları karşılamadığı saptanmıştır.",
-      "row": 293
+      "metin": "Çift yönlü yol — Karşı yönlü kafa kafaya çarpışma riskini barındırdığı için yatay ve düşey işaretlemelerin, görüş mesafelerinin ve şerit çizgilerinin tasarım hızına tam uygun olması zorunludur.",
+      "row": 0
      },
      {
       "kod": "",
-      "metin": "2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)",
-      "row": 294
+      "metin": "Bölünmüş yol — Karşı yönlü şerit ihlallerini önlemek amacıyla yüksek hızlı ana arterlerde karayolları normlarına göre teşkil edilmesi esastır.",
+      "row": 0
      },
      {
       "kod": "",
-      "metin": "Karayolu geometrik unsurları, sürücünün hız ve manevra limitlerini belirleyen temel emniyet sınırlarıdır. İnceleme konusu olayda söz konusu geometrik unsurun standart dışı veya kusurlu olması:",
-      "row": 295
+      "metin": "Çok şeritli yol — Şerit genişliklerinin standartlara (genellikle min. 3.25 - 3.50 m) uygun olması, yatay işaretlemelerin okunabilir ve yanal kaçınma koridorlarının yeterli düzeyde tasarlanması gereklidir.",
+      "row": 0
      },
      {
       "kod": "",
-      "metin": "Sürücünün ilk teknik görülebilir an ile tehlikeyi algılama arasındaki geometrik zaman penceresini daraltmıştır.",
-      "row": 296
+      "metin": "Kavşak kolu / bağlantı kolu — Geometrik yarıçapı, superelevasyonu (dever) ve görüş açısı tasarım hızına göre özel olarak hesaplanmalı; uyarı levhaları ve yavaşlama/hızlanma şeritleriyle desteklenmelidir.",
+      "row": 0
      },
      {
       "kod": "",
-      "metin": "Sürücünün ani bir tehlike karşısında başvurduğu manevra ve frenleme anında sahip olduğu kullanılabilir süre (",
-      "row": 297
+      "metin": "Eğimli yol / rampalı yol — Ağır vasıtaların hız düşüşleri, fren mesafelerinin uzaması ve kayma riskleri gözetilerek maksimum boyuna eğim sınırlarına uyulmalı, tırmanma şeritleri veya acil kaçış cepleri ile desteklenmelidir.",
+      "row": 0
      },
      {
       "kod": "",
-      "metin": ") ile güvenli durma mesafesi arasındaki fiziksel dengeyi bozmuştur.",
-      "row": 298
+      "metin": "Yatay kurp / viraj — Kurp yarıçapına ve tasarım hızına uygun dever (enine eğim) verilmeli, görüş mesafesini kapatan engeller (yarma şevleri, bitki örtüsü) temizlenmeli veya ikaz levhalarıyla donatılmalıdır.",
+      "row": 0
      },
      {
       "kod": "",
-      "metin": "3. Karşı-Olgusal (ZMN-K) Değerlendirme",
-      "row": 299
+      "metin": "Sürücü Tedbirleri: Yolun fiziki koşullarına (bozuk yol, daralma, viraj, görüş kısıtı, kaygan yüzey) bağlı olarak sürücünün hızını güvenli duruş mesafesine düşürüp düşürmediği ve izleme disiplinine uyup uymadığı araştırılır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yol/İdare Tedbirleri: Yol üzerindeki eksik/hatalı trafik işaretlemeleri, yetersiz aydınlatma, standart dışı eğim/yüzey kaplaması ve görüşü engelleyen duraklama/parklanma kontrol eksiklikleri araştırılır.",
+      "row": 0
      }
     ],
     "sonuc": "",
@@ -4609,7 +5110,77 @@
      "somut": true,
      "inceleme": true
     },
-    "kademeli": null
+    "kademeli": null,
+    "ekTablolar": [
+     {
+      "bolum": "sinif",
+      "baslik": "Yol geometrisine göre tanım ve tedbir",
+      "sutunlar": [
+       "Yol geometrisi",
+       "Tanım",
+       "Tedbir alınabilirlik"
+      ],
+      "satirlar": [
+       [
+        "Tek yönlü yol",
+        "Trafik akışının yalnızca tek bir yöne müsaade edildiği, karşı yönden gelen araç trafiğinin bulunmadığı karayolu kesimidir.",
+        "Kentsel dar dokularda, tek yön uygulamalarında veya kavşak kollarına ait rampalarda Karayolları Tasarım El Kitabı standartlarına göre giriş/çıkış levhaları ile net bir şekilde tesis edilmelidir."
+       ],
+       [
+        "Çift yönlü yol",
+        "Gidiş ve geliş yönlerindeki trafik akışlarının aynı taşıt yolu platformunu paylaştığı, ortasında fiziki bir ayırıcı bulunmayan standart yol kesimidir.",
+        "Karşı yönlü kafa kafaya çarpışma riskini barındırdığı için yatay ve düşey işaretlemelerin, görüş mesafelerinin ve şerit çizgilerinin tasarım hızına tam uygun olması zorunludur."
+       ],
+       [
+        "Bölünmüş yol",
+        "Gidiş ve geliş yönlerinin orta refüj veya bariyer gibi fiziki bir unsurla birbirinden kesin olarak ayrıldığı karayolu düzenidir.",
+        "Karşı yönlü şerit ihlallerini önlemek amacıyla yüksek hızlı ana arterlerde karayolları normlarına göre teşkil edilmesi esastır."
+       ],
+       [
+        "Çok şeritli yol",
+        "Her iki yönde veya tek yönde ikiden fazla trafik şeridine sahip, yüksek taşıt kapasiteli geniş platformlu yollardır.",
+        "Şerit genişliklerinin standartlara (genellikle min. 3.25 - 3.50 m) uygun olması, yatay işaretlemelerin okunabilir ve yanal kaçınma koridorlarının yeterli düzeyde tasarlanması gereklidir."
+       ],
+       [
+        "Kavşak kolu / bağlantı kolu",
+        "Farklı seviyeli veya hemzemin kavşaklarda akışları yönlendiren, ana yolları birbirine bağlayan kurp ve rampalardır.",
+        "Geometrik yarıçapı, superelevasyonu (dever) ve görüş açısı tasarım hızına göre özel olarak hesaplanmalı; uyarı levhaları ve yavaşlama/hızlanma şeritleriyle desteklenmelidir."
+       ],
+       [
+        "Eğimli yol / rampalı yol",
+        "Boyuna eksende belirli bir yüzde (%) tırmanma veya iniş eğimine sahip karayolu kesimidir.",
+        "Ağır vasıtaların hız düşüşleri, fren mesafelerinin uzaması ve kayma riskleri gözetilerek maksimum boyuna eğim sınırlarına uyulmalı, tırmanma şeritleri veya acil kaçış cepleri ile desteklenmelidir."
+       ],
+       [
+        "Yatay kurp / viraj",
+        "Güzergâhın yatay düzlemde yön değiştirdiği, merkezkaç kuvvetinin etkili olduğu kavisli yol kesimleridir.",
+        "Kurp yarıçapına ve tasarım hızına uygun dever (enine eğim) verilmeli, görüş mesafesini kapatan engeller (yarma şevleri, bitki örtüsü) temizlenmeli veya ikaz levhalarıyla donatılmalıdır."
+       ]
+      ]
+     }
+    ],
+    "ekMetinler": [
+     {
+      "bolum": "tanim",
+      "metin": "Amaç ve Kapsamın Korunması: Yolun tipi ve fiziksel özellikleri incelemesinin amacı, kazanın gerçekleştiği güzergâhın geometrik yapısı, şerit özellikleri, eğimi, yüzey durumu ve çevresel kısıtlarının olay mekanizmasına etkisini belirlemektir. Bu bölümde idari veya hukuki nihai kusur dağılımı yapılmaz."
+     },
+     {
+      "bolum": "tanim",
+      "metin": "Geometrinin ve Zamanın Ayrılması: Yolun olay anındaki fiziksel geometrisi esas alınır. Olay yeri inceleme tutanakları, kroki ve fotoğraflar üzerinden yol genişliği, şerit sayısı ve banket yapısı doğrulanır. Olay sonrasında yapılan yol düzenlemeleri veya tamiratlar kaza öncesi durum olarak kabul edilmez."
+     },
+     {
+      "bolum": "tanim",
+      "metin": "Yüzey ve Sürtünme Koşulları: Yol kaplamasının cinsi (asfalt, beton, parke taş vb.) ile yüzey durumu (kuru, ıslak, çamurlu, gizli buzlanma) tespit edilir. Sürtünme katsayısı belirlenirken varsayımlar yerine somut yol verileri ve teknik ölçütler esas alınır."
+     },
+     {
+      "bolum": "tanim",
+      "metin": "Görüş Mesafesi ve Fiziki Engeller: Görüş mesafesini kısıtlayan yatay/düşey virajlar, şevler, bina yapısı, bitki örtüsü veya yol kenarına park etmiş araçlar fiziki delillerle saptanır. Görüş kısıtı bulunan noktalarda reaksiyon ve duruş mesafesi hesaplamaları bu kısıtlar dikkate alınarak yapılır."
+     },
+     {
+      "bolum": "mutalaa",
+      "metin": "SERES TEKNİK ST-02 metodolojisinde, yolun geometrik yapısındaki (örneğin viraj yarıçapının yetersizliği, eğim kusuru, bölünmüş yol standardının ani daralması veya kavşak kolu işaretleme eksikliği) uyumsuzluklar doğrudan \"Dışsal Fiziksel Kısıt ve Geometrik Algılama Yanılgısı\" olarak ele alınır.\n1. Tespit ve Maddi Gerçek\nDosya kapsamındaki olay yeri incelemeleri, kroki ve teknik veriler neticesinde; kaza mahallindeki yol kesiminin [İlgili Geometrik Unsur: Örn. Yatay Kurp / Eğimli Yol / Bölünmüş Yol / Kavşak Kolu] niteliğinde olduğu, ancak yolun geometrisinin gerektirdiğifiziksel ve normatif standartların (görüş mesafesi, dever, şerit genişliği veya uyarı düzeni) olay tarihindeki koşulları karşılamadığı saptanmıştır.\n2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)\nKarayolu geometrik unsurları, sürücünün hız ve manevra limitlerini belirleyen temel emniyet sınırlarıdır. İnceleme konusu olayda söz konusu geometrik unsurun standart dışı veya kusurlu olması:\nSürücünün ilk teknik görülebilir an ile tehlikeyi algılama arasındaki geometrik zaman penceresini daraltmıştır.\nSürücünün ani bir tehlike karşısında başvurduğu manevra ve frenleme anında sahip olduğu kullanılabilir süre ile güvenli durma mesafesi arasındaki fiziksel dengeyi bozmuştur.\n3. Karşı-Olgusal (ZMN-K) Değerlendirme\nEğer kural ve standartlara uygun olarak [İlgili Geometrik Unsur] tasarlanmış veya gerekli teknik tedbirler alınmış olsaydı, sürücü yaklaşım hızını yolun geometrisine uygun şekilde erkenden ayarlayabilecek, görüş kısıtı ortadan kalkacak ve çatışma önlenebilecekti.\n4. Sonuç ve Hukuki/Teknik Kanaat\nSürücülere atfedilen soyut kusur değerlendirmeleri, yolun geometrik yapısındaki eksikliklerin yarattığı fiziksel kısıtlar ve görüş engelleri göz ardı edilerek yapılamaz. SERES TEKNİK ST-02 metodolojisi gereği; kazanın oluşumunda idarenin/yapımcı kuruluşun sorumluluğunda olan yol geometrisi ve altyapı kusurunun, sürücünün kaçınma imkânını kısıtlayan tali/asli dışsal etken olduğu teknik ve bilimsel bir gerçeklik olarak mütalaa olunur."
+     }
+    ]
    },
    "libraryRowCount": 40,
    "urunSahibiKarari": "17.12.2026: 3.1 Yolun sınıfı (idari) / 3.3 Yolun tipi ayrımı — scripts/extract/urun_sahibi_kararlari.py"
@@ -4682,7 +5253,7 @@
     {
      "label": "Kilitli parke / parke taşı",
      "kod": "YOL-KPL-03",
-     "nedensellik": "",
+     "nedensellik": "Kentsel dokularda veya tarihi güzergahlarda beton veya taş blokların kum yatak üzerine döşenmesiyle oluşan kaplama türüdür.",
      "row": 185
     },
     {
@@ -4700,7 +5271,7 @@
     {
      "label": "Toprak",
      "kod": "YOL-KPL-06",
-     "nedensellik": "",
+     "nedensellik": "Doğal haliyle bırakılmış, hiçbir kaplama işleminden geçmemiş yol yüzeyidir. Genellikle kırsal ve az kullanılan yollarda bulunur. Yağışlı havalarda çamurlaşma, kurak havalarda ise tozlanma sorunu yaşanabilir.",
      "row": 188
     },
     {
@@ -4808,7 +5379,7 @@
      {
       "kod": "YOL-KPL-03",
       "ad": "Kilitli parke / parke taşı",
-      "aciklama": "",
+      "aciklama": "Kentsel dokularda veya tarihi güzergahlarda beton veya taş blokların kum yatak üzerine döşenmesiyle oluşan kaplama türüdür.",
       "grup": "",
       "row": 185
      },
@@ -4829,7 +5400,7 @@
      {
       "kod": "YOL-KPL-06",
       "ad": "Toprak",
-      "aciklama": "",
+      "aciklama": "Doğal haliyle bırakılmış, hiçbir kaplama işleminden geçmemiş yol yüzeyidir. Genellikle kırsal ve az kullanılan yollarda bulunur. Yağışlı havalarda çamurlaşma, kurak havalarda ise tozlanma sorunu yaşanabilir.",
       "grup": "",
       "row": 188
      },
@@ -4941,7 +5512,53 @@
       "row": 189
      }
     ],
-    "tedbirler": [],
+    "tedbirler": [
+     {
+      "kod": "",
+      "metin": "Beton — Yüksek tonajlı trafik yüküne sahip güzergahlarda tasarlanmalı; yüzeyinde su birikmesini ve kaymayı önleyecek şekilde uygun dokulandırma (fırçalama/oluklandırma) yapılmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Asfalt — Karayolları teknik şartnamelerine uygun olarak serme yapılmalı; kuru, ıslak veya balçıklı koşullarda tekerlek-zemin sürtünme katsayısının düşmemesi için drenaj ve bakım kriterleri sağlanmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kilitli parke / parke taşı — Özellikle yağışlı ve nemli havalarda sürtünme katsayısının ani düşüş göstermesi nedeniyle kayma riskine karşı hız limitlerinin düşük tutulması ve uyarı levhalarıyla desteklenmesi gerekir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Stabilize — Tozuma, aşınma ve regülasyon bozulmalarına karşı düzenli bakım gerektirir; ani frenleme mesafelerini asfalt kaplamaya kıyasla olumsuz yönde uzatır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Toprak / gevşek yüzey — Düşük taşıma gücüne ve yetersiz sürtünme direncine sahip olduğundan taşıtların manevra ve fren güvenliğini ciddi biçimde kısıtlar; hız sınırlarının bu fiziksel gerçeğe göre uyarlanması şarttır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Sürücü — Kaplama Mukavemetine Göre Hız Yönetimi: Sürücü, aracın hızını yasal sınır levhasına göre değil, altındaki kaplamanın kaza anındaki fiziksel durumuna (Örn: ıslak parke taş veya erimiş asfalt) göre ayarlamakla yükümlüdür. Bilirkişi sözüyle: \"Yasal hız sınırı 50 km/s olan bir yolda, kaplama cinsi ve ıslaklık nedeniyle sürtünme katsayısı 0.30'a düşmüşse, sürücünün hızını duruş mesafesini koruyacak şekilde teknik olarak 30 km/s seviyesine indirmesi kaçınılmaz bir mekanik tedbirdir.\"",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Sürücü — Takip Mesafesinin Dinamik Artırılması: Kaplama cinsinin reaksiyon ve saf fren mesafesine etkisi hesaplanarak, standart 2 saniye kuralının, riskli kaplamalarda (mıcır, toprak, ıslak beton) 4-6 saniye bandına çıkarılması teknik bir sürüş tedbiridir.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yol / idare — Yüzey Sürtünme Sürdürülebilirliği (Makro ve Mikro Tekstür): İdare, yolun kaplama cinsine göre aşınan ve parlayan yüzeyleri (Örn: rijit betonun parlaması veya asfaltın erimesi) tespit ederek kazıma (frezeleme) veya yeniden kaplama tedbirlerini almak zorundadır.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yol / idare — Fiziksel Kısıtlara Uygun Levhalandırma: Kaplama cinsinin değiştiği noktalarda (Asfalttan sathi kaplamaya geçiş, parke taş başlangıcı) veya kaplamanın özelliğini yitirdiği alanlarda, sürücüyü uyaracak \"Gevşek Malzemeli Zemin\", \"Kaygan Yol\" veya \"Hız Tahdidi\" levhalarının eksiksiz konumlandırılması idari bir tedbirdir.",
+      "row": 0
+     }
+    ],
     "delilKodlama": [
      {
       "alan": "Kaplama cinsi",
@@ -5040,7 +5657,12 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "mutalaa",
+      "metin": "1. Tespit ve Maddi Gerçek\nDosya kapsamındaki olay yeri incelemeleri, fotoğraflar ve teknik tutanaklar neticesinde; kaza mahallindeki yol yüzeyinin [İlgili Kaplama Cinsi: Örn. Parke Taş / Stabilize / Bakımsız Asfalt / Bozulmuş Beton] niteliğinde olduğu, ancak yol kaplamasının olay tarihindeki hava ve trafik koşullarında (ıslaklık, balçık, aşınma vb.) taşıtın güvenli frenleme ve yönlenme için ihtiyaç duyduğu standart sürtünme katsayısını karşılamadığı saptanmıştır.\n2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)\nYol kaplama cinsi ve yüzey sürtünme katsayısı, sürücünün acil durumlarda başvurduğu frenleme mesafesinin ve manevra limitlerinin temel belirleyicisidir. İnceleme konusu olayda kaplama yüzeyinin kusurlu veya uygunsuz olması:\nSürücünün normal şartlarda öngörebileceği durma mesafesini fiziksel olarak uzatmıştır.\nSürücünün tehlikeyi ilk algıladığı andan itibaren sahip olduğu kullanılabilir süre ile aracın fiili duruş mesafesi arasındaki dengeyi bozarak kaçınma imkânını ortadan kaldırmıştır.\n3. Karşı-Olgusal (ZMN-K) Değerlendirme\nEğer kural ve standartlara uygun, yeterli sürtünme direncine sahip bir kaplama cinsi tesis edilmiş veya gerekli yol bakım/uyarı tedbirleri alınmış olsaydı, sürücü frenleme anında aracı güvenli mesafede durdurabilecek veya yön kontrolünü kaybetmeyecekti.\n4. Sonuç ve Hukuki/Teknik Kanaat\nSürücülere atfedilen soyut kusur değerlendirmeleri, yol yüzeyindeki kaplama kusurunun ve düşük sürtünme katsayısının yarattığı fiziksel kısıtlar göz ardı edilerek yapılamaz. SERES TEKNİK ST-02 metodolojisi gereği; kazanın oluşumunda idarenin/yapımcı kuruluşun sorumluluğunda olan kaplama cinsi ve yüzey kusurunun, sürücünün kaçınma imkânını kısıtlayan tali/asli dışsal etken olduğu teknik ve bilimsel bir gerçeklik olarak mütalaa olunur."
+     }
+    ]
    },
    "tamamlayicilar": [
     {
@@ -5317,7 +5939,7 @@
    "displayCode": "2.7.",
    "title": "2.7 YOLUN YÜZEYİ",
    "subTitle": "Durum sınıflandırması",
-   "aranan": "",
+   "aranan": "Aranan: Yolun yüzeyinin ıslak, buzlu, karlı, çamurlu veya tozlu olmaması.",
    "perEntity": null,
    "sourceRef": {
     "sheet": "3.",
@@ -5414,13 +6036,13 @@
     {
      "label": "Yağ / akaryakıt / kaygan madde mevcut",
      "kod": "YÜZ-09",
-     "nedensellik": "",
+     "nedensellik": "Kazaya karışan veya önceden yoldan geçen araçların motor, şanzıman veya depolarından yol yüzeyine sızan hidrolik, yağ ya da mazot gibi petrol türevi sıvıların, kaplamanın gözeneklerini tıkayarak zemin üzerinde aşırı kaygan ve tehlikeli bir film tabakası oluşturması durumudur.",
      "row": 231
     },
     {
      "label": "Kum / mıcır / gevşek malzeme mevcut",
      "kod": "YÜZ-10",
-     "nedensellik": "",
+     "nedensellik": "Yol imalatı sonrası yüzeyde kalan agrega artıkları, yük taşıyan araçlardan dökülen malzemeler veya banketten taşınan kumlar nedeniyle tekerlek ile rijit kaplama arasında bilye etkisi yaratan ve fren anında tekerleğin yol sathına doğrudan tutunmasını engelleyen serbest kütle tabakasıdır.",
      "row": 232
     },
     {
@@ -5449,13 +6071,13 @@
     },
     {
      "label": "Kırağılı / donmuş",
-     "kod": "YÜZ-13",
+     "kod": "YÜZ-15",
      "nedensellik": "",
      "row": 237
     },
     {
      "label": "Kirlenmiş / yabancı madde bulunan",
-     "kod": "YÜZ-14",
+     "kod": "YÜZ-16",
      "nedensellik": "",
      "row": 238
     }
@@ -5474,7 +6096,7 @@
    "st02": {
     "tanim": "Yolun yüzeyi; olay anında taşıt lastiği ile yol arasında doğrudan temasın gerçekleştiği kaplama üst yüzeyinin kuru, ıslak, su birikintili, karlı, buzlu, çamurlu, kirlenmiş veya benzeri fiziksel durumunu ifade eder. Yol yüzeyi, kaplama cinsinden ayrı değerlendirilir; burada kaplamanın ne olduğu değil, olay anındaki yüzey durumu incelenir.",
     "tanimEk": [],
-    "aranan": "",
+    "aranan": "Aranan: Yolun yüzeyinin ıslak, buzlu, karlı, çamurlu veya tozlu olmaması.",
     "secenekler": [],
     "nedensellikAdedi": {
      "metin": "Yol yüzeyinde tek bir sabit nedensellik sayısı yoktur. Yüzey durumunu meydana getiren ve sürdüren her fiziksel süreç kendi nedenselliğini oluşturabilir.",
@@ -5531,7 +6153,7 @@
      }
     },
     "nedensellikTanimi": "Yol yüzeyine ilişkin nedensellik, yüzeyin doğal, çevresel, trafik kaynaklı veya başka bir etkenle mevcut fiziksel durumunu kazanmasıyla başlar; bu durumun yol yüzeyinde varlığını ve araç–yol temasını etkileyebilme özelliğini sürdürmesiyle devam eder. Yağışın sona ermesi gibi yüzey durumunu oluşturan ilk etkenin ortadan kalkması, oluşmuş yüzey durumunun nedenselliğini kendiliğinden sona erdirmez; ıslaklık, su birikintisi, kar, buz, çamur, yağ, gevşek malzeme veya diğer yüzey koşulları varlığını sürdürdüğü sürece kendi nedenselliği devam eder. Yüzey durumunun ortadan kalkması, temizlenmesi, kuruması, erimesi, tahliye edilmesi veya başka bir yüzey durumuna dönüşmesiyle mevcut yüzey nedenselliği sona erer veya yeni yüzey nedenselliği başlar.",
-    "nedensellikBagi": "",
+    "nedensellikBagi": "Nedensellik Bağı : Sürücünün aracıyla hareket etmesi ile nedensellik bağı başlar. Yolun ıslak, kuru, buzlu, karlı, çamurlu veya tozlu olmasıyla aracını güvenle gideceği yere götürmesi ile biter. Ayrıca yolda kazaya etken olan yolun yüzeyindeki etkenler nedeniyle kaza yapması halinde de nedensellik biter.",
     "dereceler": [
      {
       "ad": "Bağ yok",
@@ -5631,14 +6253,14 @@
      {
       "kod": "YÜZ-09",
       "ad": "Yağ / akaryakıt / kaygan madde mevcut",
-      "aciklama": "",
+      "aciklama": "Kazaya karışan veya önceden yoldan geçen araçların motor, şanzıman veya depolarından yol yüzeyine sızan hidrolik, yağ ya da mazot gibi petrol türevi sıvıların, kaplamanın gözeneklerini tıkayarak zemin üzerinde aşırı kaygan ve tehlikeli bir film tabakası oluşturması durumudur.",
       "grup": "",
       "row": 231
      },
      {
       "kod": "YÜZ-10",
       "ad": "Kum / mıcır / gevşek malzeme mevcut",
-      "aciklama": "",
+      "aciklama": "Yol imalatı sonrası yüzeyde kalan agrega artıkları, yük taşıyan araçlardan dökülen malzemeler veya banketten taşınan kumlar nedeniyle tekerlek ile rijit kaplama arasında bilye etkisi yaratan ve fren anında tekerleğin yol sathına doğrudan tutunmasını engelleyen serbest kütle tabakasıdır.",
       "grup": "",
       "row": 232
      },
@@ -5671,14 +6293,14 @@
       "row": 236
      },
      {
-      "kod": "YÜZ-13",
+      "kod": "YÜZ-15",
       "ad": "Kırağılı / donmuş",
       "aciklama": "",
       "grup": "",
       "row": 237
      },
      {
-      "kod": "YÜZ-14",
+      "kod": "YÜZ-16",
       "ad": "Kirlenmiş / yabancı madde bulunan",
       "aciklama": "",
       "grup": "",
@@ -5799,7 +6421,138 @@
       "row": 232
      }
     ],
-    "tedbirler": [],
+    "tedbirler": [
+     {
+      "kod": "ST.TED.001",
+      "metin": "Kuru — İdare: Kaplama makro ve mikro pürüzlülüğünü standartlarda tutmakla yükümlüdür.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.002",
+      "metin": "Kuru — Sürücü: Yolun genel hız limitlerine ve görüş koşullarına uygun seyretmekle yükümlüdür.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.003",
+      "metin": "Nemli — İdare: Kayganlaşmaya müsait kurp ve kesimlerde \"Nemde/Yağışta Kaygan Yüzey\" ikaz levhaları tesis etmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.004",
+      "metin": "Nemli — Sürücü: Takip mesafesini artırmalı, ani direksiyon ve fren reaksiyonlarından kaçınmalıdır.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.005",
+      "metin": "Islak — İdare: Yolun enine ve boyuna eğimini su birikmesini önleyecek standartta tutmak (drenaj) ve yüzey kayma direncini periyodik denetlemektir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.006",
+      "metin": "Islak — Sürücü: Hızını hava ve yol durumunun gerektirdiği teknik seviyeye düşürmeli, fren mesafesinin uzayacağını öngörmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.007",
+      "metin": "Su Birikintisi (Hidroplaning / Suda Kızaklama Riski) — İdare: Yüzey çukurlarını ve tekerlek izlerini onarmak, enine eğimi doğru vermek ve su tahliye rögarlarını açık tutmak zorundadır (Affedici Sistem gereği).",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.008",
+      "metin": "Su Birikintisi (Hidroplaning / Suda Kızaklama Riski) — Sürücü: Su birikintisi uyarısı veya görünür bir birikinti olan kesimlerde hızı kriz seviyesinin altına çekmelidir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.009",
+      "metin": "Karlı — İdare: Zamanında kar küreme, tuzlama ve solüsyon çalışması yapmak; geçitlerde kış lastiği/zincir zorunluluğunu denetlemek ve işaretlemektir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.010",
+      "metin": "Karlı — Sürücü: Mevsim gereksinimlerine uygun kış lastiği kullanmak, takip mesafesini en az 2 katına çıkarmaktır.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.011",
+      "metin": "Sulu Kar — İdare: Solüsyon ve küreme araçları ile yol yüzeyini hızlıca balçıktan/sulu kardan temizlemektir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.012",
+      "metin": "Sulu Kar — Sürücü: Şerit değiştirme manevralarını minimuma indirmek ve düşük viteste tutunmayı korumaktır.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.013",
+      "metin": "Buzlu (Gizli Buzlanma Dâhil) — İdare: Viyadük, köprü ve gölge alanlarda erken uyarı sensörleri ve \"Gizli Buzlanma\" uyarı levhaları bulundurmak, buz çözücü solüsyon serpmektir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.014",
+      "metin": "Buzlu (Gizli Buzlanma Dâhil) — Sürücü: Buzlanma riski olan bölgelerde radikal hız düşüşü yapmak ve sert frenleme yapmamaktır.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.015",
+      "metin": "Çamurlu — İdare / Şantiye Sorumlusu: Şantiye ve tarla çıkışlarına araç tekerlek yıkama istasyonları kurmak, yola dökülen çamuru derhal temizlemek ve uyarı levhası koymaktır.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.016",
+      "metin": "Çamurlu — Sürücü: Yüzeydeki renk değişimini fark ettiği an hızı düşürmektir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.017",
+      "metin": "Yağ / Akaryakıt / Kimyasal Sızıntı — İdare / Kolluk: Sızıntı ihbarı alındığı an bölgeyi emniyet şeridine almak, talaş/kumlama çalışması yaparak yüzeyi derhal temizlemektir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.018",
+      "metin": "Yağ / Akaryakıt / Kimyasal Sızıntı — Sürücü: Yağlı yüzeyi gördüğünde ani fren yapmadan aracı kompresyonla yavaşlatmaktır.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.019",
+      "metin": "Kum / Mıcır — İdare: Mıcır serilen kesimlere \"Gevşek Malzemeli Yol\" levhası koymak, süpürme işlemlerini zamanında yapmak ve düşük hız limiti uygulamaktır.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.020",
+      "metin": "Kum / Mıcır — Sürücü: Mıcırlı alana girerken hızı önceden düşürmek, virajda ani kırış yapmamaktır.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.021",
+      "metin": "Toprak / Malzeme Karma Yüzey — İdare: Yol sınıfına uygun kaplama yapmak veya geçici olarak hız kısıtlaması ve tehlike ikazı yerleştirmektir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.022",
+      "metin": "Toprak / Malzeme Karma Yüzey — Sürücü: Yol yapısına uygun sürüş moduna geçmek ve hızı minimuma indirmektir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.023",
+      "metin": "Karma Yüzey (Değişken Kaplama) — İdare: Yüzey kaplama değişim noktalarında sürücüyü önceden uyaran düşey işaretleme tesis etmektir.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.024",
+      "metin": "Karma Yüzey (Değişken Kaplama) — Sürücü: Yüzey değişimlerini iyi gözlemleyip manevralarını yumuşatmaktır.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.025",
+      "metin": "Diğer (Yaprak, Asfalt Kusması vb.) — İdare: Mevsimsel temizlik ve ziftli alanlara kumlama yapmak.",
+      "row": 0
+     },
+     {
+      "kod": "ST.TED.026",
+      "metin": "Diğer (Yaprak, Asfalt Kusması vb.) — Sürücü: Yüzey parlamalarını takip ederek tedbir almaktır.",
+      "row": 0
+     }
+    ],
     "delilKodlama": [
      {
       "alan": "Olay anındaki yüzey durumu",
@@ -5894,8 +6647,8 @@
       "row": 228
      }
     ],
-    "sonuc": "",
-    "sorumlular": "",
+    "sonuc": "Sonuç : Bu bölüm, yukarıdaki tüm gözlem ve analizlerin bir özetini sunar ve yol yüzey durumunun olaydaki rolüne dair kesin bir sonuca ulaşır. Olayda tespit edilen yol kusurlarının, olayın oluşumunda belirleyici, etkin veya ikincil bir rol oynayıp oynamadığına dair net bir ifade. Yolun mevcut durumunun, güvenli seyrüsefer için uygun olup olmadığına dair uzman görüşü. Gelecekte benzer olayların yaşanmaması için alınması gereken önlemlere dair tavsiyeler (örn. \"İlgili yolda acil bakım çalışması yapılması önerilir.\").",
+    "sorumlular": "Sorumlular: Yol Bakım ve İşletme: Yolun bakım ve onarımından sorumlu olan kamu kurumu (Karayolları Genel Müdürlüğü, belediye vb.). Sürücüler: Aracı ile Yolun ıslak, buzlu, karlı, çamurlu veya tozlu alanlarda araç kullanması. İnşaat/Onarım Şirketleri: Yolun yapımını veya en son onarımını gerçekleştiren özel şirketler. Diğer: Olay yeriyle ilgili diğer sorumlu olabilecek kişi veya kurumlar.",
     "tespitYontemi": "",
     "ekDosyaMetinleri": {},
     "headers": {
@@ -5917,7 +6670,12 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "mutalaa",
+      "metin": "SERES TEKNİK ST-02 metodolojisinde, yol yüzeyindeki fiziksel olumsuzluklar (su birikintisi, mıcır, gizli buzlanma, çamur, yağ vb.) doğrudan \"Dışsal Fiziksel Kısıt ve Sürtünme Katsayısı Anormalliği\" olarak mütalaa edilir:\n1. Tespit ve Maddi Gerçek\nDosya kapsamındaki olay yeri tutanakları, fotoğraflar ve meteorolojik veriler neticesinde; kaza mahallindeki yol yüzeyinin [İlgili Maddenin Adı: Örn. Su Birikintisi / Mıcır / Gizli Buzlanma / Çamurlu / Yağlı] durumunda olduğu, kaplama yüzeyindeki bu fiziksel olumsuzluğun olay anında taşıtın ihtiyaç duyduğu standart sürtünme katsayısını kritik seviyenin altına düşürdüğü saptanmıştır.\n2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)\nYol yüzeyi durumu, sürücünün frenleme mesafesini ve yanal tutunma limitlerini doğrudan belirler. İnceleme konusu olayda yüzey koşulunun olumsuzluğu:\nSürücünün normal hava ve yol şartlarında sahip olacağı güvenli duruş mesafesini fiziksel olarak uzatmıştır.\nSürücünün tehlikeyi ilk algıladığı andan itibaren elinde bulunan kullanılabilir zaman penceresini daraltmış, aracın durma imkânını sıfırlamıştır.\n3. Karşı-Olgusal (ZMN-K) Değerlendirme\nEğer kural ve standartlara uygun olarak idare/sorumlu kuruluşlarca [Gerekli Tedbir: Örn. Zamanında Tuzlama / Drenaj Temizliği / Süpürme / Uyarı Levhalaması] yapılmış olsaydı veya yüzey kuru/standart şartlarda bulunsaydı; sürücü aracı güvenli mesafede durdurabilecek veya savrulma meydana gelmeyecekti.\n4. Sonuç ve Hukuki/Teknik Kanaat\nSürücülere atfedilen soyut \"hızını yol şartlarına uydurmamak\" yönündeki klasik kusur değerlendirmeleri, yol yüzeyindeki idari/fiziksel bakım ve uyarı eksikliklerinin yarattığı fiziksel imkânsızlıklar göz ardı edilerek uygulanamaz.\nSERES TEKNİK ST-02 metodolojisi gereği; kazanın oluşumunda yol yüzeyindeki olumsuzluğun ve buna ilişkin tedbirsizliğin, sürücünün kaçınma imkânını kısıtlayan tali/asli dışsal etken olduğu teknik ve bilimsel bir gerçeklik olarak mütalaa olunur."
+     }
+    ]
    },
    "tamamlayicilar": [
     {
@@ -6407,85 +7165,85 @@
     {
      "label": "Çukur",
      "kod": "YÜH-01",
-     "nedensellik": "",
+     "nedensellik": "Karayolu aşınma tabakasının lokal olarak parça kopması, trafik yükü veya su etkisiyle derinlemesine boşalması sonucu oluşan, tekerleğin ani dikey darbe almasına ve rot/aks kırılmasına yol açan geometrik süreksizliktir.",
      "row": 263
     },
     {
      "label": "Çökme / oturma",
      "kod": "YÜH-02",
-     "nedensellik": "",
+     "nedensellik": "Yol altyapısındaki (alt temel/dolgu) zayıflık, yetersiz sıkışma veya taban suyunun oturması neticesinde yol platformunun geniş bir hat boyunca aşağı doğru kavislenerek basamak veya dalga oluşturmasıdır.",
      "row": 264
     },
     {
      "label": "Kabarma",
      "kod": "YÜH-03",
-     "nedensellik": "",
+     "nedensellik": "Özellikle sıcak havalarda asfalt kaplamanın genleşmesi, rijit çimento betonunun derz noktalarından yukarı doğru sıkışması veya zemin altındaki suyun donarak genleşmesi neticesinde yol yüzeyinde oluşan dikey tümsek taslaklarıdır.",
      "row": 265
     },
     {
      "label": "Çatlak",
      "kod": "YÜH-04",
-     "nedensellik": "",
+     "nedensellik": "Trafik yorulması, yaşlanma veya sıcaklık farkları nedeniyle yol sathında oluşan enine, boyuna veya timsah derisi şeklindeki doğrusal yarıklardır. Su sızıntısı ile alt temeli bozma riski taşır.",
      "row": 266
     },
     {
      "label": "Yüzey ayrışması / malzeme kaybı",
      "kod": "YÜH-05",
-     "nedensellik": "",
+     "nedensellik": "Asfalt karışımındaki bitümün soyulması veya agreganın kalitesizliği sebebiyle yol yüzeyinin pul pul dökülmesi, pürüzlülüğünü kaybetmesi ve serbest ince malzeme üreterek kayganlaşması durumudur.",
      "row": 267
     },
     {
      "label": "Tekerlek izi / oluklaşma",
      "kod": "YÜH-06",
-     "nedensellik": "",
+     "nedensellik": "Ağır taşıt trafiğinin sürekli aynı hat üzerinden geçmesi ve asfaltın plastik deformasyonu neticesinde tekerlek hizalarında oluşan boyuna oluklardır. Yağış anında su kanalı gibi çalışarak hydroplaning riskini tepe noktaya çıkarır.",
      "row": 268
     },
     {
      "label": "Ondülasyon / dalgalanma",
      "kod": "YÜH-07",
-     "nedensellik": "",
+     "nedensellik": "Özellikle frenleme ve dur-kalk noktalarında (kavşak yaklaşımları, duraklar) asfaltın enine doğru periyodik dalgalar halinde kayması ve tümsekleşmesi hatasıdır. Araçta şiddetli sarsıntı ve fren blokajı yaratır.",
      "row": 269
     },
     {
      "label": "Seviye farkı / basamak",
      "kod": "YÜH-08",
-     "nedensellik": "",
+     "nedensellik": "İki farklı şerit arasında veya taşıt yolu ile banket kenarı arasında imalat hatası ya da oturma sebebiyle oluşan dikey yükseklik farkıdır. Sürücü bankete düşüp tekrar yola çıkmak istediğinde takla atma riskini doğurur.",
      "row": 270
     },
     {
      "label": "Bozuk yama / onarım yüzeyi",
      "kod": "YÜH-09",
-     "nedensellik": "",
+     "nedensellik": "Altyapı kurumlarının (su, doğalgaz vb.) kazı çalışmaları sonrasında yapılan lokal onarımların yolun orijinal pürüzsüzlük seviyesine getirilmemesi sonucu oluşan engebeli zemin hatasıdır.",
      "row": 271
     },
     {
      "label": "Rögar / kapak seviye bozukluğu",
      "kod": "YÜH-10",
-     "nedensellik": "",
+     "nedensellik": "Şehir içi yollarda kanalizasyon rögar kapaklarının veya yağmur suyu ızgaralarının yol kotunun çok altında ya da çok üstünde bırakılması sonucu oluşan yapay çukur veya tümsek kısıtlarıdır.",
      "row": 272
     },
     {
      "label": "Kenar kırılması / kaplama kenarı bozukluğu",
      "kod": "YÜH-11",
-     "nedensellik": "",
+     "nedensellik": "Karayolu kaplamasının en dış kenarlarının banket zayıflığı veya ağır taşıt baskısı nedeniyle parça parça kırılması, kaplama genişliğinin fiilen daralması durumudur.",
      "row": 273
     },
     {
      "label": "Birden fazla yüzey hatası",
      "kod": "YÜH-12",
-     "nedensellik": "",
+     "nedensellik": "Aynı kaza kesitinde hem çukur, hem oluklaşma hem de seviye farkının bir arada bulunması durumudur. Sürücünün tüm fiziksel manevra ve duruş kapasitesini aynı anda kısıtlar.",
      "row": 274
     },
     {
      "label": "Diğer",
      "kod": "YÜH-13",
-     "nedensellik": "",
+     "nedensellik": "Yukarıdaki tanımların dışında kalan, yola dökülen beton harcı artıkları, inşaat kalıntıları veya kök patlamaları gibi yüzey geometrisini bozan istisnai hatalardır.",
      "row": 275
     },
     {
      "label": "Belirlenemedi",
      "kod": "YÜH-14",
-     "nedensellik": "",
+     "nedensellik": "Kaza sonrasında yolun fiziksel deformasyon durumuna dair dosya kapsamında hiçbir teknik ölçüm, kroki veya görsel delilin bulunmaması durumudur.",
      "row": 276
     }
    ],
@@ -6602,98 +7360,98 @@
      {
       "kod": "YÜH-01",
       "ad": "Çukur",
-      "aciklama": "",
+      "aciklama": "Karayolu aşınma tabakasının lokal olarak parça kopması, trafik yükü veya su etkisiyle derinlemesine boşalması sonucu oluşan, tekerleğin ani dikey darbe almasına ve rot/aks kırılmasına yol açan geometrik süreksizliktir.",
       "grup": "",
       "row": 263
      },
      {
       "kod": "YÜH-02",
       "ad": "Çökme / oturma",
-      "aciklama": "",
+      "aciklama": "Yol altyapısındaki (alt temel/dolgu) zayıflık, yetersiz sıkışma veya taban suyunun oturması neticesinde yol platformunun geniş bir hat boyunca aşağı doğru kavislenerek basamak veya dalga oluşturmasıdır.",
       "grup": "",
       "row": 264
      },
      {
       "kod": "YÜH-03",
       "ad": "Kabarma",
-      "aciklama": "",
+      "aciklama": "Özellikle sıcak havalarda asfalt kaplamanın genleşmesi, rijit çimento betonunun derz noktalarından yukarı doğru sıkışması veya zemin altındaki suyun donarak genleşmesi neticesinde yol yüzeyinde oluşan dikey tümsek taslaklarıdır.",
       "grup": "",
       "row": 265
      },
      {
       "kod": "YÜH-04",
       "ad": "Çatlak",
-      "aciklama": "",
+      "aciklama": "Trafik yorulması, yaşlanma veya sıcaklık farkları nedeniyle yol sathında oluşan enine, boyuna veya timsah derisi şeklindeki doğrusal yarıklardır. Su sızıntısı ile alt temeli bozma riski taşır.",
       "grup": "",
       "row": 266
      },
      {
       "kod": "YÜH-05",
       "ad": "Yüzey ayrışması / malzeme kaybı",
-      "aciklama": "",
+      "aciklama": "Asfalt karışımındaki bitümün soyulması veya agreganın kalitesizliği sebebiyle yol yüzeyinin pul pul dökülmesi, pürüzlülüğünü kaybetmesi ve serbest ince malzeme üreterek kayganlaşması durumudur.",
       "grup": "",
       "row": 267
      },
      {
       "kod": "YÜH-06",
       "ad": "Tekerlek izi / oluklaşma",
-      "aciklama": "",
+      "aciklama": "Ağır taşıt trafiğinin sürekli aynı hat üzerinden geçmesi ve asfaltın plastik deformasyonu neticesinde tekerlek hizalarında oluşan boyuna oluklardır. Yağış anında su kanalı gibi çalışarak hydroplaning riskini tepe noktaya çıkarır.",
       "grup": "",
       "row": 268
      },
      {
       "kod": "YÜH-07",
       "ad": "Ondülasyon / dalgalanma",
-      "aciklama": "",
+      "aciklama": "Özellikle frenleme ve dur-kalk noktalarında (kavşak yaklaşımları, duraklar) asfaltın enine doğru periyodik dalgalar halinde kayması ve tümsekleşmesi hatasıdır. Araçta şiddetli sarsıntı ve fren blokajı yaratır.",
       "grup": "",
       "row": 269
      },
      {
       "kod": "YÜH-08",
       "ad": "Seviye farkı / basamak",
-      "aciklama": "",
+      "aciklama": "İki farklı şerit arasında veya taşıt yolu ile banket kenarı arasında imalat hatası ya da oturma sebebiyle oluşan dikey yükseklik farkıdır. Sürücü bankete düşüp tekrar yola çıkmak istediğinde takla atma riskini doğurur.",
       "grup": "",
       "row": 270
      },
      {
       "kod": "YÜH-09",
       "ad": "Bozuk yama / onarım yüzeyi",
-      "aciklama": "",
+      "aciklama": "Altyapı kurumlarının (su, doğalgaz vb.) kazı çalışmaları sonrasında yapılan lokal onarımların yolun orijinal pürüzsüzlük seviyesine getirilmemesi sonucu oluşan engebeli zemin hatasıdır.",
       "grup": "",
       "row": 271
      },
      {
       "kod": "YÜH-10",
       "ad": "Rögar / kapak seviye bozukluğu",
-      "aciklama": "",
+      "aciklama": "Şehir içi yollarda kanalizasyon rögar kapaklarının veya yağmur suyu ızgaralarının yol kotunun çok altında ya da çok üstünde bırakılması sonucu oluşan yapay çukur veya tümsek kısıtlarıdır.",
       "grup": "",
       "row": 272
      },
      {
       "kod": "YÜH-11",
       "ad": "Kenar kırılması / kaplama kenarı bozukluğu",
-      "aciklama": "",
+      "aciklama": "Karayolu kaplamasının en dış kenarlarının banket zayıflığı veya ağır taşıt baskısı nedeniyle parça parça kırılması, kaplama genişliğinin fiilen daralması durumudur.",
       "grup": "",
       "row": 273
      },
      {
       "kod": "YÜH-12",
       "ad": "Birden fazla yüzey hatası",
-      "aciklama": "",
+      "aciklama": "Aynı kaza kesitinde hem çukur, hem oluklaşma hem de seviye farkının bir arada bulunması durumudur. Sürücünün tüm fiziksel manevra ve duruş kapasitesini aynı anda kısıtlar.",
       "grup": "",
       "row": 274
      },
      {
       "kod": "YÜH-13",
       "ad": "Diğer",
-      "aciklama": "",
+      "aciklama": "Yukarıdaki tanımların dışında kalan, yola dökülen beton harcı artıkları, inşaat kalıntıları veya kök patlamaları gibi yüzey geometrisini bozan istisnai hatalardır.",
       "grup": "",
       "row": 275
      },
      {
       "kod": "YÜH-14",
       "ad": "Belirlenemedi",
-      "aciklama": "",
+      "aciklama": "Kaza sonrasında yolun fiziksel deformasyon durumuna dair dosya kapsamında hiçbir teknik ölçüm, kroki veya görsel delilin bulunmaması durumudur.",
       "grup": "",
       "row": 276
      }
@@ -6817,7 +7575,128 @@
       "row": 273
      }
     ],
-    "tedbirler": [],
+    "tedbirler": [
+     {
+      "kod": "",
+      "metin": "Çukur — Sürücü: Çukuru fark ettiği anda takip mesafesini koruyarak ani direksiyon kırmamak; şerit değiştiremiyorsa hızını emniyetli seviyeye düşürüp darbeyi sönümlemek.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Çukur — Yol/İdare: Periyodik yol taramalarıyla oluşan çukurları acilen kapatmak, kalıcı onarım yapılana kadar bölgeye \"Bozuk Satıh\" levhası yerleştirmek.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Çökme / oturma — Sürücü: Gövde salınımını ve aracın altını vurma riskini engellemek adına hızı düşürmek, süspansiyon esnemesini dengelemek.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Çökme / oturma — Yol/İdare: Dolgu oturmalarını mühendislik çalışmalarıyla takviye etmek, en kısa sürede frezeleme ve yeniden asfalt serim tedbirlerini uygulamak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kabarma — Sürücü: Aracın alt mekanik aksamını korumak ve tekerleklerin yerden kesilmesini (temas kaybını) önlemek amacıyla sürat yapmamak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kabarma — Yol/İdare: Kabaran yüzeyleri kazıyarak düzleştirmek, genleşme derz aralıklarını standartlara uygun olarak yeniden revize etmek.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Çatlak — Sürücü: Çatlak hatlarında tekerlek yol tutuşunun hafifçe azalabileceğini öngörerek viraj hatlarında stabilizasyonu korumak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Çatlak — Yol/İdare: Çatlakların büyümesini ve suya maruz kalmasını önlemek amacıyla mikro kaplama, derz dolgusu veya bitüm emülsiyonu ile sızdırmazlık tedbiri almak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yüzey ayrışması / malzeme kaybı — Sürücü: Serbest agregaların (kum/taş) savrulma ve fren mesafesini uzatma etkisine karşı takip mesafesini artırmak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Yüzey ayrışması / malzeme kaybı — Yol/İdare: Ayrışan bölgeyi süpürmek, yüzey pürüzlülüğünü (mikro tekstür) geri kazandırmak amacıyla sathi kaplama veya ince aşınma tabakası yenilemesi yapmak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Tekerlek izi / oluklaşma — Sürücü: Yağışlı havalarda olukların içine oturmaktan kaçınarak aracı hafifçe şerit merkezine veya dışına kaydırmak, su üstünde kayma riskini azaltmak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Tekerlek izi / oluklaşma — Yol/İdare: Tekerlek izi derinliği yasal sınırları (genellikle 15-20 mm) aştığında yüzeyi derhal kazımak ve modifiye bitümlü dayanıklı asfalt serim tedbiri almak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Ondülasyon / dalgalanma — Sürücü: Frenleme esnasında lastiklerin zıplamasını ve ABS sisteminin erken devreye girerek duruşu uzatmasını önlemek için kademeli ve erken yavaşlamak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Ondülasyon / dalgalanma — Yol/İdare: Kavşak ve durak yaklaşımlarında plastik deformasyona dirençli taş mastik asfalt veya çimento betonu kaplama tedbirlerini uygulamak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Seviye farkı / basamak — Sürücü: Tekerlek düşük bankete düştüğünde panikle aniden direksiyonu yola doğru kırmamak; hızı düşürüp aracı paralel açıyla şeride geri sokmak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Seviye farkı / basamak — Yol/İdare: Şeritler ve banket arasındaki dikey farkı sıfırlayacak dolgu onarımlarını yapmak, emniyet barierleri ve \"Kılavuz Çizgi\" tedbirlerini almak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Bozuk yama / onarım yüzeyi — Sürücü: Yama geçişlerindeki ani zıplamalara karşı direksiyon hakimiyetini sıkı tutmak ve hızı ayarlamak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Bozuk yama / onarım yüzeyi — Yol/İdare: Kurum kazı onarımlarında standart dışı yama yapan yüklenicilere teknik yaptırım uygulamak, yamayı ana hatla sıfırlamak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Rögar / kapak seviye bozukluğu — Sürücü: Kapakların üzerinden geçerken ani fren yapmamak, şerit içinde güvenli kaçış alanı varsa kapağı ortalayarak geçmek.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Rögar / kapak seviye bozukluğu — Yol/İdare: Ayarlanabilir rögar kapağı sistemleri kullanarak her asfalt seriminde kapakları yol yüzeyiyle tam olarak aynı kota (sıfır seviyesine) getirmek.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kenar kırılması / kaplama kenarı bozukluğu — Sürücü: Yolun en sağ kenarına aşırı yaklaşmaktan kaçınmak, şerit izleme disiplinini korumak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Kenar kırılması / kaplama kenarı bozukluğu — Yol/İdare: Yol kenarlarını kilitleyecek banket stabilizasyonu sağlamak, kenar çizgilerini netleştirerek kırık bölgeleri emniyete almak.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Birden fazla yüzey hatası — Sürücü: Ortamı olağanüstü riskli kabul ederek hızı kentsel emniyet sınırlarına (30-40 km/s) düşürmek.",
+      "row": 0
+     },
+     {
+      "kod": "",
+      "metin": "Birden fazla yüzey hatası — Yol/İdare: Bölgeyi acil tam kapsamlı yenileme programına almak, tamir bitene kadar kesintisiz hız tahdit levhaları yerleştirmek.",
+      "row": 0
+     }
+    ],
     "delilKodlama": [
      {
       "alan": "Yüzey hatasının varlığı",
@@ -7957,7 +8836,12 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "adet",
+      "metin": "Konum kendi başına hareket oluşturan bir unsur olmamakla birlikte; yol geometrisi, trafik akımları, görüş, geçiş, birleşme ve ayrılma hareketlerinin gerçekleştiği kaza eylem alanını belirler."
+     }
+    ]
    },
    "tamamlayicilar": [
     {
@@ -8456,7 +9340,7 @@
     {
      "label": "Ticari alan",
      "kod": "ÇEV-ÖZL-03",
-     "nedensellik": "",
+     "nedensellik": "Alışveriş merkezleri, pazar yerleri, çarşılar ve büyük ticari tesislerin bulunduğu; araç giriş-çıkışı, park etme, yükleme-boşaltma ve yaya hareketliliğinin yoğun olduğu çevre.",
      "row": 345
     },
     {
@@ -8468,25 +9352,25 @@
     {
      "label": "Okul / eğitim alanı",
      "kod": "ÇEV-ÖZL-05",
-     "nedensellik": "",
+     "nedensellik": "Okul, üniversite, öğrenci yurdu, kreş ve eğitim tesislerinin bulunduğu; öğrenci giriş-çıkışları, servis hareketleri ve yaya yoğunluğunun belirgin olduğu çevre.",
      "row": 347
     },
     {
      "label": "Sağlık tesisi çevresi",
      "kod": "ÇEV-ÖZL-06",
-     "nedensellik": "",
+     "nedensellik": "Hastane, sağlık merkezi, acil servis ve sağlık tesislerinin bulunduğu; ambulans, hasta taşıma, refakatçi ve yoğun araç giriş-çıkışlarının görülebildiği çevre.",
      "row": 348
     },
     {
      "label": "Kamu / hizmet alanı",
      "kod": "ÇEV-ÖZL-07",
-     "nedensellik": "",
+     "nedensellik": "Kamu binaları, adliye, belediye, emniyet ve idari tesislerin bulunduğu; ziyaretçi, personel ve kurumsal araç hareketliliğinin yoğunlaşabildiği çevre.",
      "row": 349
     },
     {
      "label": "Rekreasyon / park / spor alanı",
      "kod": "ÇEV-ÖZL-08",
-     "nedensellik": "",
+     "nedensellik": "Stadyum, spor kompleksi, konser, fuar, festival ve organizasyon alanlarının bulunduğu; etkinlik öncesi ve sonrasında dönemsel trafik ve yaya yoğunluğunun arttığı çevre.",
      "row": 350
     },
     {
@@ -8498,7 +9382,7 @@
     {
      "label": "Orman / doğal alan",
      "kod": "ÇEV-ÖZL-10",
-     "nedensellik": "",
+     "nedensellik": "Millî park, tabiat parkı, orman koruma alanı ve yaban hayatı geçiş bölgelerinin bulunduğu; hayvan geçişleri ve doğal çevre koşullarının trafik güvenliğini etkileyebildiği çevre.",
      "row": 352
     },
     {
@@ -8516,13 +9400,13 @@
     {
      "label": "Akaryakıt / dinlenme tesisi çevresi",
      "kod": "ÇEV-ÖZL-13",
-     "nedensellik": "",
+     "nedensellik": "Yakıt almak için yavaşlayan veya manevra yapan araçların trafik akışını etkilediği, bu nedenle zincirleme kazalara yol açabileceği alanlardır.",
      "row": 355
     },
     {
      "label": "Toplu taşıma / terminal çevresi",
      "kod": "ÇEV-ÖZL-14",
-     "nedensellik": "",
+     "nedensellik": "Otogar, tren garı, metro, tramvay, havaalanı ve toplu taşıma aktarma merkezlerinin bulunduğu; yolcu indirme-bindirme ve farklı ulaşım türlerinin kesiştiği çevre.",
      "row": 356
     },
     {
@@ -8534,7 +9418,7 @@
     {
      "label": "Karma kullanım alanı",
      "kod": "ÇEV-ÖZL-16",
-     "nedensellik": "",
+     "nedensellik": "Konut, ticaret, sanayi, eğitim ve diğer faaliyetlerin iç içe bulunduğu; farklı kullanıcı gruplarının aynı yol çevresini paylaştığı çevre.",
      "row": 358
     },
     {
@@ -8682,7 +9566,7 @@
      {
       "kod": "ÇEV-ÖZL-03",
       "ad": "Ticari alan",
-      "aciklama": "",
+      "aciklama": "Alışveriş merkezleri, pazar yerleri, çarşılar ve büyük ticari tesislerin bulunduğu; araç giriş-çıkışı, park etme, yükleme-boşaltma ve yaya hareketliliğinin yoğun olduğu çevre.",
       "grup": "",
       "row": 345
      },
@@ -8696,28 +9580,28 @@
      {
       "kod": "ÇEV-ÖZL-05",
       "ad": "Okul / eğitim alanı",
-      "aciklama": "",
+      "aciklama": "Okul, üniversite, öğrenci yurdu, kreş ve eğitim tesislerinin bulunduğu; öğrenci giriş-çıkışları, servis hareketleri ve yaya yoğunluğunun belirgin olduğu çevre.",
       "grup": "",
       "row": 347
      },
      {
       "kod": "ÇEV-ÖZL-06",
       "ad": "Sağlık tesisi çevresi",
-      "aciklama": "",
+      "aciklama": "Hastane, sağlık merkezi, acil servis ve sağlık tesislerinin bulunduğu; ambulans, hasta taşıma, refakatçi ve yoğun araç giriş-çıkışlarının görülebildiği çevre.",
       "grup": "",
       "row": 348
      },
      {
       "kod": "ÇEV-ÖZL-07",
       "ad": "Kamu / hizmet alanı",
-      "aciklama": "",
+      "aciklama": "Kamu binaları, adliye, belediye, emniyet ve idari tesislerin bulunduğu; ziyaretçi, personel ve kurumsal araç hareketliliğinin yoğunlaşabildiği çevre.",
       "grup": "",
       "row": 349
      },
      {
       "kod": "ÇEV-ÖZL-08",
       "ad": "Rekreasyon / park / spor alanı",
-      "aciklama": "",
+      "aciklama": "Stadyum, spor kompleksi, konser, fuar, festival ve organizasyon alanlarının bulunduğu; etkinlik öncesi ve sonrasında dönemsel trafik ve yaya yoğunluğunun arttığı çevre.",
       "grup": "",
       "row": 350
      },
@@ -8731,7 +9615,7 @@
      {
       "kod": "ÇEV-ÖZL-10",
       "ad": "Orman / doğal alan",
-      "aciklama": "",
+      "aciklama": "Millî park, tabiat parkı, orman koruma alanı ve yaban hayatı geçiş bölgelerinin bulunduğu; hayvan geçişleri ve doğal çevre koşullarının trafik güvenliğini etkileyebildiği çevre.",
       "grup": "",
       "row": 352
      },
@@ -8752,14 +9636,14 @@
      {
       "kod": "ÇEV-ÖZL-13",
       "ad": "Akaryakıt / dinlenme tesisi çevresi",
-      "aciklama": "",
+      "aciklama": "Yakıt almak için yavaşlayan veya manevra yapan araçların trafik akışını etkilediği, bu nedenle zincirleme kazalara yol açabileceği alanlardır.",
       "grup": "",
       "row": 355
      },
      {
       "kod": "ÇEV-ÖZL-14",
       "ad": "Toplu taşıma / terminal çevresi",
-      "aciklama": "",
+      "aciklama": "Otogar, tren garı, metro, tramvay, havaalanı ve toplu taşıma aktarma merkezlerinin bulunduğu; yolcu indirme-bindirme ve farklı ulaşım türlerinin kesiştiği çevre.",
       "grup": "",
       "row": 356
      },
@@ -8773,7 +9657,7 @@
      {
       "kod": "ÇEV-ÖZL-16",
       "ad": "Karma kullanım alanı",
-      "aciklama": "",
+      "aciklama": "Konut, ticaret, sanayi, eğitim ve diğer faaliyetlerin iç içe bulunduğu; farklı kullanıcı gruplarının aynı yol çevresini paylaştığı çevre.",
       "grup": "",
       "row": 358
      },
@@ -9023,7 +9907,42 @@
      "somut": true,
      "inceleme": true
     },
-    "ekTablolar": [],
+    "ekTablolar": [
+     {
+      "bolum": "sinif",
+      "baslik": "Standart çevre tanımları (listede ayrı seçeneği olmayanlar)",
+      "sutunlar": [
+       "Çevre",
+       "Standart tanım"
+      ],
+      "satirlar": [
+       [
+        "Liman ve Deniz Taşımacılığı Çevresi",
+        "Liman, iskele, feribot ve deniz taşımacılığı tesislerinin bulunduğu; ağır taşıt, yolcu ve yük hareketlerinin yoğunlaşabildiği çevre."
+       ],
+       [
+        "Askerî ve Güvenlik Tesisleri Çevresi",
+        "Askerî birlik, güvenlik tesisi, kontrollü giriş alanı ve özel güvenlik bölgelerinin bulunduğu; erişim kısıtlamaları ve güvenlik uygulamalarının etkili olduğu çevre."
+       ],
+       [
+        "Maden ve Taş Ocağı Çevresi",
+        "Maden sahası, taş ocağı ve hafriyat tesislerinin bulunduğu; ağır taşıt, iş makinesi, toz, çamur ve malzeme taşınmasının görülebildiği çevre."
+       ],
+       [
+        "Enerji ve Altyapı Tesisleri Çevresi",
+        "Elektrik santrali, trafo, boru hattı, su arıtma ve benzeri teknik tesislerin bulunduğu; bakım araçları, servis erişimi ve özel güvenlik koşullarının etkili olabildiği çevre."
+       ],
+       [
+        "Su Havzası ve Sulak Alan Çevresi",
+        "Göl, baraj, dere, nehir, sulak alan ve su kanallarının bulunduğu; taşkın, su birikmesi, sis ve yaban hayatı geçişlerinin etkili olabildiği çevre."
+       ],
+       [
+        "Sınır ve Gümrük Kapısı Çevresi",
+        "Sınır kapıları, gümrük sahaları ve kontrol noktalarının bulunduğu; kuyruklanma, ağır taşıt hareketleri, bekleme ve kontrollü geçişlerin görülebildiği çevre."
+       ]
+      ]
+     }
+    ],
     "ekMetinler": []
    },
    "tamamlayicilar": [
@@ -10170,7 +11089,7 @@
    "displayCode": "2.11.1.",
    "title": "2.11.1 YOLUN ŞERİT ÇİZGİSİ",
    "subTitle": "Durum sınıflandırması",
-   "aranan": "",
+   "aranan": "Aranan : Bu bölümde, şerit çizgilerinin (devamlı, kesikli, yaya geçidi, vb.) mevcut durumu, yönetmeliklere uygunluğu ve kaza üzerindeki potansiyel etkisi incelenmelidir.",
    "perEntity": null,
    "sourceRef": {
     "sheet": null,
@@ -10219,25 +11138,25 @@
     {
      "label": "Kesik çizgi",
      "kod": "ŞÇZ-01",
-     "nedensellik": "",
+     "nedensellik": "Görüş ve yol geometrisinin elverdiği kesimlerde; öndeki taşıtı geçmeye, şerit değiştirmeye ve uygun şartlarda karşı şeride geçip tekrar kendi şeridine dönmeye izin veren yatay işaretlemedir.",
      "row": 423
     },
     {
      "label": "Devamlı çizgi",
      "kod": "ŞÇZ-02",
-     "nedensellik": "",
+     "nedensellik": "Görüş yetersizliği, kurp, tepe üstü, kavşak yaklaşımı veya daralma gibi riskli kesimlerde; öndeki taşıtı geçmeyi ve çizgiyi ihlal ederek şerit değiştirmeyi yasaklayan yatay işaretlemedir.",
      "row": 424
     },
     {
      "label": "Çift devamlı çizgi",
      "kod": "ŞÇZ-03",
-     "nedensellik": "",
+     "nedensellik": "Her iki yöndeki trafiğin de karşı yöne geçmesini, sollama yapmasını ve şerit ihlalini kesin olarak yasaklayan, yüksek riskli veya bölünmemiş ana akım kesimlerinde kullanılan işaretlemedir.",
      "row": 425
     },
     {
      "label": "Devamlı + kesik çizgi",
      "kod": "ŞÇZ-04",
-     "nedensellik": "",
+     "nedensellik": "Sadece kendisine yakın olan çizginin anlamının geçerli olduğu; kesik çizgi tarafındaki sürücüye kontrollü geçiş/şerit değişimi izni veren, devamlı çizgi tarafındaki sürücüye ise geçiş yasağı getiren düzenlemedir.",
      "row": 426
     },
     {
@@ -10255,19 +11174,19 @@
     {
      "label": "Kenar çizgisi",
      "kod": "ŞÇZ-07",
-     "nedensellik": "",
+     "nedensellik": "Taşıt yolunun dış kenarını veya refüj sınırını belirleyen; gece, sis ve yağışta şerit dışına taşmayı önlemeye yardımcı olan yönlendirme çizgisidir.",
      "row": 429
     },
     {
      "label": "Birleşme / ayrılma çizgisi",
      "kod": "ŞÇZ-08",
-     "nedensellik": "",
+     "nedensellik": "Katılım, ayrılma, adacık yaklaşımı veya şerit daralma bölgelerinde trafiği yönlendiren ve taşıtların girişine/durmasına kapalı tutulan çizgisel alanlardır.",
      "row": 430
     },
     {
      "label": "Geçici şerit çizgisi",
      "kod": "ŞÇZ-09",
-     "nedensellik": "",
+     "nedensellik": "Yol yapımı, bakım-onarım veya geçici trafik düzenlemesi sırasında kalıcı beyaz çizgilerin yerine geçen ve öncelikle uyulması gereken yatay işaretlemedir.",
      "row": 431
     },
     {
@@ -10279,7 +11198,7 @@
     {
      "label": "Silinmiş / aşınmış",
      "kod": "ŞÇZ-11",
-     "nedensellik": "",
+     "nedensellik": "Trafik aşınması, bakım yetersizliği, hava koşulları veya yama/onarım sonrası yenilenmeme nedeniyle gündüz/gece seçilebilirliğini yitirmiş ya da hiç bulunmayan yatay işaretleme durumudur.",
      "row": 433
     },
     {
@@ -10303,19 +11222,19 @@
     {
      "label": "Eski ve yeni çizgiler birlikte görünür",
      "kod": "ŞÇZ-15",
-     "nedensellik": "",
+     "nedensellik": "Eski ve yeni çizgilerin birbirine karıştığı, yama sonrası eksenin kaydığı veya düşey levhalarla çelişki oluşturduğu durumdur.",
      "row": 437
     },
     {
      "label": "Diğer",
      "kod": "ŞÇZ-16",
-     "nedensellik": "",
+     "nedensellik": "Yukarıdaki tanımlara girmeyen, dosya veya keşif verisine göre ayrıca tariflenmesi gereken özel yatay işaretleme türleridir (örneğin bisiklet yolu, otobüs şeridi, hemzemin geçit çizgileri).",
      "row": 438
     },
     {
      "label": "Belirlenemedi",
      "kod": "ŞÇZ-17",
-     "nedensellik": "",
+     "nedensellik": "Kar, çamur, yoğun ıslaklık, keşif gecikmesi, yenileme veya görüntü yetersizliği nedeniyle olay anındaki çizgi durumunun teknik olarak kesinleştirilemediği haldir.",
      "row": 439
     }
    ],
@@ -10326,7 +11245,7 @@
    "st02": {
     "tanim": "Yolun şerit çizgisi; taşıt yolunu şeritlere ayıran, trafik akımlarının sınırlarını ve araçların yol üzerindeki hareket alanlarını belirleyen yatay trafik işaretlemesidir. İncelemede çizginin yalnızca varlığı değil; türü, konumu, sürekliliği, görünürlüğü, fiziksel durumu ve olay tarihindeki işlevsel yeterliliği birlikte değerlendirilir.",
     "tanimEk": [],
-    "aranan": "",
+    "aranan": "Aranan : Bu bölümde, şerit çizgilerinin (devamlı, kesikli, yaya geçidi, vb.) mevcut durumu, yönetmeliklere uygunluğu ve kaza üzerindeki potansiyel etkisi incelenmelidir.",
     "secenekler": [],
     "nedensellikAdedi": {
      "metin": "Şerit çizgisinde tek bir sabit nedensellik sayısı yoktur. Çizginin varlığı, yokluğu, türü, görünürlüğü veya işlevini kaybetmesi farklı olaylarda ayrı nedensellik oluşturabilir; birden fazla çizgi veya işaretleme durumunun kaza eylem alanında kesişmesi ortak nedensellik oluşturabilir.",
@@ -10373,7 +11292,7 @@
      }
     },
     "nedensellikTanimi": "Şerit çizgisine ilişkin nedensellik, yol yüzeyinde trafik şeritlerini ve araçların hareket alanlarını belirleyen çizginin uygulanması ve trafik kullanımına sunulmasıyla başlar; çizgi konumunu, görünürlüğünü ve yönlendirici işlevini koruduğu sürece devam eder. Şerit çizgisinin aşınması, silinmesi, görünürlüğünün azalması, hatalı uygulanması, değiştirilmesi veya geçici işaretlemeyle farklılaştırılması mevcut nedenselliğin niteliğini değiştirir ve yeni bir nedensellik oluşturabilir. Şerit çizgisinin kaldırılması, yenilenmesi veya farklı bir şerit düzenlemesiyle değiştirilmesiyle mevcut çizgiye ilişkin nedensellik sona erer ve yeni işaretleme düzenine ilişkin nedensellik başlar. Birden fazla şerit çizgisi veya işaretleme durumunun kaza eylem alanında zaman, mekân ve etki bakımından kesişmesi hâlinde ortak nedensellik oluşabilir.",
-    "nedensellikBagi": "",
+    "nedensellikBagi": "Nedensellik Bağı: Yatay işaretlemenin (yoldaki çizgilerin) niteliği; sorumlu kurumun trafik projesi ve işaretleme planlamasıyla başlar, kaplama üzerine boya/termoplastik uygulaması ve periyodik bakım-yenileme düzeniyle şekillenir, olay anındaki görünürlük ve fiili durumun tespitiyle tamamlanır.",
     "dereceler": [
      {
       "ad": "Bağ yok",
@@ -10417,28 +11336,28 @@
      {
       "kod": "ŞÇZ-01",
       "ad": "Kesik çizgi",
-      "aciklama": "",
+      "aciklama": "Görüş ve yol geometrisinin elverdiği kesimlerde; öndeki taşıtı geçmeye, şerit değiştirmeye ve uygun şartlarda karşı şeride geçip tekrar kendi şeridine dönmeye izin veren yatay işaretlemedir.",
       "grup": "",
       "row": 423
      },
      {
       "kod": "ŞÇZ-02",
       "ad": "Devamlı çizgi",
-      "aciklama": "",
+      "aciklama": "Görüş yetersizliği, kurp, tepe üstü, kavşak yaklaşımı veya daralma gibi riskli kesimlerde; öndeki taşıtı geçmeyi ve çizgiyi ihlal ederek şerit değiştirmeyi yasaklayan yatay işaretlemedir.",
       "grup": "",
       "row": 424
      },
      {
       "kod": "ŞÇZ-03",
       "ad": "Çift devamlı çizgi",
-      "aciklama": "",
+      "aciklama": "Her iki yöndeki trafiğin de karşı yöne geçmesini, sollama yapmasını ve şerit ihlalini kesin olarak yasaklayan, yüksek riskli veya bölünmemiş ana akım kesimlerinde kullanılan işaretlemedir.",
       "grup": "",
       "row": 425
      },
      {
       "kod": "ŞÇZ-04",
       "ad": "Devamlı + kesik çizgi",
-      "aciklama": "",
+      "aciklama": "Sadece kendisine yakın olan çizginin anlamının geçerli olduğu; kesik çizgi tarafındaki sürücüye kontrollü geçiş/şerit değişimi izni veren, devamlı çizgi tarafındaki sürücüye ise geçiş yasağı getiren düzenlemedir.",
       "grup": "",
       "row": 426
      },
@@ -10459,21 +11378,21 @@
      {
       "kod": "ŞÇZ-07",
       "ad": "Kenar çizgisi",
-      "aciklama": "",
+      "aciklama": "Taşıt yolunun dış kenarını veya refüj sınırını belirleyen; gece, sis ve yağışta şerit dışına taşmayı önlemeye yardımcı olan yönlendirme çizgisidir.",
       "grup": "",
       "row": 429
      },
      {
       "kod": "ŞÇZ-08",
       "ad": "Birleşme / ayrılma çizgisi",
-      "aciklama": "",
+      "aciklama": "Katılım, ayrılma, adacık yaklaşımı veya şerit daralma bölgelerinde trafiği yönlendiren ve taşıtların girişine/durmasına kapalı tutulan çizgisel alanlardır.",
       "grup": "",
       "row": 430
      },
      {
       "kod": "ŞÇZ-09",
       "ad": "Geçici şerit çizgisi",
-      "aciklama": "",
+      "aciklama": "Yol yapımı, bakım-onarım veya geçici trafik düzenlemesi sırasında kalıcı beyaz çizgilerin yerine geçen ve öncelikle uyulması gereken yatay işaretlemedir.",
       "grup": "",
       "row": 431
      },
@@ -10487,7 +11406,7 @@
      {
       "kod": "ŞÇZ-11",
       "ad": "Silinmiş / aşınmış",
-      "aciklama": "",
+      "aciklama": "Trafik aşınması, bakım yetersizliği, hava koşulları veya yama/onarım sonrası yenilenmeme nedeniyle gündüz/gece seçilebilirliğini yitirmiş ya da hiç bulunmayan yatay işaretleme durumudur.",
       "grup": "",
       "row": 433
      },
@@ -10515,21 +11434,21 @@
      {
       "kod": "ŞÇZ-15",
       "ad": "Eski ve yeni çizgiler birlikte görünür",
-      "aciklama": "",
+      "aciklama": "Eski ve yeni çizgilerin birbirine karıştığı, yama sonrası eksenin kaydığı veya düşey levhalarla çelişki oluşturduğu durumdur.",
       "grup": "",
       "row": 437
      },
      {
       "kod": "ŞÇZ-16",
       "ad": "Diğer",
-      "aciklama": "",
+      "aciklama": "Yukarıdaki tanımlara girmeyen, dosya veya keşif verisine göre ayrıca tariflenmesi gereken özel yatay işaretleme türleridir (örneğin bisiklet yolu, otobüs şeridi, hemzemin geçit çizgileri).",
       "grup": "",
       "row": 438
      },
      {
       "kod": "ŞÇZ-17",
       "ad": "Belirlenemedi",
-      "aciklama": "",
+      "aciklama": "Kar, çamur, yoğun ıslaklık, keşif gecikmesi, yenileme veya görüntü yetersizliği nedeniyle olay anındaki çizgi durumunun teknik olarak kesinleştirilemediği haldir.",
       "grup": "",
       "row": 439
      }
@@ -10758,8 +11677,8 @@
       "row": 428
      }
     ],
-    "sonuc": "",
-    "sorumlular": "",
+    "sonuc": "Sonuç : Bu bölüm, şerit çizgilerinin kazadaki rolüne dair kesin bir sonuca ulaşır. Şerit çizgilerinin durumu ile olayın oluşumu arasında doğrudan bir bağ olup olmadığı net bir ifadeyle belirtilir. Gelecekte benzer olayların yaşanmaması için alınması gereken önlemlere dair tavsiyeler (örn. \"İlgili yolda acil şerit yenileme çalışması yapılması önerilir.\").",
+    "sorumlular": "Sorumlular: Yol Bakım ve İşletme: Yolun bakım ve onarımından sorumlu olan kamu kurumu (Karayolları Genel Müdürlüğü, belediye vb.). Sürücüler: Sürücünün şerit takibi konusundaki dikkatsizliği veya şerit ihlalleri. Diğer: Olay yeriyle ilgili diğer sorumlu olabilecek kişi veya kurumlar.",
     "tespitYontemi": "",
     "ekDosyaMetinleri": {},
     "headers": {
@@ -10780,8 +11699,64 @@
      "somut": true,
      "inceleme": true
     },
-    "ekTablolar": [],
-    "ekMetinler": []
+    "ekTablolar": [
+     {
+      "bolum": "sinif",
+      "baslik": "Diğer yatay işaretleme türleri",
+      "sutunlar": [
+       "İşaretleme",
+       "Tanım"
+      ],
+      "satirlar": [
+       [
+        "Yaya / Okul geçidi çizgileri",
+        "Yayaların geçiş önceliğine sahip olduğu bölgeleri sürücüye önceden bildiren enine beyaz/sarı yatay işaretlemelerdir."
+       ],
+       [
+        "Yavaşlama / Uyarı (Tırtıklı / Zikzak) çizgileri",
+        "Kavşak, geçit, eğim veya tehlike yaklaşımında sürücüyü görsel/akustik olarak uyararak hız azaltmaya yönelten özel yatay işaretlemelerdir."
+       ],
+       [
+        "Yön okları ve yazı işaretlemeleri",
+        "Şeridin ilerleyeceği yönü (düz, sağa/sola dönüş) veya hız/DUR/Yol Ver talimatlarını kaplama yüzeyine işleyen yönlendirici işaretlerdir."
+       ],
+       [
+        "Hız kesici (Kasis / Hız kesici tümsek – kabartma ve enine uyarı şeridi)",
+        "Sürücülerin hızını fiziki veya görsel/akustik etkiyle düşürmek amacıyla; yaya geçidi, okul bölgesi, kavşak yaklaşımı veya riskli eğim kesimlerinde uygulanan tümsek/kasis, enine yükseltilmiş bant ya da tırtıklı/vibrasyonlu kaplama işaretlemesidir."
+       ],
+       [
+        "Sis çizgisi (Reflektif kenar/eksene yardımcı sis işaretlemesi)",
+        "Sis, pus, yoğun yağış ve gece koşullarında görüş mesafesi daraldığında sürücünün yol sınırını ve eksenini takip edebilmesi için; reflektörlü/cam kürecikli boya, kabartmalı (akustik/tırtıklı) yol kenar çizgisi veya yola gömülü reflektif \"kedi gözü\" (delinatör/buton) destekli olarak uygulanan özel yatay işaretlemedir."
+       ]
+      ]
+     }
+    ],
+    "ekMetinler": [
+     {
+      "bolum": "nedTanim",
+      "metin": "Nedensellik Bağı : Şerit çizgilerinin yetersizliği (görünürlüğün düşük olması, silik olması) nedeniyle sürücünün doğru şeridi takip edememesi, şerit değiştirme kazaları veya yol dışına çıkması gibi olaylarda nedensellik bağı oluşur."
+     },
+     {
+      "bolum": "nedTanim",
+      "metin": "Nedensellik Bağı: Hız kesici ve sis çizgisi uygulamalarının niteliği; sorumlu kurumun etüt, proje ve trafik güvenliği planlamasıyla başlar, standartlara uygun imalat/işaretleme ve periyodik bakım-yenileme süreciyle şekillenir, olay anındaki görünürlük ve fiili durumun tespitiyle tamamlanır."
+     },
+     {
+      "bolum": "mutalaa",
+      "metin": "Hız kesici — Teknik / Mütalaa Etkisi: Öncesinde yeterli düşey uyarı levhası, görünürlük/aydınlatma ve standart eğim-yükseklik geometrisi bulunmadığında; ani frenleme, arkadan çarpma, araç altı/süspansiyon hasarı veya özellikle motosiklet/iki tekerlekli taşıtlarda denge kaybı ve savrulma riski doğurabilir. Kasis öncesi/üzeri silik boya ve ıslak/buzlu yüzey, sürtünme ve algı (tepki süresi) koşullarını olumsuz etkiler."
+     },
+     {
+      "bolum": "mutalaa",
+      "metin": "Sis çizgisi — Teknik / Mütalaa Etkisi: Görüş hattının kısaldığı kesimlerde yanal konumlanmayı ve şerit takibini kolaylaştırır; buna karşın silinmiş, kirlenmiş/çamur kaplı veya eksik sis çizgisi ve reflektörleri, sürücünün bankete taşma, kurp dışına çıkma ya da karşı şeride ihlal riskini artırır."
+     },
+     {
+      "bolum": "mutalaa",
+      "metin": "Hukuki ve Takdir Notu: Yoldaki çizgilerin varlığı, silikliği veya eksikliği tek başına kusur oranı üretmez; düşey levhalar, aydınlatma, hava/görüş koşulları, kaplama/sürtünme (μ), hız düzeyi ve iz bulgularıyla birlikte değerlendirilerek somut sorumluluk bakımından Sayın Mahkemenin/Hâkimin takdirine sunulur."
+     },
+     {
+      "bolum": "mutalaa",
+      "metin": "Hukuki ve Takdir Notu: Hız kesici veya sis çizgisinin varlığı, standarda aykırılığı ya da eksikliği tek başına kusur oranı üretmez; düşey levhalar, aydınlatma, hava/görüş koşulları, kaplama/sürtünme (μ), hız düzeyi ve iz bulgularıyla birlikte değerlendirilerek somut sorumluluk bakımından Sayın Mahkemenin/Hâkimin takdirine sunulur."
+     }
+    ]
    },
    "tamamlayicilar": [
     {
@@ -11772,7 +12747,7 @@
    "displayCode": "2.13.",
    "title": "2.13 YOL ELEMANLARI",
    "subTitle": "Durum sınıflandırması",
-   "aranan": "",
+   "aranan": "Aranan : Bu bölümde, yol elemanlarının (banketler, refüjler, kanallar, menfezler, yol kenarı şevleri vb.) yapısal bütünlüğü, işlevselliği ve yönetmeliklere uygun olması.",
    "perEntity": null,
    "sourceRef": {
     "sheet": null,
@@ -11821,115 +12796,115 @@
     {
      "label": "Banket",
      "kod": "YEL-01",
-     "nedensellik": "",
+     "nedensellik": "Taşıt yolu kenarı ile yarma veya dolgu şevi arasında kalan, olağan durumlarda araçların durması, acil manevra yapması veya yaya/bisikletlilerin geçişi için düzenlenen şerittir. Karayolları Tasarım Standartları’na göre uygun genişlikte ve taşıma gücünde teşkil edilmelidir.",
      "row": 503
     },
     {
      "label": "Orta refüj",
      "kod": "YEL-02",
-     "nedensellik": "",
+     "nedensellik": "Karşılıklı gelen taşıt yollarını (veya ana yolla yan yolları) birbirinden ayıran, bitkilendirilmiş veya kaplanmış emniyet kuşağıdır. Karşı yönlü şerit ihlallerini önlemek amacıyla standartlara uygun tasarlanmalıdır.",
      "row": 504
     },
     {
      "label": "Yan refüj",
      "kod": "YEL-03",
-     "nedensellik": "",
+     "nedensellik": "Karşılıklı gelen taşıt yollarını (veya ana yolla yan yolları) birbirinden ayıran, bitkilendirilmiş veya kaplanmış emniyet kuşağıdır. Karşı yönlü şerit ihlallerini önlemek amacıyla standartlara uygun tasarlanmalıdır.",
      "row": 505
     },
     {
      "label": "Bordür",
      "kod": "YEL-04",
-     "nedensellik": "",
+     "nedensellik": "Taşıt yolunu kaldırım, refüj veya banketten ayıran, yüzey suyunu drenaja yönlendiren taş veya beton elemandır. Görüş geometrisini bozmayacak yükseklikte tesis edilmelidir.",
      "row": 506
     },
     {
      "label": "Kaldırım / yaya yolu",
      "kod": "YEL-05",
-     "nedensellik": "",
+     "nedensellik": "Kentsel alanlarda taşıt yolunun kenarında yaya güvenliğini sağlamak amacıyla kot farkıyla ayrılmış yürüme alanıdır. Kesintisiz ve engelsiz olmalıdır.",
      "row": 507
     },
     {
      "label": "Bisiklet yolu / bisiklet şeridi",
      "kod": "YEL-06",
-     "nedensellik": "",
+     "nedensellik": "Bisikletli kullanıcıların motorlu araç trafiğinden fiziksel veya çizgisel olarak ayrılmış, güvenli sirkülasyonunu sağlamak üzere tasarlanan özel yol kesimidir. Tasarım hızına ve yatay/düşey işaretleme standartlarına uygun olarak tesis edilmelidir.",
      "row": 508
     },
     {
      "label": "Trafik adası",
      "kod": "YEL-07",
-     "nedensellik": "",
+     "nedensellik": "Kavşaklarda veya kesişimlerde akışları düzenlemek, çatışma noktalarını azaltmak için yapılan fiziki adalardır.",
      "row": 509
     },
     {
      "label": "Kanalize edici ada",
      "kod": "YEL-08",
-     "nedensellik": "",
+     "nedensellik": "Kavşak kollarında veya dönel kavşak girişlerinde trafik akışını belirli yönlere sevk etmek, çatışma alanlarını azaltmak ve araçların hızını geometrik olarak denetlemek amacıyla yapılan fiziki veya boyalı adalardır.",
      "row": 510
     },
     {
      "label": "Otokorkuluk / çelik bariyer",
      "kod": "YEL-09",
-     "nedensellik": "",
+     "nedensellik": "Araçların yoldan çıkmasını, şevlere düşmesini veya karşı şeride geçmesini önleyen esnek veya rijit koruma sistemleridir. EN 1317 standartlarına göre tesis edilmelidir.",
      "row": 511
     },
     {
      "label": "Beton bariyer / ayırıcı",
      "kod": "YEL-10",
-     "nedensellik": "",
+     "nedensellik": "Araçların yoldan çıkmasını, şevlere düşmesini veya karşı şeride geçmesini önleyen esnek veya rijit koruma sistemleridir. EN 1317 standartlarına göre tesis edilmelidir.",
      "row": 512
     },
     {
      "label": "Yaya korkuluğu / koruyucu korkuluk",
      "kod": "YEL-11",
-     "nedensellik": "",
+     "nedensellik": "Yaya yolları kenarında veya köprülerde yayaların taşıt yoluna düşmesini/girmesini önleyen düşey güvenlik bariyerleridir.",
      "row": 513
     },
     {
      "label": "Drenaj kanalı / yağmur suyu elemanı",
      "kod": "YEL-12",
-     "nedensellik": "",
+     "nedensellik": "Yüzey sularını yoldan uzaklaştıran hidrolik altyapı unsurlarıdır. Suda kayma (hydroplaning) riskini önleyecek aralıklarla tasarlanmalıdır.",
      "row": 514
     },
     {
      "label": "Menfez / yol altı drenaj elemanı",
      "kod": "YEL-13",
-     "nedensellik": "",
+     "nedensellik": "Karayolu güzergâhının bir ucundan diğer ucuna su akışını sağlamak veya dere yataklarını kesmek amacıyla yol platformunun altına yerleştirilen hidrolik sanat yapısıdır (boru veya kutu menfezler).",
      "row": 515
     },
     {
      "label": "Şev / yarma / dolgu sınırı",
      "kod": "YEL-14",
-     "nedensellik": "",
+     "nedensellik": "Yol platformunun oluşturulması için kazılan veya doldurulan şev yüzeyleridir. Zemin mekaniği standartlarına uygun eğimde olmalıdır.",
      "row": 516
     },
     {
      "label": "Delinatör / fiziksel yönlendirme elemanı",
      "kod": "YEL-15",
-     "nedensellik": "",
+     "nedensellik": "Sürücülere güzergâhın sınırlarını ve yönünü gece/gündüz bildiren reflektörlü yönlendirme elemanlarıdır.",
      "row": 517
     },
     {
      "label": "Esnek / sabit ayırıcı eleman",
      "kod": "YEL-16",
-     "nedensellik": "",
+     "nedensellik": "Trafik akış yönlerini veya şeritleri birbirinden fiziksel olarak ayıran, darbe sönümleme özelliğine (esnek) veya rijit yapıya (sabit) sahip yönlendirici altyapı unsurlarıdır.",
      "row": 518
     },
     {
      "label": "Acil kaçış / güvenlik alanı",
      "kod": "YEL-17",
-     "nedensellik": "",
+     "nedensellik": "Kritik inişlerde fren arızası yaşayan araçların güvenle durması veya sığınması için ayrılan ceplerdir.",
      "row": 519
     },
     {
      "label": "Diğer yol elemanı",
      "kod": "YEL-18",
-     "nedensellik": "",
+     "nedensellik": "Yukarıdaki standart sınıflamalara girmeyen ancak kaza mahallinin fiziki yapısında yer alan özel amaçlı tahkimat, istinat duvarı, ses bariyeri veya yol donatı elemanlarıdır.",
      "row": 520
     },
     {
      "label": "Yol elemanı bulunmuyor",
      "kod": "YEL-19",
-     "nedensellik": "",
+     "nedensellik": "İnceleme konusu kesimde karayolu altyapısını destekleyen, güvenliği artıran veya yönlendiren herhangi bir ikincil yol elemanının (banket, bariyer, ada vb.) hiç tesis edilmemiş olduğu durumu ifade eder.",
      "row": 521
     },
     {
@@ -11946,7 +12921,7 @@
    "st02": {
     "tanim": "Yol elemanları; yolun güvenli ve düzenli kullanımını sağlamak, trafik hareketlerini ayırmak, yönlendirmek, sınırlandırmak veya yol kullanıcılarını korumak amacıyla yol platformu üzerinde, kenarında veya yakın çevresinde bulunan fiziksel ve işlevsel unsurlardır. İncelemede her yol elemanının türü, konumu, amacı, fiziksel durumu, sürekliliği, işlevsel yeterliliği ve olay mekanizmasıyla ilişkisi ayrı değerlendirilir.",
     "tanimEk": [],
-    "aranan": "",
+    "aranan": "Aranan : Bu bölümde, yol elemanlarının (banketler, refüjler, kanallar, menfezler, yol kenarı şevleri vb.) yapısal bütünlüğü, işlevselliği ve yönetmeliklere uygun olması.",
     "secenekler": [],
     "nedensellikAdedi": {
      "metin": "Yol elemanlarında sabit bir nedensellik sayısı yoktur. Olay alanında bulunan her bağımsız yol elemanı kendi nedenselliğini oluşturabilir. Bir yol elemanının bulunmaması, hatalı konumlandırılması, fiziksel olarak bozulması veya işlevini yeterince yerine getirememesi de ayrıca incelenmesi gereken nedensellik oluşturabilir. Birden fazla yol elemanının etkisinin kaza eylem alanında birleşmesi hâlinde ortak nedensellik oluşabilir.",
@@ -12013,7 +12988,7 @@
      }
     },
     "nedensellikTanimi": "Yol elemanına ilişkin nedensellik, elemanın belirli bir trafik veya güvenlik işlevini yerine getirmek üzere yol üzerinde veya yol çevresinde oluşturulması ve kullanıma alınmasıyla başlar; elemanın fiziksel varlığı ve kendisine yüklenen işlev devam ettiği sürece sürer. Elemanın aşınması, bozulması, yer değiştirmesi, kısmen ortadan kalkması, işlevsel yeterliliğini kaybetmesi veya yol ve trafik düzenindeki değişiklik nedeniyle mevcut ihtiyacı karşılayamaz hâle gelmesi nedenselliğin niteliğini değiştirebilir ve yeni bir nedensellik oluşturabilir. Elemanın kaldırılması, yenilenmesi, işlevinin ortadan kalkması veya başka bir yol düzenlemesiyle değiştirilmesiyle mevcut yol elemanına ilişkin nedensellik sona erer. Birden fazla yol elemanına ilişkin nedenselliğin kaza eylem alanında zaman, mekân ve etki bakımından kesişerek birbirini tamamlaması veya birlikte sonuç üretmesi hâlinde ortak nedensellik oluşabilir.",
-    "nedensellikBagi": "",
+    "nedensellikBagi": "Nedensellik Bağı : Yol elemanlarının kusurlu olması (bozuk banket, tıkalı menfez, çökme vb.) nedeniyle sürücünün direksiyon hakimiyetini kaybetmesi, aracın yoldan çıkması veya su birikintisi nedeniyle kayması gibi olaylarda nedensellik bağı oluşur.",
     "dereceler": [
      {
       "ad": "Bağ yok",
@@ -12057,133 +13032,133 @@
      {
       "kod": "YEL-01",
       "ad": "Banket",
-      "aciklama": "",
+      "aciklama": "Taşıt yolu kenarı ile yarma veya dolgu şevi arasında kalan, olağan durumlarda araçların durması, acil manevra yapması veya yaya/bisikletlilerin geçişi için düzenlenen şerittir. Karayolları Tasarım Standartları’na göre uygun genişlikte ve taşıma gücünde teşkil edilmelidir.",
       "grup": "",
       "row": 503
      },
      {
       "kod": "YEL-02",
       "ad": "Orta refüj",
-      "aciklama": "",
+      "aciklama": "Karşılıklı gelen taşıt yollarını (veya ana yolla yan yolları) birbirinden ayıran, bitkilendirilmiş veya kaplanmış emniyet kuşağıdır. Karşı yönlü şerit ihlallerini önlemek amacıyla standartlara uygun tasarlanmalıdır.",
       "grup": "",
       "row": 504
      },
      {
       "kod": "YEL-03",
       "ad": "Yan refüj",
-      "aciklama": "",
+      "aciklama": "Karşılıklı gelen taşıt yollarını (veya ana yolla yan yolları) birbirinden ayıran, bitkilendirilmiş veya kaplanmış emniyet kuşağıdır. Karşı yönlü şerit ihlallerini önlemek amacıyla standartlara uygun tasarlanmalıdır.",
       "grup": "",
       "row": 505
      },
      {
       "kod": "YEL-04",
       "ad": "Bordür",
-      "aciklama": "",
+      "aciklama": "Taşıt yolunu kaldırım, refüj veya banketten ayıran, yüzey suyunu drenaja yönlendiren taş veya beton elemandır. Görüş geometrisini bozmayacak yükseklikte tesis edilmelidir.",
       "grup": "",
       "row": 506
      },
      {
       "kod": "YEL-05",
       "ad": "Kaldırım / yaya yolu",
-      "aciklama": "",
+      "aciklama": "Kentsel alanlarda taşıt yolunun kenarında yaya güvenliğini sağlamak amacıyla kot farkıyla ayrılmış yürüme alanıdır. Kesintisiz ve engelsiz olmalıdır.",
       "grup": "",
       "row": 507
      },
      {
       "kod": "YEL-06",
       "ad": "Bisiklet yolu / bisiklet şeridi",
-      "aciklama": "",
+      "aciklama": "Bisikletli kullanıcıların motorlu araç trafiğinden fiziksel veya çizgisel olarak ayrılmış, güvenli sirkülasyonunu sağlamak üzere tasarlanan özel yol kesimidir. Tasarım hızına ve yatay/düşey işaretleme standartlarına uygun olarak tesis edilmelidir.",
       "grup": "",
       "row": 508
      },
      {
       "kod": "YEL-07",
       "ad": "Trafik adası",
-      "aciklama": "",
+      "aciklama": "Kavşaklarda veya kesişimlerde akışları düzenlemek, çatışma noktalarını azaltmak için yapılan fiziki adalardır.",
       "grup": "",
       "row": 509
      },
      {
       "kod": "YEL-08",
       "ad": "Kanalize edici ada",
-      "aciklama": "",
+      "aciklama": "Kavşak kollarında veya dönel kavşak girişlerinde trafik akışını belirli yönlere sevk etmek, çatışma alanlarını azaltmak ve araçların hızını geometrik olarak denetlemek amacıyla yapılan fiziki veya boyalı adalardır.",
       "grup": "",
       "row": 510
      },
      {
       "kod": "YEL-09",
       "ad": "Otokorkuluk / çelik bariyer",
-      "aciklama": "",
+      "aciklama": "Araçların yoldan çıkmasını, şevlere düşmesini veya karşı şeride geçmesini önleyen esnek veya rijit koruma sistemleridir. EN 1317 standartlarına göre tesis edilmelidir.",
       "grup": "",
       "row": 511
      },
      {
       "kod": "YEL-10",
       "ad": "Beton bariyer / ayırıcı",
-      "aciklama": "",
+      "aciklama": "Araçların yoldan çıkmasını, şevlere düşmesini veya karşı şeride geçmesini önleyen esnek veya rijit koruma sistemleridir. EN 1317 standartlarına göre tesis edilmelidir.",
       "grup": "",
       "row": 512
      },
      {
       "kod": "YEL-11",
       "ad": "Yaya korkuluğu / koruyucu korkuluk",
-      "aciklama": "",
+      "aciklama": "Yaya yolları kenarında veya köprülerde yayaların taşıt yoluna düşmesini/girmesini önleyen düşey güvenlik bariyerleridir.",
       "grup": "",
       "row": 513
      },
      {
       "kod": "YEL-12",
       "ad": "Drenaj kanalı / yağmur suyu elemanı",
-      "aciklama": "",
+      "aciklama": "Yüzey sularını yoldan uzaklaştıran hidrolik altyapı unsurlarıdır. Suda kayma (hydroplaning) riskini önleyecek aralıklarla tasarlanmalıdır.",
       "grup": "",
       "row": 514
      },
      {
       "kod": "YEL-13",
       "ad": "Menfez / yol altı drenaj elemanı",
-      "aciklama": "",
+      "aciklama": "Karayolu güzergâhının bir ucundan diğer ucuna su akışını sağlamak veya dere yataklarını kesmek amacıyla yol platformunun altına yerleştirilen hidrolik sanat yapısıdır (boru veya kutu menfezler).",
       "grup": "",
       "row": 515
      },
      {
       "kod": "YEL-14",
       "ad": "Şev / yarma / dolgu sınırı",
-      "aciklama": "",
+      "aciklama": "Yol platformunun oluşturulması için kazılan veya doldurulan şev yüzeyleridir. Zemin mekaniği standartlarına uygun eğimde olmalıdır.",
       "grup": "",
       "row": 516
      },
      {
       "kod": "YEL-15",
       "ad": "Delinatör / fiziksel yönlendirme elemanı",
-      "aciklama": "",
+      "aciklama": "Sürücülere güzergâhın sınırlarını ve yönünü gece/gündüz bildiren reflektörlü yönlendirme elemanlarıdır.",
       "grup": "",
       "row": 517
      },
      {
       "kod": "YEL-16",
       "ad": "Esnek / sabit ayırıcı eleman",
-      "aciklama": "",
+      "aciklama": "Trafik akış yönlerini veya şeritleri birbirinden fiziksel olarak ayıran, darbe sönümleme özelliğine (esnek) veya rijit yapıya (sabit) sahip yönlendirici altyapı unsurlarıdır.",
       "grup": "",
       "row": 518
      },
      {
       "kod": "YEL-17",
       "ad": "Acil kaçış / güvenlik alanı",
-      "aciklama": "",
+      "aciklama": "Kritik inişlerde fren arızası yaşayan araçların güvenle durması veya sığınması için ayrılan ceplerdir.",
       "grup": "",
       "row": 519
      },
      {
       "kod": "YEL-18",
       "ad": "Diğer yol elemanı",
-      "aciklama": "",
+      "aciklama": "Yukarıdaki standart sınıflamalara girmeyen ancak kaza mahallinin fiziki yapısında yer alan özel amaçlı tahkimat, istinat duvarı, ses bariyeri veya yol donatı elemanlarıdır.",
       "grup": "",
       "row": 520
      },
      {
       "kod": "YEL-19",
       "ad": "Yol elemanı bulunmuyor",
-      "aciklama": "",
+      "aciklama": "İnceleme konusu kesimde karayolu altyapısını destekleyen, güvenliği artıran veya yönlendiren herhangi bir ikincil yol elemanının (banket, bariyer, ada vb.) hiç tesis edilmemiş olduğu durumu ifade eder.",
       "grup": "",
       "row": 521
      },
@@ -12439,8 +13414,8 @@
       "row": 508
      }
     ],
-    "sonuc": "",
-    "sorumlular": "",
+    "sonuc": "Sonuç : Bu bölüm, yol elemanlarının kazadaki rolüne dair kesin bir sonuca ulaşır. Yol elemanlarının durumu ile olayın oluşumu arasında doğrudan bir bağ olup olmadığı net bir ifadeyle belirtilir. Gelecekte benzer olayların yaşanmaması için alınması gereken önlemlere dair tavsiyeler (örn. \"Yol elemanlarında acil onarım çalışması yapılması önerilir.\").",
+    "sorumlular": "Sorumlular: Yol Bakım ve İşletme: Yolun bakım ve onarımından sorumlu olan kamu kurumu (Karayolları Genel Müdürlüğü, belediye vb.). İnşaat/Onarım Şirketleri: Yolun yapımını veya en son onarımını gerçekleştiren özel şirketler. Sürücüler: Yol elemanlarının kusurlu olmasına rağmen dikkatsiz araç kullanma. Diğer: Olay yeriyle ilgili diğer sorumlu olabilecek kişi veya kurumlar.",
     "tespitYontemi": "",
     "ekDosyaMetinleri": {},
     "headers": {
@@ -12462,7 +13437,12 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "mutalaa",
+      "metin": "SERES TEKNİK ST-02 metodolojisinde, listede yer alan yol elemanlarının eksikliği, hasarlı olması veya standart dışılığı doğrudan \"Dışsal Fiziksel Kısıt ve Algılama/Manevra Engeli\" olarak ele alınır. Bilirkişi, soyut kusur oranları vermek yerine eksik unsurun sürücünün kullanılabilir süre ve kaçınma koridoru üzerindeki fiziksel etkisini ortaya koyar:\n1. Tespit ve Maddi Gerçek\nDosya kapsamındaki olay yeri incelemeleri, kroki ve fotoğraflar neticesinde; kaza mahallindeki karayolu kesiminde [İlgili Yol Elemanı: Örn. Banket / Oto Korkuluk / Delineatör / Drenaj Kanalı / Yaya Korkuluğu] unsurunun bulunmadığı, eksik olduğu veya standartlara aykırı olarak tesis edildiği saptanmıştır.\n2. Teknik ve Fiziksel İlliyet Bağı Analizi (SERES ZMN5 / ÇVNK Entegrasyonu)\nKarayolu altyapı elemanları, sürücünün hata payını ve çevresel riskleri bertaraf eden \"Affedici Sistem\" bileşenleridir. İnceleme konusu olayda söz konusu yol elemanının eksik veya kusurlu olması:\nSürücünün tehlikeyi ilk algılayabileceği geometrik ve optik algılama mesafesini daraltmıştır.\nSürücüye ani bir tehlike karşısında başvuraabileceği fiziksel kaçınma koridorunu (kaçış alanını veya manevra payını) kapatmıştır.\nSürücünün sahip olduğu kullanılabilir zaman penceresini kritik reaksiyon sınırının altına düşürmüştür.\n3. Karşı-Olgusal (ZMN-K) Değerlendirme\nEğer kural ve standartlara uygun olarak [İlgili Yol Elemanı] eksiksiz bir şekilde tesis edilmiş olsaydı; sürücü tehlikeyi daha erken fark edebilecek, aracını güvenli koridorda tutabilecek, çarpışma hızı düşürülebilecek veya kaza tamamen önlenebilecekti.\n4. Sonuç ve Hukuki/Teknik Kanaat\nSürücülere atfedilen soyut \"dikkat ve özen yükümlülüğü\" kuralı, somut olaydaki yol elemanı eksikliğinin yarattığı fiziksel imkânsızlıklar ve kısıtlar göz ardı edilerek uygulanamaz. SERES TEKNİK ST-02 metodolojisi gereği; kazanın oluşumunda idarenin/yapımcı kuruluşun sorumluluğunda olan [İlgili Yol Elemanı] eksikliğinin, sürücünün son andaki kaçınma imkânını doğrudan kısıtlayan tali/asli dışsal etken olduğu teknik ve bilimsel bir gerçeklik olarak mütalaa olunur."
+     }
+    ]
    },
    "tamamlayicilar": [
     {
@@ -14126,7 +15106,12 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "sinif",
+      "metin": "Not: “Hafif–normal–dik” ayrımının daha sonra sabit yüzde sınırlarıyla tanımlanması gerekir; bu aşamada ölçülen gerçek eğim oranının ayrıca kaydedilmesi daha doğru olur."
+     }
+    ]
    },
    "libraryRowCount": 19
   },
@@ -14733,7 +15718,12 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Burada nedensellik derecesi işaretlemenin kendisine değil, işaretlemeyle belirlenen fiziksel bulgunun olay mekanizmasıyla ilişkisine verilir."
+     }
+    ]
    },
    "tamamlayicilar": [
     {
@@ -15110,7 +16100,7 @@
     {
      "label": "Acil durum / özel trafik uyarısı",
      "kod": "ISU-11",
-     "nedensellik": "",
+     "nedensellik": "Acil durum araçlarının (ambulans, itfaiye, polis) diğer sürücüleri ve yayaları uyarmak için kullandığı yüksek sesli uyarı sistemidir.",
      "row": 673
     },
     {
@@ -15345,7 +16335,7 @@
      {
       "kod": "ISU-11",
       "ad": "Acil durum / özel trafik uyarısı",
-      "aciklama": "",
+      "aciklama": "Acil durum araçlarının (ambulans, itfaiye, polis) diğer sürücüleri ve yayaları uyarmak için kullandığı yüksek sesli uyarı sistemidir.",
       "grup": "",
       "row": 673
      },
@@ -16084,37 +17074,37 @@
     {
      "label": "Yatay kurp / viraj kaynaklı",
      "kod": "GRŞ-01",
-     "nedensellik": "",
+     "nedensellik": "Keskin veya dar virajlar, yolun devamının görülemediği doğal kör noktalardır. Bu durum, hızın doğru ayarlanmaması halinde yoldan çıkmalara veya kafa kafaya çarpışmalara yol açabilir.",
      "row": 703
     },
     {
      "label": "Düşey kurp / tepe kaynaklı",
      "kod": "GRŞ-02",
-     "nedensellik": "",
+     "nedensellik": "Bir yolun tepe noktası, sürücünün karşı yönden gelen araçları veya tepe noktasından sonraki yolu görmesini engeller. Bu durum, özellikle hızın yüksek olduğu yerlerde ciddi kaza riskleri taşır.",
      "row": 704
     },
     {
      "label": "Bina / yapı kaynaklı",
      "kod": "GRŞ-03",
-     "nedensellik": "",
+     "nedensellik": "Özellikle şehir içinde, kavşaklara yakın veya virajlarda bulunan yüksek binalar ve duvarlar, sürücünün yolun ilerisini veya yan taraftan gelen araçları görmesini engelleyerek kazalara neden olabilir.",
      "row": 705
     },
     {
      "label": "Duvar / çit kaynaklı",
      "kod": "GRŞ-04",
-     "nedensellik": "",
+     "nedensellik": "Özellikle şehir içinde, kavşaklara yakın veya virajlarda bulunan yüksek binalar ve duvarlar, sürücünün yolun ilerisini veya yan taraftan gelen araçları görmesini engelleyerek kazalara neden olabilir.",
      "row": 706
     },
     {
      "label": "Ağaç / bitki örtüsü kaynaklı",
      "kod": "GRŞ-05",
-     "nedensellik": "",
+     "nedensellik": "Yol kenarındaki yoğun ağaçlık alanlar veya yüksek bitki örtüsü, özellikle tabelaları, sinyalleri veya karşıdan gelen araçları gizleyerek görüş açısını kısıtlayabilir.",
      "row": 707
     },
     {
      "label": "Park etmiş araç kaynaklı",
      "kod": "GRŞ-06",
-     "nedensellik": "",
+     "nedensellik": "Yol kenarına uygunsuz park edilmiş araçlar, sürücülerin ve yayaların birbirlerini görmesini engelleyen en yaygın görüş engellerinden biridir.",
      "row": 708
     },
     {
@@ -16126,7 +17116,7 @@
     {
      "label": "Büyük / ağır taşıt kaynaklı",
      "kod": "GRŞ-08",
-     "nedensellik": "",
+     "nedensellik": "Otobüs, kamyon ve tır gibi büyük araçlar, arkalarındaki sürücüler için yolun ilerisini, trafik akışını veya yol kenarındaki işaretleri görmeyi engelleyen hareketli kör noktalar yaratır. Bu durum, takip mesafesi yeterli olmadığında veya şerit değiştirme sırasında kaza riskini artırır.",
      "row": 710
     },
     {
@@ -16298,42 +17288,42 @@
      {
       "kod": "GRŞ-01",
       "ad": "Yatay kurp / viraj kaynaklı",
-      "aciklama": "",
+      "aciklama": "Keskin veya dar virajlar, yolun devamının görülemediği doğal kör noktalardır. Bu durum, hızın doğru ayarlanmaması halinde yoldan çıkmalara veya kafa kafaya çarpışmalara yol açabilir.",
       "grup": "",
       "row": 703
      },
      {
       "kod": "GRŞ-02",
       "ad": "Düşey kurp / tepe kaynaklı",
-      "aciklama": "",
+      "aciklama": "Bir yolun tepe noktası, sürücünün karşı yönden gelen araçları veya tepe noktasından sonraki yolu görmesini engeller. Bu durum, özellikle hızın yüksek olduğu yerlerde ciddi kaza riskleri taşır.",
       "grup": "",
       "row": 704
      },
      {
       "kod": "GRŞ-03",
       "ad": "Bina / yapı kaynaklı",
-      "aciklama": "",
+      "aciklama": "Özellikle şehir içinde, kavşaklara yakın veya virajlarda bulunan yüksek binalar ve duvarlar, sürücünün yolun ilerisini veya yan taraftan gelen araçları görmesini engelleyerek kazalara neden olabilir.",
       "grup": "",
       "row": 705
      },
      {
       "kod": "GRŞ-04",
       "ad": "Duvar / çit kaynaklı",
-      "aciklama": "",
+      "aciklama": "Özellikle şehir içinde, kavşaklara yakın veya virajlarda bulunan yüksek binalar ve duvarlar, sürücünün yolun ilerisini veya yan taraftan gelen araçları görmesini engelleyerek kazalara neden olabilir.",
       "grup": "",
       "row": 706
      },
      {
       "kod": "GRŞ-05",
       "ad": "Ağaç / bitki örtüsü kaynaklı",
-      "aciklama": "",
+      "aciklama": "Yol kenarındaki yoğun ağaçlık alanlar veya yüksek bitki örtüsü, özellikle tabelaları, sinyalleri veya karşıdan gelen araçları gizleyerek görüş açısını kısıtlayabilir.",
       "grup": "",
       "row": 707
      },
      {
       "kod": "GRŞ-06",
       "ad": "Park etmiş araç kaynaklı",
-      "aciklama": "",
+      "aciklama": "Yol kenarına uygunsuz park edilmiş araçlar, sürücülerin ve yayaların birbirlerini görmesini engelleyen en yaygın görüş engellerinden biridir.",
       "grup": "",
       "row": 708
      },
@@ -16347,7 +17337,7 @@
      {
       "kod": "GRŞ-08",
       "ad": "Büyük / ağır taşıt kaynaklı",
-      "aciklama": "",
+      "aciklama": "Otobüs, kamyon ve tır gibi büyük araçlar, arkalarındaki sürücüler için yolun ilerisini, trafik akışını veya yol kenarındaki işaretleri görmeyi engelleyen hareketli kör noktalar yaratır. Bu durum, takip mesafesi yeterli olmadığında veya şerit değiştirme sırasında kaza riskini artırır.",
       "grup": "",
       "row": 710
      },
@@ -17136,13 +18126,13 @@
     {
      "label": "Yol yapım çalışması",
      "kod": "YÇL-01",
-     "nedensellik": "",
+     "nedensellik": "Yolun genişletilmesi, yeni bir güzergâhın inşa edilmesi gibi büyük ölçekli ve uzun süreli çalışmalardır. Bu tür çalışmalar, şerit daralmalarına, yönlendirme değişikliklerine ve trafik akışında beklenmedik yavaşlamalara neden olarak kaza riskini artırabilir.",
      "row": 743
     },
     {
      "label": "Bakım / onarım çalışması",
      "kod": "YÇL-02",
-     "nedensellik": "",
+     "nedensellik": "Yol yüzeyinde oluşan ani hasarların (örneğin, çukurlar veya çökmeler) giderilmesi için yapılan acil müdahalelerdir. Genellikle beklenmedik bir şekilde ortaya çıkar ve uygun işaretleme yapılmaması durumunda ciddi kaza riski taşır.",
      "row": 744
     },
     {
@@ -17172,7 +18162,7 @@
     {
      "label": "Temizlik / bakım faaliyeti",
      "kod": "YÇL-07",
-     "nedensellik": "",
+     "nedensellik": "Yolun mevcut durumunu korumak amacıyla yapılan rutin ve kısa süreli işlerdir. Örneğin, yol çizgilerinin yenilenmesi, küçük çatlakların onarılması veya yol kenarındaki otların kesilmesi gibi. Bu çalışmalar genellikle trafik akışını az etkiler ancak yine de sürücülerin dikkatli olması gerekir.",
      "row": 749
     },
     {
@@ -17232,7 +18222,7 @@
     {
      "label": "Diğer",
      "kod": "YÇL-17",
-     "nedensellik": "",
+     "nedensellik": "Yukarıdaki tanımlara uymayan, ancak kaza yerindeki mevcut diğer çalışmaları belirtmek için kullanılır (örneğin, acil durum kurtarma operasyonları, trafik kazası sonrası temizlik çalışmaları).",
      "row": 759
     },
     {
@@ -17316,7 +18306,7 @@
      }
     },
     "nedensellikTanimi": "Yol çalışmasına ilişkin nedensellik, çalışma faaliyetinin yolun normal fiziksel yapısını, kullanılabilir alanını veya trafik düzenini etkilemeye başlamasıyla başlar; çalışma ve çalışmanın trafik üzerindeki fiziksel veya işlevsel etkileri devam ettiği sürece sürer. Çalışmanın ilerlemesiyle şeritlerin kapanması veya açılması, trafik yönünün değiştirilmesi, yüzeyin bozulması veya yenilenmesi, çalışma araçlarının konum değiştirmesi ve geçici işaretlemelerin değiştirilmesi mevcut nedensellikleri değiştirebilir veya yeni nedensellikler oluşturabilir. Çalışmanın fiilen sona ermesi tek başına yol çalışmasına bağlı bütün nedensellikleri sona erdirmez; çalışma sonrasında kalan yüzey bozukluğu, malzeme, işaretleme, engel veya geçici trafik düzeni varlığını sürdürüyorsa bunların nedenselliği kendi koşulları ortadan kalkıncaya kadar devam eder. Yolun normal ve güvenli trafik düzenine tamamen döndürülmesiyle yol çalışmasına ilişkin nedensellik sona erer.",
-    "nedensellikBagi": "",
+    "nedensellikBagi": "Nedensellik Bağı: İdare/Yüklenicinin, çalışma alanını trafiğe açarken gerekli hayati güvenlik önlemlerini (geçici işaretleme) alma yükümlülüğünü ihlal etmesiyle başlar. Eksik işaretleme, sürücünün aniden ve tehlikeli bir şekilde hızını normatif olarak düşürme davranışını engellediği için kazaya doğrudan etki etmiştir.",
     "dereceler": [
      {
       "ad": "Bağ yok",
@@ -17360,14 +18350,14 @@
      {
       "kod": "YÇL-01",
       "ad": "Yol yapım çalışması",
-      "aciklama": "",
+      "aciklama": "Yolun genişletilmesi, yeni bir güzergâhın inşa edilmesi gibi büyük ölçekli ve uzun süreli çalışmalardır. Bu tür çalışmalar, şerit daralmalarına, yönlendirme değişikliklerine ve trafik akışında beklenmedik yavaşlamalara neden olarak kaza riskini artırabilir.",
       "grup": "",
       "row": 743
      },
      {
       "kod": "YÇL-02",
       "ad": "Bakım / onarım çalışması",
-      "aciklama": "",
+      "aciklama": "Yol yüzeyinde oluşan ani hasarların (örneğin, çukurlar veya çökmeler) giderilmesi için yapılan acil müdahalelerdir. Genellikle beklenmedik bir şekilde ortaya çıkar ve uygun işaretleme yapılmaması durumunda ciddi kaza riski taşır.",
       "grup": "",
       "row": 744
      },
@@ -17402,7 +18392,7 @@
      {
       "kod": "YÇL-07",
       "ad": "Temizlik / bakım faaliyeti",
-      "aciklama": "",
+      "aciklama": "Yolun mevcut durumunu korumak amacıyla yapılan rutin ve kısa süreli işlerdir. Örneğin, yol çizgilerinin yenilenmesi, küçük çatlakların onarılması veya yol kenarındaki otların kesilmesi gibi. Bu çalışmalar genellikle trafik akışını az etkiler ancak yine de sürücülerin dikkatli olması gerekir.",
       "grup": "",
       "row": 749
      },
@@ -17472,7 +18462,7 @@
      {
       "kod": "YÇL-17",
       "ad": "Diğer",
-      "aciklama": "",
+      "aciklama": "Yukarıdaki tanımlara uymayan, ancak kaza yerindeki mevcut diğer çalışmaları belirtmek için kullanılır (örneğin, acil durum kurtarma operasyonları, trafik kazası sonrası temizlik çalışmaları).",
       "grup": "",
       "row": 759
      },
@@ -18077,7 +19067,7 @@
     {
      "label": "Koni / duba / delineatör mevcut",
      "kod": "YÇİ-07",
-     "nedensellik": "",
+     "nedensellik": "Yol çalışmasının, koni, bariyer, uyarı levhası ve benzeri fiziki işaretlerle belirtildiği durumlardır. Bu işaretler, sürücüleri tehlikeli alandan uzak tutmayı ve yavaşlamalarını sağlamayı amaçlar.",
      "row": 789
     },
     {
@@ -18107,13 +19097,13 @@
     {
      "label": "İşaretleme tam ve süreklilik gösteriyor",
      "kod": "YÇİ-12",
-     "nedensellik": "",
+     "nedensellik": "Yol çalışması alanının, ilgili mevzuat ve standartlara (örneğin, Karayolları Genel Müdürlüğü standartları) uygun olarak eksiksiz bir şekilde işaretlenmiş olmasıdır. Tam işaretleme, sürücü güvenliğini en üst düzeye çıkarmayı hedefler.",
      "row": 794
     },
     {
      "label": "İşaretleme eksik",
      "kod": "YÇİ-13",
-     "nedensellik": "",
+     "nedensellik": "Yol çalışması alanındaki işaretlemelerin, standartlara göre yetersiz veya noksan olması durumudur. Bu durum, sürücülerin çalışmadan haberdar olmasını engelleyebilir ve bu nedenle bir kazanın oluşmasında doğrudan kusur sebebi olabilir.",
      "row": 795
     },
     {
@@ -18155,7 +19145,7 @@
     {
      "label": "İşaretleme bulunmuyor",
      "kod": "YÇİ-20",
-     "nedensellik": "",
+     "nedensellik": "Yolda devam eden bir çalışmanın, herhangi bir fiziki işaretleme veya uyarı levhası ile belirtilmemiş olmasıdır. Bu, en tehlikeli durumdur ve kazanın oluşumunda işi yapan kuruluş veya kişinin doğrudan kusurlu bulunmasına yol açabilir.",
      "row": 802
     },
     {
@@ -18336,7 +19326,7 @@
      {
       "kod": "YÇİ-07",
       "ad": "Koni / duba / delineatör mevcut",
-      "aciklama": "",
+      "aciklama": "Yol çalışmasının, koni, bariyer, uyarı levhası ve benzeri fiziki işaretlerle belirtildiği durumlardır. Bu işaretler, sürücüleri tehlikeli alandan uzak tutmayı ve yavaşlamalarını sağlamayı amaçlar.",
       "grup": "",
       "row": 789
      },
@@ -18371,14 +19361,14 @@
      {
       "kod": "YÇİ-12",
       "ad": "İşaretleme tam ve süreklilik gösteriyor",
-      "aciklama": "",
+      "aciklama": "Yol çalışması alanının, ilgili mevzuat ve standartlara (örneğin, Karayolları Genel Müdürlüğü standartları) uygun olarak eksiksiz bir şekilde işaretlenmiş olmasıdır. Tam işaretleme, sürücü güvenliğini en üst düzeye çıkarmayı hedefler.",
       "grup": "",
       "row": 794
      },
      {
       "kod": "YÇİ-13",
       "ad": "İşaretleme eksik",
-      "aciklama": "",
+      "aciklama": "Yol çalışması alanındaki işaretlemelerin, standartlara göre yetersiz veya noksan olması durumudur. Bu durum, sürücülerin çalışmadan haberdar olmasını engelleyebilir ve bu nedenle bir kazanın oluşmasında doğrudan kusur sebebi olabilir.",
       "grup": "",
       "row": 795
      },
@@ -18427,7 +19417,7 @@
      {
       "kod": "YÇİ-20",
       "ad": "İşaretleme bulunmuyor",
-      "aciklama": "",
+      "aciklama": "Yolda devam eden bir çalışmanın, herhangi bir fiziki işaretleme veya uyarı levhası ile belirtilmemiş olmasıdır. Bu, en tehlikeli durumdur ve kazanın oluşumunda işi yapan kuruluş veya kişinin doğrudan kusurlu bulunmasına yol açabilir.",
       "grup": "",
       "row": 802
      },
@@ -20390,13 +21380,13 @@
     {
      "label": "Yetersiz aydınlatma",
      "kod": "AYD-05",
-     "nedensellik": "",
+     "nedensellik": "Yetersiz aydınlatma, sürücünün yol üzerindeki bir engeli (yaya, park etmiş araç, hayvan vb.) algılaması için gerekli olan görüş mesafesini azaltır. Eğer aydınlatma yetersizliği nedeniyle engel, duruş mesafesinden daha yakın bir noktada algılanmışsa, nedensellik bağı kurulabilir.",
      "row": 867
     },
     {
      "label": "Düzensiz / homojen olmayan aydınlatma",
      "kod": "AYD-06",
-     "nedensellik": "",
+     "nedensellik": "Yol yüzeyinin her yerinin eşit derecede aydınlatılıp aydınlatılmadığı. Düzensiz aydınlatma, sürücünün görmesini zorlaştıracak karanlık noktalar oluşturabilir.",
      "row": 868
     },
     {
@@ -20420,7 +21410,7 @@
     {
      "label": "Aşırı aydınlatma / kamaşma",
      "kod": "AYD-10",
-     "nedensellik": "",
+     "nedensellik": "Karşı yönden gelen araç farlarının yarattığı parlama (glare) veya yol aydınlatmasının hatalı konumlandırılması sonucu oluşan aşırı ışık, sürücünün geçici olarak kör olmasına neden olabilir. Bu durum, anlık görüş kaybı yaratarak kazaya zemin hazırlar.",
      "row": 872
     },
     {
@@ -20609,14 +21599,14 @@
      {
       "kod": "AYD-05",
       "ad": "Yetersiz aydınlatma",
-      "aciklama": "",
+      "aciklama": "Yetersiz aydınlatma, sürücünün yol üzerindeki bir engeli (yaya, park etmiş araç, hayvan vb.) algılaması için gerekli olan görüş mesafesini azaltır. Eğer aydınlatma yetersizliği nedeniyle engel, duruş mesafesinden daha yakın bir noktada algılanmışsa, nedensellik bağı kurulabilir.",
       "grup": "",
       "row": 867
      },
      {
       "kod": "AYD-06",
       "ad": "Düzensiz / homojen olmayan aydınlatma",
-      "aciklama": "",
+      "aciklama": "Yol yüzeyinin her yerinin eşit derecede aydınlatılıp aydınlatılmadığı. Düzensiz aydınlatma, sürücünün görmesini zorlaştıracak karanlık noktalar oluşturabilir.",
       "grup": "",
       "row": 868
      },
@@ -20644,7 +21634,7 @@
      {
       "kod": "AYD-10",
       "ad": "Aşırı aydınlatma / kamaşma",
-      "aciklama": "",
+      "aciklama": "Karşı yönden gelen araç farlarının yarattığı parlama (glare) veya yol aydınlatmasının hatalı konumlandırılması sonucu oluşan aşırı ışık, sürücünün geçici olarak kör olmasına neden olabilir. Bu durum, anlık görüş kaybı yaratarak kazaya zemin hazırlar.",
       "grup": "",
       "row": 872
      },
@@ -20975,7 +21965,12 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "inceleme",
+      "metin": "Buradaki “Arızalı” ile “Yetersiz” özellikle ayrı tutulmalıdır: çalışan bir aydınlatma sistemi teknik olarak arızalı olmayabilir; buna rağmen olay alanında gerekli görme koşullarını sağlamıyorsa yetersiz olabilir."
+     }
+    ]
    },
    "tamamlayicilar": [
     {
@@ -26931,6 +27926,10 @@
      {
       "bolum": "sinif",
       "metin": "Eğim sınıfı yanında ölçülen gerçek eğim oranı (%) ayrıca kaydedilmelidir."
+     },
+     {
+      "bolum": "sinif",
+      "metin": "“Hafif / normal / dik” sınıfları ileride sistem genelinde belirlenecek sabit yüzde eşikleriyle tanımlanmalıdır."
      }
     ],
     "kademeli": "Eğim yönü"
@@ -28635,7 +29634,12 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": [],
+    "ekMetinler": [
+     {
+      "bolum": "sinif",
+      "metin": "“Dar/geniş yarıçaplı” sınıflandırması yalnız başına kullanılmamalı; ölçülen gerçek yarıçap ayrıca kaydedilmelidir."
+     }
+    ],
     "kademeli": "Viraj özelliği"
    },
    "tamamlayicilar": [
@@ -35247,7 +36251,12 @@
      "inceleme": true
     },
     "ekTablolar": [],
-    "ekMetinler": []
+    "ekMetinler": [
+     {
+      "bolum": "derece",
+      "metin": "Bu bölümde nedensellik derecesi öncelikle olay yerinin yeniden kurulmasına etkisi bakımından değerlendirilir."
+     }
+    ]
    },
    "libraryRowCount": 23
   },
