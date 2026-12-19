@@ -62,7 +62,7 @@ function varlikMetni(path: string, label: string, i: number, kind: EntityKind): 
     'markaRenkTipAyrinti.versiyon': ['1.5 dCi Touch', '1846T', 'ABS'][i % 3], 'markaRenkTipAyrinti.uretici': ['Oyak Renault', 'Ford Otosan', 'Honda Motor'][i % 3], 'markaRenkTipAyrinti.ticariTanim': ['Clio Hatchback', 'Cargo Çekici', 'PCX'][i % 3],
     'markaRenkTipAyrinti.ruhsatRengi': ['Beyaz', 'Kırmızı', 'Siyah'][i % 3], 'markaRenkTipAyrinti.fiiliRenk': ['Beyaz', 'Kırmızı', 'Siyah'][i % 3], 'markaRenkTipAyrinti.goruntudeAlgilananRenk': ['Açık gri', 'Kırmızı', 'Siyah'][i % 3],
     adi: k, adSoyad: k, tckn: String(10000000146 + i * 1111 + h(kind) % 1000), dogumTarihi: ['1984-03-12', '1991-11-05', '1976-07-21'][i % 3], cinsiyet: i % 2 ? 'Kadın' : 'Erkek',
-    boy: [178, 165, 182][i % 3], kilo: [82, 61, 90][i % 3], tenGozRengi: ['Buğday / Kahverengi', 'Beyaz / Yeşil', 'Esmer / Siyah'][i % 3], belgeDurumu: ['Var — B sınıfı', 'Var — B, C sınıfı', 'Var — A2, B sınıfı'][i % 3],
+    boy: [178, 165, 182][i % 3], kilo: [82, 61, 90][i % 3], tenGozRengi: ['Buğday / Kahverengi', 'Beyaz / Yeşil', 'Esmer / Siyah'][i % 3], belgeDurumu: ['Belgesi var', 'Belge yetersiz', 'Belgesi var'][i % 3],
     belgeIlcesi: ['Çankaya', 'Keçiören', 'Yenimahalle'][i % 3], belgeNo: `06-${384920 + i * 77}`, frenSistemleri: 'Hidrolik çift devreli, ABS',
     kazaSonucu: ['Yaralı', 'Hafif yaralı'][i % 2], kurallar: 'Yaya geçidini kullanmadı', kazaOncesiHareket: 'Yolun karşısına geçiyordu', giysi: 'Koyu renk giysi, yansıtıcı yok',
     alkol: '0,00 promil', kusurlar: 'Kontrolsüz karşıya geçiş', meslek: ['Öğretmen', 'Öğrenci'][i % 2], aractaYer: ['Ön yolcu koltuğu', 'Arka sağ koltuk'][i % 2], guvenlikEkipmani: ['Emniyet kemeri takılı', 'Emniyet kemeri takılı değil'][i % 2],

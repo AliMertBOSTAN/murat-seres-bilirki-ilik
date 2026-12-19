@@ -22,6 +22,14 @@ build_content.py sonunda çalışır; tek başına da çalıştırılabilir (`py
     Kirlenmiş / yabancı madde bulunan) ve tamamlayıcı metni birinci karta eklenir. Eski dosyalarda değer ve kart
     kaydı taşınır (src/model/case.ts › normalizeCase).
   - Taslak kopyalar: yolcu "İniş-biniş anındaki hareketler" ve iz "Lastik İmal" ikinci kopyaları kaldırılır.
+
+19.12.2026 — Sürücü belgesi durumu seçenek listesi
+  Excel'de serbest metindi; adlandırılmış liste "surucu-belge-durumu" (Ayarlar › Listeler'den düzenlenir) ve alan bu
+  listeye bağlanır. Eski serbest değerler normalizeCase'te en yakın seçeneğe çevrilir ("Yeterli Belge" → "Belgesi var").
+
+19.12.2026 — Cinsiyet alanları mevcut cinsiyet listesine bağlanır
+  Excel'de yaya cinsiyet hücresinin listesi (grs-1-i137-m137: ERKEK / KADIN / …) sürücü ve yaya cinsiyet alanlarına
+  bağlanır; liste Ayarlar › Listeler'den düzenlenir (yönetici değişikliği bu listenin üstüne yazılır).
 """
 import json
 import os
@@ -118,6 +126,30 @@ def apply(note=print):
         note("[ürün sahibi] arac: D-R plakası kartının değer etiketi düzeltildi")
 
     _birlestir(note)
+    _belge_durumu(note)
+
+
+CINSIYET_LISTESI = "grs-1-i137-m137"
+SURUCU_BELGE_DURUMU = ["Belgesi var", "Belge yetersiz", "Belgesi yok", "Geçici alımda", "Daimi iptal", "Belirsiz"]
+
+
+def _belge_durumu(note):
+    raw_l, ldata = _oku("content/core/lists/index.json")
+    liste = {"id": "surucu-belge-durumu", "source": "Ürün sahibi kararı (19.12.2026)", "items": SURUCU_BELGE_DURUMU, "usedBy": [], "named": True}
+    if ldata["lists"].get("surucu-belge-durumu", {}).get("items") is None:
+        ldata["lists"]["surucu-belge-durumu"] = liste
+    if _yaz("content/core/lists/index.json", raw_l, ldata):
+        note("[ürün sahibi] listeler: surucu-belge-durumu eklendi")
+    raw_i, idata = _oku("content/core/input-fields.json")
+    for f in idata["grs1"]:
+        if f.get("path") == "suruculer[].belgeDurumu":
+            f["listId"] = "surucu-belge-durumu"
+            f["options"] = None
+        if f.get("path") in ("suruculer[].cinsiyet", "yayalar[].cinsiyet", "yolcular[].cinsiyet"):
+            f["listId"] = CINSIYET_LISTESI
+            f["options"] = None
+    if _yaz("content/core/input-fields.json", raw_i, idata):
+        note("[ürün sahibi] input-fields: sürücü belgesi durumu ve cinsiyet listeye bağlandı")
 
 
 # Kaldırılan kopya → korunan kart (19.12.2026)

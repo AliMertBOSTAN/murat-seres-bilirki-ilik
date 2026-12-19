@@ -29,7 +29,7 @@ import { tamAdresBirlestir } from '@/engine/adres'
 import { listItems, PARTY_LABELS, INPUT_FIELDS, FACTOR_BY_ID } from '@/content'
 import { getPath } from '@/engine/path'
 import { weekdayTR, formatDateTR, formatTimeTR } from '@/engine/excel-compat'
-import { Field, TextInput, ComboInput, Tabs, PageHeader, Badge, Segmented, Bilgi } from '@/ui/primitives'
+import { Field, TextInput, ComboInput, Select, Tabs, PageHeader, Badge, Segmented, Bilgi } from '@/ui/primitives'
 import { alanAciklamasi } from '@/content/alanAciklamalari'
 import { alanEtiketi, cumleDuzeni } from '@/content/alanEtiketleri'
 import { numarasiz } from '@/lib/etiket'
@@ -64,6 +64,8 @@ const YAN_YANA: Record<string, string> = { 'yolCevre.yolSinifi': 'yolCevre.yolTi
 const YAN_YANA_IKINCI = new Set(Object.values(YAN_YANA))
 /** Birden çok seçenek seçilebilen alanlar: değer "A; B; C" metni olarak saklanır (kart her parçayı ayrı sınıflar). */
 const COKLU_SECIMLI = new Set(['yolCevre.havaDurumu'])
+/** Yalnız listeden seçilen alanlar (serbest yazı yok; liste Ayarlar › Listeler'den düzenlenir) */
+const LISTEDEN_SECIM = new Set(['suruculer[].belgeDurumu', 'suruculer[].cinsiyet', 'yayalar[].cinsiyet', 'yolcular[].cinsiyet'])
 const ADRES_BLOGU = new Set(['dosya.ilce', 'kazaYeri.mahalle', 'kazaYeri.adres'])
 const INPUT_LABELS_V: Record<string, string> = Object.fromEntries((INPUT_FIELDS as unknown as { grs1: { path: string; label: string }[] }).grs1.map((x) => [x.path, x.label]))
 
@@ -238,6 +240,7 @@ export function VeriPage() {
         </div>
       )
     }
+    if (options.length > 0 && LISTEDEN_SECIM.has(f.path)) return <Field label={label} bilgi={bilgi} source={source} hint={hint}><Select options={options.map(String)} value={value ?? ''} onChange={(v) => set(v || undefined)} aria-label={label} /></Field>
     if (options.length > 0) return <Field label={label} bilgi={bilgi} source={`${source}${f.listId ? ' ← ' + f.listId : st02 ? ' ← Tanım bloğu' : ''}`} hint={hint}><ComboInput options={options} value={value ?? ''} onChange={set} /></Field>
     return <Field label={label} bilgi={bilgi} source={source} hint={hint}><TextInput value={value ?? ''} onChange={set} type={/modelYili|motorGucu|hiz$|frenUzunlugu|azamiHiz|daireNo|yolcuAdedi|belgeNo|boy$|kilo$/i.test(path) ? 'number' : 'text'} /></Field>
   }

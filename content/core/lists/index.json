@@ -6667,6 +6667,20 @@
    "usedBy": [],
    "named": true,
    "excel": "v2"
+  },
+  "surucu-belge-durumu": {
+   "id": "surucu-belge-durumu",
+   "source": "Ürün sahibi kararı (19.12.2026)",
+   "items": [
+    "Belgesi var",
+    "Belge yetersiz",
+    "Belgesi yok",
+    "Geçici alımda",
+    "Daimi iptal",
+    "Belirsiz"
+   ],
+   "usedBy": [],
+   "named": true
   }
  },
  "usage": [

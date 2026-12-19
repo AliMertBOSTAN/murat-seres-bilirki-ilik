@@ -94,6 +94,7 @@ export function normalizeCase(c: Partial<CaseData>): CaseData {
   }
   yolSinifTipGoc(out)
   birlesenGoc(out)
+  belgeDurumuGoc(out)
   // KGM kara nokta sorusunun seçenekleri veri durumu listesine geçti (17.12.2026): eski "Bilinmiyor" → "BELİRSİZ", "Sorulmadı" → boş.
   // Eski Evet / Hayır cevapları sonuç bildirdiği için korunur (raporda eski cümle kurulur).
   const risk = (out.istatistik as Record<string, unknown>).risk as Record<string, unknown> | undefined
@@ -105,6 +106,32 @@ export function normalizeCase(c: Partial<CaseData>): CaseData {
   }
   for (const e of out.factorEntries) { if (!e.tespit) e.tespit = { yontemler: [], puanlar: [] }; if (!Array.isArray(e.tespit.puanlar)) e.tespit.puanlar = []; if (!Array.isArray(e.tespit.yontemler)) e.tespit.yontemler = [] }
   return out
+}
+
+/**
+ * Sürücü belgesi durumu listeye bağlandı (19.12.2026, urun_sahibi_kararlari.py › SURUCU_BELGE_DURUMU).
+ * Eski serbest metinler en yakın seçeneğe çevrilir; anlaşılmayan değer olduğu gibi kalır (listede ayrıca görünür).
+ */
+export const SURUCU_BELGE_DURUMU = ['Belgesi var', 'Belge yetersiz', 'Belgesi yok', 'Geçici alımda', 'Daimi iptal', 'Belirsiz']
+export function belgeDurumuEsle(v: unknown): unknown {
+  if (typeof v !== 'string' || !v.trim()) return v
+  const t = v.replace(/^\s*\d+[.)]?\s*/, '').trim().toLocaleLowerCase('tr-TR')
+  const tam = SURUCU_BELGE_DURUMU.find((x) => x.toLocaleLowerCase('tr-TR') === t)
+  if (tam) return tam
+  if (/yetersiz|uygun değil|uygunsuz|sınıfı uymuyor/.test(t)) return 'Belge yetersiz'
+  if (/geçici|el kon|alınmış|askı/.test(t)) return 'Geçici alımda'
+  if (/iptal/.test(t)) return 'Daimi iptal'
+  if (/yok|belgesiz|ehliyetsiz/.test(t)) return 'Belgesi yok'
+  if (/belirsiz|bilinmiyor|tespit edilemedi|belirlenemedi/.test(t)) return 'Belirsiz'
+  if (/yeterli|var|geçerli|mevcut/.test(t)) return 'Belgesi var'
+  return v
+}
+function belgeDurumuGoc(out: CaseData) {
+  out.suruculer = out.suruculer.map((s) => {
+    const r = s as Record<string, unknown>
+    const yeni = belgeDurumuEsle(r.belgeDurumu)
+    return yeni === r.belgeDurumu ? s : ({ ...r, belgeDurumu: yeni } as typeof s)
+  })
 }
 
 /**

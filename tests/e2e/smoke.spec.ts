@@ -471,6 +471,24 @@ test.describe('Eski şablon kaldırıldı (yönetici)', () => {
   })
 })
 
+test.describe('Sürücü listeleri', () => {
+  test.beforeEach(async ({ page }) => { await login(page) })
+  test('belge durumu ve cinsiyet yalnız listeden seçilir (Ayarlar › Listeler\'deki listeler)', async ({ page }) => {
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
+    await page.getByRole('tab', { name: /^Sürücüler/ }).click()
+    const belge = page.locator('[id="alan-suruculer[].belgeDurumu"] select')
+    await expect(belge).toHaveValue('Belgesi var') // örnekteki "1. Yeterli Belge" çevrildi
+    for (const s of ['Belgesi var', 'Belge yetersiz', 'Belgesi yok', 'Geçici alımda', 'Daimi iptal', 'Belirsiz']) await expect(belge.locator('option', { hasText: s })).toHaveCount(1)
+    await belge.selectOption('Geçici alımda')
+    await expect(belge).toHaveValue('Geçici alımda')
+    const cins = page.locator('[id="alan-suruculer[].cinsiyet"] select')
+    await expect(cins).toHaveValue('ERKEK')
+    await cins.selectOption('KADIN')
+    await expect(cins).toHaveValue('KADIN')
+  })
+})
+
 test.describe('ST-02 kart çoklu seçimleri', () => {
   test.beforeEach(async ({ page }) => { await login(page) })
   test('delil kodu, somut tespit ve tedbir seçilip geri kaldırılabilir (kod olarak kaydedilen delil kodu dahil)', async ({ page }) => {

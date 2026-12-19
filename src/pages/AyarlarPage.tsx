@@ -575,7 +575,7 @@ const ADLI_LISTE: Record<string, string> = {
   'inceleme-durumu': 'İnceleme durumu', 'hakim-savci-tespit': 'Hâkim / savcı tespiti', sorumlu: 'Sorumlu', 'tespit-yontemi': 'Tespit yöntemi',
   'tespit-dogrulama': 'Tespit doğrulama', 'delil-kodu': 'Delil kodu', 'skala-5': 'Beşli skala', 'gun-skala': 'Gün skalası', siklik: 'Sıklık',
   'yol-kesim': 'KGM yol / kesim no', mahkeme: 'Mahkeme', 'rapor-turu': 'Rapor türü', firma: 'Firma', personel: 'Personel', 'suc-turu': 'Suç türü',
-  il: 'İl', 'inceleme-turu': 'İnceleme türü', 'gorevlendirme-dayanagi': 'Görevlendirme / talep dayanağı', 'st02-derece': 'Nedensellik derecesi', 'gun-durumu-v2': 'Gün durumu',
+  il: 'İl', 'inceleme-turu': 'İnceleme türü', 'gorevlendirme-dayanagi': 'Görevlendirme / talep dayanağı', 'st02-derece': 'Nedensellik derecesi', 'gun-durumu-v2': 'Gün durumu', 'surucu-belge-durumu': 'Sürücü belgesi durumu', 'grs-1-i137-m137': 'Cinsiyet',
 }
 /** Liste → kullanıldığı Veri Girişi alanları ve kartlar (okunur adlarla) */
 const LISTE_KULLANIMI: Map<string, string[]> = (() => {

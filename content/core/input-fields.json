@@ -1839,7 +1839,7 @@
    "label": "4.4-CİNSİYETİ",
    "labelSource": "='Bil List'!M5",
    "labelFromV1": false,
-   "listId": null,
+   "listId": "grs-1-i137-m137",
    "options": null,
    "st02FactorId": null,
    "entityCols": [
@@ -1907,7 +1907,7 @@
    "label": "4.8-SÜRÜCÜ BELGESİ DURUMU",
    "labelSource": "='Bil List'!M9",
    "labelFromV1": false,
-   "listId": null,
+   "listId": "surucu-belge-durumu",
    "options": null,
    "st02FactorId": null,
    "entityCols": [
@@ -4147,7 +4147,7 @@
    "label": "6.4-CİNSİYETİ",
    "labelSource": "='Bil List'!Q5",
    "labelFromV1": false,
-   "listId": null,
+   "listId": "grs-1-i137-m137",
    "options": null,
    "st02FactorId": null,
    "entityCols": [
