@@ -145,3 +145,9 @@ export function aciklamaParagraflari(c: CaseData, ov: Record<string, string>, se
   if (y === undefined && secim === 'itiraz') return legalParagraphs(legalVariant(c.dosya.raporTuru), ov).map((p) => p.trim()).filter(Boolean)
   return bol(doldur(c, y ?? hazirHam(metinTuru(c), secim as HazirSecim, ov)).replace(/ {2,}/g, ' '))
 }
+
+/** Açıklamalar metninin tamamını kaydetmek için dosya yolu ve değer (Açıklamalar sayfasındaki düzenlemeyle aynı yer) */
+export const aciklamaKaydi = (c: CaseData, metin: string): { yol: string; metin: string } => {
+  const secim = aciklamaSecimi(c)
+  return { yol: secim === 'ozel' ? 'rapor.aciklama.metin' : `rapor.aciklama.duzen.${duzenAnahtari(c, secim)}`, metin: kayitMetni(c, metin) }
+}

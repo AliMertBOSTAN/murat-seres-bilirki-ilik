@@ -1,7 +1,7 @@
 import { BELGE_BASLIGI, belgeBasligiVar } from '@/lib/belgeBasligi'
 import { raporBasligi } from '@/lib/mahkeme'
 import { kusurGirildi, type SorumlulukVeri } from '@/modules/sorumluluk/compute'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { kartSayfalari, type SayfaOlcumu } from '@/lib/sayfalama'
 import { ARANMADI_BOLUMU, raporaGirenAranmadilar } from '@/engine/aranma'
 import { aranmadiMi, kartAranmadi } from '@/engine/aranma'
@@ -23,12 +23,14 @@ import { PageHeader, Toggle, Tabs, Badge, Segmented } from '@/ui/primitives'
 import { StatusChip } from '@/ui/StatusChip'
 import { cn } from '@/ui/cn'
 import { formatDateTR, parseNumberTR, eqTR } from '@/engine/excel-compat'
-import { aciklamaParagraflari } from '@/lib/aciklamaMetinleri'
+import { aciklamaKaydi, aciklamaParagraflari } from '@/lib/aciklamaMetinleri'
 import { ENTITY_KINDS, type CaseData } from '@/model/case'
 import type { ModuleDefinition } from '@/modules/types'
 import { bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, modulYeri, raporModulleri, raporSirasi, raporGruplari, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, type RaporEkOgesi } from '@/lib/rapor'
-import { ANA_BOLUMLER, GIRIS_YAZISI, girisYazisiVar, ICINDEKILER_BOLUMU, mahkemeSablonuMu, mahkemeYerZaman, RAPOR_DUZENI, sablonluRaporPlani, soruListesi } from '@/lib/mahkemeSablonu'
+import { ANA_BOLUMLER, GIRIS_YAZISI, girisYazisiVar, ICINDEKILER_BOLUMU, mahkemeSablonuMu, mahkemeYerZaman, RAPOR_DUZENI, sablonluRaporPlani, satirlar, soruListesi } from '@/lib/mahkemeSablonu'
 import { AnaBaslik, Icindekiler, MahkemeKapagi, MahkemeMetinleri, MahkemeSayfaAlti, MahkemeSayfaBasi, RaporBlokGorunumu } from '@/components/MahkemeRapor'
+import { DuzenBaglami, EkYazilar, useYerindeYaz, Yazi, YaziEkle } from '@/components/OnizlemeDuzenle'
+import { bolumYeri, gorunen, kartYeri, satirlariDuzelt, satirYeri, yaziHaritasi, yerAdi, type Duzeltme, type EkYazi } from '@/lib/onizlemeDuzeni'
 import { useEkUrl } from '@/components/EkListesi'
 import { boyutMetni } from '@/lib/ekler'
 import { raporGorselleri } from '@/lib/ekDepo'
@@ -36,6 +38,7 @@ import { NormatifRaporBlok } from '@/components/NormatifPanel'
 import type { EvaluatedCard } from '@/engine/selectors'
 
 const LOGO: Record<string, string> = {}
+const BOS_DUZEN: Record<string, Duzeltme> = {}
 const kartRotasi = (k: EvaluatedCard) => cardRoute(k.def.group, k.def.id, k.entityIndex)
 const bos = (v: unknown) => v === null || v === undefined || String(v).trim() === ''
 
@@ -160,7 +163,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const summary = useMemo(() => ozetHesapla(all, settings.summaryScope), [all, settings.summaryScope])
   const [showProv, setShowProv] = useState(false)
   const [vurgula, setVurgula] = useState(!salt)
-  const [panel, setPanel] = useState<'icerik' | 'metinler' | 'eksikler'>('icerik')
+  const [panel, setPanel] = useState<'icerik' | 'metinler' | 'duzenler' | 'eksikler'>('icerik')
   const simdi = useMemo(() => new Date().toISOString(), [])
   const generatedAt = salt?.kayit.tarih ?? simdi
   const labelSet = (PARTY_LABELS as { sets: { id: string; title: string; labels: string[] }[] }).sets.find((s) => s.id === (c.dosya.dosyaTuru ?? 'ceza'))!
@@ -215,7 +218,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   let bekleyen: { id: string; baslik: string }[] = []
   let akis: { id: string; ana: string[]; node: React.ReactNode }[] = []
   const ANA_YUKSEKLIK = 46
-  const basliklariAl = () => { const b = bekleyen; bekleyen = []; return { ana: b.map((x) => x.id), node: b.map((x) => <AnaBaslik key={x.id} baslik={x.baslik} />) } }
+  const basliklariAl = () => { const b = bekleyen; bekleyen = []; return { ana: b.map((x) => x.id), node: b.map((x) => <div key={x.id}><AnaBaslik baslik={x.baslik} /><YaziEkle yer={`ana|${x.id}`} /></div>) } }
   const akisaEkle = (id: string, node: React.ReactNode) => { const b = basliklariAl(); akis.push({ id, ana: b.ana, node: <>{b.node}{node}</> }) }
   const akisiBas = () => {
     const xs = akis; akis = []
@@ -258,15 +261,15 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
       <div className="text-[12px]">
         <h2 className="my-3 text-center text-base font-bold">{title}</h2>
         <table className="w-full border-collapse"><tbody>
-          {tarafSatirlari(c).map(([l, v], i) => <tr key={`${i}-${l}`}><td className="w-56 border border-black px-2 py-0.5 font-bold">{l}</td><td className="border border-black px-2 py-0.5">{v}</td></tr>)}
+          {satirlariDuzelt(c, 'taraflar', tarafSatirlari(c)).map(([l, v], i) => <tr key={`${i}-${l}`}><td className="w-56 border border-black px-2 py-0.5 font-bold">{l}</td><td className="border border-black px-2 py-0.5"><Yazi yer={satirYeri('taraflar', l)} metin={v} /></td></tr>)}
         </tbody></table>
       </div>) })
     // Açıklamalar
-    else if (b.tur === 'aciklamalar') pages.push({ title: 'Açıklamalar', body: <div><h2 className="my-3 text-center text-base font-bold">AÇIKLAMALAR</h2>{aciklamaParagraflari(c, settings.textOverrides).map((p, i) => <p key={i} className="mb-2 indent-8 text-justify text-[12px] leading-relaxed">{p.trim()}</p>)}</div> })
+    else if (b.tur === 'aciklamalar') pages.push({ title: 'Açıklamalar', body: <div><h2 className="my-3 text-center text-base font-bold">AÇIKLAMALAR</h2>{aciklamaParagraflari(c, settings.textOverrides).map((p, i) => <p key={i} className="mb-2 indent-8 text-justify text-[12px] leading-relaxed"><Yazi yer={`aciklama|${i}`} metin={p.trim()} /></p>)}</div> })
     // 1. Yer zaman
     else if (b.tur === 'yer-zaman') pages.push({ title: '1. Kazanın Yeri ve Zamanı', body: (
       <table className="w-full text-[12px]"><tbody>
-        {yerZamanSatirlari(c).map(([l, v]) => <tr key={l}><td className="w-56 border border-black px-2 py-0.5 font-bold">{l}</td><td className="border border-black px-2 py-0.5">{v}</td></tr>)}
+        {satirlariDuzelt(c, 'yer-zaman', yerZamanSatirlari(c)).map(([l, v]) => <tr key={l}><td className="w-56 border border-black px-2 py-0.5 font-bold">{l}</td><td className="border border-black px-2 py-0.5"><Yazi yer={satirYeri('yer-zaman', l)} metin={v} /></td></tr>)}
       </tbody></table>) })
     // Modül bölümleri (1. bölüme / ilgili gruba bağlı ya da sonuçtan önce)
     else if (b.tur === 'modul') {
@@ -286,7 +289,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
         pages.push({ title: `${groupTitle(settings, g)}${idx !== null ? ` — ${ek?.singular} ${idx + 1}` : ''}`, logo: LOGO[g], body: (
           <div className="text-[11px]">
             {i === 0 && <h2 data-grup-baslik className="my-2 text-center text-sm font-bold">{b.baslik ?? title}{!b.baslik && idx !== null ? ` — ${(ek?.singular ?? '').toLocaleUpperCase('tr-TR')} ${idx + 1}` : ''}</h2>}
-            {list.slice(bas, son).map((k) => <div key={k.def.id} data-olc={kartKey(k)} className="rapor-kart flow-root"><KartBlok k={k} kisa={settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı')} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo(k)} /></div>)}
+            {list.slice(bas, son).map((k) => <div key={k.def.id} data-olc={kartKey(k)} className="rapor-kart flow-root"><KartBlok k={k} kisa={settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı')} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo(k)} /><EkYazilar liste={b.kartEk?.[kartKey(k)]} /><YaziEkle yer={`kart|${kartKey(k)}`} /></div>)}
           </div>) })
       })
     }
@@ -313,28 +316,31 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     else if (b.tur === 'normatif') pages.push({ title: b.kapsam === 'dosya' ? `${groupTitle(settings, b.g)} · Yol ve çevre normatif kuralları` : `${groupTitle(settings, b.g)} — ${b.ek?.singular} ${b.idx! + 1} · Normatif kurallar`, logo: LOGO[b.g], body: <>{b.baslik && <h3 className="pb-1 text-[12px] font-bold">{b.baslik}</h3>}<NormatifRaporBlok kapsam={b.kapsam} veri={b.veri} yolHizi={(c.kazaYeri as Record<string, unknown>).azamiHiz} overrides={settings.normatifOverrides} /></> })
   }
   plan.forEach((b, n) => {
-    if (b.tur === 'ana') bekleyen.push(b)
+    const yer = bolumYeri(b)
+    if (b.tur === 'ana') { bekleyen.push(b); if (b.ekYazi) akisaEkle(`ek-${b.id}`, <EkYazilar liste={b.ekYazi} />) }
     else if (b.tur === 'blok') b.bloklar.forEach((x, i) => {
       // Alt başlık kendinden sonraki blokla birlikte taşınır (sayfa sonunda yalnız kalmaz)
       if (i > 0 && b.bloklar[i - 1].tur === 'altbaslik') return
       akisaEkle(`blok-${n}-${i}`, <><RaporBlokGorunumu b={x} />{x.tur === 'altbaslik' && b.bloklar[i + 1] && <RaporBlokGorunumu b={b.bloklar[i + 1]} />}</>)
     })
-    else if (mahkeme && b.tur === 'yer-zaman') akisaEkle('yer-zaman', <><RaporBlokGorunumu b={{ tur: 'altbaslik', metin: b.baslik ?? '' }} /><RaporBlokGorunumu b={{ tur: 'tablo', satirlar: mahkemeYerZaman(c), etiketSutunu: true }} /></>)
-    else { anaBekliyor = bekleyen.length; bolumSayfalari(() => bolumuBas(b)) }
+    else if (mahkeme && b.tur === 'yer-zaman') akisaEkle('yer-zaman', <><RaporBlokGorunumu b={{ tur: 'altbaslik', metin: b.baslik ?? '' }} /><RaporBlokGorunumu b={{ tur: 'tablo', satirlar: satirlariDuzelt(c, 'yer-zaman', mahkemeYerZaman(c)), etiketSutunu: true, yer: 'yer-zaman' }} /><EkYazilar liste={b.ekYazi} /><YaziEkle yer={yer!} /></>)
+    else { anaBekliyor = bekleyen.length; bolumSayfalari(() => { const ilk = pages.length; bolumuBas(b); const son = pages.length - 1; if (yer && son >= ilk) pages[son] = { ...pages[son], body: <>{pages[son].body}<EkYazilar liste={b.ekYazi} /><YaziEkle yer={yer} /></> } }) }
   })
   if (bekleyen.length) akisaEkle('ana-son', null)
   akisiBas()
   const icindekiler = plan.find((b): b is Extract<typeof b, { tur: 'icindekiler' }> => b.tur === 'icindekiler')
   if (icindekiler && icindekilerSayfasi >= 0) pages[icindekilerSayfasi].body = <Icindekiler basliklar={icindekiler.basliklar} sayfa={anaSayfa} />
   // Sonuç
-  if (plan.some((b) => b.tur === 'sonuc')) pages.push({ title: 'Sonuç', body: (
+  const sonucBolumu = plan.find((b) => b.tur === 'sonuc')
+  if (sonucBolumu) pages.push({ title: 'Sonuç', body: (
     <div className="text-[12px]">
       <h2 className="my-3 text-center text-base font-bold">SONUÇ</h2>
       <p className="mb-2">Yapılan incelemede <b>{summary.etken}</b> etken, <b>{summary.incelenmeli}</b> incelenmeli başlık tespit edilmiştir (toplam {summary.count}).</p>
       <table className="w-full border-collapse"><thead><tr><th className="border border-black px-2 py-0.5 text-left">Başlık</th><th className="border border-black px-2 py-0.5 text-left">Durum</th><th className="border border-black px-2 py-0.5 text-left">Müteala</th></tr></thead><tbody>
         {summary.rows.map((r) => <tr key={`${r.factorId}-${r.entityIndex ?? 0}`}><td className="border border-black px-2 py-0.5">{r.title}{r.entityIndex !== null && r.entityIndex !== undefined ? ` (#${r.entityIndex + 1})` : ''}</td><td className="border border-black px-2 py-0.5">{r.durum}</td><td className="border border-black px-2 py-0.5">{r.muteala}</td></tr>)}
       </tbody></table>
-      <div className="mt-10 grid grid-cols-2 gap-8 text-center"><div><div className="border-t border-black pt-1">{c.bilirkisi.ad || 'Bilirkişi'}</div><div className="text-[10px]">{c.bilirkisi.uzmanlik} · Sicil {c.bilirkisi.sicilNo}</div></div><div><div className="border-t border-black pt-1">İmza</div></div></div>
+      <div className="pt-2"><EkYazilar liste={sonucBolumu.ekYazi} /><YaziEkle yer="bolum|sonuc" /></div>
+      <div className="mt-8 grid grid-cols-2 gap-8 text-center"><div><div className="border-t border-black pt-1">{c.bilirkisi.ad || 'Bilirkişi'}</div><div className="text-[10px]">{c.bilirkisi.uzmanlik} · Sicil {c.bilirkisi.sicilNo}</div></div><div><div className="border-t border-black pt-1">İmza</div></div></div>
       <div className="mt-8 text-[9px] text-gray-700">Bu rapor SERESLER BİLİRKİŞİLİK sistemi ile üretilmiştir. İçerik v{CONTENT_VERSION} · Ayar sürümü {settings.version} (#{c.settingsVersionHash || settings.lastHash}) · Üretim zamanı {new Date(generatedAt).toLocaleString('tr-TR')}.</div>
     </div>) })
 
@@ -345,7 +351,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   if (kusurModulu && !(dahil(modulBolumId(kusurModulu)) && modulRapordaMi(c, kusurModulu)) && kusurGirildi(c.modules.sorumluluk as SorumlulukVeri | undefined)) eksikler.unshift({ id: 'kusur:raporda-degil', level: 'uyari', label: 'Kusur oranı / mütalaa girildi ama «Rapora ekle» kapalı', to: '/modul/sorumluluk' })
   // Mahkeme şablonunun beklediği ama boş ya da kapalı olanlar
   if (mahkeme) {
-    const acik = (id: string, v: unknown) => dahil(id) && bos(v)
+    const acik = (id: string, v: unknown) => dahil(id) && bos(v) && !c.rapor?.ekYazilar?.some((x) => x.yer === `ana|${id}` && x.metin)
     const ekle = (id: string, label: string, to: string, level: Eksik['level'] = 'hata') => eksikler.unshift({ id: `sablon:${id}`, level, label, to })
     for (const b of [...ANA_BOLUMLER].reverse()) if (!dahil(b.id)) ekle(`kapali-${b.id}`, `Şablonun beklediği bölüm kapalı: ${b.baslik}`, '/rapor/onizleme', 'uyari')
     if (acik('sonuc', c.rapor?.metinler?.sonuc)) ekle('sonuc', '6. Gerekçeli sonuç metni («Metinler» sekmesi)', '/rapor/onizleme#metinler')
@@ -354,6 +360,42 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     if (acik('mb-konu', c.gorevlendirme.konu)) ekle('konu', '1. İnceleme konusu', '/dosya/veri#gorevlendirme.konu')
   }
   const hataSayisi = eksikler.filter((e) => e.level === 'hata').length
+
+  // --- Önizlemede yerinde yazma (lib/onizlemeDuzeni) ---
+  const duzeltmeler = c.rapor?.duzeltmeler ?? BOS_DUZEN
+  const ekYazilar = c.rapor?.ekYazilar ?? []
+  const updateEntry = useCaseStore((s) => s.updateEntry)
+  const duzeltmeYaz = (d: Record<string, Duzeltme>) => setField('rapor.duzeltmeler', Object.keys(d).length ? d : undefined)
+  const ekYaz = (x: EkYazi[]) => setField('rapor.ekYazilar', x.length ? x : undefined)
+  const yaziKaydet = (yer: string, onceki: string, yeni: string) => {
+    const [tur, a, n] = yer.split('|')
+    /** Çok paragraflı kaynağın i. paragrafı değişir (satır eklenirse yeni paragraf, boşaltılırsa silinir) */
+    const degistir = (l: string[], i: number) => [...l.slice(0, i), ...yeni.split('\n').filter(Boolean), ...l.slice(i + 1)]
+    if (tur === 'ek') ekYaz(yeni ? ekYazilar.map((x) => (x.id === a ? { ...x, metin: yeni } : x)) : ekYazilar.filter((x) => x.id !== a))
+    else if (tur === 'muteala') { const k = all.get(a); if (k) updateEntry(k.def.id, k.entityIndex, { muteala: yeni }) }
+    else if (tur === 'metin') setField(`rapor.metinler.${a}`, degistir(satirlar(c.rapor?.metinler?.[a]), Number(n)).join('\n'))
+    else if (tur === 'soru') setField('gorevlendirme.sorular', degistir(soruListesi(c), Number(a)).map((x) => x.replace(/^\s*\d+\s*[.)]\s*/, '')).join('\n'))
+    else if (tur === 'aciklama') { const x = aciklamaKaydi(c, degistir(aciklamaParagraflari(c, settings.textOverrides), Number(a)).join('\n\n')); setField(x.yol, x.metin) }
+    else {
+      const asil = duzeltmeler[yer]?.asil ?? onceki
+      const d = { ...duzeltmeler }
+      if (gorunen(yeni) === gorunen(asil) && !yeni.includes('\n')) delete d[yer]; else d[yer] = { asil, metin: yeni }
+      duzeltmeYaz(d)
+    }
+  }
+  const yaziEkle = (yer: string) => { const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); ekYaz([...ekYazilar, { id, yer, metin: '' }]); return `ek|${id}` }
+  const [yazmaAcik, setYazmaAcik] = useState(true)
+  const duzenle = !salt && yazmaAcik
+  const belgeTikla = useYerindeYaz({ acik: duzenle, kaydet: yaziKaydet, ekle: yaziEkle })
+  const duzenBaglami = useMemo(() => ({ acik: duzenle, duzeltmeler }), [duzenle, duzeltmeler])
+  /** Düzeltmelerin güncel asılları: kaynağı sonradan değişen düzeltme işaretlenir */
+  const asillar = useMemo(() => {
+    if (salt || duzeltmeler === BOS_DUZEN) return null
+    const yalin: CaseData = { ...c, rapor: { ...c.rapor!, duzeltmeler: undefined } }
+    const hepsi = { bolumler: {}, haricKartlar: new Set<string>() }
+    return yaziHaritasi(sablonluRaporPlani(yalin, settings, all, hepsi), { taraflar: tarafSatirlari(c), 'yer-zaman': [...yerZamanSatirlari(c), ...mahkemeYerZaman(c)] }, settings)
+  }, [salt, c, settings, all, duzeltmeler])
+  const duzenSayisi = Object.keys(duzeltmeler).length + ekYazilar.filter((x) => x.metin).length
 
   return (
     <div>
@@ -371,7 +413,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
         {uyari && <div role="alert" data-testid="rapor-engel" className="no-print -mt-2 mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{uyari}</div>}
       </> : <>
       <PageHeader title="Rapor Önizleme — A4 Belge Modu" subtitle={`${pages.length} sayfa. Raporun çıktıdaki hâli: soldan bölüm ve kart seçin, eksikleri tamamlayın, ardından PDF / DOCX / UYAP olarak alın.`}
-        actions={<><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" disabled={!!engel} title={engel ?? undefined} onClick={() => void ciktiIzni('docx').then((ok) => { if (ok) return Promise.all([import('@/lib/docx'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportDocx(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>DOCX</button><button className="btn-outline" disabled={!!engel} title={engel ?? 'UYAP Doküman Editörü dosyası (.udf): UYAP Editör\'de açıp e-imza / m-imza ile imzalayın, Bilirkişi Portalı › Mahkemeye Evrak Gönder › Bilirkişi Raporu ile gönderin. Bir rapor hakkı düşer.'} data-testid="udf-indir" onClick={() => void ciktiIzni('udf').then((ok) => { if (ok) return Promise.all([import('@/lib/udf'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportUdf(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>UYAP (.udf)</button><button className="btn-primary" disabled={!!engel} title={engel ?? undefined} onClick={() => void yazdir()}>PDF / Yazdır</button></>} />
+        actions={<><Toggle checked={yazmaAcik} onChange={setYazmaAcik} label={<span className="text-xs" title="Rapordaki yazıya tıklayıp üstüne yazın; araya yazı eklemek için yazıların arasındaki + işaretine basın. Hesaplanan değerler kilitlidir.">Üstüne yazarak düzenle</span>} /><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" disabled={!!engel} title={engel ?? undefined} onClick={() => void ciktiIzni('docx').then((ok) => { if (ok) return Promise.all([import('@/lib/docx'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportDocx(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>DOCX</button><button className="btn-outline" disabled={!!engel} title={engel ?? 'UYAP Doküman Editörü dosyası (.udf): UYAP Editör\'de açıp e-imza / m-imza ile imzalayın, Bilirkişi Portalı › Mahkemeye Evrak Gönder › Bilirkişi Raporu ile gönderin. Bir rapor hakkı düşer.'} data-testid="udf-indir" onClick={() => void ciktiIzni('udf').then((ok) => { if (ok) return Promise.all([import('@/lib/udf'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportUdf(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>UYAP (.udf)</button><button className="btn-primary" disabled={!!engel} title={engel ?? undefined} onClick={() => void yazdir()}>PDF / Yazdır</button></>} />
       {(uyari ?? engel) && <div role="alert" data-testid="rapor-engel" className="no-print -mt-2 mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{uyari ?? engel}</div>}
       {!engel && typeof user?.kalanPdf === 'number' && <p className="no-print -mt-2 mb-3 text-xs text-gri">Kalan rapor çıktısı hakkı (PDF + DOCX + UYAP): <b>{user.kalanPdf}</b>{user.pdfSiniri != null ? ` / ${user.pdfSiniri}` : ''}</p>}
       {user?.role !== 'admin' && (
@@ -395,8 +437,10 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
 
       <div className={cn('print-block grid gap-4', !salt && 'lg:grid-cols-[320px_1fr]')}>
         {!salt && <aside className="no-print kart self-start p-3 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto scroll-thin">
-          <Tabs value={panel} onChange={setPanel} tabs={[{ id: 'icerik', label: 'İçerik' }, ...(mahkeme ? [{ id: 'metinler' as const, label: 'Metinler' }] : []), { id: 'eksikler', label: 'Eksikler', count: eksikler.length }]} />
-          {panel === 'metinler' && mahkeme ? <MahkemeMetinleri c={c} setField={setField} /> : panel !== 'eksikler' ? (
+          <Tabs value={panel} onChange={setPanel} tabs={[{ id: 'icerik', label: 'İçerik' }, ...(mahkeme ? [{ id: 'metinler' as const, label: 'Metinler' }] : []), ...(duzenSayisi ? [{ id: 'duzenler' as const, label: 'Düzenlemeler', count: duzenSayisi }] : []), { id: 'eksikler', label: 'Eksikler', count: eksikler.length }]} />
+          {panel === 'metinler' && mahkeme ? <MahkemeMetinleri c={c} setField={setField} /> : panel === 'duzenler' && duzenSayisi ? (
+            <DuzenListesi duzeltmeler={duzeltmeler} ekYazilar={ekYazilar} asillar={asillar} all={all} onDuzeltme={duzeltmeYaz} onEk={ekYaz} />
+          ) : panel !== 'eksikler' ? (
             <div className="mt-3">
               <div className="mb-3 rounded-lg border border-krem-200 bg-white/70 p-2" data-testid="rapor-duzeni">
                 <div className="etiket mb-1">Rapor düzeni</div>
@@ -457,7 +501,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
           )}
         </aside>}
 
-        <div ref={belgeRef} className={cn('belge belge-kaydir min-w-0', mahkeme && 'belge-mahkeme', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
+        <DuzenBaglami.Provider value={duzenBaglami}><div ref={belgeRef} onClick={belgeTikla} className={cn('belge belge-kaydir min-w-0', duzenle && 'belge-duzenle', mahkeme && 'belge-mahkeme', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
           {pages.map((p, i) => (
             <div key={i} className={cn('a4', p.tekSayfa && 'a4-tek')}>
               {salt && <div className="suret-isaret mb-1 border-2 border-black px-2 py-0.5 text-center text-[11px] font-bold tracking-wide" data-testid="suret-isaret">{suretMetni(salt.kayit)}</div>}
@@ -471,8 +515,37 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
             </div>
           ))}
           {pages.length === 0 && <div className="kart p-8 text-center text-sm text-gri">Hiçbir bölüm seçilmedi. Soldaki "Rapor İçeriği" panelinden bölüm seçin.</div>}
-        </div>
+        </div></DuzenBaglami.Provider>
       </div>
+    </div>
+  )
+}
+
+/** Önizlemede yapılan düzenlemelerin listesi: yerine git, geri al; aslı sonradan değişenler işaretli */
+function DuzenListesi({ duzeltmeler, ekYazilar, asillar, all, onDuzeltme, onEk }: { duzeltmeler: Record<string, Duzeltme>; ekYazilar: EkYazi[]; asillar: Map<string, string> | null; all: Map<string, EvaluatedCard>; onDuzeltme: (d: Record<string, Duzeltme>) => void; onEk: (x: EkYazi[]) => void }) {
+  const git = (yer: string) => document.querySelector(`.belge [data-yer="${CSS.escape(yer)}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  const kisa = (s: string) => (s.length > 110 ? `${s.slice(0, 110)}…` : s)
+  return (
+    <div className="mt-3 space-y-2 text-sm" data-testid="duzen-listesi">
+      <p className="text-[11px] text-gri">Önizlemede değiştirdiğiniz ve eklediğiniz yazılar yalnız bu rapordadır; PDF, Word ve UYAP çıktısına aynen girer. Mütalaa, soru, açıklama ve ana bölüm metinleri burada listelenmez: onlar kendi yerinde değişir.</p>
+      {Object.entries(duzeltmeler).map(([yer, d]) => {
+        const simdi = asillar?.get(yer), eskidi = simdi !== undefined && simdi !== gorunen(d.asil)
+        return (
+          <div key={yer} className="rounded-md border border-krem-200 bg-white p-2">
+            <button type="button" className="text-left font-medium text-lacivert hover:underline" onClick={() => git(yer)}>{yerAdi(yer, all)}</button>
+            <p className="text-xs text-gri">{d.metin ? kisa(d.metin) : <i>silindi</i>}</p>
+            {eskidi && <p className="mt-1 rounded bg-amber-50 px-1.5 py-1 text-[11px] text-amber-900">Bu yazının aslı değişti, kontrol edin. Yeni hâli: {simdi ? kisa(simdi) : '(boş)'}</p>}
+            <div className="mt-1 flex gap-2 text-xs"><button type="button" className="text-red-700 hover:underline" onClick={() => { const x = { ...duzeltmeler }; delete x[yer]; onDuzeltme(x) }}>Geri al</button>
+              {eskidi && <button type="button" className="text-camgobegi hover:underline" onClick={() => onDuzeltme({ ...duzeltmeler, [yer]: { ...d, asil: simdi! } })}>Benimki kalsın</button>}</div>
+          </div>)
+      })}
+      {ekYazilar.filter((x) => x.metin).map((x) => (
+        <div key={x.id} className="rounded-md border border-krem-200 bg-white p-2">
+          <button type="button" className="text-left font-medium text-lacivert hover:underline" onClick={() => git(`ek|${x.id}`)}>Eklenen yazı — {yerAdi(x.yer, all)}</button>
+          <p className="text-xs text-gri">{kisa(x.metin)}</p>
+          <button type="button" className="mt-1 text-xs text-red-700 hover:underline" onClick={() => onEk(ekYazilar.filter((y) => y.id !== x.id))}>Sil</button>
+        </div>
+      ))}
     </div>
   )
 }
@@ -533,6 +606,9 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
 /** ST-02 kartının rapor bloğu ('3.' sayfası düzeni: 1. Tanım … 8. Tedbir, Mütalaa, Sorumlu). */
 function St02Blok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; kisa: boolean; showProv: boolean; vurgula: boolean; fotoNo?: number[] }) {
   const r = k.result, d = k.def, e = k.entry, s = r.st02!
+  const { acik, duzeltmeler } = useContext(DuzenBaglami)
+  const Y = (alan: string, metin: string) => <Yazi yer={kartYeri(k, alan)} metin={metin} />
+  const degisti = (alan: string) => kartYeri(k, alan) in duzeltmeler
   const dereceBos = !s.derece
   const mutealaBos = (r.durum === 'ETKEN' || r.durum === 'İNCELENMELİ') && !e?.muteala
   const eksikSinif = 'bg-amber-100 text-amber-900 print:bg-transparent print:text-inherit'
@@ -541,18 +617,18 @@ function St02Blok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
     <div className="mb-3 break-inside-avoid border border-black">
       <div className="flex items-center justify-between bg-gray-100 px-2 py-0.5"><b>{d.title}</b><span className="flex items-center gap-2">{r.ekDosyaBayragi && <span className="text-[10px]">📎 {r.ekDosyaBayragi}</span>}<StatusChip value={r.durum} defined={r.durumDefined} size="sm" /></span></div>
       <table className="w-full"><tbody>
-        {!kisa && <Row l="1. Tanım" v={r.aciklama} />}
-        {!kisa && r.nedensellik && <Row l="3. Nedensellik tanımı" v={r.nedensellik} />}
+        {!kisa && (r.aciklama || !degisti('aciklama')) && <Row l="1. Tanım" v={Y('aciklama', r.aciklama)} />}
+        {!kisa && r.nedensellik && <Row l="3. Nedensellik tanımı" v={Y('nedensellik', r.nedensellik)} />}
         <tr><td className="w-44 border-t border-black px-2 py-0.5 font-bold">5. Durum sınıflandırması</td><td className="border-t border-black px-2 py-0.5">{r.valueText || '—'}</td><td className="w-40 border-t border-l border-black px-2 py-0.5 font-bold">4. Nedensellik derecesi</td><td className={cn('border-t border-black px-2 py-0.5', vurgula && dereceBos && eksikSinif)}>{vurgula && dereceBos ? '— seçilmedi —' : s.derece}</td></tr>
-        {!kisa && s.sinifAciklama && <Row l="Sınıf açıklaması" v={s.sinifAciklama} />}
-        {!kisa && (s.teknikTanim || s.uygulama) && <Row l="Teknik tanım / uygulama" v={[s.teknikTanim, s.uygulama].filter(Boolean).join(' · ')} />}
-        <tr><td className="border-t border-black px-2 py-0.5 font-bold">Durum</td><td className="border-t border-black px-2 py-0.5">{r.durumDefined ? r.durum : '⚠ Kural tanımsız'}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">6. Somut tespit</td><td className="border-t border-black px-2 py-0.5">{[s.somutKod, s.somutTespit].filter(Boolean).join(' — ')}</td></tr>
+        {!kisa && s.sinifAciklama && <Row l="Sınıf açıklaması" v={Y('st02.sinifAciklama', s.sinifAciklama)} />}
+        {!kisa && (s.teknikTanim || s.uygulama) && <Row l="Teknik tanım / uygulama" v={<>{s.teknikTanim && Y('st02.teknikTanim', s.teknikTanim)}{s.teknikTanim && s.uygulama && ' · '}{s.uygulama && Y('st02.uygulama', s.uygulama)}</>} />}
+        <tr><td className="border-t border-black px-2 py-0.5 font-bold">Durum</td><td className="border-t border-black px-2 py-0.5">{r.durumDefined ? r.durum : '⚠ Kural tanımsız'}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">6. Somut tespit</td><td className="border-t border-black px-2 py-0.5">{s.somutKod}{s.somutKod && s.somutTespit && ' — '}{Y('st02.somutTespit', s.somutTespit)}</td></tr>
         {!kisa && <>
-          <tr><td className="border-t border-black px-2 py-0.5 font-bold">7. İnceleme durumu</td><td className="border-t border-black px-2 py-0.5">{[s.incelemeKod, s.incelemeDurumu].filter(Boolean).join(' — ')}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">8. Tedbir alma durumu</td><td className="border-t border-black px-2 py-0.5">{[s.tedbirKod, s.tedbir].filter(Boolean).join(' — ')}</td></tr>
-          {s.delilKodlari && <Row l="Delil kodları" v={s.delilKodlari} />}
-          {(s.tamamlayici ?? []).map((t, i) => <Row key={`tm${i}`} l={`Tamamlayıcı açıklama${t.ad ? ` (${t.ad})` : ''}`} v={<>{t.aciklama && <p>{t.aciklama}</p>}{t.nedensellik && <p><b>Nedensellik:</b> {t.nedensellik}</p>}{t.sorun && <p><b>Sorun:</b> {t.sorun}</p>}{t.sonuc && <p><b>Sonuç:</b> {t.sonuc}</p>}</>} />)}
-          {e?.muteala && <Row l="Mütalaa" v={<span className="whitespace-pre-wrap">{e.muteala}</span>} />}
-          {vurgula && mutealaBos && <Row l="Mütalaa" v={<span className="print:hidden">— doldurulmadı —</span>} cls={eksikSinif} />}
+          <tr><td className="border-t border-black px-2 py-0.5 font-bold">7. İnceleme durumu</td><td className="border-t border-black px-2 py-0.5">{[s.incelemeKod, s.incelemeDurumu].filter(Boolean).join(' — ')}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">8. Tedbir alma durumu</td><td className="border-t border-black px-2 py-0.5">{s.tedbirKod}{s.tedbirKod && s.tedbir && ' — '}{Y('st02.tedbir', s.tedbir)}</td></tr>
+          {s.delilKodlari && <Row l="Delil kodları" v={Y('st02.delilKodlari', s.delilKodlari)} />}
+          {(s.tamamlayici ?? []).map((t, i) => <Row key={`tm${i}`} l={`Tamamlayıcı açıklama${t.ad ? ` (${t.ad})` : ''}`} v={<>{t.aciklama && <p>{Y(`st02.tamamlayici[${i}].aciklama`, t.aciklama)}</p>}{t.nedensellik && <p><b>Nedensellik:</b> {Y(`st02.tamamlayici[${i}].nedensellik`, t.nedensellik)}</p>}{t.sorun && <p><b>Sorun:</b> {Y(`st02.tamamlayici[${i}].sorun`, t.sorun)}</p>}{t.sonuc && <p><b>Sonuç:</b> {Y(`st02.tamamlayici[${i}].sonuc`, t.sonuc)}</p>}</>} />)}
+          {e?.muteala && <Row l="Mütalaa" v={<Yazi yer={`muteala|${keyOf(d.id, k.entityIndex)}`} metin={e?.muteala ?? ''} bos="— doldurulmadı, yazmak için tıklayın —" satirli />} />}
+          {vurgula && mutealaBos && <Row l="Mütalaa" v={acik ? <Yazi yer={`muteala|${keyOf(d.id, k.entityIndex)}`} metin={e?.muteala ?? ''} bos="— doldurulmadı, yazmak için tıklayın —" satirli /> : <span className="print:hidden">— doldurulmadı —</span>} cls={eksikSinif} />}
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">Sorumlu Tespiti</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Hâkim / Savcı Tespit</td><td className="border-t border-black px-2 py-0.5">{e?.hakimSavciTespit}</td></tr>
         </>}
         {showProv && <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[9px] text-gray-600">{r.provenance.map((p) => `${p.step}: ${p.detail}${p.source ? ` [${p.source}]` : ''}`).join(' · ')}</td></tr>}
@@ -631,6 +707,8 @@ function GrupSecimi({ g, cards, dahil, onGrup, kartDahil, durumDisi, onKart }: {
 
 function KartBlok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; kisa: boolean; showProv: boolean; vurgula: boolean; fotoNo?: number[] }) {
   const r = k.result, d = k.def, e = k.entry
+  const { acik } = useContext(DuzenBaglami)
+  const Y = (alan: string, metin: string) => <Yazi yer={kartYeri(k, alan)} metin={metin} />
   const ayarlar = useSettingsStore((s) => s.settings)
   const delilKodlari = useMemo(() => effectiveEvidenceCodes(ayarlar), [ayarlar])
   if (r.st02) return <St02Blok k={k} kisa={kisa} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo} />
@@ -642,15 +720,15 @@ function KartBlok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
     <div className="mb-3 break-inside-avoid border border-black">
       <div className="flex items-center justify-between bg-gray-100 px-2 py-0.5"><b>{d.title}</b><span className="flex items-center gap-2">{r.ekDosyaBayragi && <span className="text-[10px]">{r.ekDosyaBayragi}</span>}<StatusChip value={r.durum} defined={r.durumDefined} size="sm" /></span></div>
       <table className="w-full"><tbody>
-        <tr><td className="w-32 border-t border-black px-2 py-0.5 font-bold">{d.subTitle || 'Değer'}</td><td className="border-t border-black px-2 py-0.5">{r.valueText}</td><td className="w-40 border-t border-l border-black px-2 py-0.5 font-bold">Kazada Durumu</td><td className="border-t border-black px-2 py-0.5">{r.kazadaDurumu}</td></tr>
+        <tr><td className="w-32 border-t border-black px-2 py-0.5 font-bold">{d.subTitle || 'Değer'}</td><td className="border-t border-black px-2 py-0.5">{r.valueText}</td><td className="w-40 border-t border-l border-black px-2 py-0.5 font-bold">Kazada Durumu</td><td className="border-t border-black px-2 py-0.5">{Y('kazadaDurumu', r.kazadaDurumu)}</td></tr>
         <tr><td className="border-t border-black px-2 py-0.5 font-bold">İnceleme Durumu</td><td className={cn('border-t border-black px-2 py-0.5', vurgula && incelemeBos && eksikSinif)}>{vurgula && incelemeBos ? <span className="print:hidden">— doldurulmadı —</span> : r.incelemeDurumu}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Durum</td><td className="border-t border-black px-2 py-0.5">{r.durumDefined ? r.durum : '⚠ Kural tanımsız'}</td></tr>
         {!kisa && <>
-          {r.aciklama && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Açıklama</td><td colSpan={3} className="border-t border-black px-2 py-0.5 text-justify">{r.aciklama}</td></tr>}
-          {r.nedensellik && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Nedensellik</td><td colSpan={3} className="border-t border-black px-2 py-0.5 text-justify">{r.nedensellik}</td></tr>}
-          {e?.muteala && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Müteala</td><td colSpan={3} className="border-t border-black px-2 py-0.5 whitespace-pre-wrap">{e.muteala}</td></tr>}
-          {vurgula && mutealaBos && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Müteala</td><td colSpan={3} className={cn('border-t border-black px-2 py-0.5', eksikSinif)}><span className="print:hidden">— doldurulmadı —</span></td></tr>}
-          {r.sorunAciklama && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Sorun açıklama</td><td colSpan={3} className="border-t border-black px-2 py-0.5">{r.sorunAciklama}</td></tr>}
-          <tr><td className="border-t border-black px-2 py-0.5 font-bold">Tespit Yöntemi</td><td className="border-t border-black px-2 py-0.5">{tespitCumlesi(e?.tespit, delilKodlari)}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Sorumlu</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu} {e?.hakimSavciTespit && <span className="text-[10px]">· {e.hakimSavciTespit}</span>}</td></tr>
+          {r.aciklama && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Açıklama</td><td colSpan={3} className="border-t border-black px-2 py-0.5 text-justify">{Y('aciklama', r.aciklama)}</td></tr>}
+          {r.nedensellik && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Nedensellik</td><td colSpan={3} className="border-t border-black px-2 py-0.5 text-justify">{Y('nedensellik', r.nedensellik)}</td></tr>}
+          {e?.muteala && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Müteala</td><td colSpan={3} className="border-t border-black px-2 py-0.5 whitespace-pre-wrap"><Yazi yer={`muteala|${keyOf(d.id, k.entityIndex)}`} metin={e?.muteala ?? ''} bos="— doldurulmadı, yazmak için tıklayın —" satirli /></td></tr>}
+          {vurgula && mutealaBos && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Müteala</td><td colSpan={3} className={cn('border-t border-black px-2 py-0.5', eksikSinif)}>{acik ? <Yazi yer={`muteala|${keyOf(d.id, k.entityIndex)}`} metin={e?.muteala ?? ''} bos="— doldurulmadı, yazmak için tıklayın —" satirli /> : <span className="print:hidden">— doldurulmadı —</span>}</td></tr>}
+          {r.sorunAciklama && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Sorun açıklama</td><td colSpan={3} className="border-t border-black px-2 py-0.5">{Y('sorunAciklama', r.sorunAciklama)}</td></tr>}
+          <tr><td className="border-t border-black px-2 py-0.5 font-bold">Tespit Yöntemi</td><td className="border-t border-black px-2 py-0.5">{Y('tespit', k.tespitMetni ?? tespitCumlesi(e?.tespit, delilKodlari))}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Sorumlu</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu} {e?.hakimSavciTespit && <span className="text-[10px]">· {e.hakimSavciTespit}</span>}</td></tr>
         </>}
         {showProv && <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[9px] text-gray-600">{r.provenance.map((p) => `${p.step}: ${p.detail}${p.source ? ` [${p.source}]` : ''}`).join(' · ')}</td></tr>}
         {fotoNo?.length ? <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[10px]">{fotoNoMetni(fotoNo)}</td></tr> : null}

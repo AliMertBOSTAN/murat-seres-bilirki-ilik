@@ -17,6 +17,7 @@ import { normatifRaporModeli } from '@/components/NormatifPanel'
 import { keyOf } from '@/engine/selectors'
 import { fotoEtiketi, fotoNoMetni, tarafSatirlari, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
 import { kurumSatiri, mahkemeRaporAdi, mahkemeSablonuMu, mahkemeYerZaman, sablonluRaporPlani } from './mahkemeSablonu'
+import { satirlariDuzelt, type EkYazi } from './onizlemeDuzeni'
 import { boyutMetni } from './ekler'
 
 /** DOCX için ek blok türleri: kapak satırı (ortalı) ve dipnot. Başlık düzeyi: 'baslik' = Başlık 1, 'altbaslik' = Başlık 2. */
@@ -39,7 +40,7 @@ export function kartSatirlari(k: EvaluatedCard, kisa = false, delilKodlari: Evid
     ...(r.st02.tamamlayici ?? []).map((t): [string, string, boolean] => [`Tamamlayıcı (${t.baslik}${t.ad ? ` — ${t.ad}` : ''})`, [t.aciklama, t.nedensellik, t.sorun, t.sonuc].filter(Boolean).join(' '), true]),
     ['Mütalaa', e?.muteala ?? '', true], ['Sorumlu', sorumlu, true], ['Ek dosya', r.ekDosyaBayragi],
   ] : [[k.def.subTitle || 'Değer', r.valueText], ['Kazada Durumu', r.kazadaDurumu], ['İnceleme Durumu', r.incelemeDurumu], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'], ['Açıklama', r.aciklama, true], ['Nedensellik', r.nedensellik, true], ['Müteala', e?.muteala ?? '', true], ['Sorun açıklama', r.sorunAciklama, true],
-    ['Tespit Yöntemi', tespitCumlesi(e?.tespit, delilKodlari), true], ['Sorumlu', sorumlu, true]]
+    ['Tespit Yöntemi', k.tespitMetni ?? tespitCumlesi(e?.tespit, delilKodlari), true], ['Sorumlu', sorumlu, true]]
   return rows.filter(([, v, uzun]) => v && !(kisa && uzun)).map(([l, v]): [string, string] => [l, String(v)])
 }
 
@@ -51,6 +52,8 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
   const plan = sablonluRaporPlani(c, settings, all, secim, uretim)
   const kartFoto = plan.find((b): b is Extract<RaporBolumu, { tur: 'ekler' }> => b.tur === 'ekler')?.kartFoto ?? {}
   const mahkeme = mahkemeSablonuMu(c)
+  /** Önizlemede eklenen yazılar; her satır ayrı paragraf */
+  const ekle = (xs: EkYazi[] | undefined) => { for (const x of xs ?? []) for (const p of x.metin.split('\n')) if (p.trim()) out.push({ tur: 'paragraf', metin: p.trim() }) }
   for (const b of plan) {
     const bas = out.length
     switch (b.tur) {
@@ -74,7 +77,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
           { tur: 'kapak', metin: [[c.dosya.il, c.dosya.ilce, c.dosya.mahalle].filter(Boolean).join(' / '), formatDateTR(c.kazaYeri.tarih)].filter(Boolean).join(' · '), boyut: 'normal' }, { tur: 'bosluk' })
         break
       case 'taraflar': {
-        const rows = tarafSatirlari(c)
+        const rows = satirlariDuzelt(c, 'taraflar', tarafSatirlari(c))
         if (rows.length) out.push({ tur: 'baslik', metin: 'TARAFLAR VE GÖREVLENDİRME' }, ...(title ? [{ tur: 'paragraf' as const, metin: [{ metin: title, kalin: true }] }] : []), { tur: 'tablo', satirlar: rows, etiketSutunu: true })
         break
       }
@@ -82,7 +85,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         out.push({ tur: 'baslik', metin: 'AÇIKLAMALAR' }, ...aciklamaParagraflari(c, settings.textOverrides).map((p): DocxBlok => ({ tur: 'paragraf', metin: p })))
         break
       case 'yer-zaman':
-        out.push({ tur: 'baslik', metin: b.baslik ?? '1. KAZANIN YERİ VE ZAMANI' }, { tur: 'tablo', satirlar: mahkeme ? mahkemeYerZaman(c) : yerZamanSatirlari(c), etiketSutunu: true })
+        out.push({ tur: 'baslik', metin: b.baslik ?? '1. KAZANIN YERİ VE ZAMANI' }, { tur: 'tablo', satirlar: satirlariDuzelt(c, 'yer-zaman', mahkeme ? mahkemeYerZaman(c) : yerZamanSatirlari(c)), etiketSutunu: true })
         break
       case 'modul': {
         const blok = b.m.raporModeli?.(c, settings)
@@ -97,6 +100,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
           if (rows.length) out.push({ tur: 'tablo', satirlar: rows, etiketSutunu: true })
           const nolar = kartFoto[keyOf(k.def.id, k.entityIndex)]
           if (nolar?.length) out.push({ tur: 'paragraf', kucuk: true, metin: fotoNoMetni(nolar) })
+          ekle(b.kartEk?.[keyOf(k.def.id, k.entityIndex)])
         }
         break
       case 'normatif':
@@ -119,8 +123,9 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
       case 'sonuc':
         out.push({ tur: 'baslik', metin: 'SONUÇ' },
           { tur: 'paragraf', metin: [{ metin: 'Yapılan incelemede ' }, { metin: String(summary.etken), kalin: true }, { metin: ' etken, ' }, { metin: String(summary.incelenmeli), kalin: true }, { metin: ` incelenmeli başlık tespit edilmiştir (toplam ${summary.count ?? summary.rows.length}).` }] },
-          { tur: 'tablo', basliklar: ['Başlık', 'Durum', 'Müteala'], satirlar: summary.rows.map((r) => [`${r.title}${r.entityIndex !== null && r.entityIndex !== undefined ? ` (#${r.entityIndex + 1})` : ''}`, r.durum, r.muteala]) },
-          { tur: 'bosluk' },
+          { tur: 'tablo', basliklar: ['Başlık', 'Durum', 'Müteala'], satirlar: summary.rows.map((r) => [`${r.title}${r.entityIndex !== null && r.entityIndex !== undefined ? ` (#${r.entityIndex + 1})` : ''}`, r.durum, r.muteala]) })
+        ekle(b.ekYazi)
+        out.push({ tur: 'bosluk' },
           { tur: 'tablo', satirlar: [[c.bilirkisi.ad || 'Bilirkişi', 'İmza'], [`${c.bilirkisi.uzmanlik ?? ''} · Sicil ${c.bilirkisi.sicilNo ?? ''}`, '']] },
           { tur: 'paragraf', kucuk: true, metin: `Bu rapor SERESLER BİLİRKİŞİLİK sistemi ile üretilmiştir. İçerik v${CONTENT_VERSION} · Ayar sürümü ${settings.version} (#${c.settingsVersionHash || settings.lastHash}) · Üretim zamanı ${uretim.toLocaleString('tr-TR')}.` })
         break
@@ -131,6 +136,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
       if (x.tur === 'baslik') out[i] = { tur: 'altbaslik', metin: x.metin }
       else if (x.tur === 'altbaslik') out[i] = { ...x, duzey: 3 }
     }
+    if (b.tur !== 'sonuc') ekle(b.ekYazi)
   }
   if (!mahkeme && !out.some((b) => b.tur === 'baslik' && b.metin === 'SONUÇ')) out.push({ tur: 'bosluk' }, { tur: 'paragraf', kucuk: true, metin: `İçerik v${CONTENT_VERSION} · Ayar sürümü ${settings.version} (#${c.settingsVersionHash || settings.lastHash}) · ${uretim.toLocaleString('tr-TR')}` })
   return out

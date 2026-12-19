@@ -12,7 +12,7 @@ import { buildSummary } from './summary'
 
 export const keyOf = (factorId: string, idx: number | null | undefined) => `${factorId}#${idx ?? 0}`
 
-export interface EvaluatedCard { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; result: FactorResult }
+export interface EvaluatedCard { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; result: FactorResult; /** Önizlemede düzeltilmiş tespit cümlesi (yoksa kayıttan kurulur) */ tespitMetni?: string }
 
 /** Paket içindeki grup içi sıra (1'den başlar); `order` verilmemişse bu kullanılır. */
 export const PACKAGE_ORDER: Map<string, number> = (() => {

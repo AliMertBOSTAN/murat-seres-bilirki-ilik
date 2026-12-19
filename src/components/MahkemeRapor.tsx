@@ -4,6 +4,8 @@ import { kurumSatiri, mahkemeRaporAdi, MAHKEME_METINLERI, sayfaBasi } from '@/li
 import type { CaseData } from '@/model/case'
 import type { RaporBlok } from '@/modules/types'
 import { cn } from '@/ui/cn'
+import { satirYeri } from '@/lib/onizlemeDuzeni'
+import { Yazi } from './OnizlemeDuzenle'
 import { TextArea } from '@/ui/primitives'
 
 const td = 'border border-black px-2 py-0.5 align-top whitespace-pre-wrap'
@@ -17,7 +19,7 @@ export function MahkemeKapagi({ c, kapak, satirlar }: { c: CaseData; kapak: bool
         <div className="mt-16 text-2xl">{mahkemeRaporAdi(c)}</div>
       </div>}
       {satirlar.length > 0 && <table className="w-full border-collapse"><tbody>
-        {satirlar.map(([l, v]) => <tr key={l}><td className={cn(td, 'w-60 py-1 font-bold')}>{l}</td><td className={cn(td, 'py-1')}>{v}</td></tr>)}
+        {satirlar.map(([l, v]) => <tr key={l}><td className={cn(td, 'w-60 py-1 font-bold')}>{l}</td><td className={cn(td, 'py-1')}><Yazi yer={satirYeri('kapak', l)} metin={v} satirli /></td></tr>)}
       </tbody></table>}
     </div>
   )
@@ -40,11 +42,11 @@ export const AnaBaslik = ({ baslik }: { baslik: string }) => <h2 className="pb-2
 /** Metin blokları (DOCX / UYAP modeliyle aynı içerik) */
 export function RaporBlokGorunumu({ b }: { b: RaporBlok }) {
   if (b.tur === 'baslik' || b.tur === 'altbaslik') return <h3 className="pb-1 pt-2 text-[12px] font-bold">{b.metin}</h3>
-  if (b.tur === 'paragraf') return <p className={cn('pb-2 text-[12px] leading-relaxed', b.italik && 'italic', b.hiza === 'sag' ? 'pt-4 text-right' : 'text-justify')}>{typeof b.metin === 'string' ? b.metin : b.metin.map((m, i) => <span key={i} className={cn(m.kalin && 'font-bold', m.italik && 'italic')}>{m.metin}</span>)}</p>
+  if (b.tur === 'paragraf') return <p className={cn('pb-2 text-[12px] leading-relaxed', b.italik && 'italic', b.hiza === 'sag' ? 'pt-4 text-right' : 'text-justify')}>{typeof b.metin === 'string' ? (b.yer ? <Yazi yer={b.yer} metin={b.metin} /> : b.metin) : b.metin.map((m, i) => <span key={i} className={cn(m.kalin && 'font-bold', m.italik && 'italic')}>{m.metin}</span>)}</p>
   return (
     <div className="pb-3"><table className="w-full border-collapse text-[12px]">
       {b.basliklar && <thead><tr>{b.basliklar.map((h) => <th key={h} className={cn(td, 'text-left')}>{h}</th>)}</tr></thead>}
-      <tbody>{b.satirlar.map((r, i) => <tr key={i}>{r.map((h, j) => <td key={j} className={cn(td, b.etiketSutunu && j === 0 && 'w-56 font-bold')}>{h}</td>)}</tr>)}</tbody>
+      <tbody>{b.satirlar.map((r, i) => <tr key={i}>{r.map((h, j) => <td key={j} className={cn(td, b.etiketSutunu && j === 0 && 'w-56 font-bold')}>{b.yer && j === 1 ? <Yazi yer={satirYeri(b.yer, r[0])} metin={h} satirli /> : h}</td>)}</tr>)}</tbody>
     </table></div>
   )
 }

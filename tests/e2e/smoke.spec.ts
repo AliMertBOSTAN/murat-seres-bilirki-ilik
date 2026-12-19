@@ -668,6 +668,90 @@ test.describe('Sayfa üstü belge başlığı', () => {
   })
 })
 
+test.describe('Önizlemede üstüne yazarak düzenleme', () => {
+  test('yazıya tıklayıp değiştirme, silme, araya ekleme; sayfa düzeni bozulmaz; geri alma ve kalıcılık', async ({ page }) => {
+    await login(page)
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
+    const belge = page.locator('.belge'), sayfalar = belge.locator('.a4')
+    const tanim = belge.locator('[data-yer="kart|yol-elemanlari.gun-durumu#0|aciklama"]')
+    await tanim.scrollIntoViewIfNeeded()
+    // Düzenleme açık / kapalı: sayfa sayısı ve kart yükseklikleri aynı
+    const olcu = () => page.evaluate(() => JSON.stringify([document.querySelectorAll('.belge .a4').length, [...document.querySelectorAll<HTMLElement>('.belge [data-olc]')].map((e) => e.offsetHeight)]))
+    await expect.poll(() => sayfalar.count()).toBeGreaterThan(20)
+    // Ölçüm oturana kadar: art arda iki ölçü aynı
+    let acikken = ''
+    await expect.poll(async () => { const x = await olcu(), ayni = x === acikken; acikken = x; return ayni }).toBe(true)
+    const anahtar = page.locator('label', { hasText: 'Üstüne yazarak düzenle' })
+    await anahtar.click()
+    expect(await olcu()).toBe(acikken)
+    await tanim.click()
+    await expect(tanim).not.toHaveAttribute('contenteditable', /.*/)
+    await anahtar.click()
+    // Tıkla ve yaz: ayrı kutu açılmaz, imleç tıklanan yazının içindedir
+    const asil = (await tanim.textContent())!
+    await tanim.click()
+    await expect(tanim).toBeFocused()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await page.keyboard.type('XYZ')
+    await page.keyboard.press('Escape')
+    await expect(tanim).toHaveText(asil)
+    await tanim.click()
+    await page.keyboard.press('ControlOrMeta+a')
+    await page.keyboard.type('Bilirkişinin yazdığı tanım.')
+    await belge.locator('h2').first().click()
+    await expect(tanim).toHaveText('Bilirkişinin yazdığı tanım.')
+    // Hesaplanan değerin düzenlenecek yeri yoktur
+    await expect(belge.locator('[data-yer$="|durum"]')).toHaveCount(0)
+    // Kartın altına yazı
+    const kart = page.locator('[data-olc="yol-elemanlari.gun-durumu#0"]')
+    const arti = kart.getByRole('button', { name: 'Buraya yazı ekle' })
+    await arti.hover()
+    await expect(arti).toHaveCSS('opacity', '1')
+    await arti.click()
+    await page.keyboard.type('Kart altına eklenen not.')
+    await belge.locator('h2').first().click()
+    await expect(kart).toContainText('Kart altına eklenen not.')
+    // Boş bırakılan ekleme kaybolur
+    await kart.getByRole('button', { name: 'Buraya yazı ekle' }).click({ force: true })
+    await belge.locator('h2').first().click()
+    await expect(kart.locator('[data-yer^="ek|"]')).toHaveCount(1)
+    // Mütalaa asıl yerine yazılır
+    const mutalaa = belge.locator('[data-yer^="muteala|"]').first()
+    const kartNo = (await mutalaa.getAttribute('data-yer'))!.split('|')[1]
+    await mutalaa.click()
+    await page.keyboard.type('Önizlemede yazılan mütalaa')
+    await belge.locator('h2').first().click()
+    await expect(belge.locator(`[data-yer="muteala|${kartNo}"]`)).toHaveText('Önizlemede yazılan mütalaa')
+    // Word çıktısı
+    const [indirilen] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'DOCX' }).click()])
+    const { default: JSZip } = await import('jszip')
+    const { readFileSync } = await import('node:fs')
+    const xml = await (await JSZip.loadAsync(readFileSync(await indirilen.path()))).file('word/document.xml')!.async('string')
+    for (const x of ['Bilirkişinin yazdığı tanım.', 'Kart altına eklenen not.', 'Önizlemede yazılan mütalaa']) expect(xml).toContain(x)
+    // Liste: geri alınca aslı gelir; yenilemeden sonra düzenlemeler durur
+    await page.getByRole('tab', { name: /Düzenlemeler/ }).click()
+    const liste = page.getByTestId('duzen-listesi')
+    await expect(liste).toContainText('Kart altına eklenen not.')
+    await liste.getByRole('button', { name: 'Geri al' }).first().click()
+    await expect(tanim).toHaveText(asil)
+    // Cihazdaki kayda (IndexedDB) yazılınca yenile
+    await expect.poll(() => page.evaluate(async () => {
+      for (const { name } of await indexedDB.databases()) {
+        const db = await new Promise<IDBDatabase>((ok, hata) => { const r = indexedDB.open(name!); r.onsuccess = () => ok(r.result); r.onerror = () => hata(r.error) })
+        for (const t of db.objectStoreNames) {
+          const x = await new Promise<unknown[]>((ok) => { const r = db.transaction(t).objectStore(t).getAll(); r.onsuccess = () => ok(r.result) })
+          if (JSON.stringify(x).includes('Kart altına eklenen not.')) { db.close(); return true }
+        }
+        db.close()
+      }
+      return false
+    })).toBe(true)
+    await page.reload()
+    await expect(page.locator('[data-olc="yol-elemanlari.gun-durumu#0"]')).toContainText('Kart altına eklenen not.', { timeout: 15000 })
+  })
+})
+
 test.describe('Delil kodları başlığa göre', () => {
   test('kart kendi kodlarını gösterir; sistemden eklenir; bilirkişinin yazdığı kod yalnız bu raporda kalır', async ({ page }) => {
     await login(page)

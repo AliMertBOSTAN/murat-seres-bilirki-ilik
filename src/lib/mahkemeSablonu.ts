@@ -15,6 +15,7 @@ import type { CaseData, DosyaTuru } from '@/model/case'
 import type { RaporBlok } from '@/modules/types'
 import type { Settings } from '@/store/settingsStore'
 import { EKLER_BOLUMU, bolumDahil, raporEkleri, raporPlani, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
+import { ekYazilariBagla, kartlariDuzelt, satirlariDuzelt } from './onizlemeDuzeni'
 import { TESPIT_EDILEMEDI, YONTEM_BELIRSIZ, yontemleriOku } from './tespit'
 
 export const ANA_BOLUMLER = [
@@ -48,9 +49,10 @@ const metin = (v: unknown) => String(v ?? '').trim()
 /** "../../...." gibi doldurulmamış tarih kalıbı boş sayılır */
 const dolu = (v: unknown) => { const s = metin(v); return /[\p{L}\d]/u.test(s) ? s : '' }
 const numarasiz = (t: string) => t.replace(/^\s*(?:\d+(?:[.–-]\d+)+\.?|\d+\.)\s*/, '').trim()
-const paragraflar = (v: unknown): RaporBlok[] => metin(v).split(/\n+/).map((p) => p.trim()).filter(Boolean).map((p) => ({ tur: 'paragraf', metin: p }))
-const ozelMetin = (c: CaseData, id: MahkemeMetni) => paragraflar(c.rapor?.metinler?.[id])
-const BELIRTILMEMIS: RaporBlok = { tur: 'paragraf', metin: 'Belirtilmemiştir.', italik: true }
+/** Satırları paragraf olan metin (önizlemede n. paragraf düzenlenince aynı bölünüş kullanılır) */
+export const satirlar = (v: unknown): string[] => metin(v).split(/\n+/).map((p) => p.trim()).filter(Boolean)
+const ozelMetin = (c: CaseData, id: MahkemeMetni): RaporBlok[] => satirlar(c.rapor?.metinler?.[id]).map((p, i) => ({ tur: 'paragraf', metin: p, yer: `metin|${id}|${i}` }))
+const belirtilmemis = (yer: string): RaporBlok => ({ tur: 'paragraf', metin: 'Belirtilmemiştir.', italik: true, yer })
 
 /** Kapaktaki kurum satırı: "ANKARA 1. AĞIR CEZA MAHKEMESİ"; Başsavcılıkta numara yoktur */
 export function kurumSatiri(c: CaseData): string {
@@ -95,9 +97,9 @@ function konuBloklari(c: CaseData, aranmadi: Extract<RaporBolumu, { tur: 'aranma
     ['İnceleme konusu', c.gorevlendirme.konu], ['Suçun / davanın konusu', numarasiz(metin(c.dosya.suc))], ['İnceleme türü', c.gorevlendirme.incelemeTuru],
     ['Görevlendirme dayanağı', c.gorevlendirme.dayanak], ['İncelenen olay', [[formatDateTR(c.kazaYeri.tarih), formatTimeTR(c.kazaYeri.saat)].filter(Boolean).join(' '), yer].filter(Boolean).join(' — ')],
   ] as [string, unknown][]).map(([l, v]): [string, string] => [l, metin(v)]).filter(([, v]) => v)
-  const out: RaporBlok[] = [...(rows.length ? [{ tur: 'tablo' as const, satirlar: rows, etiketSutunu: true }] : []), ...ozelMetin(c, 'kapsam')]
+  const out: RaporBlok[] = [...(rows.length ? [{ tur: 'tablo' as const, satirlar: satirlariDuzelt(c, 'konu', rows), etiketSutunu: true, yer: 'konu' }] : []), ...ozelMetin(c, 'kapsam')]
   if (aranmadi) out.push({ tur: 'altbaslik', metin: 'İncelemenin sınırları' }, { tur: 'paragraf', metin: 'Aşağıdaki hususlar dosya kapsamında araştırılamamış, tespit veya belirlenememiş ya da inceleme konusu dışında kalmıştır:' }, ...aranmadi.satirlar.map((s, i): RaporBlok => ({ tur: 'paragraf', metin: `${i + 1}. ${s.cumle}` })))
-  return out.length ? out : [BELIRTILMEMIS]
+  return out.length ? out : [belirtilmemis('metin|kapsam|0')]
 }
 
 function yontemBloklari(c: CaseData, kartlar: EvaluatedCard[], analiz: RaporBolumu[]): RaporBlok[] {
@@ -109,8 +111,8 @@ function yontemBloklari(c: CaseData, kartlar: EvaluatedCard[], analiz: RaporBolu
   if (moduller.length) rows.push(['Uygulanan teknik analizler', moduller.join(', ')])
   const normatif = analiz.flatMap((b) => (b.tur === 'normatif' ? [b.kapsam === 'dosya' ? 'Yol ve çevre' : `${b.ek?.singular ?? ''} ${b.idx! + 1}`] : []))
   if (normatif.length) rows.push(['Normatif kural değerlendirmesi', normatif.join(', ')])
-  if (rows.length) out.push({ tur: 'tablo', satirlar: rows, etiketSutunu: true })
-  return out.length ? out : [BELIRTILMEMIS]
+  if (rows.length) out.push({ tur: 'tablo', satirlar: satirlariDuzelt(c, 'yontem', rows), etiketSutunu: true, yer: 'yontem' })
+  return out.length ? out : [belirtilmemis('metin|yontem|0')]
 }
 
 /** Gerekçeli sonuç: bilirkişinin metni + rapora alınan kartlardan ETKEN / İNCELENMELİ olanlar + tarih ve imza */
@@ -119,15 +121,15 @@ function sonucBloklari(c: CaseData, kartlar: EvaluatedCard[], tarih: string): Ra
     .map((k) => [`${k.def.title}${k.entityIndex !== null ? ` (#${k.entityIndex + 1})` : ''}`, k.result.durum, metin(k.entry?.muteala)])
   const out = ozelMetin(c, 'sonuc')
   if (rows.length) out.push({ tur: 'paragraf', metin: 'İncelemede etken olduğu veya ayrıca incelenmesi gerektiği tespit edilen hususlar:' }, { tur: 'tablo', basliklar: ['Husus', 'Durum', 'Mütalaa'], satirlar: rows })
-  if (!out.length) out.push(BELIRTILMEMIS)
+  if (!out.length) out.push(belirtilmemis('metin|sonuc|0'))
   return [...out, { tur: 'paragraf', metin: tarih, hiza: 'sag' },
     { tur: 'tablo', satirlar: [[metin(c.bilirkisi.ad) || 'Bilirkişi Adı Soyadı', 'İmza'], [[metin(c.bilirkisi.uzmanlik), `Bilirkişi Sicil No: ${metin(c.bilirkisi.sicilNo) || '……'}`].filter(Boolean).join('\n'), '']] }]
 }
 
 /** Raporun bölüm planı, dosyada seçili düzene göre (önizleme / PDF, DOCX ve UYAP aynı planı kullanır). */
 export function sablonluRaporPlani(c: CaseData, settings: Settings, all: Map<string, EvaluatedCard>, secim: RaporSecimi, uretim = new Date()): RaporBolumu[] {
-  const plan = raporPlani(c, settings, all, secim)
-  if (!mahkemeSablonuMu(c)) return plan
+  const plan = kartlariDuzelt(raporPlani(c, settings, all, secim), c)
+  if (!mahkemeSablonuMu(c)) return ekYazilariBagla(plan, c)
   const dahil = (id: string) => bolumDahil(secim.bolumler, id)
   // Başlıklardaki uygulama numaraları (2.1, 3.4 …) şablonun 1–7 numaralarıyla karışmasın
   const kartAd = (k: EvaluatedCard): EvaluatedCard => ({ ...k, def: { ...k.def, title: numarasiz(k.def.title) } })
@@ -147,18 +149,18 @@ export function sablonluRaporPlani(c: CaseData, settings: Settings, all: Map<str
   const blok = (bloklar: RaporBlok[]): RaporBolumu[] => (bloklar.length ? [{ tur: 'blok', bloklar }] : [])
   const icerik: Record<(typeof ANA_BOLUMLER)[number]['id'], () => RaporBolumu[]> = {
     'mb-konu': () => blok(konuBloklari(c, aranmadi)),
-    'mb-sorular': () => { const s = soruListesi(c); return blok(s.length ? s.map((x, i) => ({ tur: 'paragraf', metin: `${i + 1}. ${x}` })) : [BELIRTILMEMIS]) },
-    'mb-maddi': () => { const m = ozelMetin(c, 'maddi'); return [...blok(m.length || maddi.length ? m : [BELIRTILMEMIS]), ...maddi] },
+    'mb-sorular': () => { const s = soruListesi(c); return blok(s.length ? s.map((x, i) => ({ tur: 'paragraf', metin: `${i + 1}. ${x}`, yer: `soru|${i}` })) : [belirtilmemis('soru|0')]) },
+    'mb-maddi': () => { const m = ozelMetin(c, 'maddi'); return [...blok(m.length || maddi.length ? m : [belirtilmemis('metin|maddi|0')]), ...maddi] },
     'mb-yontem': () => blok(yontemBloklari(c, kartlar, analizIci)),
-    'mb-analiz': () => { const m = ozelMetin(c, 'analiz'); return [...blok(m.length || analiz.length ? m : [BELIRTILMEMIS]), ...analiz] },
+    'mb-analiz': () => { const m = ozelMetin(c, 'analiz'); return [...blok(m.length || analiz.length ? m : [belirtilmemis('metin|analiz|0')]), ...analiz] },
     sonuc: () => blok(sonucBloklari(c, kartlar, raporTarihi)),
     ekler: () => { const ek = raporEkleri(c, kartlar); return ek.ogeler.length ? [{ tur: 'ekler', ...ek }] : blok([{ tur: 'paragraf', metin: 'Rapora eklenen belge bulunmamaktadır.' }]) },
   }
   const ana = ANA_BOLUMLER.filter((b) => dahil(b.id)).map((b, i) => ({ id: b.id, baslik: `${i + 1}. ${b.baslik}` }))
   const out: RaporBolumu[] = []
-  if (dahil('kapak') || dahil('taraflar')) out.push({ tur: 'mahkeme-kapak', kapak: dahil('kapak'), satirlar: dahil('taraflar') ? kapakSatirlari(c) : [] })
+  if (dahil('kapak') || dahil('taraflar')) out.push({ tur: 'mahkeme-kapak', kapak: dahil('kapak'), satirlar: dahil('taraflar') ? satirlariDuzelt(c, 'kapak', kapakSatirlari(c)) : [] })
   if (dahil(ICINDEKILER_BOLUMU.id) && ana.length) out.push({ tur: 'icindekiler', basliklar: ana })
   if (girisYazisiVar(secim.bolumler)) out.push({ tur: 'aciklamalar' })
   for (const b of ana) out.push({ tur: 'ana', ...b }, ...icerik[b.id]())
-  return out
+  return ekYazilariBagla(out, c)
 }

@@ -17,6 +17,7 @@ import { eqTR, formatDateTR, formatTimeTR, weekdayTR } from '@/engine/excel-comp
 import { normatifRaporVar } from '@/components/NormatifPanel'
 import type { EkMeta } from '@/model/ek'
 import { gorselMi, rapordaMi } from './ekler'
+import type { EkYazi } from './onizlemeDuzeni'
 
 /** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil), hariç tutulan kart anahtarları ve hariç tutulan durumlar. */
 export interface RaporSecimi { bolumler: Record<string, boolean>; haricKartlar: Set<string>; haricDurumlar?: Set<string> }
@@ -84,7 +85,7 @@ export function tarafSatirlari(c: CaseData): [string, string][] {
 }
 
 export type EntityTanim = (typeof ENTITY_KINDS)[number]
-export type RaporBolumu =
+export type RaporBolumu = { /** önizlemede eklenen yazılar: bölümün / kartın altına */ ekYazi?: EkYazi[]; kartEk?: Record<string, EkYazi[]> } & (
   | { tur: 'kapak' } | { tur: 'taraflar' } | { tur: 'aciklamalar' } | { tur: 'yer-zaman'; baslik?: string }
   | { tur: 'modul'; m: ModuleDefinition; baslik: string }
   /** Bir grubun (varlık başına) rapora alınan kartları; list boş değildir */
@@ -96,7 +97,7 @@ export type RaporBolumu =
   | { tur: 'sonuc' }
   // Yalnız mahkeme şablonunda (lib/mahkemeSablonu): kapak + taraf tablosu, içindekiler, numaralı ana bölüm, metin blokları
   | { tur: 'mahkeme-kapak'; kapak: boolean; satirlar: [string, string][] } | { tur: 'icindekiler'; basliklar: { id: string; baslik: string }[] }
-  | { tur: 'ana'; id: string; baslik: string } | { tur: 'blok'; bloklar: RaporBlok[] }
+  | { tur: 'ana'; id: string; baslik: string } | { tur: 'blok'; bloklar: RaporBlok[] })
 
 /** Rapora giren ek: görsellerde `no` (Fotoğraf n) vardır; diğer dosyalar yalnız adıyla listelenir. */
 export interface RaporEkOgesi { meta: EkMeta; grup: string; no?: number; kart?: string }
