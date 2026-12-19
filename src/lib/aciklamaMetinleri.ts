@@ -2,8 +2,7 @@
  * Açıklamalar (giriş yazısı) metinleri. Her dosya türü için iki hazır tarafsız metin (kısa / ayrıntılı), uzman görüşü için ayrı
  * iki metin ve Excel'den gelen itiraz metni vardır; bilirkişi hazır olanı seçer ya da kendi metnini yazar (caseData.rapor.aciklama).
  * Yönetici hazır metinleri Ayarlar › Hukuki Metinler'den değiştirir (textOverrides: `aciklama.<tür>.<kisa|ayrintili>`).
- *
- * Kanun atıfları 19.12.2026'da metinden doğrulandı: 6754 s. K. m.3/1-2 ve CMK m.63, 67/1-3-6 (Adalet Bakanlığı yayını), HMK m.279/2-4.
+ * Hazır metinlerde kanun atfı yoktur (ürün sahibi kararı 19.12.2026): isteyen bilirkişi kendi metnine ekler.
  */
 import { LEGAL_TEXTS } from '@/content'
 import { formatDateTR, formatTimeTR } from '@/engine/excel-compat'
@@ -18,7 +17,7 @@ export const METIN_TURLERI: { id: MetinTuru; ad: string }[] = [
 ]
 export const ACIKLAMA_SECENEKLERI: { id: AciklamaSecimi; ad: string; aciklama: string }[] = [
   { id: 'kisa', ad: 'Tarafsız — kısa', aciklama: 'Görevlendirme, kapsam ve takdirin kime ait olduğu; üç kısa paragraf.' },
-  { id: 'ayrintili', ad: 'Tarafsız — ayrıntılı', aciklama: 'Bunlara ek olarak ilgili kanun maddeleri, yöntem ve sınırlar.' },
+  { id: 'ayrintili', ad: 'Tarafsız — ayrıntılı', aciklama: 'Bunlara ek olarak tarafsızlık ilkesi, yöntem ve sınırlar.' },
   { id: 'itiraz', ad: 'Rapora itiraz metni', aciklama: 'Önceki bilirkişi raporuna itiraz eden taraf metni (Yargıtay 15. HD). Tarafsız raporda kullanılmamalı.' },
   { id: 'ozel', ad: 'Kendi metnim', aciklama: 'Seçili metinden başlayıp istediğiniz gibi yazarsınız; yalnız bu raporda geçerlidir.' },
 ]
@@ -26,34 +25,34 @@ export const ACIKLAMA_SECENEKLERI: { id: AciklamaSecimi; ad: string; aciklama: s
 /** Metinlere eklenebilen, mahkeme seçiminden ve Veri Girişi'nden dolan alanlar. Verisi girilmemiş cümle hiç yazılmaz. */
 export const VERI_ALANLARI = [
   { id: 'giris', ad: 'Görevlendirme cümlesi' }, { id: 'nitelik', ad: 'Raporun niteliği (ek, heyet…)' }, { id: 'dayanakKaydi', ad: 'Görevlendirme dayanağı' }, { id: 'olay', ad: 'Olay: tarih, yer, araç sayısı' },
-  { id: 'konu', ad: 'İnceleme konusu' }, { id: 'sorular', ad: 'Yöneltilen sorular' }, { id: 'kesif', ad: 'Keşif tarihi' }, { id: 'merci', ad: 'Takdir makamı (“mahkemeye” …)' }, { id: 'dayanak', ad: 'Uzman görüşünün kanuni dayanağı' },
+  { id: 'konu', ad: 'İnceleme konusu' }, { id: 'sorular', ad: 'Yöneltilen sorular' }, { id: 'kesif', ad: 'Keşif tarihi' }, { id: 'merci', ad: 'Takdir makamı (“mahkemeye” …)' },
 ] as const
 type Alan = (typeof VERI_ALANLARI)[number]['id']
 
 /** Paragraflar satır sonuyla ayrılır. */
 const KAPSAM = 'İnceleme, dosya kapsamında sunulan bilgi, belge ve görseller ile raporda kaynağı gösterilen teknik veriler esas alınarak yapılmıştır. Dosyada bulunmayan veya doğrulanamayan hususlar raporda ayrıca belirtilmiştir.'
 const YONTEM = 'Olaya ilişkin maddi bulgular, bunlara dayanan teknik hesaplamalar ve varılan değerlendirmeler denetime elverişli olması için ayrı ayrı gösterilmiştir. Hesaplamalarda kullanılan değerler ve kabuller ilgili bölümlerde yer almaktadır. Yeni bilgi veya belge sunulması hâlinde değerlendirmenin yeniden yapılması gerekebilir.'
-const ILKE = 'Bilirkişi, 6754 sayılı Bilirkişilik Kanunu’nun 3. maddesi uyarınca görevini dürüstlük kuralları çerçevesinde bağımsız, tarafsız ve objektif olarak yerine getirir.'
+const ILKE = 'İnceleme dürüstlük kuralları çerçevesinde bağımsız, tarafsız ve objektif olarak yürütülmüştür.'
 const HAZIR: Record<MetinTuru, Record<HazirSecim, string[]>> = {
   ceza: {
     kisa: ['{giris} {nitelik}', '{olay} {konu}', KAPSAM, 'Raporda yalnızca özel veya teknik bilgiyi gerektiren hususlarda görüş bildirilmiştir. Hukuki nitelendirme ve delillerin takdiri {merci} aittir.'],
-    ayrintili: ['{giris} Görevlendirmede istenen incelemeler yapılmış, yapılan işlemler ve varılan sonuçlar aşağıda açıklanmıştır.', '{nitelik} {dayanakKaydi}', '{olay} {konu} {sorular} {kesif}', `${ILKE} 5271 sayılı Ceza Muhakemesi Kanunu’nun 67. maddesinin üçüncü fıkrası gereğince raporda çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hususlar dışında açıklama yapılmamış; hâkim tarafından yapılması gereken hukuki nitelendirme ve değerlendirmelerden kaçınılmıştır.`, KAPSAM, YONTEM, 'Bu rapor teknik bir değerlendirmedir. Suçun unsurları, kusurluluk ve ceza sorumluluğu hakkındaki takdir {merci} aittir.'],
+    ayrintili: ['{giris} Görevlendirmede istenen incelemeler yapılmış, yapılan işlemler ve varılan sonuçlar aşağıda açıklanmıştır.', '{nitelik} {dayanakKaydi}', '{olay} {konu} {sorular} {kesif}', `${ILKE} Raporda çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hususlar dışında açıklama yapılmamış; hâkim tarafından yapılması gereken hukuki nitelendirme ve değerlendirmelerden kaçınılmıştır.`, KAPSAM, YONTEM, 'Bu rapor teknik bir değerlendirmedir. Suçun unsurları, kusurluluk ve ceza sorumluluğu hakkındaki takdir {merci} aittir.'],
   },
   hukuk: {
     kisa: ['{giris} {nitelik}', '{olay} {konu}', KAPSAM, 'Raporda yalnızca özel veya teknik bilgiyi gerektiren hususlarda görüş bildirilmiştir. Hukuki nitelendirme ve delillerin takdiri {merci} aittir.'],
-    ayrintili: ['{giris} Bilirkişinin görevlendirildiği hususlar, inceleme konusu yapılan maddi vakıalar, gerekçe ve varılan sonuçlar aşağıda açıklanmıştır.', '{nitelik} {dayanakKaydi}', '{olay} {konu} {sorular} {kesif}', `${ILKE} 6100 sayılı Hukuk Muhakemeleri Kanunu’nun 279. maddesinin dördüncü fıkrası gereğince raporda çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hususlar dışında açıklama yapılmamış; hâkim tarafından yapılması gereken hukuki nitelendirme ve değerlendirmelerden kaçınılmıştır.`, KAPSAM, YONTEM, 'Bu rapor teknik bir değerlendirmedir. Tarafların hukuki sorumluluğu ve uyuşmazlığın çözümü hakkındaki takdir {merci} aittir.'],
+    ayrintili: ['{giris} Bilirkişinin görevlendirildiği hususlar, inceleme konusu yapılan maddi vakıalar, gerekçe ve varılan sonuçlar aşağıda açıklanmıştır.', '{nitelik} {dayanakKaydi}', '{olay} {konu} {sorular} {kesif}', `${ILKE} Raporda çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hususlar dışında açıklama yapılmamış; hâkim tarafından yapılması gereken hukuki nitelendirme ve değerlendirmelerden kaçınılmıştır.`, KAPSAM, YONTEM, 'Bu rapor teknik bir değerlendirmedir. Tarafların hukuki sorumluluğu ve uyuşmazlığın çözümü hakkındaki takdir {merci} aittir.'],
   },
   savcilik: {
     kisa: ['{giris} {nitelik}', '{olay} {konu}', KAPSAM, 'Raporda yalnızca özel veya teknik bilgiyi gerektiren hususlarda görüş bildirilmiştir. Hukuki nitelendirme ve delillerin takdiri {merci} aittir.'],
-    ayrintili: ['{giris} Görevlendirmede istenen incelemeler yapılmış, yapılan işlemler ve varılan sonuçlar aşağıda açıklanmıştır.', '{nitelik} {dayanakKaydi}', '{olay} {konu} {sorular} {kesif}', `${ILKE} 5271 sayılı Ceza Muhakemesi Kanunu’nun 63. maddesi kapsamında soruşturma evresinde yapılan görevlendirme üzerine, aynı Kanun’un 67. maddesinin üçüncü fıkrası gözetilerek yalnızca çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hususlarda açıklama yapılmış; hukuki nitelendirme ve değerlendirmelerden kaçınılmıştır.`, KAPSAM, YONTEM, 'Bu rapor, soruşturma dosyasının rapor tarihindeki kapsamına dayanan teknik bir değerlendirmedir. Suç şüphesi ve ceza sorumluluğu hakkındaki takdir {merci} aittir.'],
+    ayrintili: ['{giris} Görevlendirmede istenen incelemeler yapılmış, yapılan işlemler ve varılan sonuçlar aşağıda açıklanmıştır.', '{nitelik} {dayanakKaydi}', '{olay} {konu} {sorular} {kesif}', `${ILKE} Raporda çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hususlar dışında açıklama yapılmamış; hukuki nitelendirme ve değerlendirmelerden kaçınılmıştır.`, KAPSAM, YONTEM, 'Bu rapor, soruşturma dosyasının rapor tarihindeki kapsamına dayanan teknik bir değerlendirmedir. Suç şüphesi ve ceza sorumluluğu hakkındaki takdir {merci} aittir.'],
   },
   icra: {
     kisa: ['{giris} {nitelik}', '{olay} {konu}', KAPSAM, 'Raporda yalnızca özel veya teknik bilgiyi gerektiren hususlarda görüş bildirilmiştir. Hukuki nitelendirme ve takibe ilişkin işlem ve kararlar {merci} aittir.'],
-    ayrintili: ['{giris} Bilirkişinin görevlendirildiği hususlar, inceleme konusu yapılan maddi olgular, gerekçe ve varılan sonuçlar aşağıda açıklanmıştır.', '{nitelik} {dayanakKaydi}', '{olay} {konu} {sorular} {kesif}', `${ILKE} Aynı maddenin ikinci fıkrası gereğince raporda çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hususlar dışında açıklama yapılmamış; hukuki nitelendirme ve değerlendirmelerden kaçınılmıştır.`, KAPSAM, YONTEM, 'Bu rapor teknik bir değerlendirmedir. Alacaklı ve borçlunun hak ve yükümlülükleri ile takibe ilişkin takdir {merci} aittir.'],
+    ayrintili: ['{giris} Bilirkişinin görevlendirildiği hususlar, inceleme konusu yapılan maddi olgular, gerekçe ve varılan sonuçlar aşağıda açıklanmıştır.', '{nitelik} {dayanakKaydi}', '{olay} {konu} {sorular} {kesif}', `${ILKE} Raporda çözümü uzmanlığı, özel veya teknik bilgiyi gerektiren hususlar dışında açıklama yapılmamış; hukuki nitelendirme ve değerlendirmelerden kaçınılmıştır.`, KAPSAM, YONTEM, 'Bu rapor teknik bir değerlendirmedir. Alacaklı ve borçlunun hak ve yükümlülükleri ile takibe ilişkin takdir {merci} aittir.'],
   },
   uzman: {
     kisa: ['{giris} {nitelik}', '{olay} {konu}', KAPSAM, 'Görüş, teknik bilgiyi gerektiren hususlarla sınırlıdır. Hukuki nitelendirme ve delillerin takdiri yargı merciine aittir.'],
-    ayrintili: ['{giris} İnceleme konusu yapılan maddi olgular, kullanılan yöntem ve varılan teknik sonuçlar aşağıda açıklanmıştır.', '{nitelik} {dayanakKaydi}', '{olay} {konu} {sorular} {kesif}', '{dayanak}', KAPSAM, YONTEM, 'Görüş, talepte bulunan tarafın iddia veya savunmasından bağımsız olarak teknik verilere dayandırılmıştır. Hukuki nitelendirme ve delillerin takdiri yargı merciine aittir.'],
+    ayrintili: ['{giris} İnceleme konusu yapılan maddi olgular, kullanılan yöntem ve varılan teknik sonuçlar aşağıda açıklanmıştır.', '{nitelik} {dayanakKaydi}', '{olay} {konu} {sorular} {kesif}', 'Bu görüş, yargı merciince görevlendirilen bilirkişinin raporu değildir.', KAPSAM, YONTEM, 'Görüş, talepte bulunan tarafın iddia veya savunmasından bağımsız olarak teknik verilere dayandırılmıştır. Hukuki nitelendirme ve delillerin takdiri yargı merciine aittir.'],
   },
 }
 
@@ -87,15 +86,12 @@ function yerTutucular(c: CaseData): Record<Alan, string> {
   const giris = uzmanMi(c) ? `Bu uzman görüşü, ${c.dosya.mahkemeAdi ? `${kurum} nezdindeki ` : ''}${kapsam.replace(/ kapsamında$/, '')} hakkında, talep üzerine düzenlenmiştir.`
     : /KOLLUK/.test(String(c.dosya.raporTuru ?? '')) ? `Bu rapor, ${kapsam} kolluk biriminin istemi üzerine düzenlenmiştir.`
       : `Bu rapor, ${kurum} tarafından ${gorevTarihi ? `${gorevTarihi} tarihinde ` : ''}${kapsam} yapılan görevlendirme üzerine düzenlenmiştir.`
-  const dayanak = tur === 'ceza' || tur === 'savcilik'
-    ? 'Bu görüş, 5271 sayılı Ceza Muhakemesi Kanunu’nun 67. maddesinin altıncı fıkrasında öngörülen bilimsel mütalaa niteliğindedir; mahkemece veya Cumhuriyet savcısınca görevlendirilen bilirkişinin raporu değildir.'
-    : 'Bu görüş, 6100 sayılı Hukuk Muhakemeleri Kanunu’nun 293. maddesinde düzenlenen uzman görüşü niteliğindedir; mahkemece görevlendirilen bilirkişinin raporu değildir.'
   const g = c.gorevlendirme
   const inceleme = yaz(g.incelemeTuru)
   const soruSayisi = soruListesi(c).length
   const kesifTarihi = gercekTarih(c.taraflar.slot11)
   return {
-    giris, merci, dayanak, olay: olayCumlesi(c),
+    giris, merci, olay: olayCumlesi(c),
     nitelik: /^(Bilirkişi Heyeti|Ek|Tamamlayıcı) Rapor/.test(inceleme) ? `Rapor, ${inceleme.toLocaleLowerCase('tr-TR')} niteliğindedir.` : '',
     dayanakKaydi: yaz(g.dayanak) && yaz(g.dayanak) !== 'Tespit edilemedi' ? `${uzmanMi(c) ? 'Talebin' : 'Görevlendirmenin'} dayanağı: ${yaz(g.dayanak)}.` : '',
     konu: yaz(g.konu) ? noktali(`İnceleme konusu: ${yaz(g.konu).replace(/\s+/g, ' ')}`) : '',

@@ -15,21 +15,18 @@ describe('Açıklamalar metinleri', () => {
     const turler: [DosyaTuru, string][] = [['ceza', 'AĞIR CEZA MAHKEMESİ'], ['hukuk', 'İŞ MAHKEMESİ'], ['savcilik', 'CUMHURİYET BAŞSAVCILIĞI'], ['icra', 'İCRA MAHKEMESİ-İCRA DAİRESİ']]
     for (const [t, m] of turler) for (const raporTuru of ['BİLİRKİŞİ RAPORUDUR', 'UZMAN GÖRÜŞÜDÜR']) for (const s of ['kisa', 'ayrintili'] as const) {
       const x = metin(dosya(t, m, { raporTuru }), s)
-      expect(x).not.toMatch(/[{}]|undefined|itiraz|talep et/i)
+      expect(x).not.toMatch(/[{}]|undefined|itiraz|talep et|sayılı .*Kanun|madde/i)
       expect(x).toContain('2025/216')
     }
     for (const t of METIN_TURLERI) expect(hazirHam(t.id, 'ayrintili').length).toBeGreaterThan(hazirHam(t.id, 'kisa').length)
   })
-  it('görevlendirme cümlesi ve kanun dayanağı mahkemeye göre', () => {
+  it('görevlendirme cümlesi mahkemeye göre', () => {
     const ceza = metin(dosya('ceza', 'AĞIR CEZA MAHKEMESİ'), 'ayrintili')
     expect(ceza).toContain('Bu rapor, İzmir 1. Ağır Ceza Mahkemesi tarafından 2025/216 esas sayılı dava dosyası kapsamında yapılan görevlendirme üzerine düzenlenmiştir. Görevlendirmede istenen incelemeler yapılmış')
-    expect(ceza).toContain('5271'); expect(ceza).not.toContain('6100')
-    const hukuk = metin(dosya('hukuk', 'İŞ MAHKEMESİ'), 'ayrintili')
-    expect(hukuk).toContain('6100'); expect(hukuk).not.toContain('5271')
     expect(metin(dosya('savcilik', 'CUMHURİYET BAŞSAVCILIĞI'), 'kisa')).toContain('İzmir Cumhuriyet Başsavcılığı tarafından 2025/216 sayılı soruşturma dosyası')
     expect(metin(dosya('ceza', 'AĞIR CEZA MAHKEMESİ', { raporTuru: 'KOLLUK İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR' }), 'kisa')).toContain('kolluk biriminin istemi üzerine')
     const uzman = metin(dosya('hukuk', 'İŞ MAHKEMESİ', { raporTuru: 'UZMAN GÖRÜŞÜDÜR' }), 'ayrintili')
-    expect(uzman).toContain('293. maddesinde'); expect(uzman).not.toContain('görevlendirme üzerine')
+    expect(uzman).toContain('bilirkişinin raporu değildir'); expect(uzman).not.toContain('görevlendirme üzerine')
     expect(metin(dosya('ceza', '', { dosyaNo: '' }), 'kisa')).toContain('Bu rapor, görevlendiren merci tarafından dosya kapsamında yapılan görevlendirme üzerine')
   })
   it("Veri Girişi'nden beslenir; girilmemiş bilginin cümlesi yazılmaz; kendi metnindeki alanlar da dolar", () => {

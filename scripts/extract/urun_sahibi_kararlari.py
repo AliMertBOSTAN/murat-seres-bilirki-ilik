@@ -135,6 +135,7 @@ def apply(note=print):
     _birlestir(note)
     _belge_durumu(note)
     _rapor_turu(note)
+    _gorevlendirme_tarihi(note)
 
 
 CINSIYET_LISTESI = "grs-1-i137-m137"
@@ -142,6 +143,21 @@ SURUCU_BELGE_DURUMU = ["Belgesi var", "Belge yetersiz", "Belgesi yok", "Geçici 
 
 
 RAPOR_TURLERI = ["BİLİRKİŞİ RAPORUDUR", "UZMAN GÖRÜŞÜDÜR", "MAHKEME İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR", "KOLLUK İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR"]
+
+
+def _gorevlendirme_tarihi(note):
+    """Excel'de "GÖREVLENDİRME" / "TARİHİ" tek başlığın iki satırıydı; ikinci alan yalnız "TARİHİ" görünüyordu (19.12.2026)."""
+    raw, data = _oku("content/core/party-labels.json")
+    for s in data["sets"]:
+        s["labels"] = ["GÖREVLENDİRME TARİHİ" if l.strip() == "TARİHİ" else l for l in s["labels"]]
+    if _yaz("content/core/party-labels.json", raw, data):
+        note("[ürün sahibi] taraf başlıkları: TARİHİ → GÖREVLENDİRME TARİHİ")
+    raw, data = _oku("content/core/input-fields.json")
+    for f in data["grs1"]:
+        if f.get("path") == "taraflar.slot9":
+            f["label"] = "GÖREVLENDİRME TARİHİ"
+    if _yaz("content/core/input-fields.json", raw, data):
+        note("[ürün sahibi] input-fields: görevlendirme tarihi etiketi")
 
 
 def _rapor_turu(note):
