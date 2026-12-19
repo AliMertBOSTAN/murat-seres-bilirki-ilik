@@ -86,9 +86,9 @@ export interface St02Content {
 }
 /** Bilirkişinin ST-02 kartındaki seçimleri (Excel '3.' sayfası: V{t+5}, B{t+15}, F{t+16}, F{t+18}, F{t+20}). */
 /** somutTespitler: birden çok tespit (liste öğeleri + elle eklenenler); somutTespit eski tek değer (Excel F{t+16}) — geriye uyumluluk için "; " ile birleştirilmiş kopyası tutulur. */
-/** tedbirler / delilKodlari: çoklu seçim (liste + elle); tedbir eski tek değer (Excel F{t+20}) birleştirilmiş kopya. ornekGizli: 9. Örnek uygulama bloğu bilirkişi tarafından kaldırıldı. */
-export interface St02Entry { derece?: string; sinif?: string; somutTespit?: string; somutTespitler?: string[]; incelemeDurumu?: string; tedbir?: string; tedbirler?: string[]; delilKodlari?: string[]; ornekGizli?: boolean }
-export interface St02Result { derece: string; teknikTanim: string; uygulama: string; sinifKod: string; sinifAd: string; sinifAciklama: string; somutTespit: string; somutKod: string; incelemeDurumu: string; incelemeKod: string; tedbir: string; tedbirKod: string; delilKodlari: string ; tamamlayici?: TamamlayiciEslesme[] }
+/** tedbirler / delilKodlari: çoklu seçim (liste + elle); tedbir eski tek değer (Excel F{t+20}) birleştirilmiş kopya. */
+export interface St02Entry { derece?: string; sinif?: string; somutTespit?: string; somutTespitler?: string[]; incelemeDurumu?: string; tedbir?: string; tedbirler?: string[]; delilKodlari?: string[]; /** 9. İlgili mühendislik alanları */ uzmanlik?: string[]; /** artık kullanılmıyor (eski dosyalarda bulunabilir) */ ornekGizli?: boolean }
+export interface St02Result { derece: string; teknikTanim: string; uygulama: string; sinifKod: string; sinifAd: string; sinifAciklama: string; somutTespit: string; somutKod: string; incelemeDurumu: string; incelemeKod: string; tedbir: string; tedbirKod: string; delilKodlari: string; uzmanlik?: string; tamamlayici?: TamamlayiciEslesme[] }
 
 /** Birleşik bölümde (2. Yol ve Çevre Elemanları) eski şablon (v1 Yol ve Çevre) kartının ST-02 kartına eklenen metinleri. */
 export interface Tamamlayici {

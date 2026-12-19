@@ -135,6 +135,7 @@ def apply(note=print):
     _birlestir(note)
     _belge_durumu(note)
     _rapor_turu(note)
+    _uzmanlik(note)
     _gorevlendirme_tarihi(note)
 
 
@@ -158,6 +159,26 @@ def _gorevlendirme_tarihi(note):
             f["label"] = "GÖREVLENDİRME TARİHİ"
     if _yaz("content/core/input-fields.json", raw, data):
         note("[ürün sahibi] input-fields: görevlendirme tarihi etiketi")
+
+
+# 9. İlgili mühendislik alanı (19.12.2026): kartlarda Örnek uygulama'nın yerine gelen seçim; "Ad: kapsam"
+UZMANLIK_ALANLARI = [
+    "Makine Mühendisliği: Araç kinematiği, hız (v), duruş/fren mesafesi, çarpışma dinamiği, fren-ABS-lastik davranışı, deformasyon analizi ve araç bakım/teknik arıza incelemeleri.",
+    "İnşaat Mühendisliği: Yol geometrisi, kurp/eğim/dever, üstyapı ve kaplama (BSK, parke, taş, karma, toprak), zemin/şev/drenaj, sanat yapıları (köprü, tünel, menfez), yüzey hataları ve proje–uygulama uygunluğu.",
+    "Harita / Geomatik Mühendisliği: Kaza yeri rölövesi, koordinatlı kroki, eğim-kot profilleri, görüş üçgeni/hattı ölçümü, ortofoto ve kadastro/mülkiyet sınırı çakıştırmaları.",
+    "Elektrik / Elektronik Mühendisliği: Sinyalizasyon fazları, kavşak kontrolör kayıtları, yol aydınlatması, kamera/ADAS/telemetri sistemleri ve enerji/altyapı arızaları.",
+    "Jeoloji / Jeofizik Mühendisliği: Heyelan, kaya düşmesi, şev stabilitesi, zemin oturması ve fay/yeraltı suyu etkileri.",
+    "Endüstri / Ulaştırma Mühendisliği: Trafik etüdü, kapasite/işletme planlaması, kritik taşımacılık/lojistik akışı, kaza kara noktası analizi ve kentsel/bölgesel ulaşım sistemleri.",
+    "Çevre Mühendisliği: Tehlikeli madde sızıntıları, atık/kirlenme, gürültü ve çevresel etki değerlendirmeleri.",
+    "Kimya / Malzeme Mühendisliği: Bitüm/asfalt karışım analizi, yağ-yakıt-sıvı kalıntıları, boya/kaplama transferi ve metalurjik kırılma incelemeleri.",
+]
+
+
+def _uzmanlik(note):
+    raw, data = _oku("content/core/lists/index.json")
+    data["lists"]["uzmanlik-alani"] = {"id": "uzmanlik-alani", "source": "Ürün sahibi kararı (19.12.2026)", "items": UZMANLIK_ALANLARI, "usedBy": [], "named": True}
+    if _yaz("content/core/lists/index.json", raw, data):
+        note("[ürün sahibi] listeler: uzmanlik-alani eklendi")
 
 
 def _rapor_turu(note):

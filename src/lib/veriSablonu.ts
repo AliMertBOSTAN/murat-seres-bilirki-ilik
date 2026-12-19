@@ -140,7 +140,7 @@ export function kartSatirlari(c: CaseData, defs: FactorDef[]): { st02: (string |
         const st = e?.st02
         out.st02.push([...ortak, kosulMetni(d, defs) || 'Her zaman', str(st?.sinif ?? '') || girdi, str(st?.derece ?? ''), str(st?.incelemeDurumu ?? ''),
           (st?.somutTespitler ?? (st?.somutTespit ? [st.somutTespit] : [])).join(AYIRAC), (st?.tedbirler ?? (st?.tedbir ? [st.tedbir] : [])).join(AYIRAC),
-          (st?.delilKodlari ?? []).join(AYIRAC), str(e?.muteala ?? ''), str(e?.sorumlu ?? ''), str(e?.hakimSavciTespit ?? '')])
+          (st?.delilKodlari ?? []).join(AYIRAC), str(e?.muteala ?? ''), str(e?.sorumlu ?? ''), str(e?.hakimSavciTespit ?? ''), (st?.uzmanlik ?? []).join(AYIRAC)])
       } else {
         out.v1.push([...ortak, str(e?.selectedValue ?? '') || girdi, str(e?.incelemeDurumu ?? ''), str(e?.muteala ?? ''), str(e?.sorumlu ?? ''), str(e?.hakimSavciTespit ?? ''),
           (e?.tespit?.yontemler ?? []).join(AYIRAC), str(e?.tespit?.delilKodu ?? ''), str(e?.tespit?.dogrulama ?? '')])
@@ -150,7 +150,7 @@ export function kartSatirlari(c: CaseData, defs: FactorDef[]): { st02: (string |
   return out
 }
 const KART_ORTAK = ['Kart Kimliği', 'Bölüm', 'No', 'Başlık', 'Varlık No']
-export const KART_ST02_BASLIK = [...KART_ORTAK, 'Açılma Koşulu', 'Değer / Sınıf', 'Nedensellik Derecesi', 'İnceleme Durumu', 'Somut Tespitler', 'Tedbirler', 'Delil Kodları', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti']
+export const KART_ST02_BASLIK = [...KART_ORTAK, 'Açılma Koşulu', 'Değer / Sınıf', 'Nedensellik Derecesi', 'İnceleme Durumu', 'Somut Tespitler', 'Tedbirler', 'Delil Kodları', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', 'İlgili Mühendislik Alanı']
 export const KART_V1_BASLIK = [...KART_ORTAK, 'Değer / Sınıf', 'İnceleme Durumu', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', 'Tespit Yöntemleri', 'Tespit Delil Kodu', 'Tespit Doğrulama']
 
 /** Çalışma kitabının sayfaları (dizi dizisi). Dışa aktarma ve örnek dosya üretimi bunu kullanır. */
@@ -344,8 +344,9 @@ export function sheetsToCase(XLSX: typeof import('xlsx'), wb: { Sheets: Record<s
     if (d.template === 'st02') {
       const st02 = { derece: str(r['Nedensellik Derecesi']).trim(), sinif: deger || undefined, incelemeDurumu: str(r['İnceleme Durumu']).trim(),
         somutTespitler: split(r['Somut Tespitler']), tedbirler: split(r['Tedbirler']), delilKodlari: split(r['Delil Kodları']) }
-      if (!st02.derece && !st02.sinif && !st02.incelemeDurumu && !st02.somutTespitler.length && !st02.tedbirler.length && !st02.delilKodlari.length && !ortak.muteala && !ortak.sorumlu) continue
-      e = { factorId: id, entityIndex: idx, incelemeDurumu: '', tespit: { yontemler: [], puanlar: [] }, ...ortak, st02: { ...st02, somutTespit: st02.somutTespitler.join('; '), tedbir: st02.tedbirler.join('; ') } }
+      const uzmanlik = split(r['İlgili Mühendislik Alanı'])
+      if (!uzmanlik.length && !st02.derece && !st02.sinif && !st02.incelemeDurumu && !st02.somutTespitler.length && !st02.tedbirler.length && !st02.delilKodlari.length && !ortak.muteala && !ortak.sorumlu) continue
+      e = { factorId: id, entityIndex: idx, incelemeDurumu: '', tespit: { yontemler: [], puanlar: [] }, ...ortak, st02: { ...st02, ...(uzmanlik.length ? { uzmanlik } : {}), somutTespit: st02.somutTespitler.join('; '), tedbir: st02.tedbirler.join('; ') } }
     } else {
       const inc = str(r['İnceleme Durumu']).trim()
       const yont = split(r['Tespit Yöntemleri'])

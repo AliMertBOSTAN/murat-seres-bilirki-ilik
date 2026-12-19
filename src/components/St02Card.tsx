@@ -10,6 +10,7 @@ import { listItems, loadLibraryRows, ALL_FACTORS, FACTOR_BY_ID } from '@/content
 import { somutListesi, tedbirListesi, delilListesi, coklaParcala } from '@/engine/st02'
 import { CokluSecim } from '@/ui/CokluSecim'
 import { DelilSecici } from './DelilSecici'
+import { UzmanlikSecici } from './UzmanlikSecici'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { StatusChip } from '@/ui/StatusChip'
@@ -31,7 +32,6 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
   const r = result.st02!
   const [why, setWhy] = useState(false)
   const [openTanim, setOpenTanim] = useState(!compact)
-  const [openRehber, setOpenRehber] = useState(false)
   const [openLib, setOpenLib] = useState(false)
   const [libRows, setLibRows] = useState<{ row: number; cells: Record<string, unknown> }[] | null>(null)
   const openLibrary = () => { setOpenLib(true); if (!libRows) void loadLibraryRows(def).then(setLibRows) }
@@ -78,7 +78,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
         </div>
         {result.ekDosyaBayragi && <span className="rounded-full border border-altin/60 bg-altin-100 px-2.5 py-1 text-[11px] font-semibold text-bronz" title="Durum ETKEN ya da İNCELENMELİ olduğu için bu madde için ek dosya / kanıt hazırlanmalıdır">📎 Ek dosya: {result.ekDosyaBayragi}</span>}
         <StatusChip value={result.durum} defined={result.durumDefined} size="lg" />
-        <button className="btn-outline !py-1 text-xs" onClick={() => setWhy(true)} title="Bu sonuç hangi seçim ve kuraldan geldi?">Neden?</button>
+        <button className="btn-outline !py-1 text-xs" onClick={() => setWhy(true)} title="Bu sonuç hangi seçim ve kuraldan geldi, kart nasıl doldurulur (örnek uygulama)?">Neden / Nasıl?</button>
       </header>
 
       <div className="grid gap-4 px-4 py-4 lg:grid-cols-[1.15fr_1fr]">
@@ -160,25 +160,11 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
             <KodluSecim label="7. İnceleme durumu" items={st.incelemeDurumlari} value={e.incelemeDurumu} onChange={(v) => patchSt({ incelemeDurumu: v })} source={src('F', 18)} />
             <CokluSecim label="8. Tedbir alma durumu" items={st.tedbirler} value={tedbirListesi(e)} onChange={(list) => patchSt({ tedbirler: list, tedbir: list.join('; ') })} source={src('F', 20)} placeholder="Elle tedbir ekle…" emptyText="Bu blokta liste yok; tedbiri elle ekleyin." unitLabel="tedbir seçili" />
           </div>
-          {/* 8. Delil kodlaması: seçilen kodlar rapora/PDF'e girer; 9. Örnek uygulama yalnız rehberdir, kart bazında kaldırılabilir */}
+          {/* 8. Delil kodlaması: seçilen kodlar rapora/PDF'e girer. Örnek uygulama "Neden / Nasıl?" penceresindedir */}
           <div className="rounded-lg border border-krem-200 bg-white p-3">
             <DelilSecici def={def} label="8. Delil kodlaması" value={delilListesi(e)} onChange={(list) => patchSt({ delilKodlari: list })} />
           </div>
-          {st.ornekUygulama.length > 0 && (
-            e.ornekGizli
-              ? <button type="button" className="text-[11px] text-gri hover:text-camgobegi hover:underline" onClick={() => patchSt({ ornekGizli: false })}>9. Örnek uygulama kaldırıldı — geri getir</button>
-              : (
-                <div className="rounded-lg border border-krem-200 bg-white p-3">
-                  <div className="flex items-center justify-between">
-                    <button type="button" className="flex flex-1 items-center justify-between text-left" onClick={() => setOpenRehber((v) => !v)}>
-                      <span className="etiket">9. Örnek uygulama <span className="font-normal normal-case tracking-normal text-gri">(rehber; rapora girmez)</span></span><span className="text-xs text-gri">{openRehber ? '▾' : '▸'}</span>
-                    </button>
-                    <button type="button" className="ml-2 text-[11px] text-gri hover:text-d-etken" title="Bu karttan örnek uygulamayı kaldır" onClick={() => patchSt({ ornekGizli: true })}>Kaldır ×</button>
-                  </div>
-                  {openRehber && <dl className="mt-2 text-xs">{st.ornekUygulama.map((o, i) => <div key={i} className="border-t border-krem-200 py-0.5"><dt className="text-gri">{o.alan}</dt><dd>{o.kayit}</dd></div>)}</dl>}
-                </div>
-              )
-          )}
+          <UzmanlikSecici value={e.uzmanlik ?? []} onChange={(uzmanlik) => patchSt({ uzmanlik })} />
           <div className="grid gap-2 sm:grid-cols-2">
             <div><span className="etiket">Sorumlu Tespiti</span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>
             <div><span className="etiket">Hâkim / Savcı Tespit</span><Select options={hakimList} value={entry?.hakimSavciTespit ?? ''} onChange={(v) => patch({ hakimSavciTespit: v })} className="!text-xs" /></div>
@@ -198,7 +184,16 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
         </div>
       </div>
 
-      <Drawer open={why} onClose={() => setWhy(false)} title={`Neden? — ${def.title}`}><ProvenancePanel def={def} result={result} /></Drawer>
+      <Drawer open={why} onClose={() => setWhy(false)} title={`Neden / Nasıl? — ${def.title}`}>
+        {st.ornekUygulama.length > 0 && <h4 className="mb-2 font-display text-lg font-semibold text-lacivert">Neden?</h4>}
+        <ProvenancePanel def={def} result={result} />
+        {st.ornekUygulama.length > 0 && (
+          <section className="mt-6 text-sm" data-testid="ornek-uygulama">
+            <h4 className="font-display text-lg font-semibold text-lacivert">Nasıl? <span className="font-sans text-xs font-normal text-gri">örnek uygulama · rehberdir, rapora girmez</span></h4>
+            <dl className="mt-2">{st.ornekUygulama.map((o, i) => <div key={i} className="grid gap-x-3 border-t border-krem-200 py-1.5 sm:grid-cols-[11rem_1fr]"><dt className="text-gri">{o.alan}</dt><dd>{o.kayit}</dd></div>)}</dl>
+          </section>
+        )}
+      </Drawer>
       <Drawer open={openLib} onClose={() => setOpenLib(false)} title={`Kaynak blok — ${def.sourceRef.library.sheet}!${def.sourceRef.library.cell}`} width="lg">
         <table className="w-full text-xs"><tbody>
           {(libRows ?? []).map((row) => <tr key={row.row} className="border-b border-krem-200 align-top"><td className="py-1 pr-2 font-mono text-gri">{row.row}</td><td className="py-1">{Object.entries(row.cells).map(([c, v]) => <div key={c}><span className="font-mono text-camgobegi">{c}</span> {String(v)}</div>)}</td></tr>)}

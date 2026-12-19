@@ -6680,6 +6680,22 @@
    ],
    "usedBy": [],
    "named": true
+  },
+  "uzmanlik-alani": {
+   "id": "uzmanlik-alani",
+   "source": "Ürün sahibi kararı (19.12.2026)",
+   "items": [
+    "Makine Mühendisliği: Araç kinematiği, hız (v), duruş/fren mesafesi, çarpışma dinamiği, fren-ABS-lastik davranışı, deformasyon analizi ve araç bakım/teknik arıza incelemeleri.",
+    "İnşaat Mühendisliği: Yol geometrisi, kurp/eğim/dever, üstyapı ve kaplama (BSK, parke, taş, karma, toprak), zemin/şev/drenaj, sanat yapıları (köprü, tünel, menfez), yüzey hataları ve proje–uygulama uygunluğu.",
+    "Harita / Geomatik Mühendisliği: Kaza yeri rölövesi, koordinatlı kroki, eğim-kot profilleri, görüş üçgeni/hattı ölçümü, ortofoto ve kadastro/mülkiyet sınırı çakıştırmaları.",
+    "Elektrik / Elektronik Mühendisliği: Sinyalizasyon fazları, kavşak kontrolör kayıtları, yol aydınlatması, kamera/ADAS/telemetri sistemleri ve enerji/altyapı arızaları.",
+    "Jeoloji / Jeofizik Mühendisliği: Heyelan, kaya düşmesi, şev stabilitesi, zemin oturması ve fay/yeraltı suyu etkileri.",
+    "Endüstri / Ulaştırma Mühendisliği: Trafik etüdü, kapasite/işletme planlaması, kritik taşımacılık/lojistik akışı, kaza kara noktası analizi ve kentsel/bölgesel ulaşım sistemleri.",
+    "Çevre Mühendisliği: Tehlikeli madde sızıntıları, atık/kirlenme, gürültü ve çevresel etki değerlendirmeleri.",
+    "Kimya / Malzeme Mühendisliği: Bitüm/asfalt karışım analizi, yağ-yakıt-sıvı kalıntıları, boya/kaplama transferi ve metalurjik kırılma incelemeleri."
+   ],
+   "usedBy": [],
+   "named": true
   }
  },
  "usage": [

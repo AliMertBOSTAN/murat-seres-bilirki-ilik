@@ -81,7 +81,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
           </button>
         )}
         <StatusChip value={result.durum} defined={result.durumDefined} size="lg" />
-        <button className="btn-outline !py-1 text-xs" onClick={() => setWhy(true)} title="Bu sonuç hangi girdi ve kuraldan geldi?">Neden?</button>
+        <button className="btn-outline !py-1 text-xs" onClick={() => setWhy(true)} title="Bu sonuç hangi girdi ve kuraldan geldi?">Neden / Nasıl?</button>
       </header>
 
       <div className="grid gap-4 px-4 py-4 lg:grid-cols-[1.1fr_1fr]">
@@ -165,7 +165,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
         </div>
       </div>
 
-      <Drawer open={why} onClose={() => setWhy(false)} title={`Neden? — ${def.title}`}><ProvenancePanel def={def} result={result} /></Drawer>
+      <Drawer open={why} onClose={() => setWhy(false)} title={`Neden / Nasıl? — ${def.title}`}><ProvenancePanel def={def} result={result} /></Drawer>
       <Drawer open={openLib} onClose={() => setOpenLib(false)} title={`Kütüphane satırları — ${def.sourceRef.library.sheet}!${def.sourceRef.library.cell}`} width="lg">
         <table className="w-full text-xs"><tbody>
           {(libRows ?? []).map((r) => <tr key={r.row} className="border-b border-krem-200 align-top"><td className="py-1 pr-2 font-mono text-gri">{r.row}</td><td className="py-1">{Object.entries(r.cells).map(([c, v]) => <div key={c}><span className="font-mono text-camgobegi">{c}</span> {String(v)}</div>)}</td></tr>)}
