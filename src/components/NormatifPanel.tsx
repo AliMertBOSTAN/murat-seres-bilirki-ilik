@@ -3,6 +3,7 @@
  *   surucu → suruculer[i].normatif · yaya → yayalar[i].normatif · yolcu → yolcular[i].normatif · dosya → normatif (yol ve çevre)
  * Sürücü ve dosya kapsamında birden çok liste seçilebilir (ör. Kavşak + Park); yaya ve yolcuda tek liste otomatik açıktır.
  */
+import { cn } from '@/ui/cn'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
@@ -100,6 +101,14 @@ function ListeBolumu({ liste, kayit, yolHizi, onChange, onRemove, oneriler = {} 
   )
 }
 
+/** Başlık altında kullanım açıklaması */
+const ALT_BASLIK: Record<NormatifKapsam, string> = {
+  surucu: 'Sürücünün uyması gereken trafik kurallarını madde madde işaretleyin; ihlal puanları toplanır ve rapora girer.',
+  yaya: 'Yayanın uyması gereken trafik kurallarını madde madde işaretleyin; ihlal puanları toplanır ve rapora girer.',
+  yolcu: 'Yolcunun uyması gereken kuralları madde madde işaretleyin; ihlal puanları toplanır ve rapora girer.',
+  dosya: 'Yol ve çevre düzenlemesinin uyması gereken kuralları madde madde işaretleyin; eksiklik puanları toplanır ve rapora girer.',
+}
+
 const BASLIK: Record<NormatifKapsam, string> = { surucu: 'Sürücü Normatif Kuralları', yaya: 'Yaya Normatif Kuralları', yolcu: 'Yolcu Normatif Kuralları', dosya: 'Yol ve Çevre Normatif Kuralları' }
 
 export function NormatifPanel({ kapsam, index }: { kapsam: NormatifKapsam; index: number | null }) {
@@ -121,13 +130,23 @@ export function NormatifPanel({ kapsam, index }: { kapsam: NormatifKapsam; index
   const eklenebilir = tum.filter((l) => !secili.some((s) => s.id === l.id))
   return (
     <section className="kart mt-6 overflow-hidden" id={`normatif-${kapsam}-${index ?? 0}`}>
-      <header className="flex flex-wrap items-center gap-3 border-b border-krem-200 bg-white/60 px-4 py-3">
-        <button className="min-w-0 flex-1 text-left" onClick={() => setAcik((v) => !v)}>
-          <div className="flex items-center gap-2"><h3 className="text-lg font-semibold text-lacivert">{BASLIK[kapsam]}</h3><Badge tone="cam">normatif</Badge>{secili.length > 1 && <Badge tone="gri">{secili.length} liste</Badge>}</div>
-          <p className="text-xs text-gri">{ad ? `${ad} · ` : ''}{NORMATIF.kaynak}</p>
+      <header className={cn('bg-white/60', acik && 'border-b border-krem-200')}>
+        <button type="button" aria-expanded={acik} onClick={() => setAcik((v) => !v)}
+          className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-left hover:bg-krem/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-camgobegi/40">
+          <span className="min-w-0 flex-1">
+            <span className="flex flex-wrap items-center gap-2">
+              <span role="heading" aria-level={3} className="font-display text-lg font-semibold leading-tight text-lacivert">{BASLIK[kapsam]}</span>
+              {secili.length > 1 && <Badge tone="gri">{secili.length} liste</Badge>}
+            </span>
+            <span className="mt-0.5 block text-xs text-gri">{ad ? <><b className="font-medium text-lacivert/80">{ad}</b> · </> : ''}{ALT_BASLIK[kapsam]}</span>
+          </span>
+          {toplamlar.length > 0 && (
+            <span className="flex flex-wrap items-center gap-1.5">
+              {toplamlar.map((r) => <span key={r.liste.id} className="rounded-full border border-altin/60 bg-altin-100 px-2.5 py-0.5 text-xs text-bronz" title={r.liste.ad}>{r.liste.ad.length > 22 ? `${r.liste.ad.slice(0, 21)}…` : r.liste.ad}: <b className="font-mono">{fmt(r.toplam)}</b></span>)}
+            </span>
+          )}
+          <span aria-hidden className={cn('grid h-8 w-8 shrink-0 place-items-center rounded-full border border-krem-200 bg-white text-lacivert transition-transform', !acik && '-rotate-90')}><svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 8l5 5 5-5" /></svg></span>
         </button>
-        {toplamlar.map((r) => <span key={r.liste.id} className="rounded-full border border-altin/60 bg-altin-100 px-2.5 py-1 font-mono text-xs font-semibold text-bronz" title={r.liste.ad}>{r.liste.ad.slice(0, 18)}{r.liste.ad.length > 18 ? '…' : ''}: {fmt(r.toplam)}</span>)}
-        <span className="text-xs text-gri">{acik ? '▾' : '▸'}</span>
       </header>
       {acik && (
         <div className="space-y-4 px-4 py-4">
