@@ -154,7 +154,14 @@ export const useCaseStore = create<CaseStore>()(
     updateEntry: (factorId, entityIndex, patch) => set((st) => {
       let e = findEntry(st.caseData.factorEntries, factorId, entityIndex)
       if (!e) { e = { factorId, entityIndex: entityIndex ?? null, incelemeDurumu: '', muteala: '', tespit: { yontemler: [], puanlar: [] } }; st.caseData.factorEntries.push(e) }
+      const once = { d: e.st02?.derece, s: e.st02?.sinif, i: e.st02?.incelemeDurumu, t: e.st02?.somutTespitler?.join('|'), v: e.incelemeDurumu, g: e.selectedValue }
       Object.assign(e, patch)
+      // Mütalaa: bilirkişi (ya da modül önerisi) metin yazdıysa onundur. Kutu boşken seçim yapılırsa hazır metin gelir.
+      if (patch.muteala && patch.mutalaaTaslak === undefined) e.mutalaaTaslak = null
+      else if (!e.muteala && e.mutalaaTaslak === undefined) {
+        const simdi = { d: e.st02?.derece, s: e.st02?.sinif, i: e.st02?.incelemeDurumu, t: e.st02?.somutTespitler?.join('|'), v: e.incelemeDurumu, g: e.selectedValue }
+        if ((Object.keys(simdi) as (keyof typeof simdi)[]).some((x) => (simdi[x] || '') !== (once[x] || ''))) e.mutalaaTaslak = 'kisa'
+      }
       st.caseData.updatedAt = new Date().toISOString()
       schedulePersist(st.caseData as CaseData)
     }),

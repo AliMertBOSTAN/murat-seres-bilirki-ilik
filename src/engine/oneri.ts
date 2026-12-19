@@ -12,7 +12,8 @@ const kodMetin = (items: { kod: string; metin: string }[] | undefined, v: string
 const birlestir = (a: string[] | undefined, b: string[]) => { const out = [...(a ?? [])]; for (const x of b) if (x && !out.some((y) => eqTR(y, x))) out.push(x); return out }
 
 export function oneriYamasi(def: FactorDef, entry: FactorEntry | undefined, s: ModuleSuggestion, now = new Date()): Partial<FactorEntry> {
-  const muteala = [entry?.muteala, s.muteala].filter(Boolean).join('\n')
+  // Hazır mütalaa (seçimlerden kurulan) bilirkişinin metni değildir: önerinin metnine eklenip sabitlenmez
+  const muteala = [entry?.mutalaaTaslak ? '' : entry?.muteala, s.muteala].filter(Boolean).join('\n')
   const kayit = { moduleId: s.moduleId, version: s.moduleVersion, appliedAt: now.toISOString(), incelemeDurumu: s.st02?.derece ?? s.incelemeDurumu, note: s.summary }
   const moduleSuggestions = [...(entry?.moduleSuggestions ?? []), kayit]
   if (def.template !== 'st02') return { incelemeDurumu: s.incelemeDurumu ?? entry?.incelemeDurumu, muteala, moduleSuggestions }

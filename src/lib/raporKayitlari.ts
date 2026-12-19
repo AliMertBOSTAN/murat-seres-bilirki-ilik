@@ -11,6 +11,8 @@
  * - Onaylı her çıktıya sunucunun verdiği rapor kayıt no basılır (`damgaMetni`; PDF altbilgisi, DOCX altbilgisi).
  * - Yönetici: `kullaniciRaporlari` / `raporGetir(…, user)` ile her test kullanıcısının kayıtları (denetim).
  */
+import { taslaklariYaz } from '@/lib/mutalaaYaz'
+import { useSettingsStore } from '@/store/settingsStore'
 import { mahkemeTamAdi } from '@/lib/mahkeme'
 import type { CaseData } from '@/model/case'
 
@@ -45,7 +47,8 @@ export function raporIstegi(c: CaseData): RaporIstegi {
   return {
     caseId: c.id,
     kimlik: { dosyaAdi: metin(c.title) ?? null, dosyaNo: metin(d.dosyaNo) ?? null, mahkeme: metin(mahkemeTamAdi(d)) ?? null },
-    snapshot: c,
+    // Hazır mütalaalar düz metin olarak dondurulur: suret, kurallar sonradan değişse de aynı kalır
+    snapshot: taslaklariYaz(c, useSettingsStore.getState().settings),
   }
 }
 

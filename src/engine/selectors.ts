@@ -1,3 +1,4 @@
+import { mutalaaTaslagi } from '@/lib/mutalaaTaslagi'
 import { useMemo } from 'react'
 import { ALL_FACTORS, GROUP_ORDER, GROUP_META, GROUP_TITLES, CONTENT_VERSION, effectiveProfiles, listItems } from '@/content'
 import type { CaseData } from '@/model/case'
@@ -87,7 +88,10 @@ export function evaluateAll(caseData: CaseData, settings: Settings): Map<string,
       const idx = kind ? i : null
       if (def.kosul && !kosulAcik(def, out.get(keyOf(def.kosul.ebeveyn, idx)))) continue // seçime bağlı ayrıntı kartı kapalı
       const entry = findEntry(caseData.factorEntries, def.id, idx)
-      out.set(keyOf(def.id, idx), { def, entityIndex: idx, entry, result: evaluateFactor(def, entry, ctx) })
+      const k: EvaluatedCard = { def, entityIndex: idx, entry, result: evaluateFactor(def, entry, ctx) }
+      // Hazır mütalaa: metin kayıtta değil, güncel seçimlerden kurulur
+      if (entry?.mutalaaTaslak) k.entry = { ...entry, muteala: mutalaaTaslagi(k, entry.mutalaaTaslak, caseData.dosya?.dosyaTuru).metin }
+      out.set(keyOf(def.id, idx), k)
     }
   }
   return out

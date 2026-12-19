@@ -3,6 +3,7 @@
  * Bölümler Excel'deki sırayla: 1. Tanım · 2. Kaç nedenselliği var · 3. Nedensellik tanımı · 4. Nedensellik derecesi (→ durum) ·
  * 5. Durum sınıflandırması · 6. Somut tespitler · 7. İnceleme durumu · 8. Tedbir alma durumu · Mütalaa · Sorumlu / Hâkim-Savcı tespiti.
  */
+import { MutalaaAlani } from '@/components/MutalaaAlani'
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -146,12 +147,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
             )}
           </div>
 
-          {/* Mütalaa */}
-          <div>
-            <span className="etiket mb-1 block">Mütalaa <span className="font-normal normal-case tracking-normal text-gri">(bilirkişi)</span></span>
-            <TextArea value={entry?.muteala ?? ''} onChange={(v) => patch({ muteala: v })} placeholder="Bilirkişi mütalaası…" />
-            {entry?.excelMuteala && !entry.muteala && <button className="mt-1 text-[11px] text-camgobegi hover:underline" onClick={() => patch({ muteala: String(entry.excelMuteala) })}>Örnek dosyadaki metni al: “{String(entry.excelMuteala).slice(0, 60)}”</button>}
-          </div>
+          <MutalaaAlani def={def} entityIndex={entityIndex} entry={entry} result={result} />
         </div>
 
         <div className="space-y-4">

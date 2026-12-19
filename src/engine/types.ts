@@ -169,6 +169,10 @@ export interface FactorEntry {
   selectedValue?: string | number | null
   incelemeDurumu?: IncelemeDurumu | string
   muteala?: string
+  /** Mütalaa seçimlerden kurulan hazır metinse türü (metin kayıtta durmaz); null: bilirkişi kendi yazdı ya da boşalttı (lib/mutalaaTaslagi) */
+  mutalaaTaslak?: 'kisa' | 'ayrintili' | null
+  /** Hazır metne geçilirken bilirkişinin kendi yazdığı metin: silinmez, geri alınabilir */
+  mutalaaYedek?: string
   tespit?: Tespit
   sorumlu?: string | null
   hakimSavciTespit?: string | null

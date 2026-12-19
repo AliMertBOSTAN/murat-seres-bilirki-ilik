@@ -1,3 +1,4 @@
+import { doldurulabilir } from '@/lib/mutalaaYaz'
 import { BicimCubugu } from '@/components/BicimCubugu'
 import { bicimYaz, type Parca } from '@/lib/yaziBicimi'
 import { bicimi, bilirkisiSatirlari, EK_BILIRKISI_BOLUMU, EK_BILIRKISI_YOLU, satirYaz } from '@/lib/ekBilirkisi'
@@ -367,6 +368,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     if (dahil('mb-sorular') && !soruListesi(c).length) ekle('sorular', '2. Bilirkişiye yöneltilen sorular', '/dosya/veri#gorevlendirme.sorular')
     if (acik('mb-konu', c.gorevlendirme.konu)) ekle('konu', '1. İnceleme konusu', '/dosya/veri#gorevlendirme.konu')
   }
+  const bosMutalaa = useMemo(() => (salt ? [] : doldurulabilir(all.values(), c)), [salt, all, c])
   const ekBilirkisiler = useMemo(() => bilirkisiSatirlari(c, all).filter((r) => !r.cikarildi && r.uzmanlik.trim()), [c, all])
   const ekBilirkisiSayisi = ekBilirkisiler.length
   if (dahil(EK_BILIRKISI_BOLUMU.id)) for (const r of ekBilirkisiler) {
@@ -387,7 +389,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     /** Çok paragraflı kaynağın i. paragrafı değişir (satır eklenirse yeni paragraf, boşaltılırsa silinir) */
     const degistir = (l: string[], i: number) => [...l.slice(0, i), ...yeni.split('\n').filter(Boolean), ...l.slice(i + 1)]
     if (tur === 'ek') ekYaz(yeni ? ekYazilar.map((x) => (x.id === a ? { ...x, metin: yeni } : x)) : ekYazilar.filter((x) => x.id !== a))
-    else if (tur === 'muteala') { const k = all.get(a); if (k) updateEntry(k.def.id, k.entityIndex, { muteala: yeni }) }
+    else if (tur === 'muteala') { const k = all.get(a); if (k) updateEntry(k.def.id, k.entityIndex, { muteala: yeni, mutalaaTaslak: null }) }
     else if (tur === 'metin') setField(`rapor.metinler.${a}`, degistir(satirlar(c.rapor?.metinler?.[a]), Number(n)).join('\n'))
     else if (tur === 'ekb-giris') setField(`ekBilirkisi.giris.${bicimi(c)}`, yeni)
     else if (tur === 'ekb') setField('ekBilirkisi.satirlar', satirYaz(c, a, { [n]: yeni }))
@@ -502,6 +504,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
             </div>
           ) : (
             <div className="mt-3">
+              {bosMutalaa.length > 0 && <div className="mb-2 rounded-md border border-camgobegi/40 bg-camgobegi-100/50 p-2 text-xs" data-testid="mutalaa-doldur"><p><b>{bosMutalaa.length}</b> kartın mütalaası boş ama seçimleri hazır metne yetiyor.</p><button type="button" className="btn-outline mt-1.5 !py-1 text-xs" onClick={() => bosMutalaa.forEach((k) => updateEntry(k.def.id, k.entityIndex, { mutalaaTaslak: 'kisa' }))}>Boş mütalaaları seçimlere göre doldur</button></div>}
               {eksikler.length === 0 ? <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">Tüm alanlar dolu.</p> : (
                 <>
                   <p className="mb-2 text-[11px] text-gri">{hataSayisi} zorunlu · {eksikler.length - hataSayisi} öneri. Bağlantı ilgili alana götürür.</p>
@@ -599,6 +602,7 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
     const key = keyOf(k.def.id, k.entityIndex), to = kartRotasi(k), e = k.entry, r = k.result
     ekle(`${key}:inceleme`, 'hata', `${ad}: İnceleme Durumu`, to, r.incelemeDurumu)
     if (r.durum === 'ETKEN' || r.durum === 'İNCELENMELİ') ekle(`${key}:muteala`, 'hata', `${ad}: Müteala (${r.durum})`, to, e?.muteala)
+    if (e?.mutalaaTaslak && e.muteala) out.push({ id: `${key}:taslak`, level: 'uyari', label: `${ad}: hazır mütalaayı gözden geçirin`, to })
     if (!(e?.tespit?.yontemler ?? []).some(Boolean)) out.push({ id: `${key}:tespit`, level: 'uyari', label: `${ad}: Tespit yöntemi`, to })
     ekle(`${key}:sorumlu`, 'uyari', `${ad}: Sorumlu`, to, e?.sorumlu)
   }
