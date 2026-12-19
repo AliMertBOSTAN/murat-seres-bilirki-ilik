@@ -185,8 +185,10 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const tumKartAnahtarlari = groups.flatMap((x) => x.cards.map((k) => keyOf(k.def.id, k.entityIndex)))
   const setHaric = (next: Set<string>) => setField('rapor.haricKartlar', [...next])
   const toggleKart = (k: EvaluatedCard, on: boolean) => { const next = new Set(haric); const key = keyOf(k.def.id, k.entityIndex); if (on) next.delete(key); else next.add(key); setHaric(next) }
-  const tumunuSec = () => setFields({ 'rapor.bolumler': {}, 'rapor.haricKartlar': [], 'rapor.haricDurumlar': [] })
-  const hicbiriniSecme = () => setFields({ 'rapor.bolumler': Object.fromEntries(tumBolumIdleri.map((id) => [id, false])), 'rapor.haricKartlar': tumKartAnahtarlari })
+  // Bunlar içerik seçimi değildir: toplu seçim düğmeleri belge başlığını, "Tümünü seç" ayrıca açılmış giriş yazısını değiştirmez
+  const korunan = (idler: string[]) => Object.fromEntries(Object.entries(bolumler).filter(([id]) => idler.includes(id)))
+  const tumunuSec = () => setFields({ 'rapor.bolumler': korunan([BELGE_BASLIGI.id, GIRIS_YAZISI.id]), 'rapor.haricKartlar': [], 'rapor.haricDurumlar': [] })
+  const hicbiriniSecme = () => setFields({ 'rapor.bolumler': { ...korunan([BELGE_BASLIGI.id]), ...Object.fromEntries(tumBolumIdleri.map((id) => [id, false])) }, 'rapor.haricKartlar': tumKartAnahtarlari })
 
   // Kart sayfaları ölçülerek doldurulur: her kart bloğunun yüksekliği ekranda ölçülür (A4 içerik genişliği yazdırmayla
   // aynı: 182 mm), kartlar yazdırılabilir alana sığdığı kadar aynı sayfaya konur (bkz. lib/sayfalama). Ölçüm gelene kadar 3'er kart.
@@ -462,7 +464,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
               <div data-sayfa-ust className="flow-root">
                 {baslikVar && <ReportHeader pageNo={i + 1} total={pages.length} logo={p.logo} frozenDate={generatedAt} caseData={c} />}
                 {mahkeme ? <div className={cn(baslikVar && 'mt-2')}><MahkemeSayfaBasi c={c} /></div>
-                  : <div className="mt-2 flex items-center justify-between text-[9px] text-gray-600"><span>{p.title}</span><span>{c.dosya.dosyaNo}{!baslikVar && ` · Sayfa ${i + 1} / ${pages.length}`}</span></div>}
+                  : <div className={cn('mt-2 flex items-center justify-between text-[9px] text-gray-600', !baslikVar && 'mb-2')}><span>{p.title}</span><span>{c.dosya.dosyaNo}{!baslikVar && ` · Sayfa ${i + 1} / ${pages.length}`}</span></div>}
               </div>
               {p.body}
               <div className="absolute inset-x-[14mm] bottom-[8mm]">{mahkeme ? <MahkemeSayfaAlti no={i + 1} toplam={pages.length} /> : <ReportFooter />}{damga && <div className="rapor-damga mt-0.5 text-center font-mono text-[7.5px]" data-testid="rapor-damga">{damga}</div>}</div>
