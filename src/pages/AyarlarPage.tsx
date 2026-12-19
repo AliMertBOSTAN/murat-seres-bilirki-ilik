@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { GFH, GFH_VARSAYILAN } from '@/modules/gorus-fren-hiz/compute'
+import { KacinmaEslesmeEditor } from './ayarlar/KacinmaEslesmeEditor'
 import { MuTablosuEditor } from './ayarlar/MuTablosuEditor'
 import { AynaAyarEditor } from './ayarlar/AynaAyarEditor'
 import { KavsakAyarEditor } from './ayarlar/KavsakAyarEditor'
@@ -720,6 +721,7 @@ function Katsayilar({ settings, update }: P) {
         <button className="btn-ghost mt-2 !py-0.5 text-xs" onClick={() => update({ gfh: { ...GFH_VARSAYILAN, muTablosu: settings.gfh.muTablosu } })}>Paket değerlerine dön</button>
       </div>
       <MuTablosuEditor settings={settings} update={update} />
+      <KacinmaEslesmeEditor settings={settings} update={update} />
       <AynaAyarEditor settings={settings} update={update} />
       <KavsakAyarEditor settings={settings} update={update} />
       <IzAyarEditor settings={settings} update={update} />

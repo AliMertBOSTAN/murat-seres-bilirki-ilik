@@ -471,6 +471,26 @@ test.describe('Eski şablon kaldırıldı (yönetici)', () => {
   })
 })
 
+test.describe('Kazadan Kaçınma ↔ normatif kurallar', () => {
+  test.beforeEach(async ({ page }) => { await login(page) })
+  test('sürücünün normatif ihlali eşlendiği kaçınma senaryolarına dağılır; önerilen senaryo puanı uygulanır', async ({ page }) => {
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await page.locator('aside nav').locator('a[href^="/analiz/surucu"]').first().click()
+    const p = page.locator('#normatif-surucu-0')
+    await p.getByRole('combobox').first().selectOption({ label: 'OTOYOLLARDA SÜRÜCÜ DAVRANIŞLARI' })
+    await p.locator('tr', { hasText: 'hız sınırlarına uydunuz mu' }).getByRole('button', { name: 'Hayır', exact: true }).click()
+    await page.locator('aside nav').locator('a[href^="/modul/kacinma"]').first().click()
+    await expect(page.getByTestId('kacinma-normatif-ozet-0')).toContainText('1 madde ihlal')
+    // Hız kuralı → 3. Durup – fren ve 5. Normatif hız senaryoları; şerit senaryolarına bir şey düşmez
+    await expect(page.getByTestId('kacinma-normatif-0-2')).toContainText('1 madde')
+    await expect(page.getByTestId('kacinma-normatif-0-4')).toContainText('1 madde')
+    await expect(page.getByTestId('kacinma-normatif-0-0')).toHaveText('—')
+    const h = page.getByTestId('kacinma-normatif-0-2')
+    await h.getByRole('button', { name: /öneri \d · uygula/ }).click()
+    await expect(h.getByRole('button')).toHaveCount(0)
+  })
+})
+
 test.describe('PDF / yazdırma sayfa düzeni', () => {
   test.beforeEach(async ({ page }) => { await login(page) })
   test('kapak yazdırmada tek sayfaya sığar; kart sayfaları ölçülerek dolar ve yazdırılabilir alanı aşmaz', async ({ page }) => {

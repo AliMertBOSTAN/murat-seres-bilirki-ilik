@@ -7,6 +7,8 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { PageHeader, Field, TextInput, TextArea, Select, Badge, Segmented } from '@/ui/primitives'
 import { formatNumberTR } from '@/engine/excel-compat'
 import { CONSTANTS } from '@/content'
+import { Link } from 'react-router-dom'
+import { surucuNormatifBagi, kisaMadde } from './normatifBag'
 import { KacinmaReportSection, kacinmaRaporBloklari, kacinmaRaporModeli } from './ReportSection'
 
 export const manifest: ModuleManifest = {
@@ -43,11 +45,13 @@ function KacinmaPage() {
   // Temel kusur puanı (19!AR12 ← SRNK!AS47): boşsa sürücünün uygulamadaki normatif kural toplamı
   const normatifTemel = useMemo(() => c.suruculer.map((_, i) => normatifOzeti(c, 'surucu', i, settings).toplam), [c, settings])
   const temelOf = (s: SurucuK, i: number) => (s.temelKusurPuani === undefined || s.temelKusurPuani === '' || s.temelKusurPuani === null ? normatifTemel[i] : Number(s.temelKusurPuani))
+  // Normatif kurallar ↔ kaçınma senaryoları (normatifBag.ts): ihlal puanlarının senaryolara dağılımı ve puan önerisi
+  const baglar = useMemo(() => c.suruculer.map((_, i) => surucuNormatifBagi(c, i, settings)), [c, settings])
   const results = useMemo(() => suruculer.map((s, i) => computeSurucuKacinma({ aldigiYol: Number(s.aldigiYol), yolunZamani: Number(s.yolunZamani), temelKusurPuani: temelOf(s, i), senaryoPuanlari: s.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })), [suruculer, settings.duzeltmeler.kacinmaCarpan, normatifTemel]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="19" title="Kazadan Kaçınma ve Kusur Puanlaması (Mütalaa)" subtitle="Temel kusur puanı (SRNK!AS47) sürücünün normatif kural toplamından otomatik gelir; elle girilirse o kullanılır. Kaçınma sonucu Sorumluluk Puanlaması'na aktarılır." next={{ to: '/modul/gunes', label: 'Güneş modülü' }} />
+      <PageHeader sheet="19" title="Kazadan Kaçınma ve Kusur Puanlaması (Mütalaa)" subtitle="Temel kusur puanı sürücünün normatif kural toplamından otomatik gelir; elle girilirse o kullanılır. İhlal edilen normatif maddeler eşlendikleri kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir (bilirkişi uygular). Kaçınma sonucu Sorumluluk Puanlaması'na aktarılır." next={{ to: '/modul/gunes', label: 'Güneş modülü' }} />
       <div className="mb-4 grid gap-3 sm:grid-cols-4">
         <Field label="Yolun hızı (mahal) km" source="19!M8"><TextInput type="number" value={data.yolHizi ?? ''} onChange={(v) => save({ yolHizi: v })} /></Field>
         <Field label="Yolun kavşak hızı km" source="19!AB8"><TextInput type="number" value={data.kavsakHizi ?? ''} onChange={(v) => save({ kavsakHizi: v })} /></Field>
@@ -69,14 +73,24 @@ function KacinmaPage() {
               <Field label="Fren izi" source="19!AN10"><TextInput value={s.frenIzi ?? ''} onChange={(v) => setS(i, { frenIzi: v })} placeholder="Fren izi yok" /></Field>
             </div>
             <Field label="Sürücü mütalaası" className="mt-3" source="19!G11"><TextArea value={s.muteala ?? ''} onChange={(v) => setS(i, { muteala: v })} /></Field>
+            <NormatifOzet bag={baglar[i]} index={i} puanlar={s.senaryoPuanlari ?? []} onUygula={(p) => setS(i, { senaryoPuanlari: p })} />
             <div className="tablo-kap"><table className="mt-3 w-full text-sm">
-              <thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th className="py-1">SN</th><th>Kaçınma manevrası</th><th>Puan (0–5)</th><th>Durum</th><th className="text-right">Kusur</th><th>Mütalaa</th></tr></thead>
+              <thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th className="py-1 pr-2">SN</th><th className="pr-2">Kaçınma manevrası</th><th className="pr-2">Puan (0–5)</th><th className="pr-2">Durum</th><th className="pr-2 text-right">Kusur</th><th className="pr-2">Normatif dayanak</th><th>Mütalaa</th></tr></thead>
               <tbody>{SENARYOLAR.senaryolar.map((ad, k) => (
                 <tr key={k} className="border-t border-krem-200 align-top">
                   <td className="py-1 pr-2">{k + 1}</td><td className="pr-2">{ad}</td>
                   <td className="pr-2"><Segmented options={['0', '1', '2', '3', '4', '5']} value={String(s.senaryoPuanlari?.[k] ?? 0)} onChange={(v) => { const p = [...(s.senaryoPuanlari ?? [0, 0, 0, 0, 0])]; p[k] = v === '' ? 0 : Number(v); setS(i, { senaryoPuanlari: p }) }} size="xs" /></td>
                   <td className="pr-2 text-xs font-semibold">{r.senaryolar[k]?.durum}</td>
                   <td className="pr-2 text-right font-mono text-xs">{formatNumberTR(Number(r.senaryolar[k]?.kusur || 0), 1)}</td>
+                  <td className="pr-2 text-xs" data-testid={`kacinma-normatif-${i}-${k}`}>{(() => {
+                    const n = baglar[i]?.senaryolar[k]
+                    if (!n?.maddeler.length) return <span className="text-gri">—</span>
+                    const mevcut = Number(s.senaryoPuanlari?.[k] ?? 0)
+                    return <span className="block min-w-[9rem]" title={n.maddeler.map((m) => `• ${kisaMadde(m.metin, 110)} (${formatNumberTR(m.puan / m.senaryolar.length, 1)})`).join('\n')}>
+                      <b>{n.maddeler.length} madde</b> · {formatNumberTR(n.puan, 1)} puan <span className="text-gri">(%{formatNumberTR(n.pay * 100, 0)})</span>
+                      {n.oneri !== null && n.oneri !== mevcut && <button type="button" className="ml-1 rounded border border-camgobegi/50 px-1.5 text-[11px] text-camgobegi hover:bg-camgobegi-100" onClick={() => { const p = [...(s.senaryoPuanlari ?? [0, 0, 0, 0, 0])]; p[k] = n.oneri!; setS(i, { senaryoPuanlari: p }) }}>öneri {n.oneri} · uygula</button>}
+                    </span>
+                  })()}</td>
                   <td><TextInput value={s.senaryoMutealalari?.[k] ?? ''} onChange={(v) => { const m = [...(s.senaryoMutealalari ?? ['', '', '', '', ''])]; m[k] = v; setS(i, { senaryoMutealalari: m }) }} className="!py-1 !text-xs" /></td>
                 </tr>
               ))}</tbody>
@@ -110,6 +124,24 @@ function KacinmaPage() {
           )
         })}
       </section>
+    </div>
+  )
+}
+
+
+/** Sürücünün normatif ihlalleri ve kaçınma senaryolarına dağılımı (öneri bilirkişi onayıyla uygulanır) */
+function NormatifOzet({ bag, index, puanlar, onUygula }: { bag: ReturnType<typeof surucuNormatifBagi> | undefined; index: number; puanlar: (number | null)[]; onUygula: (p: number[]) => void }) {
+  if (!bag || !bag.ihlaller.length) return (
+    <p className="mt-3 rounded-lg bg-krem/60 px-3 py-2 text-xs text-gri" data-testid={`kacinma-normatif-yok-${index}`}>Bu sürücü için normatif kural ihlali işaretlenmemiş. <Link className="text-camgobegi underline" to={`/analiz/surucu/${index + 1}#normatif-surucu-${index}`}>Sürücüler › Normatif kurallar</Link> doldurulunca ihlal puanları kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir.</p>
+  )
+  const oneriler = bag.senaryolar.map((s, k) => s.oneri ?? Number(puanlar[k] ?? 0))
+  const farkli = bag.senaryolar.some((s, k) => s.oneri !== null && s.oneri !== Number(puanlar[k] ?? 0))
+  return (
+    <div className="mt-3 rounded-lg border border-camgobegi/30 bg-camgobegi-100/30 px-3 py-2 text-xs" data-testid={`kacinma-normatif-ozet-${index}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span><b className="text-lacivert">Normatif kurallar:</b> {bag.ihlaller.length} madde ihlal, {formatNumberTR(bag.toplam, 1)} ihlal puanı (listelerin kusur dereceli toplamı temel kusur puanına gelir). Puanlar maddenin eşlendiği kaçınma senaryolarına dağıtılır; tablodaki "Normatif dayanak" sütunu payı ve önerilen senaryo puanını gösterir.{bag.eslesmeyen.length > 0 && ` Senaryoya bağlanmayan ${bag.eslesmeyen.length} madde (genel davranış) yalnız temel puanda kalır.`}</span>
+        {farkli && <button type="button" className="btn-outline !py-0.5 text-xs" onClick={() => onUygula(oneriler)}>Önerileri uygula</button>}
+      </div>
     </div>
   )
 }
