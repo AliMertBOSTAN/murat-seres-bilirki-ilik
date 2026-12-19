@@ -269,7 +269,8 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
       ['/analiz/yol-elemanlari', /^3\. Araçlar →$/],
       ['/analiz/arac/1', /^4\. Sürücüler →$/],
       ['/analiz/yaya', /^7\. Kusur Oranları ve Mütalaa →$/],
-      ['/modul/sorumluluk', /^Sonuç Özeti →$/],
+      ['/modul/sorumluluk', /^8\. Ek Bilirkişiler →$/],
+      ['/rapor/bilirkisiler', /^Sonuç Özeti →$/],
       ['/sonuc', /^Rapor Önizleme →$/],
     ]
     for (const [yol, beklenen] of adimlar) {
@@ -816,6 +817,47 @@ test.describe('Ayarlar › Listeler', () => {
     await page.goto('/dosya/veri#yolCevre.yolTipi')
     await expect(page.locator('[id="alan-yolCevre.yolTipi"]')).toBeVisible()
     await expect(page.getByRole('link', { name: 'Seçenekleri düzenle' })).toHaveCount(0)
+  })
+})
+
+test.describe('Ek bilirkişiler', () => {
+  test('karttan istenir, tabloya bölümüyle düşer; satır düzenlenir / çıkarılır; raporda görünür, kapatılır', async ({ page }) => {
+    await login(page)
+    await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    const menu = page.locator('aside nav')
+    await menu.locator('a[href^="/analiz/yol-elemanlari"]').first().click()
+    const iste = page.locator('[id="kart-yol-elemanlari.yolun-tipi-0"]').getByTestId('ek-bilirkisi-iste')
+    await iste.getByLabel('Bu konu için ek bilirkişi gerekli').check()
+    await iste.getByRole('button', { name: 'İnşaat Mühendisliği' }).click()
+    await iste.getByLabel('Ek bilirkişi gerekçesi').fill('Yol projesi incelenmeli')
+    await iste.getByRole('link', { name: 'Ek Bilirkişiler' }).click()
+    const tablo = page.getByTestId('bilirkisi-tablosu'), onizleme = page.getByTestId('bilirkisi-onizleme')
+    await expect(tablo.getByLabel('İlgili bölüm')).toHaveValue(/YOLUN TİPİ/i)
+    await expect(onizleme).toContainText('Yol projesi incelenmeli')
+    await expect(onizleme).toContainText('takdir mahkemeye aittir')
+    // Excel'deki üç satır; düzenleme ve çıkarma
+    await tablo.getByRole('button', { name: '+ Trafik, Sağlık, Yol bilirkişisi' }).click()
+    await expect(tablo.locator('[data-satir]')).toHaveCount(4)
+    await tablo.getByRole('button', { name: 'Sağlık Bilirkişisi çıkar' }).click()
+    await expect(tablo.locator('[data-satir]')).toHaveCount(3)
+    await tablo.getByLabel('Gerekçe').first().fill('Düzenlenen gerekçe')
+    await page.getByRole('button', { name: 'Bilirkişi heyeti (imzalı)' }).click()
+    await tablo.getByLabel('Bilirkişi adı soyadı').first().fill('Ayşe Yılmaz')
+    await expect(onizleme.getByRole('columnheader', { name: 'İmza' })).toBeVisible()
+    await page.getByRole('button', { name: 'İhtiyaç bildirimi' }).click()
+    await expect(onizleme).not.toContainText('Ayşe Yılmaz')
+    // Önizlemede hücrenin üstüne yazılınca tabloda da değişir
+    await menu.getByRole('link', { name: /Rapor Önizleme/ }).click()
+    const bolum = page.getByTestId('rapor-ek-bilirkisi')
+    await bolum.getByText('Düzenlenen gerekçe').click()
+    await page.keyboard.press('ControlOrMeta+a')
+    await page.keyboard.type('Önizlemede yazılan gerekçe')
+    await bolum.locator('h2').click()
+    await expect(bolum).toContainText('Önizlemede yazılan gerekçe')
+    await page.getByLabel(/^Ek bilirkişi ihtiyacı/).uncheck()
+    await expect(bolum).toHaveCount(0)
+    await menu.getByRole('link', { name: /Ek Bilirkişiler/ }).click()
+    await expect(tablo.getByLabel('Gerekçe').first()).toHaveValue('Önizlemede yazılan gerekçe')
   })
 })
 

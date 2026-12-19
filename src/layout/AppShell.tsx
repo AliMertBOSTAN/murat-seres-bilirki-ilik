@@ -205,6 +205,7 @@ const MENU_ACIKLAMA: [RegExp, string][] = [
   [/^\/dosya\/giris/, 'Kapak ve dosya kimliği: mahkeme, dosya no, il / ilçe. Yeni dosya buradan açılır.'],
   [/^\/dosya\/veri/, 'Kazaya ait tüm bilgiler: taraflar, yer ve zaman, yol, sürücü, araç, yaya, yolcu. Kaza Profili de buradadır.'],
   [/^\/dosya\/ekler/, 'Olay yeri fotoğrafları, kroki, tutanak ve diğer belgeler; rapora eklenecekleri seçin.'],
+  [/^\/rapor\/bilirkisiler/, 'Uzmanlık alanı dışında kalan konular için gereken bilirkişiler: kartlardan gelen istekler, görev ve gerekçe; rapora ihtiyaç bildirimi ya da heyet tablosu olarak girer.'],
   [/^\/rapor\/aciklamalar/, 'Raporun giriş açıklamaları: görevlendirme, inceleme yöntemi ve deliller.'],
   [/^\/analiz\/yer-istatistik/, 'Kaza yeri ve zamanının incelemesi; il / ilçe istatistikleri ve modül sonuçları.'],
   [/^\/analiz\/yol-elemanlari/, 'Yol, hava ve çevre maddeleri: her madde için nedensellik derecesi seçilir, mütalaa yazılır.'],

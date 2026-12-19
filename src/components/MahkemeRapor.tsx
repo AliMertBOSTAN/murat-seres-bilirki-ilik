@@ -46,7 +46,7 @@ export function RaporBlokGorunumu({ b }: { b: RaporBlok }) {
   return (
     <div className="pb-3"><table className="w-full border-collapse text-[12px]">
       {b.basliklar && <thead><tr>{b.basliklar.map((h) => <th key={h} className={cn(td, 'text-left')}>{h}</th>)}</tr></thead>}
-      <tbody>{b.satirlar.map((r, i) => <tr key={i}>{r.map((h, j) => <td key={j} className={cn(td, b.etiketSutunu && j === 0 && 'w-56 font-bold')}>{b.yer && j === 1 ? <Yazi yer={satirYeri(b.yer, r[0])} metin={h} satirli /> : h}</td>)}</tr>)}</tbody>
+      <tbody>{b.satirlar.map((r, i) => <tr key={i}>{r.map((h, j) => <td key={j} className={cn(td, b.etiketSutunu && j === 0 && 'w-56 font-bold')}>{b.yerler?.[i]?.[j] ? <Yazi yer={b.yerler[i][j]!} metin={h} satirli /> : b.yer && j === 1 ? <Yazi yer={satirYeri(b.yer, r[0])} metin={h} satirli /> : h}</td>)}</tr>)}</tbody>
     </table></div>
   )
 }

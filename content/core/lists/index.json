@@ -6696,6 +6696,27 @@
    ],
    "usedBy": [],
    "named": true
+  },
+  "ek-bilirkisi-turu": {
+   "id": "ek-bilirkisi-turu",
+   "source": "Ürün sahibi kararı (19.12.2026)",
+   "items": [
+    "Trafik Bilirkişisi",
+    "Sağlık Bilirkişisi",
+    "Yol Bilirkişisi"
+   ],
+   "usedBy": [],
+   "named": true
+  },
+  "bilirkisi-gorevi": {
+   "id": "bilirkisi-gorevi",
+   "source": "Ürün sahibi kararı (19.12.2026)",
+   "items": [
+    "Sekreterya",
+    "Komisyon"
+   ],
+   "usedBy": [],
+   "named": true
   }
  },
  "usage": [

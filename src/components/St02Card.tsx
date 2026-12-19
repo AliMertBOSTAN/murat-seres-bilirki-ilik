@@ -11,6 +11,7 @@ import { listItems, loadLibraryRows, ALL_FACTORS, FACTOR_BY_ID } from '@/content
 import { somutListesi, tedbirListesi, delilListesi, coklaParcala } from '@/engine/st02'
 import { CokluSecim } from '@/ui/CokluSecim'
 import { DelilSecici } from './DelilSecici'
+import { EkBilirkisiIste } from './EkBilirkisiIste'
 import { UzmanlikSecici } from './UzmanlikSecici'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -167,6 +168,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
             <DelilSecici def={def} label="8. Delil kodlaması" value={delilListesi(e)} onChange={(list) => patchSt({ delilKodlari: list })} />
           </div>
           <UzmanlikSecici value={e.uzmanlik ?? []} onChange={(uzmanlik) => patchSt({ uzmanlik })} />
+          <EkBilirkisiIste def={def} entityIndex={entityIndex} entry={entry} />
           <div className="grid gap-2 sm:grid-cols-2">
             <div><span className="etiket">Sorumlu Tespiti<ListeBaglantisi liste="sorumlu" /></span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>
             <div><span className="etiket">Hâkim / Savcı Tespit<ListeBaglantisi liste="hakim-savci-tespit" /></span><Select options={hakimList} value={entry?.hakimSavciTespit ?? ''} onChange={(v) => patch({ hakimSavciTespit: v })} className="!text-xs" /></div>

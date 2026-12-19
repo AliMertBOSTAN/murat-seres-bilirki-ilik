@@ -3,7 +3,8 @@
  * planına uygulanır; PDF, DOCX ve UYAP aynı planı kullandığından üçünde de aynı çıkar.
  *
  * Her yazının bir yeri (`yer`) vardır:
- *  - kaynağı bilirkişinin yazdığı metin olanlar asıl yerine yazılır: muteala|<kart>, metin|<id>|<n>, soru|<n>, aciklama|<n>
+ *  - kaynağı bilirkişinin yazdığı metin olanlar asıl yerine yazılır: muteala|<kart>, metin|<id>|<n>, soru|<n>, aciklama|<n>,
+ *    ekb|<satır>|<alan> ve ekb-giris (Ek Bilirkişiler)
  *  - hazır / veriden gelenler yalnız bu rapora yazılır (caseData.rapor.duzeltmeler): kart|<kart>|<alan>, satir|<tablo>|<etiket>
  *  - araya eklenen yazılar (caseData.rapor.ekYazilar): ek|<id>; nereye eklendiği: kart|<kart>, ana|<bölüm>, bolum|<bölüm>
  * Hesaplanan ve seçilen değerlerin (durum, derece, hız, kusur oranı, modül ve normatif tabloları) yeri yoktur: düzenlenemez.
@@ -65,7 +66,7 @@ export function bolumYeri(b: RaporBolumu): string | null {
     case 'ana': return `ana|${b.id}`
     case 'modul': return `bolum|modul-${b.m.manifest.id}`
     case 'normatif': return `bolum|normatif-${b.g}-${b.idx ?? 0}`
-    case 'taraflar': case 'aciklamalar': case 'yer-zaman': case 'ekler': case 'aranmadi': case 'sonuc': return `bolum|${b.tur}`
+    case 'taraflar': case 'aciklamalar': case 'yer-zaman': case 'ekler': case 'aranmadi': case 'ek-bilirkisi': case 'sonuc': return `bolum|${b.tur}`
     default: return null
   }
 }

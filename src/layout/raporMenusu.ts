@@ -1,8 +1,9 @@
 /**
  * Rapor bölümlerinin menü sırası ve numarası — sol menü ile sayfalardaki "sonraki bölüm" düğmeleri aynı listeyi kullanır.
  * Sıra rapordaki sıradır: Açıklamalar → 1. Yer ve zaman → 2. Yol ve çevre → 3. Araçlar (alt: araç ek tespitleri) →
- * 4. Sürücüler → 5. Yolcular → 6. Yayalar → (yönetici bölümleri) → Kusur Oranları ve Mütalaa → Sonuç Özeti.
+ * 4. Sürücüler → 5. Yolcular → 6. Yayalar → (yönetici bölümleri) → Kusur Oranları ve Mütalaa → Ek Bilirkişiler → Sonuç Özeti.
  */
+import { EK_BILIRKISI_YOLU } from '@/lib/ekBilirkisi'
 import { GROUP_META } from '@/content'
 import { groupBase } from '@/engine/routes'
 import type { CaseData } from '@/model/case'
@@ -37,6 +38,7 @@ export function raporMenusu(c: CaseData, settings: Ayarlar): NavItem[] {
   ]
   // Kusur oranları ve mütalaa (modules/sorumluluk): raporda Sonuç'tan hemen önce
   if (settings.enabledModules.includes('sorumluluk')) numarali.push({ to: KUSUR_YOLU, label: 'Kusur Oranları ve Mütalaa' })
+  numarali.push({ to: EK_BILIRKISI_YOLU, label: 'Ek Bilirkişiler' })
   let no = 0
   return [
     { to: '/rapor/aciklamalar', label: 'Açıklamalar' },

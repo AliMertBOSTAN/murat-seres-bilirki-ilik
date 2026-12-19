@@ -7,6 +7,7 @@
  * dondurulmuş kopyaları da bu yüzden değişmez. Bölüm / kart seçimleri iki düzende de aynıdır: raporPlani neyi rapora alıyorsa
  * burada yalnız ana bölümlere dağıtılır, hariç tutulan hiçbir şey geri gelmez.
  */
+import { bicimi, ekBilirkisiBloklari, EK_BILIRKISI_BOLUMU, RAPOR_BASLIGI } from './ekBilirkisi'
 import { PARTY_LABELS } from '@/content'
 import { formatDateTR, formatTimeTR } from '@/engine/excel-compat'
 import { groupTitle } from '@/engine/selectors'
@@ -129,8 +130,16 @@ function sonucBloklari(c: CaseData, kartlar: EvaluatedCard[], tarih: string): Ra
 /** Raporun bölüm planı, dosyada seçili düzene göre (önizleme / PDF, DOCX ve UYAP aynı planı kullanır). */
 export function sablonluRaporPlani(c: CaseData, settings: Settings, all: Map<string, EvaluatedCard>, secim: RaporSecimi, uretim = new Date()): RaporBolumu[] {
   const plan = kartlariDuzelt(raporPlani(c, settings, all, secim), c)
-  if (!mahkemeSablonuMu(c)) return ekYazilariBagla(plan, c)
   const dahil = (id: string) => bolumDahil(secim.bolumler, id)
+  const ekb = dahil(EK_BILIRKISI_BOLUMU.id) ? ekBilirkisiBloklari(c, all) : []
+  const ekBilirkisi: RaporBolumu[] = ekb.length ? [{ tur: 'ek-bilirkisi', baslik: RAPOR_BASLIGI[bicimi(c)], bloklar: ekb }] : []
+  if (!mahkemeSablonuMu(c)) {
+    // Eklerden ve imzalı sonuçtan önce
+    const son = plan.findIndex((b) => b.tur === 'ekler' || b.tur === 'sonuc')
+    return ekYazilariBagla(ekBilirkisi.length ? [...plan.slice(0, son < 0 ? undefined : son), ...ekBilirkisi, ...(son < 0 ? [] : plan.slice(son))] : plan, c)
+  }
+  // Şablonda: ihtiyaç bildirimi değerlendirmenin (5) sonunda, imzalı heyet tablosu sonucun (6) sonunda
+  const heyet = bicimi(c) === 'heyet'
   // Başlıklardaki uygulama numaraları (2.1, 3.4 …) şablonun 1–7 numaralarıyla karışmasın
   const kartAd = (k: EvaluatedCard): EvaluatedCard => ({ ...k, def: { ...k.def, title: numarasiz(k.def.title) } })
   const grupAd = (g: string) => numarasiz(groupTitle(settings, g))
@@ -152,8 +161,8 @@ export function sablonluRaporPlani(c: CaseData, settings: Settings, all: Map<str
     'mb-sorular': () => { const s = soruListesi(c); return blok(s.length ? s.map((x, i) => ({ tur: 'paragraf', metin: `${i + 1}. ${x}`, yer: `soru|${i}` })) : [belirtilmemis('soru|0')]) },
     'mb-maddi': () => { const m = ozelMetin(c, 'maddi'); return [...blok(m.length || maddi.length ? m : [belirtilmemis('metin|maddi|0')]), ...maddi] },
     'mb-yontem': () => blok(yontemBloklari(c, kartlar, analizIci)),
-    'mb-analiz': () => { const m = ozelMetin(c, 'analiz'); return [...blok(m.length || analiz.length ? m : [belirtilmemis('metin|analiz|0')]), ...analiz] },
-    sonuc: () => blok(sonucBloklari(c, kartlar, raporTarihi)),
+    'mb-analiz': () => { const m = ozelMetin(c, 'analiz'); return [...blok(m.length || analiz.length || (ekBilirkisi.length && !heyet) ? m : [belirtilmemis('metin|analiz|0')]), ...analiz, ...(heyet ? [] : ekBilirkisi)] },
+    sonuc: () => [...blok(sonucBloklari(c, kartlar, raporTarihi)), ...(heyet ? ekBilirkisi : [])],
     ekler: () => { const ek = raporEkleri(c, kartlar); return ek.ogeler.length ? [{ tur: 'ekler', ...ek }] : blok([{ tur: 'paragraf', metin: 'Rapora eklenen belge bulunmamaktadır.' }]) },
   }
   const ana = ANA_BOLUMLER.filter((b) => dahil(b.id)).map((b, i) => ({ id: b.id, baslik: `${i + 1}. ${b.baslik}` }))

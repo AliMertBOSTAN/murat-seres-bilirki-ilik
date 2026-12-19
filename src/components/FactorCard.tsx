@@ -1,3 +1,4 @@
+import { EkBilirkisiIste } from '@/components/EkBilirkisiIste'
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -156,6 +157,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
             <div><span className="etiket">Sorumlu Tespiti<ListeBaglantisi liste="sorumlu" /></span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>
             <div><span className="etiket">Hâkim / Savcı Tespit<ListeBaglantisi liste="hakim-savci-tespit" /></span><Select options={hakimList} value={entry?.hakimSavciTespit ?? ''} onChange={(v) => patch({ hakimSavciTespit: v })} className="!text-xs" /></div>
           </div>
+          <EkBilirkisiIste def={def} entityIndex={entityIndex} entry={entry} />
           <Ekler def={def} entityIndex={entityIndex} entry={entry} />
           {warnings.length > 0 && <ul className="space-y-1 text-[11px] text-amber-800">{warnings.map((w, i) => <li key={i}>⚠ {w}</li>)}</ul>}
           <div className="text-[10px] text-gri">

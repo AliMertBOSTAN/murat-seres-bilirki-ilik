@@ -173,6 +173,9 @@ export interface FactorEntry {
   sorumlu?: string | null
   hakimSavciTespit?: string | null
   altSecim?: string | null
+  /** Bu konu için istenen ek bilirkişi uzmanlıkları ve gerekçesi (lib/ekBilirkisi) */
+  ekBilirkisi?: string[]
+  ekBilirkisiGerekce?: string
   ekler?: EkMeta[]
   moduleSuggestions?: { moduleId: string; version: string; appliedAt?: string; incelemeDurumu?: string; note?: string }[]
   excelMuteala?: string | null

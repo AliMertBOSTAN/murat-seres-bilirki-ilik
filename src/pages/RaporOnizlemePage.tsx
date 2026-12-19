@@ -1,3 +1,4 @@
+import { bicimi, bilirkisiSatirlari, EK_BILIRKISI_BOLUMU, EK_BILIRKISI_YOLU, satirYaz } from '@/lib/ekBilirkisi'
 import { BELGE_BASLIGI, belgeBasligiVar } from '@/lib/belgeBasligi'
 import { raporBasligi } from '@/lib/mahkeme'
 import { kusurGirildi, type SorumlulukVeri } from '@/modules/sorumluluk/compute'
@@ -184,7 +185,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   /** Mahkeme şablonu mu, mahkemeden bağımsız kendi düzeni mi (dosyada saklanır: rapor.sablon) */
   const mahkeme = mahkemeSablonuMu(c)
   const baslikVar = belgeBasligiVar(c)
-  const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
+  const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, EK_BILIRKISI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
   const tumKartAnahtarlari = groups.flatMap((x) => x.cards.map((k) => keyOf(k.def.id, k.entityIndex)))
   const setHaric = (next: Set<string>) => setField('rapor.haricKartlar', [...next])
   const toggleKart = (k: EvaluatedCard, on: boolean) => { const next = new Set(haric); const key = keyOf(k.def.id, k.entityIndex); if (on) next.delete(key); else next.add(key); setHaric(next) }
@@ -307,6 +308,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
           </tbody></table></div>}
         </div>) })
     }
+    else if (b.tur === 'ek-bilirkisi') pages.push({ title: EK_BILIRKISI_BOLUMU.label, body: <div data-testid="rapor-ek-bilirkisi"><h2 className="my-3 text-center text-base font-bold">{b.baslik}</h2>{b.bloklar.map((x, i) => <RaporBlokGorunumu key={i} b={x} />)}</div> })
     else if (b.tur === 'aranmadi') pages.push({ title: ARANMADI_BOLUMU.label, body: (
       <div className="text-[12px]" data-testid="rapor-aranmadi">
         <h2 className="my-3 text-center text-base font-bold">ARAŞTIRILAMAYAN / TESPİT EDİLEMEYEN HUSUSLAR</h2>
@@ -317,6 +319,10 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   }
   plan.forEach((b, n) => {
     const yer = bolumYeri(b)
+    if (mahkeme && b.tur === 'ek-bilirkisi') {
+      b.bloklar.forEach((x, i) => akisaEkle(`ekb-${i}`, <>{i === 0 && <RaporBlokGorunumu b={{ tur: 'altbaslik', metin: b.baslik }} />}<RaporBlokGorunumu b={x} />{i === b.bloklar.length - 1 && <><EkYazilar liste={b.ekYazi} /><YaziEkle yer={yer!} /></>}</>))
+      return
+    }
     if (b.tur === 'ana') { bekleyen.push(b); if (b.ekYazi) akisaEkle(`ek-${b.id}`, <EkYazilar liste={b.ekYazi} />) }
     else if (b.tur === 'blok') b.bloklar.forEach((x, i) => {
       // Alt başlık kendinden sonraki blokla birlikte taşınır (sayfa sonunda yalnız kalmaz)
@@ -359,6 +365,11 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     if (dahil('mb-sorular') && !soruListesi(c).length) ekle('sorular', '2. Bilirkişiye yöneltilen sorular', '/dosya/veri#gorevlendirme.sorular')
     if (acik('mb-konu', c.gorevlendirme.konu)) ekle('konu', '1. İnceleme konusu', '/dosya/veri#gorevlendirme.konu')
   }
+  const ekBilirkisiler = useMemo(() => bilirkisiSatirlari(c, all).filter((r) => !r.cikarildi && r.uzmanlik.trim()), [c, all])
+  const ekBilirkisiSayisi = ekBilirkisiler.length
+  if (dahil(EK_BILIRKISI_BOLUMU.id)) for (const r of ekBilirkisiler) {
+    if (bicimi(c) === 'heyet' ? !r.ad.trim() : !r.gerekce.trim()) eksikler.push({ id: `ekb:${r.id}`, level: 'uyari', label: `Ek bilirkişi (${r.uzmanlik}): ${bicimi(c) === 'heyet' ? 'adı soyadı' : 'gerekçe'}`, to: EK_BILIRKISI_YOLU })
+  }
   const hataSayisi = eksikler.filter((e) => e.level === 'hata').length
 
   // --- Önizlemede yerinde yazma (lib/onizlemeDuzeni) ---
@@ -374,6 +385,8 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     if (tur === 'ek') ekYaz(yeni ? ekYazilar.map((x) => (x.id === a ? { ...x, metin: yeni } : x)) : ekYazilar.filter((x) => x.id !== a))
     else if (tur === 'muteala') { const k = all.get(a); if (k) updateEntry(k.def.id, k.entityIndex, { muteala: yeni }) }
     else if (tur === 'metin') setField(`rapor.metinler.${a}`, degistir(satirlar(c.rapor?.metinler?.[a]), Number(n)).join('\n'))
+    else if (tur === 'ekb-giris') setField(`ekBilirkisi.giris.${bicimi(c)}`, yeni)
+    else if (tur === 'ekb') setField('ekBilirkisi.satirlar', satirYaz(c, a, { [n]: yeni }))
     else if (tur === 'soru') setField('gorevlendirme.sorular', degistir(soruListesi(c), Number(a)).map((x) => x.replace(/^\s*\d+\s*[.)]\s*/, '')).join('\n'))
     else if (tur === 'aciklama') { const x = aciklamaKaydi(c, degistir(aciklamaParagraflari(c, settings.textOverrides), Number(a)).join('\n\n')); setField(x.yol, x.metin) }
     else {
@@ -477,6 +490,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
                 })}
                 {etkinModuller.filter((m) => modulYeri(m, order) === 'sonuc-oncesi').map((m) => <li key={m.manifest.id}><BolumKutusu checked={dahil(modulBolumId(m)) && modulRapordaMi(c, m)} onChange={(v) => { setField(`rapor.bolumler.${modulBolumId(m)}`, v); if (m.manifest.id === 'sorumluluk') setField('modules.sorumluluk.raporaEkle', v) }} label={<span>{m.manifest.reportSections![0].title} <Badge tone="cam" className="ml-1">modül</Badge></span>} /></li>)}
                 {raporaGirenAranmadilar(c).length > 0 && <li><BolumKutusu checked={dahil(ARANMADI_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${ARANMADI_BOLUMU.id}`, v)} label={`${ARANMADI_BOLUMU.label} (${raporaGirenAranmadilar(c).length})`} /></li>}
+                {(ekBilirkisiSayisi > 0) && <li><BolumKutusu checked={dahil(EK_BILIRKISI_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${EK_BILIRKISI_BOLUMU.id}`, v)} label={<>{EK_BILIRKISI_BOLUMU.label} ({ekBilirkisiSayisi}) <Link to={EK_BILIRKISI_YOLU} className="text-[11px] text-camgobegi hover:underline">düzenle</Link></>} /></li>}
                 {ekAdayVar && !mahkeme && <li><BolumKutusu checked={dahil(EKLER_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${EKLER_BOLUMU.id}`, v)} label={EKLER_BOLUMU.label} /></li>}
                 {!mahkeme && <li><BolumKutusu checked={dahil('sonuc')} onChange={(v) => setField('rapor.bolumler.sonuc', v)} label="Sonuç ve imza" /></li>}
               </ul>

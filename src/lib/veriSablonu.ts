@@ -136,22 +136,24 @@ export function kartSatirlari(c: CaseData, defs: FactorDef[]): { st02: (string |
       const vs = d.valueSource as { kind: string; path?: string }
       const girdi = vs.kind === 'input' && vs.path ? str(getPath(c, vs.path.replace('[]', `[${i}]`))) : ''
       const ortak = [d.id, d.group, str(d.displayCode) || 'numarasız', d.title, kind ? i + 1 : UYGULANMAZ]
+      const ekb = [(e?.ekBilirkisi ?? []).join(AYIRAC), str(e?.ekBilirkisiGerekce ?? '')]
       if (d.template === 'st02') {
         const st = e?.st02
         out.st02.push([...ortak, kosulMetni(d, defs) || 'Her zaman', str(st?.sinif ?? '') || girdi, str(st?.derece ?? ''), str(st?.incelemeDurumu ?? ''),
           (st?.somutTespitler ?? (st?.somutTespit ? [st.somutTespit] : [])).join(AYIRAC), (st?.tedbirler ?? (st?.tedbir ? [st.tedbir] : [])).join(AYIRAC),
-          (st?.delilKodlari ?? []).join(AYIRAC), str(e?.muteala ?? ''), str(e?.sorumlu ?? ''), str(e?.hakimSavciTespit ?? ''), (st?.uzmanlik ?? []).join(AYIRAC)])
+          (st?.delilKodlari ?? []).join(AYIRAC), str(e?.muteala ?? ''), str(e?.sorumlu ?? ''), str(e?.hakimSavciTespit ?? ''), (st?.uzmanlik ?? []).join(AYIRAC), ...ekb])
       } else {
         out.v1.push([...ortak, str(e?.selectedValue ?? '') || girdi, str(e?.incelemeDurumu ?? ''), str(e?.muteala ?? ''), str(e?.sorumlu ?? ''), str(e?.hakimSavciTespit ?? ''),
-          (e?.tespit?.yontemler ?? []).join(AYIRAC), str(e?.tespit?.delilKodu ?? ''), str(e?.tespit?.dogrulama ?? '')])
+          (e?.tespit?.yontemler ?? []).join(AYIRAC), str(e?.tespit?.delilKodu ?? ''), str(e?.tespit?.dogrulama ?? ''), ...ekb])
       }
     }
   }
   return out
 }
+const EK_BILIRKISI_SUTUNLARI = ['Ek Bilirkişi İhtiyacı', 'Ek Bilirkişi Gerekçesi']
 const KART_ORTAK = ['Kart Kimliği', 'Bölüm', 'No', 'Başlık', 'Varlık No']
-export const KART_ST02_BASLIK = [...KART_ORTAK, 'Açılma Koşulu', 'Değer / Sınıf', 'Nedensellik Derecesi', 'İnceleme Durumu', 'Somut Tespitler', 'Tedbirler', 'Delil Kodları', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', 'İlgili Mühendislik Alanı']
-export const KART_V1_BASLIK = [...KART_ORTAK, 'Değer / Sınıf', 'İnceleme Durumu', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', 'Tespit Yöntemleri', 'Tespit Delil Kodu', 'Tespit Doğrulama']
+export const KART_ST02_BASLIK = [...KART_ORTAK, 'Açılma Koşulu', 'Değer / Sınıf', 'Nedensellik Derecesi', 'İnceleme Durumu', 'Somut Tespitler', 'Tedbirler', 'Delil Kodları', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', 'İlgili Mühendislik Alanı', ...EK_BILIRKISI_SUTUNLARI]
+export const KART_V1_BASLIK = [...KART_ORTAK, 'Değer / Sınıf', 'İnceleme Durumu', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', 'Tespit Yöntemleri', 'Tespit Delil Kodu', 'Tespit Doğrulama', ...EK_BILIRKISI_SUTUNLARI]
 
 /** Çalışma kitabının sayfaları (dizi dizisi). Dışa aktarma ve örnek dosya üretimi bunu kullanır. */
 export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?: Record<string, unknown>): Record<string, (string | number)[][]> {
@@ -339,18 +341,19 @@ export function sheetsToCase(XLSX: typeof import('xlsx'), wb: { Sheets: Record<s
     const vs = d.valueSource as { kind: string; path?: string }
     const girdi = vs.kind === 'input' && vs.path ? str(getPath(c, vs.path.replace('[]', `[${idx ?? 0}]`))).trim() : ''
     const deger = vs.kind === 'input' && (d.template !== 'st02' || degerHam === girdi) ? '' : degerHam
-    const ortak = { muteala: str(r['Mütalaa']), sorumlu: str(r['Sorumlu']) || null, hakimSavciTespit: str(r['Hâkim / Savcı Tespiti']) || null }
+    const ekBilirkisi = split(r['Ek Bilirkişi İhtiyacı']), gerekce = str(r['Ek Bilirkişi Gerekçesi']).trim()
+    const ortak = { ...(ekBilirkisi.length ? { ekBilirkisi } : {}), ...(gerekce ? { ekBilirkisiGerekce: gerekce } : {}), muteala: str(r['Mütalaa']), sorumlu: str(r['Sorumlu']) || null, hakimSavciTespit: str(r['Hâkim / Savcı Tespiti']) || null }
     let e: FactorEntry
     if (d.template === 'st02') {
       const st02 = { derece: str(r['Nedensellik Derecesi']).trim(), sinif: deger || undefined, incelemeDurumu: str(r['İnceleme Durumu']).trim(),
         somutTespitler: split(r['Somut Tespitler']), tedbirler: split(r['Tedbirler']), delilKodlari: split(r['Delil Kodları']) }
       const uzmanlik = split(r['İlgili Mühendislik Alanı'])
-      if (!uzmanlik.length && !st02.derece && !st02.sinif && !st02.incelemeDurumu && !st02.somutTespitler.length && !st02.tedbirler.length && !st02.delilKodlari.length && !ortak.muteala && !ortak.sorumlu) continue
+      if (!ekBilirkisi.length && !uzmanlik.length && !st02.derece && !st02.sinif && !st02.incelemeDurumu && !st02.somutTespitler.length && !st02.tedbirler.length && !st02.delilKodlari.length && !ortak.muteala && !ortak.sorumlu) continue
       e = { factorId: id, entityIndex: idx, incelemeDurumu: '', tespit: { yontemler: [], puanlar: [] }, ...ortak, st02: { ...st02, ...(uzmanlik.length ? { uzmanlik } : {}), somutTespit: st02.somutTespitler.join('; '), tedbir: st02.tedbirler.join('; ') } }
     } else {
       const inc = str(r['İnceleme Durumu']).trim()
       const yont = split(r['Tespit Yöntemleri'])
-      if (!inc && !deger && !ortak.muteala && !ortak.sorumlu && !yont.length) continue
+      if (!ekBilirkisi.length && !inc && !deger && !ortak.muteala && !ortak.sorumlu && !yont.length) continue
       e = { factorId: id, entityIndex: idx, incelemeDurumu: inc, ...ortak, tespit: { yontemler: yont, delilKodu: str(r['Tespit Delil Kodu']) || null, puanlar: [], dogrulama: str(r['Tespit Doğrulama']) || null } }
       if (deger) e.selectedValue = deger
     }

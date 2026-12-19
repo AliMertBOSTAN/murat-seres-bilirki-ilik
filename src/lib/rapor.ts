@@ -97,7 +97,9 @@ export type RaporBolumu = { /** önizlemede eklenen yazılar: bölümün / kart�
   | { tur: 'sonuc' }
   // Yalnız mahkeme şablonunda (lib/mahkemeSablonu): kapak + taraf tablosu, içindekiler, numaralı ana bölüm, metin blokları
   | { tur: 'mahkeme-kapak'; kapak: boolean; satirlar: [string, string][] } | { tur: 'icindekiler'; basliklar: { id: string; baslik: string }[] }
-  | { tur: 'ana'; id: string; baslik: string } | { tur: 'blok'; bloklar: RaporBlok[] })
+  | { tur: 'ana'; id: string; baslik: string } | { tur: 'blok'; bloklar: RaporBlok[] }
+  // Ek bilirkişi ihtiyacı / heyet (lib/ekBilirkisi)
+  | { tur: 'ek-bilirkisi'; baslik: string; bloklar: RaporBlok[] })
 
 /** Rapora giren ek: görsellerde `no` (Fotoğraf n) vardır; diğer dosyalar yalnız adıyla listelenir. */
 export interface RaporEkOgesi { meta: EkMeta; grup: string; no?: number; kart?: string }

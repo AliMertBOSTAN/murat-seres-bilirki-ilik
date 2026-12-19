@@ -68,6 +68,9 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
       case 'ana':
         out.push({ tur: 'baslik', metin: b.baslik })
         break
+      case 'ek-bilirkisi':
+        out.push({ tur: 'baslik', metin: b.baslik }, ...b.bloklar)
+        break
       case 'blok':
         out.push(...b.bloklar)
         break

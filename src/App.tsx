@@ -6,6 +6,7 @@ import { LoginPage } from '@/pages/LoginPage'
 import { GirisPage } from '@/pages/GirisPage'
 import { VeriPage } from '@/pages/VeriPage'
 import { AciklamalarPage } from '@/pages/AciklamalarPage'
+import { EkBilirkisiPage } from '@/pages/EkBilirkisiPage'
 import { FactorGroupPage } from '@/pages/FactorGroupPage'
 import { SonucPage } from '@/pages/SonucPage'
 import { MODULE_BY_ID } from '@/modules/registry'
@@ -38,6 +39,7 @@ export const router = createBrowserRouter([
       { path: 'dosya/ekler', element: <EklerPage /> },
       { path: 'atama', element: <AtamaPage /> },
       { path: 'rapor/aciklamalar', element: <AciklamalarPage /> },
+      { path: 'rapor/bilirkisiler', element: <EkBilirkisiPage /> },
       { path: 'analiz/yer-istatistik', element: <YerIstatistikPage /> },
       { path: 'analiz/yol-elemanlari', element: <GroupRoute group="yol-elemanlari" /> },
       // Eski "Yol ve Çevre" bölümü 2. Yol ve Çevre Elemanları ile birleşti

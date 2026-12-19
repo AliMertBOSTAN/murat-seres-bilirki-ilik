@@ -30,7 +30,7 @@ export type RaporBlok =
   | { tur: 'altbaslik'; metin: string; /** 3: Başlık 3 (ana bölüm → alt bölüm → kart) */ duzey?: 3 }
   | { tur: 'paragraf'; metin: string | RaporMetin[]; italik?: boolean; kucuk?: boolean; hiza?: 'sag'; /** önizlemede düzenlenebilir yazının yeri (lib/onizlemeDuzeni) */ yer?: string }
   /** etiketSutunu: ilk sütun kalın (etiket–değer tablosu) */
-  | { tur: 'tablo'; basliklar?: string[]; satirlar: string[][]; etiketSutunu?: boolean; /** değerleri önizlemede düzenlenebilen tablonun adı */ yer?: string }
+  | { tur: 'tablo'; basliklar?: string[]; satirlar: string[][]; etiketSutunu?: boolean; /** değerleri önizlemede düzenlenebilen tablonun adı */ yer?: string; /** hücre hücre düzenlenebilen tabloda her hücrenin yeri */ yerler?: (string | null)[][] }
 
 /**
  * ST-02 kartına öneri (isteğe bağlı; bilirkişi "Uygula" demeden karta yazılmaz). Kodlar kartın listelerinden

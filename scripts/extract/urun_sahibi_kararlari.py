@@ -177,8 +177,11 @@ UZMANLIK_ALANLARI = [
 def _uzmanlik(note):
     raw, data = _oku("content/core/lists/index.json")
     data["lists"]["uzmanlik-alani"] = {"id": "uzmanlik-alani", "source": "Ürün sahibi kararı (19.12.2026)", "items": UZMANLIK_ALANLARI, "usedBy": [], "named": True}
+    # Ek Bilirkişiler tablosu (Excel "23. Bu kazanın bilirkişileri", 19.12.2026)
+    for lid, items in (("ek-bilirkisi-turu", ["Trafik Bilirkişisi", "Sağlık Bilirkişisi", "Yol Bilirkişisi"]), ("bilirkisi-gorevi", ["Sekreterya", "Komisyon"])):
+        data["lists"][lid] = {"id": lid, "source": "Ürün sahibi kararı (19.12.2026)", "items": items, "usedBy": [], "named": True}
     if _yaz("content/core/lists/index.json", raw, data):
-        note("[ürün sahibi] listeler: uzmanlik-alani eklendi")
+        note("[ürün sahibi] listeler: uzmanlik-alani, ek-bilirkisi-turu, bilirkisi-gorevi eklendi")
 
 
 def _rapor_turu(note):

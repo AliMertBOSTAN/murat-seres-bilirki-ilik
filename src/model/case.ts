@@ -30,6 +30,8 @@ export interface CaseData {
   factorEntries: FactorEntry[]
   /** Dosya düzeyi ekler (olay yeri fotoğrafları, kroki, tutanak…) — Fotoğraflar / Ekler sayfası */
   ekler?: EkMeta[]
+  /** Ek bilirkişi ihtiyacı / heyet tablosu (lib/ekBilirkisi); kartlardaki istekler FactorEntry.ekBilirkisi'nde */
+  ekBilirkisi?: { bicim?: 'ihtiyac' | 'heyet'; satirlar?: { id: string; uzmanlik?: string; bolum?: string; gerekce?: string; gorev?: string; ad?: string; cikarildi?: boolean }[]; giris?: { ihtiyac?: string; heyet?: string } }
   /** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil) ve hariç tutulan kart anahtarları (`${factorId}#${entityIndex ?? 0}`). */
   rapor?: RaporSecimi
   /** Veri girişinde "etkili olabilir" diye işaretlenen alanların somut yolları (ör. yolCevre.gunDurumu, suruculer[0].alkolDerecesi). */
