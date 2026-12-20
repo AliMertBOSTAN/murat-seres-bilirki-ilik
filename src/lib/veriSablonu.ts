@@ -16,6 +16,7 @@
  *   Listeler        her sütun bir seçenek listesi (başlık = Dosya/varlık sayfalarındaki "Liste" değeri)
  * Çoklu değerler " ; " ile ayrılır. Boş hücre "girilmedi" demektir.
  */
+import { kemerSablonAlanlari } from '@/modules/emniyet-kemeri/alanlar'
 import { ILLER } from '@/data/reference'
 import { BIRLESEN_ALANLAR } from '@/model/case'
 import { CONTENT_VERSION, INPUT_FIELDS, listItems } from '@/content'
@@ -101,7 +102,9 @@ export function varlikAlanlari(kind: EntityKind): { path: string; label: string;
   // v1 alanları (ör. plaka, model yılı, hız, sigorta; yolcunun adı)
   // Liste bağlantıları v1 kitabında kaymış (ör. plaka → eğitim düzeyi listesi): Excel açılır listesi geçerli değeri reddetmesin diye serbest metin
   const v1 = (FIELDS.legacy ?? []).filter((f) => f.path.startsWith(`${kind}[].`)).map((f) => ({ path: f.path, label: `(ek) ${f.label.replace(/^\s*\d+(\.\d+)*\.?\s*/, '')}`, listKey: null, options: [] as string[] }))
-  const hepsi = [...temel, ...modul, ...kavsak]
+  // Emniyet Kemeri İncelemesi: sürücü ve yolcu başına sorular
+  const kemer = kind === 'suruculer' || kind === 'yolcular' ? kemerSablonAlanlari(kind).map((f) => ({ path: f.path, label: f.label, listKey: f.options ? `alan:${f.path}` : null, options: f.options ?? [] })) : []
+  const hepsi = [...temel, ...modul, ...kavsak, ...kemer]
   return [...hepsi, ...v1.filter((f) => !hepsi.some((t) => t.path === f.path))]
 }
 

@@ -159,6 +159,12 @@ Güneş modülü verisini Veri Girişi'nden alır (tek kaynak; modül sayfasınd
 - **Araçlar › seyir bilgisi**: seyir yönü (°) ve hız (`araclar[i].seyirYonu`, `araclar[i].hiz`); araç sayısı Veri Girişi'ndeki araçlar kadardır. Haritadaki oklar seyir yönünü değiştirir.
 - Veri şablonunda konum Dosya sayfasında, seyir yönü / hız Araçlar sayfasında. Hesap `src/modules/gunes-etkenligi/compute.ts`.
 
+## Emniyet Kemeri İncelemesi modülü
+
+`src/modules/emniyet-kemeri/` (sorular ve puanlar `alanlar.ts`, hesap `compute.ts`, rapor `rapor.ts`). Veri kişide durur: `suruculer[i].kemer`, `yolcular[i].kemer`. Form Veri Girişi › Sürücüler / Yolcular ve modül sayfasında aynıdır.
+- Sistem durumu, kullanım bulguları ve bilirkişi kanaati ayrıdır; kanaat cevaplardan üretilmez. Risk puanı kusurlu cevapların ortalamasıdır, kusur oranı değildir.
+- Sürücü / yolcu emniyet kemeri ve aracın emniyet kemeri kartlarına öneri verir. Excel'deki hatalar: tutarsızlık #66–70.
+
 ## Görüş Mesafesi – Fren İzi – Hız modülü
 
 Kaynak `Gorus_Mesafesi_Fren_Izi_Hiz_Analiz_Sistemi.xlsx` (içerik: `scripts/extract/build_gorus_fren_hiz.py` → `content/modules/gorus-fren-hiz/content.json`; `build:content` adım [6b]).

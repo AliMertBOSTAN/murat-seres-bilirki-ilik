@@ -48,6 +48,7 @@ export function modulOnerisi(id: string, p: KazaProfili): { deger: EH; neden: st
     case 'gorus-fren-hiz': return p.iz === 'evet' ? { deger: 'evet', neden: 'fren izinden hız hesabı' } : undefined
     case 'gunes-etkenligi': return gece === undefined ? undefined : gece ? { deger: 'hayir', neden: 'gece — güneş etkisi yok' } : { deger: 'evet', neden: 'gün ışığında güneş kamaşması incelenebilir' }
     case 'istatistik-risk': return p.sonuc ? (p.sonuc === 'maddi' ? { deger: 'hayir', neden: 'KGM istatistiği ölümlü-yaralanmalı kazalar içindir' } : { deger: 'evet', neden: 'ölümlü / yaralanmalı kaza' }) : undefined
+    case 'emniyet-kemeri': return p.sonuc ? (p.sonuc === 'maddi' ? { deger: 'hayir', neden: 'yaralanma yok' } : { deger: 'evet', neden: 'ölümlü / yaralanmalı kaza — kemer kullanımı incelenebilir' }) : undefined
     case 'ayna': return p.olusSekli && /yan|arkadan/i.test(p.olusSekli) ? { deger: 'evet', neden: 'yandan / arkadan çarpma — ayna görüşü' } : undefined
     case 'kacinma-mutalaa': return typeof p.arac === 'number' && p.sayilarCevaplandi ? (p.arac + (p.yaya ?? 0) >= 2 ? { deger: 'evet', neden: 'birden çok taraf' } : undefined) : undefined
     default: return undefined

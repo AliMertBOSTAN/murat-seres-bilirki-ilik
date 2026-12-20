@@ -92,7 +92,7 @@ export interface Settings {
 /** Varsayılan açık modüller (registry'deki hazır modüller). */
 /** knownModules alanından önceki sürümlerin bildiği modüller (kapatılmışlarsa yeniden açılmaz). */
 const ESKI_MODULLER = ['gunes-etkenligi', 'kacinma-mutalaa']
-export const VARSAYILAN_MODULLER = ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'istatistik-risk', 'iz-analizi', 'kavsak', 'ayna']
+export const VARSAYILAN_MODULLER = ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'istatistik-risk', 'iz-analizi', 'kavsak', 'ayna', 'emniyet-kemeri']
 
 export const DEFAULT_SETTINGS: Settings = {
   engine: { renderMode: 'excel', statusProfileOverride: null, vlookupExactAlways: true },
