@@ -4,6 +4,7 @@
  * v_min alt sınırlarla, v_max üst sınırlarla hesaplanır. Ortalama alınmaz, tek sayı verilmez.
  * μ tablosu, g ve eğim Görüş – Fren İzi – Hız modülünden gelir (kopyalanmaz).
  */
+import { aracinSurucusu } from '@/engine/aracSurucu'
 import { parseNumberTR } from '@/engine/excel-compat'
 import { grupBul, muBelirle, MU_VARSAYILAN, type MuTablosu } from '@/modules/gorus-fren-hiz/mu'
 import { cozumleHepsi, type GfhAyar } from '@/modules/gorus-fren-hiz/compute'
@@ -168,7 +169,7 @@ function muAraligi(k: IzKaydi, o: IzOrtam, ayar: IzAyar, adim: Adim[], uyari: Uy
 
 const egimOf = (k: IzKaydi, o: IzOrtam): number => {
   if (k.egim !== undefined && Number.isFinite(k.egim)) return k.egim
-  const s = k.sahipTur === 'arac' && k.sahipNo ? o.suruculer[k.sahipNo - 1] : undefined
+  const s = k.sahipTur === 'arac' && k.sahipNo ? o.suruculer[aracinSurucusu(o, k.sahipNo - 1) ?? -1] : undefined
   return parseNumberTR((s?.gfh as Record<string, unknown> | undefined)?.egim) ?? o.egimVarsayilan
 }
 

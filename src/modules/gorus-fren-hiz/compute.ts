@@ -7,6 +7,7 @@
  * varsayılanla dolar (varsayılanlar Ayarlar › Katsayılar), sınır dışı / Excel'e özgü durumlar uyarı olarak eklenir;
  * hiçbir uyarı sayıyı değiştirmez.
  */
+import { surucununAraci } from '@/engine/aracSurucu'
 import content from '@content/modules/gorus-fren-hiz/content.json'
 import { parseNumberTR } from '@/engine/excel-compat'
 import { MU_VARSAYILAN, muBelirle, type MuSonuc, type MuTablosu } from './mu'
@@ -144,8 +145,8 @@ export function cozumle(surucu: Record<string, unknown> | undefined, index: numb
   return { index, veriVar, girdi, kaynak, sonuc, uyarilar, muBilgi }
 }
 
-/** Dosyadaki tüm sürücüler (sürücü i'nin aracı araclar[i]). */
+/** Dosyadaki tüm sürücüler (aracı: engine/aracSurucu). */
 export const cozumleHepsi = (c: { suruculer: Record<string, unknown>[]; araclar: Record<string, unknown>[]; kazaYeri: Record<string, unknown>; yolCevre: Record<string, unknown> }, ayar: GfhAyar) =>
-  c.suruculer.map((s, i) => cozumle(s, i, ayar, { azamiHiz: c.kazaYeri.azamiHiz, aracCinsi: c.araclar[i]?.cinsi, yolYuzeyi: c.yolCevre.yolYuzeyi, havaDurumu: c.yolCevre.havaDurumu }))
+  c.suruculer.map((s, i) => cozumle(s, i, ayar, { azamiHiz: c.kazaYeri.azamiHiz, aracCinsi: c.araclar[surucununAraci(c, i) ?? -1]?.cinsi, yolYuzeyi: c.yolCevre.yolYuzeyi, havaDurumu: c.yolCevre.havaDurumu }))
 
 export const sayi = (v: Hucre | number | undefined, d = 2) => (v === '' || v === undefined ? '—' : v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }))

@@ -3,6 +3,7 @@
  * bölümler Excel'deki sırayla: Taraflar · 1. Kaza yer ve zamanı · 2–3. Gün, hava, yol elemanları · 4. Sürücüler · 5. Araçlar · 6. Yayalar · 7. Yolcular.
  * Yeni Excel'de bulunmayan v1 alanları (plaka, hız, oluş şekli…) EK_GRUPLAR'daki başlıklı gruplarda her zaman görünür: önemli olanlar sekmenin başında, ötekiler ana alanlardan hemen sonra.
  */
+import { AracSurucusu, SurucununAraci } from '@/components/AracSurucusu'
 import { EK_GRUPLAR, KAYIT_BILGISI_ALANLARI } from '@/lib/veriTablolari'
 import { alanListesi, girdiSecenekleri } from '@/lib/listeKatalogu'
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
@@ -139,6 +140,12 @@ export function VeriPage() {
       const mm = /\[(\d+)\]/.exec(h)
       if (mm && hedef !== 'yol-cevre') setEntityIdx((p) => ({ ...p, [hedef]: +mm[1] }))
       setTimeout(() => document.getElementById(h.startsWith('kavsak-') ? h : `alan-${base}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
+      return
+    }
+    if (base === 'araclar[].surucu') {
+      setTab('araclar')
+      setEntityIdx((p) => ({ ...p, araclar: Number(/\[(\d+)\]/.exec(h)?.[1] ?? 0) }))
+      setTimeout(() => document.getElementById(`alan-${base}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
       return
     }
     if (h === 'gfh-veri' || base.startsWith('suruculer[].gfh.')) {
@@ -294,6 +301,8 @@ export function VeriPage() {
         )}
         {entityKind && c[entityKind.kind].length === 0 ? <p className="text-sm text-gri">Henüz {entityKind.singular.toLocaleLowerCase('tr-TR')} yok. "+ Ekle" ile başlayın.</p> : (
           <>
+            {tab === 'suruculer' && <SurucununAraci idx={idx} />}
+            {tab === 'araclar' && <AracSurucusu idx={idx} />}
             {markaFormu()}
             {ekGruplari(true)}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

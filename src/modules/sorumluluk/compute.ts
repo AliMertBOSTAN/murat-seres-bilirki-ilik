@@ -13,6 +13,7 @@
  *
  * Bilirkişi her taraf için son oranı (%) girer; girilmişse etiketler son orana göre verilir. Hesap bilgi amaçlıdır.
  */
+import { surucununAraci } from '@/engine/aracSurucu'
 import content from '@content/modules/sorumluluk/content.json'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
@@ -132,7 +133,7 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
     if (no.toplam === null && num(ks.temelKusurPuani) === null) uy.push('Normatif kurallar doldurulmamış (Sürücü sayfası › Normatif kurallar).')
     if (!doluMu(ks.senaryoPuanlari ?? [])) uy.push('Kazadan kaçınma senaryoları puanlanmamış: kaçınma puanı 0 (Excel SKKİ ile aynı).')
     const kd = num(girdi.kd) ?? no.kd
-    ham.push({ key, tur: 'surucu', ad: String(s.adi ?? '').trim() || `${i + 1}. Sürücü`, altBilgi: [`${i + 1}. sürücü`, c.araclar[i]?.plaka].filter(Boolean).join(' · '),
+    ham.push({ key, tur: 'surucu', ad: String(s.adi ?? '').trim() || `${i + 1}. Sürücü`, altBilgi: [`${i + 1}. sürücü`, c.araclar[surucununAraci(c, i) ?? -1]?.plaka].filter(Boolean).join(' · '),
       N: no.toplam, S: r.toplamKusur, Skaynak: `Kaçınma: ${r.senaryolar.filter((x) => x.durum === 'KAZADAN KAÇINABİLİRDİ').length} senaryoda kaçınabilirdi · temel puan ${temel ?? '—'}${num(ks.temelKusurPuani) === null && no.toplam !== null ? ' (normatif toplamdan)' : ''}`,
       kd, kdKaynak: num(girdi.kd) !== null ? 'elle' : no.kd !== null ? 'normatif listeden (1.SRC81 KD)' : '—', dahil: girdi.dahil ?? true, uyarilar: uy, girdi })
   })

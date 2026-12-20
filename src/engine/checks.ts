@@ -1,4 +1,5 @@
 /** Kontrol paneli: eksik zorunlu girdi, tanımsız kural, kopuk referans, modül önerisi bekleyen kart, tutarlılık kuralları. */
+import { eslesmeUyarilari } from './aracSurucu'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import type { EvaluatedCard } from './selectors'
@@ -44,6 +45,7 @@ export function runConsistencyChecks(c: CaseData, all: Map<string, EvaluatedCard
     const vs = k.def.valueSource as { kind: string }
     if (vs.kind === 'input' && !k.result.valueText && k.result.incelemeDurumu && !eqTR(k.result.incelemeDurumu, 'Aranmadı')) out.push({ kind: 'eksik', level: 'uyari', message: `${k.def.title}: ${k.def.template === 'st02' ? 'Nedensellik derecesi' : 'İnceleme Durumu'} seçilmiş ama Grş 1 değeri boş.`, link: `/dosya/veri#${(vs as { path?: string }).path ?? ''}` })
   }
+  for (const u of eslesmeUyarilari(c)) out.push({ kind: 'tutarlılık', level: 'uyari', message: u.metin, link: u.arac !== undefined ? `/dosya/veri#araclar[${u.arac}].surucu` : '/dosya/veri#araclar[0].surucu' })
   const customIds = new Set((settings.customFactors ?? []).map((f) => f.id))
   for (const e of c.factorEntries) if (!FACTOR_BY_ID.has(e.factorId) && !customIds.has(e.factorId)) out.push({ kind: 'kopuk', level: 'hata', message: `Dosya kütüphanede olmayan bir etkene bağlı: ${e.factorId} (#REF benzeri).` })
   if (settings.enabledModules.includes('gunes-etkenligi')) {

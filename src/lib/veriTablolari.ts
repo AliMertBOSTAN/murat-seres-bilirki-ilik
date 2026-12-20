@@ -5,6 +5,7 @@
 import { INPUT_FIELDS } from '@/content'
 import { alanEtiketi } from '@/content/alanEtiketleri'
 import { formatDateTR } from '@/engine/excel-compat'
+import { aracinSurucusu, siradanMi, surucuAdi, surucusuzMu } from '@/engine/aracSurucu'
 import { getPath } from '@/engine/path'
 import { MRT_AYRINTI } from './markaRenkTip'
 import type { CaseData } from '@/model/case'
@@ -44,6 +45,14 @@ function satirlar(c: CaseData, alanlar: string[], i?: number): [string, string][
 export const KAYIT_BILGISI_ALANLARI = arac('plaka', 'modelYili')
 const grup = (id: string) => EK_GRUPLAR.find((g) => g.id === id)!.alanlar
 
+/** "Sürücüsü" satırı plakanın ardına; adı girilmemiş sürücü yalnız açıkça seçildiyse yazılır. Bu satırdan önce dondurulmuş kopyada (veriTablolari: true) yazılmaz. */
+function surucuyle(c: CaseData, i: number, rows: [string, string][]): [string, string][] {
+  const s = aracinSurucusu(c, i), v = s !== null ? (siradanMi(c, i) && !String(c.suruculer[s].adi ?? '').trim() ? '' : surucuAdi(c, s)) : surucusuzMu(c, i) ? 'Sürücüsüz' : ''
+  if (!rows.length || !v || c.rapor?.veriTablolari === true) return rows
+  const n = rows[0][0] === 'Plaka' ? 1 : 0
+  return [...rows.slice(0, n), ['Sürücüsü', v], ...rows.slice(n)]
+}
+
 export function veriTablolari(c: CaseData): VeriTablosu[] {
   const out: VeriTablosu[] = [
     { bolum: 'kaza-olusu', yer: 'kaza-olusu', baslik: 'Kazanın Oluşu', satirlar: satirlar(c, grup('kaza-olusu')) },
@@ -53,7 +62,7 @@ export function veriTablolari(c: CaseData): VeriTablosu[] {
       const yil = String((a[MRT_AYRINTI] as Record<string, unknown> | undefined)?.modelYili ?? '').trim() ? [] : arac('modelYili')
       const plaka = satirlar(c, arac('plaka'), i)[0]?.[1]
       return { bolum: 'arac-bilgileri', yer: `arac-${i + 1}`, baslik: `${i + 1}. Araç${plaka ? ` — ${plaka}` : ''}`,
-        satirlar: satirlar(c, [...arac('plaka', 'cinsi', 'markaRenkTip'), ...yil, ...['arac-kimlik', 'arac-kaza', 'arac-teknik', 'arac-sigorta'].flatMap(grup)], i) }
+        satirlar: surucuyle(c, i, satirlar(c, [...arac('plaka', 'cinsi', 'markaRenkTip'), ...yil, ...['arac-kimlik', 'arac-kaza', 'arac-teknik', 'arac-sigorta'].flatMap(grup)], i)) }
     }),
   ]
   return out.filter((t) => t.satirlar.length)

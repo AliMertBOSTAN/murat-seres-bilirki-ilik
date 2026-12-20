@@ -1,3 +1,4 @@
+import { surucununAraci } from '@/engine/aracSurucu'
 import type { ReactNode } from 'react'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
@@ -29,7 +30,7 @@ export function kacinmaRaporVerisi(caseData: CaseData, settings: Settings) {
     return {
       i, s, r, dayanak,
       /** "1. Sürücü" başlığından sonraki satır */
-      ozet: ` ${String(caseData.suruculer[i]?.adi ?? '')} · ${String(caseData.araclar[i]?.plaka ?? '')} — y = ${t(s.aldigiYol)} m, t = ${t(s.yolunZamani)} s → V = ${r.hizKmS === '' ? '—' : formatNumberTR(r.hizKmS, 2)} km/s (${r.hizMS === '' ? '—' : formatNumberTR(r.hizMS, 2)} m/s)`,
+      ozet: ` ${String(caseData.suruculer[i]?.adi ?? '')} · ${String(caseData.araclar[surucununAraci(caseData, i) ?? -1]?.plaka ?? '')} — y = ${t(s.aldigiYol)} m, t = ${t(s.yolunZamani)} s → V = ${r.hizKmS === '' ? '—' : formatNumberTR(r.hizKmS, 2)} km/s (${r.hizMS === '' ? '—' : formatNumberTR(r.hizMS, 2)} m/s)`,
       senaryolar: sen.map((ad, k) => [`${k + 1}- ${ad}`, t(r.senaryolar[k]?.durum), formatNumberTR(Number(r.senaryolar[k]?.kusur || 0), 0), ...(normatifVar ? [normatifHucre(k)] : []), t(s.senaryoMutealalari?.[k])]),
       kusur: formatNumberTR(r.toplamKusur, 0),
     }

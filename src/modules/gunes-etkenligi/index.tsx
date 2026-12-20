@@ -1,3 +1,4 @@
+import { aracinSurucusu, surucuAdi } from '@/engine/aracSurucu'
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import type { ModuleDefinition, ModuleManifest } from '../types'
@@ -89,15 +90,15 @@ function GunesPage() {
               </div>
               <div className="rounded-lg bg-camgobegi-100/60 px-3 py-2 text-xs text-lacivert">Tarih, saat, konum ve araçlar <b>Veri Girişi</b>'nden gelir; burada değiştirilen değer Veri Girişi'nde de değişir. Araç sayısı: <b>{c.araclar.length}</b> (Veri Girişi › Araçlar). <Link className="underline" to="/dosya/veri#gunes-konum">Konumu Veri Girişi'nde düzenle</Link> · <Link className="underline" to="/dosya/veri#gunes-arac">Araç seyir bilgisi</Link></div>
               <div className="etiket">Araçlar (heading / hız / sürücü reaksiyon / pitch)</div>
-              {c.araclar.map((a, i) => (
+              {c.araclar.map((a, i) => { const s = aracinSurucusu(c, i); return (
                 <div key={i} className="grid grid-cols-5 items-end gap-2 rounded-lg bg-krem p-2 text-xs">
                   <div className="font-semibold">{i + 1}. Araç<br /><span className="font-normal text-gri">{String(a.plaka ?? '')}</span></div>
                   <Field label="Heading °"><TextInput type="number" value={a.seyirYonu as number | undefined} onChange={(v) => setField(`araclar[${i}].seyirYonu`, v === '' ? undefined : Number(v))} placeholder="0=K 90=D" /></Field>
                   <Field label="Hız km/s"><TextInput type="number" value={a.hiz as number | undefined} onChange={(v) => setField(`araclar[${i}].hiz`, v === '' ? undefined : Number(v))} placeholder="50" /></Field>
-                  <Field label="t (s)"><TextInput value={(c.suruculer[i]?.reaksiyonSuresi as string) ?? ''} onChange={(v) => setField(`suruculer[${i}].reaksiyonSuresi`, v)} placeholder={String(settings.gunes.varsayilanReaksiyon)} /></Field>
-                  <Field label="Pitch °"><TextInput value={(c.suruculer[i]?.bakisEgimi as string) ?? ''} onChange={(v) => setField(`suruculer[${i}].bakisEgimi`, v)} placeholder={String(settings.gunes.varsayilanPitch)} /></Field>
+                  <Field label="t (s)"><TextInput disabled={s === null} title={s === null ? 'Aracın sürücüsü seçilmedi (Veri Girişi › Araçlar)' : surucuAdi(c, s)} value={(c.suruculer[s ?? -1]?.reaksiyonSuresi as string) ?? ''} onChange={(v) => setField(`suruculer[${s}].reaksiyonSuresi`, v)} placeholder={String(settings.gunes.varsayilanReaksiyon)} /></Field>
+                  <Field label="Pitch °"><TextInput disabled={s === null} title={s === null ? 'Aracın sürücüsü seçilmedi (Veri Girişi › Araçlar)' : surucuAdi(c, s)} value={(c.suruculer[s ?? -1]?.bakisEgimi as string) ?? ''} onChange={(v) => setField(`suruculer[${s}].bakisEgimi`, v)} placeholder={String(settings.gunes.varsayilanPitch)} /></Field>
                 </div>
-              ))}
+              ) })}
               <p className="text-[11px] text-gri">Konum Veri Girişi › Kaza Yer ve Zamanı'nda, seyir yönü Araçlar sekmesinde girilir. Sayılarda virgül ve nokta kabul edilir.</p>
             </div>
             <div>

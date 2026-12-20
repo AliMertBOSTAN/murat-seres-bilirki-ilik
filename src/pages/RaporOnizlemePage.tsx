@@ -1,3 +1,4 @@
+import { eslesmeUyarilari } from '@/engine/aracSurucu'
 import { VERI_BOLUMLERI, veriTablolari, type VeriTablosu } from '@/lib/veriTablolari'
 import { doldurulabilir } from '@/lib/mutalaaYaz'
 import { BicimCubugu } from '@/components/BicimCubugu'
@@ -632,6 +633,8 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
       })
     }
   }
+  // Sürücü – araç eşleşmesi
+  if (dahil('arac-bilgileri') || dahil('surucu')) eslesmeUyarilari(c).forEach((u, i) => out.push({ id: `eslesme:${i}`, level: 'uyari', label: u.metin, to: `/dosya/veri#araclar[${u.arac ?? 0}].surucu` }))
   return out
 }
 

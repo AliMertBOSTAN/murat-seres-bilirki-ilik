@@ -1,15 +1,14 @@
+import { varlikSil } from '@/engine/varlikSil'
 import { mahkemeTuru, taraflariTasi } from '@/lib/mahkeme'
 import { create } from 'zustand'
 import { GFH } from '@/modules/gorus-fren-hiz/compute'
-import { varlikSilindi } from '@/engine/etkili'
-import { nedenAnahtarlariniKaydir } from '@/engine/aranma'
 import type { KazaProfili, ProfilPlani } from '@/engine/kazaProfili'
 import { immer } from 'zustand/middleware/immer'
 import type { CaseData, EntityKind } from '@/model/case'
 import { newCase, newId, normalizeCase } from '@/model/case'
 import type { FactorEntry } from '@/engine/types'
 import { getPath, setPath } from '@/engine/path'
-import { CONTENT_VERSION, SAMPLE_CASE } from '@/content'
+import { FACTOR_BY_ID, CONTENT_VERSION, SAMPLE_CASE } from '@/content'
 import { saveCase } from './db'
 import { esitlemeSahibi, kaydedildi } from '@/lib/caseSync'
 import { useSettingsStore } from './settingsStore'
@@ -40,6 +39,9 @@ interface CaseStore {
 export function findEntry(entries: FactorEntry[], factorId: string, entityIndex: number | null | undefined): FactorEntry | undefined {
   return entries.find((e) => e.factorId === factorId && (e.entityIndex ?? 0) === (entityIndex ?? 0))
 }
+
+/** Kartın bağlı olduğu varlık türü (yöneticinin eklediği kartlar dahil) */
+const kartVarligi = (id: string) => (useSettingsStore.getState().settings.customFactors.find((f) => f.id === id) ?? FACTOR_BY_ID.get(id))?.perEntity
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined
 /** 400 ms sonra dosyanın güncel hâlini kaydeder. Argüman yok sayılır: immer taslağı (draft) set() bitince geçersiz
@@ -123,11 +125,7 @@ export const useCaseStore = create<CaseStore>()(
       // 1) Fazla (sondaki boş) kayıtlar silinir — işaret yolları yeniden numaralanır; 2) eksikler eklenir
       for (const v of plan.varliklar) {
         for (let n = 0; n < v.silinecek; n++) {
-          const i = c[v.kind].length - 1
-          c[v.kind].splice(i, 1)
-          if (c.etkili?.length) c.etkili = varlikSilindi(c.etkili, v.kind, i)
-          if (c.aranmadi?.length) c.aranmadi = varlikSilindi(c.aranmadi, v.kind, i)
-          if (c.aranmadiNeden) c.aranmadiNeden = nedenAnahtarlariniKaydir(c.aranmadiNeden, v.kind, i)
+          varlikSil(c as CaseData, v.kind, c[v.kind].length - 1, kartVarligi)
         }
         for (let n = 0; n < v.eklenecek; n++) c[v.kind].push({})
       }
@@ -172,12 +170,8 @@ export const useCaseStore = create<CaseStore>()(
       schedulePersist(st.caseData as CaseData)
     }),
     removeEntity: (kind, index) => set((st) => {
-      st.caseData[kind].splice(index, 1)
-      if (st.caseData.etkili?.length) st.caseData.etkili = varlikSilindi(st.caseData.etkili, kind, index)
-      if (st.caseData.aranmadi?.length) st.caseData.aranmadi = varlikSilindi(st.caseData.aranmadi, kind, index)
-      if (st.caseData.aranmadiNeden) st.caseData.aranmadiNeden = nedenAnahtarlariniKaydir(st.caseData.aranmadiNeden, kind, index)
-      const fk: Record<EntityKind, string> = { araclar: 'arac', suruculer: 'surucu', yayalar: 'yaya', yolcular: 'yolcu' }
-      st.caseData.factorEntries = st.caseData.factorEntries.filter((e) => !(e.factorId.startsWith(fk[kind] + '.') && (e.entityIndex ?? 0) === index))
+      varlikSil(st.caseData as CaseData, kind, index, kartVarligi)
+      st.caseData.updatedAt = new Date().toISOString()
       schedulePersist(st.caseData as CaseData)
     }),
     profilSihirbazi: false,

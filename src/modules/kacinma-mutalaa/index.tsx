@@ -1,3 +1,4 @@
+import { surucununAraci } from '@/engine/aracSurucu'
 import { useMemo } from 'react'
 import { normatifOzeti } from '@/modules/sorumluluk/compute'
 import type { ModuleDefinition, ModuleManifest } from '../types'
@@ -63,7 +64,7 @@ function KacinmaPage() {
         return (
           <section key={i} className="kart mb-5 p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-lg font-semibold text-lacivert">{i + 1}. Sürücü <span className="text-sm font-normal text-gri">{String(c.suruculer[i]?.adi ?? '')} · {String(c.araclar[i]?.plaka ?? '')}</span></h3>
+              <h3 className="text-lg font-semibold text-lacivert">{i + 1}. Sürücü <span className="text-sm font-normal text-gri">{String(c.suruculer[i]?.adi ?? '')} · {String(c.araclar[surucununAraci(c, i) ?? -1]?.plaka ?? '')}</span></h3>
               <div className="flex items-center gap-3 text-sm"><Badge tone="cam">V = {r.hizKmS === '' ? '—' : formatNumberTR(r.hizKmS, 2)} km/s</Badge><Badge tone="cam">{r.hizMS === '' ? '—' : formatNumberTR(r.hizMS, 2)} m/s</Badge><Badge tone="altin">Kusur: {formatNumberTR(r.toplamKusur, 2)}</Badge></div>
             </div>
             <div className="grid gap-3 sm:grid-cols-4">

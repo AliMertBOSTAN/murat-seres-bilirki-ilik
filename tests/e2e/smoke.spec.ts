@@ -1587,3 +1587,40 @@ test.describe('Raporda araç bilgileri ve kazanın oluşu', () => {
     await expect(page.getByTestId('rapor-veri').first()).toContainText('06 ABC 123')
   })
 })
+
+test.describe('Araç – sürücü eşleşmesi', () => {
+  test('araçta sürücü seçilir, sürücü sekmesinde ve raporda görünür; araç silinince kartlar ve eşleşme kaymaz', async ({ page }) => {
+    await login(page)
+    const menu = page.locator('aside nav')
+    const veri = async (sekme: RegExp) => { await menu.getByRole('link', { name: /Veri Girişi/ }).click(); await page.getByRole('tab', { name: sekme }).click() }
+    const ikiYap = async (tur: string) => { while (!(await page.getByRole('button', { name: `2. ${tur}`, exact: true }).count())) await page.getByRole('button', { name: '+ Ekle' }).click() }
+    await veri(/^Sürücüler/); await ikiYap('Sürücü')
+    for (const [n, ad] of [['1', 'Ayşe Yılmaz'], ['2', 'Mehmet Kaya']]) { await page.getByRole('button', { name: `${n}. Sürücü`, exact: true }).click(); await page.locator('[id="alan-suruculer[].adi"]').getByRole('textbox').fill(ad) }
+    await veri(/^Araçlar/); await ikiYap('Araç')
+    const secim = page.getByLabel('Bu aracın sürücüsü'), plaka = page.locator('[id="alan-araclar[].plaka"]').getByRole('textbox')
+    for (const [n, p] of [['1', '06 AAA 11'], ['2', '34 BBB 22']]) { await page.getByRole('button', { name: `${n}. Araç`, exact: true }).click(); await plaka.fill(p) }
+    await page.getByRole('button', { name: '1. Araç', exact: true }).click()
+    await expect(secim.locator('option:checked')).toHaveText('1. Sürücü — Ayşe Yılmaz')
+    await secim.selectOption({ label: '2. Sürücü — Mehmet Kaya' })
+    await expect(page.getByTestId('eslesme-uyarisi')).toHaveText([/1\. Sürücü — Ayşe Yılmaz hiçbir araçta/, /2\. Araç — 34 BBB 22 için sürücü seçilmedi/])
+    await page.getByRole('button', { name: '2. Araç', exact: true }).click()
+    await secim.selectOption({ label: '1. Sürücü — Ayşe Yılmaz' })
+    await expect(page.getByTestId('eslesme-uyarisi')).toHaveCount(0)
+    if (process.env.EKRAN) await page.screenshot({ path: `${process.env.EKRAN}/eslesme.png` })
+    await veri(/^Sürücüler/)
+    await page.getByRole('button', { name: '1. Sürücü', exact: true }).click()
+    await expect(page.getByTestId('surucunun-araci')).toContainText('2. Araç — 34 BBB 22')
+    // 2. aracın kartına mütalaa
+    // Uygulama içi geçiş (tam yenileme, 400 ms sonra yazılan son değişikliği beklemez)
+    await page.evaluate(() => { history.pushState({}, '', '/analiz/grup/arac-st02/2'); dispatchEvent(new PopStateEvent('popstate')) })
+    await page.locator('[id^="kart-arac-st02.arac-fren-sistemleri-"]').getByLabel('Mütalaa').fill('İkinci aracın mütalaası')
+    await veri(/^Araçlar/)
+    await page.getByRole('button', { name: '1. Araç', exact: true }).click()
+    await page.getByRole('button', { name: 'Sil', exact: true }).click()
+    await expect(plaka).toHaveValue('34 BBB 22')
+    await expect(secim.locator('option:checked')).toHaveText('1. Sürücü — Ayşe Yılmaz')
+    await menu.getByRole('link', { name: /Rapor Önizleme/ }).click()
+    await expect(page.getByTestId('rapor-veri').first()).toContainText('1. Sürücü — Ayşe Yılmaz')
+    await expect(page.locator('[data-yer="muteala|arac-st02.arac-fren-sistemleri#0"]')).toHaveText('İkinci aracın mütalaası')
+  })
+})

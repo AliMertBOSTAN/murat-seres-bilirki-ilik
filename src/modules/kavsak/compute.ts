@@ -6,6 +6,7 @@
  *  - Sinyal: ITE (2020) y = t + v/(2a + 2gG), r = (W + L)/v; Tip I / Tip II ikilem bölgesi
  * Sonuçlar kusur nitelendirmesi içermez.
  */
+import { aracinSurucusu } from '@/engine/aracSurucu'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import { parseNumberTR } from '@/engine/excel-compat'
@@ -274,7 +275,7 @@ export function kavsakHesapla(c: CaseData, settings: Pick<Settings, 'gfh' | 'kav
     const kolNo = n(k.kol) ?? null
     const kol = kolNo !== null ? kollar[kolNo - 1] : undefined
     const kontrol = kolKontrolu(kol, v.isikDurumu)
-    const s = gfh[i]
+    const s = gfh[aracinSurucusu(c, i) ?? -1]
     const kamera = s && typeof s.sonuc.kameraHiz === 'number' && s.sonuc.kameraHiz > 0 ? s.sonuc.kameraHiz : undefined
     const aracHiz = n(a.hiz)
     const hiz = kamera ?? aracHiz ?? null

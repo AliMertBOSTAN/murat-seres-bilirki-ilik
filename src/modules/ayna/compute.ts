@@ -8,6 +8,7 @@
  *
  * Terim: R46 alanı dışında geçen süre "R46 asgari görüş alanı dışında geçen süre"dir; kör alan olduğu iddia edilmez.
  */
+import { aracinSurucusu } from '@/engine/aracSurucu'
 import { parseNumberTR } from '@/engine/excel-compat'
 import type { CaseData } from '@/model/case'
 import { KATEGORILER, kapsamDisiMi, type AynaAyar, type Etiket, type HucreKod, type Sinif, type SinifAlani } from './ayar'
@@ -250,7 +251,7 @@ export function aynaAnalizi(c: Pick<CaseData, 'araclar' | 'suruculer'>, i: numbe
   const kat = kategoriBelirle(v, arac.cinsi, ayar)
   const seri = seriSec(ayar, v.ilkTescil)
   const P = num(v.pencere) ?? ayar.pencere
-  const tepki = num(((c.suruculer[i] ?? {}) as { gfh?: { tepkiSuresi?: unknown } }).gfh?.tepkiSuresi) ?? tepkiVarsayilan
+  const tepki = num(((c.suruculer[aracinSurucusu(c, i) ?? -1] ?? {}) as { gfh?: { tepkiSuresi?: unknown } }).gfh?.tepkiSuresi) ?? tepkiVarsayilan
   const veriVar = AYNA_ALANLARI.some((a) => a.grup === 'olay' && String(v[a.key] ?? '').trim() !== '')
   const direksiyonSolda = String(v.direksiyon ?? 'Solda') !== 'Sağda'
   const bsis = String(v.bsis ?? '').trim(), mois = String(v.mois ?? '').trim()

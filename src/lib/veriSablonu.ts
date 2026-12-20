@@ -92,7 +92,7 @@ export function varlikAlanlari(kind: EntityKind): { path: string; label: string;
   // Görüş – Fren izi – Hız modülü (ölçüm girdileri + detay inceleme kayıtları)
   const modul = kind === 'suruculer' ? GFH_SABLON_ALANLARI.map((f) => ({ path: f.path, label: f.label, listKey: f.options ? `alan:${f.path}` : null, options: f.options ?? [] }))
     // Güneş Etkenliği: aracın seyir yönü ve hızı
-    : kind === 'araclar' ? ([{ path: 'araclar[].seyirYonu', label: 'Güneş Etkenliği · Seyir yönü (°; 0 = K, 90 = D)', listKey: null, options: [] }, { path: 'araclar[].hiz', label: 'Güneş Etkenliği · Aracın hızı (km/sa)', listKey: null, options: [] }] as { path: string; label: string; listKey: string | null; options: string[] }[]).filter((f) => !temel.some((t) => t.path === f.path))
+    : kind === 'araclar' ? ([{ path: 'araclar[].surucu', label: 'Sürücüsü — Sürücüler sayfasındaki sırası (1, 2, 3…; sürücüsüzse: yok)', listKey: null, options: [] }, { path: 'araclar[].seyirYonu', label: 'Güneş Etkenliği · Seyir yönü (°; 0 = K, 90 = D)', listKey: null, options: [] }, { path: 'araclar[].hiz', label: 'Güneş Etkenliği · Aracın hızı (km/sa)', listKey: null, options: [] }] as { path: string; label: string; listKey: string | null; options: string[] }[]).filter((f) => !temel.some((t) => t.path === f.path))
       // Ayna Görüş Analizi: geometri, ayna envanteri, hedef / manevra / konum
       .concat(AYNA_SABLON_ALANLARI.map((f) => ({ path: f.path, label: f.label, listKey: f.options ? `alan:${f.path}` : null, options: f.options ?? [] })))
     : []

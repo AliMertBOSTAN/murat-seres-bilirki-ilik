@@ -1,4 +1,5 @@
 /** Güneş Etkenliği hesabı (harita / arayüz bağımlılığı yok; Veri Girişi, rapor ve testler buradan kullanır). */
+import { aracinSurucusu } from '@/engine/aracSurucu'
 import { solarPosition, glareForVehicle, raporCumlesi, type ThetaBand } from './solar'
 import type { useCaseStore } from '@/store/caseStore'
 import type { useSettingsStore } from '@/store/settingsStore'
@@ -19,7 +20,7 @@ export function computeGunes(caseData: ReturnType<typeof useCaseStore.getState>[
   const araclar = caseData.araclar.map((a, i) => {
     const heading = parseNumberTR(a.seyirYonu)
     if (heading === undefined) return { index: i, heading }
-    const s = caseData.suruculer[i] ?? {}
+    const s = caseData.suruculer[aracinSurucusu(caseData, i) ?? -1] ?? {}
     const g = glareForVehicle(sun, { heading, pitch: parseNumberTR(s.bakisEgimi) ?? settings.gunes.varsayilanPitch, hizKmS: parseNumberTR(a.hiz) ?? 50, reaksiyonS: parseNumberTR(s.reaksiyonSuresi) ?? settings.gunes.varsayilanReaksiyon }, bands, { pitch: settings.gunes.varsayilanPitch, hiz: 50, reaksiyon: settings.gunes.varsayilanReaksiyon })
     return { index: i, heading, g, cumle: raporCumlesi(sun, g) }
   })
