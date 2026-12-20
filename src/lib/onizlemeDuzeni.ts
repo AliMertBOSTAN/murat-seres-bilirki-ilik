@@ -33,7 +33,7 @@ const ALAN_ADI: Record<string, string> = {
   aciklama: 'Tanım / açıklama', nedensellik: 'Nedensellik tanımı', sorunAciklama: 'Sorun açıklama', kazadaDurumu: 'Kazada durumu', tespit: 'Tespit yöntemi',
   'st02.sinifAciklama': 'Sınıf açıklaması', 'st02.teknikTanim': 'Teknik tanım', 'st02.uygulama': 'Uygulama', 'st02.somutTespit': 'Somut tespit', 'st02.tedbir': 'Tedbir', 'st02.delilKodlari': 'Delil kodları', 'st02.egimNotu': 'Yaklaşık eğim notu', 'st02.uzmanlik': 'İlgili mühendislik alanı',
 }
-const TABLO_ADI: Record<string, string> = { taraflar: 'Taraflar ve görevlendirme', 'yer-zaman': 'Kazanın yeri ve zamanı', kapak: 'Kapak', konu: 'İncelemenin konusu', yontem: 'Yöntem ve dayanaklar' }
+const TABLO_ADI: Record<string, string> = { taraflar: 'Taraflar ve görevlendirme', 'yer-zaman': 'Kazanın yeri ve zamanı', kapak: 'Kapak', konu: 'İncelemenin konusu', yontem: 'Yöntem ve dayanaklar', 'kaza-olusu': 'Kazanın oluşu', 'yol-donanimi': 'Yol ve çevreye ilişkin ek bilgiler' }
 const alanAdi = (a: string) => ALAN_ADI[a] ?? (a.startsWith('st02.tamamlayici') ? 'Tamamlayıcı açıklama' : a)
 
 export const tespitMetni = (k: EvaluatedCard, settings: Parameters<typeof effectiveEvidenceCodes>[0]) => k.tespitMetni ?? tespitCumlesi(k.entry?.tespit, effectiveEvidenceCodes(settings))
@@ -76,7 +76,7 @@ export function bolumYeri(b: RaporBolumu): string | null {
     case 'ana': return `ana|${b.id}`
     case 'modul': return `bolum|modul-${b.m.manifest.id}`
     case 'normatif': return `bolum|normatif-${b.g}-${b.idx ?? 0}`
-    case 'taraflar': case 'aciklamalar': case 'yer-zaman': case 'ekler': case 'aranmadi': case 'ek-bilirkisi': case 'sonuc': return `bolum|${b.tur}`
+    case 'taraflar': case 'aciklamalar': case 'yer-zaman': case 'veri': case 'ekler': case 'aranmadi': case 'ek-bilirkisi': case 'sonuc': return `bolum|${b.tur}`
     default: return null
   }
 }
@@ -101,6 +101,7 @@ export function yaziHaritasi(plan: RaporBolumu[], tablolar: Record<string, [stri
   for (const [t, rows] of Object.entries(tablolar)) for (const [l, v] of rows) m.set(satirYeri(t, l), gorunen(v))
   for (const b of plan) {
     if (b.tur === 'blok') for (const x of b.bloklar) if (x.tur === 'tablo' && x.yer) for (const [l, v] of x.satirlar) m.set(satirYeri(x.yer, l), gorunen(v))
+    if (b.tur === 'veri') for (const t of b.tablolar) for (const [l, v] of t.satirlar) m.set(satirYeri(t.yer, l), gorunen(v))
     if (b.tur === 'mahkeme-kapak') for (const [l, v] of b.satirlar) m.set(satirYeri('kapak', l), gorunen(v))
     if (b.tur === 'kartlar') for (const k of b.list) {
       m.set(kartYeri(k, 'tespit'), gorunen(tespitMetni(k, settings)))
@@ -117,6 +118,6 @@ export function yerAdi(yer: string, all: Map<string, EvaluatedCard>): string {
   const kart = all.get(a)
   const kartAdi = kart ? `${kart.def.title}${kart.entityIndex !== null ? ` (#${kart.entityIndex + 1})` : ''}` : a
   if (tur === 'kart') return b ? `${kartAdi} — ${alanAdi(b)}` : `${kartAdi} altına`
-  if (tur === 'satir') return `${TABLO_ADI[a] ?? a} — ${b}`
+  if (tur === 'satir') return `${TABLO_ADI[a] ?? a.replace(/^arac-(\d+)$/, '$1. araç bilgileri')} — ${b}`
   return tur === 'ana' ? 'Ana bölüm başlığı altına' : 'Bölüm sonuna'
 }

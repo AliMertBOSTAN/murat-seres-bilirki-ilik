@@ -1,3 +1,4 @@
+import { VERI_BOLUMLERI, veriTablolari, type VeriTablosu } from '@/lib/veriTablolari'
 import { doldurulabilir } from '@/lib/mutalaaYaz'
 import { BicimCubugu } from '@/components/BicimCubugu'
 import { bicimYaz, type Parca } from '@/lib/yaziBicimi'
@@ -188,7 +189,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   /** Mahkeme şablonu mu, mahkemeden bağımsız kendi düzeni mi (dosyada saklanır: rapor.sablon) */
   const mahkeme = mahkemeSablonuMu(c)
   const baslikVar = belgeBasligiVar(c)
-  const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, EK_BILIRKISI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
+  const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...VERI_BOLUMLERI.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, EK_BILIRKISI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
   const tumKartAnahtarlari = groups.flatMap((x) => x.cards.map((k) => keyOf(k.def.id, k.entityIndex)))
   const setHaric = (next: Set<string>) => setField('rapor.haricKartlar', [...next])
   const toggleKart = (k: EvaluatedCard, on: boolean) => { const next = new Set(haric); const key = keyOf(k.def.id, k.entityIndex); if (on) next.delete(key); else next.add(key); setHaric(next) }
@@ -275,6 +276,12 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
       <table className="w-full text-[12px]"><tbody>
         {satirlariDuzelt(c, 'yer-zaman', yerZamanSatirlari(c)).map(([l, v]) => <tr key={l}><td className="w-56 border border-black px-2 py-0.5 font-bold">{l}</td><td className="border border-black px-2 py-0.5"><Yazi yer={satirYeri('yer-zaman', l)} metin={v} /></td></tr>)}
       </tbody></table>) })
+    // Veri Girişi tabloları: ölçülerek sayfalara bölünür; tablo sayfa ortasında bölünmez
+    else if (b.tur === 'veri') {
+      const anahtar = (n: number) => `veri-${b.tablolar[n].yer}`
+      kartSayfalari(b.tablolar.map((_, n) => anahtar(n)), olcum, 2, anaEk).forEach(([bas, son]) => pages.push({ title: 'Kazaya ve Araçlara İlişkin Bilgiler', body: (
+        <div data-testid="rapor-veri">{b.tablolar.slice(bas, son).map((t, n) => <div key={t.yer} data-olc={anahtar(bas + n)} className="rapor-kart flow-root"><VeriTablosuBlok t={t} c={c} /></div>)}</div>) }))
+    }
     // Modül bölümleri (1. bölüme / ilgili gruba bağlı ya da sonuçtan önce)
     else if (b.tur === 'modul') {
       const bloklar = b.m.reportBloklari?.(c, settings)
@@ -333,6 +340,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
       akisaEkle(`blok-${n}-${i}`, <><RaporBlokGorunumu b={x} />{x.tur === 'altbaslik' && b.bloklar[i + 1] && <RaporBlokGorunumu b={b.bloklar[i + 1]} />}</>)
     })
     else if (mahkeme && b.tur === 'yer-zaman') akisaEkle('yer-zaman', <><RaporBlokGorunumu b={{ tur: 'altbaslik', metin: b.baslik ?? '' }} /><RaporBlokGorunumu b={{ tur: 'tablo', satirlar: satirlariDuzelt(c, 'yer-zaman', mahkemeYerZaman(c)), etiketSutunu: true, yer: 'yer-zaman' }} /><EkYazilar liste={b.ekYazi} /><YaziEkle yer={yer!} /></>)
+    else if (mahkeme && b.tur === 'veri') b.tablolar.forEach((t, i) => akisaEkle(`veri-${t.yer}`, <div data-testid="rapor-veri"><VeriTablosuBlok t={t} c={c} />{i === b.tablolar.length - 1 && <><EkYazilar liste={b.ekYazi} /><YaziEkle yer={yer!} /></>}</div>))
     else { anaBekliyor = bekleyen.length; bolumSayfalari(() => { const ilk = pages.length; bolumuBas(b); const son = pages.length - 1; if (yer && son >= ilk) pages[son] = { ...pages[son], body: <>{pages[son].body}<EkYazilar liste={b.ekYazi} /><YaziEkle yer={yer} /></> } }) }
   })
   if (bekleyen.length) akisaEkle('ana-son', null)
@@ -368,6 +376,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     if (dahil('mb-sorular') && !soruListesi(c).length) ekle('sorular', '2. Bilirkişiye yöneltilen sorular', '/dosya/veri#gorevlendirme.sorular')
     if (acik('mb-konu', c.gorevlendirme.konu)) ekle('konu', '1. İnceleme konusu', '/dosya/veri#gorevlendirme.konu')
   }
+  const veriBolumleri = useMemo(() => new Set<string>(veriTablolari(c).map((t) => t.bolum)), [c])
   const bosMutalaa = useMemo(() => (salt ? [] : doldurulabilir(all.values(), c)), [salt, all, c])
   const ekBilirkisiler = useMemo(() => bilirkisiSatirlari(c, all).filter((r) => !r.cikarildi && r.uzmanlik.trim()), [c, all])
   const ekBilirkisiSayisi = ekBilirkisiler.length
@@ -482,6 +491,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
                   <li className="etiket pt-2">3. ve 5. bölümün içeriği</li>
                 </>}
                 {SABIT_BOLUMLER.filter((b) => !mahkeme || b.id === 'yer-zaman').map((b) => <li key={b.id} className="space-y-1"><BolumKutusu checked={dahil(b.id)} onChange={(v) => setField(`rapor.bolumler.${b.id}`, v)} label={b.label} />
+                  {b.id === 'yer-zaman' && VERI_BOLUMLERI.filter((x) => veriBolumleri.has(x.id)).map((x) => <BolumKutusu key={x.id} checked={dahil(x.id)} onChange={(v) => setField(`rapor.bolumler.${x.id}`, v)} label={x.label} />)}
                   {etkinModuller.filter((m) => modulYeri(m, order) === b.id).map((m) => <BolumKutusu key={m.manifest.id} checked={dahil(modulBolumId(m))} onChange={(v) => setField(`rapor.bolumler.${modulBolumId(m)}`, v)} label={<span>{m.manifest.reportSections![0].title} <Badge tone="cam" className="ml-1">modül</Badge></span>} />)}</li>)}
                 {order.map((g) => {
                   const grp = groups.find((x) => x.g === g)
@@ -662,6 +672,8 @@ function St02Blok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
     </div>
   )
 }
+
+const VeriTablosuBlok = ({ t, c }: { t: VeriTablosu; c: CaseData }) => <div className="veri-tablosu"><RaporBlokGorunumu b={{ tur: 'altbaslik', metin: t.baslik }} /><RaporBlokGorunumu b={{ tur: 'tablo', satirlar: satirlariDuzelt(c, t.yer, t.satirlar), etiketSutunu: true, yer: t.yer }} /></div>
 
 /** Rapordaki ek görseli (A4 ızgarasında; içerik IndexedDB'den / gerekirse sunucudan) */
 function RaporFoto({ caseId, o }: { caseId: string; o: RaporEkOgesi }) {

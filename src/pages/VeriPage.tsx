@@ -3,6 +3,7 @@
  * bölümler Excel'deki sırayla: Taraflar · 1. Kaza yer ve zamanı · 2–3. Gün, hava, yol elemanları · 4. Sürücüler · 5. Araçlar · 6. Yayalar · 7. Yolcular.
  * Yeni Excel'de bulunmayan v1 alanları (plaka, hız, oluş şekli…) EK_GRUPLAR'daki başlıklı gruplarda her zaman görünür: önemli olanlar sekmenin başında, ötekiler ana alanlardan hemen sonra.
  */
+import { EK_GRUPLAR } from '@/lib/veriTablolari'
 import { alanListesi, girdiSecenekleri } from '@/lib/listeKatalogu'
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { BIRLESEN_ALANLAR } from '@/model/case'
@@ -60,15 +61,6 @@ const EK_GIZLI = new Set([
   'araclar[].aracNo', // araç sırası sekmeden gelir
   'yolcular[].adi', // 7.1
 ])
-/** Yeni Excel'de olmayan v1 alanlarının yeri: basta = sekmenin ilk grubu. Gruplanmayan alan "Ek bilgiler"de görünür (kaybolmaz). */
-const EK_GRUPLAR: { sekme: string; id: string; baslik: string; basta?: boolean; alanlar: string[] }[] = [
-  { sekme: 'araclar', id: 'arac-kimlik', baslik: 'Plaka ve işleten', basta: true, alanlar: ['plaka', 'tescilUlkesi', 'firmaIsletme', 'modelYili'].map((x) => `araclar[].${x}`) },
-  { sekme: 'araclar', id: 'arac-kaza', baslik: 'Kaza anı ve sonrası', basta: true, alanlar: ['kullanimSekli', 'kazaOncesiHareket', 'hiz', 'frenUzunlugu', 'ilkDarbeBolumu', 'kazaSonrasiKonum', 'hasarDerecesi', 'etkenAksamlar', 'kameraKaydi'].map((x) => `araclar[].${x}`) },
-  { sekme: 'araclar', id: 'arac-teknik', baslik: 'Aracın teknik durumu', alanlar: ['yakitCinsi', 'lastikDurumu', 'lastikDisDerinligi', 'camDurumu', 'dikizAynaDurumu'].map((x) => `araclar[].${x}`) },
-  { sekme: 'araclar', id: 'arac-sigorta', baslik: 'Sigorta poliçesi', alanlar: ['sigortaTuru', 'sigortaSirketi', 'policeNo', 'sigortaBitis'].map((x) => `araclar[].${x}`) },
-  { sekme: 'yol-cevre', id: 'kaza-olusu', baslik: 'Kazanın oluşu', basta: true, alanlar: ['olusSekli', 'aracSayisinaGore', 'ilkCarpismaYeri', 'ilkYardim', 'fotoKameraKayitlari', 'digerOzellik'].map((x) => `kaza.${x}`) },
-  { sekme: 'yol-cevre', id: 'yol-donanimi', baslik: 'Yol donanımı ve yol sorunu', alanlar: ['yolEkipman.otoKorkuluk', 'yolEkipman.yayaYolu', 'yolEkipman.emniyetSeridi', 'yolEkipman.trafikGorevlisi', 'yolEkipman.yolSorunu', 'yolEkipman.yolSorunuIsaretleme', 'kaza.yayaGecidiOzellikleri', 'kaza.gecitDurumu'] },
-]
 /** "10.1. OLUŞ ŞEKLİNE GÖRE KAZA TÜRLERİ" → "OLUŞ ŞEKLİNE GÖRE KAZA TÜRLERİ" (eski numaralar yeni numaralarla karışmasın) */
 // Başlık biçimi: src/content/alanEtiketleri.ts (numarasız, cümle düzeni, yazım düzeltmeli)
 /** Yan yana gösterilen alan çiftleri (ilk alanın yerinde ikisi birlikte): 3.1 Yolun sınıfı (idari) | 3.3 Yolun tipi */

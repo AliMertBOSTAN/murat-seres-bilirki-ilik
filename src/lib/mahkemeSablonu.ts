@@ -147,6 +147,7 @@ export function sablonluRaporPlani(c: CaseData, settings: Settings, all: Map<str
   const maddi: RaporBolumu[] = [], analiz: RaporBolumu[] = []
   for (const b of plan) {
     if (b.tur === 'yer-zaman') maddi.push({ ...b, baslik: 'Kazanın Yeri ve Zamanı' })
+    else if (b.tur === 'veri') maddi.push(b)
     else if (b.tur === 'kartlar') maddi.push({ ...b, list: b.list.map(kartAd), baslik: `${grupAd(b.g)}${b.idx !== null ? ` — ${b.ek?.singular ?? ''} ${b.idx + 1}` : ''}` })
     else if (b.tur === 'normatif') analiz.push({ ...b, baslik: b.kapsam === 'dosya' ? 'Yol ve çevre normatif kuralları' : `${b.ek?.singular ?? ''} ${b.idx! + 1} — Normatif kurallar` })
     else if (b.tur === 'modul') analiz.push({ ...b, baslik: numarasiz(b.baslik) })

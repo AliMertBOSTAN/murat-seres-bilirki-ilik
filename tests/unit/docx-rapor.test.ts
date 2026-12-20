@@ -48,14 +48,15 @@ describe('DOCX raporu: A4 önizlemedeki bölümler', () => {
 
   it('bölüm başlıkları önizleme sırasıyla', () => {
     const h = basliklar(model)
-    const sira = ['TARAFLAR VE GÖREVLENDİRME', 'AÇIKLAMALAR', '1. KAZANIN YERİ VE ZAMANI', 'GÖRÜŞ MESAFESİ – FREN İZİ – HIZ ANALİZİ', 'SÜRÜCÜ KAZADAN KAÇINMA HESAPLAMASI (MÜTALAA)', 'GÜNEŞ ETKENLİĞİ DEĞERLENDİRMESİ', 'KUSUR ORANLARI VE MÜTALAA', 'SONUÇ']
+    const sira = ['TARAFLAR VE GÖREVLENDİRME', 'AÇIKLAMALAR', '1. KAZANIN YERİ VE ZAMANI', 'KAZAYA VE ARAÇLARA İLİŞKİN BİLGİLER', 'GÖRÜŞ MESAFESİ – FREN İZİ – HIZ ANALİZİ', 'SÜRÜCÜ KAZADAN KAÇINMA HESAPLAMASI (MÜTALAA)', 'GÜNEŞ ETKENLİĞİ DEĞERLENDİRMESİ', 'KUSUR ORANLARI VE MÜTALAA', 'SONUÇ']
     for (const x of sira) expect(h, x).toContain(x)
     const konum = sira.map((x) => h.indexOf(x))
-    // Görüş–Fren–Hız 1. bölümün hemen ardından; Sorumluluk sonuçtan hemen önce; Sonuç en sonda
+    // Veri tabloları 1. bölümün, Görüş–Fren–Hız onların hemen ardından; Sorumluluk sonuçtan hemen önce; Sonuç en sonda
     expect(konum[3]).toBe(konum[2] + 1)
-    expect(konum[6]).toBe(konum[7] - 1)
-    expect(konum[7]).toBe(h.length - 1)
-    expect([...konum].sort((a, b) => a - b).slice(0, 4)).toEqual(konum.slice(0, 4))
+    expect(konum[4]).toBe(konum[3] + 1)
+    expect(konum[7]).toBe(konum[8] - 1)
+    expect(konum[8]).toBe(h.length - 1)
+    expect([...konum].sort((a, b) => a - b).slice(0, 5)).toEqual(konum.slice(0, 5))
   })
 
   it('1. Kazanın Yeri ve Zamanı tablosunda KONUM satırı', () => {

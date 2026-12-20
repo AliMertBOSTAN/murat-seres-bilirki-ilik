@@ -48,7 +48,7 @@ export function raporIstegi(c: CaseData): RaporIstegi {
     caseId: c.id,
     kimlik: { dosyaAdi: metin(c.title) ?? null, dosyaNo: metin(d.dosyaNo) ?? null, mahkeme: metin(mahkemeTamAdi(d)) ?? null },
     // Hazır mütalaalar düz metin olarak dondurulur: suret, kurallar sonradan değişse de aynı kalır
-    snapshot: taslaklariYaz(c, useSettingsStore.getState().settings),
+    snapshot: { ...taslaklariYaz(c, useSettingsStore.getState().settings), rapor: { ...(c.rapor ?? { bolumler: {}, haricKartlar: [] }), veriTablolari: true } },
   }
 }
 

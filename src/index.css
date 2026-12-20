@@ -44,7 +44,7 @@ h1, h2, h3 { @apply font-display; }
 /* Rapor / belge modu */
 .belge { font-family: var(--font-rapor); color: #000; }
 /* Mahkeme şablonu: başlıklar da gövdeyle aynı yazı tipinde (Times New Roman) */
-.belge-mahkeme :is(h2, h3) { font-family: inherit; }
+.belge-mahkeme :is(h2, h3), .veri-tablosu h3 { font-family: inherit; }
 /* Önizlemede yerinde yazma (components/OnizlemeDuzenle): yalnız ekranda; outline / mutlak konum kullanır, sayfa düzeni değişmez */
 @media screen {
   .belge-duzenle [data-yer] { cursor: text; border-radius: 2px; }

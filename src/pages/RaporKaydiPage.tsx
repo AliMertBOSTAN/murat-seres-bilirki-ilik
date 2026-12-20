@@ -5,6 +5,7 @@
  * Kopya düzenlenen dosya deposuna (caseStore / IndexedDB) yüklenmez; "dosyaya yükle" / "kopya olarak aç" yoktur.
  * Yeniden baskı yalnız SURET olarak (sunucu izniyle, hak düşmeden, her sayfada SURET işaretiyle).
  */
+import { suretIcin } from '@/lib/veriTablolari'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
@@ -34,7 +35,7 @@ export function RaporKaydiPage() {
     return () => { iptal = true }
   }, [token, id, kullanici])
   // Derin kopya + eksik alanları tamamla (dondurulmuş veri hiçbir yerde değiştirilmez)
-  const c = useMemo(() => (veri ? normalizeCase(JSON.parse(JSON.stringify(veri.case)) as Partial<CaseData>) : null), [veri])
+  const c = useMemo(() => (veri ? suretIcin(normalizeCase(JSON.parse(JSON.stringify(veri.case)) as Partial<CaseData>)) : null), [veri])
   const geri = kullanici ? <Link to="/ayarlar/kullanicilar" className="text-lacivert underline">Kullanıcılar'a dön</Link> : <Link to="/hesabim" className="text-lacivert underline">Hesabım'a dön</Link>
 
   if (hata) return <div><PageHeader title="Geçmiş Rapor" /><p role="alert" className="kart p-4 text-sm text-gri">{hata} {geri}</p></div>

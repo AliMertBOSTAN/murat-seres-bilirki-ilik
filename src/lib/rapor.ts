@@ -3,6 +3,7 @@
  * DOCX (lib/docx) aynı planı kullanır; böylece iki çıktı bölüm sırası ve seçimler açısından birebir aynıdır.
  * Bu dosya `docx` kütüphanesini içe aktarmaz (DOCX dışa aktarımı tıklanınca dinamik yüklenir).
  */
+import { veriTablolari, type VeriTablosu } from './veriTablolari'
 import { ARANMADI_BOLUMU, raporaGirenAranmadilar } from '@/engine/aranma'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
@@ -87,6 +88,8 @@ export function tarafSatirlari(c: CaseData): [string, string][] {
 export type EntityTanim = (typeof ENTITY_KINDS)[number]
 export type RaporBolumu = { /** önizlemede eklenen yazılar: bölümün / kartın altına */ ekYazi?: EkYazi[]; kartEk?: Record<string, EkYazi[]> } & (
   | { tur: 'kapak' } | { tur: 'taraflar' } | { tur: 'aciklamalar' } | { tur: 'yer-zaman'; baslik?: string }
+  /** Veri Girişi tabloları: kazanın oluşu, araç bilgileri (lib/veriTablolari) */
+  | { tur: 'veri'; tablolar: VeriTablosu[] }
   | { tur: 'modul'; m: ModuleDefinition; baslik: string }
   /** Bir grubun (varlık başına) rapora alınan kartları; list boş değildir */
   | { tur: 'kartlar'; g: string; idx: number | null; ek: EntityTanim | undefined; list: EvaluatedCard[]; baslik?: string }
@@ -147,6 +150,8 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
   if (dahil('taraflar')) out.push({ tur: 'taraflar' })
   if (dahil('aciklamalar')) out.push({ tur: 'aciklamalar' })
   if (dahil('yer-zaman')) out.push({ tur: 'yer-zaman' })
+  const tablolar = veriTablolari(c).filter((t) => dahil(t.bolum))
+  if (tablolar.length) out.push({ tur: 'veri', tablolar })
   // 1. bölüme bağlı modüller (ör. Görüş – Fren izi – Hız)
   out.push(...modulSonra('yer-zaman').map(modul))
   // Kart grupları (grup sırası; modül bölümleri ilgili grubun ardına gelir)

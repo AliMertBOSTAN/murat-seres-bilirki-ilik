@@ -1027,12 +1027,12 @@ test.describe('Rapor durum filtresi ve dosya kalıcılığı', () => {
     await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
     const f = page.getByRole('group', { name: 'Durum filtresi' })
     await f.locator('li').nth(0).getByRole('button', { name: 'yalnız' }).click()
-    await expect(page.getByText(/^11 sayfa\./)).toBeVisible() // kapak, taraflar, açıklamalar, yer-zaman, görüş–fren–hız, istatistik ve risk, 2.1 kartı, modüller (Kazadan Kaçınma 2 sayfa), sonuç
+    await expect(page.getByText(/^12 sayfa\./)).toBeVisible() // kapak, taraflar, açıklamalar, yer-zaman, kaza ve araç bilgileri, görüş–fren–hız, istatistik ve risk, 2.1 kartı, modüller (Kazadan Kaçınma 2 sayfa), sonuç
     await expect(f.getByRole('checkbox').nth(2)).not.toBeChecked()
     await page.waitForTimeout(800) // dosya kaydı 400 ms gecikmeli
     await page.reload()
     await expect(page.getByRole('group', { name: 'Durum filtresi' }).getByRole('checkbox').nth(2)).not.toBeChecked()
-    await expect(page.getByText(/^11 sayfa\./)).toBeVisible() // 2.1 kartının ETKEN durumu da kalıcı
+    await expect(page.getByText(/^12 sayfa\./)).toBeVisible() // 2.1 kartının ETKEN durumu da kalıcı
   })
 })
 
@@ -1540,5 +1540,34 @@ test.describe('Veri Girişi — eski şablondan gelen alanlar', () => {
     await expect(plaka.getByRole('textbox')).toHaveValue('')
     await page.getByRole('button', { name: '1. Araç', exact: true }).click()
     await expect(plaka.getByRole('textbox')).toHaveValue('06 ABC 123')
+  })
+})
+
+test.describe('Raporda araç bilgileri ve kazanın oluşu', () => {
+  test('Veri Girişi değeri önizlemede çıkar, yerinde düzeltilir, bölüm kapatılır; mahkeme şablonunda da vardır', async ({ page }) => {
+    await login(page)
+    const menu = page.locator('aside nav')
+    await menu.getByRole('link', { name: /Veri Girişi/ }).click()
+    await page.getByRole('tab', { name: /^Araçlar/ }).click()
+    if (!(await page.getByRole('button', { name: '1. Araç', exact: true }).count())) await page.getByRole('button', { name: '+ Ekle' }).click()
+    await page.locator('[id="alan-araclar[].plaka"]').getByRole('textbox').fill('06 ABC 123')
+    await page.locator('[id="alan-araclar[].hasarDerecesi"]').getByRole('textbox').fill('Ağır hasarlı')
+    await menu.getByRole('link', { name: /Rapor Önizleme/ }).click()
+    const tablo = page.getByTestId('rapor-veri')
+    await expect(tablo).toContainText('1. Araç — 06 ABC 123')
+    const hucre = page.locator('[data-yer="satir|arac-1|Hasar derecesi / yanma durumu"]')
+    await expect(hucre).toHaveText('Ağır hasarlı')
+    await hucre.click(); await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.type('Ön bölümü ağır hasarlı')
+    await page.locator('.belge h3').first().click()
+    await expect(hucre).toHaveText('Ön bölümü ağır hasarlı')
+    await expect(tablo.locator('h3').first()).not.toHaveCSS('font-family', /Cormorant/)
+    if (process.env.EKRAN) { await page.setViewportSize({ width: 1700, height: 1100 }); await tablo.scrollIntoViewIfNeeded(); await tablo.screenshot({ path: `${process.env.EKRAN}/rapor-veri.png` }) }
+    const kutu = page.locator('aside label').filter({ hasText: 'Araç bilgileri' }).getByRole('checkbox')
+    await kutu.uncheck(); await expect(tablo).toHaveCount(0)
+    await kutu.check(); await expect(tablo).toHaveCount(1)
+    await menu.getByRole('link', { name: 'Giriş ve Kapak' }).click()
+    await page.getByRole('combobox', { name: /^Mahkeme(?! no|nin)/ }).selectOption('ASLİYE CEZA MAHKEMESİ')
+    await menu.getByRole('link', { name: /Rapor Önizleme/ }).click()
+    await expect(page.getByTestId('rapor-veri').first()).toContainText('06 ABC 123')
   })
 })

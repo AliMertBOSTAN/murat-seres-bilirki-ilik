@@ -90,6 +90,10 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
       case 'yer-zaman':
         out.push({ tur: 'baslik', metin: b.baslik ?? '1. KAZANIN YERİ VE ZAMANI' }, { tur: 'tablo', satirlar: satirlariDuzelt(c, 'yer-zaman', mahkeme ? mahkemeYerZaman(c) : yerZamanSatirlari(c)), etiketSutunu: true })
         break
+      case 'veri':
+        if (!mahkeme) out.push({ tur: 'baslik', metin: 'KAZAYA VE ARAÇLARA İLİŞKİN BİLGİLER' })
+        for (const t of b.tablolar) out.push({ tur: 'altbaslik', metin: t.baslik }, { tur: 'tablo', satirlar: satirlariDuzelt(c, t.yer, t.satirlar), etiketSutunu: true })
+        break
       case 'modul': {
         const blok = b.m.raporModeli?.(c, settings)
         out.push(...(blok?.length ? blok : [{ tur: 'baslik' as const, metin: b.baslik.toLocaleUpperCase('tr-TR') }]))
