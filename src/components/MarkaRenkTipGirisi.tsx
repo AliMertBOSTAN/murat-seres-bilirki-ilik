@@ -1,24 +1,34 @@
-/** Veri Girişi › Araçlar › Marka / renk / tip: iki form — kayıt alanları (metin) ve seçimler (renk durumu, araç tipi). */
+/**
+ * Veri Girişi › Araçlar › Marka / renk / tip: iki form — kayıt alanları (plaka ve metin alanları) ve seçimler (renk durumu, araç tipi).
+ * Plaka kendi alanıdır (araclar[].plaka) ve kendi Arandı / Aranmadı anahtarını taşır; marka "Aranmadı" yapılınca kilitlenmez.
+ */
+import type { ReactNode } from 'react'
+import { cn } from '@/ui/cn'
 import { numarasiz } from '@/lib/etiket'
 import { useCaseStore } from '@/store/caseStore'
 import { getPath } from '@/engine/path'
 import { Select, TextInput } from '@/ui/primitives'
 import { MRT_AYRINTI, mrtOzeti, mrtYapisi } from '@/lib/markaRenkTip'
 
-export function MarkaRenkTipGirisi({ idx, label, source }: { idx: number; label: string; source?: string }) {
+export function MarkaRenkTipGirisi({ idx, label, source, plaka }: { idx: number; label: string; source?: string; plaka?: ReactNode }) {
   const c = useCaseStore((s) => s.caseData)
   const setField = useCaseStore((s) => s.setField)
   const yapi = mrtYapisi()
   const kok = `araclar[${idx}]`
-  const ayrinti = (getPath(c, `${kok}.${MRT_AYRINTI}`) as Record<string, string | number | undefined> | undefined) ?? {}
+  const kilit = (c.aranmadi ?? []).includes(`${kok}.markaRenkTip`)
+  const kayitliAyrinti = (getPath(c, `${kok}.${MRT_AYRINTI}`) as Record<string, string | number | undefined> | undefined) ?? {}
+  // Eski "Model yılı" kutusuna yazılmış değer formda görünür; formda bir alan değişince buraya taşınır
+  const eskiYil = getPath(c, `${kok}.modelYili`) as string | number | undefined
+  const ayrinti = String(kayitliAyrinti.modelYili ?? '').trim() || !String(eskiYil ?? '').trim() ? kayitliAyrinti : { ...kayitliAyrinti, modelYili: eskiYil }
   const kayitli = String(getPath(c, `${kok}.markaRenkTip`) ?? '')
-  const ayrintiBos = !Object.values(ayrinti).some((v) => String(v ?? '').trim())
+  const ayrintiBos = !Object.values(kayitliAyrinti).some((v) => String(v ?? '').trim())
   const yaz = (key: string, v: string) => {
     const yeni = { ...ayrinti, [key]: v }
     setField(`${kok}.${MRT_AYRINTI}`, yeni)
     setField(`${kok}.markaRenkTip`, mrtOzeti(yeni, yapi))
+    if (eskiYil !== undefined) setField(`${kok}.modelYili`, undefined)
   }
-  const ozet = mrtOzeti(ayrinti, yapi)
+  const ozet = mrtOzeti(kayitliAyrinti, yapi)
   return (
     <div role="group" aria-label={label} data-testid="marka-renk-tip">
       <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-2 text-sm font-medium text-lacivert">
@@ -28,7 +38,8 @@ export function MarkaRenkTipGirisi({ idx, label, source }: { idx: number; label:
       <div className="grid gap-3 rounded-lg border border-krem-200 bg-kagit p-3 md:grid-cols-2">
         <fieldset className="min-w-0 space-y-2">
           <legend className="etiket mb-1">A · Kayıt bilgileri (yazarak)</legend>
-          {yapi.metinGruplari.map((g) => (
+          {plaka}
+          <fieldset disabled={kilit} className={cn('min-w-0 space-y-2', kilit && 'pointer-events-none opacity-45')}>{yapi.metinGruplari.map((g) => (
             <div key={g.grup}>
               <div className="mb-1 text-xs font-semibold text-bronz">{g.baslik}</div>
               <div className="grid gap-2 sm:grid-cols-2">
@@ -40,9 +51,9 @@ export function MarkaRenkTipGirisi({ idx, label, source }: { idx: number; label:
                 ))}
               </div>
             </div>
-          ))}
+          ))}</fieldset>
         </fieldset>
-        <fieldset className="min-w-0 space-y-2">
+        <fieldset disabled={kilit} className={cn('min-w-0 space-y-2', kilit && 'pointer-events-none opacity-45')}>
           <legend className="etiket mb-1">B · Sınıflandırma (listeden seçerek)</legend>
           {yapi.secimler.map((s) => (
             <label key={s.key} className="block min-w-0">

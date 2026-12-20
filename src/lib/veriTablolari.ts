@@ -6,12 +6,13 @@ import { INPUT_FIELDS } from '@/content'
 import { alanEtiketi } from '@/content/alanEtiketleri'
 import { formatDateTR } from '@/engine/excel-compat'
 import { getPath } from '@/engine/path'
+import { MRT_AYRINTI } from './markaRenkTip'
 import type { CaseData } from '@/model/case'
 
 const arac = (...xs: string[]) => xs.map((x) => `araclar[].${x}`)
 /** basta: Veri Girişi sekmesinin ilk grubu. Gruplanmayan alan ekranda "Ek bilgiler"de görünür (kaybolmaz). */
 export const EK_GRUPLAR: { sekme: string; id: string; baslik: string; basta?: boolean; alanlar: string[] }[] = [
-  { sekme: 'araclar', id: 'arac-kimlik', baslik: 'Plaka ve işleten', basta: true, alanlar: arac('plaka', 'tescilUlkesi', 'firmaIsletme', 'modelYili') },
+  { sekme: 'araclar', id: 'arac-kimlik', baslik: 'Tescil ülkesi ve işleten', basta: true, alanlar: arac('tescilUlkesi', 'firmaIsletme') },
   { sekme: 'araclar', id: 'arac-kaza', baslik: 'Kaza anı ve sonrası', basta: true, alanlar: arac('kullanimSekli', 'kazaOncesiHareket', 'hiz', 'frenUzunlugu', 'ilkDarbeBolumu', 'kazaSonrasiKonum', 'hasarDerecesi', 'etkenAksamlar', 'kameraKaydi') },
   { sekme: 'araclar', id: 'arac-teknik', baslik: 'Aracın teknik durumu', alanlar: arac('yakitCinsi', 'lastikDurumu', 'lastikDisDerinligi', 'camDurumu', 'dikizAynaDurumu') },
   { sekme: 'araclar', id: 'arac-sigorta', baslik: 'Sigorta poliçesi', alanlar: arac('sigortaTuru', 'sigortaSirketi', 'policeNo', 'sigortaBitis') },
@@ -39,6 +40,8 @@ function satirlar(c: CaseData, alanlar: string[], i?: number): [string, string][
     return v ? [[alanEtiketi(sablon, HAM[sablon] ?? sablon), v]] : []
   })
 }
+/** Marka / renk / tip formunun kayıt bilgilerinde girilen eski alanlar (gruplarda yer almaz) */
+export const KAYIT_BILGISI_ALANLARI = arac('plaka', 'modelYili')
 const grup = (id: string) => EK_GRUPLAR.find((g) => g.id === id)!.alanlar
 
 export function veriTablolari(c: CaseData): VeriTablosu[] {
@@ -46,9 +49,11 @@ export function veriTablolari(c: CaseData): VeriTablosu[] {
     { bolum: 'kaza-olusu', yer: 'kaza-olusu', baslik: 'Kazanın Oluşu', satirlar: satirlar(c, grup('kaza-olusu')) },
     { bolum: 'kaza-olusu', yer: 'yol-donanimi', baslik: 'Yol ve Çevreye İlişkin Ek Bilgiler', satirlar: satirlar(c, ['kazaYeri.yerlesim', 'kazaYeri.azamiHiz', ...grup('yol-donanimi')]) },
     ...c.araclar.map((a, i): VeriTablosu => {
+      // Model yılı marka özetinde yazılıysa ayrıca yazılmaz
+      const yil = String((a[MRT_AYRINTI] as Record<string, unknown> | undefined)?.modelYili ?? '').trim() ? [] : arac('modelYili')
       const plaka = satirlar(c, arac('plaka'), i)[0]?.[1]
       return { bolum: 'arac-bilgileri', yer: `arac-${i + 1}`, baslik: `${i + 1}. Araç${plaka ? ` — ${plaka}` : ''}`,
-        satirlar: satirlar(c, [...arac('plaka', 'cinsi', 'markaRenkTip'), ...['arac-kimlik', 'arac-kaza', 'arac-teknik', 'arac-sigorta'].flatMap(grup).filter((x) => x !== 'araclar[].plaka')], i) }
+        satirlar: satirlar(c, [...arac('plaka', 'cinsi', 'markaRenkTip'), ...yil, ...['arac-kimlik', 'arac-kaza', 'arac-teknik', 'arac-sigorta'].flatMap(grup)], i) }
     }),
   ]
   return out.filter((t) => t.satirlar.length)

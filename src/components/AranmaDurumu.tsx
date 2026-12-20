@@ -56,11 +56,12 @@ function AranmadiNeden({ path }: { path: string }) {
  * Alanı saran kutu: üstte girdi (Aranmadı ise `fieldset disabled` ile kilitli), altta Arandı/Aranmadı anahtarı ve
  * (istenirse) "Etkili olabilir" işareti. Aranmadı alanda etkili işareti gösterilmez.
  */
-export function AranmaKutusu({ path, etkili, id, className, children }: { path: string; etkili?: boolean; id?: string; className?: string; children: ReactNode }) {
+/** kilitsiz: girdileri kutu değil içerik kilitler (içinde kendi anahtarı olan başka alan varsa; ör. marka formundaki plaka) */
+export function AranmaKutusu({ path, etkili, id, className, kilitsiz, children }: { path: string; etkili?: boolean; kilitsiz?: boolean; id?: string; className?: string; children: ReactNode }) {
   const aranmadi = useCaseStore((s) => (s.caseData.aranmadi ?? []).includes(path))
   return (
     <div id={id} className={className} data-aranmadi={aranmadi || undefined}>
-      <fieldset disabled={aranmadi} aria-disabled={aranmadi || undefined} className={cn('m-0 min-w-0 border-0 p-0', aranmadi && 'pointer-events-none opacity-45')}>{children}</fieldset>
+      {kilitsiz ? children : <fieldset disabled={aranmadi} aria-disabled={aranmadi || undefined} className={cn('m-0 min-w-0 border-0 p-0', aranmadi && 'pointer-events-none opacity-45')}>{children}</fieldset>}
       <div className="flex flex-wrap items-center gap-x-3">
         <AranmaAnahtari path={path} />
         {etkili && !aranmadi && <EtkiliIsaret path={path} />}

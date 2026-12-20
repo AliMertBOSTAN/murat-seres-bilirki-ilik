@@ -5,7 +5,7 @@ import { DEFAULT_SETTINGS as S } from '@/store/settingsStore'
 import { evaluateAll } from '@/engine/selectors'
 import { raporModeli } from '@/lib/raporModeli'
 import { raporIstegi } from '@/lib/raporKayitlari'
-import { EK_GRUPLAR, suretIcin, veriTablolari } from '@/lib/veriTablolari'
+import { EK_GRUPLAR, KAYIT_BILGISI_ALANLARI, suretIcin, veriTablolari } from '@/lib/veriTablolari'
 
 const dosya = (ek: object = {}) => normalizeCase({ kaza: { olusSekli: 'Yandan çarpma' }, kazaYeri: { azamiHiz: 50 }, araclar: [{ plaka: '06 ABC 123', hiz: 62.5, modelYili: 2018, sigortaBitis: '2026-03-01' }, { cinsi: 'Kamyon', hasarDerecesi: 'Ağır' }, {}], ...ek } as never)
 const model = (c: CaseData, bolumler: Record<string, boolean> = {}) => JSON.stringify(raporModeli(c, { rows: [], etken: 0, incelenmeli: 0 }, evaluateAll(c, S), S, { bolumler, haricKartlar: new Set() }))
@@ -17,6 +17,11 @@ describe('Veri Girişi tabloları raporda', () => {
     expect(t[2].satirlar).toEqual([['Plaka', '06 ABC 123'], ['Model yılı', '2018'], ['Aracın hızı (km/sa)', '62,5'], ['Sigorta bitiş tarihi', '01.03.2026']])
     expect(veriTablolari(normalizeCase({}))).toEqual([])
   })
+  it('model yılı marka formunda yazılıysa eski kutudaki değer ikinci kez yazılmaz', () => {
+    const t = (a: object) => veriTablolari(normalizeCase({ araclar: [a] } as never))[0].satirlar.filter(([l]) => l === 'Model yılı')
+    expect(t({ modelYili: 2018 })).toEqual([['Model yılı', '2018']])
+    expect(t({ modelYili: 2018, markaRenkTip: 'Renault (2019)', markaRenkTipAyrinti: { marka: 'Renault', modelYili: 2019 } })).toEqual([])
+  })
   it('"Aranmadı" yapılan alan girmez', () => {
     const t = veriTablolari(dosya({ aranmadi: ['araclar[0].hiz', 'kaza.olusSekli'] }))
     expect(JSON.stringify(t)).not.toMatch(/62,5|Yandan/); expect(JSON.stringify(t)).toContain('06 ABC 123')
@@ -25,7 +30,7 @@ describe('Veri Girişi tabloları raporda', () => {
     const gizli = /yatayDikeyEgim|isikliSesliIsaret|yolAydinlatmasi|goruseEngelCisim|yoldaCalisma|aracNo|yolcular|azamiHizOnerisi/
     for (const { path } of INPUT_FIELDS.legacy as { path: string }[]) {
       if (gizli.test(path)) continue
-      expect(/^kazaYeri/.test(path) || EK_GRUPLAR.some((g) => g.alanlar.includes(path)), path).toBe(true)
+      expect(/^kazaYeri/.test(path) || KAYIT_BILGISI_ALANLARI.includes(path) || EK_GRUPLAR.some((g) => g.alanlar.includes(path)), path).toBe(true)
       const [a, b] = path.replace('[]', '').split('.')
       const c = normalizeCase({ [a]: a === 'araclar' ? [{ [b]: 'DENEME' }] : { [b]: 'DENEME' } } as never)
       if (path !== 'kazaYeri.yerlesim') expect(JSON.stringify(veriTablolari(c)), path).toContain('DENEME')

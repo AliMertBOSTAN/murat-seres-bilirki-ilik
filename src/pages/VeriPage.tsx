@@ -3,7 +3,7 @@
  * bölümler Excel'deki sırayla: Taraflar · 1. Kaza yer ve zamanı · 2–3. Gün, hava, yol elemanları · 4. Sürücüler · 5. Araçlar · 6. Yayalar · 7. Yolcular.
  * Yeni Excel'de bulunmayan v1 alanları (plaka, hız, oluş şekli…) EK_GRUPLAR'daki başlıklı gruplarda her zaman görünür: önemli olanlar sekmenin başında, ötekiler ana alanlardan hemen sonra.
  */
-import { EK_GRUPLAR } from '@/lib/veriTablolari'
+import { EK_GRUPLAR, KAYIT_BILGISI_ALANLARI } from '@/lib/veriTablolari'
 import { alanListesi, girdiSecenekleri } from '@/lib/listeKatalogu'
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { BIRLESEN_ALANLAR } from '@/model/case'
@@ -70,16 +70,17 @@ const YAN_YANA_IKINCI = new Set(Object.values(YAN_YANA))
 const COKLU_SECIMLI = new Set(['yolCevre.havaDurumu'])
 /** Yalnız listeden seçilen alanlar (serbest yazı yok; liste Ayarlar › Listeler'den düzenlenir) */
 const LISTEDEN_SECIM = new Set(['suruculer[].belgeDurumu', 'suruculer[].cinsiyet', 'yayalar[].cinsiyet', 'yolcular[].cinsiyet'])
+const MRT_YOLU = 'araclar[].markaRenkTip'
 const ADRES_BLOGU = new Set(['dosya.ilce', 'kazaYeri.mahalle', 'kazaYeri.adres'])
 const INPUT_LABELS_V: Record<string, string> = Object.fromEntries((INPUT_FIELDS as unknown as { grs1: { path: string; label: string }[] }).grs1.map((x) => [x.path, x.label]))
 
 /** Alan + "Arandı / Aranmadı" anahtarı + "Etkili olabilir" işareti (taraf bilgileri hariç). İşaretli alan sarı çerçeveyle vurgulanır.
  *  Hesaplanan alanlarda (gün adı, saat yansıması) girdi olmadığından anahtar yoktur. */
-function AlanKutusu({ f, path, children }: { f: { path: string; kind?: string }; path: string; children: React.ReactNode }) {
+function AlanKutusu({ f, path, kilitsiz, children }: { f: { path: string; kind?: string }; path: string; kilitsiz?: boolean; children: React.ReactNode }) {
   const on = useCaseStore((s) => (s.caseData.etkili ?? []).includes(path) && !(s.caseData.aranmadi ?? []).includes(path))
   const cls = [on ? '-m-1.5 rounded-lg border border-amber-400 bg-amber-50/60 p-1.5' : '', COKLU_SECIMLI.has(f.path) ? 'sm:col-span-2' : ''].filter(Boolean).join(' ') || undefined
   if (f.kind === 'derived' || f.kind === 'mirror') return <div id={`alan-${f.path}`} className={cls}>{children}</div>
-  return <AranmaKutusu id={`alan-${f.path}`} className={cls} path={path} etkili={isaretlenebilir(f.path)}>{children}</AranmaKutusu>
+  return <AranmaKutusu id={`alan-${f.path}`} className={cls} path={path} etkili={isaretlenebilir(f.path)} kilitsiz={kilitsiz}>{children}</AranmaKutusu>
 }
 
 export function VeriPage() {
@@ -167,9 +168,7 @@ export function VeriPage() {
   const entityKind = ENTITY_KINDS.find((k) => k.kind === kind)
   // Birleşen alanlar (19.12.2026): ayna alan (Saat / dakika tekrarı) ve başka alana katılan alanlar gösterilmez
   const rows = FIELDS.filter((f) => f.section === section.id && f.kind !== 'mirror' && !BIRLESEN_ALANLAR[f.path])
-  const legacyRows = LEGACY.filter((f) => f.section === section.id && !EK_GIZLI.has(f.path))
-    // Model yılı artık Marka / renk / tip formunda; yalnız eski kaydı varsa burada da görünür
-    .filter((f) => f.path !== 'araclar[].modelYili' || !!getPath(c, `araclar[${entityIdx.araclar ?? 0}].modelYili`))
+  const legacyRows = LEGACY.filter((f) => f.section === section.id && !EK_GIZLI.has(f.path) && !KAYIT_BILGISI_ALANLARI.includes(f.path))
   const idx = entityKind ? entityIdx[entityKind.kind] : 0
 
   const renderField = (f: { path: string; kind: string; label: string; listId: string | null; options?: string[] | null; localOptions?: string[] | null; row?: number; v1Row?: number; entityCols?: string[] | null; st02FactorId?: string | null }, path: string, legacy = false) => {
@@ -254,6 +253,13 @@ export function VeriPage() {
 
   const withIdx = (path: string) => (entityKind ? path.replace('[]', `[${idx}]`) : path)
 
+  /** Araçlar sekmesinin ilk kutusu: plaka, marka, model yılı (kayıt bilgileri) ile renk ve tip */
+  const markaFormu = () => {
+    const f = rows.find((x) => x.path === MRT_YOLU), p = LEGACY.find((x) => x.path === 'araclar[].plaka')
+    if (!f) return null
+    return <div className="mb-5"><AlanKutusu f={f} path={withIdx(f.path)} kilitsiz><MarkaRenkTipGirisi idx={idx} label={alanEtiketi(f.path, f.label)} source={settings.showExcelRefs ? `Grş 1!${ENTITY_COL(f, idx)}${f.row} ← ST.02 vtbn1 (5.1 / 5.2 / 5.3)` : undefined}
+      plaka={p && <AlanKutusu f={p} path={withIdx(p.path)}>{renderField(p, withIdx(p.path), true)}</AlanKutusu>} /></AlanKutusu></div>
+  }
   const ekGruplari = (basta: boolean) => {
     if (tab === 'yer-zaman') return null
     const gruplar = EK_GRUPLAR.filter((g) => g.sekme === tab && !!g.basta === basta).map((g) => ({ ...g, rows: g.alanlar.flatMap((p) => legacyRows.filter((f) => f.path === p)) }))
@@ -288,9 +294,10 @@ export function VeriPage() {
         )}
         {entityKind && c[entityKind.kind].length === 0 ? <p className="text-sm text-gri">Henüz {entityKind.singular.toLocaleLowerCase('tr-TR')} yok. "+ Ekle" ile başlayın.</p> : (
           <>
+            {markaFormu()}
             {ekGruplari(true)}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {rows.filter((f) => f.kind !== 'header' && f.path && !ADRES_BLOGU.has(f.path) && !YAN_YANA_IKINCI.has(f.path)).map((f) => YAN_YANA[f.path]
+              {rows.filter((f) => f.kind !== 'header' && f.path && !ADRES_BLOGU.has(f.path) && !YAN_YANA_IKINCI.has(f.path) && f.path !== MRT_YOLU).map((f) => YAN_YANA[f.path]
                 // 3.1 Yolun sınıfı | 3.3 Yolun tipi yan yana (iki sütun)
                 ? (() => { const g = rows.find((x) => x.path === YAN_YANA[f.path]); return (
                     <div key={f.row} className="grid gap-4 sm:col-span-2 sm:grid-cols-2" data-testid={`yan-yana-${f.path}`}>
@@ -301,9 +308,7 @@ export function VeriPage() {
                 ? <KazaYeriGirisi key="kaza-yeri-adres" kutu={(p, node) => <AlanKutusu f={{ path: p }} path={p}>{node}</AlanKutusu>} />
                 : f.path === 'guzergah.dikey'
                   ? <Fragment key={f.row}><AlanKutusu f={f} path={f.path}>{renderField(f, f.path)}</AlanKutusu><div className="sm:col-span-2 lg:col-span-3"><EgimTahmini /></div></Fragment>
-                : f.path === 'araclar[].markaRenkTip'
-                  ? <div key={f.row} className="sm:col-span-2 lg:col-span-3"><AlanKutusu f={f} path={withIdx(f.path)}><MarkaRenkTipGirisi idx={idx} label={alanEtiketi(f.path, f.label)} source={settings.showExcelRefs ? `Grş 1!${ENTITY_COL(f, idx)}${f.row} ← ST.02 vtbn1 (5.1 / 5.2 / 5.3)` : undefined} /></AlanKutusu></div>
-                  : <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
+                : <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
             </div>
             {ekGruplari(false)}
             {tab === 'yer-zaman' && <KgmKaraNoktaGirisi />}

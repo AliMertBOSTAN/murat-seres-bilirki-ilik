@@ -186,7 +186,7 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await page.getByRole('tab', { name: /^Araçlar/ }).click()
     await expect(page.getByRole('button', { name: '3. Araç' })).toBeVisible()
     await expect(page.locator('[id="alan-araclar[].yukCinsi"] fieldset')).toBeDisabled()
-    await expect(page.getByTestId('arac-kimlik')).toContainText('Plaka')
+    await expect(page.getByTestId('marka-renk-tip')).toContainText('Plaka')
     // Modül kapatılmadı (Veri Girişi kutusu duruyor), yalnız rapor içeriğinden çıktı
     await page.getByRole('tab', { name: /Gün, Hava ve Yol/ }).click()
     await expect(page.locator('#kavsak-veri')).toBeVisible()
@@ -1285,6 +1285,12 @@ test.describe('5.3 Marka – Renk – Tip', () => {
     await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
     await page.getByRole('tab', { name: /^Araçlar/ }).click()
     const g = page.getByTestId('marka-renk-tip')
+    // Plaka ve model yılı kayıt bilgilerinin içinde, tek yerde
+    const kayit = g.locator('fieldset').filter({ has: page.getByText('A · Kayıt bilgileri (yazarak)') }).first()
+    const plaka = kayit.locator('[id="alan-araclar[].plaka"]').getByRole('textbox')
+    await plaka.fill('06 ABC 123')
+    await expect(kayit.getByLabel('Model yılı')).toHaveCount(1)
+    await expect(page.getByText('Model yılı', { exact: true })).toHaveCount(1)
     await expect(g.getByText('A · Kayıt bilgileri (yazarak)')).toBeVisible()
     await g.getByLabel('Marka', { exact: true }).fill('Renault')
     await g.getByLabel('Model', { exact: true }).fill('Clio')
@@ -1294,6 +1300,16 @@ test.describe('5.3 Marka – Renk – Tip', () => {
     await renk.selectOption({ label: 'RNK-01 — Beyaz' })
     await g.getByRole('combobox', { name: /^Araç Tipi/ }).selectOption({ label: 'ATP-02 — Hatchback' })
     await expect(g.getByText(/Renault Clio \(2018\) · Renk: Beyaz · Araç Tipi \/ Gövde Tipi: Hatchback/)).toBeVisible()
+    if (process.env.EKRAN) { await g.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${process.env.EKRAN}/kayit.png` }) }
+    // Marka "Aranmadı" yapılınca form kilitlenir, plaka açık kalır
+    const marka = page.locator('[id="alan-araclar[].markaRenkTip"]').locator('[data-testid="aranma-anahtari"][data-path="araclar[0].markaRenkTip"]')
+    await marka.click()
+    await expect(g.getByLabel('Marka', { exact: true })).toBeDisabled()
+    await expect(g.getByRole('combobox', { name: 'Renk', exact: true })).toBeDisabled()
+    await expect(plaka).toBeEnabled()
+    await plaka.fill('34 XYZ 34')
+    await marka.click()
+    await expect(g.getByLabel('Marka', { exact: true })).toHaveValue('Renault')
   })
 })
 
