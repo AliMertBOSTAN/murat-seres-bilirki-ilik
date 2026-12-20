@@ -1,7 +1,7 @@
 /**
  * Ana Veri Girişi (Grş 1, v2 düzeni). Etiketler 'Bil List' numaralı listesinden gelir (content/core/input-fields.json);
  * bölümler Excel'deki sırayla: Taraflar · 1. Kaza yer ve zamanı · 2–3. Gün, hava, yol elemanları · 4. Sürücüler · 5. Araçlar · 6. Yayalar · 7. Yolcular.
- * Yeni Excel'de bulunmayan v1 alanları (plaka, model yılı, oluş şekli…) "v1 alanları" anahtarıyla açılır; v1 kartları ve modüller bunları okumaya devam eder.
+ * Yeni Excel'de bulunmayan v1 alanları (plaka, hız, oluş şekli…) EK_GRUPLAR'daki başlıklı gruplarda her zaman görünür: önemli olanlar sekmenin başında, ötekiler ana alanlardan hemen sonra.
  */
 import { alanListesi, girdiSecenekleri } from '@/lib/listeKatalogu'
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
@@ -60,6 +60,15 @@ const EK_GIZLI = new Set([
   'araclar[].aracNo', // araç sırası sekmeden gelir
   'yolcular[].adi', // 7.1
 ])
+/** Yeni Excel'de olmayan v1 alanlarının yeri: basta = sekmenin ilk grubu. Gruplanmayan alan "Ek bilgiler"de görünür (kaybolmaz). */
+const EK_GRUPLAR: { sekme: string; id: string; baslik: string; basta?: boolean; alanlar: string[] }[] = [
+  { sekme: 'araclar', id: 'arac-kimlik', baslik: 'Plaka ve işleten', basta: true, alanlar: ['plaka', 'tescilUlkesi', 'firmaIsletme', 'modelYili'].map((x) => `araclar[].${x}`) },
+  { sekme: 'araclar', id: 'arac-kaza', baslik: 'Kaza anı ve sonrası', basta: true, alanlar: ['kullanimSekli', 'kazaOncesiHareket', 'hiz', 'frenUzunlugu', 'ilkDarbeBolumu', 'kazaSonrasiKonum', 'hasarDerecesi', 'etkenAksamlar', 'kameraKaydi'].map((x) => `araclar[].${x}`) },
+  { sekme: 'araclar', id: 'arac-teknik', baslik: 'Aracın teknik durumu', alanlar: ['yakitCinsi', 'lastikDurumu', 'lastikDisDerinligi', 'camDurumu', 'dikizAynaDurumu'].map((x) => `araclar[].${x}`) },
+  { sekme: 'araclar', id: 'arac-sigorta', baslik: 'Sigorta poliçesi', alanlar: ['sigortaTuru', 'sigortaSirketi', 'policeNo', 'sigortaBitis'].map((x) => `araclar[].${x}`) },
+  { sekme: 'yol-cevre', id: 'kaza-olusu', baslik: 'Kazanın oluşu', basta: true, alanlar: ['olusSekli', 'aracSayisinaGore', 'ilkCarpismaYeri', 'ilkYardim', 'fotoKameraKayitlari', 'digerOzellik'].map((x) => `kaza.${x}`) },
+  { sekme: 'yol-cevre', id: 'yol-donanimi', baslik: 'Yol donanımı ve yol sorunu', alanlar: ['yolEkipman.otoKorkuluk', 'yolEkipman.yayaYolu', 'yolEkipman.emniyetSeridi', 'yolEkipman.trafikGorevlisi', 'yolEkipman.yolSorunu', 'yolEkipman.yolSorunuIsaretleme', 'kaza.yayaGecidiOzellikleri', 'kaza.gecitDurumu'] },
+]
 /** "10.1. OLUŞ ŞEKLİNE GÖRE KAZA TÜRLERİ" → "OLUŞ ŞEKLİNE GÖRE KAZA TÜRLERİ" (eski numaralar yeni numaralarla karışmasın) */
 // Başlık biçimi: src/content/alanEtiketleri.ts (numarasız, cümle düzeni, yazım düzeltmeli)
 /** Yan yana gösterilen alan çiftleri (ilk alanın yerinde ikisi birlikte): 3.1 Yolun sınıfı (idari) | 3.3 Yolun tipi */
@@ -167,6 +176,8 @@ export function VeriPage() {
   // Birleşen alanlar (19.12.2026): ayna alan (Saat / dakika tekrarı) ve başka alana katılan alanlar gösterilmez
   const rows = FIELDS.filter((f) => f.section === section.id && f.kind !== 'mirror' && !BIRLESEN_ALANLAR[f.path])
   const legacyRows = LEGACY.filter((f) => f.section === section.id && !EK_GIZLI.has(f.path))
+    // Model yılı artık Marka / renk / tip formunda; yalnız eski kaydı varsa burada da görünür
+    .filter((f) => f.path !== 'araclar[].modelYili' || !!getPath(c, `araclar[${entityIdx.araclar ?? 0}].modelYili`))
   const idx = entityKind ? entityIdx[entityKind.kind] : 0
 
   const renderField = (f: { path: string; kind: string; label: string; listId: string | null; options?: string[] | null; localOptions?: string[] | null; row?: number; v1Row?: number; entityCols?: string[] | null; st02FactorId?: string | null }, path: string, legacy = false) => {
@@ -251,6 +262,20 @@ export function VeriPage() {
 
   const withIdx = (path: string) => (entityKind ? path.replace('[]', `[${idx}]`) : path)
 
+  const ekGruplari = (basta: boolean) => {
+    if (tab === 'yer-zaman') return null
+    const gruplar = EK_GRUPLAR.filter((g) => g.sekme === tab && !!g.basta === basta).map((g) => ({ ...g, rows: g.alanlar.flatMap((p) => legacyRows.filter((f) => f.path === p)) }))
+    const kalan = basta ? [] : legacyRows.filter((f) => !EK_GRUPLAR.some((g) => g.alanlar.includes(f.path)))
+    return [...gruplar, ...(kalan.length ? [{ id: 'ek-bilgiler', baslik: 'Ek bilgiler', rows: kalan }] : [])].filter((g) => g.rows.length).map((g) => (
+      <section key={g.id} className={`rounded-lg border border-krem-200 p-3 ${basta ? 'mb-5' : 'mt-5'}`} data-testid={g.id} aria-label={g.baslik}>
+        <div className="etiket mb-2">{g.baslik}</div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {g.rows.map((f) => <AlanKutusu key={f.path} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path), true)}</AlanKutusu>)}
+        </div>
+      </section>
+    ))
+  }
+
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader title="Ana Veri Girişi" subtitle={<>Kazaya ait bilgileri sekmeler hâlinde girin: taraflar, yer ve zaman, gün / hava / yol, sürücüler, araçlar, yayalar, yolcular. Yeni bir dosyada önce <b>Kaza Profili</b>'ni doldurun: araç ve kişileri hazırlar, bu kazada gerekmeyen kutucukları kapatır. Başlıkların yanındaki <b>i</b> işaretine gelince o maddenin ne olduğu görünür; dosyada bulunmayan bir bilgi için kutucuğun altındaki anahtarı <b>Aranmadı</b> yapın.</>} next={veriGirisi ? { to: '/atama', label: 'Bilirkişiye Ata' } : { to: '/rapor/aciklamalar', label: 'Açıklamalar' }}
@@ -271,6 +296,7 @@ export function VeriPage() {
         )}
         {entityKind && c[entityKind.kind].length === 0 ? <p className="text-sm text-gri">Henüz {entityKind.singular.toLocaleLowerCase('tr-TR')} yok. "+ Ekle" ile başlayın.</p> : (
           <>
+            {ekGruplari(true)}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {rows.filter((f) => f.kind !== 'header' && f.path && !ADRES_BLOGU.has(f.path) && !YAN_YANA_IKINCI.has(f.path)).map((f) => YAN_YANA[f.path]
                 // 3.1 Yolun sınıfı | 3.3 Yolun tipi yan yana (iki sütun)
@@ -287,6 +313,7 @@ export function VeriPage() {
                   ? <div key={f.row} className="sm:col-span-2 lg:col-span-3"><AlanKutusu f={f} path={withIdx(f.path)}><MarkaRenkTipGirisi idx={idx} label={alanEtiketi(f.path, f.label)} source={settings.showExcelRefs ? `Grş 1!${ENTITY_COL(f, idx)}${f.row} ← ST.02 vtbn1 (5.1 / 5.2 / 5.3)` : undefined} /></AlanKutusu></div>
                   : <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
             </div>
+            {ekGruplari(false)}
             {tab === 'yer-zaman' && <KgmKaraNoktaGirisi />}
             {tab === 'suruculer' && <GfhVeriGirisi idx={idx} />}
             {tab === 'yer-zaman' && <GunesKonumGirisi />}
@@ -301,14 +328,6 @@ export function VeriPage() {
                 <div className="etiket mb-2">Yerleşim ve hız sınırı</div>
                 <div className="grid gap-4 sm:grid-cols-3">
                   {legacyRows.map((f) => <AlanKutusu key={f.path} f={f} path={f.path}>{renderField({ ...f, label: YER_ZAMAN_EK[`K${52 + ['kazaYeri.yerlesim', 'kazaYeri.azamiHiz', 'kazaYeri.azamiHizOnerisi'].indexOf(f.path)}`] || f.label }, f.path, true)}</AlanKutusu>)}
-                </div>
-              </div>
-            )}
-            {tab !== 'yer-zaman' && legacyRows.length > 0 && (
-              <div className="mt-5 rounded-lg border border-krem-200 p-3" data-testid="ek-bilgiler">
-                <div className="etiket mb-2">Ek bilgiler</div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {legacyRows.map((f) => <AlanKutusu key={f.path} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path), true)}</AlanKutusu>)}
                 </div>
               </div>
             )}

@@ -105,7 +105,7 @@ export const ALAN_ACIKLAMALARI: Record<string, string> = {
   'kaza.ilkYardim': 'Olay yerinde ilk yardım yapılıp yapılmadığı ve kimin yaptığı.',
   'kaza.digerOzellik': 'Başka bir alana girmeyen önemli özellik.',
   'kaza.fotoKameraKayitlari': 'Kazaya ait fotoğraf, MOBESE, işyeri kamerası veya araç kamerası kayıtları; olayın oluşunu en güvenilir biçimde gösteren delillerdir.',
-  'araclar[].plaka': 'Aracın plakası; raporda araç bu plakayla anılır.',
+  'araclar[].plaka': 'Aracın plakası; ayna, kavşak, iz, kaçınma ve sorumluluk analizlerinde araç bu plakayla anılır.',
   'araclar[].modelYili': 'Aracın model yılı; araçta bulunması gereken donanım (ABS, hava yastığı vb.) buna göre değişir.',
   'araclar[].tescilUlkesi': 'Yabancı plakalı araçlarda tescil ülkesi.',
   'araclar[].kameraKaydi': 'Araç içi / üstü kamera kaydı olup olmadığı.',

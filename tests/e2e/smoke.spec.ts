@@ -186,7 +186,7 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await page.getByRole('tab', { name: /^Araçlar/ }).click()
     await expect(page.getByRole('button', { name: '3. Araç' })).toBeVisible()
     await expect(page.locator('[id="alan-araclar[].yukCinsi"] fieldset')).toBeDisabled()
-    await expect(page.getByTestId('ek-bilgiler')).toContainText('Plaka')
+    await expect(page.getByTestId('arac-kimlik')).toContainText('Plaka')
     // Modül kapatılmadı (Veri Girişi kutusu duruyor), yalnız rapor içeriğinden çıktı
     await page.getByRole('tab', { name: /Gün, Hava ve Yol/ }).click()
     await expect(page.locator('#kavsak-veri')).toBeVisible()
@@ -1513,5 +1513,32 @@ test.describe('Koordinattan yaklaşık eğim', () => {
     await expect(kutu.getByTestId('egim-sonuc')).toContainText('Yaklaşık %5 — doğu yönünde gidişte çıkış')
     await page.setViewportSize({ width: 320, height: 720 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  })
+})
+
+test.describe('Veri Girişi — eski şablondan gelen alanlar', () => {
+  test('gizlenen mükerrerler dışında hepsi tek yerde görünür; plaka başta, araca göre ayrı saklanır', async ({ page }) => {
+    const { readFileSync } = await import('node:fs')
+    const { legacy } = JSON.parse(readFileSync('content/core/input-fields.json', 'utf8')) as { legacy: { path: string }[] }
+    // Yeni sorularla aynı işi gören alanlar; model yılı Marka / renk / tip formunda
+    const GIZLI = ['yolCevre.yatayDikeyEgim', 'yolEkipman.isikliSesliIsaret', 'yolEkipman.yolAydinlatmasi', 'yolEkipman.goruseEngelCisim', 'yolEkipman.yoldaCalisma', 'yolEkipman.yoldaCalismaIsaretleme', 'araclar[].aracNo', 'araclar[].modelYili', 'yolcular[].adi']
+    await login(page)
+    await page.locator('nav').getByRole('link', { name: /Veri Girişi/ }).click()
+    const gor = async (alanlar: string[]) => { for (const p of alanlar) await expect(page.locator(`[id="alan-${p}"]`), p).toHaveCount(GIZLI.includes(p) ? 0 : 1) }
+    const al = (re: RegExp) => legacy.map((f) => f.path).filter((p) => re.test(p))
+    await page.getByRole('tab', { name: /Gün, Hava ve Yol/ }).click()
+    await expect(page.getByTestId('kaza-olusu')).toContainText('Oluş şekli')
+    await gor(al(/^(kaza|yolEkipman|yolCevre)\./))
+    await page.getByRole('tab', { name: /^Araçlar/ }).click()
+    if (!(await page.getByRole('button', { name: '1. Araç', exact: true }).count())) await page.getByRole('button', { name: '+ Ekle' }).click()
+    await gor(al(/^araclar/))
+    const plaka = page.locator('[id="alan-araclar[].plaka"]'), cins = page.locator('[id="alan-araclar[].cinsi"]')
+    expect((await plaka.boundingBox())!.y).toBeLessThan((await cins.boundingBox())!.y)
+    await plaka.getByRole('textbox').fill('06 ABC 123')
+    if (process.env.EKRAN) await page.screenshot({ path: `${process.env.EKRAN}/arac-alan.png`, fullPage: true })
+    await page.getByRole('button', { name: '+ Ekle' }).click()
+    await expect(plaka.getByRole('textbox')).toHaveValue('')
+    await page.getByRole('button', { name: '1. Araç', exact: true }).click()
+    await expect(plaka.getByRole('textbox')).toHaveValue('06 ABC 123')
   })
 })

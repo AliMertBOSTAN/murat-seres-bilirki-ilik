@@ -172,7 +172,7 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
     ['"—" o satırda uygulanmayan hücredir (ör. dosya düzeyindeki kartta Varlık No, Evet/Hayır listelerinde Seviye); içe aktarmada boş sayılır.'],
     ['Seçime bağlı kartlar ("Açılma Koşulu" dolu olanlar, ör. 2.23.3 Düz Yol) yalnız üst kartta ilgili seçim yapılınca rapora girer (2.23.1 Karakteristik yol yapısı: Düz yol / Eğimli yol / Viraj …).'],
     ['Tarih hücreleri Excel tarihi ya da "15.03.2026" metni olabilir; saat "14:30" ya da "14.30".'],
-    ['"(ek)" ile başlayan satırlar Veri Girişi\'nin "Ek bilgiler" alanlarıdır (plaka, model yılı, oluş şekli…). "Ek Veriler" sayfası diğer ekranların girdilerini (Kaza Yeri İstatistiği, Kaçınma / Sorumluluk modülleri, rapor seçimi) taşır; olduğu gibi bırakın.'],
+    ['"(ek)" ile başlayan satırlar Veri Girişi\'nin eski şablondan gelen alanlarıdır (plaka, hız, oluş şekli…). "Ek Veriler" sayfası diğer ekranların girdilerini (Kaza Yeri İstatistiği, Kaçınma / Sorumluluk modülleri, rapor seçimi) taşır; olduğu gibi bırakın.'],
     ['Normatif: bir sürücüye birden çok liste verilebilir; Cevap = Evet / Hayır / Belirsiz / Aranmadı; ölçekli listelerde Seviye 1 (Çok iyi) … 5 (Çok kötü).']]
   const kolSayisi = ((c.modules?.kavsak as { kollar?: unknown[] } | undefined)?.kollar ?? []).length
   sheets['Dosya'] = [['Alan Kodu', 'Bölüm', 'Alan', 'Değer', 'Liste'], ...dosyaAlanlari(kolSayisi).map((f) => { reg(f.listKey, f.options); return [f.path, f.bolum, f.label, hucre(getPath(c, f.path)), f.listKey ?? SERBEST] })]
