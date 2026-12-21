@@ -165,6 +165,12 @@ Güneş modülü verisini Veri Girişi'nden alır (tek kaynak; modül sayfasınd
 - Sistem durumu, kullanım bulguları ve bilirkişi kanaati ayrıdır; kanaat cevaplardan üretilmez. Risk puanı kusurlu cevapların ortalamasıdır, kusur oranı değildir.
 - Sürücü / yolcu emniyet kemeri ve aracın emniyet kemeri kartlarına öneri verir. Excel'deki hatalar: tutarsızlık #66–70.
 
+## Sürücü Yaşı, Cinsiyeti ve Boyu modülü
+
+Kaynak `modulsxls/` (ST-02.4.14 yaş ve fizyo-risk, 4.15 cinsiyet ve ergonomi, 4.16 boy ve antropometri). `src/modules/surucu-fizyo/` (alanlar ve çeklistler `alanlar.ts`, Excel formülleri `compute.ts`, rapor `rapor.ts`). Veri sürücüde durur: `suruculer[i].fizyo.{yas,cinsiyet,boy}`; doğum tarihi, cinsiyet, boy, kaza tarihi ve gün durumu Veri Girişi alanlarından okunur (modülde düzenlenince aynı alana yazılır).
+- Her bölüm kapalı başlar (`acik`); doldurmadan kapatılabilir, girilenler saklanır. Rapora yalnız açık ve "Rapora ekle" (`raporaEkle`) işaretli bölümler girer; veri yetersizse Excel'in "veri yok" metni basılır.
+- Nedensellik, KÇ, inceleme ve delil kodlarını bilirkişi seçer. v1 kartlarına (5.1 cinsiyet-yaş, 5.2 boy-kilo) mütalaa önerir; 5.1 kartına reşitliğe göre Var / Yok da önerir (kartın Excel kuralıyla aynı). Excel tutarsızlıkları #71–81 (hepsi çözüldü): üç bölümde ortak nedensellik / KÇ / inceleme / delil ölçekleri, cinsiyet ↔ boy kokpit çapraz denetimi ve ehliyet yaşı denetimi.
+
 ## Görüş Mesafesi – Fren İzi – Hız modülü
 
 Kaynak `Gorus_Mesafesi_Fren_Izi_Hiz_Analiz_Sistemi.xlsx` (içerik: `scripts/extract/build_gorus_fren_hiz.py` → `content/modules/gorus-fren-hiz/content.json`; `build:content` adım [6b]).

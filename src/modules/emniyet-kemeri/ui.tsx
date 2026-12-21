@@ -92,6 +92,8 @@ function Blok({ b }: { b: RaporBlok }) {
     </table></div>
   )
 }
+/** Blok listesini A4 önizleme biçiminde basar (başka modüller de kullanır) */
+export const RaporBloklari = ({ bloklar }: { bloklar: RaporBlok[] }) => <div className="text-[11px]">{bloklar.map((b, n) => <Blok key={n} b={b} />)}</div>
 /** Sayfa bölünebilir parçalar: her kişinin tabloları ayrı parça (uzun soru tablosu başka sayfaya geçebilir) */
 export const kemerRaporParcalari = (c: CaseData) => kemerGruplari(c).flatMap((g, i) => {
   const ilk = g.slice(0, 3), kalan = g.slice(3)

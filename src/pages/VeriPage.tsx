@@ -4,6 +4,7 @@
  * Yeni Excel'de bulunmayan v1 alanları (plaka, hız, oluş şekli…) EK_GRUPLAR'daki başlıklı gruplarda her zaman görünür: önemli olanlar sekmenin başında, ötekiler ana alanlardan hemen sonra.
  */
 import { KemerFormu } from '@/modules/emniyet-kemeri/ui'
+import { FizyoFormu } from '@/modules/surucu-fizyo/ui'
 import { AracSurucusu, SurucununAraci } from '@/components/AracSurucusu'
 import { EK_GRUPLAR, KAYIT_BILGISI_ALANLARI } from '@/lib/veriTablolari'
 import { alanListesi, girdiSecenekleri } from '@/lib/listeKatalogu'
@@ -323,6 +324,7 @@ export function VeriPage() {
             {ekGruplari(false)}
             {tab === 'yer-zaman' && <KgmKaraNoktaGirisi />}
             {tab === 'suruculer' && <GfhVeriGirisi idx={idx} />}
+            {tab === 'suruculer' && <FizyoFormu key={`fizyo-${idx}`} idx={idx} />}
             {(tab === 'suruculer' || tab === 'yolcular') && <KemerFormu key={`${tab}-${idx}`} tur={tab} idx={idx} />}
             {tab === 'yer-zaman' && <GunesKonumGirisi />}
             {tab === 'yer-zaman' && <IrVeriGirisi />}

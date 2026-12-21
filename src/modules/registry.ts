@@ -7,6 +7,7 @@ import { aynaModule } from './ayna'
 import { kavsakModule } from './kavsak'
 import { izAnaliziModule } from './iz-analizi'
 import { emniyetKemeriModule } from './emniyet-kemeri'
+import { surucuFizyoModule } from './surucu-fizyo'
 import { istatistikRiskModule } from './istatistik-risk'
 
 function skeleton(id: string, name: string, description: string, after = 'sonuc'): ModuleDefinition {
@@ -26,6 +27,7 @@ export const MODULE_DEFS: ModuleDefinition[] = [
   kavsakModule,
   izAnaliziModule,
   emniyetKemeriModule,
+  surucuFizyoModule,
 ]
 export const MODULES = MODULE_DEFS.map((m) => ({ ...m.manifest, status: m.manifest.status ?? 'hazir' }))
 export const MODUL_DURUM_ETIKETI: Record<string, string> = { hazir: 'hazır', gelistiriliyor: 'Modül geliştiriliyor' }

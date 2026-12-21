@@ -17,6 +17,7 @@
  * Çoklu değerler " ; " ile ayrılır. Boş hücre "girilmedi" demektir.
  */
 import { kemerSablonAlanlari } from '@/modules/emniyet-kemeri/alanlar'
+import { fizyoSablonAlanlari } from '@/modules/surucu-fizyo/alanlar'
 import { ILLER } from '@/data/reference'
 import { BIRLESEN_ALANLAR } from '@/model/case'
 import { CONTENT_VERSION, INPUT_FIELDS, listItems } from '@/content'
@@ -104,12 +105,14 @@ export function varlikAlanlari(kind: EntityKind): { path: string; label: string;
   const v1 = (FIELDS.legacy ?? []).filter((f) => f.path.startsWith(`${kind}[].`)).map((f) => ({ path: f.path, label: `(ek) ${f.label.replace(/^\s*\d+(\.\d+)*\.?\s*/, '')}`, listKey: null, options: [] as string[] }))
   // Emniyet Kemeri İncelemesi: sürücü ve yolcu başına sorular
   const kemer = kind === 'suruculer' || kind === 'yolcular' ? kemerSablonAlanlari(kind).map((f) => ({ path: f.path, label: f.label, listKey: f.options ? `alan:${f.path}` : null, options: f.options ?? [] })) : []
-  const hepsi = [...temel, ...modul, ...kavsak, ...kemer]
+  // Sürücü Yaşı, Cinsiyeti ve Boyu: sürücü başına üç bölüm
+  const fizyo = kind === 'suruculer' ? fizyoSablonAlanlari().map((f) => ({ path: f.path, label: f.label, listKey: f.options ? `alan:${f.path}` : null, options: f.options ?? [] })) : []
+  const hepsi = [...temel, ...modul, ...kavsak, ...kemer, ...fizyo]
   return [...hepsi, ...v1.filter((f) => !hepsi.some((t) => t.path === f.path))]
 }
 
 /** Sayılar Excel'e sayı olarak yazılır (Türkçe Excel'de 0,6 görünür ve hesaplanabilir); diğerleri metin. */
-const hucre = (v: unknown): string | number => (typeof v === 'number' && Number.isFinite(v) ? v : str(v))
+const hucre = (v: unknown): string | number => (typeof v === 'number' && Number.isFinite(v) ? v : typeof v === 'boolean' ? (v ? 'Evet' : 'Hayır') : str(v))
 const str = (v: unknown) => (v === undefined || v === null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v))
 const split = (v: unknown) => str(v).split(/\s*;\s*/).map((x) => x.trim()).filter(Boolean)
 
