@@ -11,7 +11,7 @@ import type { EkMeta } from '@/model/ek'
 import { EkListesi } from './EkListesi'
 import { useSettingsStore } from '@/store/settingsStore'
 import { StatusChip } from '@/ui/StatusChip'
-import { Badge, ComboInput, Drawer, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
+import { Badge, ComboInput, Drawer, Modal, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
 import { cn } from '@/ui/cn'
 import { CokluSecim } from '@/ui/CokluSecim'
 import { somutListesi, tedbirListesi } from '@/engine/st02'
@@ -102,11 +102,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
           </div>
           {def.aranan && <p className="mt-0.5 truncate text-xs text-gri" title={def.aranan}>{def.aranan}</p>}
         </div>
-        {result.ekDosyaBayragi && (
-          <button className="rounded-full border border-altin/60 bg-altin-100 px-2.5 py-1 text-[11px] font-semibold text-bronz hover:bg-altin/30" title="Kanıt / ek dosya yükleme alanı" onClick={() => document.getElementById(`ekler-${def.id}-${entityIndex ?? 0}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
-            📎 {result.ekDosyaBayragi.trim() || 'Ek dosya gerekli'}
-          </button>
-        )}
+        <EkDugmesi def={def} entityIndex={entityIndex} entry={entry} bayrak={result.ekDosyaBayragi ? result.ekDosyaBayragi.trim() || 'Ek dosya gerekli' : ''} />
         <StatusChip value={result.durum} defined={result.durumDefined} size="lg" />
         <button className="btn-outline !py-1 text-xs" onClick={() => setWhy(true)} title="Bu sonuç hangi girdi ve kuraldan geldi?">Neden / Nasıl?</button>
       </header>
@@ -185,7 +181,6 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
             <div><span className="etiket">Hâkim / Savcı Tespit<ListeBaglantisi liste="hakim-savci-tespit" /></span><Select options={hakimList} value={entry?.hakimSavciTespit ?? ''} onChange={(v) => patch({ hakimSavciTespit: v })} className="!text-xs" /></div>
           </div>
           <EkBilirkisiIste def={def} entityIndex={entityIndex} entry={entry} />
-          <Ekler def={def} entityIndex={entityIndex} entry={entry} />
           {warnings.length > 0 && <ul className="space-y-1 text-[11px] text-amber-800">{warnings.map((w, i) => <li key={i}>⚠ {w}</li>)}</ul>}
           <div className="text-[10px] text-gri">
             {settings.showExcelRefs && <>Kaynak: {def.sourceRef.sheet ? `Sayfa ${def.sourceRef.sheet} satır ${def.sourceRef.titleRow}` : 'Tanım kütüphanesi'} ← {def.sourceRef.library.sheet}!{def.sourceRef.library.cell} · profil <b>{settings.engine.statusProfileOverride ?? def.statusProfile}</b>
@@ -232,16 +227,30 @@ function TextBlock({ label, text, auto }: { label: string; text: string; auto?: 
   )
 }
 
-/** Kartın ekleri (FactorEntry.ekler): fotoğraf, kroki, tutanak… Rapora eklenen görseller EKLER — FOTOĞRAFLAR bölümünde. */
-export function Ekler({ def, entityIndex, entry }: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined }) {
+/**
+ * Kartın ekleri (FactorEntry.ekler): başlıktaki 📎 düğmesi ekleme penceresini açar. `bayrak` doluysa (ek dosya hazırlanmalı)
+ * düğme vurgulanır; boşken de durur ki her karta dosya eklenebilsin. Rapora eklenen görseller EKLER — FOTOĞRAFLAR bölümünde.
+ */
+export function EkDugmesi({ def, entityIndex, entry, bayrak }: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; bayrak: string }) {
+  const [acik, setAcik] = useState(false)
   const updateEntry = useCaseStore((s) => s.updateEntry)
   const guncelle = (f: (onceki: EkMeta[]) => EkMeta[]) => {
     const cur = findEntry(useCaseStore.getState().caseData.factorEntries, def.id, entityIndex)?.ekler ?? []
     updateEntry(def.id, entityIndex, { ekler: f(cur) })
   }
+  const adet = entry?.ekler?.length ?? 0
   return (
-    <div id={`ekler-${def.id}-${entityIndex ?? 0}`}>
-      <EkListesi ekler={entry?.ekler ?? []} guncelle={guncelle} baslik="Ekler / kanıt" bosMetin={'Bu kartla ilgili fotoğraf, kroki ya da tutanak ekleyin. Görseller küçültülür; "rapora ekle" işaretliyse raporun ekler bölümünde gösterilir.'} />
-    </div>
+    <>
+      <button type="button" data-testid="ek-dugmesi" aria-haspopup="dialog" onClick={() => setAcik(true)}
+        title={bayrak ? 'Bu madde için ek dosya / kanıt hazırlanmalıdır; dosya eklemek için tıklayın' : 'Bu karta fotoğraf, kroki ya da tutanak ekleyin'}
+        className={cn('rounded-full border px-2.5 py-1 text-[11px] font-semibold max-sm:min-h-11', bayrak ? 'border-altin/60 bg-altin-100 text-bronz hover:bg-altin/30' : 'border-krem-200 bg-white text-gri hover:border-camgobegi hover:text-lacivert')}>
+        📎 {bayrak || (adet ? 'Ekler' : 'Ek ekle')}{adet > 0 && ` (${adet})`}
+      </button>
+      {acik && (
+        <Modal title={def.title} onClose={() => setAcik(false)}>
+          <EkListesi ekler={entry?.ekler ?? []} guncelle={guncelle} baslik="Ekler / kanıt" bosMetin={'Bu kartla ilgili fotoğraf, kroki ya da tutanak ekleyin. Görseller küçültülür; "rapora ekle" işaretliyse raporun ekler bölümünde gösterilir.'} />
+        </Modal>
+      )}
+    </>
   )
 }

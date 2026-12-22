@@ -33,7 +33,7 @@ export function EklerPage() {
       {/* Kart ekleri analiz sayfalarındadır; veri girişi rolünde gizli */}
       {!veriGirisi && <div className="kart mt-4 p-5">
         <div className="etiket mb-2">Kartlardaki ekler</div>
-        {kartlar.length === 0 ? <p className="text-sm text-gri">Hiçbir karta ek eklenmedi. Kartlardaki "Ekler / kanıt" alanından eklenir; raporda kartın altına "Ek: Fotoğraf n" satırı yazılır.</p> : (
+        {kartlar.length === 0 ? <p className="text-sm text-gri">Hiçbir karta ek eklenmedi. Kart başlığındaki 📎 düğmesinden eklenir; raporda kartın altına "Ek: Fotoğraf n" satırı yazılır.</p> : (
           <ul className="space-y-1 text-sm">
             {kartlar.map(({ e, k }) => {
               const n = sayi(e.ekler ?? [])

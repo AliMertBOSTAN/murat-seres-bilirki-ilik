@@ -23,7 +23,7 @@ import { cn } from '@/ui/cn'
 import { KartEtkiliUyari } from './EtkiliUyari'
 import { ProvenancePanel } from './ProvenancePanel'
 import { ModuleSuggestionStrip } from './ModuleSuggestionStrip'
-import { Ekler } from './FactorCard'
+import { EkDugmesi } from './FactorCard'
 import { INPUT_FIELDS } from '@/content'
 
 const INPUT_LABELS: Record<string, string> = Object.fromEntries((INPUT_FIELDS.grs1 as { path: string; label: string }[]).map((f) => [f.path, f.label]))
@@ -80,7 +80,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           </div>
           {st.aranan && <p className="mt-0.5 truncate text-xs text-gri" title={st.aranan}>{st.aranan}</p>}
         </div>
-        {result.ekDosyaBayragi && <span className="rounded-full border border-altin/60 bg-altin-100 px-2.5 py-1 text-[11px] font-semibold text-bronz" title="Durum ETKEN ya da İNCELENMELİ olduğu için bu madde için ek dosya / kanıt hazırlanmalıdır">📎 Ek dosya: {result.ekDosyaBayragi}</span>}
+        <EkDugmesi def={def} entityIndex={entityIndex ?? null} entry={entry} bayrak={result.ekDosyaBayragi ? `Ek dosya: ${result.ekDosyaBayragi}` : ''} />
         <StatusChip value={result.durum} defined={result.durumDefined} size="lg" />
         <button className="btn-outline !py-1 text-xs" onClick={() => setWhy(true)} title="Bu sonuç hangi seçim ve kuraldan geldi, kart nasıl doldurulur (örnek uygulama)?">Neden / Nasıl?</button>
       </header>
@@ -178,7 +178,6 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
               {st.sonuc && <p className="mt-1">{st.sonuc}</p>}{st.sorumlular && <p className="mt-1">{st.sorumlular}</p>}{st.tespitYontemi && <p className="mt-1">{st.tespitYontemi}</p>}
             </details>
           )}
-          <Ekler def={def} entityIndex={entityIndex} entry={entry} />
           <div className="text-[10px] text-gri">
             {settings.showExcelRefs ? <>Kaynak: {def.sourceRef.library.sheet}!{def.sourceRef.library.cell}{def.sourceRef.sheet ? ` · '3.' satır ${def.sourceRef.titleRow}` : ' · \'3.\' sayfasında kart yok'} · profil <b>{def.statusProfile}</b></> : <>Bilgi bankası: {def.id} · profil <b>{def.statusProfile}</b></>}
             {(def.libraryRowCount ?? 0) > 0 && <button className="ml-2 text-camgobegi hover:underline" onClick={openLibrary}>blok satırları ({def.libraryRowCount})</button>}

@@ -1,5 +1,6 @@
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
-import { type ReactNode, type SelectHTMLAttributes, type InputHTMLAttributes, type TextareaHTMLAttributes, useId } from 'react'
+import { type ReactNode, type SelectHTMLAttributes, type InputHTMLAttributes, type TextareaHTMLAttributes, useEffect, useId, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { cn } from './cn'
 import { useSettingsStore } from '@/store/settingsStore'
 
@@ -124,6 +125,33 @@ export function Drawer({ open, onClose, title, children, width = 'md' }: { open:
       </aside>
     </div>
   )
+}
+
+/** Ortada açılan pencere: Esc, ✕ ya da dışına tıklama kapatır; kapanınca odak açan düğmeye döner. */
+export function Modal({ onClose, title, children }: { onClose: () => void; title: string; children: ReactNode }) {
+  const panel = useRef<HTMLDivElement>(null)
+  const kapat = useRef(onClose)
+  kapat.current = onClose
+  useEffect(() => {
+    const onceki = document.activeElement as HTMLElement | null
+    panel.current?.focus()
+    // Üstte başka bir pencere (fotoğraf önizleme) açıksa Esc yalnız onu kapatır
+    const tus = (e: KeyboardEvent) => { if (e.key === 'Escape' && !panel.current?.querySelector('[role="dialog"]')) kapat.current() }
+    window.addEventListener('keydown', tus, true)
+    return () => { window.removeEventListener('keydown', tus, true); onceki?.focus({ preventScroll: true }) }
+  }, [])
+  return createPortal(
+    // Pencerenin dışına bırakılan dosyayı tarayıcı açmasın
+    <div className="no-print fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" onDragOver={(e) => e.preventDefault()} onDrop={(e) => e.preventDefault()}>
+      <div className="absolute inset-0 bg-lacivert/40" onClick={onClose} />
+      <div ref={panel} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} className="relative flex max-h-full w-full max-w-xl flex-col rounded-xl bg-kagit shadow-2xl outline-none">
+        <header className="flex items-center justify-between gap-3 border-b border-krem-200 px-5 py-3">
+          <h3 className="min-w-0 text-lg font-semibold text-lacivert">{title}</h3>
+          <button type="button" className="btn-ghost" onClick={onClose} aria-label="Kapat">✕</button>
+        </header>
+        <div className="scroll-thin overflow-y-auto p-5">{children}</div>
+      </div>
+    </div>, document.body)
 }
 
 export function PageHeader({ title, subtitle, sheet, actions, next }: { title: ReactNode; subtitle?: ReactNode; sheet?: string; actions?: ReactNode; next?: { to: string; label: string } }) {
