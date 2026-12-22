@@ -1,6 +1,7 @@
 import { surucununAraci } from '@/engine/aracSurucu'
 import { useMemo } from 'react'
-import { normatifOzeti } from '@/modules/sorumluluk/compute'
+import { KACINMA_ANAHTAR, normatifOzeti, type KacinmaKisi } from '@/modules/sorumluluk/compute'
+import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import type { ModuleDefinition, ModuleManifest } from '../types'
 import { computeSurucuKacinma, computeKurumKacinma, KURUM_CARPANLARI } from './compute'
 import { useCaseStore } from '@/store/caseStore'
@@ -8,7 +9,7 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { PageHeader, Field, TextInput, TextArea, Select, Badge, Segmented } from '@/ui/primitives'
 import { formatNumberTR } from '@/engine/excel-compat'
 import { CONSTANTS } from '@/content'
-import { Link } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { surucuNormatifBagi, kisaMadde } from './normatifBag'
 import { KacinmaReportSection, kacinmaRaporBloklari, kacinmaRaporModeli } from './ReportSection'
 
@@ -27,13 +28,20 @@ export const manifest: ModuleManifest = {
   goldenTests: 'tests/golden/core-sample.test.ts',
 }
 
-interface SurucuK { aldigiYol?: number | string; yolunZamani?: number | string; temelKusurPuani?: number | string; senaryoPuanlari?: (number | null)[]; senaryoMutealalari?: string[]; muteala?: string; sonucMuteala?: string; frenIzi?: string }
-interface KurumK { kurum?: string; sube?: string; zilyetlik?: string; temelKusur?: number | string; bilgiSuresi?: string; senaryoPuani?: number | null; senaryoIndex?: number; muteala?: string }
-export interface KacinmaData { yolHizi?: number | string; kavsakHizi?: number | string; suruculer?: SurucuK[]; kurumlar?: KurumK[] }
+export interface SurucuK { aldigiYol?: number | string; yolunZamani?: number | string; temelKusurPuani?: number | string; senaryoPuanlari?: (number | null)[]; senaryoMutealalari?: string[]; muteala?: string; sonucMuteala?: string; frenIzi?: string }
+interface KurumK { /** yoksa kurum */ tur?: 'kurum' | 'kurulus'; kurum?: string; sube?: string; zilyetlik?: string; temelKusur?: number | string; bilgiSuresi?: string; senaryoPuani?: number | null; senaryoIndex?: number; muteala?: string }
+export interface KacinmaData { yolHizi?: number | string; kavsakHizi?: number | string; suruculer?: SurucuK[]; yayalar?: SurucuK[]; yolcular?: SurucuK[]; kurumlar?: KurumK[] }
 
 const SENARYOLAR = (CONSTANTS as { kacinma: { senaryolar: string[]; kurumSenaryolar: { puan: number | string; ad: string; aciklama: string }[] } }).kacinma
 
+const ALT_AD: Record<string, string> = { surucu: 'Sürücü', yaya: 'Yaya', yolcu: 'Yolcu', kurum: 'Kurum', kurulus: 'Kuruluş' }
+
 function KacinmaPage() {
+  // Alt sayfa (/modul/kacinma/yaya …); yoksa bütün taraflar
+  const { kisi } = useParams()
+  const alt = kisi && kisi in ALT_AD ? kisi : null
+  const goster = (t: string) => !alt || alt === t
+  const sonraki = useSonrakiRaporBolumu(alt ? `/modul/kacinma/${alt}` : '/modul/kacinma')
   const c = useCaseStore((s) => s.caseData)
   const setModuleData = useCaseStore((s) => s.setModuleData)
   const settings = useSettingsStore((s) => s.settings)
@@ -52,14 +60,14 @@ function KacinmaPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="19" title="Kazadan Kaçınma ve Kusur Puanlaması (Mütalaa)" subtitle="Temel kusur puanı sürücünün normatif kural toplamından otomatik gelir; elle girilirse o kullanılır. İhlal edilen normatif maddeler eşlendikleri kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir (bilirkişi uygular). Kaçınma sonucu Kusur Oranları ve Mütalaa'na aktarılır." next={{ to: '/modul/gunes', label: 'Güneş modülü' }} />
+      <PageHeader sheet="19" title={`Kazadan Kaçınma Senaryoları${alt ? ` — ${ALT_AD[alt]}` : ''}`} subtitle="Temel kusur puanı sürücünün normatif kural toplamından otomatik gelir; elle girilirse o kullanılır. İhlal edilen normatif maddeler eşlendikleri kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir (bilirkişi uygular). Kaçınma sonucu 10. Tespit, Kanaat ve Kusur Oranları sayfasına aktarılır." next={sonraki} />
       <div className="mb-4 grid gap-3 sm:grid-cols-4">
         <Field label="Yolun hızı (mahal) km" source="19!M8"><TextInput type="number" value={data.yolHizi ?? ''} onChange={(v) => save({ yolHizi: v })} /></Field>
         <Field label="Yolun kavşak hızı km" source="19!AB8"><TextInput type="number" value={data.kavsakHizi ?? ''} onChange={(v) => save({ kavsakHizi: v })} /></Field>
         <div className="sm:col-span-2 text-xs text-gri self-end">Formül: <code>V = ((Tt × y) / t) / m</code>, Tt=3600 s, m=1000. Senaryo kusuru: temel kusur puanı / 5 × çarpan {settings.duzeltmeler.kacinmaCarpan ? '(düzeltilmiş: puan)' : '(eşleme: 1→5, 2→2, 3→3, 4→4)'}.</div>
       </div>
 
-      {suruculer.map((s, i) => {
+      {goster('surucu') && suruculer.map((s, i) => {
         const r = results[i]
         return (
           <section key={i} className="kart mb-5 p-5">
@@ -102,20 +110,27 @@ function KacinmaPage() {
         )
       })}
 
-      <section className="kart p-5">
-        <div className="mb-3 flex items-center justify-between"><h3 className="text-lg font-semibold text-lacivert">Sorumlu kurum / kuruluş kaçınmaları</h3><button className="btn-outline !py-1 text-xs" onClick={() => save({ kurumlar: [...kurumlar, { bilgiSuresi: 'Belirsiz' }] })}>+ Kurum ekle</button></div>
-        {kurumlar.length === 0 && <p className="text-sm text-gri">Kurum eklenmedi. Yol, işaretleme ya da bakım sorumluluğu incelenen belediye, müteahhit firma gibi kurumları buradan ekleyin.</p>}
+      {(['yaya', 'yolcu'] as const).filter(goster).map((tur) => c[KACINMA_ANAHTAR[tur]].length
+        ? c[KACINMA_ANAHTAR[tur]].map((_, i) => <KisiKacinma key={`${tur}-${i}`} tur={tur} i={i} data={data} save={save} />)
+        : alt && <p key={tur} className="kart mb-5 p-5 text-sm text-gri">Dosyada {ALT_AD[tur].toLocaleLowerCase('tr-TR')} kaydı yok; Veri Girişi'nden ekleyince senaryoları burada açılır.</p>)}
+
+      {(goster('kurum') || goster('kurulus')) && <section className="kart p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h3 className="text-lg font-semibold text-lacivert">Sorumlu {alt === 'kurum' ? 'kurum' : alt === 'kurulus' ? 'kuruluş' : 'kurum / kuruluş'} kaçınmaları</h3>
+          <div className="flex gap-2">{(['kurum', 'kurulus'] as const).filter(goster).map((t) => <button key={t} className="btn-outline !py-1 text-xs" onClick={() => save({ kurumlar: [...kurumlar, { tur: t, bilgiSuresi: 'Belirsiz' }] })}>+ {ALT_AD[t]} ekle</button>)}</div></div>
+        {!kurumlar.some((k) => goster(k.tur ?? 'kurum')) && <p className="text-sm text-gri">Kayıt eklenmedi. Yol, işaretleme ya da bakım sorumluluğu incelenen belediye, müteahhit firma gibi kurumları buradan ekleyin.</p>}
         {kurumlar.map((k, i) => {
+          if (!goster(k.tur ?? 'kurum')) return null
           const r = computeKurumKacinma({ temelKusur: Number(k.temelKusur), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
           return (
             <div key={i} className="mb-3 rounded-lg border border-krem-200 p-3">
               <div className="grid gap-3 sm:grid-cols-4">
-                <Field label="Sorumlu kurum" source="19!J85"><TextInput value={k.kurum ?? ''} onChange={(v) => setK(i, { kurum: v })} /></Field>
+                <Field label={k.tur === 'kurulus' ? 'Sorumlu kuruluş' : 'Sorumlu kurum'} source="19!J85"><TextInput value={k.kurum ?? ''} onChange={(v) => setK(i, { kurum: v })} /></Field>
                 <Field label="Şube / zilyetlik" source="19!J86, B87"><TextInput value={k.sube ?? ''} onChange={(v) => setK(i, { sube: v })} /></Field>
                 <Field label="Temel kusur O" source="19!O87 ← İŞRNK/BRYR"><TextInput type="number" value={k.temelKusur ?? ''} onChange={(v) => setK(i, { temelKusur: v })} /></Field>
                 <Field label="Bilgi süresi" source="19!AQ86"><Select options={['Belirsiz', ...Object.keys(KURUM_CARPANLARI)]} value={k.bilgiSuresi ?? 'Belirsiz'} onChange={(v) => setK(i, { bilgiSuresi: v })} /></Field>
               </div>
-              <div className="mt-2 grid gap-2 sm:grid-cols-[1fr_auto]">
+              <div className="mt-2 grid gap-2 sm:grid-cols-[9rem_1fr_auto]">
+                <Select aria-label="Kurum / kuruluş türü" options={[{ value: 'kurum', label: 'Kurum' }, { value: 'kurulus', label: 'Kuruluş' }]} value={k.tur ?? 'kurum'} onChange={(v) => setK(i, { tur: v === 'kurulus' ? 'kurulus' : 'kurum' })} />
                 <Select options={SENARYOLAR.kurumSenaryolar.map((s, j) => ({ value: String(j), label: `${s.puan} — ${s.ad}` }))} value={k.senaryoIndex !== undefined ? String(k.senaryoIndex) : ''} onChange={(v) => { const j = v === '' ? undefined : Number(v); setK(i, { senaryoIndex: j, senaryoPuani: j === undefined ? null : Number(SENARYOLAR.kurumSenaryolar[j].puan) || 0 }) }} placeholder="Kaçınma senaryosu" />
                 <div className="flex items-center gap-2 text-sm"><Badge tone="altin">AR = {formatNumberTR(r.AR, 1)}</Badge><Badge tone={r.durum === 'KAZADAN KAÇINMA' ? 'kirmizi' : 'gri'}>{r.durum || '—'}</Badge><Badge tone="cam">Kusur {formatNumberTR(r.kusur, 1)}</Badge></div>
               </div>
@@ -124,8 +139,48 @@ function KacinmaPage() {
             </div>
           )
         })}
-      </section>
+      </section>}
     </div>
+  )
+}
+
+/** Yaya / yolcu kaçınma senaryoları: sürücüyle aynı hesap; temel puan boşsa kişinin normatif kural toplamı */
+function KisiKacinma({ tur, i, data, save }: { tur: Exclude<KacinmaKisi, 'surucu'>; i: number; data: KacinmaData; save: (p: Partial<KacinmaData>) => void }) {
+  const c = useCaseStore((s) => s.caseData)
+  const settings = useSettingsStore((s) => s.settings)
+  const anahtar = KACINMA_ANAHTAR[tur]
+  const s = data[anahtar]?.[i] ?? {}
+  const set = (p: Partial<SurucuK>) => save({ [anahtar]: c[anahtar].map((_, j) => ({ ...(data[anahtar]?.[j] ?? {}), ...(j === i ? p : {}) })) })
+  const normatif = useMemo(() => normatifOzeti(c, tur, i, settings).toplam, [c, tur, i, settings])
+  const temel = s.temelKusurPuani === undefined || s.temelKusurPuani === '' ? normatif : Number(s.temelKusurPuani)
+  const r = computeSurucuKacinma({ aldigiYol: Number(s.aldigiYol), yolunZamani: Number(s.yolunZamani), temelKusurPuani: temel, senaryoPuanlari: s.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })
+  const dizi = <T,>(a: T[] | undefined, k: number, v: T, bos: T): T[] => Array.from({ length: 5 }, (_, j) => (j === k ? v : a?.[j] ?? bos))
+  return (
+    <section className="kart mb-5 p-5" data-testid={`kacinma-${tur}-${i}`}>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-lg font-semibold text-lacivert">{i + 1}. {ALT_AD[tur]} <span className="text-sm font-normal text-gri">{String((c[anahtar][i] as Record<string, unknown> | undefined)?.adSoyad ?? '')}</span></h3>
+        <div className="flex items-center gap-3 text-sm"><Badge tone="cam">V = {r.hizKmS === '' ? '—' : formatNumberTR(r.hizKmS, 2)} km/s</Badge><Badge tone="altin">Kusur: {formatNumberTR(r.toplamKusur, 2)}</Badge></div>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Field label="Aldığı yol y (m)"><TextInput type="number" step="0.01" value={s.aldigiYol ?? ''} onChange={(v) => set({ aldigiYol: v })} /></Field>
+        <Field label="Yolun zamanı t (s)"><TextInput type="number" step="0.01" value={s.yolunZamani ?? ''} onChange={(v) => set({ yolunZamani: v })} /></Field>
+        <Field label="Temel kusur puanı" hint={normatif !== null ? `Boşsa normatif kurallardan: ${formatNumberTR(normatif, 1)}` : 'Normatif kurallar doldurulunca otomatik gelir'}><TextInput type="number" value={s.temelKusurPuani ?? ''} onChange={(v) => set({ temelKusurPuani: v })} placeholder={normatif !== null ? String(normatif) : ''} /></Field>
+      </div>
+      <Field label={`${ALT_AD[tur]} mütalaası`} className="mt-3"><TextArea value={s.muteala ?? ''} onChange={(v) => set({ muteala: v })} /></Field>
+      <div className="tablo-kap"><table className="mt-3 w-full text-sm">
+        <thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th className="py-1 pr-2">SN</th><th className="pr-2">Kaçınma manevrası</th><th className="pr-2">Puan (0–5)</th><th className="pr-2">Durum</th><th className="pr-2 text-right">Kusur</th><th>Mütalaa</th></tr></thead>
+        <tbody>{SENARYOLAR.senaryolar.map((ad, k) => (
+          <tr key={k} className="border-t border-krem-200 align-top">
+            <td className="py-1 pr-2">{k + 1}</td><td className="pr-2">{ad}</td>
+            <td className="pr-2"><Segmented options={['0', '1', '2', '3', '4', '5']} value={String(s.senaryoPuanlari?.[k] ?? 0)} onChange={(v) => set({ senaryoPuanlari: dizi<number | null>(s.senaryoPuanlari, k, Number(v) || 0, 0) })} size="xs" /></td>
+            <td className="pr-2 text-xs font-semibold">{r.senaryolar[k]?.durum ?? 'KAZADAN KAÇINAMAZ'}</td>
+            <td className="pr-2 text-right font-mono text-xs">{formatNumberTR(Number(r.senaryolar[k]?.kusur || 0), 1)}</td>
+            <td><TextInput value={s.senaryoMutealalari?.[k] ?? ''} onChange={(v) => set({ senaryoMutealalari: dizi(s.senaryoMutealalari, k, v, '') })} className="!py-1 !text-xs" /></td>
+          </tr>
+        ))}</tbody>
+      </table></div>
+      <Field label="Sonuç mütalaası" className="mt-3"><TextArea value={s.sonucMuteala ?? ''} onChange={(v) => set({ sonucMuteala: v })} /></Field>
+    </section>
   )
 }
 
@@ -133,7 +188,7 @@ function KacinmaPage() {
 /** Sürücünün normatif ihlalleri ve kaçınma senaryolarına dağılımı (öneri bilirkişi onayıyla uygulanır) */
 function NormatifOzet({ bag, index, puanlar, onUygula }: { bag: ReturnType<typeof surucuNormatifBagi> | undefined; index: number; puanlar: (number | null)[]; onUygula: (p: number[]) => void }) {
   if (!bag || !bag.ihlaller.length) return (
-    <p className="mt-3 rounded-lg bg-krem/60 px-3 py-2 text-xs text-gri" data-testid={`kacinma-normatif-yok-${index}`}>Bu sürücü için normatif kural ihlali işaretlenmemiş. <Link className="text-camgobegi underline" to={`/analiz/surucu/${index + 1}#normatif-surucu-${index}`}>Sürücüler › Normatif kurallar</Link> doldurulunca ihlal puanları kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir.</p>
+    <p className="mt-3 rounded-lg bg-krem/60 px-3 py-2 text-xs text-gri" data-testid={`kacinma-normatif-yok-${index}`}>Bu sürücü için normatif kural ihlali işaretlenmemiş. <Link className="text-camgobegi underline" to={`/analiz/normatif/surucu#normatif-surucu-${index}`}>7. Normatif Kurallar › Sürücü</Link> doldurulunca ihlal puanları kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir.</p>
   )
   const oneriler = bag.senaryolar.map((s, k) => s.oneri ?? Number(puanlar[k] ?? 0))
   const farkli = bag.senaryolar.some((s, k) => s.oneri !== null && s.oneri !== Number(puanlar[k] ?? 0))

@@ -87,7 +87,8 @@ describe('Durum kural profilleri', () => {
     expect(decideStatus(yol, 'yetersiz').durum).toBe('İNCELENMELİ')
     expect(decideStatus(arac, 'Yetersiz').durum).toBe('ÖZEL İSTEMLİ')
     expect(decideStatus(arac, 'Belirsiz').durum).toBe('İNCELEMELİ')
-    expect(decideStatus(kisi, 'Belirsiz').durum).toBe('ÖZEL İSTEMLİ')
+    expect(decideStatus(kisi, 'Belirsiz').durum).toBe('İNCELENMELİ') // 22.12.2026 kararı
+    expect(decideStatus(kisi, 'Davranış').durum).toBe('ÖZEL İSTEMLİ')
     expect(decideStatus(yol, 'Yapıldı').defined).toBe(false)
     expect(decideStatus(arac, 'Davranış').defined).toBe(false)
     expect(decideStatus(yol, 'Davranış').durum).toBe('İNCELENMELİ')
@@ -113,12 +114,12 @@ describe('Bağımlılık grafiği', () => {
 })
 
 describe('Kütüphane bütünlüğü', () => {
-  it('v1: 178 etken (105 canlı) + ST-02: 94 etken (93 canlı; v2 84 + ST.02 kitabından 10 yeni); kimlikler benzersiz', () => {
+  it('v1: 178 etken (122 canlı; 22.12.2026: yaya ve yolcu taslakları açıldı) + ST-02: 94 etken (93 canlı; v2 84 + ST.02 kitabından 10 yeni); kimlikler benzersiz', () => {
     expect(ALL_FACTORS.length).toBeGreaterThanOrEqual(170 + 84)
     expect(new Set(ALL_FACTORS.map((f) => f.id)).size).toBe(ALL_FACTORS.length)
     const v1 = ALL_FACTORS.filter((f) => f.template !== 'st02')
     const live = v1.filter((f) => !f.draft)
-    expect(live.length).toBe(105)
+    expect(live.length).toBe(122)
     for (const f of live) expect(f.libraryRowCount ?? 0).toBeGreaterThan(0)
     const st02 = ALL_FACTORS.filter((f) => f.template === 'st02')
     expect(st02.length).toBe(94)

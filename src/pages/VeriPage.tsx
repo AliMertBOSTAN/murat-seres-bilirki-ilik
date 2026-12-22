@@ -190,7 +190,7 @@ export function VeriPage() {
     if (slot) ham = labelSet.labels[+slot[1] - 1] || ham
     const label = slot ? cumleDuzeni(ham) : alanEtiketi(f.path, ham)
     const col = f.kind === 'scalar' || f.kind === 'derived' || f.kind === 'mirror' ? 'D' : ENTITY_COL(f, Number(/\[(\d+)\]/.exec(path)?.[1] ?? 0))
-    const source = legacy ? `Tanım ek alanı (satır ${f.v1Row})` : `Grş 1!${col}${f.row}`
+    const source = legacy ? `Tanım ek alanı (satır ${f.v1Row})` : f.row ? `Grş 1!${col}${f.row}` : undefined
     // Taraflar: tarih alanları takvimden; taraf alanlarına "+" ile birden fazla kişi
     if (slot) {
       if (/TARİH/i.test(ham)) return <Field label={label} bilgi={bilgi} source={source}><TextInput type="date" value={String(value ?? '').slice(0, 10)} onChange={set} /></Field>
@@ -311,15 +311,15 @@ export function VeriPage() {
               {rows.filter((f) => f.kind !== 'header' && f.path && !ADRES_BLOGU.has(f.path) && !YAN_YANA_IKINCI.has(f.path) && f.path !== MRT_YOLU).map((f) => YAN_YANA[f.path]
                 // 3.1 Yolun sınıfı | 3.3 Yolun tipi yan yana (iki sütun)
                 ? (() => { const g = rows.find((x) => x.path === YAN_YANA[f.path]); return (
-                    <div key={f.row} className="grid gap-4 sm:col-span-2 sm:grid-cols-2" data-testid={`yan-yana-${f.path}`}>
+                    <div key={f.path} className="grid gap-4 sm:col-span-2 sm:grid-cols-2" data-testid={`yan-yana-${f.path}`}>
                       <AlanKutusu f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>
                       {g && <AlanKutusu f={g} path={withIdx(g.path)}>{renderField(g, withIdx(g.path))}</AlanKutusu>}
                     </div>) })()
                 : f.path === 'dosya.il'
                 ? <KazaYeriGirisi key="kaza-yeri-adres" kutu={(p, node) => <AlanKutusu f={{ path: p }} path={p}>{node}</AlanKutusu>} />
                 : f.path === 'guzergah.dikey'
-                  ? <Fragment key={f.row}><AlanKutusu f={f} path={f.path}>{renderField(f, f.path)}</AlanKutusu><div className="sm:col-span-2 lg:col-span-3"><EgimTahmini /></div></Fragment>
-                : <AlanKutusu key={f.row} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
+                  ? <Fragment key={f.path}><AlanKutusu f={f} path={f.path}>{renderField(f, f.path)}</AlanKutusu><div className="sm:col-span-2 lg:col-span-3"><EgimTahmini /></div></Fragment>
+                : <AlanKutusu key={f.path} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
             </div>
             {ekGruplari(false)}
             {tab === 'yer-zaman' && <KgmKaraNoktaGirisi />}

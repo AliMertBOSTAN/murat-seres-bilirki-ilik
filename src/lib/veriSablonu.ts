@@ -16,6 +16,7 @@
  *   Listeler        her sütun bir seçenek listesi (başlık = Dosya/varlık sayfalarındaki "Liste" değeri)
  * Çoklu değerler " ; " ile ayrılır. Boş hücre "girilmedi" demektir.
  */
+import { somutListesi, tedbirListesi } from '@/engine/st02'
 import { kemerSablonAlanlari } from '@/modules/emniyet-kemeri/alanlar'
 import { fizyoSablonAlanlari } from '@/modules/surucu-fizyo/alanlar'
 import { ILLER } from '@/data/reference'
@@ -150,7 +151,7 @@ export function kartSatirlari(c: CaseData, defs: FactorDef[]): { st02: (string |
           (st?.delilKodlari ?? []).join(AYIRAC), str(e?.muteala ?? ''), str(e?.sorumlu ?? ''), str(e?.hakimSavciTespit ?? ''), ...ekb])
       } else {
         out.v1.push([...ortak, str(e?.selectedValue ?? '') || girdi, str(e?.incelemeDurumu ?? ''), str(e?.muteala ?? ''), str(e?.sorumlu ?? ''), str(e?.hakimSavciTespit ?? ''),
-          (e?.tespit?.yontemler ?? []).join(AYIRAC), str(e?.tespit?.delilKodu ?? ''), str(e?.tespit?.dogrulama ?? ''), ...ekb])
+          (e?.tespit?.yontemler ?? []).join(AYIRAC), str(e?.tespit?.delilKodu ?? ''), str(e?.tespit?.dogrulama ?? ''), ...ekb, str(e?.st02?.derece ?? ''), somutListesi(e?.st02).join(AYIRAC), tedbirListesi(e?.st02).join(AYIRAC)])
       }
     }
   }
@@ -159,7 +160,7 @@ export function kartSatirlari(c: CaseData, defs: FactorDef[]): { st02: (string |
 const EK_BILIRKISI_SUTUNLARI = ['Ek Bilirkişi İhtiyacı', 'Ek Bilirkişi Gerekçesi']
 const KART_ORTAK = ['Kart Kimliği', 'Bölüm', 'No', 'Başlık', 'Varlık No']
 export const KART_ST02_BASLIK = [...KART_ORTAK, 'Açılma Koşulu', 'Değer / Sınıf', 'Nedensellik Derecesi', 'İnceleme Durumu', 'Somut Tespitler', 'Tedbirler', 'Delil Kodları', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', ...EK_BILIRKISI_SUTUNLARI]
-export const KART_V1_BASLIK = [...KART_ORTAK, 'Değer / Sınıf', 'İnceleme Durumu', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', 'Tespit Yöntemleri', 'Tespit Delil Kodu', 'Tespit Doğrulama', ...EK_BILIRKISI_SUTUNLARI]
+export const KART_V1_BASLIK = [...KART_ORTAK, 'Değer / Sınıf', 'İnceleme Durumu', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', 'Tespit Yöntemleri', 'Tespit Delil Kodu', 'Tespit Doğrulama', ...EK_BILIRKISI_SUTUNLARI, 'Nedensellik Derecesi', 'Somut Tespitler', 'Tedbirler']
 
 /** Çalışma kitabının sayfaları (dizi dizisi). Dışa aktarma ve örnek dosya üretimi bunu kullanır. */
 export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?: Record<string, unknown>): Record<string, (string | number)[][]> {
@@ -360,9 +361,13 @@ export function sheetsToCase(XLSX: typeof import('xlsx'), wb: { Sheets: Record<s
     } else {
       const inc = str(r['İnceleme Durumu']).trim()
       const yont = split(r['Tespit Yöntemleri'])
-      if (!ekBilirkisi.length && !inc && !deger && !ortak.muteala && !ortak.sorumlu && !yont.length) continue
+      // Kişi kartlarının araç kartıyla ortak bölümleri (22.12.2026)
+      const derece = str(r['Nedensellik Derecesi']).trim(), somut = split(r['Somut Tespitler']), tedbir = split(r['Tedbirler'])
+      const kisiSt = derece || somut.length || tedbir.length ? { derece, somutTespitler: somut, somutTespit: somut.join('; '), tedbirler: tedbir, tedbir: tedbir.join('; ') } : null
+      if (!ekBilirkisi.length && !inc && !deger && !ortak.muteala && !ortak.sorumlu && !yont.length && !kisiSt) continue
       e = { factorId: id, entityIndex: idx, incelemeDurumu: inc, ...ortak, tespit: { yontemler: yont, delilKodu: str(r['Tespit Delil Kodu']) || null, puanlar: [], dogrulama: str(r['Tespit Doğrulama']) || null } }
       if (deger) e.selectedValue = deger
+      if (kisiSt) e.st02 = kisiSt
     }
     entries.push(e)
   }

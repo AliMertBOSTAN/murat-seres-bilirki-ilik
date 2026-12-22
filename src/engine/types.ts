@@ -131,6 +131,10 @@ export interface FactorDef {
   extraBlocks: { label: string; row?: number; source?: Source | null; sampleValue?: unknown }[]
   texts?: Record<string, string>
   showInReport: boolean
+  /** Rapora yalnız kartta bir şey girilmişse alınır (boş yaya / yolcu başlıkları raporu uzatmasın) */
+  doluysaRaporda?: boolean
+  /** Kişi kartının başında gösterilen Veri Girişi alanları (ör. "suruculer[].boy") */
+  veriAlanlari?: string[]
   /** Grup içi sıra (Ayarlar); yoksa paket sırası kullanılır. */
   order?: number
   draft: boolean

@@ -13,6 +13,10 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { StatusChip } from '@/ui/StatusChip'
 import { Badge, ComboInput, Drawer, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
 import { cn } from '@/ui/cn'
+import { CokluSecim } from '@/ui/CokluSecim'
+import { somutListesi, tedbirListesi } from '@/engine/st02'
+import { kartVerisi, kisiTuruMu } from '@/lib/kisiVerisi'
+import type { St02Entry } from '@/engine/types'
 import { KartEtkiliUyari } from './EtkiliUyari'
 import { ProvenancePanel } from './ProvenancePanel'
 import { ModuleSuggestionStrip } from './ModuleSuggestionStrip'
@@ -61,7 +65,27 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
   const ek = def.ekDosya as { on?: string }
   if (ek.on === 'sorumlu') warnings.push('Ek dosya işareti bu kartta Sorumlu alanına göre açılır.')
   const draft = def.draft
+  // Sürücü / yolcu / yaya kartı: araç kartıyla aynı bölümler (22.12.2026). Durumu yine İnceleme Durumu belirler; derece bilgi olarak rapora girer.
+  const kisi = kisiTuruMu(def.perEntity)
+  const st: St02Entry = entry?.st02 ?? {}
+  const patchSt = (p: Partial<St02Entry>) => patch({ st02: { ...st, ...p } })
   const code = def.displayCode || ''
+
+  const tanimBolumu = (
+        <div>
+      <button className="flex w-full items-center justify-between text-left" onClick={() => setOpenAciklama((v) => !v)}>
+        <span className="etiket">{kisi ? '1. Tanım ve nedensellik' : 'Açıklama ve Nedensellik'} <span className="ml-1 font-normal normal-case tracking-normal text-gri">(kütüphaneden{def.textLevel === 'option' ? ', seçeneğe özel' : def.textLevel === 'factor' ? ', etkene özel' : ''})</span></span>
+        <span className="text-xs text-gri">{openAciklama ? '▾' : '▸'}</span>
+      </button>
+      {openAciklama && (
+        <div className="mt-2 space-y-2 text-sm leading-relaxed">
+          <TextBlock label={kisi ? 'Tanım' : 'Açıklama'} text={result.aciklama} />
+          <TextBlock label={kisi ? '3. Nedensellik tanımı' : 'Nedensellik'} text={result.nedensellik} />
+          {result.extra.map((e, i) => <TextBlock key={i} label={e.label} text={e.text} />)}
+        </div>
+      )}
+    </div>
+  )
 
   return (
     <article id={`kart-${def.id}-${entityIndex ?? 0}`} className={cn('kart overflow-hidden', draft && 'border-dashed')}>
@@ -90,9 +114,11 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
       <div className="grid gap-4 px-4 py-4 lg:grid-cols-[1.1fr_1fr]">
         {/* Sol: değer, inceleme, kazada durumu, metinler */}
         <div className="space-y-4">
+          {kisi && <KartVerisi def={def} entityIndex={entityIndex} />}
+          {kisi && tanimBolumu}
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <div className="mb-1 flex items-center justify-between"><span className="etiket">{def.subTitle || 'Değer'}</span>{isInput && <Badge tone="cam" title={settings.showExcelRefs ? `Kaynak: ${vs.cell}` : 'Veri Girişi sayfasından gelir'}>{settings.showExcelRefs ? "Grş 1'den" : 'Veri Girişi'}</Badge>}</div>
+              <div className="mb-1 flex items-center justify-between"><span className="etiket">{kisi ? `5. Durum sınıflandırması${def.subTitle ? ` — ${def.subTitle}` : ''}` : def.subTitle || 'Değer'}</span>{isInput && <Badge tone="cam" title={settings.showExcelRefs ? `Kaynak: ${vs.cell}` : 'Veri Girişi sayfasından gelir'}>{settings.showExcelRefs ? "Grş 1'den" : 'Veri Girişi'}</Badge>}</div>
               {isInput ? (
                 <Link to={`/dosya/veri#${inputPath}`} className="input block truncate bg-krem text-left hover:border-camgobegi" title={`${INPUT_LABELS[vs.path ?? ''] ?? vs.path} alanına git`}>{result.valueText || <span className="text-gri">— Veri Girişi'nde doldurulmamış —</span>}</Link>
               ) : valueOptions.length ? (
@@ -103,7 +129,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
               {def.ekDosya.kind === 'manual' && <div className="mt-2"><span className="etiket">Alt seçim</span><TextInput value={entry?.altSecim ?? ''} onChange={(v) => patch({ altSecim: v })} placeholder={excelText(def.ekDosya.value)} /></div>}
             </div>
             <div>
-              <span className="etiket mb-1 block">İnceleme Durumu</span>
+              <span className="etiket mb-1 block">{kisi ? <>7. İnceleme Durumu <span className="font-normal normal-case tracking-normal text-gri">(durumu belirler)</span></> : 'İnceleme Durumu'}</span>
               <Segmented options={INCELEME_DURUMLARI} value={(entry?.incelemeDurumu as typeof INCELEME_DURUMLARI[number]) ?? ''} onChange={(v) => patch({ incelemeDurumu: v })} size="xs" />
             </div>
           </div>
@@ -113,19 +139,17 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
             <p className="mt-1 text-sm">{result.kazadaDurumu || <span className="text-gri">—</span>}</p>
           </div>
 
-          <div>
-            <button className="flex w-full items-center justify-between text-left" onClick={() => setOpenAciklama((v) => !v)}>
-              <span className="etiket">Açıklama ve Nedensellik <span className="ml-1 font-normal normal-case tracking-normal text-gri">(kütüphaneden{def.textLevel === 'option' ? ', seçeneğe özel' : def.textLevel === 'factor' ? ', etkene özel' : ''})</span></span>
-              <span className="text-xs text-gri">{openAciklama ? '▾' : '▸'}</span>
-            </button>
-            {openAciklama && (
-              <div className="mt-2 space-y-2 text-sm leading-relaxed">
-                <TextBlock label="Açıklama" text={result.aciklama} />
-                <TextBlock label="Nedensellik" text={result.nedensellik} />
-                {result.extra.map((e, i) => <TextBlock key={i} label={e.label} text={e.text} />)}
+          {kisi && (
+            <div className="rounded-lg border border-krem-200 bg-white p-3">
+              <span className="etiket mb-1 block">4. Nedensellik derecesi <span className="font-normal normal-case tracking-normal text-gri">(rapora yazılır, durumu değiştirmez)</span></span>
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Nedensellik derecesi">
+                {listItems('st02-derece', settings.listOverrides).map((d) => <button key={d} type="button" aria-pressed={st.derece === d} onClick={() => patchSt({ derece: st.derece === d ? '' : d })}
+                  className={cn('rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors max-sm:min-h-11 max-sm:px-3.5 max-sm:text-xs', st.derece === d ? 'border-transparent bg-lacivert text-white shadow' : 'border-krem-200 bg-white text-lacivert hover:border-camgobegi')}>{d}</button>)}
               </div>
-            )}
-          </div>
+            </div>
+          )}
+
+          {!kisi && tanimBolumu}
 
           <MutalaaAlani def={def} entityIndex={entityIndex} entry={entry} result={result} />
 
@@ -135,11 +159,17 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
         {/* Sağ: tespit, sorumlu, ekler, uyarılar */}
         <div className="space-y-4">
           <ModuleSuggestionStrip def={def} entityIndex={entityIndex} result={result} entry={entry} />
+          {kisi && (
+            <div className="rounded-lg border border-krem-200 bg-white p-3">
+              <CokluSecim label="6. Somut tespitler" items={[]} value={somutListesi(st)} onChange={(l) => patchSt({ somutTespitler: l, somutTespit: l.join('; ') })} placeholder="Elle tespit ekle…" emptyText="Hazır liste yok; tespiti elle ekleyin." unitLabel="tespit seçili" />
+              <CokluSecim label="8. Tedbir alma durumu" items={[]} value={tedbirListesi(st)} onChange={(l) => patchSt({ tedbirler: l, tedbir: l.join('; ') })} placeholder="Elle tedbir ekle…" emptyText="Hazır liste yok; tedbiri elle ekleyin." unitLabel="tedbir seçili" />
+            </div>
+          )}
           <div className="rounded-lg border border-krem-200 bg-white p-3">
             <span className="etiket mb-2 block">Tespit Yöntemi<ListeBaglantisi liste="tespit-yontemi" /></span>
             <YontemSecimi secenekler={yontemList} value={yontemleriOku(tespit.yontemler)} onChange={(y) => patch({ tespit: { ...tespit, yontemler: y } })} />
             <div className="mt-3">
-              <DelilSecici def={def} label="Delil kodu" value={delilKodlariOku(tespit.delilKodu)} onChange={(list) => patch({ tespit: { ...tespit, delilKodu: delilKodlariYaz(list) } })} />
+              <DelilSecici def={def} label={kisi ? 'Delil kodlaması' : 'Delil kodu'} value={delilKodlariOku(tespit.delilKodu)} onChange={(list) => patch({ tespit: { ...tespit, delilKodu: delilKodlariYaz(list) } })} />
             </div>
             <div className="mt-2">
               <span className="etiket">Puan</span>
@@ -173,6 +203,22 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
         {!libRows && <p className="text-sm text-gri">Yükleniyor…</p>}
       </Drawer>
     </article>
+  )
+}
+
+/** Kartın ilk bölümü: Veri Girişi'nden gelen bilgi (değiştirmek için alana gidilir) */
+function KartVerisi({ def, entityIndex }: { def: FactorDef; entityIndex: number | null }) {
+  const c = useCaseStore((s) => s.caseData)
+  const alanlar = useMemo(() => kartVerisi(c, def, entityIndex), [c, def, entityIndex])
+  if (!alanlar.length) return null
+  return (
+    <div className="rounded-lg border border-camgobegi/30 bg-camgobegi-100/40 px-3 py-2" data-testid="kart-verisi">
+      <span className="etiket">Veri Girişi'nden gelen bilgi</span>
+      <dl className="mt-1 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
+        {alanlar.map((a) => <div key={a.yol} className="min-w-0"><dt className="text-[11px] text-gri">{a.etiket}</dt>
+          <dd><Link to={`/dosya/veri#${a.yol}`} className="text-lacivert underline-offset-2 hover:underline" title="Veri Girişi'ndeki alana git">{a.metin || <span className="text-gri">— girilmemiş —</span>}</Link></dd></div>)}
+      </dl>
+    </div>
   )
 }
 

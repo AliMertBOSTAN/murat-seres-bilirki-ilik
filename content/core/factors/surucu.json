@@ -160,7 +160,11 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 6
+   "libraryRowCount": 6,
+   "veriAlanlari": [
+    "suruculer[].cinsiyet",
+    "suruculer[].dogumTarihi"
+   ]
   },
   {
    "id": "surucu.boyu-kilosu-ten-rengi",
@@ -333,7 +337,12 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 7
+   "libraryRowCount": 7,
+   "veriAlanlari": [
+    "suruculer[].boy",
+    "suruculer[].kilo",
+    "suruculer[].tenGozRengi"
+   ]
   },
   {
    "id": "surucu.surucunun-son-saglik-tarihi",
@@ -677,7 +686,11 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "veriAlanlari": [
+    "suruculer[].ogrenim",
+    "suruculer[].meslek"
+   ]
   },
   {
    "id": "surucu.surucu-reaksiyon-suresi",
@@ -1021,7 +1034,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "veriAlanlari": [
+    "suruculer[].psikoFizikselSuphe"
+   ]
   },
   {
    "id": "surucu.ticari-resmi-arac-kullanma-ehliyeti",
@@ -1190,7 +1206,12 @@
     "tespit": null,
     "sorumlu": null
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "veriAlanlari": [
+    "suruculer[].belgeDurumu",
+    "suruculer[].belgeNo",
+    "suruculer[].adaylik"
+   ]
   },
   {
    "id": "surucu.surucu-ozel-izinli",
@@ -1534,7 +1555,11 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "veriAlanlari": [
+    "suruculer[].koruyucuTertibat",
+    "suruculer[].ozelTertibat"
+   ]
   },
   {
    "id": "surucu.surucu-guzergah-formu",
@@ -1878,7 +1903,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "veriAlanlari": [
+    "suruculer[].koruyucuTertibat"
+   ]
   },
   {
    "id": "surucu.surucunun-alkol-kontrolu",
@@ -2050,7 +2078,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "veriAlanlari": [
+    "suruculer[].alkol"
+   ]
   },
   {
    "id": "surucu.surucunun-beklenmedik-davranislari",
@@ -2738,7 +2769,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 28
+   "libraryRowCount": 28,
+   "veriAlanlari": [
+    "suruculer[].egitim"
+   ]
   },
   {
    "id": "surucu.carpmadan-sonra-surucu-durumu",
@@ -2910,7 +2944,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 19
+   "libraryRowCount": 19,
+   "veriAlanlari": [
+    "suruculer[].kazaSonucu"
+   ]
   },
   {
    "id": "surucu.carpmadan-sonra-surucu-hastane-deyse-elbisesi-pantolon-rengi-kriminal-112-dr-beyani",
@@ -3426,7 +3463,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "veriAlanlari": [
+    "suruculer[].belgeDurumu"
+   ]
   },
   {
    "id": "surucu.surucunun-daha-once-kazasi-varmi",

@@ -65,7 +65,8 @@ export function varlikSil(c: CaseData, kind: EntityKind, index: number, perEntit
 
   const m = c.modules as Record<string, Nesne | undefined>
   const kacinma = m['kacinma-mutalaa'], sor = m.sorumluluk, iz = m['iz-analizi']
-  if (kind === 'suruculer' && Array.isArray(kacinma?.suruculer)) m['kacinma-mutalaa'] = { ...kacinma, suruculer: kacinma.suruculer.filter((_, i) => i !== index) }
+  // Kaçınma senaryoları: suruculer / yayalar / yolcular dizileri aynı sırayla tutulur
+  if (kacinma && Array.isArray(kacinma[kind])) m['kacinma-mutalaa'] = { ...kacinma, [kind]: (kacinma[kind] as unknown[]).filter((_, i) => i !== index) }
   if (sor && (tur === 'surucu' || tur === 'yaya')) {
     const taraf = (k: string) => { const x = new RegExp(`^${tur}-(\\d+)$`).exec(k); if (!x) return k; const y = kay(Number(x[1])); return y === null ? null : `${tur}-${y}` }
     m.sorumluluk = { ...sor, ...(sor.taraflar ? { taraflar: anahtarlar(sor.taraflar as Nesne, taraf) } : {}), ...(Array.isArray(sor.cikarilanlar) ? { cikarilanlar: (sor.cikarilanlar as string[]).flatMap((k) => taraf(k) ?? []) } : {}) }

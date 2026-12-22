@@ -66,8 +66,9 @@
     "Yetersiz": "İNCELENMELİ",
     "Aranmadı": "ETKEN DEĞİL",
     "Yok": "ETKEN",
-    "Belirsiz": "ÖZEL İSTEMLİ",
-    "Var": "ETKEN DEĞİL"
+    "Belirsiz": "İNCELENMELİ",
+    "Var": "ETKEN DEĞİL",
+    "Davranış": "ÖZEL İSTEMLİ"
    },
    "else": "FALSE",
    "rawKeys": {
@@ -85,7 +86,8 @@
     "5",
     "6",
     "9Y"
-   ]
+   ],
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "st02",

@@ -59,9 +59,14 @@ export function modulYeri(m: ModuleDefinition, order: string[]): string {
 /** Ayarlarda açık ve rapor bölümü olan modüller (kayıt defteri sırası). */
 export const raporModulleri = (settings: Pick<Settings, 'enabledModules'>) => MODULE_DEFS.filter((m) => settings.enabledModules.includes(m.manifest.id) && m.ReportSection && m.manifest.reportSections?.length)
 
+/** Kartta bilirkişinin girdiği bir şey var mı (boş başlıklar rapora alınmaz: FactorDef.doluysaRaporda) */
+const kartDolu = (k: EvaluatedCard) => {
+  const e = k.entry, s = e?.st02
+  return !!(e && (e.incelemeDurumu || e.muteala || !bos(e.selectedValue) || e.ekler?.length || s?.derece || s?.somutTespitler?.length || s?.tedbirler?.length || e.tespit?.yontemler?.some(Boolean)))
+}
 /** Rapora girebilecek kartlar, grup başına (raporSirasi sırasıyla; boş gruplar yok). */
 export function raporGruplari(all: Map<string, EvaluatedCard>, settings: Settings, order = raporSirasi(settings)) {
-  return order.map((g) => ({ g, cards: [...all.values()].filter((k) => k.def.group === g && (settings.reportShowDrafts || !k.def.draft) && k.def.showInReport !== false || (k.def.group === g && settings.reportShowDrafts && k.def.draft)) })).filter((x) => x.cards.length)
+  return order.map((g) => ({ g, cards: [...all.values()].filter((k) => k.def.group === g && (!k.def.doluysaRaporda || kartDolu(k))).filter((k) => k.def.group === g && (settings.reportShowDrafts || !k.def.draft) && k.def.showInReport !== false || (k.def.group === g && settings.reportShowDrafts && k.def.draft)) })).filter((x) => x.cards.length)
 }
 
 const YER_ZAMAN_LABEL: Record<string, string> = Object.fromEntries((INPUT_FIELDS.grs1 as { path: string; label: string; section: string }[]).filter((f) => f.section === 'yer-zaman').map((f) => [f.path, f.label]))
@@ -135,6 +140,20 @@ export function raporEkleri(c: CaseData, kartlar: EvaluatedCard[]): { ogeler: Ra
 /** Rapor seçim panelinde Ekler kutusu gösterilsin mi (rapora eklenecek en az bir ek var mı) */
 export const rapordaEkVar = (c: CaseData, kartlar: EvaluatedCard[]) => raporEkleri(c, kartlar).ogeler.length > 0
 
+/** 7. Normatif Kurallar bölümleri; bölümü (sürücüler, yayalar, yol…) rapordan çıkarılan kapsam alınmaz */
+function normatifBolumleri(c: CaseData, dahil: (id: string) => boolean): RaporBolumu[] {
+  const out: RaporBolumu[] = []
+  for (const [g, liste] of [['surucu', c.suruculer], ['yaya', c.yayalar], ['yolcu', c.yolcular]] as const) {
+    if (!dahil(g)) continue
+    const ek = ENTITY_KINDS.find((e) => e.kind === ENTITY_KIND_BY_FACTOR[g])
+    ;(liste as Record<string, unknown>[]).forEach((ent, idx) => { if (normatifRaporVar(g, ent.normatif)) out.push({ tur: 'normatif', g, idx, ek, kapsam: g, veri: ent.normatif }) })
+  }
+  if (dahil('yol-elemanlari') && normatifRaporVar('dosya', c.normatif)) out.push({ tur: 'normatif', g: 'yol-elemanlari', idx: null, ek: undefined, kapsam: 'dosya', veri: c.normatif })
+  return out
+}
+/** Normatif bölümünün başlığı (A4 ve DOCX) */
+export const normatifBasligi = (b: Extract<RaporBolumu, { tur: 'normatif' }>) => `7. Normatif Kurallar — ${b.kapsam === 'dosya' ? 'Kurum / Kuruluş (yol ve çevre)' : `${b.ek?.singular ?? ''} ${b.idx! + 1}`}`
+
 /** Raporun bölüm planı (sıra ve dahil olma koşulları). */
 export function raporPlani(c: CaseData, settings: Settings, all: Map<string, EvaluatedCard>, secim: RaporSecimi): RaporBolumu[] {
   const dahil = (id: string) => bolumDahil(secim.bolumler, id)
@@ -166,15 +185,10 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
       for (const idx of idxs) {
         const list = cards.filter((k) => (k.entityIndex ?? 0) === (idx ?? 0) && visible(k) && kartDahil(k))
         if (list.length) out.push({ tur: 'kartlar', g, idx, ek, list })
-        // Normatif kurallar (SRNK / YYNK01): ilgili sürücü / yayanın kartlarının ardından
-        if ((g === 'surucu' || g === 'yaya' || g === 'yolcu') && idx !== null) {
-          const ent = (g === 'surucu' ? c.suruculer : g === 'yaya' ? c.yayalar : c.yolcular)[idx] as Record<string, unknown> | undefined
-          if (ent && normatifRaporVar(g, ent.normatif)) out.push({ tur: 'normatif', g, idx, ek, kapsam: g, veri: ent.normatif })
-        }
       }
     }
-    // Yol ve çevre normatif kuralları (dosya düzeyi): 2. Yol Elemanları'nın ardından
-    if (g === 'yol-elemanlari' && dahil(g) && normatifRaporVar('dosya', c.normatif)) out.push({ tur: 'normatif', g, idx: null, ek: undefined, kapsam: 'dosya', veri: c.normatif })
+    // 7. Normatif Kurallar: 6. Yayalar'ın ardından, menüdeki sırayla (sürücü, yaya, yolcu, kurum / kuruluş)
+    if (g === 'yaya') out.push(...normatifBolumleri(c, dahil))
     out.push(...modulSonra(g).map(modul))
   }
   // Sonuçtan önce gelen modül bölümleri (ör. Kusur Oranları ve Mütalaa — yalnız modülde "Rapora ekle" açıksa)

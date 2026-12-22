@@ -1,3 +1,4 @@
+import { kartVerisi, type KisiBilgisi } from '@/lib/kisiVerisi'
 import { EGIM_KARTI, egimNotu } from './egim'
 import { mutalaaTaslagi, takdirCumlesi } from '@/lib/mutalaaTaslagi'
 import { useMemo } from 'react'
@@ -14,7 +15,7 @@ import { buildSummary } from './summary'
 
 export const keyOf = (factorId: string, idx: number | null | undefined) => `${factorId}#${idx ?? 0}`
 
-export interface EvaluatedCard { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; result: FactorResult; /** Önizlemede düzeltilmiş tespit cümlesi (yoksa kayıttan kurulur) */ tespitMetni?: string }
+export interface EvaluatedCard { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; result: FactorResult; /** Önizlemede düzeltilmiş tespit cümlesi (yoksa kayıttan kurulur) */ tespitMetni?: string; /** Karta bağlı Veri Girişi bilgileri (kişi kartları) */ veri?: KisiBilgisi[] }
 
 /** Paket içindeki grup içi sıra (1'den başlar); `order` verilmemişse bu kullanılır. */
 export const PACKAGE_ORDER: Map<string, number> = (() => {
@@ -90,6 +91,7 @@ export function evaluateAll(caseData: CaseData, settings: Settings): Map<string,
       if (def.kosul && !kosulAcik(def, out.get(keyOf(def.kosul.ebeveyn, idx)))) continue // seçime bağlı ayrıntı kartı kapalı
       const entry = findEntry(caseData.factorEntries, def.id, idx)
       const k: EvaluatedCard = { def, entityIndex: idx, entry, result: evaluateFactor(def, entry, ctx) }
+      if (def.veriAlanlari?.length) k.veri = kartVerisi(caseData, def, idx)
       if (def.id === EGIM_KARTI && k.result.st02) { const not = egimNotu(caseData); if (not) k.result = { ...k.result, st02: { ...k.result.st02, egimNotu: not } } }
       // Hazır mütalaa: metin kayıtta değil, güncel seçimlerden kurulur
       if (entry?.mutalaaTaslak) k.entry = { ...entry, muteala: mutalaaTaslagi(k, entry.mutalaaTaslak, takdirCumlesi(caseData.dosya, settings.textOverrides)).metin }

@@ -18,7 +18,7 @@ import { esitlemeyiBaslat } from '@/lib/caseSync'
 import { ekEsitlemesiniBaslat } from '@/lib/ekDepo'
 import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
 import { mahkemeTamAdi } from '@/lib/mahkeme'
-import { KUSUR_YOLU, raporMenusu, type NavItem } from '@/layout/raporMenusu'
+import { raporMenusu, type NavItem } from '@/layout/raporMenusu'
 
 interface NavGroup { title: string; items: NavItem[] }
 
@@ -95,7 +95,7 @@ export function AppShell() {
   const groups: NavGroup[] = veriGirisi ? [dosyaGrubu, { title: 'Atama', items: [{ to: '/atama', label: 'Bilirkişiye Ata ve Atadıklarım' }] }] : [
     dosyaGrubu,
     { title: 'Rapor', items: raporItems },
-    { title: 'Modüller', items: MODULES.filter((m) => !(m.id === 'sorumluluk' && raporItems.some((x) => x.to === KUSUR_YOLU))).map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: modulAdi(m.name), badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
+    { title: 'Modüller', items: MODULES.filter((m) => !raporItems.some((x) => x.to === m.pages[0]?.route)).map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: modulAdi(m.name), badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
     ...(settings.showDrafts ? [{ title: 'Taslak gruplar', items: taslakGruplar.map((g) => ({ to: `/analiz/grup/${g}`, label: GROUP_TITLES[g] ?? g })) }] : []),
     { title: 'Kontrol ve Çıktı', items: [{ to: '/bag-haritasi', label: 'Bağ Haritası ve Kontroller' }, { to: '/rapor/onizleme', label: 'Rapor Önizleme' }, ...(isAdmin ? [{ to: '/ayarlar', label: 'Ayarlar' }] : [])] },
   ]
@@ -214,6 +214,10 @@ const MENU_ACIKLAMA: [RegExp, string][] = [
   [/^\/analiz\/grup\/surucu|^\/analiz\/surucu/, 'Sürücülere ait maddeler: belge, alkol, dikkat, kural ihlalleri.'],
   [/^\/analiz\/grup\/yolcu|^\/analiz\/yolcu/, 'Yolculara ait maddeler.'],
   [/^\/analiz\/grup\/yaya|^\/analiz\/yaya/, 'Yayalara ait maddeler.'],
+  [/^\/analiz\/normatif/, 'Sürücü, yaya, yolcu, kurum ve kuruluşun uyması gereken kurallar; ihlaller puanlanır.'],
+  [/^\/modul\/kacinma/, 'Kazadan kaçınma senaryoları: sola, sağa, durma, ileri ve normatif hız; her taraf için ayrı.'],
+  [/^\/modul\/sucun-nevi/, 'Her taraf için suçun nevi soruları ve kaza hareketleri; kusur hesabındaki çarpanı belirler.'],
+  [/^\/modul\/sorumluluk/, 'Tespitler, bilirkişi kanaati ve kusur oranları bir arada.'],
   [/^\/modul\//, 'Hesap modülü: girdiler Veri Girişi\'nden gelir; sonuçlar ilgili kartlara öneri olarak ve rapora bölüm olarak eklenir.'],
   [/^\/bag-haritasi/, 'Kartların hangi veriden beslendiğini ve eksik / tutarsız alanları gösterir.'],
   [/^\/rapor\/onizleme/, 'Raporun A4 görünümü: bölümleri seçin, eksikleri tamamlayın, PDF / DOCX / UYAP çıktısı alın.'],

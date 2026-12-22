@@ -37,6 +37,17 @@ build_content.py sonunda çalışır; tek başına da çalıştırılabilir (`py
 
 19.12.2026 — Mahkeme listesine CUMHURİYET BAŞSAVCILIĞI
   Taraf başlıklarında (Tanımlar.xlsx E24) savcılık sütunu var ama mahkeme listesinde savcılık yoktu; seçilemiyordu.
+
+22.12.2026 — Sürücü / yolcu / yaya durum kuralı ("kisi" profili)
+  Excel'de "Belirsiz" ÖZEL İSTEMLİ veriyordu, "Davranış" için kural yoktu (FALSE). Test geri bildirimi: ÖZEL İSTEMLİ
+  "Davranış"a atanır; "Belirsiz", yol ve çevre kartlarındaki gibi İNCELENMELİ olur. Excel formülü (excelFormula) kaynak
+  bilgisi olarak değişmeden durur.
+
+22.12.2026 — Yolcu ve yaya kartlarının sırası (test geri bildirimi)
+  Yolcu: Adı Soyadı ve T.C. Nosu başa alınır; "a. Maddesi" ve "Baba Adı" kaldırılır (legacy); sonraki dört kartın başlığı ve
+  içeriği boşaltılır (kart kimlikleri durur, ileride doldurulabilir; eski başlık `eskiBaslik` alanında saklanır).
+  Yaya: Baba Adı kaldırılır; T.C. Nosu, Adı Soyadı ve Cinsiyeti başa alınır; kalan kartların hepsi görünür.
+  Yaya Veri Girişi: "sorumluluğunu kuran illiyet" kartına (6.16) kadar olan başlıkların alanları vardır, sonrakilerin yoktur.
 """
 import json
 import os
@@ -137,6 +148,158 @@ def apply(note=print):
     _rapor_turu(note)
     _uzmanlik(note)
     _gorevlendirme_tarihi(note)
+    _kisi_profili(note)
+    _kisi_kartlari(note)
+    _yaya_alanlari(note)
+    _kart_veri_alanlari(note)
+
+
+KISI_KARAR = "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+KISI_KART_DUZENI = {
+    "yolcu": {
+        "bas": ["yolcu.adi-soyadi", "yolcu.t-c-nosu"],
+        "kaldir": ["yolcu.a-maddesi", "yolcu.baba-adi"],
+        "bosalt": [
+            "yolcu.yolcuda-inis-binis-anindaki-hareketler-oturma-esnasinda-yer-degistirme",
+            "yolcu.ayakta-durma-veya-kalkmaya-calisma-hareketleri",
+            "yolcu.yolcunun-aractan-inme-binme-kurallarina-uymamasi",
+            "yolcu.elinde-veya-kucaginda-tuttugu-esyanin-hareket-ettirici-etkisi",
+        ],
+        "hepsiGorunur": False,
+    },
+    "yaya": {
+        "bas": ["yaya.t-c-nosu", "yaya.adi-soyadi", "yaya.cinsiyeti"],
+        "kaldir": ["yaya.baba-adi"],
+        "bosalt": [],
+        "hepsiGorunur": True,
+    },
+}
+# KART_VERI_ALANLARI: kişi kartının başında gösterilen Veri Girişi alanları (FactorDef.veriAlanlari)
+YAYA_YENI_ALANLAR = [
+    # (yol, etiket)
+    ("boy", "YAYANIN BOYU (cm)"),
+    ("kilo", "YAYANIN KİLOSU (kg)"),
+    ("carpilmaNoktasi", "YAYANIN ÇARPILMA NOKTASI"),
+    ("saglikDurumu", "YAYANIN SAĞLIK DURUMU"),
+    ("kazadakiIzler", "YAYANIN KAZADAKİ İZLERİ"),
+    ("tespitler", "YAYA TESPİTLERİ"),
+    ("sorumlulukKuranIlliyet", "YAYANIN SORUMLULUĞUNU KURAN İLLİYET"),
+]
+VERI_KOKU = {"surucu": "suruculer", "yolcu": "yolcular", "yaya": "yayalar"}
+KART_VERI_ALANLARI = {
+    "surucu.surucunun-cinsiyeti-yasi": ["cinsiyet", "dogumTarihi"],
+    "surucu.boyu-kilosu-ten-rengi": ["boy", "kilo", "tenGozRengi"],
+    "surucu.egitimi-calistigi-kurumu-veya-kurulusu-meslegi-gorevi": ["ogrenim", "meslek"],
+    "surucu.psikoteknik": ["psikoFizikselSuphe"],
+    "surucu.ticari-resmi-arac-kullanma-ehliyeti": ["belgeDurumu", "belgeNo", "adaylik"],
+    "surucu.surucu-kisisel-koruyucu-ekipmanlari": ["koruyucuTertibat", "ozelTertibat"],
+    "surucu.emniyet-kemeri": ["koruyucuTertibat"],
+    "surucu.surucunun-alkol-kontrolu": ["alkol"],
+    "surucu.src-tasidigi-yolcu-yuk-hakkinda-egitimi-mevcutmu": ["egitim"],
+    "surucu.carpmadan-sonra-surucu-durumu": ["kazaSonucu"],
+    "surucu.surucunun-surucu-belgesi-herhangi-bir-suctan-geri-alinma-islemi-varmi": ["belgeDurumu"],
+    "yolcu.adi-soyadi": ["adSoyad"],
+    "yolcu.t-c-nosu": ["tckn"],
+    "yolcu.yolcunun-yasi": ["dogumTarihi"],
+    "yolcu.yolcunun-bulundugu-arac": ["aractaYer"],
+    "yolcu.yolcunun-emniyet-kemeri": ["guvenlikEkipmani"],
+    "yolcu.carpmadan-sonra-yolcularin-durumu": ["kazaSonucu"],
+    "yolcu.yolcu-oturma-pozisyonu-ve-sirt-dayama-durumu-durumu": ["aractaYer"],
+    "yaya.t-c-nosu": ["tckn"],
+    "yaya.adi-soyadi": ["adSoyad"],
+    "yaya.cinsiyeti": ["cinsiyet"],
+    "yaya.dogum-tarihi-yasi": ["dogumTarihi"],
+    "yaya.yayanin-boyu": ["boy"],
+    "yaya.yayanin-kilosu": ["kilo"],
+    "yaya.yayanin-giysi-rengi": ["giysi"],
+    "yaya.yayanin-carpilma-noktasi": ["carpilmaNoktasi"],
+    "yaya.yayanin-alkol-durumu": ["alkol"],
+    "yaya.yayanin-saglik-durumu": ["saglikDurumu"],
+    "yaya.carpmadan-sonra-yayalarin-durumu": ["kazaSonucu"],
+    "yaya.yayanin-kazadaki-izleri": ["kazadakiIzler"],
+    "yaya.yaya-tespitleri": ["tespitler"],
+    "yaya.yaya-ihlalleri": ["kurallar", "kusurlar"],
+    "yaya.kaza-oncesi-aani-ve-sonrasi-hareketi": ["kazaOncesiHareket"],
+    "yaya.yayanin-sorumlulugunu-kuran-illiyet": ["sorumlulukKuranIlliyet"],
+}
+
+
+def _kisi_profili(note):
+    raw, data = _oku("content/core/rules/status-profiles.json")
+    liste = data if isinstance(data, list) else data.get("profiles", data)
+    profiller = liste if isinstance(liste, list) else list(liste.values())
+    p = next(x for x in profiller if isinstance(x, dict) and x.get("id") == "kisi")
+    p["mapping"]["Davranış"] = "ÖZEL İSTEMLİ"
+    p["mapping"]["Belirsiz"] = "İNCELENMELİ"
+    p["urunSahibiKarari"] = KISI_KARAR
+    if _yaz("content/core/rules/status-profiles.json", raw, data):
+        note("[ürün sahibi] kisi profili: Davranış → ÖZEL İSTEMLİ, Belirsiz → İNCELENMELİ")
+
+
+def _kisi_kartlari(note):
+    for grup, d in KISI_KART_DUZENI.items():
+        rel = f"content/core/factors/{grup}.json"
+        raw, data = _oku(rel)
+        by_id = {f["id"]: f for f in data["factors"]}
+        for fid in d["kaldir"]:
+            by_id[fid]["legacy"] = True
+            by_id[fid]["urunSahibiKarari"] = KISI_KARAR
+        for fid in d["bas"]:
+            by_id[fid]["draft"] = False
+            by_id[fid].update(showInReport=True, doluysaRaporda=True)
+            by_id[fid]["urunSahibiKarari"] = KISI_KARAR
+        for fid in d["bosalt"]:
+            f = by_id[fid]
+            if "eskiBaslik" not in f:
+                f["eskiBaslik"] = f["title"]
+            f.update(title=f"{f['displayCode']} (Boş başlık)", subTitle="", aranan="", fields={}, texts={}, options=[], extraBlocks=[], showInReport=False, doluysaRaporda=True,
+                     kazadaDurumu={"kind": "none"}, degerDurum=None, urunSahibiKarari=KISI_KARAR)
+        if d["hepsiGorunur"]:
+            for f in data["factors"]:
+                if not f.get("legacy") and f.get("draft"):
+                    f["draft"] = False
+                    f.update(showInReport=True, doluysaRaporda=True)
+            # Kaynakta 9.9'un alt maddesiydi (9.9.2); alkol durumundan ayrı bir başlık olarak numaralanır
+            by_id["yaya.yayanin-saglik-durumu"]["displayCode"] = "9.9b."
+        bas = [by_id[i] for i in d["bas"]]
+        data["factors"] = bas + [f for f in data["factors"] if f["id"] not in d["bas"]]
+        if _yaz(rel, raw, data):
+            note(f"[ürün sahibi] {grup}: kart sırası, kaldırılan ve boşaltılan kartlar güncellendi")
+
+
+def _kart_veri_alanlari(note):
+    for grup, kok in VERI_KOKU.items():
+        rel = f"content/core/factors/{grup}.json"
+        raw, data = _oku(rel)
+        for f in data["factors"]:
+            alanlar = KART_VERI_ALANLARI.get(f["id"])
+            if alanlar:
+                f["veriAlanlari"] = [f"{kok}[].{a}" for a in alanlar]
+        if _yaz(rel, raw, data):
+            note(f"[ürün sahibi] {grup}: kartlar Veri Girişi alanlarına bağlandı")
+    # Bölüm dizini: taslak sayıları
+    raw, data = _oku("content/core/factors/index.json")
+    for g in data["groups"]:
+        if g["group"] in VERI_KOKU:
+            g["drafts"] = sum(1 for f in by_id_all(g["group"]) if f.get("draft"))
+    if _yaz("content/core/factors/index.json", raw, data):
+        note("[ürün sahibi] bölüm dizini: taslak sayıları güncellendi")
+
+
+def _yaya_alanlari(note):
+    raw, data = _oku("content/core/input-fields.json")
+    mevcut = {f.get("path") for f in data["grs1"]}
+    son = max(i for i, f in enumerate(data["grs1"]) if str(f.get("path", "")).startswith("yayalar[]."))
+    ornek = data["grs1"][son]
+    yeni = []
+    for ad, etiket in YAYA_YENI_ALANLAR:
+        yol = f"yayalar[].{ad}"
+        if yol in mevcut:
+            continue
+        yeni.append({**ornek, "row": None, "path": yol, "label": etiket, "labelSource": None, "listId": None, "options": None, "st02FactorId": None, "urunSahibiKarari": KISI_KARAR})
+    data["grs1"][son + 1:son + 1] = yeni
+    if _yaz("content/core/input-fields.json", raw, data):
+        note("[ürün sahibi] input-fields: yaya alanları eklendi")
 
 
 CINSIYET_LISTESI = "grs-1-i137-m137"

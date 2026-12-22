@@ -111,7 +111,17 @@ const ALT_BASLIK: Record<NormatifKapsam, string> = {
 
 const BASLIK: Record<NormatifKapsam, string> = { surucu: 'Sürücü Normatif Kuralları', yaya: 'Yaya Normatif Kuralları', yolcu: 'Yolcu Normatif Kuralları', dosya: 'Yol ve Çevre Normatif Kuralları' }
 
-export function NormatifPanel({ kapsam, index }: { kapsam: NormatifKapsam; index: number | null }) {
+/** 7. bölümün alt modülleri (menü sırası). Kurum ve kuruluş, yol ve çevre listelerini paylaşır: pano sahibi kuruluşlar (elektrik, PTT) ayrı, gerisi kurum. */
+export const NORMATIF_ALT = [
+  { id: 'surucu', ad: 'Sürücü' }, { id: 'yaya', ad: 'Yaya' }, { id: 'yolcu', ad: 'Yolcu' }, { id: 'kurum', ad: 'Kurum' }, { id: 'kurulus', ad: 'Kuruluş' },
+] as const
+export type NormatifAlt = (typeof NORMATIF_ALT)[number]['id']
+const KURULUS_LISTELERI = new Set(['cvnk-elektrik-panosu', 'cvnk-ptt-panosu'])
+const KURUM_BASLIK = { kurum: 'Kurum Normatif Kuralları (yol, işaretleme, çevre)', kurulus: 'Kuruluş Normatif Kuralları (elektrik, PTT panoları)' }
+
+/** kurum: yalnız dosya kapsamında; listelerin kurum ya da kuruluş bölümünü gösterir (veri ortak durur) */
+export function NormatifPanel({ kapsam, index, kurum }: { kapsam: NormatifKapsam; index: number | null; kurum?: 'kurum' | 'kurulus' }) {
+  const bizim = (l: NormatifListe) => !kurum || KURULUS_LISTELERI.has(l.id) === (kurum === 'kurulus')
   const c = useCaseStore((s) => s.caseData)
   const setField = useCaseStore((s) => s.setField)
   const ov = useSettingsStore((s) => s.settings.normatifOverrides)
@@ -120,8 +130,8 @@ export function NormatifPanel({ kapsam, index }: { kapsam: NormatifKapsam; index
   const [acik, setAcik] = useState(true)
   const yol = normatifYolu(kapsam, index)
   const veri = normalizeVeri(kapsam, getPath(c, yol))
-  const tum = listelerOf(kapsam, ov)
-  const secili = seciliListeler(kapsam, veri, ov)
+  const tum = listelerOf(kapsam, ov).filter(bizim)
+  const secili = seciliListeler(kapsam, veri, ov).filter(bizim)
   const save = (v: NormatifVeri) => setField(yol, v)
   const yolHizi = (c.kazaYeri as Record<string, unknown>).azamiHiz
   const ent = kapsam === 'dosya' ? null : (getPath(c, yol.replace(/\.normatif$/, '')) as Record<string, unknown> | undefined)
@@ -129,13 +139,13 @@ export function NormatifPanel({ kapsam, index }: { kapsam: NormatifKapsam; index
   const toplamlar = secili.map((l) => hesaplaListe(l, veri.kayit?.[l.id], yolHizi)).filter((r) => r.islem > 0)
   const eklenebilir = tum.filter((l) => !secili.some((s) => s.id === l.id))
   return (
-    <section className="kart mt-6 overflow-hidden" id={`normatif-${kapsam}-${index ?? 0}`}>
+    <section className="kart mt-6 overflow-hidden" id={`normatif-${kurum ?? kapsam}-${index ?? 0}`}>
       <header className={cn('bg-white/60', acik && 'border-b border-krem-200')}>
         <button type="button" aria-expanded={acik} onClick={() => setAcik((v) => !v)}
           className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-left hover:bg-krem/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-camgobegi/40">
           <span className="min-w-0 flex-1">
             <span className="flex flex-wrap items-center gap-2">
-              <span role="heading" aria-level={3} className="font-display text-lg font-semibold leading-tight text-lacivert">{BASLIK[kapsam]}</span>
+              <span role="heading" aria-level={3} className="font-display text-lg font-semibold leading-tight text-lacivert">{kurum ? KURUM_BASLIK[kurum] : BASLIK[kapsam]}</span>
               {secili.length > 1 && <Badge tone="gri">{secili.length} liste</Badge>}
             </span>
             <span className="mt-0.5 block text-xs text-gri">{ad ? <><b className="font-medium text-lacivert/80">{ad}</b> · </> : ''}{ALT_BASLIK[kapsam]}</span>

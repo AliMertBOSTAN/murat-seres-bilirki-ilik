@@ -8,6 +8,8 @@ import { VeriPage } from '@/pages/VeriPage'
 import { AciklamalarPage } from '@/pages/AciklamalarPage'
 import { EkBilirkisiPage } from '@/pages/EkBilirkisiPage'
 import { FactorGroupPage } from '@/pages/FactorGroupPage'
+import { NormatifPage } from '@/pages/NormatifPage'
+import { sucunNeviModule } from '@/modules/sorumluluk'
 import { SonucPage } from '@/pages/SonucPage'
 import { MODULE_BY_ID } from '@/modules/registry'
 import { ModulePage } from '@/pages/ModulePage'
@@ -49,9 +51,13 @@ export const router = createBrowserRouter([
       { path: 'analiz/surucu/:n', element: <GroupRoute group="surucu" /> },
       { path: 'analiz/yolcu/:n', element: <GroupRoute group="yolcu" /> },
       { path: 'analiz/yaya/:n', element: <GroupRoute group="yaya" /> },
+      { path: 'analiz/normatif', element: <NormatifPage /> },
+      { path: 'analiz/normatif/:kisi', element: <NormatifPage /> },
       { path: 'analiz/grup/:group', element: <FactorGroupPage /> },
       { path: 'analiz/grup/:group/:n', element: <FactorGroupPage /> },
       { path: 'modul/kacinma', element: <ModulePage module={MODULE_BY_ID.get('kacinma-mutalaa')} /> },
+      { path: 'modul/kacinma/:kisi', element: <ModulePage module={MODULE_BY_ID.get('kacinma-mutalaa')} /> },
+      { path: 'modul/sucun-nevi', element: <ModulePage module={sucunNeviModule} /> },
       { path: 'modul/gunes', element: <ModulePage module={MODULE_BY_ID.get('gunes-etkenligi')} /> },
       { path: 'modul/gunes/:alt', element: <ModulePage module={MODULE_BY_ID.get('gunes-etkenligi')} /> },
       // eski bağlantı: Zaman–Mesafe Analizi → Görüş – Fren İzi – Hız (1. Kazanın Yeri sayfası)

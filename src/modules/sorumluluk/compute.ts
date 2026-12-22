@@ -101,10 +101,12 @@ export function normatifOzeti(c: CaseData, kapsam: NormatifKapsam, index: number
 }
 
 /** Kaçınma temel kusur puanı (19!AR12): elle girilmişse o, değilse sürücünün normatif kural toplamı (SRNK!AS47). */
-export function kacinmaTemel(c: CaseData, i: number, settings: Settings): number | null {
-  const ks = ((c.modules['kacinma-mutalaa'] ?? {}) as KacinmaData).suruculer?.[i]
-  return num(ks?.temelKusurPuani) ?? normatifOzeti(c, 'surucu', i, settings).toplam
+export function kacinmaTemel(c: CaseData, i: number, settings: Settings, tur: KacinmaKisi = 'surucu'): number | null {
+  const ks = ((c.modules['kacinma-mutalaa'] ?? {}) as KacinmaData)[KACINMA_ANAHTAR[tur]]?.[i]
+  return num(ks?.temelKusurPuani) ?? normatifOzeti(c, tur, i, settings).toplam
 }
+export type KacinmaKisi = 'surucu' | 'yaya' | 'yolcu'
+export const KACINMA_ANAHTAR = { surucu: 'suruculer', yaya: 'yayalar', yolcu: 'yolcular' } as const
 
 export interface Taraf {
   key: string; tur: TarafTuru; ad: string; altBilgi: string
@@ -130,7 +132,7 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
     const ks = kac.suruculer?.[i] ?? {}
     const temel = num(ks.temelKusurPuani) ?? no.toplam
     const r = computeSurucuKacinma({ aldigiYol: num(ks.aldigiYol), yolunZamani: num(ks.yolunZamani), temelKusurPuani: temel, senaryoPuanlari: ks.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })
-    if (no.toplam === null && num(ks.temelKusurPuani) === null) uy.push('Normatif kurallar doldurulmamış (Sürücü sayfası › Normatif kurallar).')
+    if (no.toplam === null && num(ks.temelKusurPuani) === null) uy.push('Normatif kurallar doldurulmamış (7. Normatif Kurallar › Sürücü).')
     if (!doluMu(ks.senaryoPuanlari ?? [])) uy.push('Kazadan kaçınma senaryoları puanlanmamış: kaçınma puanı 0 (Excel SKKİ ile aynı).')
     const kd = num(girdi.kd) ?? no.kd
     ham.push({ key, tur: 'surucu', ad: String(s.adi ?? '').trim() || `${i + 1}. Sürücü`, altBilgi: [`${i + 1}. sürücü`, c.araclar[surucununAraci(c, i) ?? -1]?.plaka].filter(Boolean).join(' · '),
@@ -142,17 +144,19 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
     const key = `kurum-${i}`, girdi = g(key), uy: string[] = []
     const r = computeKurumKacinma({ temelKusur: num(k.temelKusur), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
     if (num(k.temelKusur) === null) uy.push('Kurumun temel kusur puanı girilmemiş (Kazadan Kaçınma › Sorumlu kurum).')
-    ham.push({ key, tur: 'kurum', ad: String(k.kurum ?? '').trim() || `${i + 1}. Kurum`, altBilgi: [k.sube, k.zilyetlik].filter(Boolean).join(' · ') || 'Sorumlu kurum / zilyet',
+    ham.push({ key, tur: 'kurum', ad: String(k.kurum ?? '').trim() || `${i + 1}. ${k.tur === 'kurulus' ? 'Kuruluş' : 'Kurum'}`, altBilgi: [k.sube, k.zilyetlik].filter(Boolean).join(' · ') || (k.tur === 'kurulus' ? 'Sorumlu kuruluş' : 'Sorumlu kurum / zilyet'),
       N: num(k.temelKusur), S: r.AR, Skaynak: `Taban ${num(k.temelKusur) ?? '—'} × bilgi süresi (${k.bilgiSuresi || 'Belirsiz'})`,
       kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : 'yok (Excel: kurumlarda KD yok)', dahil: girdi.dahil ?? true, uyarilar: uy, girdi })
   })
-  // Yayalar: Excel KNAT'ta yaya satırı yok — normatif (YYNK) toplamı doğrudan S
+  // Yayalar: Excel KNAT'ta yaya satırı yok — kaçınma senaryoları puanlandıysa kaçınma puanı, yoksa normatif (YYNK) toplamı S olur
   c.yayalar.forEach((y, i) => {
     const key = `yaya-${i}`, girdi = g(key)
     const no = normatifOzeti(c, 'yaya', i, settings)
-    if (no.toplam === null && num(girdi.S) === null) return
+    const ky = kac.yayalar?.[i]
+    const kacinma = doluMu(ky?.senaryoPuanlari ?? []) ? computeSurucuKacinma({ aldigiYol: num(ky?.aldigiYol), yolunZamani: num(ky?.yolunZamani), temelKusurPuani: kacinmaTemel(c, i, settings, 'yaya'), senaryoPuanlari: ky?.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan }).toplamKusur : null
+    if (no.toplam === null && num(girdi.S) === null && kacinma === null) return
     ham.push({ key, tur: 'yaya', ad: String((y as Record<string, unknown>).adSoyad ?? '').trim() || `${i + 1}. Yaya`, altBilgi: `${i + 1}. yaya`,
-      N: no.toplam, S: num(girdi.S) ?? no.toplam ?? 0, Skaynak: num(girdi.S) !== null ? 'elle' : 'Yaya normatif toplamı (Excel KNAT\'ta yaya satırı yok)',
+      N: no.toplam, S: num(girdi.S) ?? kacinma ?? no.toplam ?? 0, Skaynak: num(girdi.S) !== null ? 'elle' : kacinma !== null ? 'Kazadan kaçınma senaryoları' : 'Yaya normatif toplamı (Excel KNAT\'ta yaya satırı yok)',
       kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : '—', dahil: girdi.dahil ?? true, uyarilar: [], girdi })
   })
   // Ek taraflar (yolcu, kurum, diğer): S elle

@@ -11,11 +11,12 @@ import type { SummaryRow } from '@/engine/summary'
 import { groupTitle } from '@/engine/selectors'
 import { CONTENT_VERSION, effectiveEvidenceCodes, type EvidenceCode } from '@/content'
 import { tespitCumlesi } from './tespit'
+import { somutListesi, tedbirListesi } from '@/engine/st02'
 import { eqTR, formatDateTR } from '@/engine/excel-compat'
 import { bicimliAciklama } from './aciklamaMetinleri'
 import { normatifRaporModeli } from '@/components/NormatifPanel'
 import { keyOf } from '@/engine/selectors'
-import { fotoEtiketi, fotoNoMetni, tarafSatirlari, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
+import { fotoEtiketi, fotoNoMetni, normatifBasligi, tarafSatirlari, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
 import { kurumSatiri, mahkemeRaporAdi, mahkemeSablonuMu, mahkemeYerZaman, sablonluRaporPlani } from './mahkemeSablonu'
 import { satirlariDuzelt, type EkYazi } from './onizlemeDuzeni'
 import { boyutMetni } from './ekler'
@@ -28,10 +29,21 @@ export type DocxBlok = RaporBlok | { tur: 'kapak'; metin: string; boyut: 'buyuk'
   | { tur: 'gorseller'; ogeler: { id: string; etiket: string; w?: number; h?: number }[] }
 export interface RaporOzeti { rows: Pick<SummaryRow, 'title' | 'durum' | 'muteala' | 'entityIndex'>[]; etken: number; incelenmeli: number; count?: number }
 
+/** Sürücü / yolcu / yaya kartında araç kartıyla ortak bölümler ve Veri Girişi bilgisi (A4 ve DOCX ortak; boş olanlar yazılmaz) */
+export function kisiKartiSatirlari(k: EvaluatedCard): { bas: [string, string][]; son: [string, string][] } {
+  const s = k.entry?.st02
+  const dolu = (x: [string, string][]) => x.filter(([, v]) => v)
+  return {
+    bas: dolu([['Veri Girişi bilgisi', (k.veri ?? []).filter((x) => x.metin).map((x) => `${x.etiket}: ${x.metin}`).join(' · ')]]),
+    son: k.result.st02 ? [] : dolu([['Nedensellik derecesi', s?.derece ?? ''], ['Somut tespitler', somutListesi(s ?? {}).join('; ')], ['Tedbir alma durumu', tedbirListesi(s ?? {}).join('; ')]]),
+  }
+}
+
 /** Kart bloğu satırları ([etiket, değer]; boş değerler atlanır). kisa: Aranmadı kartı kısa gösterimi (Ayarlar). */
 export function kartSatirlari(k: EvaluatedCard, kisa = false, delilKodlari: EvidenceCode[] = []): [string, string][] {
   const r = k.result, e = k.entry
   const sorumlu = [e?.sorumlu, e?.hakimSavciTespit].filter(Boolean).join(' · ')
+  const kisi = kisiKartiSatirlari(k)
   const rows: [string, string, boolean?][] = r.st02 ? [
     ['1. Tanım', r.aciklama, true], ['3. Nedensellik tanımı', r.nedensellik, true],
     ['5. Durum sınıflandırması', [r.valueText, r.st02.sinifAciklama].filter(Boolean).join(' — ')],
@@ -39,7 +51,7 @@ export function kartSatirlari(k: EvaluatedCard, kisa = false, delilKodlari: Evid
     ['6. Somut tespit', [r.st02.somutKod, r.st02.somutTespit].filter(Boolean).join(' — ')], ['7. İnceleme durumu', [r.st02.incelemeKod, r.st02.incelemeDurumu].filter(Boolean).join(' — '), true], ['8. Tedbir alma durumu', [r.st02.tedbirKod, r.st02.tedbir].filter(Boolean).join(' — '), true], ['Delil kodları', r.st02.delilKodlari, true], ['Yaklaşık eğim (not)', r.st02.egimNotu ?? '', true],
     ...(r.st02.tamamlayici ?? []).map((t): [string, string, boolean] => [`Tamamlayıcı (${t.baslik}${t.ad ? ` — ${t.ad}` : ''})`, [t.aciklama, t.nedensellik, t.sorun, t.sonuc].filter(Boolean).join(' '), true]),
     ['Mütalaa', e?.muteala ?? '', true], ['Sorumlu', sorumlu, true], ['Ek dosya', r.ekDosyaBayragi],
-  ] : [[k.def.subTitle || 'Değer', r.valueText], ['Kazada Durumu', r.kazadaDurumu], ['İnceleme Durumu', r.incelemeDurumu], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'], ['Açıklama', r.aciklama, true], ['Nedensellik', r.nedensellik, true], ['Müteala', e?.muteala ?? '', true], ['Sorun açıklama', r.sorunAciklama, true],
+  ] : [...kisi.bas, [k.def.subTitle || 'Değer', r.valueText], ['Kazada Durumu', r.kazadaDurumu], ['İnceleme Durumu', r.incelemeDurumu], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'], ['Açıklama', r.aciklama, true], ['Nedensellik', r.nedensellik, true], ['Müteala', e?.muteala ?? '', true], ['Sorun açıklama', r.sorunAciklama, true], ...kisi.son.map(([l, v]): [string, string, boolean] => [l, v, true]),
     ['Tespit Yöntemi', k.tespitMetni ?? tespitCumlesi(e?.tespit, delilKodlari), true], ['Sorumlu', sorumlu, true]]
   return rows.filter(([, v, uzun]) => v && !(kisa && uzun)).map(([l, v]): [string, string] => [l, String(v)])
 }
@@ -111,7 +123,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         }
         break
       case 'normatif':
-        out.push({ tur: 'baslik', metin: b.baslik ? b.baslik : b.kapsam === 'dosya' ? `${groupTitle(settings, b.g)} · Yol ve çevre normatif kuralları` : `${groupTitle(settings, b.g)} — ${b.ek?.singular ?? ''} ${b.idx! + 1} · Normatif kurallar` },
+        out.push({ tur: 'baslik', metin: b.baslik ?? normatifBasligi(b) },
           ...normatifRaporModeli(b.kapsam, b.veri, yolHizi, settings.normatifOverrides as Record<string, { ad?: string }> | undefined))
         break
       case 'ekler': {

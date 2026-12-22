@@ -54,15 +54,15 @@ describe('Kazadan Kaçınma ↔ sürücü normatif kuralları', () => {
     const c = dosya({ [hiz.key]: 'Hayır' })
     c.modules['kacinma-mutalaa'] = { suruculer: [{ senaryoPuanlari: [0, 0, 2, 0, 2] }] }
     const v = kacinmaRaporVerisi(c, DEFAULT_SETTINGS)
-    expect(v.suruculer[0].senaryolar[2].join(' ')).toMatch(/Normatif: 1 madde/)
-    expect(v.suruculer[0].dayanak).toMatch(/İhlal edilen normatif kurallar/)
-    expect(v.suruculer[0].dayanak).toMatch(/3, 5\. senaryo/)
+    expect(v.kisiler[0].senaryolar[2].join(' ')).toMatch(/Normatif: 1 madde/)
+    expect(v.kisiler[0].dayanak).toMatch(/İhlal edilen normatif kurallar/)
+    expect(v.kisiler[0].dayanak).toMatch(/3, 5\. senaryo/)
   })
   it('normatif ihlal yoksa rapor tablosu eskisi gibi (ek sütun ve paragraf yok)', () => {
     const c = dosya({})
     c.modules['kacinma-mutalaa'] = { suruculer: [{}] }
     const v = kacinmaRaporVerisi(c, DEFAULT_SETTINGS)
-    expect(v.suruculer[0].senaryolar[0]).toHaveLength(4)
-    expect(v.suruculer[0].dayanak).toBe('')
+    expect(v.kisiler[0].senaryolar[0]).toHaveLength(4)
+    expect(v.kisiler[0].dayanak).toBe('')
   })
 })

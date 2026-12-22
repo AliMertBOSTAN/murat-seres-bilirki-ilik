@@ -3,6 +3,98 @@
  "version": "2.0.0",
  "factors": [
   {
+   "id": "yolcu.adi-soyadi",
+   "group": "yolcu",
+   "displayCode": "8.1.",
+   "title": "8.1. Adı Soyadı",
+   "subTitle": "",
+   "aranan": "",
+   "perEntity": "yolcu",
+   "sourceRef": {
+    "sheet": null,
+    "library": {
+     "sheet": "Tanım",
+     "cell": "B1512"
+    },
+    "layout": "?"
+   },
+   "valueSource": {
+    "kind": "cardSelect"
+   },
+   "statusProfile": "kisi",
+   "ekDosya": {
+    "kind": "rule",
+    "hideWhen": [
+     "Aranmadı"
+    ],
+    "kod": "",
+    "metin": ""
+   },
+   "kazadaDurumu": {
+    "kind": "none"
+   },
+   "textLevel": "factor",
+   "fields": {},
+   "options": [],
+   "extraBlocks": [],
+   "texts": {},
+   "showInReport": true,
+   "draft": false,
+   "excelSample": null,
+   "libraryRowCount": 1,
+   "doluysaRaporda": true,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py",
+   "veriAlanlari": [
+    "yolcular[].adSoyad"
+   ]
+  },
+  {
+   "id": "yolcu.t-c-nosu",
+   "group": "yolcu",
+   "displayCode": "8.2.",
+   "title": "8.2  T.C. Nosu",
+   "subTitle": "",
+   "aranan": "",
+   "perEntity": "yolcu",
+   "sourceRef": {
+    "sheet": null,
+    "library": {
+     "sheet": "Tanım",
+     "cell": "B1513"
+    },
+    "layout": "?"
+   },
+   "valueSource": {
+    "kind": "cardSelect"
+   },
+   "statusProfile": "kisi",
+   "ekDosya": {
+    "kind": "rule",
+    "hideWhen": [
+     "Aranmadı"
+    ],
+    "kod": "",
+    "metin": ""
+   },
+   "kazadaDurumu": {
+    "kind": "none"
+   },
+   "textLevel": "factor",
+   "fields": {},
+   "options": [],
+   "extraBlocks": [],
+   "texts": {},
+   "showInReport": true,
+   "draft": false,
+   "excelSample": null,
+   "libraryRowCount": 1,
+   "doluysaRaporda": true,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py",
+   "veriAlanlari": [
+    "yolcular[].tckn"
+   ]
+  },
+  {
    "id": "yolcu.yolcunun-yasi",
    "group": "yolcu",
    "displayCode": "8.4.",
@@ -147,7 +239,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 5
+   "libraryRowCount": 5,
+   "veriAlanlari": [
+    "yolcular[].dogumTarihi"
+   ]
   },
   {
    "id": "yolcu.yolcunun-bulundugu-arac",
@@ -294,7 +389,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 7
+   "libraryRowCount": 7,
+   "veriAlanlari": [
+    "yolcular[].aractaYer"
+   ]
   },
   {
    "id": "yolcu.yolcunun-emniyet-kemeri",
@@ -441,7 +539,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 7
+   "libraryRowCount": 7,
+   "veriAlanlari": [
+    "yolcular[].guvenlikEkipmani"
+   ]
   },
   {
    "id": "yolcu.yolcununalkol-ilac-veya-uyusturucu-etkisi-altinda-kas-kontrolundeki-bozukluk",
@@ -735,7 +836,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 4
+   "libraryRowCount": 4,
+   "veriAlanlari": [
+    "yolcular[].kazaSonucu"
+   ]
   },
   {
    "id": "yolcu.yolcu-oturma-pozisyonu-ve-sirt-dayama-durumu-durumu",
@@ -882,7 +986,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 5
+   "libraryRowCount": 5,
+   "veriAlanlari": [
+    "yolcular[].aractaYer"
+   ]
   },
   {
    "id": "yolcu.a-maddesi",
@@ -923,89 +1030,9 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 1
-  },
-  {
-   "id": "yolcu.adi-soyadi",
-   "group": "yolcu",
-   "displayCode": "8.1.",
-   "title": "8.1. Adı Soyadı",
-   "subTitle": "",
-   "aranan": "",
-   "perEntity": "yolcu",
-   "sourceRef": {
-    "sheet": null,
-    "library": {
-     "sheet": "Tanım",
-     "cell": "B1512"
-    },
-    "layout": "?"
-   },
-   "valueSource": {
-    "kind": "cardSelect"
-   },
-   "statusProfile": "kisi",
-   "ekDosya": {
-    "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "kod": "",
-    "metin": ""
-   },
-   "kazadaDurumu": {
-    "kind": "none"
-   },
-   "textLevel": "factor",
-   "fields": {},
-   "options": [],
-   "extraBlocks": [],
-   "texts": {},
-   "showInReport": false,
-   "draft": true,
-   "excelSample": null,
-   "libraryRowCount": 1
-  },
-  {
-   "id": "yolcu.t-c-nosu",
-   "group": "yolcu",
-   "displayCode": "8.2.",
-   "title": "8.2  T.C. Nosu",
-   "subTitle": "",
-   "aranan": "",
-   "perEntity": "yolcu",
-   "sourceRef": {
-    "sheet": null,
-    "library": {
-     "sheet": "Tanım",
-     "cell": "B1513"
-    },
-    "layout": "?"
-   },
-   "valueSource": {
-    "kind": "cardSelect"
-   },
-   "statusProfile": "kisi",
-   "ekDosya": {
-    "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "kod": "",
-    "metin": ""
-   },
-   "kazadaDurumu": {
-    "kind": "none"
-   },
-   "textLevel": "factor",
-   "fields": {},
-   "options": [],
-   "extraBlocks": [],
-   "texts": {},
-   "showInReport": false,
-   "draft": true,
-   "excelSample": null,
-   "libraryRowCount": 1
+   "libraryRowCount": 1,
+   "legacy": true,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.baba-adi",
@@ -1046,13 +1073,15 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 1
+   "libraryRowCount": 1,
+   "legacy": true,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.yolcuda-inis-binis-anindaki-hareketler-oturma-esnasinda-yer-degistirme",
    "group": "yolcu",
    "displayCode": "8.11.",
-   "title": "8.11 Yolcuda İniş-biniş anındaki hareketler (oturma esnasında yer değiştirme)",
+   "title": "8.11. (Boş başlık)",
    "subTitle": "",
    "aranan": "",
    "perEntity": "yolcu",
@@ -1080,20 +1109,18 @@
     "kind": "none"
    },
    "textLevel": "factor",
-   "fields": {
-    "tespitYontemi": {
-     "kind": "text",
-     "text": "4. ",
-     "source": "Tanım!G1551"
-    }
-   },
+   "fields": {},
    "options": [],
    "extraBlocks": [],
    "texts": {},
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 5
+   "libraryRowCount": 5,
+   "eskiBaslik": "8.11 Yolcuda İniş-biniş anındaki hareketler (oturma esnasında yer değiştirme)",
+   "doluysaRaporda": true,
+   "degerDurum": null,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.yolcuda-inis-binis-anindaki-hareketler-oturma-esnasinda-yer-degistirme-2",
@@ -1148,7 +1175,7 @@
    "id": "yolcu.ayakta-durma-veya-kalkmaya-calisma-hareketleri",
    "group": "yolcu",
    "displayCode": "8.13.",
-   "title": "8.13.  Ayakta durma veya kalkmaya çalışma hareketleri",
+   "title": "8.13. (Boş başlık)",
    "subTitle": "",
    "aranan": "",
    "perEntity": "yolcu",
@@ -1183,13 +1210,17 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 5
+   "libraryRowCount": 5,
+   "eskiBaslik": "8.13.  Ayakta durma veya kalkmaya çalışma hareketleri",
+   "doluysaRaporda": true,
+   "degerDurum": null,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.yolcunun-aractan-inme-binme-kurallarina-uymamasi",
    "group": "yolcu",
    "displayCode": "8.14.",
-   "title": "8.14.  Yolcunun araçtan inme binme kurallarına uymaması",
+   "title": "8.14. (Boş başlık)",
    "subTitle": "",
    "aranan": "",
    "perEntity": "yolcu",
@@ -1224,13 +1255,17 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 5
+   "libraryRowCount": 5,
+   "eskiBaslik": "8.14.  Yolcunun araçtan inme binme kurallarına uymaması",
+   "doluysaRaporda": true,
+   "degerDurum": null,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.elinde-veya-kucaginda-tuttugu-esyanin-hareket-ettirici-etkisi",
    "group": "yolcu",
    "displayCode": "8.15.",
-   "title": "8.15.  Elinde veya kucağında tuttuğu eşyanın hareket ettirici etkisi",
+   "title": "8.15. (Boş başlık)",
    "subTitle": "",
    "aranan": "",
    "perEntity": "yolcu",
@@ -1265,7 +1300,11 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 7
+   "libraryRowCount": 7,
+   "eskiBaslik": "8.15.  Elinde veya kucağında tuttuğu eşyanın hareket ettirici etkisi",
+   "doluysaRaporda": true,
+   "degerDurum": null,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
   }
  ]
 }

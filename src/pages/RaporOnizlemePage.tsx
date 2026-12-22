@@ -32,7 +32,8 @@ import { formatDateTR, parseNumberTR, eqTR } from '@/engine/excel-compat'
 import { aciklamaKaydi, aciklamaParagraflari, bicimliAciklama } from '@/lib/aciklamaMetinleri'
 import { ENTITY_KINDS, type CaseData } from '@/model/case'
 import type { ModuleDefinition } from '@/modules/types'
-import { bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, modulYeri, raporModulleri, raporSirasi, raporGruplari, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, type RaporEkOgesi } from '@/lib/rapor'
+import { kisiKartiSatirlari } from '@/lib/raporModeli'
+import { normatifBasligi, bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, modulYeri, raporModulleri, raporSirasi, raporGruplari, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, type RaporEkOgesi } from '@/lib/rapor'
 import { ANA_BOLUMLER, GIRIS_YAZISI, girisYazisiVar, ICINDEKILER_BOLUMU, mahkemeSablonuMu, mahkemeYerZaman, RAPOR_DUZENI, sablonluRaporPlani, satirlar, soruListesi } from '@/lib/mahkemeSablonu'
 import { AnaBaslik, Icindekiler, MahkemeKapagi, MahkemeMetinleri, MahkemeSayfaAlti, MahkemeSayfaBasi, RaporBlokGorunumu } from '@/components/MahkemeRapor'
 import { DuzenBaglami, EkYazilar, useYerindeYaz, Yazi, YaziEkle } from '@/components/OnizlemeDuzenle'
@@ -326,7 +327,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
         <p className="mb-2 text-justify">Aşağıdaki hususlar dosya kapsamında araştırılamamış, tespit veya belirlenememiş ya da inceleme konusu dışında kalmış olup değerlendirmede bu durum dikkate alınmıştır:</p>
         <ol className="list-decimal space-y-1 pl-6 text-justify">{b.satirlar.map((s) => <li key={s.yol}>{s.cumle}</li>)}</ol>
       </div>) })
-    else if (b.tur === 'normatif') pages.push({ title: b.kapsam === 'dosya' ? `${groupTitle(settings, b.g)} · Yol ve çevre normatif kuralları` : `${groupTitle(settings, b.g)} — ${b.ek?.singular} ${b.idx! + 1} · Normatif kurallar`, logo: LOGO[b.g], body: <>{b.baslik && <h3 className="pb-1 text-[12px] font-bold">{b.baslik}</h3>}<NormatifRaporBlok kapsam={b.kapsam} veri={b.veri} yolHizi={(c.kazaYeri as Record<string, unknown>).azamiHiz} overrides={settings.normatifOverrides} /></> })
+    else if (b.tur === 'normatif') pages.push({ title: normatifBasligi(b), logo: LOGO[b.g], body: <>{b.baslik && <h3 className="pb-1 text-[12px] font-bold">{b.baslik}</h3>}<NormatifRaporBlok kapsam={b.kapsam} veri={b.veri} yolHizi={(c.kazaYeri as Record<string, unknown>).azamiHiz} overrides={settings.normatifOverrides} /></> })
   }
   plan.forEach((b, n) => {
     const yer = bolumYeri(b)
@@ -756,10 +757,13 @@ function KartBlok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
   const incelemeBos = !r.incelemeDurumu
   const mutealaBos = (r.durum === 'ETKEN' || r.durum === 'İNCELENMELİ') && !e?.muteala
   const eksikSinif = 'bg-amber-100 text-amber-900 print:bg-transparent print:text-inherit'
+  const kisi = kisiKartiSatirlari(k)
+  const satir = ([l, v]: [string, string]) => <tr key={l}><td className="w-32 border-t border-black px-2 py-0.5 font-bold">{l}</td><td colSpan={3} className="border-t border-black px-2 py-0.5">{v}</td></tr>
   return (
     <div className="mb-3 break-inside-avoid border border-black">
       <div className="flex items-center justify-between bg-gray-100 px-2 py-0.5"><b>{d.title}</b><span className="flex items-center gap-2">{r.ekDosyaBayragi && <span className="text-[10px]">{r.ekDosyaBayragi}</span>}<StatusChip value={r.durum} defined={r.durumDefined} size="sm" /></span></div>
       <table className="w-full"><tbody>
+        {kisi.bas.map(satir)}
         <tr><td className="w-32 border-t border-black px-2 py-0.5 font-bold">{d.subTitle || 'Değer'}</td><td className="border-t border-black px-2 py-0.5">{r.valueText}</td><td className="w-40 border-t border-l border-black px-2 py-0.5 font-bold">Kazada Durumu</td><td className="border-t border-black px-2 py-0.5">{Y('kazadaDurumu', r.kazadaDurumu)}</td></tr>
         <tr><td className="border-t border-black px-2 py-0.5 font-bold">İnceleme Durumu</td><td className={cn('border-t border-black px-2 py-0.5', vurgula && incelemeBos && eksikSinif)}>{vurgula && incelemeBos ? <span className="print:hidden">— doldurulmadı —</span> : r.incelemeDurumu}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Durum</td><td className="border-t border-black px-2 py-0.5">{r.durumDefined ? r.durum : '⚠ Kural tanımsız'}</td></tr>
         {!kisa && <>
@@ -768,6 +772,7 @@ function KartBlok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
           {e?.muteala && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Müteala</td><td colSpan={3} className="border-t border-black px-2 py-0.5 whitespace-pre-wrap"><Yazi yer={`muteala|${keyOf(d.id, k.entityIndex)}`} metin={e?.muteala ?? ''} bos="— doldurulmadı, yazmak için tıklayın —" satirli /></td></tr>}
           {vurgula && mutealaBos && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Müteala</td><td colSpan={3} className={cn('border-t border-black px-2 py-0.5', eksikSinif)}>{acik ? <Yazi yer={`muteala|${keyOf(d.id, k.entityIndex)}`} metin={e?.muteala ?? ''} bos="— doldurulmadı, yazmak için tıklayın —" satirli /> : <span className="print:hidden">— doldurulmadı —</span>}</td></tr>}
           {r.sorunAciklama && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Sorun açıklama</td><td colSpan={3} className="border-t border-black px-2 py-0.5">{Y('sorunAciklama', r.sorunAciklama)}</td></tr>}
+          {kisi.son.map(satir)}
           <tr><td className="border-t border-black px-2 py-0.5 font-bold">Tespit Yöntemi</td><td className="border-t border-black px-2 py-0.5">{Y('tespit', k.tespitMetni ?? tespitCumlesi(e?.tespit, delilKodlari))}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Sorumlu</td><td className="border-t border-black px-2 py-0.5">{e?.sorumlu} {e?.hakimSavciTespit && <span className="text-[10px]">· {e.hakimSavciTespit}</span>}</td></tr>
         </>}
         {showProv && <tr><td colSpan={4} className="border-t border-black px-2 py-0.5 text-[9px] text-gray-600">{r.provenance.map((p) => `${p.step}: ${p.detail}${p.source ? ` [${p.source}]` : ''}`).join(' · ')}</td></tr>}

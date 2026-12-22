@@ -6,7 +6,8 @@ import { useAllResults, keyOf, effectiveFactors, groupTitle } from '@/engine/sel
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { FactorCard } from '@/components/FactorCard'
-import { NormatifPanel } from '@/components/NormatifPanel'
+import { KisiVeriOzeti } from '@/components/KisiVeriOzeti'
+import { Link } from 'react-router-dom'
 import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import { PageHeader, Badge, Toggle, Empty } from '@/ui/primitives'
 import { BolumEtkiliOzet } from '@/components/EtkiliUyari'
@@ -82,6 +83,8 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
         </div>
       )}
 
+      {(group === 'surucu' || group === 'yaya' || group === 'yolcu') && idx !== null && <KisiVeriOzeti key={`${group}-${idx}`} tur={group} index={idx} />}
+
       {/* Kart atlama çipleri: telefonda tek satır, yatay kaydırılır (40+ çip ekranı kaplamasın); dokunma yüksekliği 44 px */}
       <div className="mb-4 flex flex-wrap items-center gap-1.5 max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-4 max-sm:py-1 max-sm:[&>button]:min-h-11 max-sm:[&>button]:shrink-0">
         <button type="button" aria-pressed={!selected} onClick={() => select(null)} className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${selected ? 'border-krem-200 bg-white text-lacivert hover:border-camgobegi' : 'border-lacivert bg-lacivert text-white'}`}>Tümü {cards.length}</button>
@@ -114,8 +117,8 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
           </div>
         ))}
       </div>
-      {(group === 'surucu' || group === 'yaya' || group === 'yolcu') && idx !== null && <NormatifPanel key={`${group}-${idx}`} kapsam={group} index={idx} />}
-      {group === 'yol-elemanlari' && <NormatifPanel kapsam="dosya" index={null} />}
+      {(group === 'surucu' || group === 'yaya' || group === 'yolcu') && idx !== null && <p className="mt-4 text-sm text-gri">Normatif kurallar ayrı bölümdedir: <Link className="text-camgobegi underline" to={`/analiz/normatif/${group}#normatif-${group}-${idx}`}>7. Normatif Kurallar</Link></p>}
+      {group === 'yol-elemanlari' && <p className="mt-4 text-sm text-gri">Yol ve çevre normatif kuralları ayrı bölümdedir: <Link className="text-camgobegi underline" to="/analiz/normatif/kurum">7. Normatif Kurallar › Kurum</Link> · <Link className="text-camgobegi underline" to="/analiz/normatif/kurulus">Kuruluş</Link></p>}
       {group === 'arac' && <p className="mt-4 text-xs text-gri"><Badge tone="altin">Not</Badge> Her araç aynı şablondan, kendi Veri Girişi bilgileriyle değerlendirilir; araç değiştirmek için üstteki araç seçimini kullanın.</p>}
     </div>
   )

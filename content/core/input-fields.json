@@ -4276,6 +4276,132 @@
    ]
   },
   {
+   "row": null,
+   "path": "yayalar[].boy",
+   "kind": "yaya",
+   "section": "yayalar",
+   "label": "YAYANIN BOYU (cm)",
+   "labelSource": null,
+   "labelFromV1": false,
+   "listId": null,
+   "options": null,
+   "st02FactorId": null,
+   "entityCols": [
+    "D",
+    "H",
+    "K"
+   ],
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+  },
+  {
+   "row": null,
+   "path": "yayalar[].kilo",
+   "kind": "yaya",
+   "section": "yayalar",
+   "label": "YAYANIN KİLOSU (kg)",
+   "labelSource": null,
+   "labelFromV1": false,
+   "listId": null,
+   "options": null,
+   "st02FactorId": null,
+   "entityCols": [
+    "D",
+    "H",
+    "K"
+   ],
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+  },
+  {
+   "row": null,
+   "path": "yayalar[].carpilmaNoktasi",
+   "kind": "yaya",
+   "section": "yayalar",
+   "label": "YAYANIN ÇARPILMA NOKTASI",
+   "labelSource": null,
+   "labelFromV1": false,
+   "listId": null,
+   "options": null,
+   "st02FactorId": null,
+   "entityCols": [
+    "D",
+    "H",
+    "K"
+   ],
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+  },
+  {
+   "row": null,
+   "path": "yayalar[].saglikDurumu",
+   "kind": "yaya",
+   "section": "yayalar",
+   "label": "YAYANIN SAĞLIK DURUMU",
+   "labelSource": null,
+   "labelFromV1": false,
+   "listId": null,
+   "options": null,
+   "st02FactorId": null,
+   "entityCols": [
+    "D",
+    "H",
+    "K"
+   ],
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+  },
+  {
+   "row": null,
+   "path": "yayalar[].kazadakiIzler",
+   "kind": "yaya",
+   "section": "yayalar",
+   "label": "YAYANIN KAZADAKİ İZLERİ",
+   "labelSource": null,
+   "labelFromV1": false,
+   "listId": null,
+   "options": null,
+   "st02FactorId": null,
+   "entityCols": [
+    "D",
+    "H",
+    "K"
+   ],
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+  },
+  {
+   "row": null,
+   "path": "yayalar[].tespitler",
+   "kind": "yaya",
+   "section": "yayalar",
+   "label": "YAYA TESPİTLERİ",
+   "labelSource": null,
+   "labelFromV1": false,
+   "listId": null,
+   "options": null,
+   "st02FactorId": null,
+   "entityCols": [
+    "D",
+    "H",
+    "K"
+   ],
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+  },
+  {
+   "row": null,
+   "path": "yayalar[].sorumlulukKuranIlliyet",
+   "kind": "yaya",
+   "section": "yayalar",
+   "label": "YAYANIN SORUMLULUĞUNU KURAN İLLİYET",
+   "labelSource": null,
+   "labelFromV1": false,
+   "listId": null,
+   "options": null,
+   "st02FactorId": null,
+   "entityCols": [
+    "D",
+    "H",
+    "K"
+   ],
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+  },
+  {
    "row": 178,
    "path": "yolcular[].adSoyad",
    "kind": "yolcu",

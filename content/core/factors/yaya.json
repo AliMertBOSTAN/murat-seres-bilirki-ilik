@@ -3,6 +3,144 @@
  "version": "2.0.0",
  "factors": [
   {
+   "id": "yaya.t-c-nosu",
+   "group": "yaya",
+   "displayCode": "9.1.",
+   "title": "9.1. T.C. Nosu",
+   "subTitle": "",
+   "aranan": "",
+   "perEntity": "yaya",
+   "sourceRef": {
+    "sheet": null,
+    "library": {
+     "sheet": "Tanım",
+     "cell": "B1578"
+    },
+    "layout": "?"
+   },
+   "valueSource": {
+    "kind": "cardSelect"
+   },
+   "statusProfile": "kisi",
+   "ekDosya": {
+    "kind": "rule",
+    "hideWhen": [
+     "Aranmadı"
+    ],
+    "kod": "",
+    "metin": ""
+   },
+   "kazadaDurumu": {
+    "kind": "none"
+   },
+   "textLevel": "factor",
+   "fields": {},
+   "options": [],
+   "extraBlocks": [],
+   "texts": {},
+   "showInReport": true,
+   "draft": false,
+   "excelSample": null,
+   "libraryRowCount": 1,
+   "doluysaRaporda": true,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py",
+   "veriAlanlari": [
+    "yayalar[].tckn"
+   ]
+  },
+  {
+   "id": "yaya.adi-soyadi",
+   "group": "yaya",
+   "displayCode": "9.2.",
+   "title": "9.2. Adı Soyadı",
+   "subTitle": "",
+   "aranan": "",
+   "perEntity": "yaya",
+   "sourceRef": {
+    "sheet": null,
+    "library": {
+     "sheet": "Tanım",
+     "cell": "B1579"
+    },
+    "layout": "?"
+   },
+   "valueSource": {
+    "kind": "cardSelect"
+   },
+   "statusProfile": "kisi",
+   "ekDosya": {
+    "kind": "rule",
+    "hideWhen": [
+     "Aranmadı"
+    ],
+    "kod": "",
+    "metin": ""
+   },
+   "kazadaDurumu": {
+    "kind": "none"
+   },
+   "textLevel": "factor",
+   "fields": {},
+   "options": [],
+   "extraBlocks": [],
+   "texts": {},
+   "showInReport": true,
+   "draft": false,
+   "excelSample": null,
+   "libraryRowCount": 1,
+   "doluysaRaporda": true,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py",
+   "veriAlanlari": [
+    "yayalar[].adSoyad"
+   ]
+  },
+  {
+   "id": "yaya.cinsiyeti",
+   "group": "yaya",
+   "displayCode": "9.3.1.",
+   "title": "9.3.1. CİNSİYETİ",
+   "subTitle": "",
+   "aranan": "",
+   "perEntity": "yaya",
+   "sourceRef": {
+    "sheet": null,
+    "library": {
+     "sheet": "Tanım",
+     "cell": "B1581"
+    },
+    "layout": "?"
+   },
+   "valueSource": {
+    "kind": "cardSelect"
+   },
+   "statusProfile": "kisi",
+   "ekDosya": {
+    "kind": "rule",
+    "hideWhen": [
+     "Aranmadı"
+    ],
+    "kod": "",
+    "metin": ""
+   },
+   "kazadaDurumu": {
+    "kind": "none"
+   },
+   "textLevel": "factor",
+   "fields": {},
+   "options": [],
+   "extraBlocks": [],
+   "texts": {},
+   "showInReport": true,
+   "draft": false,
+   "excelSample": null,
+   "libraryRowCount": 1,
+   "doluysaRaporda": true,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py",
+   "veriAlanlari": [
+    "yayalar[].cinsiyet"
+   ]
+  },
+  {
    "id": "yaya.dogum-tarihi-yasi",
    "group": "yaya",
    "displayCode": "9.4.",
@@ -147,7 +285,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 10
+   "libraryRowCount": 10,
+   "veriAlanlari": [
+    "yayalar[].dogumTarihi"
+   ]
   },
   {
    "id": "yaya.yayanin-boyu",
@@ -294,7 +435,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 8
+   "libraryRowCount": 8,
+   "veriAlanlari": [
+    "yayalar[].boy"
+   ]
   },
   {
    "id": "yaya.yayanin-kilosu",
@@ -441,7 +585,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 5
+   "libraryRowCount": 5,
+   "veriAlanlari": [
+    "yayalar[].kilo"
+   ]
   },
   {
    "id": "yaya.yayanin-giysi-rengi",
@@ -588,7 +735,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 4
+   "libraryRowCount": 4,
+   "veriAlanlari": [
+    "yayalar[].giysi"
+   ]
   },
   {
    "id": "yaya.yayanin-carpilma-noktasi",
@@ -735,7 +885,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 8
+   "libraryRowCount": 8,
+   "veriAlanlari": [
+    "yayalar[].carpilmaNoktasi"
+   ]
   },
   {
    "id": "yaya.yayanin-alkol-durumu",
@@ -882,89 +1035,10 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 5
-  },
-  {
-   "id": "yaya.t-c-nosu",
-   "group": "yaya",
-   "displayCode": "9.1.",
-   "title": "9.1. T.C. Nosu",
-   "subTitle": "",
-   "aranan": "",
-   "perEntity": "yaya",
-   "sourceRef": {
-    "sheet": null,
-    "library": {
-     "sheet": "Tanım",
-     "cell": "B1578"
-    },
-    "layout": "?"
-   },
-   "valueSource": {
-    "kind": "cardSelect"
-   },
-   "statusProfile": "kisi",
-   "ekDosya": {
-    "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "kod": "",
-    "metin": ""
-   },
-   "kazadaDurumu": {
-    "kind": "none"
-   },
-   "textLevel": "factor",
-   "fields": {},
-   "options": [],
-   "extraBlocks": [],
-   "texts": {},
-   "showInReport": false,
-   "draft": true,
-   "excelSample": null,
-   "libraryRowCount": 1
-  },
-  {
-   "id": "yaya.adi-soyadi",
-   "group": "yaya",
-   "displayCode": "9.2.",
-   "title": "9.2. Adı Soyadı",
-   "subTitle": "",
-   "aranan": "",
-   "perEntity": "yaya",
-   "sourceRef": {
-    "sheet": null,
-    "library": {
-     "sheet": "Tanım",
-     "cell": "B1579"
-    },
-    "layout": "?"
-   },
-   "valueSource": {
-    "kind": "cardSelect"
-   },
-   "statusProfile": "kisi",
-   "ekDosya": {
-    "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "kod": "",
-    "metin": ""
-   },
-   "kazadaDurumu": {
-    "kind": "none"
-   },
-   "textLevel": "factor",
-   "fields": {},
-   "options": [],
-   "extraBlocks": [],
-   "texts": {},
-   "showInReport": false,
-   "draft": true,
-   "excelSample": null,
-   "libraryRowCount": 1
+   "libraryRowCount": 5,
+   "veriAlanlari": [
+    "yayalar[].alkol"
+   ]
   },
   {
    "id": "yaya.baba-adi",
@@ -1005,53 +1079,14 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 1
-  },
-  {
-   "id": "yaya.cinsiyeti",
-   "group": "yaya",
-   "displayCode": "9.3.1.",
-   "title": "9.3.1. CİNSİYETİ",
-   "subTitle": "",
-   "aranan": "",
-   "perEntity": "yaya",
-   "sourceRef": {
-    "sheet": null,
-    "library": {
-     "sheet": "Tanım",
-     "cell": "B1581"
-    },
-    "layout": "?"
-   },
-   "valueSource": {
-    "kind": "cardSelect"
-   },
-   "statusProfile": "kisi",
-   "ekDosya": {
-    "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "kod": "",
-    "metin": ""
-   },
-   "kazadaDurumu": {
-    "kind": "none"
-   },
-   "textLevel": "factor",
-   "fields": {},
-   "options": [],
-   "extraBlocks": [],
-   "texts": {},
-   "showInReport": false,
-   "draft": true,
-   "excelSample": null,
-   "libraryRowCount": 1
+   "libraryRowCount": 1,
+   "legacy": true,
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yaya.yayanin-saglik-durumu",
    "group": "yaya",
-   "displayCode": "9.9.2.",
+   "displayCode": "9.9b.",
    "title": "9.9.2. Yayanın Sağlık Durumu",
    "subTitle": "Sağlık Durumu",
    "aranan": "Aranan: Yayanın Sağlık ve sıhatli şekilde yaya yolunda yürümesi",
@@ -1105,10 +1140,14 @@
    "options": [],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 10
+   "libraryRowCount": 10,
+   "doluysaRaporda": true,
+   "veriAlanlari": [
+    "yayalar[].saglikDurumu"
+   ]
   },
   {
    "id": "yaya.carpmadan-sonra-yayalarin-durumu",
@@ -1146,10 +1185,14 @@
    "options": [],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 1
+   "libraryRowCount": 1,
+   "doluysaRaporda": true,
+   "veriAlanlari": [
+    "yayalar[].kazaSonucu"
+   ]
   },
   {
    "id": "yaya.yayanin-kazadaki-izleri",
@@ -1187,10 +1230,14 @@
    "options": [],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 9
+   "libraryRowCount": 9,
+   "doluysaRaporda": true,
+   "veriAlanlari": [
+    "yayalar[].kazadakiIzler"
+   ]
   },
   {
    "id": "yaya.yaya-tespitleri",
@@ -1228,10 +1275,14 @@
    "options": [],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 13
+   "libraryRowCount": 13,
+   "doluysaRaporda": true,
+   "veriAlanlari": [
+    "yayalar[].tespitler"
+   ]
   },
   {
    "id": "yaya.yaya-ihlalleri",
@@ -1275,10 +1326,15 @@
    "options": [],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 8
+   "libraryRowCount": 8,
+   "doluysaRaporda": true,
+   "veriAlanlari": [
+    "yayalar[].kurallar",
+    "yayalar[].kusurlar"
+   ]
   },
   {
    "id": "yaya.kaza-oncesi-aani-ve-sonrasi-hareketi",
@@ -1322,10 +1378,14 @@
    "options": [],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 10
+   "libraryRowCount": 10,
+   "doluysaRaporda": true,
+   "veriAlanlari": [
+    "yayalar[].kazaOncesiHareket"
+   ]
   },
   {
    "id": "yaya.yayanin-sorumlulugunu-kuran-illiyet",
@@ -1363,10 +1423,14 @@
    "options": [],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 1
+   "libraryRowCount": 1,
+   "doluysaRaporda": true,
+   "veriAlanlari": [
+    "yayalar[].sorumlulukKuranIlliyet"
+   ]
   },
   {
    "id": "yaya.yayanin-sorumlulugunu-sinirlayan-illiyet",
@@ -1404,10 +1468,11 @@
    "options": [],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 1
+   "libraryRowCount": 1,
+   "doluysaRaporda": true
   },
   {
    "id": "yaya.yayanin-kazadan-kacma-orani",
@@ -1445,10 +1510,11 @@
    "options": [],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 1
+   "libraryRowCount": 1,
+   "doluysaRaporda": true
   },
   {
    "id": "yaya.yaya-etkileyen-etken",
@@ -1486,10 +1552,11 @@
    "options": [],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 1
+   "libraryRowCount": 1,
+   "doluysaRaporda": true
   },
   {
    "id": "yaya.yayanin-olasi-illiyet-bagi-baslangici",
@@ -1527,10 +1594,11 @@
    "options": [],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 1
+   "libraryRowCount": 1,
+   "doluysaRaporda": true
   },
   {
    "id": "yaya.yayanin-illiyet-bagi-baslangici",
@@ -1583,10 +1651,11 @@
    ],
    "extraBlocks": [],
    "texts": {},
-   "showInReport": false,
-   "draft": true,
+   "showInReport": true,
+   "draft": false,
    "excelSample": null,
-   "libraryRowCount": 32
+   "libraryRowCount": 32,
+   "doluysaRaporda": true
   }
  ]
 }
