@@ -38,7 +38,7 @@ export function EkBilirkisiPage() {
       <PageHeader title="Ek Bilirkişiler" next={sonraki}
         subtitle="Uzmanlık alanınız dışında kalan konular için gereken bilirkişiler. Kartlarda «Bu konu için ek bilirkişi gerekli» dediğiniz bölümler burada toplanır; satırları düzenleyebilir, çıkarabilir, elle ekleyebilirsiniz."
         actions={<Toggle checked={raporda} onChange={(v) => setField(`rapor.bolumler.${EK_BILIRKISI_BOLUMU.id}`, v)} label={<span className="text-sm font-semibold">Raporda yer alsın</span>} />} />
-      <section className="kart mb-4 p-4">
+      <section className="kart mb-4 p-4" data-rehber="bilirkisi-bicim">
         <div className="flex flex-wrap items-center gap-3"><span className="etiket">Rapordaki biçimi</span><Segmented options={['ihtiyac', 'heyet'] as Bicim[]} value={bicim} onChange={(v) => v && setField('ekBilirkisi.bicim', v)} labels={BICIMLER} /></div>
         <p className="mt-1.5 text-xs text-gri">{bicim === 'ihtiyac' ? 'Henüz görevlendirilmemiş uzmanlar için. Bilirkişiyi siz atamazsınız; rapor ihtiyacı bildirir, takdiri görevlendiren mercie bırakır. İsim ve imza yer almaz.' : 'Yalnız merciin zaten görevlendirdiği bilirkişiler için. Raporu birlikte düzenleyenlerin adı, incelediği bölüm ve imza yeri yazılır.'}</p>
       </section>

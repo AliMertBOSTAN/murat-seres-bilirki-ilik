@@ -131,7 +131,7 @@ function SucunNeviPage() {
     <div className="mx-auto max-w-7xl">
       <PageHeader sheet="TKSR" title="Suçun Nevi ve Kaza Hareketleri" next={sonraki} subtitle="Her taraf için suçun nevi sorularını ve kaza hareketlerini puanlayın. Sonuç, 10. sayfadaki kusur oranlarının çarpanını belirler." />
       {!t ? <p className="kart p-4 text-sm text-gri">Taraf yok: Veri Girişi'nde sürücü ekleyin ya da Kazadan Kaçınma sayfasında sorumlu kurum tanımlayın.</p> : <>
-        <div className="seg mb-4 !flex-wrap" role="group" aria-label="Taraf">
+        <div className="seg mb-4 !flex-wrap" role="group" aria-label="Taraf" data-rehber="nevi-taraflar">
           {r.taraflar.map((x) => <button key={x.key} type="button" aria-pressed={x.key === t.key} onClick={() => setAcik(x.key)}>{x.ad} <span className="text-[10px] opacity-70">{x.altBilgi}</span></button>)}
         </div>
         <section className="kart p-4" key={t.key}>
@@ -203,7 +203,7 @@ function SorumlulukPage() {
         </div>
       )}
 
-      <div className="mb-4 grid gap-3 rounded-lg border border-krem-200 bg-white p-3 md:grid-cols-[1fr_1fr_1.4fr]">
+      <div className="mb-4 grid gap-3 rounded-lg border border-krem-200 bg-white p-3 md:grid-cols-[1fr_1fr_1.4fr]" data-rehber="kusur-siddet">
         <Field label={SR.siddet.ulkeBaslik} source="KNAT!AR7"><Select options={siddetSecenek} value={veri.ulkeSiddet ? String(veri.ulkeSiddet) : ''} onChange={(v) => kaydet({ ulkeSiddet: v ? Number(v) : null })} /></Field>
         <Field label={SR.siddet.olusumBaslik} source="KNAT!AS7"><Select options={siddetSecenek} value={veri.olusumSiddet ? String(veri.olusumSiddet) : ''} onChange={(v) => kaydet({ olusumSiddet: v ? Number(v) : null })} /></Field>
         <div className="self-end text-xs">{r.karsilastirma ? <Badge tone={r.karsilastirma === SR.siddet.karsilastirma[0] ? 'yesil' : 'altin'}>{r.karsilastirma}</Badge> : <span className="text-gri">İki şiddet düzeyi seçilince karşılaştırılır (KNAT!X20).</span>}
@@ -212,7 +212,7 @@ function SorumlulukPage() {
 
       <Tespitler />
 
-      <section className="kart mb-4 overflow-x-auto p-4">
+      <section className="kart mb-4 overflow-x-auto p-4" data-rehber="kusur-tablosu">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-semibold text-lacivert">{SR.kanaat.baslik} — taraflar ve oranlar</h3>
           <div className="flex flex-wrap gap-2">
@@ -261,7 +261,7 @@ function SorumlulukPage() {
         </section>
       ))}
 
-      <section className="kart p-4">
+      <section className="kart p-4" data-rehber="kusur-genel">
         <Field label="Genel kanaat / mütalaa (rapora girer)"><TextArea rows={4} value={veri.genelMuteala ?? ''} onChange={(v) => kaydet({ genelMuteala: v })} placeholder="Yapılan inceleme sonucunda …" /></Field>
         <details className="mt-3 text-[11px] text-gri"><summary className="cursor-pointer font-semibold text-lacivert">Hukuki dayanak (TCK 22, TCK 137) ve notlar</summary>
           <div className="mt-1 space-y-1">{SR.hukuk.tck22.map((x, i) => <p key={i}>{x}</p>)}<p className="font-semibold">{SR.hukuk.tck137Baslik}</p>{SR.hukuk.tck137.map((x, i) => <p key={`b${i}`}>{x}</p>)}<p>{SR.kanaat.riskNotu}</p><p>{SR.sucunNevi.not}</p></div>

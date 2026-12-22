@@ -68,5 +68,10 @@ export function veriTablolari(c: CaseData): VeriTablosu[] {
   return out.filter((t) => t.satirlar.length)
 }
 /** Dondurulmuş kopyada bu tablolar yalnız kopya alınırken raporda varsa gösterilir: eski suretler üretildikleri gibi kalır */
-export const suretIcin = (c: CaseData): CaseData => (c.rapor?.veriTablolari ? c
+const tabloSureti = (c: CaseData): CaseData => (c.rapor?.veriTablolari ? c
   : { ...c, rapor: { ...(c.rapor ?? { haricKartlar: [] }), bolumler: { ...(c.rapor?.bolumler ?? {}), ...Object.fromEntries(VERI_BOLUMLERI.map((b) => [b.id, false])) } } })
+/** Dondurulmuş kopyanın gösterileceği hâli: tablolar ve kart durumları raporun alındığı günkü kurallarla (işaretsiz kopyada durumu İnceleme Durumu belirliyordu) */
+export const suretIcin = (c: CaseData): CaseData => {
+  const s = tabloSureti(c)
+  return s.rapor?.durumKurali ? s : { ...s, rapor: { ...(s.rapor ?? { bolumler: {}, haricKartlar: [] }), durumKurali: 'inceleme' } }
+}

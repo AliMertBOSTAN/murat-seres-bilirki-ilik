@@ -7,12 +7,13 @@ import { Badge, TextArea } from '@/ui/primitives'
 
 export function MutalaaAlani({ def, entityIndex, entry, result }: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; result: FactorResult }) {
   const updateEntry = useCaseStore((s) => s.updateEntry)
-  const dosya = useCaseStore((s) => s.caseData.dosya)
-  const takdir = takdirCumlesi(dosya, useSettingsStore((s) => s.settings.textOverrides))
+  // Dosyanın tamamı: metindeki ad / plaka ve karta bağlı Veri Girişi bilgileri değişince metin de değişir
+  const c = useCaseStore((s) => s.caseData)
+  const takdir = takdirCumlesi(c.dosya, useSettingsStore((s) => s.settings.textOverrides))
   const patch = (p: Partial<FactorEntry>) => updateEntry(def.id, entityIndex, p)
   const isaret = entry?.mutalaaTaslak ?? null
   const k = { def, entityIndex, entry, result }
-  const taslak = mutalaaTaslagi(k, isaret ?? 'kisa', takdir)
+  const taslak = mutalaaTaslagi(k, isaret ?? 'kisa', takdir, c)
   const kendi = isaret ? '' : entry?.muteala ?? ''
   const metin = isaret ? taslak.metin : kendi
   const yedek = entry?.mutalaaYedek ?? ''

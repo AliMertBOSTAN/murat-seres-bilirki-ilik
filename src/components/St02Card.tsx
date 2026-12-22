@@ -1,6 +1,6 @@
 /**
  * ST-02 Etken Kartı (EĞİTİM 001 v2, '3.' sayfası düzeni).
- * Bölümler Excel'deki sırayla: 1. Tanım · 2. Kaç nedenselliği var · 3. Nedensellik tanımı · 4. Nedensellik derecesi (→ durum) ·
+ * Bölümler: 1. Tanım, yanında (telefonda altında) 4. Nedensellik derecesi (→ durum) · 2. Kaç nedenselliği var · 3. Nedensellik tanımı ·
  * 5. Durum sınıflandırması · 6. Somut tespitler · 7. İnceleme durumu · 8. Tedbir alma durumu · Mütalaa · Sorumlu / Hâkim-Savcı tespiti.
  */
 import { MutalaaAlani } from '@/components/MutalaaAlani'
@@ -24,10 +24,10 @@ import { KartEtkiliUyari } from './EtkiliUyari'
 import { ProvenancePanel } from './ProvenancePanel'
 import { ModuleSuggestionStrip } from './ModuleSuggestionStrip'
 import { EkDugmesi } from './FactorCard'
+import { DereceSecimi, KART_GOVDE, KART_SIRASI, KART_SUTUN } from './DurumSecimi'
 import { INPUT_FIELDS } from '@/content'
 
 const INPUT_LABELS: Record<string, string> = Object.fromEntries((INPUT_FIELDS.grs1 as { path: string; label: string }[]).map((f) => [f.path, f.label]))
-const DERECE_RENK: Record<string, string> = { 'Bağ yok': '#92D050', 'Ortam belirleyici': '#00B0F0', 'Katkı sağlayıcı': '#00B0F0', 'Doğrudan etkili': '#FF0000', 'Kritik / zorunlu bağ': '#00B0F0', 'Belirlenemedi': '#92D050' }
 
 export function St02Card({ def, entityIndex, entry, result, compact = false }: { def: FactorDef; entityIndex: number | null; entry: FactorEntry | undefined; result: FactorResult; compact?: boolean }) {
   const updateEntry = useCaseStore((s) => s.updateEntry)
@@ -51,7 +51,6 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
   const code = def.displayCode || ''
   const t = def.sourceRef.titleRow
   const src = (col: string, off: number) => (settings.showExcelRefs && def.sourceRef.sheet && t ? `${def.sourceRef.sheet}!${col}${t + off}` : undefined)
-  const bosDerece = !r.derece
   const secilenSinif = (coklaParcala(result.value).length > 1 ? String(result.value) : undefined) ?? e.sinif ?? (entry?.selectedValue as string | undefined) ?? result.value
   // Kademeli seçim (ör. Eğimli yol: önce eğim yönü, sonra sınıf)
   const gruplar = useMemo(() => (st.kademeli ? [...new Set(st.siniflar.map((s) => s.grup).filter(Boolean))] : []), [st])
@@ -68,7 +67,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
       {ustKart && <div className="border-b border-krem-200 bg-camgobegi-100/60 px-4 py-1 text-[11px] text-lacivert">↳ <b>{ustKart.displayCode} {ustKart.title.replace(/^\s*[\d.]+\s*/, '')}</b> seçimine bağlı ayrıntı: {def.kosul!.siniflar.join(' / ')}</div>}
       <KartEtkiliUyari def={def} entityIndex={entityIndex ?? null} />
       {/* Telefonda başlık tam satır (kırpılmadan sarar); durum çipi ve "Neden?" alt satırda */}
-      <header className="flex flex-wrap items-center gap-3 border-b border-krem-200 bg-white/60 px-4 py-3">
+      <header data-rehber="kart-baslik" className="flex flex-wrap items-center gap-3 border-b border-krem-200 bg-white/60 px-4 py-3">
         <div className="min-w-0 flex-1 max-sm:basis-full">
           <div className="flex flex-wrap items-center gap-2">
             {code && <span className="font-mono text-xs font-semibold text-camgobegi">{code}</span>}
@@ -82,33 +81,34 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
         </div>
         <EkDugmesi def={def} entityIndex={entityIndex ?? null} entry={entry} bayrak={result.ekDosyaBayragi ? `Ek dosya: ${result.ekDosyaBayragi}` : ''} />
         <StatusChip value={result.durum} defined={result.durumDefined} size="lg" />
-        <button className="btn-outline !py-1 text-xs" onClick={() => setWhy(true)} title="Bu sonuç hangi seçim ve kuraldan geldi, kart nasıl doldurulur (örnek uygulama)?">Neden / Nasıl?</button>
+        <button data-rehber="neden-nasil" className="btn-outline !py-1 text-xs" onClick={() => setWhy(true)} title="Bu sonuç hangi seçim ve kuraldan geldi, kart nasıl doldurulur (örnek uygulama)?">Neden / Nasıl?</button>
       </header>
 
-      <div className="grid gap-4 px-4 py-4 lg:grid-cols-[1.15fr_1fr]">
-        <div className="space-y-4">
+      <div className={cn(KART_GOVDE, 'lg:grid-cols-[1.15fr_1fr]')}>
+        <div className={KART_SUTUN}>
           {/* 1. TANIM */}
-          <div>
+          <div data-rehber="st02-tanim" className={KART_SIRASI.tanim}>
             <button className="flex w-full items-center justify-between text-left max-sm:min-h-11" onClick={() => setOpenTanim((v) => !v)} aria-expanded={openTanim}>
               <span className="etiket">1. Tanım {settings.showExcelRefs && <span className="ml-1 font-normal normal-case tracking-normal text-gri">({def.sourceRef.library.sheet}!{def.sourceRef.library.cell})</span>}</span>
               <span className="text-xs text-gri">{openTanim ? '▾' : '▸'}</span>
             </button>
-            {openTanim && (
-              <div className="mt-2 space-y-2 text-sm leading-relaxed">
-                <TextBlock label="Tanım" text={st.tanim} source={src('F', 2)} />
-                {st.nedensellikAdedi.metin && <TextBlock label="2. Kaç nedenselliği var" text={st.nedensellikAdedi.metin} />}
-                {st.nedensellikAdedi.maddeler.length > 0 && (
-                  <details className="rounded-lg bg-krem/60 px-3 py-2 text-xs"><summary className="cursor-pointer font-semibold text-lacivert">Nedensellik maddeleri ({st.nedensellikAdedi.maddeler.length})</summary>
-                    <ul className="mt-1 space-y-0.5">{st.nedensellikAdedi.maddeler.map((m, i) => <li key={i}>{m.kod && <span className="font-mono text-camgobegi">{m.kod} </span>}{m.ad && <b>{m.ad}</b>}{m.ad && m.metin ? ' — ' : ''}{m.metin}</li>)}</ul></details>
-                )}
-                <TextBlock label="3. Nedensellik tanımı" text={st.nedensellikTanimi} source={src('F', 5)} />
-                {st.nedensellikBagi && <TextBlock label="Nedensellik bağı" text={st.nedensellikBagi} />}
-              </div>
-            )}
+            {openTanim && <div className="mt-2 text-sm leading-relaxed"><TextBlock label="Tanım" text={st.tanim} source={src('F', 2)} /></div>}
           </div>
+          {/* 2 / 3: Tanım'la birlikte açılıp kapanır; telefonda derece seçiminden sonra gelir */}
+          {openTanim && (
+            <div className="space-y-2 text-sm leading-relaxed lg:-mt-2">
+              {st.nedensellikAdedi.metin && <TextBlock label="2. Kaç nedenselliği var" text={st.nedensellikAdedi.metin} />}
+              {st.nedensellikAdedi.maddeler.length > 0 && (
+                <details className="rounded-lg bg-krem/60 px-3 py-2 text-xs"><summary className="cursor-pointer font-semibold text-lacivert">Nedensellik maddeleri ({st.nedensellikAdedi.maddeler.length})</summary>
+                  <ul className="mt-1 space-y-0.5">{st.nedensellikAdedi.maddeler.map((m, i) => <li key={i}>{m.kod && <span className="font-mono text-camgobegi">{m.kod} </span>}{m.ad && <b>{m.ad}</b>}{m.ad && m.metin ? ' — ' : ''}{m.metin}</li>)}</ul></details>
+              )}
+              <TextBlock label="3. Nedensellik tanımı" text={st.nedensellikTanimi} source={src('F', 5)} />
+              {st.nedensellikBagi && <TextBlock label="Nedensellik bağı" text={st.nedensellikBagi} />}
+            </div>
+          )}
 
           {/* 5. DURUM SINIFLANDIRMASI */}
-          <div className="rounded-lg border border-krem-200 bg-white p-3">
+          <div className="rounded-lg border border-krem-200 bg-white p-3" data-rehber="st02-sinif">
             <div className="mb-1 flex items-center justify-between">
               <span className="etiket">5. Durum sınıflandırması<ListeBaglantisi liste={def.id} /></span>
               {inputPath && <Link to={`/dosya/veri#${inputPath}`} className="text-[11px] text-camgobegi hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-xs" title={`${INPUT_LABELS[vs.path ?? ''] ?? vs.path} alanına git`}>{settings.showExcelRefs ? `Grş 1 ${vs.cell?.replace("'Grş 1'!", '')}` : 'Veri Girişi'}: {String(result.value ?? '') || '—'}</Link>}
@@ -134,40 +134,32 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
 
           {def.id === EGIM_KARTI && <EgimTahmini />}
 
-          {/* 4. NEDENSELLİK DERECESİ */}
-          <div className={cn('rounded-lg border p-3', bosDerece ? 'border-amber-300 bg-amber-50/60' : 'border-krem-200 bg-white')}>
-            <div className="mb-1 flex items-center justify-between"><span className="etiket">4. Nedensellik derecesi <span className="font-normal normal-case tracking-normal text-gri">(durumu belirler)</span></span>{settings.showExcelRefs && src('V', 5) && <span className="font-mono text-[10px] text-gri">{src('V', 5)}</span>}</div>
-            <div className="flex flex-wrap gap-1.5">
-              {dereceler.map((d) => <button key={d} type="button" aria-pressed={r.derece === d} onClick={() => patchSt({ derece: r.derece === d ? '' : d })}
-                className={cn('rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors max-sm:min-h-11 max-sm:px-3.5 max-sm:text-xs', r.derece === d ? 'border-transparent text-white shadow' : 'border-krem-200 bg-white text-lacivert hover:border-camgobegi')}
-                style={r.derece === d ? { background: DERECE_RENK[d] ?? '#0E2A47', color: ['#92D050', '#00B0F0'].includes(DERECE_RENK[d] ?? '') ? '#1d2430' : '#fff' } : undefined}>{d}</button>)}
-            </div>
+          <MutalaaAlani def={def} entityIndex={entityIndex} entry={entry} result={result} />
+        </div>
+
+        <div className={KART_SUTUN}>
+          <DereceSecimi deger={r.derece} dereceler={dereceler} onChange={(v) => patchSt({ derece: v })} isaret="st02-derece" kaynak={src('V', 5)}>
             {(r.teknikTanim || r.uygulama) && (
               <dl className="mt-2 grid gap-2 text-xs sm:grid-cols-2">
                 <div className="rounded bg-krem/60 px-2 py-1"><dt className="etiket">Teknik tanım</dt><dd className="mt-0.5 leading-relaxed">{r.teknikTanim}</dd></div>
                 <div className="rounded bg-krem/60 px-2 py-1"><dt className="etiket">{st.uygulamaBasligi || 'Uygulama'}</dt><dd className="mt-0.5 leading-relaxed">{r.uygulama}</dd></div>
               </dl>
             )}
-          </div>
-
-          <MutalaaAlani def={def} entityIndex={entityIndex} entry={entry} result={result} />
-        </div>
-
-        <div className="space-y-4">
+          </DereceSecimi>
           <ModuleSuggestionStrip def={def} entityIndex={entityIndex} result={result} entry={entry} />
           {/* 6 / 7 / 8 */}
-          <div className="rounded-lg border border-krem-200 bg-white p-3">
+          <div className="rounded-lg border border-krem-200 bg-white p-3" data-rehber="st02-tespitler">
             <ListeBaglantisi etken={def.id} metin="Bu kartın tespit, tedbir ve delil listelerini düzenle" />
             <CokluSecim label="6. Somut tespitler" items={st.somutTespitler} value={somutListesi(e)} onChange={(list) => patchSt({ somutTespitler: list, somutTespit: list.join('; ') })} source={src('F', 16)} placeholder="Elle tespit ekle…" emptyText="Bu blokta liste yok; tespiti elle ekleyin." unitLabel="tespit seçili" />
             <KodluSecim label="7. İnceleme durumu" items={st.incelemeDurumlari} value={e.incelemeDurumu} onChange={(v) => patchSt({ incelemeDurumu: v })} source={src('F', 18)} />
             <CokluSecim label="8. Tedbir alma durumu" items={st.tedbirler} value={tedbirListesi(e)} onChange={(list) => patchSt({ tedbirler: list, tedbir: list.join('; ') })} source={src('F', 20)} placeholder="Elle tedbir ekle…" emptyText="Bu blokta liste yok; tedbiri elle ekleyin." unitLabel="tedbir seçili" />
           </div>
           {/* 8. Delil kodlaması: seçilen kodlar rapora/PDF'e girer. Örnek uygulama "Neden / Nasıl?" penceresindedir */}
-          <div className="rounded-lg border border-krem-200 bg-white p-3">
+          <div className="rounded-lg border border-krem-200 bg-white p-3" data-rehber="kart-delil">
             <DelilSecici def={def} label="8. Delil kodlaması" value={delilListesi(e)} onChange={(list) => patchSt({ delilKodlari: list })} />
           </div>
           <EkBilirkisiIste def={def} entityIndex={entityIndex} entry={entry} />
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2" data-rehber="kart-sorumlu">
             <div><span className="etiket">Sorumlu Tespiti<ListeBaglantisi liste="sorumlu" /></span><Select options={sorumluList} value={entry?.sorumlu ?? ''} onChange={(v) => patch({ sorumlu: v })} className="!text-xs" /></div>
             <div><span className="etiket">Hâkim / Savcı Tespit<ListeBaglantisi liste="hakim-savci-tespit" /></span><Select options={hakimList} value={entry?.hakimSavciTespit ?? ''} onChange={(v) => patch({ hakimSavciTespit: v })} className="!text-xs" /></div>
           </div>

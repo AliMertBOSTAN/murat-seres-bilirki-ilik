@@ -7,6 +7,7 @@ import { DEFAULT_ENGINE_SETTINGS } from './types'
 import { eqTR, excelText, hourOf, vlookupExact, vlookupApprox } from './excel-compat'
 import { getPath, withEntity } from './path'
 import { decideStatus } from './status'
+import { gecerliProfil, profilGirdisi } from './durumKurali'
 import { evaluateSt02 } from './st02'
 
 export interface EvalContext {
@@ -101,13 +102,15 @@ export function evaluateFactor(def: FactorDef, entry: FactorEntry | undefined, c
   const incelemeDurumu = String(entry?.incelemeDurumu ?? '')
   prov.push({ step: 'İnceleme Durumu', detail: incelemeDurumu || '(boş)', source: def.sourceRef.sheet ? `${def.sourceRef.sheet}!E${def.sourceRef.statusRow}` : undefined })
 
-  const profileId = settings.statusProfileOverride ?? def.statusProfile
-  const profile = ctx.profiles.get(profileId) ?? ctx.profiles.get(def.statusProfile)
+  const profile = gecerliProfil(def, ctx.profiles, settings)
+  const durumGirdisi = profilGirdisi(profile)
+  const durumSecimi = durumGirdisi === 'derece' ? String(entry?.st02?.derece ?? '').trim() : incelemeDurumu
+  if (durumGirdisi === 'derece') prov.push({ step: 'Nedensellik derecesi', detail: durumSecimi || '(boş)' })
   let durum = '', durumDefined = true
   if (profile) {
-    const d = decideStatus(profile, incelemeDurumu)
+    const d = decideStatus(profile, durumSecimi)
     durum = d.durum; durumDefined = d.defined
-    prov.push({ step: 'Kural', detail: `${profile.id} profili: "${d.matchedKey ?? incelemeDurumu}" ⇒ ${durum}${d.defined ? '' : ' (Excel: FALSE)'}`, source: def.sourceRef.sheet ? `${def.sourceRef.sheet}!V${def.sourceRef.statusRow}` : profile.firstSeen })
+    prov.push({ step: 'Kural', detail: `${profile.id} profili: "${d.matchedKey ?? durumSecimi}" ⇒ ${durum}${d.defined ? '' : ' (Excel: FALSE)'}`, source: def.sourceRef.sheet && durumGirdisi === 'inceleme' ? `${def.sourceRef.sheet}!V${def.sourceRef.statusRow}` : profile.firstSeen })
   }
   const env = { value, incelemeDurumu, durum, subTitle: def.subTitle }
 
@@ -115,10 +118,12 @@ export function evaluateFactor(def: FactorDef, entry: FactorEntry | undefined, c
   let ekDosya = ''
   if (def.ekDosya.kind === 'rule') {
     const on = (def.ekDosya as { on?: string }).on ?? 'incelemeDurumu'
-    const subject = on === 'sorumlu' ? String(entry?.sorumlu ?? '') : on === 'value' ? excelText(value) : on === 'other' ? '' : incelemeDurumu
-    const hidden = (def.ekDosya.hideWhen ?? []).some((h) => eqTR(subject, h))
+    const subject = on === 'sorumlu' ? String(entry?.sorumlu ?? '') : on === 'value' ? excelText(value) : on === 'durum' ? durum : on === 'other' ? '' : incelemeDurumu
+    // Duruma bağlı bayrak ST-02 kartlarıyla aynıdır: yalnız ETKEN / İNCELENMELİ iken
+    const hidden = on === 'durum' ? !(def.ekDosya.showWhen ?? ['ETKEN', 'İNCELENMELİ']).some((w) => eqTR(subject, w)) : (def.ekDosya.hideWhen ?? []).some((h) => eqTR(subject, h))
     ekDosya = hidden ? '' : (def.ekDosya.parts ? renderParts(def.ekDosya.parts, env, settings.renderMode) : `${def.ekDosya.kod ?? ''}${def.ekDosya.metin ?? ''}`)
-    prov.push({ step: 'Ek dosya', detail: hidden ? `${on} = "${subject}" için gizli` : (ekDosya || '(boş)') + (on !== 'incelemeDurumu' ? ` (Excel koşulu ${on} hücresine bakıyor)` : '') })
+    if (!hidden && on === 'durum' && !ekDosya.trim()) ekDosya = def.title
+    prov.push({ step: 'Ek dosya', detail: hidden ? `${on} = "${subject}" için gizli` : (ekDosya || '(boş)') + (on === 'durum' ? ` (durum ${durum})` : on !== 'incelemeDurumu' ? ` (Excel koşulu ${on} hücresine bakıyor)` : '') })
   } else if (def.ekDosya.kind === 'manual') {
     ekDosya = String(entry?.altSecim ?? def.ekDosya.value ?? '')
   }
@@ -151,7 +156,7 @@ export function evaluateFactor(def: FactorDef, entry: FactorEntry | undefined, c
   prov.push({ step: 'Kütüphane', detail: `İçerik v${ctx.contentVersion ?? '1.0.0'} › ${def.id}`, source: def.sourceRef.library.sheet ? `${def.sourceRef.library.sheet}!${def.sourceRef.library.cell}` : undefined })
 
   return {
-    factorId: def.id, entityIndex: entry?.entityIndex ?? null, value, valueText: excelText(value), incelemeDurumu, durum, durumDefined,
+    factorId: def.id, entityIndex: entry?.entityIndex ?? null, value, valueText: excelText(value), incelemeDurumu, durumGirdisi, durumSecimi, durum, durumDefined,
     ekDosyaBayragi: ekDosya, degerDurumMetni, kazadaDurumu: kazada, aciklama, nedensellik, sorunAciklama, extra, provenance: prov,
   }
 }

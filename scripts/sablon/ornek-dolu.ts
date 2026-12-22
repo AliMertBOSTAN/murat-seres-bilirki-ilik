@@ -122,9 +122,12 @@ function doldur(): CaseData {
             delilKodlari: (() => { const x = st.delilKodlama.slice(0, 2).map((y) => y.kod || y.alan).filter(Boolean); return x.length ? x : ['D-001 / FOT-01', 'D-002 / TUT-01'] })() } })
       } else {
         const vs = d.valueSource as { kind: string }
-        const secenek = tanimli(d.statusProfile).length ? tanimli(d.statusProfile) : INCELEME_DURUMLARI
+        const dereceli = profiller.get(d.statusProfile)?.input === 'nedensellikDerecesi', DERECELER = listItems('st02-derece').map(String)
+        const secenek = dereceli ? INCELEME_DURUMLARI : tanimli(d.statusProfile).length ? tanimli(d.statusProfile) : INCELEME_DURUMLARI
         const e: FactorEntry = { factorId: d.id, entityIndex: idx, incelemeDurumu: secenek[(n + i) % secenek.length], ...ortak,
           tespit: { yontemler: [sec(yontem, d.id, i), sec(yontem, d.id, i + 1)].filter((x, j, a) => x && a.indexOf(x) === j), delilKodu: `D-${String(100 + n).padStart(3, '0')}`, puanlar: [], dogrulama: sec(dogrulama, d.id, i) || null } }
+        // Durumu nedensellik derecesinin belirlediği kartlar (22.12.2026); bulguyla çelişmeyen derece
+        if (dereceli) e.st02 = { derece: ['Aranmadı', 'Belirsiz'].includes(String(e.incelemeDurumu)) ? 'Belirlenemedi' : DERECELER[(n + i) % DERECELER.length], somutTespitler: [`${baslik(d)} dosyada incelendi`], tedbirler: [TEDBIR[(n + i) % TEDBIR.length]] }
         if (vs.kind === 'cardSelect') e.selectedValue = sec(d.options.map((o) => o.label.trim()), d.id, i) || `${baslik(d)}: dosyadaki tespit`
         entries.push(e)
       }

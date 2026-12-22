@@ -2,18 +2,19 @@ import type { FactorDef, FactorResult } from '@/engine/types'
 import { StatusChip } from '@/ui/StatusChip'
 import { effectiveProfiles } from '@/content'
 import { useSettingsStore } from '@/store/settingsStore'
+import { gecerliProfil } from '@/engine/durumKurali'
 
 export function ProvenancePanel({ def, result }: { def: FactorDef; result: FactorResult }) {
   const settings = useSettingsStore((s) => s.settings)
   const profiles = effectiveProfiles(settings)
-  const profile = profiles.get(settings.engine.statusProfileOverride ?? def.statusProfile) ?? profiles.get(def.statusProfile)
+  const profile = gecerliProfil(def, profiles, settings.engine)
   return (
     <div className="space-y-4 text-sm">
       <div className="rounded-lg bg-lacivert p-4 text-white">
         <div className="etiket !text-white/60">İspat zinciri</div>
         <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
           <span>Girdi <b>{result.valueText || '(boş)'}</b></span><span>→</span>
-          <span>İnceleme Durumu <b>{result.incelemeDurumu || '(boş)'}</b></span><span>→</span>
+          <span>{result.durumGirdisi === 'derece' ? 'Nedensellik derecesi' : 'İnceleme Durumu'} <b>{result.durumSecimi || '(boş)'}</b></span><span>→</span>
           <span>Kural <b>{profile?.id}</b></span><span>⇒</span>
           <StatusChip value={result.durum} defined={result.durumDefined} />
         </div>
@@ -35,7 +36,7 @@ export function ProvenancePanel({ def, result }: { def: FactorDef; result: Facto
           <table className="w-full text-xs">
             <tbody>
               {Object.entries(profile.mapping).map(([k, v]) => (
-                <tr key={k} className={k === (result.incelemeDurumu || '') || (k && result.incelemeDurumu && k.toLocaleUpperCase('tr-TR') === result.incelemeDurumu.toLocaleUpperCase('tr-TR')) ? 'bg-altin-100' : ''}>
+                <tr key={k} className={k.toLocaleUpperCase('tr-TR') === result.durumSecimi.toLocaleUpperCase('tr-TR') ? 'bg-altin-100' : ''}>
                   <td className="border-b border-krem-200 py-1 pr-3">{k || '(boş)'}</td><td className="border-b border-krem-200 py-1"><StatusChip value={v} size="sm" /></td>
                 </tr>
               ))}

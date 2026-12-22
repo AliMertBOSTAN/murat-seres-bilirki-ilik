@@ -1,6 +1,7 @@
 /**
  * Modül önerisinin karta uygulanması ("Uygula"). Saf işlev; ModuleSuggestionStrip kullanır.
- *  - v1 kartı: eski davranış aynen (üst düzey incelemeDurumu + mütalaa eklenir).
+ *  - v1 kartı: üst düzey incelemeDurumu + mütalaa eklenir. Öneri derece getiriyorsa (bilirkişi modülde kendisi seçmişse) o da
+ *    yazılır; getirmiyorsa derece uydurulmaz: durumu derecenin belirlediği kartta durum, bilirkişi derece seçene dek boştur.
  *  - ST-02 kartı: durum `st02.derece`'den, inceleme durumu `st02.incelemeDurumu`'ndan, somut tespitler
  *    `st02.somutTespitler`'den okunur (engine/st02.ts) — öneri bu alanlara yazılır; üst düzey incelemeDurumu değişmez.
  */
@@ -16,7 +17,7 @@ export function oneriYamasi(def: FactorDef, entry: FactorEntry | undefined, s: M
   const muteala = [entry?.mutalaaTaslak ? '' : entry?.muteala, s.muteala].filter(Boolean).join('\n')
   const kayit = { moduleId: s.moduleId, version: s.moduleVersion, appliedAt: now.toISOString(), incelemeDurumu: s.st02?.derece ?? s.incelemeDurumu, note: s.summary }
   const moduleSuggestions = [...(entry?.moduleSuggestions ?? []), kayit]
-  if (def.template !== 'st02') return { incelemeDurumu: s.incelemeDurumu ?? entry?.incelemeDurumu, muteala, moduleSuggestions }
+  if (def.template !== 'st02') return { incelemeDurumu: s.incelemeDurumu ?? entry?.incelemeDurumu, ...(s.st02?.derece ? { st02: { ...entry?.st02, derece: s.st02.derece } } : {}), muteala, moduleSuggestions }
   const st = def.st02
   const e: St02Entry = { ...(entry?.st02 ?? {}) }
   const o = s.st02 ?? {}

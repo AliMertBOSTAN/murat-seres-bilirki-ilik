@@ -61,7 +61,7 @@ function KacinmaPage() {
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader sheet="19" title={`Kazadan Kaçınma Senaryoları${alt ? ` — ${ALT_AD[alt]}` : ''}`} subtitle="Temel kusur puanı sürücünün normatif kural toplamından otomatik gelir; elle girilirse o kullanılır. İhlal edilen normatif maddeler eşlendikleri kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir (bilirkişi uygular). Kaçınma sonucu 10. Tespit, Kanaat ve Kusur Oranları sayfasına aktarılır." next={sonraki} />
-      <div className="mb-4 grid gap-3 sm:grid-cols-4">
+      <div className="mb-4 grid gap-3 sm:grid-cols-4" data-rehber="kacinma-hizlar">
         <Field label="Yolun hızı (mahal) km" source="19!M8"><TextInput type="number" value={data.yolHizi ?? ''} onChange={(v) => save({ yolHizi: v })} /></Field>
         <Field label="Yolun kavşak hızı km" source="19!AB8"><TextInput type="number" value={data.kavsakHizi ?? ''} onChange={(v) => save({ kavsakHizi: v })} /></Field>
         <div className="sm:col-span-2 text-xs text-gri self-end">Formül: <code>V = ((Tt × y) / t) / m</code>, Tt=3600 s, m=1000. Senaryo kusuru: temel kusur puanı / 5 × çarpan {settings.duzeltmeler.kacinmaCarpan ? '(düzeltilmiş: puan)' : '(eşleme: 1→5, 2→2, 3→3, 4→4)'}.</div>
@@ -114,7 +114,7 @@ function KacinmaPage() {
         ? c[KACINMA_ANAHTAR[tur]].map((_, i) => <KisiKacinma key={`${tur}-${i}`} tur={tur} i={i} data={data} save={save} />)
         : alt && <p key={tur} className="kart mb-5 p-5 text-sm text-gri">Dosyada {ALT_AD[tur].toLocaleLowerCase('tr-TR')} kaydı yok; Veri Girişi'nden ekleyince senaryoları burada açılır.</p>)}
 
-      {(goster('kurum') || goster('kurulus')) && <section className="kart p-5">
+      {(goster('kurum') || goster('kurulus')) && <section className="kart p-5" data-rehber="kacinma-kurum">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h3 className="text-lg font-semibold text-lacivert">Sorumlu {alt === 'kurum' ? 'kurum' : alt === 'kurulus' ? 'kuruluş' : 'kurum / kuruluş'} kaçınmaları</h3>
           <div className="flex gap-2">{(['kurum', 'kurulus'] as const).filter(goster).map((t) => <button key={t} className="btn-outline !py-1 text-xs" onClick={() => save({ kurumlar: [...kurumlar, { tur: t, bilgiSuresi: 'Belirsiz' }] })}>+ {ALT_AD[t]} ekle</button>)}</div></div>
         {!kurumlar.some((k) => goster(k.tur ?? 'kurum')) && <p className="text-sm text-gri">Kayıt eklenmedi. Yol, işaretleme ya da bakım sorumluluğu incelenen belediye, müteahhit firma gibi kurumları buradan ekleyin.</p>}

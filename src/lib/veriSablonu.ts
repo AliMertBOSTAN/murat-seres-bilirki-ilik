@@ -21,7 +21,7 @@ import { kemerSablonAlanlari } from '@/modules/emniyet-kemeri/alanlar'
 import { fizyoSablonAlanlari } from '@/modules/surucu-fizyo/alanlar'
 import { ILLER } from '@/data/reference'
 import { BIRLESEN_ALANLAR } from '@/model/case'
-import { CONTENT_VERSION, INPUT_FIELDS, listItems } from '@/content'
+import { CONTENT_VERSION, INPUT_FIELDS, listItems, STATUS_PROFILE_BY_ID } from '@/content'
 import { getPath, setPath } from '@/engine/path'
 import { mrtOzetiniGuncelle, mrtSablonAlanlari } from '@/lib/markaRenkTip'
 import { kosulSecimEslesir } from '@/engine/selectors'
@@ -157,6 +157,12 @@ export function kartSatirlari(c: CaseData, defs: FactorDef[]): { st02: (string |
   }
   return out
 }
+/** İçe aktarılan dosyada İnceleme Durumu olup nedensellik derecesi olmayan kartlar: durum boş kalır, derece uydurulmaz */
+export function derecesizUyarisi(entries: FactorEntry[], defs: FactorDef[]): string | null {
+  const dereceli = new Set(defs.filter((d) => d.template !== 'st02' && STATUS_PROFILE_BY_ID.get(d.statusProfile)?.input === 'nedensellikDerecesi').map((d) => d.id))
+  const n = entries.filter((e) => dereceli.has(e.factorId) && e.incelemeDurumu && !e.st02?.derece).length
+  return n ? `${n} kartta İnceleme Durumu var, nedensellik derecesi yok: bilgiler alındı, ancak bu kartların durumu siz derece seçene dek boş kalır (kart sayfasında "Boş" süzgeci).` : null
+}
 const EK_BILIRKISI_SUTUNLARI = ['Ek Bilirkişi İhtiyacı', 'Ek Bilirkişi Gerekçesi']
 const KART_ORTAK = ['Kart Kimliği', 'Bölüm', 'No', 'Başlık', 'Varlık No']
 export const KART_ST02_BASLIK = [...KART_ORTAK, 'Açılma Koşulu', 'Değer / Sınıf', 'Nedensellik Derecesi', 'İnceleme Durumu', 'Somut Tespitler', 'Tedbirler', 'Delil Kodları', 'Mütalaa', 'Sorumlu', 'Hâkim / Savcı Tespiti', ...EK_BILIRKISI_SUTUNLARI]
@@ -173,6 +179,7 @@ export function caseToSheets(c: CaseData, defs: FactorDef[], normatifOverrides?:
     ['Birden çok değer (somut tespitler, tedbirler, delil kodları, tespit yöntemleri) " ; " ile ayrılır.'],
     ['Kartlar iki sayfadadır: "Kartlar ST-02" (yeni şablon) ve "Kartlar v1" (eski şablon); her sayfada yalnız o şablona ait sütunlar vardır.'],
     ['ST-02: "Değer / Sınıf" Veri Girişi alanındaki sınıfla başlar, burada değiştirilirse kartta geçerli olur; "Nedensellik Derecesi" durumu belirler.'],
+    ['v1 sayfasındaki sürücü, yolcu, yaya, araç ek ve 2.2 Saat / Dakika kartlarında da durumu "Nedensellik Derecesi" belirler; "İnceleme Durumu" bulgu olarak yazılır. Derece boşsa kartın durumu boş kalır.'],
     ['v1: Veri Girişi alanına bağlı kartlarda "Değer / Sınıf" bilgi amaçlıdır (değer Veri Girişi\'nden okunur); kart üstü seçimli kartlarda geçerlidir.'],
     ['Etkili Maddeler: veri girişini yapan kişinin kazada etkili olabileceğini düşündüğü maddeler (Alan Kodu = Dosya / varlık sayfalarındaki kod; varlık alanlarında Varlık No). İlgili kartta uyarı gösterilir.'],
     ['Aranmadı: dosyada aranmayan / bulunmayan alanlar (Alan Kodu + varlık alanlarında Varlık No). Bu alanlar uygulamada devre dışı görünür ve eksik sayılmaz.'],
@@ -382,6 +389,8 @@ export function sheetsToCase(XLSX: typeof import('xlsx'), wb: { Sheets: Record<s
     const secim = ustEntry?.st02?.sinif || (ustYol ? getPath(c, ustYol) : undefined)
     if (!kosulSecimEslesir(d, secim)) kapali.push(`${d.displayCode} ${d.title.replace(/^\s*[\d.]+\s*/, '')}`)
   }
+  const derecesiz = derecesizUyarisi(entries, defs)
+  if (derecesiz) warnings.push(derecesiz)
   if (kapali.length) warnings.push(`Üst seçimi yapılmadığı için şu ayrıntı kartları raporda görünmez (veriler korundu): ${kapali.join(', ')}.`)
   if (unknown.size) warnings.push(`Bilgi bankasında olmayan ${unknown.size} kart atlandı: ${[...unknown].slice(0, 5).join(', ')}${unknown.size > 5 ? '…' : ''}`)
   c.factorEntries = entries

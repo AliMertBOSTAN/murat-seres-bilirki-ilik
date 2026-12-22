@@ -36,13 +36,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E16",
     "parts": [
      {
@@ -58,7 +56,11 @@
     ],
     "kod": "5.1.S",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E16=\"Var\",\"\",CONCATENATE('Tanım'!H685,'Tanım'!I685))"
+    "formula": "IF(E16=\"Var\",\"\",CONCATENATE('Tanım'!H685,'Tanım'!I685))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -164,7 +166,17 @@
    "veriAlanlari": [
     "suruculer[].cinsiyet",
     "suruculer[].dogumTarihi"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.boyu-kilosu-ten-rengi",
@@ -200,13 +212,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E26",
     "parts": [
      {
@@ -222,7 +232,11 @@
     ],
     "kod": "5.2.B",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E26=\"Var\",\"\",CONCATENATE('Tanım'!H691,'Tanım'!I691))"
+    "formula": "IF(E26=\"Var\",\"\",CONCATENATE('Tanım'!H691,'Tanım'!I691))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -342,7 +356,17 @@
     "suruculer[].boy",
     "suruculer[].kilo",
     "suruculer[].tenGozRengi"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.surucunun-son-saglik-tarihi",
@@ -378,13 +402,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E36",
     "parts": [
      {
@@ -400,7 +422,11 @@
     ],
     "kod": "5.3.S",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E36=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H698,'Tanım'!I698))"
+    "formula": "IF(E36=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H698,'Tanım'!I698))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -514,7 +540,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 7
+   "libraryRowCount": 7,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.egitimi-calistigi-kurumu-veya-kurulusu-meslegi-gorevi",
@@ -550,13 +586,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E46",
     "parts": [
      {
@@ -572,7 +606,11 @@
     ],
     "kod": "5.4.E",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E46=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H705,'Tanım'!I705))"
+    "formula": "IF(E46=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H705,'Tanım'!I705))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -690,7 +728,17 @@
    "veriAlanlari": [
     "suruculer[].ogrenim",
     "suruculer[].meslek"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.surucu-reaksiyon-suresi",
@@ -726,13 +774,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E56",
     "parts": [
      {
@@ -748,7 +794,11 @@
     ],
     "kod": "SÜRÜC",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E56=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H731,'Tanım'!I731))"
+    "formula": "IF(E56=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H731,'Tanım'!I731))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -862,7 +912,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.psikoteknik",
@@ -898,13 +958,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E66",
     "parts": [
      {
@@ -920,7 +978,11 @@
     ],
     "kod": "PSİKO",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E66=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H742,'Tanım'!I742))"
+    "formula": "IF(E66=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H742,'Tanım'!I742))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -1037,7 +1099,17 @@
    "libraryRowCount": 40,
    "veriAlanlari": [
     "suruculer[].psikoFizikselSuphe"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.ticari-resmi-arac-kullanma-ehliyeti",
@@ -1073,13 +1145,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E76",
     "parts": [
      {
@@ -1095,7 +1165,11 @@
     ],
     "kod": "TİCAR",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E76=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H749,'Tanım'!I749))"
+    "formula": "IF(E76=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H749,'Tanım'!I749))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -1211,7 +1285,17 @@
     "suruculer[].belgeDurumu",
     "suruculer[].belgeNo",
     "suruculer[].adaylik"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.surucu-ozel-izinli",
@@ -1247,13 +1331,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E85",
     "parts": [
      {
@@ -1269,7 +1351,11 @@
     ],
     "kod": "SÜRÜC",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E85=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H785,'Tanım'!I785))"
+    "formula": "IF(E85=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H785,'Tanım'!I785))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -1383,7 +1469,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.surucu-kisisel-koruyucu-ekipmanlari",
@@ -1419,13 +1515,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E95",
     "parts": [
      {
@@ -1441,7 +1535,11 @@
     ],
     "kod": "SÜRÜC",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E95=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H792,'Tanım'!I792))"
+    "formula": "IF(E95=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H792,'Tanım'!I792))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -1559,7 +1657,17 @@
    "veriAlanlari": [
     "suruculer[].koruyucuTertibat",
     "suruculer[].ozelTertibat"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.surucu-guzergah-formu",
@@ -1595,13 +1703,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E105",
     "parts": [
      {
@@ -1617,7 +1723,11 @@
     ],
     "kod": "SÜRÜC",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E105=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H799,'Tanım'!I799))"
+    "formula": "IF(E105=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H799,'Tanım'!I799))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -1731,7 +1841,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.emniyet-kemeri",
@@ -1767,13 +1887,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E115",
     "parts": [
      {
@@ -1789,7 +1907,11 @@
     ],
     "kod": "EMNİY",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E115=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H806,'Tanım'!I806))"
+    "formula": "IF(E115=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H806,'Tanım'!I806))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -1906,7 +2028,17 @@
    "libraryRowCount": 40,
    "veriAlanlari": [
     "suruculer[].koruyucuTertibat"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.surucunun-alkol-kontrolu",
@@ -1942,13 +2074,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E125",
     "parts": [
      {
@@ -1964,7 +2094,11 @@
     ],
     "kod": "SÜRÜC",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E125=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H815,'Tanım'!I815))"
+    "formula": "IF(E125=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H815,'Tanım'!I815))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -2081,7 +2215,17 @@
    "libraryRowCount": 40,
    "veriAlanlari": [
     "suruculer[].alkol"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.surucunun-beklenmedik-davranislari",
@@ -2117,13 +2261,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E135",
     "parts": [
      {
@@ -2139,7 +2281,11 @@
     ],
     "kod": "SÜRÜC",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E135=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H822,'Tanım'!I822))"
+    "formula": "IF(E135=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H822,'Tanım'!I822))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -2253,7 +2399,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.surucunun-son-sefer-gorev-gunu",
@@ -2289,13 +2445,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E145",
     "parts": [
      {
@@ -2311,7 +2465,11 @@
     ],
     "kod": "SÜRÜC",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E145=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H830,'Tanım'!I830))"
+    "formula": "IF(E145=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H830,'Tanım'!I830))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -2425,7 +2583,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.surucu-kaza-sonrasi-onlemi",
@@ -2461,13 +2629,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E155",
     "parts": [
      {
@@ -2483,7 +2649,11 @@
     ],
     "kod": "SÜRÜC",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E155=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H842,'Tanım'!I842))"
+    "formula": "IF(E155=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H842,'Tanım'!I842))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -2597,7 +2767,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 35
+   "libraryRowCount": 35,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.src-tasidigi-yolcu-yuk-hakkinda-egitimi-mevcutmu",
@@ -2633,13 +2813,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E165",
     "parts": [
      {
@@ -2655,7 +2833,11 @@
     ],
     "kod": "SRC T",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E165=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H849,'Tanım'!I849))"
+    "formula": "IF(E165=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H849,'Tanım'!I849))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -2772,7 +2954,17 @@
    "libraryRowCount": 28,
    "veriAlanlari": [
     "suruculer[].egitim"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.carpmadan-sonra-surucu-durumu",
@@ -2808,13 +3000,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E175",
     "parts": [
      {
@@ -2830,7 +3020,11 @@
     ],
     "kod": "ÇARPM",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E175=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H858,'Tanım'!I858))"
+    "formula": "IF(E175=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H858,'Tanım'!I858))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -2947,7 +3141,17 @@
    "libraryRowCount": 19,
    "veriAlanlari": [
     "suruculer[].kazaSonucu"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.carpmadan-sonra-surucu-hastane-deyse-elbisesi-pantolon-rengi-kriminal-112-dr-beyani",
@@ -2983,13 +3187,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E185",
     "parts": [
      {
@@ -3005,7 +3207,11 @@
     ],
     "kod": "ÇARPM",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E185=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H867,'Tanım'!I867))"
+    "formula": "IF(E185=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H867,'Tanım'!I867))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -3119,7 +3325,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 10
+   "libraryRowCount": 10,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.suruculerin-araclara-gore-gorus-mesafesi",
@@ -3155,13 +3371,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E195",
     "parts": [
      {
@@ -3177,7 +3391,11 @@
     ],
     "kod": "4.20.",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E195=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H877,'Tanım'!I877))"
+    "formula": "IF(E195=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H877,'Tanım'!I877))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -3291,7 +3509,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.surucunun-surucu-belgesi-herhangi-bir-suctan-geri-alinma-islemi-varmi",
@@ -3327,13 +3555,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E205",
     "parts": [
      {
@@ -3349,7 +3575,11 @@
     ],
     "kod": "SÜRÜC",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E205=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H886,'Tanım'!I886))"
+    "formula": "IF(E205=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H886,'Tanım'!I886))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -3466,7 +3696,17 @@
    "libraryRowCount": 40,
    "veriAlanlari": [
     "suruculer[].belgeDurumu"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.surucunun-daha-once-kazasi-varmi",
@@ -3502,13 +3742,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E215",
     "parts": [
      {
@@ -3524,7 +3762,11 @@
     ],
     "kod": "SÜRÜC",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E215=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H896,'Tanım'!I896))"
+    "formula": "IF(E215=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H896,'Tanım'!I896))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -3638,7 +3880,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "surucu.sucta-tekerrur-ve-ozel-tehlikeli-sucu-varmi",
@@ -3674,13 +3926,11 @@
      "text": "Durumu"
     }
    ],
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E225",
     "parts": [
      {
@@ -3696,7 +3946,11 @@
     ],
     "kod": "SUÇTA",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E225=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H906,'Tanım'!I906))"
+    "formula": "IF(E225=\"Aranmadı\",\"\",CONCATENATE('Tanım'!H906,'Tanım'!I906))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -3810,7 +4064,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 40
+   "libraryRowCount": 40,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   }
  ]
 }

@@ -64,7 +64,7 @@ export function KullanicilarPanel({ token }: { token: string }) {
 
   return (
     <div className="space-y-4">
-      <div className="kart p-4">
+      <div className="kart p-4" data-rehber="kullanici-ekle">
         <h3 className="font-semibold text-lacivert">Test kullanıcısı ekle</h3>
         <p className="mb-3 text-xs text-gri">Test kullanıcıları Ayarlar'a erişemez. Liste merkezi depoda tutulur, tüm tarayıcılarda geçerlidir. Süre, PDF sınırı ve rol isteğe bağlıdır; boş bırakılırsa sınırsız.</p>
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); void ekle() }}>
@@ -83,7 +83,7 @@ export function KullanicilarPanel({ token }: { token: string }) {
         {hata && <div role="alert" className="mt-2 rounded border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{hata}</div>}
       </div>
 
-      <div className="kart overflow-x-auto p-4">
+      <div className="kart overflow-x-auto p-4" data-rehber="kullanici-listesi">
         <div className="mb-2 flex items-center justify-between gap-2">
           <h3 className="font-semibold text-lacivert">Kullanıcılar {users && <Badge tone="gri">{testler.length} test</Badge>}</h3>
           <button className="btn-ghost !py-0.5 text-xs" onClick={() => void yukle()}>Yenile</button>

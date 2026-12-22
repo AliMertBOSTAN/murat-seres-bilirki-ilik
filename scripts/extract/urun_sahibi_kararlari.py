@@ -43,6 +43,13 @@ build_content.py sonunda çalışır; tek başına da çalıştırılabilir (`py
   "Davranış"a atanır; "Belirsiz", yol ve çevre kartlarındaki gibi İNCELENMELİ olur. Excel formülü (excelFormula) kaynak
   bilgisi olarak değişmeden durur.
 
+22.12.2026 — Durumu nedensellik derecesi belirler (sürücü, yolcu, yaya, Araç Ek Tespitleri ve 2.2 Saat / Dakika)
+  Excel'de bu kartların durumu İnceleme Durumu'ndan (yeterli / yetersiz / var / yok…) hesaplanıyordu. Ürün sahibi: ST-02
+  kartlarındaki gibi nedensellik derecesi belirler (profil "st02"); İnceleme Durumu bulgu olarak kayda, rapora ve hazır
+  mütalaaya girer. "Ek dosya hazırla" da ST-02'deki gibi duruma bağlanır. Excel kuralı kaybolmaz: kartın oncekiKural
+  alanında durur; bu karardan önce alınmış raporların suretleri onunla değerlendirilir. Eski şablon (legacy) kartlar ve
+  diğer taslak bölümler Excel kuralında kalır.
+
 22.12.2026 — Yolcu ve yaya kartlarının sırası (test geri bildirimi)
   Yolcu: Adı Soyadı ve T.C. Nosu başa alınır; "a. Maddesi" ve "Baba Adı" kaldırılır (legacy); sonraki dört kartın başlığı ve
   içeriği boşaltılır (kart kimlikleri durur, ileride doldurulabilir; eski başlık `eskiBaslik` alanında saklanır).
@@ -152,6 +159,37 @@ def apply(note=print):
     _kisi_kartlari(note)
     _yaya_alanlari(note)
     _kart_veri_alanlari(note)
+    _derece_belirler(note)
+
+
+# Nedensellik derecesinin durumu belirlediği eski şablon kartları (22.12.2026)
+DERECE_KARAR = "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
+DERECE_GRUPLARI = ["surucu", "yolcu", "yaya", "arac"]
+DERECE_KARTLARI = {"yol-elemanlari": ["yol-cevre.saat-dakika"]}
+
+
+def _derece_kurali(f):
+    """Kartın kuralını "st02" profiline bağlar; önceki kural oncekiKural'da kalır (eski suretler onunla değerlendirilir)."""
+    if "oncekiKural" not in f:
+        ek = f["ekDosya"]
+        f["oncekiKural"] = {"statusProfile": f["statusProfile"], "ekDosya": {k: ek[k] for k in ("on", "hideWhen") if k in ek}}
+    f["statusProfile"] = "st02"
+    if f["ekDosya"].get("kind") == "rule":
+        f["ekDosya"]["on"] = "durum"
+        f["ekDosya"]["hideWhen"] = []
+        f["ekDosya"]["showWhen"] = ["ETKEN", "İNCELENMELİ"]
+    f["dereceKarari"] = DERECE_KARAR
+
+
+def _derece_belirler(note):
+    for grup in DERECE_GRUPLARI + list(DERECE_KARTLARI):
+        rel = f"content/core/factors/{grup}.json"
+        raw, data = _oku(rel)
+        for f in data["factors"]:
+            if not f.get("legacy") and f.get("template") != "st02" and (grup in DERECE_GRUPLARI or f["id"] in DERECE_KARTLARI[grup]):
+                _derece_kurali(f)
+        if _yaz(rel, raw, data):
+            note(f"[ürün sahibi] {grup}: durumu nedensellik derecesi belirler")
 
 
 KISI_KARAR = "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
@@ -232,8 +270,12 @@ def _kisi_profili(note):
     p["mapping"]["Davranış"] = "ÖZEL İSTEMLİ"
     p["mapping"]["Belirsiz"] = "İNCELENMELİ"
     p["urunSahibiKarari"] = KISI_KARAR
+    # Excel'deki yazım hatası ("İNCELEMELİ"): kart İNCELENMELİ sayacına girmiyordu
+    arac = next(x for x in profiller if isinstance(x, dict) and x.get("id") == "arac")
+    arac["mapping"]["Belirsiz"] = "İNCELENMELİ"
+    arac["urunSahibiKarari"] = "22.12.2026: 'İNCELEMELİ' yazım hatası düzeltildi — scripts/extract/urun_sahibi_kararlari.py"
     if _yaz("content/core/rules/status-profiles.json", raw, data):
-        note("[ürün sahibi] kisi profili: Davranış → ÖZEL İSTEMLİ, Belirsiz → İNCELENMELİ")
+        note("[ürün sahibi] kisi profili: Davranış → ÖZEL İSTEMLİ, Belirsiz → İNCELENMELİ; arac profili: Belirsiz → İNCELENMELİ (yazım)")
 
 
 def _kisi_kartlari(note):

@@ -182,7 +182,7 @@ export function effectiveProfileList(settings: { profileOverrides?: Record<strin
   for (const [id, o] of Object.entries(ov)) {
     if (STATUS_PROFILE_BY_ID.has(id)) continue
     const src = o.copiedFrom ? STATUS_PROFILE_BY_ID.get(o.copiedFrom) : undefined
-    out.push(apply({ id, mapping: src?.mapping ?? {}, else: src?.else ?? 'FALSE', sheets: [] }, o))
+    out.push(apply({ id, mapping: src?.mapping ?? {}, else: src?.else ?? 'FALSE', sheets: [], ...(src?.input ? { input: src.input } : {}) }, o))
   }
   return out
 }

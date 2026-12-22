@@ -15,7 +15,7 @@ import { useSettingsStore, DEFAULT_SETTINGS, type Settings, type EvidenceOverrid
 import { bilinenGirdiYollari } from '@/lib/girdiYollari'
 import { alanEtiketi, cumleDuzeni } from '@/content/alanEtiketleri'
 import { numarasiz } from '@/lib/etiket'
-import { ALL_FACTORS, INPUT_FIELDS, FACTOR_BY_ID, LISTS, STATUS_PROFILES, STATUS_PROFILE_BY_ID, STATUS_INPUTS, CONSTANTS, EVIDENCE_CODES, LEGAL_TEXTS, REPORT_META, CONTENT_VERSION, effectiveEvidenceCodes, packageEvidenceCodes, evidenceGroupOf, effectiveProfileList, type EvidenceCode } from '@/content'
+import { ALL_FACTORS, INPUT_FIELDS, FACTOR_BY_ID, LISTS, STATUS_PROFILES, STATUS_PROFILE_BY_ID, STATUS_INPUTS, CONSTANTS, EVIDENCE_CODES, LEGAL_TEXTS, REPORT_META, CONTENT_VERSION, effectiveEvidenceCodes, packageEvidenceCodes, evidenceGroupOf, effectiveProfileList, listItems, type EvidenceCode } from '@/content'
 import { MODULES, MODULE_DEFS, validateRegistry } from '@/modules/registry'
 import { INCONSISTENCIES } from '@/data/inconsistencies'
 import { PageHeader, Tabs, Field, TextInput, TextArea, Toggle, Badge, Select, Segmented } from '@/ui/primitives'
@@ -23,6 +23,7 @@ import { StatusChip } from '@/ui/StatusChip'
 import { download } from '@/lib/io'
 import { INCELEME_DURUMLARI, type FactorDef } from '@/engine/types'
 import { countsForSummary } from '@/engine/status'
+import { gecerliProfil, profilGirdisi } from '@/engine/durumKurali'
 import { PACKAGE_ORDER } from '@/engine/selectors'
 import { adminLogin } from '@/lib/central'
 import { effectiveFactors, effectiveGroups, groupTitle } from '@/engine/selectors'
@@ -146,7 +147,7 @@ function Genel({ settings, update }: P) {
       <div className="kart space-y-3 p-4">
         <h3 className="font-semibold text-lacivert">Motor</h3>
         <div><div className="etiket mb-1">Metin birleştirme</div><Segmented options={['excel', 'okunur'] as const} value={e.renderMode} onChange={(v) => v && update({ engine: { ...e, renderMode: v } })} labels={{ excel: 'Kaynak metin gibi (boşluksuz)', okunur: 'Okunur mod' }} /><p className="mt-1 text-[11px] text-gri">Kartlardaki "Kazada Durumu" cümlesi parçalardan kurulur. Okunur mod parçaların arasına boşluk koyar ve raporda düzgün cümle verir; diğer seçenek parçaları olduğu gibi yan yana ekler.</p></div>
-        <Field label="Durum profili ön ayarı" hint="Boş bırakılırsa her kart kendi bölümünün kural profilini kullanır (önerilen). Bir profil seçilirse bütün kartların durumu (ETKEN / İNCELENMELİ …) o profille hesaplanır.">
+        <Field label="Durum profili ön ayarı" hint="Boş bırakılırsa her kart kendi bölümünün kural profilini kullanır (önerilen). Bir profil seçilirse durumu aynı seçime (nedensellik derecesi ya da İnceleme Durumu) bakan bütün kartlar o profille hesaplanır; diğerleri kendi profilinde kalır.">
           <Select options={profiles.map((p) => ({ value: p.id, label: p.id === 'birlesik' ? 'birlesik — birleştirilmiş kural (onay bekler)' : p.id }))} value={e.statusProfileOverride ?? ''} onChange={(v) => update({ engine: { ...e, statusProfileOverride: v || null } })} placeholder="— her kart kendi bölümünün profili (önerilen) —" />
         </Field>
         <Toggle checked={e.vlookupExactAlways} onChange={(v) => update({ engine: { ...e, vlookupExactAlways: v } })} label="Seçenek tablolarında daima tam eşleşme (VLOOKUP exact)" />
@@ -184,8 +185,8 @@ const REHBER: { alan: string; ne: string; etki: string; yer: string[] }[] = [
   { alan: 'Açıklama / Nedensellik / Sorun açıklama', ne: 'Etken düzeyi sabit metinler (seçeneğe özel değilse).', etki: 'Kart gövdesi ("Açıklama ve Nedensellik", "Sorun açıklama") ve rapor kart bloğu.', yer: ['Kart', 'Rapor'] },
   { alan: 'Sonuç / Sorumlular / Tespit yöntemi metni', ne: 'Kütüphanedeki ek metin alanları (fields.sonuc, sorumlular, tespitYontemi).', etki: 'Raporda kartın ek satırları; kartta ek bloklar.', yer: ['Kart', 'Rapor'] },
   { alan: 'Önlem metni / Uygunluk metni', ne: 'Kazada Durumu cümlesinin parçaları.', etki: 'İnceleme Durumu Aranmadı/Var → uygunluk metni; aksi → değer + önlem metni ("Şafak Vakti" + "Yönetmeliğe uygun…").', yer: ['Kart', 'Rapor'] },
-  { alan: 'Ek dosya kodu / metni / gizleme kuralı', ne: 'Kart üst şeridindeki "📎 Ek dosya hazırla" rozetinin metni ve hangi durumlarda gizleneceği; koşulun baktığı alan (İnceleme Durumu / Sorumlu / Değer).', etki: 'Kart üst şerit rozeti ve Ekler alanına bağlantı.', yer: ['Kart'] },
-  { alan: 'Durum profili', ne: 'İnceleme Durumu → ETKEN / ETKEN DEĞİL / İNCELENMELİ eşlemesi (Kural Profilleri sekmesi).', etki: 'Kart durum çipi, rapor durumu; ETKEN ve İNCELENMELİ sayaçlarını belirler.', yer: ['Kart', 'Rapor', 'Sonuç özeti'] },
+  { alan: 'Ek dosya kodu / metni / gizleme kuralı', ne: 'Kart üst şeridindeki "📎 Ek dosya hazırla" rozetinin metni ve hangi durumlarda gizleneceği; koşulun baktığı alan (kartın durumu / İnceleme Durumu / Sorumlu / Değer).', etki: 'Kart üst şerit rozeti ve Ekler alanına bağlantı.', yer: ['Kart'] },
+  { alan: 'Durum profili', ne: 'Kartta durumu belirleyen seçimin (st02: nedensellik derecesi; diğer profiller: İnceleme Durumu) ETKEN / ETKEN DEĞİL / İNCELENMELİ karşılığı (Kural Profilleri sekmesi).', etki: 'Kart durum çipi, rapor durumu; ETKEN ve İNCELENMELİ sayaçlarını belirler.', yer: ['Kart', 'Rapor', 'Sonuç özeti'] },
   { alan: 'Varlık türü', ne: 'Kartın hangi varlık (araç, sürücü, yolcu, yaya) için tekrarlandığı.', etki: 'Her varlık için ayrı kart ve rapor sayfası; menü sekmeleri (1. Araç, 2. Araç…).', yer: ['Kart', 'Rapor', 'Menü'] },
   { alan: 'Grup / Sıra', ne: 'Etkenin bölümü (2. Yol ve Çevre Elemanları, 4. Araç…) ve grup içindeki sırası.', etki: 'Grup sayfasındaki kart sırası, rapor bölümü ve sırası.', yer: ['Kart', 'Rapor', 'Menü'] },
   { alan: 'Raporda göster', ne: 'Kart rapor ve DOCX çıktısına girer mi.', etki: 'Rapor Önizleme ve DOCX; kapalıysa kart yalnız analiz ekranında kalır.', yer: ['Rapor', 'DOCX'] },
@@ -250,7 +251,7 @@ function BilgiBankasi({ settings, update }: P) {
   const log = useMemo(() => buildChangeLog(settings, update), [settings, update])
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2" data-rehber="bilgi-bankasi-alt">
         <Segmented options={['editor', 'bolumler', 'normatif', 'gunluk'] as const} value={sub} onChange={(v) => v && setSub(v)} labels={{ editor: 'Etken editörü', bolumler: `Bölümler (${effectiveGroups(settings).length})`, normatif: 'Normatif kurallar', gunluk: `Değişiklik günlüğü (${log.length})` }} />
         <button className="btn-outline !py-1 text-xs" onClick={() => setRehber((v) => !v)}>{rehber ? 'Rehberi kapat' : 'Rehber: alanlar ve etkileri'}</button>
       </div>
@@ -395,7 +396,7 @@ function EtkenEditoru({ settings, update }: P) {
   const optText = (k: 'aciklama' | 'nedensellik', label: string) => { const f = eff?.fields[k] as { kind: string; table?: { key: string; text: string }[] } | undefined; return f?.kind === 'option' ? (f.table?.find((r) => r.key.trim().toLocaleUpperCase('tr-TR') === label.trim().toLocaleUpperCase('tr-TR'))?.text ?? '') : '' }
   const setOpt = (i: number, patch: Partial<FactorDef['options'][number]>) => { if (!eff) return; const op = [...eff.options]; op[i] = { ...op[i], ...patch }; setOv(withOptionTables(eff, eff.options, op)) }
   const hooks = eff ? MODULE_DEFS.filter((m) => m.manifest.hooks?.some((h) => h.targetFactorId === eff.id)) : []
-  const profile = eff ? profiles.find((p) => p.id === (settings.engine.statusProfileOverride ?? eff.statusProfile)) ?? profiles.find((p) => p.id === eff.statusProfile) : undefined
+  const profile = eff ? gecerliProfil(eff, new Map(profiles.map((p) => [p.id, p])), settings.engine) : undefined
   const sayilanlar = profile ? Object.entries(profile.mapping).filter(([, v]) => countsForSummary(v)).map(([k, v]) => `${k || '(boş)'} → ${v}`) : []
   return (
     <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
@@ -435,7 +436,7 @@ function EtkenEditoru({ settings, update }: P) {
               <Field label="Başlık"><TextInput value={eff.title} onChange={(v) => setOv({ title: v })} /></Field>
               <Field label="Alt başlık"><TextInput value={eff.subTitle} onChange={(v) => setOv({ subTitle: v })} /></Field>
               <Field label="Görünen numara"><TextInput value={eff.displayCode} onChange={(v) => setOv({ displayCode: v })} /></Field>
-              <Field label="Durum profili"><Select options={profiles.map((p) => p.id)} value={eff.statusProfile} onChange={(v) => v && setOv({ statusProfile: v })} /></Field>
+              <Field label="Durum profili" hint={`Kartın durumunu ${profilGirdisi(profiles.find((p) => p.id === eff.statusProfile)) === 'derece' ? 'nedensellik derecesi' : 'İnceleme Durumu'} belirler. Derecenin belirlemesi için st02, İnceleme Durumu için diğer profillerden birini seçin.`}><Select options={profiles.map((p) => p.id)} value={eff.statusProfile} onChange={(v) => v && setOv({ statusProfile: v })} /></Field>
               <Field label="Grup / bölüm"><Select options={groups.map((g) => ({ value: g.group, label: g.title }))} value={eff.group} onChange={(v) => v && setOv({ group: v })} /></Field>
               <Field label="Sıra (grup içi)" hint={`Paket sırası: ${PACKAGE_ORDER.get(eff.id) ?? '—'}. Boş bırakılırsa paket sırası; ondalık (ör. 2.5) araya sokar.`}><TextInput type="number" step="0.5" value={eff.order ?? ''} onChange={(v) => { if (v === '') { const o = { ...ov } as Partial<FactorDef>; delete o.order; update((s) => ({ contentOverrides: { ...s.contentOverrides, [eff.id]: o } })) } else setOv({ order: Number(v) }) }} /></Field>
               <Field label="Varlık türü"><Select options={[{ value: 'arac', label: 'Araç' }, { value: 'surucu', label: 'Sürücü' }, { value: 'yolcu', label: 'Yolcu' }, { value: 'yaya', label: 'Yaya' }]} value={eff.perEntity ?? ''} onChange={(v) => setOv({ perEntity: (v || null) as FactorDef['perEntity'] })} placeholder="yok (tek kart)" /></Field>
@@ -461,8 +462,8 @@ function EtkenEditoru({ settings, update }: P) {
               <div className="grid gap-2 sm:grid-cols-2">
                 <Field label="Ek dosya kodu"><TextInput value={eff.ekDosya.kod ?? ''} onChange={(v) => setOv({ ekDosya: { ...eff.ekDosya, kod: v, parts: [{ kind: 'text', text: v }, { kind: 'text', text: eff.ekDosya.metin ?? '' }] } })} /></Field>
                 <Field label="Ek dosya metni"><TextInput value={eff.ekDosya.metin ?? ''} onChange={(v) => setOv({ ekDosya: { ...eff.ekDosya, metin: v, parts: [{ kind: 'text', text: eff.ekDosya.kod ?? '' }, { kind: 'text', text: v }] } })} /></Field>
-                <div><div className="mb-1 text-xs font-semibold text-lacivert">Ek dosya koşulunun baktığı alan</div><Segmented options={['incelemeDurumu', 'sorumlu', 'value'] as const} value={((eff.ekDosya.on as string | undefined) ?? 'incelemeDurumu') as 'incelemeDurumu' | 'sorumlu' | 'value'} onChange={(v) => v && setOv({ ekDosya: { ...eff.ekDosya, kind: 'rule', on: v } })} labels={{ incelemeDurumu: 'İnceleme Durumu', sorumlu: 'Sorumlu', value: 'Değer' }} size="xs" /></div>
-                <div><div className="mb-1 text-xs font-semibold text-lacivert">Ek dosya gizleme kuralı (şu durumlarda gizle)</div><div className="flex flex-wrap gap-1">{INCELEME_DURUMLARI.map((d) => <button key={d} type="button" aria-pressed={hideWhen.includes(d)} className={`rounded-md border px-2 py-0.5 text-[11px] ${hideWhen.includes(d) ? 'border-camgobegi bg-camgobegi-100 text-lacivert' : 'border-krem-200 bg-white text-gri'}`} onClick={() => toggleHide(d)}>{d}</button>)}</div></div>
+                <div><div className="mb-1 text-xs font-semibold text-lacivert">Ek dosya koşulunun baktığı alan</div><Segmented options={['durum', 'incelemeDurumu', 'sorumlu', 'value'] as const} value={((eff.ekDosya.on as string | undefined) ?? 'incelemeDurumu') as 'durum' | 'incelemeDurumu' | 'sorumlu' | 'value'} onChange={(v) => v && setOv({ ekDosya: { ...eff.ekDosya, kind: 'rule', on: v } })} labels={{ durum: 'Kartın durumu', incelemeDurumu: 'İnceleme Durumu', sorumlu: 'Sorumlu', value: 'Değer' }} size="xs" /></div>
+                {eff.ekDosya.on === 'durum' ? <p className="text-xs text-gri">"Ek dosya hazırla" kart ETKEN ya da İNCELENMELİ olunca görünür.</p> : <div><div className="mb-1 text-xs font-semibold text-lacivert">Ek dosya gizleme kuralı (şu durumlarda gizle)</div><div className="flex flex-wrap gap-1">{INCELEME_DURUMLARI.map((d) => <button key={d} type="button" aria-pressed={hideWhen.includes(d)} className={`rounded-md border px-2 py-0.5 text-[11px] ${hideWhen.includes(d) ? 'border-camgobegi bg-camgobegi-100 text-lacivert' : 'border-krem-200 bg-white text-gri'}`} onClick={() => toggleHide(d)}>{d}</button>)}</div></div>}
               </div>
               {eff.kazadaDurumu.kind === 'rule' && (
                 <div className="mt-2 space-y-1 text-xs">
@@ -573,8 +574,6 @@ function Bolumler({ settings, update }: P) {
 }
 
 /** Kural profili kullanım bölümleri (eski Excel sayfa adı → menüdeki bölüm) */
-const PROFIL_BOLUMU: Record<string, string> = { '3': 'Yol ve çevre', "'3.'": 'Yol ve çevre', '3.': 'Yol ve çevre', '4': 'Araçlar', vtbn1: 'Araçlar', '5': 'Sürücüler', '6': 'Yolcular', '9Y': 'Yayalar' }
-const profilBolumu = (sayfa: string) => PROFIL_BOLUMU[sayfa] ?? sayfa
 /** İstatistik oran sabitleri: anahtar → okunur ad */
 const oranSabitiAdi = (k: string) => ({ sabit1_D23: 'Oran çarpanı (×1)', sabit2_G23: 'Oran çarpanı (×10.000)', sabit3_K23: 'Oran çarpanı (×100.000)', sabit4_O23: 'Oran çarpanı (×10.000.000)' } as Record<string, string>)[k] ?? k.replace(/_[A-Z]+\d+$/, '')
 /** Kodda adıyla kullanılan listelerin okunur adları */
@@ -612,9 +611,14 @@ function listeAdi(id: string, items: (string | number)[]): string {
 /* ───────────── Kural profilleri: düzenlenebilir matris ───────────── */
 
 function Kurallar({ settings, update }: P) {
-  const outputs = ['', 'ETKEN', 'ETKEN DEĞİL', 'İNCELENMELİ', 'ÖZEL İSTEMLİ', 'İNCELEMELİ', 'FALSE']
+  const outputs = ['', 'ETKEN', 'ETKEN DEĞİL', 'İNCELENMELİ', 'ÖZEL İSTEMLİ', 'FALSE']
   const profiles = effectiveProfileList(settings)
   const [err, setErr] = useState<string | null>(null)
+  const defs = effectiveFactors(settings)
+  const kullanan = (pid: string) => [...new Set(defs.filter((f) => f.statusProfile === pid).map((f) => groupTitle(settings, f.group)))]
+  /** Derece profilinde satırlar nedensellik dereceleridir (listede adı değiştirilen derece de görünür), diğerlerinde İnceleme Durumu seçenekleri */
+  const satirlar = (p: (typeof profiles)[number]) => (profilGirdisi(p) !== 'derece' ? STATUS_INPUTS
+    : [...new Set(['', ...listItems('st02-derece', settings.listOverrides), ...Object.keys(STATUS_PROFILE_BY_ID.get(p.id)?.mapping ?? {}), ...Object.keys(p.mapping)])])
   const setCell = (pid: string, key: string, v: string) => update((s) => ({ profileOverrides: { ...s.profileOverrides, [pid]: { ...s.profileOverrides[pid], mapping: { ...(s.profileOverrides[pid]?.mapping ?? {}), [key]: v } } } }))
   const setElse = (pid: string, v: string) => update((s) => ({ profileOverrides: { ...s.profileOverrides, [pid]: { ...s.profileOverrides[pid], else: v } } }))
   const resetProfile = (pid: string) => update((s) => { const p = { ...s.profileOverrides }; delete p[pid]; return { profileOverrides: p } })
@@ -630,7 +634,7 @@ function Kurallar({ settings, update }: P) {
   return (
     <div className="space-y-4">
       <div className="kart flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
-        <div className="text-xs text-gri">Her hücre İnceleme Durumu → Durum eşlemesidir. Değişiklikler yerel katmana (profileOverrides) yazılır; sarı hücreler paketten farklıdır. Motor ön ayarı (profil seçimi, metin modu) <b>Genel</b> sekmesinde.</div>
+        <div className="text-xs text-gri">Her hücre bir seçimin kartın durumundaki karşılığıdır. <b>st02</b> profilinde seçim nedensellik derecesidir: yol ve çevre, araç, araç ek, sürücü, yolcu ve yaya kartlarının durumunu o belirler. Diğer profiller İnceleme Durumu'na bakar; eski şablon kartlarında, o profilde bıraktığınız kartlarda ve 22.12.2026'dan önce alınmış raporların suretlerinde kullanılır. Değişiklikler yerel katmana (profileOverrides) yazılır; sarı hücreler paketten farklıdır. Motor ön ayarı (profil seçimi, metin modu) <b>Genel</b> sekmesinde.</div>
         {err && <span className="text-xs text-red-700">{err}</span>}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
@@ -643,13 +647,13 @@ function Kurallar({ settings, update }: P) {
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-semibold text-lacivert">{p.id} {isNew && <Badge tone="cam">yeni (kopya: {ov?.copiedFrom})</Badge>}{!isNew && ov && <Badge tone="altin">düzenli</Badge>}</h3>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-gri">{p.sheets?.length ? `kullanıldığı bölümler: ${p.sheets.map(profilBolumu).join(', ')}` : isNew ? 'yerel profil' : 'öneri (onay bekler)'}</span>
+                  <span className="text-[10px] text-gri">{profilGirdisi(p) === 'derece' ? 'girdi: nedensellik derecesi' : 'girdi: İnceleme Durumu'} · {kullanan(p.id).length ? `kullanan bölümler: ${kullanan(p.id).join(', ')}` : p.id === 'birlesik' ? 'öneri (onay bekler)' : 'şu an kullanan kart yok'}</span>
                   <button className="btn-ghost !py-0.5 text-xs" onClick={() => copyProfile(p)}>Yeni profil (kopyala)</button>
                   {ov && <button className="btn-ghost !py-0.5 text-xs text-red-700" onClick={() => { if (isNew ? confirm(`"${p.id}" profili silinsin mi? Bu profili kullanan etkenler kendi paket profiline düşer.`) : true) resetProfile(p.id) }}>{isNew ? 'Profili sil' : 'Varsayılana dön'}</button>}
                 </div>
               </div>
               <div className="tablo-kap"><table className="w-full text-xs"><tbody>
-                {STATUS_INPUTS.map((k) => {
+                {satirlar(p).map((k) => {
                   const v = p.mapping[k]
                   const cur = v === undefined ? 'FALSE' : v
                   const baseV = base ? (base.mapping[k] === undefined ? 'FALSE' : base.mapping[k]) : cur

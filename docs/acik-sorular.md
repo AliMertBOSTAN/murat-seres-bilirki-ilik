@@ -4,8 +4,8 @@ Bilinmeyen veya ürün sahibi kararı gereken noktalar. Her biri için geçici o
 
 | # | Soru | Geçici davranış | Karar |
 |---|---|---|---|
-| 1 | Durum kural profilleri birleştirilsin mi? (`birlesik` profili: Yetersiz→İNCELENMELİ, Belirsiz→İNCELENMELİ, Yapıldı→ETKEN DEĞİL, Davranış→İNCELENMELİ) | Sayfa bazlı Excel profilleri (`yol-cevre`, `arac`, `kisi`) | bekliyor |
-| 2 | "ÖZEL İSTEMLİ" ve "İNCELEMELİ" (yazım hatası) ayrı durum mu, İNCELENMELİ'nin varyantı mı? sonuç1 sayacına girsin mi? | Ayrı durum olarak korunur; sayaç yalnız ETKEN + İNCELENMELİ sayar | bekliyor |
+| 1 | Durum kural profilleri birleştirilsin mi? (`birlesik` profili: Yetersiz→İNCELENMELİ, Belirsiz→İNCELENMELİ, Yapıldı→ETKEN DEĞİL, Davranış→İNCELENMELİ) | Sayfa bazlı Excel profilleri (`yol-cevre`, `arac`, `kisi`) | Etkin sürücü, yolcu, yaya, araç ek ve 2.2 kartlarında durumu nedensellik derecesi belirler, profil `st02` (22.12.2026); eski şablon kartları için bekliyor |
+| 2 | "ÖZEL İSTEMLİ" ve "İNCELEMELİ" (yazım hatası) ayrı durum mu, İNCELENMELİ'nin varyantı mı? sonuç1 sayacına girsin mi? | Ayrı durum olarak korunur; sayaç yalnız ETKEN + İNCELENMELİ sayar | "İNCELEMELİ" yazım hatası sayıldı, İNCELENMELİ olarak düzeltildi (22.12.2026); ÖZEL İSTEMLİ bekliyor |
 | 3 | Güneş modülü öneri eşlemesi: Tam körlük/Çok yüksek → Yetersiz, Yüksek → Belirsiz, Orta/Düşük → Yeterli | Varsayılan eşleme uygulanır, bilirkişi "Uygula" demeden karta yazılmaz | bekliyor |
 | 4 | Sayfa 19 senaryo çarpanı AS=1→×5 doğru mu? (AS=2→×2, 3→×3, 4→×4) | Excel değeri korunur | bekliyor |
 | 5 | Kurum kaçınma senaryolarında 0/5 anlamı (AM90–94, AM122–126) sürücü ile ters; hangisi doğru? | Excel korunur, düzeltme anahtarı var | bekliyor |

@@ -18,6 +18,7 @@ import { esitlemeyiBaslat } from '@/lib/caseSync'
 import { ekEsitlemesiniBaslat } from '@/lib/ekDepo'
 import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
 import { mahkemeTamAdi } from '@/lib/mahkeme'
+import { Rehber, SayfaRehberi } from '@/components/Rehber'
 import { raporMenusu, type NavItem } from '@/layout/raporMenusu'
 
 interface NavGroup { title: string; items: NavItem[] }
@@ -173,6 +174,7 @@ export function AppShell() {
             <span className="flex items-center gap-1 text-xs font-semibold" title="İNCELENMELİ"><span className="h-2.5 w-2.5 rounded-full bg-d-incelenmeli" /> <span className="max-sm:hidden">İNCELENMELİ</span> <AnimatedNumber value={summary.incelenmeli} /></span>
             {summary.tanimsiz > 0 && <span className="text-[10px] text-amber-700" title="Kural tanımsız kart">⚠ {summary.tanimsiz}</span>}
           </div>}
+          <SayfaRehberi />
           {user && (
             <div className="ml-auto flex shrink-0 items-center gap-2" data-testid="oturum" title={`${user.username} · giriş: ${formatDateTR(user.loginAt.slice(0, 10))}`}>
               <NavLink to="/hesabim" aria-label="Hesabım" title="Hesabım — bilgilerim, rapor hakkı, ürettiğim raporlar" className={({ isActive }) => cn('flex min-h-11 items-center gap-2 rounded-md px-1 py-0.5 hover:bg-krem sm:min-h-0', isActive && 'bg-krem')} data-testid="hesabim-baglanti">
@@ -196,6 +198,7 @@ export function AppShell() {
         </main>
       </div>
       <ProfilSihirbazi />
+      <Rehber menuAc={setNavOpen} />
     </div>
   )
 }
@@ -210,10 +213,10 @@ const MENU_ACIKLAMA: [RegExp, string][] = [
   [/^\/analiz\/yer-istatistik/, 'Kaza yeri ve zamanının incelemesi; il / ilçe istatistikleri ve modül sonuçları.'],
   [/^\/analiz\/yol-elemanlari/, 'Yol, hava ve çevre maddeleri: her madde için nedensellik derecesi seçilir, mütalaa yazılır.'],
   [/^\/sonuc/, 'Etken ve incelenmeli maddelerin özeti; raporun sonuç bölümünün taslağı.'],
-  [/^\/analiz\/grup\/arac/, 'Araçlara ait maddeler: her araç için ayrı değerlendirme.'],
-  [/^\/analiz\/grup\/surucu|^\/analiz\/surucu/, 'Sürücülere ait maddeler: belge, alkol, dikkat, kural ihlalleri.'],
-  [/^\/analiz\/grup\/yolcu|^\/analiz\/yolcu/, 'Yolculara ait maddeler.'],
-  [/^\/analiz\/grup\/yaya|^\/analiz\/yaya/, 'Yayalara ait maddeler.'],
+  [/^\/analiz\/grup\/arac/, 'Araçlara ait maddeler: her araç için ayrı değerlendirme; durumu nedensellik derecesi belirler.'],
+  [/^\/analiz\/grup\/surucu|^\/analiz\/surucu/, 'Sürücülere ait maddeler: belge, alkol, dikkat, kural ihlalleri; durumu nedensellik derecesi belirler.'],
+  [/^\/analiz\/grup\/yolcu|^\/analiz\/yolcu/, 'Yolculara ait maddeler; durumu nedensellik derecesi belirler.'],
+  [/^\/analiz\/grup\/yaya|^\/analiz\/yaya/, 'Yayalara ait maddeler; durumu nedensellik derecesi belirler.'],
   [/^\/analiz\/normatif/, 'Sürücü, yaya, yolcu, kurum ve kuruluşun uyması gereken kurallar; ihlaller puanlanır.'],
   [/^\/modul\/kacinma/, 'Kazadan kaçınma senaryoları: sola, sağa, durma, ileri ve normatif hız; her taraf için ayrı.'],
   [/^\/modul\/sucun-nevi/, 'Her taraf için suçun nevi soruları ve kaza hareketleri; kusur hesabındaki çarpanı belirler.'],

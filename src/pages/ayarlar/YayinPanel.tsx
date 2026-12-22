@@ -68,7 +68,7 @@ export function YayinPanel({ token, username }: { token: string; username: strin
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-3" data-rehber="yayin-durum">
         <div className="kart p-4 text-sm">
           <div className="etiket mb-1">Yayındaki sürüm (herkes bunu görür)</div>
           {sync.publishedHash ? <>
@@ -96,7 +96,7 @@ export function YayinPanel({ token, username }: { token: string; username: strin
 
       <PaketUyumu />
 
-      <div className="kart overflow-hidden">
+      <div className="kart overflow-hidden" data-rehber="yayin-degisiklikler">
         <div className="flex items-center justify-between bg-krem px-3 py-2"><h3 className="font-semibold text-lacivert">Yayınlanacak değişiklikler</h3><span className="text-xs text-gri">Her satıra neyi neden değiştirdiğinizi yazabilirsiniz; notlar sürüm geçmişinde saklanır.</span></div>
         {changes.length ? (
           <div className="tablo-kap"><table className="w-full text-xs"><thead className="text-left uppercase tracking-wider text-gri"><tr><th className="w-24 px-3 py-2">Tür</th><th className="px-3 py-2">Değişiklik</th><th className="w-[45%] px-3 py-2">Açıklama / gerekçe</th></tr></thead><tbody>
@@ -109,7 +109,7 @@ export function YayinPanel({ token, username }: { token: string; username: strin
         ) : <p className="p-4 text-sm text-gri">Değişiklik yok.</p>}
       </div>
 
-      <div className="kart space-y-3 p-4">
+      <div className="kart space-y-3 p-4" data-rehber="yayin-notu">
         <Field label="Yayın notu (zorunlu)" hint="Sürüm geçmişinde görünür; kim, ne zaman, neden."><TextArea value={note} onChange={setNote} placeholder="ör. Yolun tipi seçenekleri ve mahkeme listesi güncellendi" className="!min-h-[56px]" /></Field>
         <div className="flex flex-wrap items-center gap-2">
           <button className="btn-primary" disabled={busy || !changes.length} onClick={() => void publish()}>{busy ? 'Yayınlanıyor…' : `Yayınla (${changes.length})`}</button>

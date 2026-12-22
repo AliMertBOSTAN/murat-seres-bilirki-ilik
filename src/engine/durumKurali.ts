@@ -1,0 +1,38 @@
+/**
+ * Kartın durumunu hangi seçim belirler?
+ *
+ * Kartın kural profili söyler: girdisi `nedensellikDerecesi` olan profil (st02) nedensellik derecesine, diğerleri İnceleme
+ * Durumu'na bakar. 22.12.2026'dan beri sürücü, yolcu, yaya, Araç Ek Tespitleri ve 2.2 Saat / Dakika kartları da st02
+ * profilindedir; bu kartlarda İnceleme Durumu bulgu olarak kalır. O karardan önce alınmış raporun sureti `oncekiKural` ile
+ * değerlendirilir: suret, üretildiği günkü durumları gösterir.
+ */
+import type { CaseData } from '@/model/case'
+import type { EngineSettings, FactorDef, FactorResult, StatusProfile } from './types'
+import { eqTR } from './excel-compat'
+
+export type DurumGirdisi = FactorResult['durumGirdisi']
+export const profilGirdisi = (p: Pick<StatusProfile, 'input'> | undefined): DurumGirdisi => (p?.input === 'nedensellikDerecesi' ? 'derece' : 'inceleme')
+
+/** Kartta geçerli profil. Ayarlardaki ortak profil (birleşik) yalnız aynı seçime bakan kartlara uygulanır: derece kartına İnceleme Durumu kuralı uygulanamaz. */
+export function gecerliProfil(def: Pick<FactorDef, 'statusProfile'>, profiles: Map<string, StatusProfile>, settings?: Pick<EngineSettings, 'statusProfileOverride'>): StatusProfile | undefined {
+  const kendi = profiles.get(def.statusProfile)
+  const ortak = settings?.statusProfileOverride ? profiles.get(settings.statusProfileOverride) : undefined
+  return ortak && (!kendi || profilGirdisi(ortak) === profilGirdisi(kendi)) ? ortak : kendi
+}
+
+/** Kartın 22.12.2026 öncesindeki (Excel) kuralıyla tanımı */
+export function oncekiKuralla(def: FactorDef): FactorDef {
+  const o = def.oncekiKural
+  if (!o) return def
+  return { ...def, statusProfile: o.statusProfile, ekDosya: { ...def.ekDosya, on: undefined, hideWhen: undefined, showWhen: undefined, ...o.ekDosya } }
+}
+/** Dosya, derece kuralından önce alınmış bir raporun sureti mi? */
+export const oncekiKuralMi = (c: Pick<CaseData, 'rapor'>): boolean => c.rapor?.durumKurali === 'inceleme'
+
+/** İnceleme Durumu seçilmiş ama durumu belirleyen nedensellik derecesi seçilmemiş kart: durum boş kalır, bilirkişi derece seçmelidir */
+export const dereceBekliyor = (r: Pick<FactorResult, 'durumGirdisi' | 'durumSecimi' | 'incelemeDurumu' | 'st02'>): boolean =>
+  r.durumGirdisi === 'derece' && !r.st02 && !r.durumSecimi && !!r.incelemeDurumu
+
+/** "Aranmadı" kartı raporda kısa / gizli tutulur; durumu derece belirleyen kart ETKEN ya da İNCELENMELİ ise yine tam yazılır */
+export const aranmadiKarti = (r: Pick<FactorResult, 'durumGirdisi' | 'incelemeDurumu' | 'durum'>): boolean =>
+  eqTR(r.incelemeDurumu, 'Aranmadı') && !(r.durumGirdisi === 'derece' && ['ETKEN', 'İNCELENMELİ'].includes(r.durum))

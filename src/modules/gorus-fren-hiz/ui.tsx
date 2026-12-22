@@ -177,7 +177,7 @@ export function GfhDetay() {
 
       <GfhTablo analiz={analiz} c={c} />
 
-      <div className="mt-4 rounded-lg border border-krem-200 p-3">
+      <div className="mt-4 rounded-lg border border-krem-200 p-3" data-rehber="gfh-detay">
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <span className="etiket">Detay inceleme</span>
           <div className="seg">{Array.from({ length: n }).map((_, i) => <button key={i} aria-pressed={i === idx} onClick={() => setSec(i)}>{i + 1}. Sürücü{analiz[i]?.veriVar ? '' : ' ·'}</button>)}</div>

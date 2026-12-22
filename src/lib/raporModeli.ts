@@ -12,7 +12,8 @@ import { groupTitle } from '@/engine/selectors'
 import { CONTENT_VERSION, effectiveEvidenceCodes, type EvidenceCode } from '@/content'
 import { tespitCumlesi } from './tespit'
 import { somutListesi, tedbirListesi } from '@/engine/st02'
-import { eqTR, formatDateTR } from '@/engine/excel-compat'
+import { aranmadiKarti } from '@/engine/durumKurali'
+import { formatDateTR } from '@/engine/excel-compat'
 import { bicimliAciklama } from './aciklamaMetinleri'
 import { normatifRaporModeli } from '@/components/NormatifPanel'
 import { keyOf } from '@/engine/selectors'
@@ -35,7 +36,7 @@ export function kisiKartiSatirlari(k: EvaluatedCard): { bas: [string, string][];
   const dolu = (x: [string, string][]) => x.filter(([, v]) => v)
   return {
     bas: dolu([['Veri Girişi bilgisi', (k.veri ?? []).filter((x) => x.metin).map((x) => `${x.etiket}: ${x.metin}`).join(' · ')]]),
-    son: k.result.st02 ? [] : dolu([['Nedensellik derecesi', s?.derece ?? ''], ['Somut tespitler', somutListesi(s ?? {}).join('; ')], ['Tedbir alma durumu', tedbirListesi(s ?? {}).join('; ')]]),
+    son: k.result.st02 ? [] : dolu([['Nedensellik derecesi', k.result.durumGirdisi === 'derece' ? '' : s?.derece ?? ''], ['Somut tespitler', somutListesi(s ?? {}).join('; ')], ['Tedbir alma durumu', tedbirListesi(s ?? {}).join('; ')]]),
   }
 }
 
@@ -43,15 +44,15 @@ export function kisiKartiSatirlari(k: EvaluatedCard): { bas: [string, string][];
 export function kartSatirlari(k: EvaluatedCard, kisa = false, delilKodlari: EvidenceCode[] = []): [string, string][] {
   const r = k.result, e = k.entry
   const sorumlu = [e?.sorumlu, e?.hakimSavciTespit].filter(Boolean).join(' · ')
-  const kisi = kisiKartiSatirlari(k)
+  const kisi = kisiKartiSatirlari(k), durum = r.durumDefined ? r.durum : 'Kural tanımsız'
   const rows: [string, string, boolean?][] = r.st02 ? [
     ['1. Tanım', r.aciklama, true], ['3. Nedensellik tanımı', r.nedensellik, true],
     ['5. Durum sınıflandırması', [r.valueText, r.st02.sinifAciklama].filter(Boolean).join(' — ')],
-    ['4. Nedensellik derecesi', [r.st02.derece, r.st02.teknikTanim, r.st02.uygulama].filter(Boolean).join(' · ')], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'],
+    ['4. Nedensellik derecesi', [r.st02.derece, r.st02.teknikTanim, r.st02.uygulama].filter(Boolean).join(' · ')], ['Durum', durum],
     ['6. Somut tespit', [r.st02.somutKod, r.st02.somutTespit].filter(Boolean).join(' — ')], ['7. İnceleme durumu', [r.st02.incelemeKod, r.st02.incelemeDurumu].filter(Boolean).join(' — '), true], ['8. Tedbir alma durumu', [r.st02.tedbirKod, r.st02.tedbir].filter(Boolean).join(' — '), true], ['Delil kodları', r.st02.delilKodlari, true], ['Yaklaşık eğim (not)', r.st02.egimNotu ?? '', true],
     ...(r.st02.tamamlayici ?? []).map((t): [string, string, boolean] => [`Tamamlayıcı (${t.baslik}${t.ad ? ` — ${t.ad}` : ''})`, [t.aciklama, t.nedensellik, t.sorun, t.sonuc].filter(Boolean).join(' '), true]),
     ['Mütalaa', e?.muteala ?? '', true], ['Sorumlu', sorumlu, true], ['Ek dosya', r.ekDosyaBayragi],
-  ] : [...kisi.bas, [k.def.subTitle || 'Değer', r.valueText], ['Kazada Durumu', r.kazadaDurumu], ['İnceleme Durumu', r.incelemeDurumu], ['Durum', r.durumDefined ? r.durum : 'Kural tanımsız'], ['Açıklama', r.aciklama, true], ['Nedensellik', r.nedensellik, true], ['Müteala', e?.muteala ?? '', true], ['Sorun açıklama', r.sorunAciklama, true], ...kisi.son.map(([l, v]): [string, string, boolean] => [l, v, true]),
+  ] : [...kisi.bas, [k.def.subTitle || 'Değer', r.valueText], ['Kazada Durumu', r.kazadaDurumu], ...(r.durumGirdisi === 'derece' ? [['Nedensellik derecesi', r.durumSecimi], ['Durum', durum], ['İnceleme Durumu', r.incelemeDurumu]] : [['İnceleme Durumu', r.incelemeDurumu], ['Durum', durum]]) as [string, string][], ['Açıklama', r.aciklama, true], ['Nedensellik', r.nedensellik, true], ['Müteala', e?.muteala ?? '', true], ['Sorun açıklama', r.sorunAciklama, true], ...kisi.son.map(([l, v]): [string, string, boolean] => [l, v, true]),
     ['Tespit Yöntemi', k.tespitMetni ?? tespitCumlesi(e?.tespit, delilKodlari), true], ['Sorumlu', sorumlu, true]]
   return rows.filter(([, v, uzun]) => v && !(kisa && uzun)).map(([l, v]): [string, string] => [l, String(v)])
 }
@@ -115,7 +116,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         out.push({ tur: 'baslik', metin: b.baslik ?? `${groupTitle(settings, b.g)}${b.idx !== null ? ` — ${b.ek?.singular ?? ''} ${b.idx + 1}` : ''}` })
         for (const k of b.list) {
           out.push({ tur: 'altbaslik', metin: `${k.def.title}${k.entityIndex !== null ? ` (#${k.entityIndex + 1})` : ''}` })
-          const rows = kartSatirlari(k, settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı'), effectiveEvidenceCodes(settings))
+          const rows = kartSatirlari(k, settings.reportAranmadi === 'kisa' && aranmadiKarti(k.result), effectiveEvidenceCodes(settings))
           if (rows.length) out.push({ tur: 'tablo', satirlar: rows, etiketSutunu: true })
           const nolar = kartFoto[keyOf(k.def.id, k.entityIndex)]
           if (nolar?.length) out.push({ tur: 'paragraf', kucuk: true, metin: fotoNoMetni(nolar) })

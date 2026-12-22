@@ -29,7 +29,8 @@ export function blankFactor(opts: { group: string; title: string; perEntity: Fac
     id: newFactorId(opts.group, opts.title), group: opts.group, template: 'v1', displayCode: codeFromTitle(opts.title), title: opts.title, subTitle: 'Değer:', aranan: '',
     perEntity: opts.perEntity, sourceRef: { sheet: null, library: {} }, valueSource: { kind: 'cardSelect' }, degerDurum: null,
     statusProfile: t?.statusProfile && t.template !== 'st02' ? t.statusProfile : 'yol-cevre',
-    ekDosya: { kind: 'rule', hideWhen: ['Aranmadı'], on: 'incelemeDurumu', kod: '', metin: '' },
+    // Bölümün kartlarında durumu derece belirliyorsa (sürücü, yolcu, yaya, araç ek) yeni kart da öyledir
+    ekDosya: t?.template !== 'st02' && t?.ekDosya?.on === 'durum' ? { kind: 'rule', hideWhen: [], showWhen: ['ETKEN', 'İNCELENMELİ'], on: 'durum', kod: '', metin: '' } : { kind: 'rule', hideWhen: ['Aranmadı'], on: 'incelemeDurumu', kod: '', metin: '' },
     kazadaDurumu: { kind: 'none' }, textLevel: 'option',
     fields: { aciklama: optionField(), nedensellik: optionField(), sorun: { kind: 'text', text: '' } },
     options: [], extraBlocks: [], showInReport: true, draft: false,
@@ -49,7 +50,7 @@ export function blankFactor(opts: { group: string; title: string; perEntity: Fac
 /** Mevcut bir etkeni (geçersiz kılmalarıyla birlikte) yeni etken olarak kopyalar. */
 export function copyFactor(src: FactorDef, opts: { group: string; title: string; perEntity: FactorDef['perEntity'] }): FactorDef {
   const c = JSON.parse(JSON.stringify(src)) as FactorDef
-  delete c.libraryRows; delete c.order; delete c.legacy
+  delete c.libraryRows; delete c.order; delete c.legacy; delete c.oncekiKural
   return { ...c, id: newFactorId(opts.group, opts.title), group: opts.group, title: opts.title, displayCode: codeFromTitle(opts.title), perEntity: opts.perEntity, showInReport: true, draft: false, sourceRef: { ...c.sourceRef, library: { ...c.sourceRef.library } } }
 }
 

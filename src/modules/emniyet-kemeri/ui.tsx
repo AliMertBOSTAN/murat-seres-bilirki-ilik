@@ -62,7 +62,7 @@ export function KemerFormu({ tur, idx, sayfada = false }: { tur: KisiTuru; idx: 
             <div key={yon}><div className="etiket mb-1">{ad}</div>{BULGULAR.filter((x) => x.yon === yon).map((x) => <SoruSatiri key={x.id} metin={koltukMetni(x.metin, s.koltuk)} deger={s.veri.cevaplar?.[x.id]} onChange={(v) => cevapla({ [x.id]: v || undefined })} />)}</div>))}
         </div>
       </details>
-      <div className="mt-3 grid gap-3 sm:grid-cols-[16rem_1fr]">
+      <div className="mt-3 grid gap-3 sm:grid-cols-[16rem_1fr]" data-rehber="kemer-kanaat">
         <Field label="Bilirkişi kanaati" hint="Siz seçersiniz; cevaplardan kendiliğinden seçilmez."><Select options={[...KANAATLER]} value={s.kanaat ?? ''} onChange={(v) => yaz({ kanaat: v || undefined })} aria-label="Bilirkişi kanaati" /></Field>
         <Field label="Gerekçe / not"><TextArea rows={2} value={s.veri.not ?? ''} onChange={(v) => yaz({ not: v })} aria-label="Gerekçe / not" /></Field>
       </div>

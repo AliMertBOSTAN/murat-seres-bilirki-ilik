@@ -5,6 +5,8 @@ import type { Settings } from '@/store/settingsStore'
 import type { EvaluatedCard } from './selectors'
 import { FACTOR_BY_ID } from '@/content'
 import { eqTR, hourOf } from './excel-compat'
+import { dereceBekliyor } from './durumKurali'
+import { cardRoute } from './routes'
 
 export interface Check { kind: 'eksik' | 'tanımsız' | 'kopuk' | 'öneri' | 'tutarlılık'; level: 'hata' | 'uyari' | 'bilgi'; message: string; link?: string; durum?: string }
 
@@ -41,9 +43,10 @@ export function runConsistencyChecks(c: CaseData, all: Map<string, EvaluatedCard
   if (!c.kazaYeri.saat) out.push({ kind: 'eksik', level: 'uyari', message: 'Kaza saati (Grş 1!D29) girilmemiş.', link: '/dosya/veri#kazaYeri.saat' })
   if (!c.dosya.il) out.push({ kind: 'eksik', level: 'hata', message: 'İl seçilmemiş (Giriş!M8).', link: '/dosya/giris' })
   for (const k of all.values()) {
-    if (!k.result.durumDefined) out.push({ kind: 'tanımsız', level: 'uyari', message: `${k.def.title}: "${k.result.incelemeDurumu}" için ${k.def.statusProfile} profilinde kural yok (Excel FALSE).`, durum: k.result.durum, link: `#kart-${k.def.id}` })
+    if (!k.result.durumDefined) out.push({ kind: 'tanımsız', level: 'uyari', message: `${k.def.title}: "${k.result.durumSecimi}" için ${k.def.statusProfile} profilinde kural yok (Excel FALSE).`, durum: k.result.durum, link: `#kart-${k.def.id}` })
     const vs = k.def.valueSource as { kind: string }
-    if (vs.kind === 'input' && !k.result.valueText && k.result.incelemeDurumu && !eqTR(k.result.incelemeDurumu, 'Aranmadı')) out.push({ kind: 'eksik', level: 'uyari', message: `${k.def.title}: ${k.def.template === 'st02' ? 'Nedensellik derecesi' : 'İnceleme Durumu'} seçilmiş ama Grş 1 değeri boş.`, link: `/dosya/veri#${(vs as { path?: string }).path ?? ''}` })
+    if (vs.kind === 'input' && !k.result.valueText && k.result.durumSecimi && !eqTR(k.result.durumSecimi, 'Aranmadı')) out.push({ kind: 'eksik', level: 'uyari', message: `${k.def.title}: ${k.result.durumGirdisi === 'derece' ? 'Nedensellik derecesi' : 'İnceleme Durumu'} seçilmiş ama Grş 1 değeri boş.`, link: `/dosya/veri#${(vs as { path?: string }).path ?? ''}` })
+    if (dereceBekliyor(k.result)) out.push({ kind: 'eksik', level: 'uyari', message: `${k.def.title}${k.entityIndex !== null ? ` (${k.entityIndex + 1}.)` : ''}: İnceleme Durumu "${k.result.incelemeDurumu}" seçili, nedensellik derecesi seçilmemiş; kartın durumu boş.`, link: cardRoute(k.def.group, k.def.id, k.entityIndex) })
   }
   for (const u of eslesmeUyarilari(c)) out.push({ kind: 'tutarlılık', level: 'uyari', message: u.metin, link: u.arac !== undefined ? `/dosya/veri#araclar[${u.arac}].surucu` : '/dosya/veri#araclar[0].surucu' })
   const customIds = new Set((settings.customFactors ?? []).map((f) => f.id))
@@ -51,7 +54,7 @@ export function runConsistencyChecks(c: CaseData, all: Map<string, EvaluatedCard
   if (settings.enabledModules.includes('gunes-etkenligi')) {
     const saatKart = [...all.values()].find((k) => k.def.id === 'yol-elemanlari.saat-dakika') ?? [...all.values()].find((k) => k.def.id === 'yol-cevre.saat-dakika')
     const hava = String(c.yolCevre.havaDurumu ?? '')
-    if (saatKart && (eqTR(saatKart.result.incelemeDurumu, 'Aranmadı') || eqTR(saatKart.result.incelemeDurumu, 'Bağ yok')) && c.kazaYeri.konum && /Açık/i.test(hava)) out.push({ kind: 'öneri', level: 'bilgi', message: `Hava "${hava.trim()}" ve güneş modülü aktif; ${saatKart.def.title} kartında nedensellik aranmamış. Güneş önerisini inceleyin.`, link: `${saatKart.def.group === 'yol-elemanlari' ? '/analiz/yol-elemanlari' : '/analiz/yol-cevre'}#kart-${saatKart.def.id}-0` })
+    if (saatKart && (eqTR(saatKart.result.incelemeDurumu, 'Aranmadı') || eqTR(saatKart.result.durumSecimi, 'Bağ yok')) && c.kazaYeri.konum && /Açık/i.test(hava)) out.push({ kind: 'öneri', level: 'bilgi', message: `Hava "${hava.trim()}" ve güneş modülü aktif; ${saatKart.def.title} kartında nedensellik aranmamış. Güneş önerisini inceleyin.`, link: `${saatKart.def.group === 'yol-elemanlari' ? '/analiz/yol-elemanlari' : '/analiz/yol-cevre'}#kart-${saatKart.def.id}-0` })
     if (!c.kazaYeri.konum) out.push({ kind: 'eksik', level: 'bilgi', message: 'Güneş modülü için konum (enlem/boylam) girilmemiş.', link: '/modul/gunes/vaka' })
   }
   for (const r of rules) {

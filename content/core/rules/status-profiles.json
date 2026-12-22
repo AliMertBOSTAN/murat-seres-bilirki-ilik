@@ -39,7 +39,7 @@
     "Yetersiz": "ÖZEL İSTEMLİ",
     "Aranmadı": "ETKEN DEĞİL",
     "Yok": "ETKEN",
-    "Belirsiz": "İNCELEMELİ",
+    "Belirsiz": "İNCELENMELİ",
     "Var": "ETKEN DEĞİL"
    },
    "else": "FALSE",
@@ -56,7 +56,8 @@
    "firstSeen": "4!V13",
    "sheets": [
     "4"
-   ]
+   ],
+   "urunSahibiKarari": "22.12.2026: 'İNCELEMELİ' yazım hatası düzeltildi — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "kisi",

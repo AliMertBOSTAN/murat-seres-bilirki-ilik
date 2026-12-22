@@ -12,6 +12,14 @@ async function login(page: Page, username = 'bilirkisi', password = 'seres123') 
   await page.waitForURL(/\/dosya\/giris$/)
 }
 
+/** Önizlemede "doldurulmadı" mütalaa satırı yalnız ETKEN / İNCELENMELİ kartta çıkar: 2.2'nin derecesi seçilir, hazır metin silinir */
+async function mutalaasiBosKart(page: Page) {
+  await page.locator('aside nav').getByRole('link', { name: /2\. Yol ve Çevre Elemanları/ }).click()
+  const k = page.locator('[id="kart-yol-cevre.saat-dakika-0"]')
+  await k.getByRole('button', { name: 'Katkı sağlayıcı', exact: true }).click()
+  await k.getByLabel('Mütalaa').fill('x'); await k.getByLabel('Mütalaa').fill('')
+}
+
 test.describe('Giriş kapısı ve roller', () => {
   test('giriş yapmadan korumalı sayfa /giris\'e yönlenir', async ({ page }) => {
     await page.goto('/dosya/veri')
@@ -104,7 +112,9 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await expect(page.getByTitle('ETKEN', { exact: true })).toHaveText(/ETKEN\s*1$/)
     await expect(card.getByText(/Ek dosya: 2\.1 GÜN DURUMU/)).toBeVisible()
     await card.getByRole('button', { name: 'Katkı sağlayıcı', exact: true }).click()
-    // Örnek dosyada 2.2 Saat zaten İNCELENMELİ: 1 → 2 (1 beklemek yalnız sayaç güncellenmeden bakılırsa geçiyordu)
+    // Örnek dosyada 2.2 Saat'in yalnız İnceleme Durumu dolu; derece seçilmediği için sayaca girmez (22.12.2026): 0 → 1, derecesi seçilince 2
+    await expect(page.getByTitle('İNCELENMELİ', { exact: true })).toHaveText(/İNCELENMELİ\s*1$/)
+    await page.locator('[id="kart-yol-cevre.saat-dakika-0"]').getByRole('button', { name: 'Katkı sağlayıcı', exact: true }).click()
     await expect(page.getByTitle('İNCELENMELİ', { exact: true })).toHaveText(/İNCELENMELİ\s*2$/)
   })
   test('veri girişi Bil List düzeninde; dosya türü değişince taraf etiketleri değişir', async ({ page }) => {
@@ -685,6 +695,7 @@ test.describe('Önizlemede üstüne yazarak düzenleme', () => {
   test('yazıya tıklayıp değiştirme, silme, araya ekleme; sayfa düzeni bozulmaz; geri alma ve kalıcılık', async ({ page }) => {
     await login(page)
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await mutalaasiBosKart(page)
     await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
     const belge = page.locator('.belge'), sayfalar = belge.locator('.a4')
     const tanim = belge.locator('[data-yer="kart|yol-elemanlari.gun-durumu#0|aciklama"]')
@@ -899,6 +910,7 @@ test.describe('Önizlemede yazı biçimi', () => {
   test('kalın, altı / üstü çizili, yazı tipi, boyut; çubuk düzeni bozmaz; temizlenir; Word çıktısına girer', async ({ page }) => {
     await login(page)
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+    await mutalaasiBosKart(page)
     await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
     const belge = page.locator('.belge'), cubuk = page.getByRole('toolbar', { name: 'Yazı biçimi' })
     const disari = () => belge.locator('h2').first().click()
@@ -1751,19 +1763,21 @@ test.describe('Sürücü Yaşı, Cinsiyeti ve Boyu — tutarlılık', () => {
 
 test.describe('Test geri bildirimi 22.12.2026', () => {
   test.beforeEach(async ({ page }) => { await login(page) })
-  test('sürücü kartı: Veri Girişi bilgisi başta, araç kartının bölümleri var; Davranış ÖZEL İSTEMLİ, Belirsiz İNCELENMELİ; girilenler raporda', async ({ page }) => {
+  test('sürücü kartı: Veri Girişi bilgisi başta, araç kartının bölümleri var; durumu nedensellik derecesi belirler, İnceleme Durumu değiştirmez; girilenler raporda', async ({ page }) => {
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
     await page.locator('aside nav').getByRole('link', { name: /^4\. Sürücüler/ }).click()
     await expect(page.getByTestId('kisi-veri-ozeti')).toBeVisible()
     const k = page.locator('[id="kart-surucu.boyu-kilosu-ten-rengi-0"]')
     await expect(k.getByTestId('kart-verisi')).toBeVisible()
-    for (const b of ['1. Tanım ve nedensellik', '4. Nedensellik derecesi', '5. Durum sınıflandırması', '6. Somut tespitler', '7. İnceleme Durumu', '8. Tedbir alma durumu']) await expect(k.getByText(b).first()).toBeVisible()
-    await k.getByRole('button', { name: 'Davranış', exact: true }).click()
-    await expect(k.locator('header')).toContainText('ÖZEL İSTEMLİ')
-    await k.getByRole('button', { name: 'Belirsiz', exact: true }).first().click() // ikincisi tespit doğrulama
-    await expect(k.locator('header')).toContainText('İNCELENMELİ')
+    for (const b of ['1. Tanım', '3. Nedensellik tanımı', '4. Nedensellik derecesi', '5. Durum sınıflandırması', '6. Somut tespitler', '7. İnceleme Durumu', '8. Tedbir alma durumu']) await expect(k.getByText(b).first()).toBeVisible()
+    // Örnek dosyada yalnız İnceleme Durumu kayıtlı: durum boş, kart derece ister
+    await expect(k.getByTestId('derece-bekliyor')).toBeVisible(); await expect(page.getByTestId('derece-bekleyen-uyari')).toBeVisible()
     await k.getByRole('button', { name: 'Doğrudan etkili', exact: true }).click()
-    await expect(k.locator('header')).toContainText('İNCELENMELİ') // derece durumu değiştirmez
+    await expect(k.locator('header')).toContainText('ETKEN'); await expect(k.getByTestId('derece-bekliyor')).toHaveCount(0)
+    await k.getByRole('button', { name: 'Davranış', exact: true }).click()
+    await expect(k.locator('header')).not.toContainText('ÖZEL İSTEMLİ')
+    await k.getByRole('button', { name: 'Katkı sağlayıcı', exact: true }).click()
+    await expect(k.locator('header')).toContainText('İNCELENMELİ')
     await k.getByPlaceholder('Elle tespit ekle…').fill('Deneme tespiti'); await k.getByPlaceholder('Elle tespit ekle…').press('Enter')
     await page.locator('aside nav').getByRole('link', { name: /Rapor Önizleme/ }).click()
     await expect(page.locator('.belge').getByText('Deneme tespiti').first()).toBeAttached({ timeout: 15000 })

@@ -47,9 +47,9 @@ export interface KazadaRule {
 export interface EkDosyaRule {
   kind: 'rule' | 'manual'
   hideWhen?: string[]
-  /** ST-02: yalnız bu durumlarda göster (V{t} = IF(V{t+2}="etken",B{t},IF(…"İNCELENMELİ",B{t},""))). */
+  /** on 'durum' ve ST-02: yalnız bu durumlarda göster (V{t} = IF(V{t+2}="etken",B{t},IF(…"İNCELENMELİ",B{t},""))). */
   showWhen?: string[]
-  on?: 'incelemeDurumu' | 'value' | 'sorumlu' | 'other' | string
+  on?: 'incelemeDurumu' | 'durum' | 'value' | 'sorumlu' | 'other' | string
   onCell?: string
   parts?: Part[]
   kod?: string
@@ -123,6 +123,8 @@ export interface FactorDef {
   valueSource: ValueSource
   degerDurum?: Part[] | { literal: string } | null
   statusProfile: string
+  /** 22.12.2026'dan önceki Excel kuralı: durumu İnceleme Durumu belirlerdi. Yalnız o karardan önce alınmış raporların suretinde kullanılır (engine/durumKurali) */
+  oncekiKural?: { statusProfile: string; ekDosya?: Pick<EkDosyaRule, 'on' | 'hideWhen'> }
   ekDosya: EkDosyaRule
   kazadaDurumu: KazadaRule
   textLevel: 'option' | 'factor' | 'mixed'
@@ -202,6 +204,10 @@ export interface FactorResult {
   value: unknown
   valueText: string
   incelemeDurumu: string
+  /** Durumu belirleyen seçim: nedensellik derecesi ya da İnceleme Durumu (kartın kural profiline göre) */
+  durumGirdisi: 'derece' | 'inceleme'
+  /** Durumu belirleyen seçimin değeri; boşsa kartın durumu da boştur */
+  durumSecimi: string
   durum: Durum
   durumDefined: boolean
   ekDosyaBayragi: string

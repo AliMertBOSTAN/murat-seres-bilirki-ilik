@@ -40,7 +40,7 @@ export function YerIstatistikPage() {
         actions={<button className="btn-outline" onClick={() => setWhy(true)}>Neden?</button>} />
       <BolumEtkiliOzet bolumler={['yer-zaman']} entityIndex={null} />
       <div className="grid gap-5 lg:grid-cols-3">
-        <section className="kart p-4 lg:col-span-1">
+        <section className="kart p-4 lg:col-span-1" data-rehber="yer-ozet">
           <h3 className="mb-3 text-base font-semibold text-lacivert">1.1 Kazanın yeri ve zamanı</h3>
           <dl className="grid grid-cols-2 gap-y-1 text-sm">
             <dt className="text-gri">1.2 Tarih</dt><dd>{formatDateTR(c.kazaYeri.tarih) || '—'}</dd>
@@ -54,7 +54,7 @@ export function YerIstatistikPage() {
             {[['olay', 'Olay saati', 'M13'], ['incelemeBaslama', 'İnceleme başlama', 'Q13'], ['ambulans', 'Ambulans geliş', 'U13'], ['ihbar', 'Kaza ihbar saati', 'Y13']].map(([k, l, cell]) => <Field key={k} label={l} source={`2.!${cell}`}><TextInput type="time" value={formatTimeTR(saat[k])} onChange={(v) => setField(`istatistik.saatler.${k}`, v)} /></Field>)}
           </div>
         </section>
-        <section className="kart p-4 lg:col-span-2">
+        <section className="kart p-4 lg:col-span-2" data-rehber="kesim-verileri">
           <h3 className="mb-3 text-base font-semibold text-lacivert">İl / ilçe / yol kesimi verileri {ref && <Badge tone="gri">TÜİK {ref.meta.il} · KGM</Badge>}</h3>
           <div className="grid gap-3 sm:grid-cols-3">
             <Field label="Yol No / Kesim No" source="2.!J15 ← Tanım!AP2:AP53"><ComboInput options={kesimler} value={(ist.yolKesimNo as string) ?? ''} onChange={(v) => setField('istatistik.yolKesimNo', v)} placeholder="750-09.0" /></Field>
@@ -69,7 +69,7 @@ export function YerIstatistikPage() {
         </section>
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+      <div className="mt-5 grid gap-5 lg:grid-cols-3" data-rehber="kaza-oranlari">
         {[['Rn', 'Nüfus üzerinden kaza oranı', res?.Rn, 'B24 = E17×D23/E14×100'], ['Rt', 'Taşıt sayısı üzerinden kaza oranı', res?.Rt, 'J24 = E17×D23/E16×100'], ['Rk', 'Taşıt-km üzerinden kaza oranı', res?.Rk, 'R24 = R15×D23/O15×100 (etiket farklı — #6)']].map(([k, l, v, f]) => (
           <section key={String(k)} className="kart p-4">
             <div className="flex items-baseline justify-between"><h3 className="text-base font-semibold text-lacivert">{k}</h3><span className="text-[10px] text-gri">{f}</span></div>
@@ -81,7 +81,7 @@ export function YerIstatistikPage() {
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1.2fr]">
-        <section className="kart p-4">
+        <section className="kart p-4" data-rehber="risk-siklik">
           <h3 className="mb-3 text-base font-semibold text-lacivert">Risk ve olası sıklık</h3>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Yaya katsayısı" source="2.!U17 ← Tanım!AB2:AB27"><TextInput type="number" value={n(ist.yayaKatsayi) ?? ''} onChange={(v) => setField('istatistik.yayaKatsayi', Number(v))} /></Field>

@@ -3751,14 +3751,11 @@
     "kind": "cardSelect"
    },
    "degerDurum": null,
-   "statusProfile": "arac",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı",
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E253",
     "parts": [
      {
@@ -3774,7 +3771,11 @@
     ],
     "kod": "4.21.",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E253=\"Aranmadı\",\"\",IF(E253=\"Var\",\"\",CONCATENATE('Tanım'!H1148,'Tanım'!I1148)))"
+    "formula": "IF(E253=\"Aranmadı\",\"\",IF(E253=\"Var\",\"\",CONCATENATE('Tanım'!H1148,'Tanım'!I1148)))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -3874,7 +3875,18 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 7
+   "libraryRowCount": 7,
+   "oncekiKural": {
+    "statusProfile": "arac",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı",
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "arac.arac-far-ve-sis-lambalari",
@@ -6102,14 +6114,11 @@
     "kind": "cardSelect"
    },
    "degerDurum": null,
-   "statusProfile": "arac",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı",
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E413",
     "parts": [
      {
@@ -6125,7 +6134,11 @@
     ],
     "kod": "",
     "metin": "",
-    "formula": "IF(E413=\"Aranmadı\",\"\",IF(E413=\"Var\",\"\",CONCATENATE('Tanım'!H1257,'Tanım'!I1257)))"
+    "formula": "IF(E413=\"Aranmadı\",\"\",IF(E413=\"Var\",\"\",CONCATENATE('Tanım'!H1257,'Tanım'!I1257)))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -6225,7 +6238,18 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 7
+   "libraryRowCount": 7,
+   "oncekiKural": {
+    "statusProfile": "arac",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı",
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "arac.d-r-plakasi-plakasi-modeli",
@@ -6248,14 +6272,11 @@
     "kind": "cardSelect"
    },
    "degerDurum": null,
-   "statusProfile": "arac",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı",
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E423",
     "parts": [
      {
@@ -6271,7 +6292,11 @@
     ],
     "kod": "",
     "metin": "",
-    "formula": "IF(E423=\"Aranmadı\",\"\",IF(E423=\"Var\",\"\",CONCATENATE('Tanım'!H1266,'Tanım'!I1266)))"
+    "formula": "IF(E423=\"Aranmadı\",\"\",IF(E423=\"Var\",\"\",CONCATENATE('Tanım'!H1266,'Tanım'!I1266)))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -6372,7 +6397,18 @@
     }
    },
    "libraryRowCount": 3,
-   "urunSahibiKarari": "18.12.2026: değer etiketi başka kartın başlığıydı — scripts/extract/urun_sahibi_kararlari.py"
+   "urunSahibiKarari": "18.12.2026: değer etiketi başka kartın başlığıydı — scripts/extract/urun_sahibi_kararlari.py",
+   "oncekiKural": {
+    "statusProfile": "arac",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı",
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "arac.kapali-kasa-dorse-dry-van-box-trailer",
@@ -6400,14 +6436,11 @@
      "formula": "VLOOKUP(E432,'Tanım'!B1289:D1298,3,0)"
     }
    ],
-   "statusProfile": "arac",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı",
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E433",
     "parts": [
      {
@@ -6423,7 +6456,11 @@
     ],
     "kod": "",
     "metin": "",
-    "formula": "IF(E433=\"Aranmadı\",\"\",IF(E433=\"Var\",\"\",CONCATENATE('Tanım'!H1275,'Tanım'!I1275)))"
+    "formula": "IF(E433=\"Aranmadı\",\"\",IF(E433=\"Var\",\"\",CONCATENATE('Tanım'!H1275,'Tanım'!I1275)))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -6590,7 +6627,18 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 9
+   "libraryRowCount": 9,
+   "oncekiKural": {
+    "statusProfile": "arac",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı",
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "arac.arac-plaka",
@@ -6611,14 +6659,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "arac",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -6631,7 +6682,16 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 2
+   "libraryRowCount": 2,
+   "oncekiKural": {
+    "statusProfile": "arac",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "arac.on-kaput-yuksekligi",
@@ -6652,14 +6712,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "arac",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -6672,7 +6735,16 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 2
+   "libraryRowCount": 2,
+   "oncekiKural": {
+    "statusProfile": "arac",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "arac.istem",
@@ -6693,14 +6765,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "arac",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "4.4.8",
-    "metin": "Ek dosya hazırla"
+    "metin": "Ek dosya hazırla",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -6752,7 +6827,16 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 3
+   "libraryRowCount": 3,
+   "oncekiKural": {
+    "statusProfile": "arac",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "arac.carpismadan-sonra-aracin-hasar-durumu",
@@ -6773,14 +6857,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "arac",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -6793,7 +6880,16 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 5
+   "libraryRowCount": 5,
+   "oncekiKural": {
+    "statusProfile": "arac",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "arac.carpismadan-sonra-aracin-durumu",
@@ -6814,14 +6910,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "arac",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -6834,7 +6933,16 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 3
+   "libraryRowCount": 3,
+   "oncekiKural": {
+    "statusProfile": "arac",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "arac.aracin-carpma-sonu-durum",
@@ -6855,14 +6963,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "arac",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -6875,7 +6986,16 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 5
+   "libraryRowCount": 5,
+   "oncekiKural": {
+    "statusProfile": "arac",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "arac.ozel-tespitler",
@@ -6896,14 +7016,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "arac",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -6924,7 +7047,16 @@
    "showInReport": false,
    "draft": true,
    "excelSample": null,
-   "libraryRowCount": 22
+   "libraryRowCount": 22,
+   "oncekiKural": {
+    "statusProfile": "arac",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   }
  ]
 }

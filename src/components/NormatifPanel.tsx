@@ -161,7 +161,7 @@ export function NormatifPanel({ kapsam, index, kurum }: { kapsam: NormatifKapsam
       {acik && (
         <div className="space-y-4 px-4 py-4">
           {tum.length > 1 && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2" data-rehber="normatif-liste-ekle">
               <span className="etiket">Kural listeleri</span>
               {eklenebilir.length ? <Select options={eklenebilir.map((l) => ({ value: l.id, label: l.ad }))} value="" onChange={(id) => id && save({ ...veri, listeler: [...(veri.listeler ?? []), id] })} placeholder="+ liste ekle…" className="!w-80 !py-1 !text-xs" /> : <span className="text-xs text-gri">Tüm listeler ekli.</span>}
             </div>

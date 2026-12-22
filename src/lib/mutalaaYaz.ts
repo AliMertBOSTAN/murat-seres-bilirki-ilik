@@ -20,4 +20,4 @@ export function taslaklariYaz(c: CaseData, settings: Settings): CaseData {
 }
 /** Mütalaası boş olup seçimleri hazır metne yeten kartlar (bilirkişinin bilerek boşalttıkları hariç) */
 export const doldurulabilir = (kartlar: Iterable<EvaluatedCard>, c: CaseData): EvaluatedCard[] =>
-  [...kartlar].filter((k) => k.entry && !k.entry.muteala && k.entry.mutalaaTaslak === undefined && !!mutalaaTaslagi(k, 'kisa').metin)
+  [...kartlar].filter((k) => k.entry && !k.entry.muteala && k.entry.mutalaaTaslak === undefined && !!mutalaaTaslagi(k, 'kisa', undefined, c).metin)

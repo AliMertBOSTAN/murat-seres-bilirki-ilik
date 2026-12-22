@@ -8,6 +8,7 @@ import { ENTITY_KIND_BY_FACTOR } from '@/model/case'
 import type { FactorDef, FactorEntry, FactorResult } from './types'
 import { evaluateFactor } from './factor'
 import { applyOverride } from './overrides'
+import { oncekiKuralla, oncekiKuralMi } from './durumKurali'
 import { eqTR } from './excel-compat'
 import { findEntry, useCaseStore } from '@/store/caseStore'
 import { useSettingsStore, type Settings } from '@/store/settingsStore'
@@ -80,7 +81,9 @@ export function kosulSecimEslesir(def: FactorDef, deger: unknown): boolean {
 export function evaluateAll(caseData: CaseData, settings: Settings): Map<string, EvaluatedCard> {
   const out = new Map<string, EvaluatedCard>()
   const ctx = { caseData: caseData as unknown as Record<string, unknown>, profiles: effectiveProfiles(settings), settings: settings.engine, contentVersion: CONTENT_VERSION }
-  for (const def of effectiveFactors(settings)) {
+  const onceki = oncekiKuralMi(caseData)
+  for (const d of effectiveFactors(settings)) {
+    const def = onceki ? oncekiKuralla(d) : d
     if (def.draft && !settings.showDrafts && !def.showInReport) continue
     // Birleşik bölüm: metni ST-02 kartına tamamlayıcı olarak taşınmış eski şablon kartı yalnız kendi kaydı varsa görünür
     if (def.birlesikHedef && !caseData.factorEntries.some((e) => e.factorId === def.id && (e.incelemeDurumu || e.muteala || e.selectedValue))) continue
@@ -94,7 +97,7 @@ export function evaluateAll(caseData: CaseData, settings: Settings): Map<string,
       if (def.veriAlanlari?.length) k.veri = kartVerisi(caseData, def, idx)
       if (def.id === EGIM_KARTI && k.result.st02) { const not = egimNotu(caseData); if (not) k.result = { ...k.result, st02: { ...k.result.st02, egimNotu: not } } }
       // Hazır mütalaa: metin kayıtta değil, güncel seçimlerden kurulur
-      if (entry?.mutalaaTaslak) k.entry = { ...entry, muteala: mutalaaTaslagi(k, entry.mutalaaTaslak, takdirCumlesi(caseData.dosya, settings.textOverrides)).metin }
+      if (entry?.mutalaaTaslak) k.entry = { ...entry, muteala: mutalaaTaslagi(k, entry.mutalaaTaslak, takdirCumlesi(caseData.dosya, settings.textOverrides), caseData).metin }
       out.set(keyOf(def.id, idx), k)
     }
   }

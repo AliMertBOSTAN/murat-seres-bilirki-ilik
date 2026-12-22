@@ -180,7 +180,7 @@ export function IzSonucPaneli() {
   return (
     <div className="space-y-4">
       {ayar.taslak && <div className="rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-xs" data-testid="iz-taslak">⚠ {ayar.metinler.taslakUyari} <Link to="/ayarlar/katsayilar#iz-ayar" className="underline">Ayarlar › Katsayılar › İz Analizi</Link></div>}
-      <div className="kart p-4">
+      <div className="kart p-4" data-rehber="iz-sonuclar">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-semibold text-lacivert">İz kayıtları ve hız aralıkları</h3>
           <Link to="/dosya/veri#iz-veri" className="btn-outline !py-1 text-xs">İz kayıtlarını düzenle (Veri Girişi › İzler) →</Link>

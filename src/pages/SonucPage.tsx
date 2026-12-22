@@ -27,13 +27,13 @@ export function SonucPage() {
           <Toggle checked={showAll} onChange={setShowAll} label={<span className="text-xs">Tüm durumları göster</span>} />
         </>} />
       {/* Telefonda sayaçlar 2×2 */}
-      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4" data-rehber="sonuc-sayaclari">
         <Stat label="ETKEN" value={summary.etken} color="#FF0000" />
         <Stat label="İNCELENMELİ" value={summary.incelenmeli} color="#00B0F0" />
         <Stat label="Toplam (sonuç1!A1)" value={summary.count} color="#0E2A47" />
         <Stat label="Özel istemli / tanımsız" value={summary.ozel + summary.tanimsiz} color="#8497B0" />
       </div>
-      <div className="seg mb-3">{(['hepsi', 'ETKEN', 'İNCELENMELİ', 'ÖZEL İSTEMLİ'] as const).map((f) => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
+      <div className="seg mb-3" data-rehber="sonuc-filtresi">{(['hepsi', 'ETKEN', 'İNCELENMELİ', 'ÖZEL İSTEMLİ'] as const).map((f) => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
       <div className="kart overflow-hidden">
         {/* Telefonda tablo kart listesine döner (index.css › .kart-tablo) */}
         <table className="kart-tablo w-full text-sm">

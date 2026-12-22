@@ -1,3 +1,4 @@
+import { RehberDugmesi } from '@/components/Rehber'
 import { taslaklariYaz } from '@/lib/mutalaaYaz'
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { raporBasligi } from '@/lib/mahkeme'
@@ -50,12 +51,13 @@ export function GirisPage() {
           <label className="btn-outline cursor-pointer" title="Daha önce indirilen SERES veri şablonunu (.xlsx) ya da eski Excel dosyasını açar; biçim kendiliğinden tanınır">Excel'den içe aktar<input type="file" accept=".xlsx,.xlsm" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = '' /* aynı dosya yeniden seçilebilsin */; if (f) void importFromExcel(f, settings.lastHash).then(({ caseData, report }) => { loadCase(caseData); setImportMsg(`${report.fields} alan, ${report.entries} kart girişi${report.normatif ? `, ${report.normatif} normatif cevap` : ''} alındı.${report.warnings.length ? ' Uyarılar: ' + report.warnings.join(' ') : ''}`) }).catch((err) => setImportMsg(`Excel okunamadı: ${String(err)}`)) }} /></label>
           {!veriGirisi && <button className="btn-outline" title="Bu dosyanın tamamını SERES veri şablonu olarak indirir; Excel'de düzenleyip 'Excel'den içe aktar' ile geri yükleyebilirsiniz" onClick={() => void exportVeriSablonu(taslaklariYaz(c, settings), effectiveFactors(settings).filter((d) => !d.draft || c.factorEntries.some((e) => e.factorId === d.id)), settings.normatifOverrides).then((b) => download(`${(c.title || 'dosya').replace(/[^\p{L}\p{N}]+/gu, '_')}.xlsx`, b))}>Excel'e aktar</button>}
         </>} />
+      <RehberDugmesi />
       {veriGirisi && <div className="mb-4 rounded-lg border border-camgobegi/40 bg-camgobegi-100 px-3 py-2 text-sm text-lacivert" data-testid="veri-girisi-bilgi"><b>Veri girişi rolü:</b> dosya kimliğini, <Link to="/dosya/veri" className="underline">Veri Girişi</Link> bölümlerini ve <Link to="/dosya/ekler" className="underline">fotoğraf / belgeleri</Link> doldurun; bitince <Link to="/atama" className="font-semibold underline">Bilirkişiye Ata</Link>. Analiz ve rapor bilirkişi tarafından yapılır.</div>}
       {atama && !veriGirisi && <div className="mb-4 rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-sm text-bronz" data-testid="atama-notu">Bu dosya <b>{atama.atayan}</b> tarafından {new Date(atama.atanmaTarihi).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })} tarihinde <b>{atama.atanan}</b> bilirkişisine atandı ({DURUM_ETIKETI[atama.durum] ?? atama.durum}).{atama.not && <> Not: <i>{atama.not}</i></>}</div>}
       {importMsg && <div className="mb-4 rounded-lg bg-camgobegi-100 px-3 py-2 text-sm text-lacivert">{importMsg} <button className="ml-2 text-xs underline" onClick={() => setImportMsg(null)}>kapat</button></div>}
       {c.settingsVersionHash && c.settingsVersionHash !== settings.lastHash && <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-sm text-bronz">Bu dosya ayar sürümü <b>#{c.settingsVersionHash}</b> ile oluşturuldu; yürürlükteki sürüm <b>#{settings.lastHash}</b>. Dosya kendi dondurulmuş sürümüyle gösteriliyor.<button className="btn-outline !py-1 text-xs" onClick={() => setField2('settingsVersionHash', settings.lastHash)}>Yeni sürüme yükselt</button></div>}
 
-      <section className="kart mb-6 overflow-hidden">
+      <section className="kart mb-6 overflow-hidden" data-rehber="kapak">
         {/* Telefonda kapak daha alçak: logolar küçülür, iç boşluk azalır (form ekranın üstüne yakın başlar) */}
         <div className="grid items-center justify-items-center gap-4 bg-gradient-to-br from-kagit via-krem to-altin-100/60 p-4 sm:gap-6 sm:p-8 md:grid-cols-[auto_1fr_auto] md:justify-items-stretch">
           <img src="/brand/logo.jpg" alt="ST Bilirkişilik — Adaletin Güvencesi" className="h-28 w-auto object-contain drop-shadow sm:h-44" />
@@ -76,7 +78,7 @@ export function GirisPage() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-        <section className="kart p-5">
+        <section className="kart p-5" data-rehber="dosya-kimligi">
           <h2 className="mb-4 text-xl font-semibold text-lacivert">Dosya kimliği</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Dosya başlığı (uygulama içi)"><TextInput value={c.title} onChange={setTitle} /></Field>

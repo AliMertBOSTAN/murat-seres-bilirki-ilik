@@ -74,7 +74,7 @@ export function KayitliDosyalar() {
   }
 
   return (
-    <section className="kart p-4">
+    <section className="kart p-4" data-rehber="kayitli-dosyalar">
       <h3 className="mb-1 flex items-center gap-2 text-base font-semibold text-lacivert">Kayıtlı dosyalar <Badge tone="gri">{satirlar.length}</Badge>{calisiyor && <span className="text-[11px] font-normal text-gri">eşitleniyor…</span>}</h3>
       <div className="mb-2 text-[11px] text-gri">
         {sunucuVar ? <>Son sunucu yedeği: <b>{zaman(sonYedek(sunucu, sonBasari))}</b></>

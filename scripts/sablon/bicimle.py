@@ -99,6 +99,9 @@ def isle(path):
     ic = kolon(V, "İnceleme Durumu")
     if ic and V.max_row > 1:
         dv(V, ref["_inceleme"], f"{get_column_letter(ic)}2:{get_column_letter(ic)}{V.max_row}")
+    vdc = kolon(V, "Nedensellik Derecesi")
+    if vdc and V.max_row > 1:
+        dv(V, ref["_derece"], f"{get_column_letter(vdc)}2:{get_column_letter(vdc)}{V.max_row}")
     # Normatif
     N = wb["Normatif"]
     baslik(N, "G2")

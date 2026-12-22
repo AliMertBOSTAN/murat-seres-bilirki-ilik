@@ -76,10 +76,10 @@ export function IstatistikRiskEditor({ settings, update }: { settings: Settings;
           </div>
           <h4 className="etiket mt-3 mb-1">Öneri ve hız</h4>
           <div className="grid grid-cols-2 gap-2">
-            <Field label="Klasik (ST-02 olmayan) kartlara önerilen İnceleme Durumu"><Select value={a.oneriV1Durum} options={v1Secenekler} onChange={(v) => kaydet({ oneriV1Durum: v })} placeholder="— önerme —" /></Field>
+            <Field label="Eski şablon kartlarına önerilen İnceleme Durumu"><Select value={a.oneriV1Durum} options={v1Secenekler} onChange={(v) => kaydet({ oneriV1Durum: v })} placeholder="— önerme —" /></Field>
             <Field label="V85 − azami hız eşiği (km/s; varsayım)"><Sayi value={a.hizFarkEsigi} onChange={(v) => v !== null && kaydet({ hizFarkEsigi: v })} className="" /></Field>
           </div>
-          <p className="mt-1 text-[11px] text-gri">ETKEN'e eşlenen durumlar listelenmez. ST-02 kartlarında durum önerilmez (nedensellik derecesini bilirkişi seçer).</p>
+          <p className="mt-1 text-[11px] text-gri">ETKEN'e eşlenen durumlar listelenmez. Durumu nedensellik derecesinin belirlediği kartlarda durum önerilmez; dereceyi bilirkişi seçer.</p>
         </Kart>
         <Kart baslik="Olası sıklık (tekrarlanma süresi T → etiket)" aciklama="İstatistik ve Risk sıklık ölçeği. T yıl cinsinden üst sınır (varsayım).">
           <div className="tablo-kap"><table className="w-full text-xs"><tbody>

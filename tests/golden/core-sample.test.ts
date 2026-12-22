@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { FACTOR_BY_ID, ALL_FACTORS, STATUS_PROFILE_BY_ID, SAMPLE_CASE_V1 as SAMPLE_CASE, EXCEL_MAP, CONSTANTS, CONTENT_VERSION } from '../../src/content'
+import { ALL_FACTORS, STATUS_PROFILE_BY_ID, SAMPLE_CASE_V1 as SAMPLE_CASE, EXCEL_MAP, CONSTANTS, CONTENT_VERSION } from '../../src/content'
 import { evaluateFactor } from '../../src/engine/factor'
+import { oncekiKuralla } from '../../src/engine/durumKurali'
 import { buildSummary } from '../../src/engine/summary'
 import { weekdayTR, eqTR, concatenate } from '../../src/engine/excel-compat'
 import { computeIstatistik } from '../../src/engine/istatistik'
@@ -15,7 +16,10 @@ const caseData = SAMPLE_CASE as unknown as Record<string, unknown>
 const entries = (SAMPLE_CASE as { factorEntries: FactorEntry[] }).factorEntries
 const ctx = { caseData, profiles: STATUS_PROFILE_BY_ID, contentVersion: CONTENT_VERSION }
 const cards = (EXCEL_MAP as { cards: { factorId: string; sheet: string; titleRow: number; statusRow: number }[] }).cards
-const defById = new Map(ALL_FACTORS.map((f) => [f.id, f]))
+// 22.12.2026: sürücü, yolcu, yaya, araç ek ve 2.2 kartlarında durumu artık nedensellik derecesi belirler (ürün sahibi kararı).
+// Bu dosya Excel'i doğrular: kartlar kararın öncesindeki Excel kuralıyla (oncekiKural) değerlendirilir; yeni kural tests/unit/durum-derece.test.ts'de.
+const KARTLAR = ALL_FACTORS.map(oncekiKuralla)
+const defById = new Map(KARTLAR.map((f) => [f.id, f]))
 const entryById = new Map(entries.map((e) => [e.factorId, e]))
 
 // Bu dosya v1 arşivine (docs/excel-arsiv/EGITIM_001_v1.xlsx, tests/golden/expected.json) kilitlidir; ST-02 (v2) testleri st02.test.ts'de.
@@ -46,7 +50,8 @@ describe('Etken kartları — Excel kayıtlı değerleri (tüm rapor sayfaları)
     it(`${card.sheet}!B${card.titleRow} ${def.title}`, () => {
       const r = evaluateFactor(def, entry, ctx)
       // Durum (V)
-      const expV = cached(card.sheet, `V${card.statusRow}`)
+      // Excel'deki "İNCELEMELİ" yazım hatası uygulamada düzeltildi (22.12.2026)
+      const excelV = cached(card.sheet, `V${card.statusRow}`), expV = excelV === 'İNCELEMELİ' ? 'İNCELENMELİ' : excelV
       const gotV = r.durumDefined ? r.durum : false
       if (hasCell(card.sheet, `V${card.statusRow}`)) {
         expect(gotV === false ? false : normText(gotV)).toEqual(expV === false ? false : normText(expV))
@@ -82,7 +87,7 @@ describe('Etken kartları — Excel kayıtlı değerleri (tüm rapor sayfaları)
 
 describe('Sayfa 3 örnek beklentileri (§11.1)', () => {
   // Birleşik bölümde v1 "1.4. SAAT/DAKİKA" kartı 2.2 olarak yer alır (kimlik yol-cevre.saat-dakika aynı)
-  const byTitle = (t: string) => (t === '1.4. SAAT/DAKİKA' ? FACTOR_BY_ID.get('yol-cevre.saat-dakika') : ALL_FACTORS.find((f) => f.sourceRef.sheet === '3' && f.title.replace(/\s+/g, ' ').startsWith(t)))!
+  const byTitle = (t: string) => (t === '1.4. SAAT/DAKİKA' ? defById.get('yol-cevre.saat-dakika') : KARTLAR.find((f) => f.sourceRef.sheet === '3' && f.title.replace(/\s+/g, ' ').startsWith(t)))!
   const ev = (t: string) => evaluateFactor(byTitle(t), entryById.get(byTitle(t).id), ctx)
   it('durumlar', () => {
     expect(ev('1.4. SAAT/DAKİKA').durum).toBe('İNCELENMELİ')
@@ -100,13 +105,13 @@ describe('Sayfa 3 örnek beklentileri (§11.1)', () => {
     expect(okunur.kazadaDurumu).toBe('Şafak Vakti Yönetmeliğe uygun güvenlik önleminin alınması')
   })
   it('4.1 sürücü kartı (Excel 5.1)', () => {
-    const f = ALL_FACTORS.find((x) => x.sourceRef.sheet === '5' && x.title.startsWith('4.1 '))!
+    const f = KARTLAR.find((x) => x.sourceRef.sheet === '5' && x.title.startsWith('4.1 '))!
     const r = evaluateFactor(f, entryById.get(f.id), ctx)
     expect(r.durum).toBe('ETKEN DEĞİL')
     expect(r.kazadaDurumu).toBe('Reşit ')
   })
   it('4.2 araç kartı', () => {
-    const f = ALL_FACTORS.find((x) => x.sourceRef.sheet === '4' && x.title.startsWith('4.2.'))!
+    const f = KARTLAR.find((x) => x.sourceRef.sheet === '4' && x.title.startsWith('4.2.'))!
     const r = evaluateFactor(f, entryById.get(f.id), ctx)
     expect(r.durum).toBe('ETKEN DEĞİL')
   })
@@ -114,7 +119,7 @@ describe('Sayfa 3 örnek beklentileri (§11.1)', () => {
 
 describe('sonuç1', () => {
   it('ETKEN + İNCELENMELİ sayısı = 10 ve satırlar', () => {
-    const results = ALL_FACTORS.filter((f) => f.sourceRef.sheet === '3').map((def) => {
+    const results = KARTLAR.filter((f) => f.sourceRef.sheet === '3').map((def) => {
       const entry = entryById.get(def.id)
       return { def, result: evaluateFactor(def, entry, ctx), muteala: String(entry?.excelMuteala ?? '') }
     })

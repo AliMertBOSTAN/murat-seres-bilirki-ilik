@@ -142,11 +142,19 @@ Excel'deki "Resimler Dosyasına Git" köprüsünün (yerel .docx) karşılığı
 - **Sunucu yedeği** (`/api/case-files`, `netlify/functions/_caseFilesCore.ts`; Netlify Blobs `cases`, anahtar `u/<kullanıcı>/f/<dosya>/<ek>`; yerelde `.local-data/cases/u/…/f/` altında `.bin`): `PUT ?caseId=&id=` ham gövde · `GET ?caseId=&id=` · `DELETE ?caseId=&id=` · `DELETE ?caseId=` (dosyanın tüm ekleri). Yalnız sahibinin oturumu; ek başına 5 MB (aşan ek yalnız bu cihazda kalır, ⚠ rozeti). Sunulan tür görsel/PDF dışında `application/octet-stream`, her zaman `attachment` + `nosniff`. İstemci (`src/lib/ekDepo.ts`): dosya eşitlenebiliyorsa (kaza dosyası eşitlemesiyle aynı kural) ek ~2 sn sonra yüklenir; yüklenmemiş ekler IndexedDB'de işaretsiz kalır ve çevrimdışıyken artan aralıklarla yeniden denenir. Silinen ek sunucudan da silinir; dosya çöp kutusundan kalıcı silinince tüm ekleri de silinir (30 gün sonunda kendiliğinden temizlenen çöp kutusu kayıtlarının ekleri şimdilik depoda kalır). Başka cihazdan gelen dosyada yerelde olmayan ek, gösterileceği / rapora gireceği an indirilir. İçerik loglanmaz.
 - Uç nokta: `GET /api/cases` (liste) · `GET ?id=` · `PUT {case, baseUpdatedAt}` · `DELETE ?id=` (çöp) / `&kalici=1` · `POST ?id=&islem=geriYukle`. Çekirdek `netlify/functions/_casesCore.ts`, istemci `src/lib/caseSync.ts` (+ saf mantık `caseSyncMerge.ts`), test `tests/unit/cases-sync.test.ts`.
 
+## Kullanım rehberi ("Seresler Bilirkişilik Sistemi nasıl kullanılır?")
+
+- Ana sayfadaki düğme bölüm listesini, üst çubuktaki **?** bulunulan sayfanın bölümünü açar. Tur sayfaya gider, anlatılan yeri vurgular; kaza dosyasına yazmaz. İlerleme tarayıcıda (`seres-rehber`), açık tur sekmede (`seres-rehber-acik`) saklanır.
+- Metinler `src/lib/rehber/icerik*.ts`, sözleşme `tipler.ts`, durum ve role göre süzme `durum.ts`, ekran `src/components/Rehber.tsx`. Yerler `data-rehber` / `data-testid` ile bulunur.
+- Yeni sayfa ya da modül eklenince rehber bölümü de yazılır (`tests/unit/rehber.test.ts` eksik bölümü yakalar). `tests/e2e/rehber.spec.ts` her adımın yerini ekranda arar; bir yeri kaldıran ya da adını değiştiren kod bu testi düşürür.
+
 ## Rapor menüsü 7–11 ve kişi kartları (22.12.2026 test geri bildirimi)
 
 - Menü: **7. Normatif Kurallar** (`/analiz/normatif/:kisi`), **8. Kazadan Kaçınma Senaryoları** (`/modul/kacinma/:kisi`), ikisinde de sürücü / yaya / yolcu / kurum / kuruluş alt sayfaları; **9. Suçun Nevi ve Kaza Hareketleri** (`/modul/sucun-nevi`), **10. Tespit, Kanaat ve Kusur Oranları** (`/modul/sorumluluk`), **11. Ek Bilirkişiler**. Raporda normatif kurallar yaya kartlarından sonra gelir.
 - Kurum ve kuruluş normatifleri aynı dosya kaydını (`normatif`) paylaşır: elektrik ve PTT panoları kuruluş, gerisi kurum.
-- Sürücü / yolcu / yaya kartı Veri Girişi bilgisiyle başlar (`FactorDef.veriAlanlari`) ve araç kartının bölümlerini taşır (`entry.st02`). Durumu yine İnceleme Durumu belirler.
+- Sürücü / yolcu / yaya kartı Veri Girişi bilgisiyle başlar (`FactorDef.veriAlanlari`) ve araç kartının bölümlerini taşır (`entry.st02`). Araç Ek Tespitleri ve 2.2 Saat / Dakika da aynı düzendedir. Bu kartlarda durumu nedensellik derecesi belirler (profil `st02`, 22.12.2026); İnceleme Durumu bulgudur. Derece boşsa durum boştur.
+- Durumu hangi seçimin belirlediği profilin `input` alanından gelir (`src/engine/durumKurali.ts`). Excel kuralı kartın `oncekiKural` alanındadır: `rapor.durumKurali` işareti olmayan eski suretler onunla değerlendirilir (`suretIcin`).
+- Durumu belirleyen seçim bütün kartlarda Tanım'ın yanında, telefonda altındadır (`src/components/DurumSecimi.tsx`).
 - Kart sırası, kaldırılan / boşaltılan kartlar ve durum kuralı: `scripts/extract/urun_sahibi_kararlari.py`.
 
 ## Sorumluluk Puanlaması modülü

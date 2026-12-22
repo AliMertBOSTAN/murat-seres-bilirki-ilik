@@ -27,11 +27,11 @@ export function EklerPage() {
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader title="Fotoğraflar ve Ekler" subtitle="Olay yeri fotoğrafları, kroki, tutanak ve diğer belgeler. Görseller yüklenirken küçültülür (uzun kenar 1600 px, JPEG). 'Rapora ekle' işaretli görseller raporun EKLER — FOTOĞRAFLAR bölümünde açıklamalarıyla yer alır; diğer dosyalar adıyla listelenir." />
-      <div className="kart p-5">
+      <div className="kart p-5" data-rehber="genel-ekler">
         <EkListesi ekler={ekler} guncelle={guncelle} baslik="Genel ekler (olay yeri, kroki, tutanak)" genis bosMetin="Henüz ek yok. '+ Dosya' ile seçin ya da dosyaları bu alana sürükleyin." />
       </div>
       {/* Kart ekleri analiz sayfalarındadır; veri girişi rolünde gizli */}
-      {!veriGirisi && <div className="kart mt-4 p-5">
+      {!veriGirisi && <div className="kart mt-4 p-5" data-rehber="kart-ekleri">
         <div className="etiket mb-2">Kartlardaki ekler</div>
         {kartlar.length === 0 ? <p className="text-sm text-gri">Hiçbir karta ek eklenmedi. Kart başlığındaki 📎 düğmesinden eklenir; raporda kartın altına "Ek: Fotoğraf n" satırı yazılır.</p> : (
           <ul className="space-y-1 text-sm">

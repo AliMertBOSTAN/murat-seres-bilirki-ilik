@@ -3,7 +3,7 @@ import { EXCEL_MAP, EXCEL_MAP_V2, CONTENT_VERSION } from '@/content'
 import { newCase, normalizeCase, type CaseData } from '@/model/case'
 import { setPath } from '@/engine/path'
 import type { FactorEntry } from '@/engine/types'
-import { excelSaati, excelTarihi, isVeriSablonu, sheetsToCase } from '@/lib/veriSablonu'
+import { derecesizUyarisi, excelSaati, excelTarihi, isVeriSablonu, sheetsToCase } from '@/lib/veriSablonu'
 import { effectiveFactors } from '@/engine/selectors'
 import { useSettingsStore } from '@/store/settingsStore'
 
@@ -70,6 +70,8 @@ async function importV2(wb: { Sheets: Record<string, unknown> }, file: File, set
     if (inc && !inc.startsWith('#')) entries.push({ factorId: card.factorId, entityIndex: 0, incelemeDurumu: inc, muteala: '', tespit: { yontemler: [], puanlar: [] } })
   }
   cd.factorEntries = entries
+  const derecesiz = derecesizUyarisi(entries, effectiveFactors({ ...useSettingsStore.getState().settings, showLegacy: true }))
+  if (derecesiz) warnings.push(derecesiz)
   cd.title = `Excel içe aktarma: ${file.name}`
   warnings.push("Yalnız '3.' sayfasındaki hizalı 8 ST-02 kartı okunur (kart 9+ Tanım bloklarıyla hizasız).")
   return { caseData: normalizeCase(cd), report: { warnings, fields, entries: entries.length } }
@@ -122,6 +124,8 @@ async function importV1(wb: { Sheets: Record<string, unknown> }, file: File, set
     if (card.sheet === '4' && (cd.araclar.length > 1)) readCard(ws, card.statusRow, map.sheet4EntityOffset, card.factorId, 1)
   }
   cd.factorEntries = entries
+  const derecesiz = derecesizUyarisi(entries, effectiveFactors({ ...useSettingsStore.getState().settings, showLegacy: true }))
+  if (derecesiz) warnings.push(derecesiz)
   cd.title = `Excel içe aktarma: ${file.name}`
   if (wb.Sheets['4']) warnings.push('Sayfa 4 Araç 2 sütunu Excel\'de kırık referans içerir; Araç 2 kart girişleri (E/S) alındı, değerler Grş 1\'den gelir.')
   return { caseData: normalizeCase(cd), report: { warnings, fields, entries: entries.length } }

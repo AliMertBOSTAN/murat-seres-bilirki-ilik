@@ -14,7 +14,8 @@ import { GROUP_META, INPUT_FIELDS, PARTY_LABELS } from '@/content'
 import { ENTITY_KIND_BY_FACTOR, ENTITY_KINDS } from '@/model/case'
 import { MODULE_DEFS } from '@/modules/registry'
 import { konumMetni } from '@/engine/konum'
-import { eqTR, formatDateTR, formatTimeTR, weekdayTR } from '@/engine/excel-compat'
+import { aranmadiKarti } from '@/engine/durumKurali'
+import { formatDateTR, formatTimeTR, weekdayTR } from '@/engine/excel-compat'
 import { normatifRaporVar } from '@/components/NormatifPanel'
 import type { EkMeta } from '@/model/ek'
 import { gorselMi, rapordaMi } from './ekler'
@@ -159,7 +160,7 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
   const dahil = (id: string) => bolumDahil(secim.bolumler, id)
   const order = raporSirasi(settings)
   const groups = raporGruplari(all, settings, order)
-  const visible = (k: EvaluatedCard) => settings.reportAranmadi === 'gizle' ? !eqTR(k.result.incelemeDurumu, 'Aranmadı') : true
+  const visible = (k: EvaluatedCard) => settings.reportAranmadi === 'gizle' ? !aranmadiKarti(k.result) : true
   const kartDahil = (k: EvaluatedCard) => !secim.haricKartlar.has(keyOf(k.def.id, k.entityIndex)) && durumDahil(secim.haricDurumlar, k.result.durum, k.result.durumDefined)
   const moduller = raporModulleri(settings)
   const modul = (m: ModuleDefinition): RaporBolumu => ({ tur: 'modul', m, baslik: m.manifest.reportSections![0].title })

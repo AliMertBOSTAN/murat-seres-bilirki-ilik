@@ -6,7 +6,7 @@ import type { CaseData } from '@/model/case'
 import { useCaseStore } from '@/store/caseStore'
 import { Badge, PageHeader, Tabs } from '@/ui/primitives'
 import { BOLUMLER, FIZYO_MODUL_ID, type BolumId } from './alanlar'
-import { bolumHesapla, fizyoHesapla, fizyoSuruculeri } from './compute'
+import { bolumHesapla, bolumVerisi, fizyoHesapla, fizyoSuruculeri } from './compute'
 import { fizyoGruplari, fizyoRapordaMi, fizyoRaporModeli } from './rapor'
 import { FizyoFormu, FizyoRaporu, fizyoRaporParcalari } from './ui'
 
@@ -45,7 +45,11 @@ function Page() {
   )
 }
 
-/** v1 sürücü kartlarına mütalaa önerisi: yalnız açık ve doldurulmuş bölümlerden. 5.1 kartına reşitliğe göre Var / Yok; 5.2 kartına durum önerilmez. */
+/**
+ * Sürücü kartlarına mütalaa önerisi: yalnız açık ve doldurulmuş bölümlerden. 5.1 kartına reşitliğe göre İnceleme Durumu Var / Yok.
+ * Nedensellik derecesi hesaplanmaz: bilirkişinin modülde seçtiği "Kaza oluşumu nedensellik derecesi" karta taşınır. Kartın iki bölümünde
+ * (yaş, cinsiyet) farklı derece seçilmişse hiçbiri önerilmez; kartta bilirkişi seçer.
+ */
 export function fizyoOnerisi(c: CaseData, defId: string, entityIndex: number | null): ModuleSuggestion | null {
   const bolumler: BolumId[] | null = defId === YAS_CINSIYET_KARTI ? ['yas', 'cinsiyet'] : defId === BOY_KARTI ? ['boy'] : null
   const i = entityIndex ?? 0
@@ -55,9 +59,11 @@ export function fizyoOnerisi(c: CaseData, defId: string, entityIndex: number | n
   const metin = s.map((x) => x.mutalaa).join('\n\n')
   // 5.1 kartı Excel kuralı: Var → "reşit olarak", Yok → "reşit olmadığından" (Tanım!K685 / J685); yaş hesaplanmışsa aynı sonuç önerilir
   const resit = defId === YAS_CINSIYET_KARTI ? s.find((x) => x.bolum === 'yas')?.profil.find((p) => p.etiket === 'Reşitlik')?.deger : undefined
+  const dereceler = [...new Set(s.map((x) => String(bolumVerisi(c, i, x.bolum).degerler?.olusum ?? '').trim()).filter(Boolean))]
   return {
     moduleId: FIZYO_MODUL_ID, moduleVersion: manifest.version, title: `${manifest.name} önerisi`, summary: metin, muteala: metin,
     ...(resit === 'Reşit' ? { incelemeDurumu: 'Var' } : resit === 'Reşit olmayan' ? { incelemeDurumu: 'Yok' } : {}),
+    ...(dereceler.length === 1 ? { st02: { derece: dereceler[0] } } : {}),
     details: s.flatMap((x) => [{ label: BOLUMLER[x.bolum].baslik, value: x.profil.filter((p) => p.deger !== '—').slice(0, 3).map((p) => `${p.etiket}: ${p.deger}`).join(' · ') || '—' }]),
   }
 }

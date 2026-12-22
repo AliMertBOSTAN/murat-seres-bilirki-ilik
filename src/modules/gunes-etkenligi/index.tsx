@@ -65,7 +65,7 @@ function GunesPage() {
     <div className="mx-auto max-w-6xl">
       <PageHeader sheet="2.2 Gunes_Etkenligi_Model.xlsx" title="Güneş Etkenliği (Solar Glare)" subtitle="Kaza anında güneşin sürücünün görüşünü kamaştırıp kamaştırmadığını inceler. Tarih, saat ve konum Veri Girişi › Kaza Yer ve Zamanı'ndan, araçların seyir yönü Araçlar sekmesinden gelir; güneş konumu ortak, görüş açısı (θ) her araç için ayrı hesaplanır." next={{ to: '/sonuc', label: 'Sonuç' }} />
       <Tabs tabs={tabs} value={tab} onChange={go} />
-      <div className="kart mt-4 p-5">
+      <div className="kart mt-4 p-5" data-rehber="gunes-panel">
         {tab === 'model' && (
           <div className="prose prose-sm max-w-none">
             <h3 className="font-display text-xl text-lacivert">{cnt.model.baslik}</h3>

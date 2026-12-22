@@ -46,13 +46,13 @@ describe('kişi kartının bölümleri', () => {
   it('yaş kaza gününe göre', () => {
     expect(kazaGunuYasi('2000-06-11', '2026-06-10')).toBe(25); expect(kazaGunuYasi('2000-06-10', '2026-06-10')).toBe(26); expect(kazaGunuYasi('', '2026-06-10')).toBeNull()
   })
-  it('Veri Girişi bilgisi, derece, tespit ve tedbir rapor satırlarında; derece durumu değiştirmez; boş kart rapora girmez', () => {
+  it('Veri Girişi bilgisi, derece, tespit ve tedbir rapor satırlarında; durumu derece belirler (22.12.2026); boş kart rapora girmez', () => {
     const c = dosya(), id = 'yaya.yayanin-boyu', yeni = 'yaya.yayanin-saglik-durumu'
     c.factorEntries = [{ factorId: id, entityIndex: 0, incelemeDurumu: 'Davranış', st02: { derece: 'Doğrudan etkili', somutTespitler: ['x'], tedbirler: ['y'] } }] as never
     const all = evaluateAll(c, DEFAULT_SETTINGS), k = all.get(keyOf(id, 0))!
-    expect(k.result.durum).toBe('ÖZEL İSTEMLİ')
+    expect(k.result.durum).toBe('ETKEN')
     const s = Object.fromEntries(kartSatirlari(k))
-    expect(s['Veri Girişi bilgisi']).toContain('170'); expect(s['Nedensellik derecesi']).toBe('Doğrudan etkili'); expect(s['Somut tespitler']).toBe('x'); expect(s['Tedbir alma durumu']).toBe('y')
+    expect(s['Veri Girişi bilgisi']).toContain('170'); expect(s['Nedensellik derecesi']).toBe('Doğrudan etkili'); expect(s['İnceleme Durumu']).toBe('Davranış'); expect(s['Somut tespitler']).toBe('x'); expect(s['Tedbir alma durumu']).toBe('y')
     const kartlar = raporPlani(c, DEFAULT_SETTINGS, all, secim).flatMap((b) => (b.tur === 'kartlar' ? b.list.map((x) => x.def.id) : []))
     expect(kartlar).toContain(id); expect(kartlar).not.toContain(yeni)
   })

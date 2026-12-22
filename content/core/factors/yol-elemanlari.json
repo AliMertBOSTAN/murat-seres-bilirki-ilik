@@ -982,14 +982,11 @@
    "degerDurum": {
     "literal": "Güneşin etkenliği Durumu"
    },
-   "statusProfile": "yol-cevre",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı",
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E21",
     "parts": [
      {
@@ -1005,7 +1002,11 @@
     ],
     "kod": "2.2. ",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E21=\"Aranmadı\",\"\",IF(E21=\"Var\",\"\",CONCATENATE('Tanım'!E386,'Tanım'!F386)))"
+    "formula": "IF(E21=\"Aranmadı\",\"\",IF(E21=\"Var\",\"\",CONCATENATE('Tanım'!E386,'Tanım'!F386)))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -1171,7 +1172,18 @@
     }
    },
    "legacy": false,
-   "libraryRowCount": 7
+   "libraryRowCount": 7,
+   "oncekiKural": {
+    "statusProfile": "yol-cevre",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Aranmadı",
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yol-elemanlari.saat-dakika",

@@ -28,7 +28,8 @@ import { ReportHeader, ReportFooter } from '@/components/ReportHeader'
 import { PageHeader, Toggle, Tabs, Badge, Segmented } from '@/ui/primitives'
 import { StatusChip } from '@/ui/StatusChip'
 import { cn } from '@/ui/cn'
-import { formatDateTR, parseNumberTR, eqTR } from '@/engine/excel-compat'
+import { aranmadiKarti } from '@/engine/durumKurali'
+import { formatDateTR, parseNumberTR } from '@/engine/excel-compat'
 import { aciklamaKaydi, aciklamaParagraflari, bicimliAciklama } from '@/lib/aciklamaMetinleri'
 import { ENTITY_KINDS, type CaseData } from '@/model/case'
 import type { ModuleDefinition } from '@/modules/types'
@@ -302,7 +303,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
         pages.push({ title: `${groupTitle(settings, g)}${idx !== null ? ` — ${ek?.singular} ${idx + 1}` : ''}`, logo: LOGO[g], body: (
           <div className="text-[11px]">
             {i === 0 && <h2 data-grup-baslik className="my-2 text-center text-sm font-bold">{b.baslik ?? title}{!b.baslik && idx !== null ? ` — ${(ek?.singular ?? '').toLocaleUpperCase('tr-TR')} ${idx + 1}` : ''}</h2>}
-            {list.slice(bas, son).map((k) => <div key={k.def.id} data-olc={kartKey(k)} className="rapor-kart flow-root"><KartBlok k={k} kisa={settings.reportAranmadi === 'kisa' && eqTR(k.result.incelemeDurumu, 'Aranmadı')} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo(k)} /><EkYazilar liste={b.kartEk?.[kartKey(k)]} /><YaziEkle yer={`kart|${kartKey(k)}`} /></div>)}
+            {list.slice(bas, son).map((k) => <div key={k.def.id} data-olc={kartKey(k)} className="rapor-kart flow-root"><KartBlok k={k} kisa={settings.reportAranmadi === 'kisa' && aranmadiKarti(k.result)} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo(k)} /><EkYazilar liste={b.kartEk?.[kartKey(k)]} /><YaziEkle yer={`kart|${kartKey(k)}`} /></div>)}
           </div>) })
       })
     }
@@ -459,7 +460,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
           {' '}Aynı raporun bir kopyası gerekiyorsa <Link to={`/hesabim/rapor/${encodeURIComponent(oncekiler[0].id)}`} className="underline">Hesabım › Suret yazdır</Link> (ücretsiz). Başka bir kaza için Dosya › Yeni dosya açın.
         </div>
       )}
-      <div className="no-print -mt-3 mb-4 flex flex-wrap items-center gap-2">
+      <div className="no-print -mt-3 mb-4 flex flex-wrap items-center gap-2" data-rehber="eksik-ozeti">
         {eksikler.length ? <Badge tone={hataSayisi ? 'kirmizi' : 'altin'} title={`${hataSayisi} zorunlu, ${eksikler.length - hataSayisi} öneri`}>{eksikler.length} eksik alan</Badge> : <Badge tone="yesil">Tüm alanlar dolu</Badge>}
         {eksikler.length > 0 && <button className="inline-flex items-center text-xs text-lacivert underline-offset-2 hover:underline max-sm:min-h-11 max-sm:px-2" onClick={() => setPanel('eksikler')}>Eksikleri gör</button>}
       </div>
@@ -478,7 +479,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
                 <p className="mt-1 text-[11px] text-gri">{mahkeme ? `${labelSet.title.trim()} şablonu: kapak, içindekiler ve 7 ana bölüm. Aşağıda seçtikleriniz ilgili bölüme yerleşir.` : 'Mahkemeden bağımsız: SERESLER kendi rapor düzeni.'}</p>
                 <div className="mt-2"><Toggle checked={baslikVar} onChange={(v) => setField(`rapor.bolumler.${BELGE_BASLIGI.id}`, v)} label={<span className="text-xs">{BELGE_BASLIGI.label}</span>} /></div>
               </div>
-              <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="mb-2 flex items-center justify-between gap-2" data-rehber="rapor-icerigi">
                 <span className="etiket">Rapor İçeriği</span>
                 <span className="flex gap-1"><button className="btn-outline !px-2 !py-0.5 text-[11px]" onClick={tumunuSec}>Tümünü seç</button><button className="btn-outline !px-2 !py-0.5 text-[11px]" onClick={hicbiriniSecme}>Hiçbirini seçme</button></span>
               </div>
@@ -534,7 +535,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
           )}
         </aside>}
 
-        <DuzenBaglami.Provider value={duzenBaglami}>{duzenle && <BicimCubugu />}<div ref={belgeRef} onClick={belgeTikla} className={cn('belge belge-kaydir min-w-0', duzenle && 'belge-duzenle', mahkeme && 'belge-mahkeme', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
+        <DuzenBaglami.Provider value={duzenBaglami}>{duzenle && <BicimCubugu />}<div ref={belgeRef} data-rehber="rapor-belgesi" onClick={belgeTikla} className={cn('belge belge-kaydir min-w-0', duzenle && 'belge-duzenle', mahkeme && 'belge-mahkeme', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
           {pages.map((p, i) => (
             <div key={i} className={cn('a4', p.tekSayfa && 'a4-tek')}>
               {salt && <div className="suret-isaret mb-1 border-2 border-black px-2 py-0.5 text-center text-[11px] font-bold tracking-wide" data-testid="suret-isaret">{suretMetni(salt.kayit)}</div>}
@@ -612,7 +613,7 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
     if (kartAranmadi(c, k.def, k.entityIndex)) continue
     const ad = `${k.def.title}${k.entityIndex !== null ? ` — ${ENTITY_KINDS.find((e) => e.factorKind === k.def.perEntity)?.singular ?? ''} ${k.entityIndex + 1}` : ''}`
     const key = keyOf(k.def.id, k.entityIndex), to = kartRotasi(k), e = k.entry, r = k.result
-    ekle(`${key}:inceleme`, 'hata', `${ad}: İnceleme Durumu`, to, r.incelemeDurumu)
+    ekle(`${key}:inceleme`, 'hata', `${ad}: ${r.durumGirdisi === 'derece' ? 'Nedensellik derecesi' : 'İnceleme Durumu'}`, to, r.durumSecimi)
     if (r.durum === 'ETKEN' || r.durum === 'İNCELENMELİ') ekle(`${key}:muteala`, 'hata', `${ad}: Müteala (${r.durum})`, to, e?.muteala)
     if (e?.mutalaaTaslak && e.muteala) out.push({ id: `${key}:taslak`, level: 'uyari', label: `${ad}: hazır mütalaayı gözden geçirin`, to })
     if (!(e?.tespit?.yontemler ?? []).some(Boolean)) out.push({ id: `${key}:tespit`, level: 'uyari', label: `${ad}: Tespit yöntemi`, to })
@@ -754,7 +755,7 @@ function KartBlok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
   const delilKodlari = useMemo(() => effectiveEvidenceCodes(ayarlar), [ayarlar])
   if (r.st02) return <St02Blok k={k} kisa={kisa} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo} />
   // Eksik alan vurgusu: ekranda sarı arka plan, yazdırmada arka plan kalkar ama metin kalır
-  const incelemeBos = !r.incelemeDurumu
+  const secimBos = !r.durumSecimi, derece = r.durumGirdisi === 'derece'
   const mutealaBos = (r.durum === 'ETKEN' || r.durum === 'İNCELENMELİ') && !e?.muteala
   const eksikSinif = 'bg-amber-100 text-amber-900 print:bg-transparent print:text-inherit'
   const kisi = kisiKartiSatirlari(k)
@@ -765,7 +766,8 @@ function KartBlok({ k, kisa, showProv, vurgula, fotoNo }: { k: EvaluatedCard; ki
       <table className="w-full"><tbody>
         {kisi.bas.map(satir)}
         <tr><td className="w-32 border-t border-black px-2 py-0.5 font-bold">{d.subTitle || 'Değer'}</td><td className="border-t border-black px-2 py-0.5">{r.valueText}</td><td className="w-40 border-t border-l border-black px-2 py-0.5 font-bold">Kazada Durumu</td><td className="border-t border-black px-2 py-0.5">{Y('kazadaDurumu', r.kazadaDurumu)}</td></tr>
-        <tr><td className="border-t border-black px-2 py-0.5 font-bold">İnceleme Durumu</td><td className={cn('border-t border-black px-2 py-0.5', vurgula && incelemeBos && eksikSinif)}>{vurgula && incelemeBos ? <span className="print:hidden">— doldurulmadı —</span> : r.incelemeDurumu}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Durum</td><td className="border-t border-black px-2 py-0.5">{r.durumDefined ? r.durum : '⚠ Kural tanımsız'}</td></tr>
+        <tr><td className="border-t border-black px-2 py-0.5 font-bold">{derece ? 'Nedensellik derecesi' : 'İnceleme Durumu'}</td><td className={cn('border-t border-black px-2 py-0.5', vurgula && secimBos && eksikSinif)}>{vurgula && secimBos ? <span className="print:hidden">— doldurulmadı —</span> : r.durumSecimi}</td><td className="border-t border-l border-black px-2 py-0.5 font-bold">Durum</td><td className="border-t border-black px-2 py-0.5">{r.durumDefined ? r.durum : '⚠ Kural tanımsız'}</td></tr>
+        {derece && r.incelemeDurumu && satir(['İnceleme Durumu', r.incelemeDurumu])}
         {!kisa && <>
           {r.aciklama && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Açıklama</td><td colSpan={3} className="border-t border-black px-2 py-0.5 text-justify">{Y('aciklama', r.aciklama)}</td></tr>}
           {r.nedensellik && <tr><td className="border-t border-black px-2 py-0.5 font-bold">Nedensellik</td><td colSpan={3} className="border-t border-black px-2 py-0.5 text-justify">{Y('nedensellik', r.nedensellik)}</td></tr>}

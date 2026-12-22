@@ -21,14 +21,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -46,7 +49,16 @@
    "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py",
    "veriAlanlari": [
     "yolcular[].adSoyad"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.t-c-nosu",
@@ -67,14 +79,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -92,7 +107,16 @@
    "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py",
    "veriAlanlari": [
     "yolcular[].tckn"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.yolcunun-yasi",
@@ -115,13 +139,11 @@
     "kind": "cardSelect"
    },
    "degerDurum": null,
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E15",
     "parts": [
      {
@@ -137,7 +159,11 @@
     ],
     "kod": "8.4. ",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E15=\"Var\",\"\",CONCATENATE('Tanım'!H1515,'Tanım'!I1515))"
+    "formula": "IF(E15=\"Var\",\"\",CONCATENATE('Tanım'!H1515,'Tanım'!I1515))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -242,7 +268,17 @@
    "libraryRowCount": 5,
    "veriAlanlari": [
     "yolcular[].dogumTarihi"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.yolcunun-bulundugu-arac",
@@ -265,13 +301,11 @@
     "kind": "cardSelect"
    },
    "degerDurum": null,
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E25",
     "parts": [
      {
@@ -287,7 +321,11 @@
     ],
     "kod": "8.5. ",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E25=\"Var\",\"\",CONCATENATE('Tanım'!H1520,'Tanım'!I1520))"
+    "formula": "IF(E25=\"Var\",\"\",CONCATENATE('Tanım'!H1520,'Tanım'!I1520))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -392,7 +430,17 @@
    "libraryRowCount": 7,
    "veriAlanlari": [
     "yolcular[].aractaYer"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.yolcunun-emniyet-kemeri",
@@ -415,13 +463,11 @@
     "kind": "cardSelect"
    },
    "degerDurum": null,
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E35",
     "parts": [
      {
@@ -437,7 +483,11 @@
     ],
     "kod": "8.7. ",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E35=\"Var\",\"\",CONCATENATE('Tanım'!H1527,'Tanım'!I1527))"
+    "formula": "IF(E35=\"Var\",\"\",CONCATENATE('Tanım'!H1527,'Tanım'!I1527))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -542,7 +592,17 @@
    "libraryRowCount": 7,
    "veriAlanlari": [
     "yolcular[].guvenlikEkipmani"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.yolcununalkol-ilac-veya-uyusturucu-etkisi-altinda-kas-kontrolundeki-bozukluk",
@@ -565,13 +625,11 @@
     "kind": "cardSelect"
    },
    "degerDurum": null,
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E45",
     "parts": [
      {
@@ -587,7 +645,11 @@
     ],
     "kod": "8.8. ",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E45=\"Var\",\"\",CONCATENATE('Tanım'!H1534,'Tanım'!I1534))"
+    "formula": "IF(E45=\"Var\",\"\",CONCATENATE('Tanım'!H1534,'Tanım'!I1534))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -689,7 +751,17 @@
      "hakimSavci": "Savcılık Tarafından araştırılmasına"
     }
    },
-   "libraryRowCount": 7
+   "libraryRowCount": 7,
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.carpmadan-sonra-yolcularin-durumu",
@@ -712,13 +784,11 @@
     "kind": "cardSelect"
    },
    "degerDurum": null,
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E55",
     "parts": [
      {
@@ -734,7 +804,11 @@
     ],
     "kod": "8.9. ",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E55=\"Var\",\"\",CONCATENATE('Tanım'!H1542,'Tanım'!I1542))"
+    "formula": "IF(E55=\"Var\",\"\",CONCATENATE('Tanım'!H1542,'Tanım'!I1542))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -839,7 +913,17 @@
    "libraryRowCount": 4,
    "veriAlanlari": [
     "yolcular[].kazaSonucu"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.yolcu-oturma-pozisyonu-ve-sirt-dayama-durumu-durumu",
@@ -862,13 +946,11 @@
     "kind": "cardSelect"
    },
    "degerDurum": null,
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Var"
-    ],
-    "on": "incelemeDurumu",
+    "hideWhen": [],
+    "on": "durum",
     "onCell": "E65",
     "parts": [
      {
@@ -884,7 +966,11 @@
     ],
     "kod": "8.10.",
     "metin": "Ek dosya hazırla",
-    "formula": "IF(E65=\"Var\",\"\",CONCATENATE('Tanım'!H1546,'Tanım'!I1546))"
+    "formula": "IF(E65=\"Var\",\"\",CONCATENATE('Tanım'!H1546,'Tanım'!I1546))",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "rule",
@@ -989,7 +1075,17 @@
    "libraryRowCount": 5,
    "veriAlanlari": [
     "yolcular[].aractaYer"
-   ]
+   ],
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "on": "incelemeDurumu",
+     "hideWhen": [
+      "Var"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.a-maddesi",
@@ -1096,14 +1192,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -1120,7 +1219,16 @@
    "eskiBaslik": "8.11 Yolcuda İniş-biniş anındaki hareketler (oturma esnasında yer değiştirme)",
    "doluysaRaporda": true,
    "degerDurum": null,
-   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py",
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.yolcuda-inis-binis-anindaki-hareketler-oturma-esnasinda-yer-degistirme-2",
@@ -1190,14 +1298,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -1214,7 +1325,16 @@
    "eskiBaslik": "8.13.  Ayakta durma veya kalkmaya çalışma hareketleri",
    "doluysaRaporda": true,
    "degerDurum": null,
-   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py",
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.yolcunun-aractan-inme-binme-kurallarina-uymamasi",
@@ -1235,14 +1355,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -1259,7 +1382,16 @@
    "eskiBaslik": "8.14.  Yolcunun araçtan inme binme kurallarına uymaması",
    "doluysaRaporda": true,
    "degerDurum": null,
-   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py",
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   },
   {
    "id": "yolcu.elinde-veya-kucaginda-tuttugu-esyanin-hareket-ettirici-etkisi",
@@ -1280,14 +1412,17 @@
    "valueSource": {
     "kind": "cardSelect"
    },
-   "statusProfile": "kisi",
+   "statusProfile": "st02",
    "ekDosya": {
     "kind": "rule",
-    "hideWhen": [
-     "Aranmadı"
-    ],
+    "hideWhen": [],
     "kod": "",
-    "metin": ""
+    "metin": "",
+    "on": "durum",
+    "showWhen": [
+     "ETKEN",
+     "İNCELENMELİ"
+    ]
    },
    "kazadaDurumu": {
     "kind": "none"
@@ -1304,7 +1439,16 @@
    "eskiBaslik": "8.15.  Elinde veya kucağında tuttuğu eşyanın hareket ettirici etkisi",
    "doluysaRaporda": true,
    "degerDurum": null,
-   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py"
+   "urunSahibiKarari": "22.12.2026: test geri bildirimi — scripts/extract/urun_sahibi_kararlari.py",
+   "oncekiKural": {
+    "statusProfile": "kisi",
+    "ekDosya": {
+     "hideWhen": [
+      "Aranmadı"
+     ]
+    }
+   },
+   "dereceKarari": "22.12.2026: durumu nedensellik derecesi belirler (ST-02 kartları gibi) — scripts/extract/urun_sahibi_kararlari.py"
   }
  ]
 }

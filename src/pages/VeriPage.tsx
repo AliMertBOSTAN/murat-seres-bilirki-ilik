@@ -291,7 +291,7 @@ export function VeriPage() {
       {tab === 'izler' ? <div className="kart mt-4 p-5"><IzVeriGirisi /></div> : <div className="kart mt-4 p-5">
         {tab === 'taraflar' && <div className="mb-4 flex items-center gap-2 text-xs text-gri">Etiket seti: <Badge tone="altin">{labelSet.title}</Badge> <span>(Giriş sayfasındaki dosya türüne göre: ceza, hukuk, savcılık, icra)</span></div>}
         {entityKind && (
-          <div className="mb-4 flex flex-wrap items-center gap-2">
+          <div className="mb-4 flex flex-wrap items-center gap-2" data-rehber="varlik-secimi">
             <span className="etiket">{entityKind.title}</span>
             <div className="seg">
               {c[entityKind.kind].map((_, i) => <button key={i} aria-pressed={idx === i} onClick={() => setEntityIdx((p) => ({ ...p, [entityKind.kind]: i }))}>{i + 1}. {entityKind.singular}</button>)}

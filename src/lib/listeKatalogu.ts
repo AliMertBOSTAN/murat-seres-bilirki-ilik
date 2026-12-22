@@ -41,7 +41,7 @@ const ADLI: [string, string, string, ListeYeri[], string?][] = [
   ['personel', 'Personel / bilirkişi adı', 'Giriş ve Kapak', [{ ad: 'Giriş ve Kapak › Personel adı', to: '/dosya/giris' }, { ad: 'Veri Girişi › Bilirkişi adı', to: '/dosya/veri#bilirkisi.ad' }]],
   ['firma', 'Firma', 'Giriş ve Kapak', [{ ad: 'Giriş ve Kapak › Firma', to: '/dosya/giris' }]],
   ['suc-turu', 'Suçun konusu', 'Giriş ve Kapak', [{ ad: 'Giriş ve Kapak › Suçun konusu', to: '/dosya/giris' }]],
-  ['st02-derece', 'Nedensellik derecesi', 'Kartlarda ortak', [{ ad: 'Yol, çevre ve araç kartları › 4. Nedensellik derecesi' }], 'Kartın durumu (ETKEN, İNCELENMELİ…) bu adlara göre hesaplanır. Bir adı değiştirirseniz Kural Profilleri\'nde karşılığını da tanımlayın.'],
+  ['st02-derece', 'Nedensellik derecesi', 'Kartlarda ortak', [{ ad: 'Bütün kartlar › 4. Nedensellik derecesi' }], 'Kartın durumu (ETKEN, İNCELENMELİ…) bu adlara göre hesaplanır. Bir adı değiştirirseniz Kural Profilleri\'nde karşılığını da tanımlayın.'],
   ['uzmanlik-alani', 'Mühendislik alanı', 'Kartlarda ortak', [{ ad: 'Bütün kartlar › Ek bilirkişi gerekli' }, { ad: 'Ek Bilirkişiler › Uzmanlık alanı', to: '/rapor/bilirkisiler' }], 'Biçim: «Ad: neleri kapsadığı». Seçeneklerde yalnız ad (iki noktadan öncesi) görünür.'],
   ['ek-bilirkisi-turu', 'Ek bilirkişi türü', 'Kartlarda ortak', [{ ad: 'Bütün kartlar › Ek bilirkişi gerekli' }, { ad: 'Ek Bilirkişiler › Uzmanlık alanı', to: '/rapor/bilirkisiler' }], 'Mühendislik alanları bu listeye kendiliğinden eklenir (Mühendislik alanı listesi).'],
   ['bilirkisi-gorevi', 'Bilirkişinin görevi (ihtiyaç)', 'Kartlarda ortak', [{ ad: 'Ek Bilirkişiler › Görevi', to: '/rapor/bilirkisiler' }]],

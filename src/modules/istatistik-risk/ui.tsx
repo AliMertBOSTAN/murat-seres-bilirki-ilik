@@ -173,7 +173,7 @@ export function IrPage() {
         <Kutu baslik="Beklenen ÖY kaza λ" deger={r.poisson ? fmt(r.poisson.lambda, 2) : '—'} alt={r.poisson?.p !== null && r.poisson ? `P(N ≥ ${r.sayilar?.n}) = ${fmt(r.poisson.p, 3)} — ${r.poisson.anlamli ? 'anlamlı' : 'anlamlı değil'} (α ${fmt(ayar.alfa, 3)})` : 'Kaza sayısı girilmedi'} />
       </div>
 
-      <section className="kart mt-5 p-4">
+      <section className="kart mt-5 p-4" data-rehber="ir-rqc">
         <h3 className="mb-2 text-base font-semibold text-lacivert">KGM Oran–Kalite–Kontrol ölçütleri <span className="text-xs font-normal text-gri">(k = {fmt(ayar.k, 3)}, süreklilik düzeltmesi “{ayar.sureklilikIsareti === '-' ? '−' : '+'}”)</span></h3>
         {!r.rqc ? <p className="text-sm text-gri" data-ir-rqc="veri-yok">Veri yok — kesim kaza sayıları ve YOGT girilince hesaplanır.</p> : (
           <div className="grid gap-3 sm:grid-cols-3" data-ir-rqc="var">

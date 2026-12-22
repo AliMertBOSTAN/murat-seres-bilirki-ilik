@@ -86,8 +86,10 @@ describe('Durum kural profilleri', () => {
     const yol = STATUS_PROFILE_BY_ID.get('yol-cevre')!, arac = STATUS_PROFILE_BY_ID.get('arac')!, kisi = STATUS_PROFILE_BY_ID.get('kisi')!
     expect(decideStatus(yol, 'yetersiz').durum).toBe('İNCELENMELİ')
     expect(decideStatus(arac, 'Yetersiz').durum).toBe('ÖZEL İSTEMLİ')
-    expect(decideStatus(arac, 'Belirsiz').durum).toBe('İNCELEMELİ')
     expect(decideStatus(kisi, 'Belirsiz').durum).toBe('İNCELENMELİ') // 22.12.2026 kararı
+    // Araç profilindeki Excel yazım hatası ("İNCELEMELİ") düzeltildi; yöneticinin eski düzenlemesinde kalmışsa da
+    expect(decideStatus(arac, 'Belirsiz').durum).toBe('İNCELENMELİ')
+    expect(decideStatus({ ...arac, mapping: { ...arac.mapping, Belirsiz: 'İNCELEMELİ' } }, 'Belirsiz').durum).toBe('İNCELENMELİ')
     expect(decideStatus(kisi, 'Davranış').durum).toBe('ÖZEL İSTEMLİ')
     expect(decideStatus(yol, 'Yapıldı').defined).toBe(false)
     expect(decideStatus(arac, 'Davranış').defined).toBe(false)

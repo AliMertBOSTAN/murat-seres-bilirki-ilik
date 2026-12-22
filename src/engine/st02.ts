@@ -16,6 +16,7 @@ import type { EvalContext } from './factor'
 import { eqTR, excelText } from './excel-compat'
 import { getPath, withEntity } from './path'
 import { decideStatus } from './status'
+import { gecerliProfil } from './durumKurali'
 
 const norm = (v: unknown) => String(v ?? '').trim()
 
@@ -100,8 +101,7 @@ export function evaluateSt02(def: FactorDef, entry: FactorEntry | undefined, ctx
   const derece = norm(e.derece)
   const d = st.dereceler.find((x) => eqTR(x.ad, derece))
   prov.push({ step: 'Nedensellik derecesi', detail: derece || '(boş)', source: cell('V', 5) })
-  const profileId = settings.statusProfileOverride && settings.statusProfileOverride !== 'birlesik' ? settings.statusProfileOverride : def.statusProfile
-  const profile = ctx.profiles.get(profileId) ?? ctx.profiles.get(def.statusProfile)
+  const profile = gecerliProfil(def, ctx.profiles, settings)
   let durum = '', durumDefined = true
   if (profile) {
     const r = decideStatus(profile, derece)
@@ -151,7 +151,7 @@ export function evaluateSt02(def: FactorDef, entry: FactorEntry | undefined, ctx
   if (deliller.length) extra.push({ label: 'Delil kodları', text: st02.delilKodlari })
   return {
     factorId: def.id, entityIndex: entry?.entityIndex ?? null, value: sinifKey, valueText: coklu ? cokluSiniflar.map((x) => (x.s ? `${x.s.kod ? x.s.kod + ' ' : ''}${x.s.ad}`.trim() : x.key)).join('; ') : sinif ? `${sinif.kod ? sinif.kod + ' ' : ''}${sinif.ad}`.trim() : sinifKey,
-    incelemeDurumu: derece, durum, durumDefined, ekDosyaBayragi: ekDosya, degerDurumMetni: st.uygulamaBasligi,
+    incelemeDurumu: derece, durumGirdisi: 'derece', durumSecimi: derece, durum, durumDefined, ekDosyaBayragi: ekDosya, degerDurumMetni: st.uygulamaBasligi,
     kazadaDurumu: st02.sinifAciklama, aciklama: st.tanim, nedensellik: st.nedensellikTanimi,
     sorunAciklama: [st02.teknikTanim, st02.uygulama].filter(Boolean).join(' · '), extra, provenance: prov, st02,
   }
