@@ -13,7 +13,7 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { StatusChip } from '@/ui/StatusChip'
 import { Badge, ComboInput, Drawer, Modal, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
 import { cn } from '@/ui/cn'
-import { CokluSecim } from '@/ui/CokluSecim'
+import { OrtakListeSecimi } from './OrtakListeSecimi'
 import { somutListesi, tedbirListesi } from '@/engine/st02'
 import { kartVerisi, kisiTuruMu } from '@/lib/kisiVerisi'
 import type { St02Entry } from '@/engine/types'
@@ -146,14 +146,14 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
           <ModuleSuggestionStrip def={def} entityIndex={entityIndex} result={result} entry={entry} />
           {numarali && (
             <div className="rounded-lg border border-krem-200 bg-white p-3" data-rehber="v1-somut-tedbir">
-              <CokluSecim label="6. Somut tespitler" items={[]} value={somutListesi(st)} onChange={(l) => patchSt({ somutTespitler: l, somutTespit: l.join('; ') })} placeholder="Elle tespit ekle…" emptyText="Hazır liste yok; tespiti elle ekleyin." unitLabel="tespit seçili" />
+              <OrtakListeSecimi kart={def.id} kartAdi={def.title} tur="tespit" label="6. Somut tespitler" value={somutListesi(st)} onChange={(l) => patchSt({ somutTespitler: l, somutTespit: l.join('; ') })} />
               {derece && (
                 <div className="mb-2" data-rehber="v1-inceleme">
                   <span className="etiket mb-1 block">7. İnceleme Durumu</span>
                   <Segmented options={INCELEME_DURUMLARI} value={(entry?.incelemeDurumu as typeof INCELEME_DURUMLARI[number]) ?? ''} onChange={(v) => patch({ incelemeDurumu: v })} size="xs" />
                 </div>
               )}
-              <CokluSecim label="8. Tedbir alma durumu" items={[]} value={tedbirListesi(st)} onChange={(l) => patchSt({ tedbirler: l, tedbir: l.join('; ') })} placeholder="Elle tedbir ekle…" emptyText="Hazır liste yok; tedbiri elle ekleyin." unitLabel="tedbir seçili" />
+              <OrtakListeSecimi kart={def.id} kartAdi={def.title} tur="tedbir" label="8. Tedbir alma durumu" value={tedbirListesi(st)} onChange={(l) => patchSt({ tedbirler: l, tedbir: l.join('; ') })} />
             </div>
           )}
           <div className="rounded-lg border border-krem-200 bg-white p-3" data-rehber="v1-tespit">

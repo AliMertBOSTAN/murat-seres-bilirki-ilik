@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom'
 import type { FactorDef, FactorEntry, FactorResult, St02Entry } from '@/engine/types'
 import { listItems, loadLibraryRows, ALL_FACTORS, FACTOR_BY_ID } from '@/content'
 import { somutListesi, tedbirListesi, delilListesi, coklaParcala } from '@/engine/st02'
-import { CokluSecim } from '@/ui/CokluSecim'
+import { OrtakListeSecimi } from './OrtakListeSecimi'
 import { DelilSecici } from './DelilSecici'
 import { EgimTahmini } from './EgimTahmini'
 import { EGIM_KARTI } from '@/engine/egim'
@@ -150,9 +150,9 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           {/* 6 / 7 / 8 */}
           <div className="rounded-lg border border-krem-200 bg-white p-3" data-rehber="st02-tespitler">
             <ListeBaglantisi etken={def.id} metin="Bu kartın tespit, tedbir ve delil listelerini düzenle" />
-            <CokluSecim label="6. Somut tespitler" items={st.somutTespitler} value={somutListesi(e)} onChange={(list) => patchSt({ somutTespitler: list, somutTespit: list.join('; ') })} source={src('F', 16)} placeholder="Elle tespit ekle…" emptyText="Bu blokta liste yok; tespiti elle ekleyin." unitLabel="tespit seçili" />
+            <OrtakListeSecimi kart={def.id} kartAdi={def.title} tur="tespit" label="6. Somut tespitler" items={st.somutTespitler} value={somutListesi(e)} onChange={(list) => patchSt({ somutTespitler: list, somutTespit: list.join('; ') })} source={src('F', 16)} />
             <KodluSecim label="7. İnceleme durumu" items={st.incelemeDurumlari} value={e.incelemeDurumu} onChange={(v) => patchSt({ incelemeDurumu: v })} source={src('F', 18)} />
-            <CokluSecim label="8. Tedbir alma durumu" items={st.tedbirler} value={tedbirListesi(e)} onChange={(list) => patchSt({ tedbirler: list, tedbir: list.join('; ') })} source={src('F', 20)} placeholder="Elle tedbir ekle…" emptyText="Bu blokta liste yok; tedbiri elle ekleyin." unitLabel="tedbir seçili" />
+            <OrtakListeSecimi kart={def.id} kartAdi={def.title} tur="tedbir" label="8. Tedbir alma durumu" items={st.tedbirler} value={tedbirListesi(e)} onChange={(list) => patchSt({ tedbirler: list, tedbir: list.join('; ') })} source={src('F', 20)} />
           </div>
           {/* 8. Delil kodlaması: seçilen kodlar rapora/PDF'e girer. Örnek uygulama "Neden / Nasıl?" penceresindedir */}
           <div className="rounded-lg border border-krem-200 bg-white p-3" data-rehber="kart-delil">

@@ -148,6 +148,15 @@ Excel'deki "Resimler Dosyasına Git" köprüsünün (yerel .docx) karşılığı
 - Metinler `src/lib/rehber/icerik*.ts`, sözleşme `tipler.ts`, durum ve role göre süzme `durum.ts`, ekran `src/components/Rehber.tsx`. Yerler `data-rehber` / `data-testid` ile bulunur.
 - Yeni sayfa ya da modül eklenince rehber bölümü de yazılır (`tests/unit/rehber.test.ts` eksik bölümü yakalar). `tests/e2e/rehber.spec.ts` her adımın yerini ekranda arar; bir yeri kaldıran ya da adını değiştiren kod bu testi düşürür.
 
+## Ortak tespit ve tedbir listesi
+
+Kartlardaki **6. Somut tespitler** ve **8. Tedbir alma durumu** listeleri kullanıldıkça oluşur. Bir bilirkişinin elle eklediği kayıt o kartın listesine girer, bütün bilirkişiler sonraki dosyalarda seçebilir. Kartta en çok kullanılan üç kayıt durur; **+ Tespit ekle / + Tedbir ekle** tam listeyi açar, orada yoksa yazılıp eklenir. ST-02 kartlarının kendi hazır listesi yerinde kalır.
+
+- Listeler karta özeldir. Aynı kayıt (büyük / küçük harf ve sondaki nokta ayırt edilmez) yinelenmez, kullanım sayısı artar.
+- T.C. kimlik no, plaka, telefon, e-posta ya da dosyadaki kişi adı geçen metin yalnız dosyaya yazılır, listeye girmez. Bilirkişi "Listeye de kaydet" işaretini kaldırabilir.
+- Kaydı ekleyen kişi ya da yönetici siler; dosyalardaki seçimler değişmez.
+- Sunucu: `/api/ortak-liste` (`_ortakListeCore.ts`), `settings` deposunda `ortak-liste`; yönetici yedeğine girer. Bağlantı yoksa kayıt tarayıcıda bekler (`src/lib/ortakListe.ts`).
+
 ## Rapor menüsü 7–11 ve kişi kartları (22.12.2026 test geri bildirimi)
 
 - Menü: **7. Normatif Kurallar** (`/analiz/normatif/:kisi`), **8. Kazadan Kaçınma Senaryoları** (`/modul/kacinma/:kisi`), ikisinde de sürücü / yaya / yolcu / kurum / kuruluş alt sayfaları; **9. Suçun Nevi ve Kaza Hareketleri** (`/modul/sucun-nevi`), **10. Tespit, Kanaat ve Kusur Oranları** (`/modul/sorumluluk`), **11. Ek Bilirkişiler**. Raporda normatif kurallar yaya kartlarından sonra gelir.

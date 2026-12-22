@@ -281,8 +281,7 @@
     "formula": "IF(E26=\"Aranmadı\",'Tanım'!K691,IF(E26=\"Var\",'Tanım'!K691,IF(E26=\"Yok\",'Tanım'!J691,CONCATENATE(#REF!,A25,'Tanım'!J691))))",
     "else": [
      {
-      "kind": "error",
-      "value": "#REF!"
+      "kind": "value"
      },
      {
       "kind": "literal",

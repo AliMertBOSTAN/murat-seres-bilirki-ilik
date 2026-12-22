@@ -160,6 +160,34 @@ def apply(note=print):
     _yaya_alanlari(note)
     _kart_veri_alanlari(note)
     _derece_belirler(note)
+    _kart_metinleri(note)
+
+
+# Excel'de eksik ya da bozuk kart metinleri (22.12.2026)
+METIN_KARAR = "22.12.2026: ürün sahibi isteği — scripts/extract/urun_sahibi_kararlari.py"
+SAAT_TANIMI = (
+    "Açıklama: Kazanın meydana geldiği saat ve dakikadır. Olay anındaki gün ışığının, güneşin konumunun, görüş koşullarının ve "
+    "trafik yoğunluğunun belirlenmesinde esas alınır. Saat bilgisi; kaza tespit tutanağı, kamera kayıtları ve ihbar kayıtları gibi "
+    "kaynaklarla karşılaştırılarak değerlendirilir. Kaza saati tek başına kazanın nedeni sayılmaz; görüş koşulları ve sürücünün "
+    "dikkat durumu üzerindeki etkisiyle birlikte incelenir."
+)
+
+
+def _kart_metinleri(note):
+    """2.2 Saat / Dakika'nın boş Tanım'ı yazılır; 4.2 Boy-Kilo'nun Kazada Durumu'ndaki kırık başvuru (#REF!) öteki kartlardaki gibi kartın değeri olur."""
+    rel = "content/core/factors/yol-elemanlari.json"
+    raw, data = _oku(rel)
+    saat = next(f for f in data["factors"] if f["id"] == "yol-cevre.saat-dakika")
+    saat["fields"]["aciklama"] = {"kind": "text", "text": SAAT_TANIMI, "source": METIN_KARAR}
+    if _yaz(rel, raw, data):
+        note("[ürün sahibi] 2.2 Saat / Dakika: Tanım metni eklendi")
+    rel = "content/core/factors/surucu.json"
+    raw, data = _oku(rel)
+    boy = next(f for f in data["factors"] if f["id"] == "surucu.boyu-kilosu-ten-rengi")
+    parcalar = boy["kazadaDurumu"]["else"]
+    boy["kazadaDurumu"]["else"] = [{"kind": "value"} if p.get("kind") == "error" else p for p in parcalar]
+    if _yaz(rel, raw, data):
+        note("[ürün sahibi] 4.2 Boy-Kilo: Kazada Durumu'ndaki #REF! kartın değeriyle değiştirildi")
 
 
 # Nedensellik derecesinin durumu belirlediği eski şablon kartları (22.12.2026)

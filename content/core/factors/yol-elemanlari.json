@@ -1091,6 +1091,11 @@
       }
      ],
      "excelCell": "E23"
+    },
+    "aciklama": {
+     "kind": "text",
+     "text": "Açıklama: Kazanın meydana geldiği saat ve dakikadır. Olay anındaki gün ışığının, güneşin konumunun, görüş koşullarının ve trafik yoğunluğunun belirlenmesinde esas alınır. Saat bilgisi; kaza tespit tutanağı, kamera kayıtları ve ihbar kayıtları gibi kaynaklarla karşılaştırılarak değerlendirilir. Kaza saati tek başına kazanın nedeni sayılmaz; görüş koşulları ve sürücünün dikkat durumu üzerindeki etkisiyle birlikte incelenir.",
+     "source": "22.12.2026: ürün sahibi isteği — scripts/extract/urun_sahibi_kararlari.py"
     }
    },
    "options": [],

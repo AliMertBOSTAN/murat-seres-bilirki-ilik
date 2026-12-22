@@ -7,6 +7,7 @@
  *   GET|POST /api/atama (veri girişi → bilirkişiye dosya atama; .local-data/cases/)
  *   GET|POST|PUT /api/yedek (yönetici yedeği: tüm kalıcı veri → tek JSON; geri yükleme; bkz. _yedekCore.ts)
  *   GET|POST /api/raporlar (üretilen raporlar kütüğü + dondurulmuş kopyalar + SURET; yönetici ?user=; .local-data/raporlar/)
+ *   GET|POST|DELETE /api/ortak-liste (bilirkişilerin eklediği tespit / tedbir listesi; .local-data/settings/ortak-liste.json)
  * Merkezi ayarlar `.local-data/settings/` altındaki JSON dosyalarında tutulur; böylece yerelde de
  * yönetici "Yayınla" dediğinde aynı makinedeki tüm tarayıcılar güncel ayarı alır.
  * Parolalar: .env › ADMIN_PASSCODE / USER_PASSCODE; tanımlı değilse demo parolaları (seres / seres123).
@@ -21,6 +22,7 @@ import { handleSettingsGet, handleSettingsPut, type KV } from '../netlify/functi
 import { handleLogin, handleMe, handleUsage, handleUsers } from '../netlify/functions/_usersCore.ts'
 import { handleAtama, handleCaseFilesAtamali, handleCasesAtamali } from '../netlify/functions/_atamaCore.ts'
 import { handleRaporlar } from '../netlify/functions/_raporlarCore.ts'
+import { handleOrtakListe } from '../netlify/functions/_ortakListeCore.ts'
 import { handleYedek } from '../netlify/functions/_yedekCore.ts'
 import { dirCasesKV } from './devCasesKV.ts'
 import { dirFilesKV } from './devCaseFilesKV.ts'
@@ -71,6 +73,7 @@ export function devApi(): Plugin {
           const request = await toRequest(req)
           if (route === 'settings-get') return send(res, await handleSettingsGet(kv))
           if (route === 'settings-put') return send(res, await handleSettingsPut(request, kv, ADMIN))
+          if (route === 'ortak-liste') return send(res, await handleOrtakListe(request, kv, sirlar, usersKv))
           if (route === 'auth-login') return send(res, await handleLogin(request, usersKv, sirlar, { ip: req.socket.remoteAddress ?? null, konum: 'Yerel geliştirme' }))
           if (route === 'auth-me') return send(res, await handleMe(request, usersKv, sirlar))
           if (route === 'users') return send(res, await handleUsers(request, usersKv, sirlar, { raporKv, casesKv }))

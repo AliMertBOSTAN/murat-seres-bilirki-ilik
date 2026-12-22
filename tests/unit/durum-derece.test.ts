@@ -168,3 +168,12 @@ describe('veri şablonu (xlsx)', () => {
 it('Excel kuralı profilleri paketten silinmedi', () => {
   expect(decideStatus(STATUS_PROFILE_BY_ID.get('kisi')!, 'Yok').durum).toBe('ETKEN'); expect(STATUS_PROFILE_BY_ID.get('kisi')!.excelFormula).toBeTruthy()
 })
+
+describe('kart metinleri (22.12.2026)', () => {
+  it('2.2 Saat / Dakika kartının Tanım metni vardır; Boy-Kilo kartında #REF! görünmez, kartın değeri yazılır', () => {
+    const r = evaluateAll(dosya([{ factorId: 'yol-cevre.saat-dakika', entityIndex: null }, { factorId: 'surucu.boyu-kilosu-ten-rengi', entityIndex: 0, incelemeDurumu: 'Yetersiz', selectedValue: 'Boyu' }] as never), S)
+    expect(r.get(keyOf('yol-cevre.saat-dakika', null))!.result.aciklama).toMatch(/saat ve dakika/)
+    const k = r.get(keyOf('surucu.boyu-kilosu-ten-rengi', 0))!.result.kazadaDurumu
+    expect(k).not.toContain('#REF'); expect(k).toMatch(/^Boyu /)
+  })
+})

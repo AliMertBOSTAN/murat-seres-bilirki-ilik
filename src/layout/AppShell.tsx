@@ -13,6 +13,7 @@ import { cn } from '@/ui/cn'
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { listCases, loadCaseById } from '@/store/db'
 import { syncFromCentral } from '@/lib/centralSync'
+import { ortakListeyiEsitle } from '@/lib/ortakListe'
 import { oturumBilgisi } from '@/lib/central'
 import { esitlemeyiBaslat } from '@/lib/caseSync'
 import { ekEsitlemesiniBaslat } from '@/lib/ekDepo'
@@ -53,8 +54,8 @@ export function AppShell() {
         else if (r.bilgi) useAuthStore.getState().sinirlariGuncelle(r.bilgi)
       })
     }
-    void syncFromCentral(); denetle()
-    const onFocus = () => { if (document.visibilityState === 'visible') { void syncFromCentral(); denetle() } }
+    void syncFromCentral(); void ortakListeyiEsitle(); denetle()
+    const onFocus = () => { if (document.visibilityState === 'visible') { void syncFromCentral(); void ortakListeyiEsitle(); denetle() } }
     document.addEventListener('visibilitychange', onFocus)
     window.addEventListener('focus', onFocus)
     const t = setInterval(() => void syncFromCentral(), 5 * 60 * 1000)
