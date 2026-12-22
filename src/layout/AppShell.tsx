@@ -39,6 +39,9 @@ export function AppShell() {
   // Menü grupları (Dosya, Rapor, Modüller …) ayrı ayrı kapatılıp açılır; tercih bu tarayıcıda hatırlanır
   const [kapaliGruplar, setKapaliGruplar] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem('seres-menu-kapali') ?? '[]') as string[] } catch { return [] } })
   const grupAcKapat = (t: string) => setKapaliGruplar((x) => { const y = x.includes(t) ? x.filter((v) => v !== t) : [...x, t]; try { localStorage.setItem('seres-menu-kapali', JSON.stringify(y)) } catch { /* yok say */ } return y })
+  // Alt başlığı olan bölümler (3. Araçlar, 7. Normatif Kurallar, 8. Kazadan Kaçınma) kapalı başlar; okla ya da bölüme girince açılır, tercih hatırlanır
+  const [acikAltlar, setAcikAltlar] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem('seres-menu-acik-alt') ?? '[]') as string[] } catch { return [] } })
+  const altAcKapat = (to: string, ac?: boolean) => setAcikAltlar((x) => { const y = ac ?? !x.includes(to) ? [...x.filter((v) => v !== to), to] : x.filter((v) => v !== to); try { localStorage.setItem('seres-menu-acik-alt', JSON.stringify(y)) } catch { /* yok say */ } return y })
   const darAyarla = (v: boolean) => { setDar(v); try { localStorage.setItem('seres-menu-dar', v ? '1' : '0') } catch { /* yok say */ } }
   const [warn, setWarn] = useState<string | null>(null)
   const sync = useSettingsStore((s) => s.sync)
@@ -129,7 +132,13 @@ export function AppShell() {
             const kapali = kapaliGruplar.includes(g.title)
             const aktifMi = (to: string) => loc.pathname === to || loc.pathname.startsWith(to.replace(/\/1$/, ''))
             // Kapalı grupta yalnız açık olan sayfanın satırı görünür (nerede olduğunuz kaybolmasın)
-            const gorunen = kapali ? g.items.filter((it) => aktifMi(it.to)) : g.items
+            const acikGrup = kapali ? g.items.filter((it) => aktifMi(it.to)) : g.items
+            // Alt başlığın bölümü: kendinden önceki ilk ana satır. Kapalı bölümde yalnız bulunulan alt sayfanın satırı görünür
+            const ustu = new Map<string, string>(); let ust = ''
+            for (const it of g.items) { if (it.alt) ustu.set(it.to, ust); else ust = it.to }
+            const altSayisi = (to: string) => [...ustu.values()].filter((v) => v === to).length
+            const buSayfa = (to: string) => { const t = to.replace(/\/1$/, ''); return loc.pathname === t || loc.pathname.startsWith(`${t}/`) }
+            const gorunen = acikGrup.filter((it) => !it.alt || acikAltlar.includes(ustu.get(it.to)!) || buSayfa(it.to))
             return (
             <div key={g.title} className="mb-3" data-grup={g.title}>
               <button type="button" onClick={() => grupAcKapat(g.title)} aria-expanded={!kapali} data-testid="menu-grup"
@@ -138,15 +147,28 @@ export function AppShell() {
                 <span>{g.title}{kapali && <span className="ml-1.5 normal-case tracking-normal text-white/45">({g.items.length})</span>}</span>
                 <span aria-hidden="true" className={cn('text-xs transition-transform', kapali ? '-rotate-90' : '')}>▾</span>
               </button>
-              {gorunen.map((it) => (
-                <NavLink key={it.to} to={it.to} title={menuAciklamasi(it.to, it.label)} onClick={() => setNavOpen(false)} className={({ isActive }) => cn(it.alt ? 'ml-4 border-l border-white/15 !rounded-l-none' : '', 'flex min-h-11 items-center justify-between gap-2 rounded-md px-3 py-1.5 text-sm transition-colors lg:min-h-0', isActive || loc.pathname.startsWith(it.to.replace(/\/1$/, '')) ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
+              {gorunen.map((it) => {
+                const alt = altSayisi(it.to), altAcik = acikAltlar.includes(it.to)
+                const satir = (
+                <NavLink key={it.to} to={it.to} title={menuAciklamasi(it.to, it.label)} onClick={() => { setNavOpen(false); if (alt) altAcKapat(it.to, true) }} className={({ isActive }) => cn(it.alt ? 'ml-4 border-l border-white/15 !rounded-l-none' : '', alt > 0 && 'min-w-0 flex-1', 'flex min-h-11 items-center justify-between gap-2 rounded-md px-3 py-1.5 text-sm transition-colors lg:min-h-0', isActive || loc.pathname.startsWith(it.to.replace(/\/1$/, '')) ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
                   <span className={cn('block leading-tight', it.alt && 'text-[13px]')}>{it.alt ? '↳ ' : ''}{it.label}</span>
                   <span className="flex shrink-0 items-center gap-1">
                     {it.sayi !== undefined && <span className="rounded-full bg-white/15 px-1.5 text-[10px] font-semibold text-white" title={`${it.sayi} kayıt`}>{it.sayi}</span>}
                     {it.badge && <span className="rounded bg-altin/20 px-1.5 py-0.5 text-[9px] uppercase text-altin">{it.badge}</span>}
                   </span>
                 </NavLink>
-              ))}
+                )
+                if (!alt) return satir
+                return (
+                  <div key={it.to} className="flex items-stretch gap-0.5">
+                    {satir}
+                    <button type="button" data-testid="menu-alt" onClick={() => altAcKapat(it.to)} aria-expanded={altAcik} aria-label={`${it.label}: alt başlıkları ${altAcik ? 'kapat' : 'aç'}`} title={altAcik ? 'Alt başlıkları kapat' : 'Alt başlıkları aç'}
+                      className="flex w-8 shrink-0 items-center justify-center rounded-md text-lg leading-none text-white/75 hover:bg-white/10 hover:text-white max-lg:w-11">
+                      <span aria-hidden="true" className={cn('transition-transform', !altAcik && '-rotate-90')}>▾</span>
+                    </button>
+                  </div>
+                )
+              })}
             </div>
             )
           })}

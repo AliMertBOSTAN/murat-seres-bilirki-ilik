@@ -20,6 +20,9 @@ async function mutalaasiBosKart(page: Page) {
   await k.getByLabel('Mütalaa').fill('x'); await k.getByLabel('Mütalaa').fill('')
 }
 
+/** Sol menüde alt başlığı olan bölümü (3, 7, 8) açar */
+const altAc = async (page: Page, bolum: string) => { const d = page.getByTestId('menu-alt').and(page.getByRole('button', { name: bolum })); if ((await d.getAttribute('aria-expanded')) === 'false') await d.click() }
+
 test.describe('Giriş kapısı ve roller', () => {
   test('giriş yapmadan korumalı sayfa /giris\'e yönlenir', async ({ page }) => {
     await page.goto('/dosya/veri')
@@ -195,7 +198,7 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await expect(page.locator('[id="alan-yolCevre.aydinlatma"] fieldset')).toBeEnabled()
     // Araçlar: 3 araç, yük alanı kapalı, ek bilgilerde plaka görünür
     await page.getByRole('tab', { name: /^Araçlar/ }).click()
-    await expect(page.getByRole('button', { name: '3. Araç' })).toBeVisible()
+    await expect(page.getByRole('button', { name: '3. Araç', exact: true })).toBeVisible()
     await expect(page.locator('[id="alan-araclar[].yukCinsi"] fieldset')).toBeDisabled()
     await expect(page.getByTestId('marka-renk-tip')).toContainText('Plaka')
     // Modül kapatılmadı (Veri Girişi kutusu duruyor), yalnız rapor içeriğinden çıktı
@@ -293,6 +296,9 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
       ['/sonuc', /^Rapor Önizleme →$/],
     ]
     for (const [yol, beklenen] of adimlar) {
+      if (yol.startsWith('/analiz/normatif/')) await altAc(page, 'Normatif')
+      if (yol.startsWith('/modul/kacinma/')) await altAc(page, 'Kaçınma')
+      if (/^\/analiz\/arac(\/|$)/.test(yol)) await altAc(page, 'Araçlar')
       await page.locator('aside nav').locator(`a[href^="${yol}"]`).first().click()
       await expect(ileri).toHaveText(beklenen)
     }
@@ -997,7 +1003,7 @@ test.describe('Kazadan Kaçınma ↔ normatif kurallar', () => {
   test.beforeEach(async ({ page }) => { await login(page) })
   test('sürücünün normatif ihlali eşlendiği kaçınma senaryolarına dağılır; önerilen senaryo puanı uygulanır', async ({ page }) => {
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
-    await page.locator('aside nav').locator('a[href="/analiz/normatif/surucu"]').click()
+    await altAc(page, 'Normatif'); await page.locator('aside nav').locator('a[href="/analiz/normatif/surucu"]').click()
     const p = page.locator('#normatif-surucu-0')
     await p.getByRole('combobox').first().selectOption({ label: 'OTOYOLLARDA SÜRÜCÜ DAVRANIŞLARI' })
     await p.locator('tr', { hasText: 'hız sınırlarına uydunuz mu' }).getByRole('button', { name: 'Hayır', exact: true }).click()
@@ -1791,17 +1797,17 @@ test.describe('Test geri bildirimi 22.12.2026', () => {
     await boy.fill('171')
     await page.locator('aside nav').getByRole('link', { name: /^6\. Yayalar/ }).click()
     await expect(page.locator('[id="kart-yaya.yayanin-boyu-0"]').getByTestId('kart-verisi')).toContainText('171')
-    await page.locator('aside nav').locator('a[href="/modul/kacinma/yaya"]').click()
+    await altAc(page, 'Kaçınma'); await page.locator('aside nav').locator('a[href="/modul/kacinma/yaya"]').click()
     const y = page.getByTestId('kacinma-yaya-0')
     await y.getByLabel('Temel kusur puanı').fill('50')
     await y.locator('tbody tr').first().getByRole('button', { name: '2', exact: true }).click()
     await expect(y).toContainText('Kusur: 20')
-    await page.locator('aside nav').locator('a[href="/modul/kacinma/kurulus"]').click()
+    await altAc(page, 'Kaçınma'); await page.locator('aside nav').locator('a[href="/modul/kacinma/kurulus"]').click()
     await page.getByRole('button', { name: '+ Kuruluş ekle' }).click()
     await expect(page.getByText('Sorumlu kuruluş', { exact: true })).toBeVisible()
-    await page.locator('aside nav').locator('a[href="/modul/kacinma/kurum"]').click()
+    await altAc(page, 'Kaçınma'); await page.locator('aside nav').locator('a[href="/modul/kacinma/kurum"]').click()
     await expect(page.getByText('Kayıt eklenmedi.', { exact: false })).toBeVisible()
-    await page.locator('aside nav').locator('a[href="/analiz/normatif/kurum"]').click()
+    await altAc(page, 'Normatif'); await page.locator('aside nav').locator('a[href="/analiz/normatif/kurum"]').click()
     await expect(page.locator('#normatif-kurum-0')).toBeVisible(); await expect(page.locator('#normatif-kurulus-0')).toHaveCount(0)
   })
 })
@@ -1843,4 +1849,18 @@ test.describe('Kart ekleri penceresi', () => {
     await page.getByRole('link', { name: /Rapor Önizleme/ }).click()
     await expect(page.getByTestId('rapor-ekler').locator('img')).toBeVisible({ timeout: 15000 })
   })
+})
+
+test('sol menü: 3, 7 ve 8 numaralı bölümlerin alt başlıkları kapalı başlar, okla açılıp kapanır, tercih hatırlanır', async ({ page }) => {
+  await login(page)
+  const menu = page.locator('aside nav'), alt = (ad: string) => page.getByTestId('menu-alt').and(page.getByRole('button', { name: ad }))
+  await expect(page.getByTestId('menu-alt')).toHaveCount(3); await expect(menu.getByText('↳')).toHaveCount(0)
+  await alt('Normatif').click(); await expect(menu.getByText('↳')).toHaveCount(5); await expect(page).toHaveURL(/dosya\/giris/)
+  if (process.env.EKRAN) await page.screenshot({ path: `${process.env.EKRAN}/menu.png` })
+  await page.reload(); await expect(menu.getByText('↳')).toHaveCount(5)
+  // Kapalı bölümde yalnız bulunulan alt sayfanın satırı kalır
+  await menu.locator('a[href="/analiz/normatif/yaya"]').click(); await alt('Normatif').click()
+  await expect(menu.getByText('↳')).toHaveCount(1); await expect(menu.getByText('↳')).toContainText('Yaya')
+  // Bölümün kendisine girince alt başlıkları açılır
+  await menu.getByRole('link', { name: /Kazadan Kaçınma/ }).click(); await expect(alt('Kaçınma')).toHaveAttribute('aria-expanded', 'true')
 })
