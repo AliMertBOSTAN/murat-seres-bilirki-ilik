@@ -9,6 +9,7 @@ import { gorunenBolumler, menuAdi, sayfaBolumu, useRehber } from '@/lib/rehber/d
 import type { RehberBolumu } from '@/lib/rehber/tipler'
 import { useAuthStore } from '@/store/authStore'
 import { useCaseStore } from '@/store/caseStore'
+import { tutanakMi } from '@/lib/raporTuru'
 import { useSettingsStore } from '@/store/settingsStore'
 import { cn } from '@/ui/cn'
 import { Modal } from '@/ui/primitives'
@@ -17,7 +18,8 @@ function useBolumler() {
   const user = useAuthStore((s) => s.user)
   const c = useCaseStore((s) => s.caseData)
   const settings = useSettingsStore((s) => s.settings)
-  const bolumler = useMemo(() => gorunenBolumler(REHBER, user, settings.enabledModules), [user, settings.enabledModules])
+  const tutanak = tutanakMi(c)
+  const bolumler = useMemo(() => gorunenBolumler(REHBER, user, settings.enabledModules, tutanak), [user, settings.enabledModules, tutanak])
   const ad = (b: RehberBolumu) => (b.grup === 'Başlangıç' || b.grup === 'Yönetici' ? b.baslik : menuAdi(b.yol, c, settings) ?? b.baslik)
   const cevir = (t: string) => t.replace(/\{menu:([^}]+)\}/g, (_, y: string) => menuAdi(y, c, settings) ?? y)
   return { bolumler, ad, cevir }

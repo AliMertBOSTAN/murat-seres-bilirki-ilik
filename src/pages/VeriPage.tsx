@@ -14,6 +14,8 @@ import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
 import { veriGirisiMi } from '@/lib/yetki'
+import { tutanakMi } from '@/lib/raporTuru'
+import { tutanakDisiAlan } from '@/lib/tutanak'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { kosulSecimEslesir } from '@/engine/selectors'
@@ -81,9 +83,10 @@ const INPUT_LABELS_V: Record<string, string> = Object.fromEntries((INPUT_FIELDS 
  *  Hesaplanan alanlarda (gün adı, saat yansıması) girdi olmadığından anahtar yoktur. */
 function AlanKutusu({ f, path, kilitsiz, children }: { f: { path: string; kind?: string }; path: string; kilitsiz?: boolean; children: React.ReactNode }) {
   const on = useCaseStore((s) => (s.caseData.etkili ?? []).includes(path) && !(s.caseData.aranmadi ?? []).includes(path))
-  const cls = [on ? '-m-1.5 rounded-lg border border-amber-400 bg-amber-50/60 p-1.5' : '', COKLU_SECIMLI.has(f.path) ? 'sm:col-span-2' : ''].filter(Boolean).join(' ') || undefined
+  const tutanak = useCaseStore((s) => tutanakMi(s.caseData))
+  const cls = [on && !tutanak ? '-m-1.5 rounded-lg border border-amber-400 bg-amber-50/60 p-1.5' : '', COKLU_SECIMLI.has(f.path) ? 'sm:col-span-2' : ''].filter(Boolean).join(' ') || undefined
   if (f.kind === 'derived' || f.kind === 'mirror') return <div id={`alan-${f.path}`} className={cls}>{children}</div>
-  return <AranmaKutusu id={`alan-${f.path}`} className={cls} path={path} etkili={isaretlenebilir(f.path)} kilitsiz={kilitsiz}>{children}</AranmaKutusu>
+  return <AranmaKutusu id={`alan-${f.path}`} className={cls} path={path} etkili={!tutanak && isaretlenebilir(f.path)} kilitsiz={kilitsiz}>{children}</AranmaKutusu>
 }
 
 export function VeriPage() {
@@ -94,9 +97,12 @@ export function VeriPage() {
   const settings = useSettingsStore((s) => s.settings)
   // Veri girişi rolü: analiz kartlarına bağlantı yok; sonraki adım Bilirkişiye Ata
   const veriGirisi = veriGirisiMi(useAuthStore((s) => s.user))
+  // Kaza tutanağı: taraflar ve görevlendirme sekmesi (rapora çevrilince açılır), analiz modülü formları ve kusur alanları yok (girilmiş veri silinmez)
+  const tutanak = tutanakMi(c)
   const limit = settings.entityLimit
   const loc = useLocation()
-  const [tab, setTab] = useState<string>('taraflar')
+  const [seciliTab, setTab] = useState<string>('taraflar')
+  const tab = tutanak && (seciliTab === 'taraflar' || seciliTab === 'izler') ? 'yer-zaman' : seciliTab
   const [entityIdx, setEntityIdx] = useState<Record<EntityKind, number>>({ araclar: 0, suruculer: 0, yayalar: 0, yolcular: 0 })
   const profilAc = useCaseStore((s) => s.profilSihirbaziAc)
   const izAcik = settings.enabledModules.includes(IZ_MODUL_ID)
@@ -176,7 +182,7 @@ export function VeriPage() {
   const kind = SECTION_KIND[tab]
   const entityKind = ENTITY_KINDS.find((k) => k.kind === kind)
   // Birleşen alanlar (19.12.2026): ayna alan (Saat / dakika tekrarı) ve başka alana katılan alanlar gösterilmez
-  const rows = FIELDS.filter((f) => f.section === section.id && f.kind !== 'mirror' && !BIRLESEN_ALANLAR[f.path])
+  const rows = FIELDS.filter((f) => f.section === section.id && f.kind !== 'mirror' && !BIRLESEN_ALANLAR[f.path] && !(tutanak && tutanakDisiAlan(f.path)))
   const legacyRows = LEGACY.filter((f) => f.section === section.id && !EK_GIZLI.has(f.path) && !KAYIT_BILGISI_ALANLARI.includes(f.path))
   const idx = entityKind ? entityIdx[entityKind.kind] : 0
 
@@ -235,7 +241,7 @@ export function VeriPage() {
         </Field>
       }
     }
-    const hint = st02 && !veriGirisi ? <span>İnceleme kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{st02.displayCode ? `${st02.displayCode.replace(/\.$/, '')} ` : ''}{cumleDuzeni(numarasiz(st02.title))}</a></span> : undefined
+    const hint = st02 && !veriGirisi && !tutanak ? <span>İnceleme kartı: <a className="text-camgobegi hover:underline" href={`/analiz/${st02.group === 'arac-st02' ? `grup/arac-st02/${idx + 1}` : 'yol-elemanlari'}#kart-${st02.id}-${idx}`}>{st02.displayCode ? `${st02.displayCode.replace(/\.$/, '')} ` : ''}{cumleDuzeni(numarasiz(st02.title))}</a></span> : undefined
     if (f.listId === 'inceleme-durumu' || f.listId === 'tanim-d23-d32' || f.listId === 'tanim-d23-d30') return <Field label={label} bilgi={bilgi} source={source} hint={hint}><Segmented options={listItems('inceleme-durumu', settings.listOverrides)} value={String(value ?? '')} onChange={set} size="xs" /></Field>
     if (COKLU_SECIMLI.has(f.path) && options.length > 0) {
       // ST-02 sınıf kodları (ÇEV-01.04 …): eski dosyalarda kod olarak saklanmış değer de işaretli görünür
@@ -285,9 +291,9 @@ export function VeriPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader title="Ana Veri Girişi" subtitle={<>Kazaya ait bilgileri sekmeler hâlinde girin: taraflar, yer ve zaman, gün / hava / yol, sürücüler, araçlar, yayalar, yolcular. Yeni bir dosyada önce <b>Kaza Profili</b>'ni doldurun: araç ve kişileri hazırlar, bu kazada gerekmeyen kutucukları kapatır. Başlıkların yanındaki <b>i</b> işaretine gelince o maddenin ne olduğu görünür; dosyada bulunmayan bir bilgi için kutucuğun altındaki anahtarı <b>Aranmadı</b> yapın.</>} next={veriGirisi ? { to: '/atama', label: 'Bilirkişiye Ata' } : { to: '/rapor/aciklamalar', label: 'Açıklamalar' }}
+      <PageHeader title="Ana Veri Girişi" subtitle={<>Kazaya ait bilgileri sekmeler hâlinde girin: {tutanak ? '' : 'taraflar, '}yer ve zaman, gün / hava / yol, sürücüler, araçlar, yayalar, yolcular. Yeni bir dosyada önce <b>Kaza Profili</b>'ni doldurun: araç ve kişileri hazırlar, bu kazada gerekmeyen kutucukları kapatır. Başlıkların yanındaki <b>i</b> işaretine gelince o maddenin ne olduğu görünür; dosyada bulunmayan bir bilgi için kutucuğun altındaki anahtarı <b>Aranmadı</b> yapın.</>} next={tutanak && !veriGirisi ? { to: '/rapor/onizleme', label: 'Tutanak Önizleme' } : veriGirisi ? { to: '/atama', label: 'Bilirkişiye Ata' } : { to: '/rapor/aciklamalar', label: 'Açıklamalar' }}
         actions={<><Link to="/dosya/ekler" className="btn-outline !py-1 text-xs" title="Olay yeri fotoğrafları, kroki, tutanak">Fotoğraflar · Ekler{c.ekler?.length ? ` (${c.ekler.length})` : ''}</Link><button type="button" className="btn-primary !py-1 text-xs" data-testid="kaza-profili-ac" onClick={() => profilAc(true)} title="Birkaç soruyla araç / kişi sayısını hazırlar, gerekmeyen kutucukları Aranmadı yapar">Kaza Profili{c.kazaProfili ? ' ✓' : ''}</button></>} />
-      <Tabs tabs={[...SECTIONS.map((s) => ({ id: s.id, label: numarasiz(s.title), count: SECTION_KIND[s.id] ? c[SECTION_KIND[s.id]!].length : undefined })), ...(izAcik ? [{ id: 'izler', label: 'İzler', count: izVerisi(c).izler.length }] : [])]} value={tab} onChange={setTab} />
+      <Tabs tabs={[...SECTIONS.filter((s) => !tutanak || s.id !== 'taraflar').map((s) => ({ id: s.id, label: numarasiz(s.title), count: SECTION_KIND[s.id] ? c[SECTION_KIND[s.id]!].length : undefined })), ...(izAcik && !tutanak ? [{ id: 'izler', label: 'İzler', count: izVerisi(c).izler.length }] : [])]} value={tab} onChange={setTab} />
       {tab === 'izler' ? <div className="kart mt-4 p-5"><IzVeriGirisi /></div> : <div className="kart mt-4 p-5">
         {tab === 'taraflar' && <div className="mb-4 flex items-center gap-2 text-xs text-gri">Etiket seti: <Badge tone="altin">{labelSet.title}</Badge> <span>(Giriş sayfasındaki dosya türüne göre: ceza, hukuk, savcılık, icra)</span></div>}
         {entityKind && (
@@ -322,6 +328,8 @@ export function VeriPage() {
                 : <AlanKutusu key={f.path} f={f} path={withIdx(f.path)}>{renderField(f, withIdx(f.path))}</AlanKutusu>)}
             </div>
             {ekGruplari(false)}
+            {/* Analiz modüllerinin girdileri */}
+            {!tutanak && <>
             {tab === 'yer-zaman' && <KgmKaraNoktaGirisi />}
             {tab === 'suruculer' && <GfhVeriGirisi idx={idx} />}
             {tab === 'suruculer' && <FizyoFormu key={`fizyo-${idx}`} idx={idx} />}
@@ -333,6 +341,7 @@ export function VeriPage() {
             {tab === 'araclar' && <KavsakAracGirisi idx={idx} />}
             {tab === 'yayalar' && <KavsakYayaGirisi idx={idx} />}
             {tab === 'yol-cevre' && <KavsakDosyaGirisi />}
+            </>}
             {tab === 'yer-zaman' && (
               <div className="mt-5">
                 <div className="etiket mb-2">Yerleşim ve hız sınırı</div>

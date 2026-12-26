@@ -38,6 +38,7 @@ const baslik = (s: string) => { const t = numarasiz(s).toLocaleLowerCase('tr-TR'
 const ADLI: [string, string, string, ListeYeri[], string?][] = [
   ['mahkeme', 'Mahkeme', 'Giriş ve Kapak', [{ ad: 'Giriş ve Kapak › Mahkeme', to: '/dosya/giris' }], 'Dosya türü mahkemenin adından anlaşılır (ceza, hukuk, savcılık, icra sözcükleri).'],
   ['rapor-turu', 'Rapor türü', 'Giriş ve Kapak', [{ ad: 'Giriş ve Kapak › Rapor türü', to: '/dosya/giris' }]],
+  ['trafik-buro', 'Trafik büro müdürlüğü (kaza tutanağı)', 'Giriş ve Kapak', [{ ad: 'Giriş ve Kapak › Trafik büro müdürlüğü', to: '/dosya/giris' }], '{İL} ve {İLÇE} seçilen yerin adıyla doldurulur; sabit bir ad da yazabilirsiniz.'],
   ['personel', 'Personel / bilirkişi adı', 'Giriş ve Kapak', [{ ad: 'Giriş ve Kapak › Personel adı', to: '/dosya/giris' }, { ad: 'Veri Girişi › Bilirkişi adı', to: '/dosya/veri#bilirkisi.ad' }]],
   ['firma', 'Firma', 'Giriş ve Kapak', [{ ad: 'Giriş ve Kapak › Firma', to: '/dosya/giris' }]],
   ['suc-turu', 'Suçun konusu', 'Giriş ve Kapak', [{ ad: 'Giriş ve Kapak › Suçun konusu', to: '/dosya/giris' }]],

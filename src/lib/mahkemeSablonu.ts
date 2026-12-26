@@ -18,6 +18,8 @@ import type { Settings } from '@/store/settingsStore'
 import { EKLER_BOLUMU, bolumDahil, raporEkleri, raporPlani, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
 import { ekYazilariBagla, kartlariDuzelt, satirlariDuzelt } from './onizlemeDuzeni'
 import { bicimle } from './yaziBicimi'
+import { tutanakMi } from './raporTuru'
+import { tutanakPlani } from './tutanak'
 import { TESPIT_EDILEMEDI, YONTEM_BELIRSIZ, yontemleriOku } from './tespit'
 
 export const ANA_BOLUMLER = [
@@ -45,7 +47,7 @@ export const MAHKEME_METINLERI = [
 export type MahkemeMetni = (typeof MAHKEME_METINLERI)[number]['id']
 
 export const RAPOR_DUZENI = { mahkeme: 'Mahkeme şablonu', serbest: 'Mahkemeden bağımsız' } as const
-export const mahkemeSablonuMu = (c: Pick<CaseData, 'rapor'>): boolean => c.rapor?.sablon === 'mahkeme'
+export const mahkemeSablonuMu = (c: Pick<CaseData, 'rapor' | 'dosya'>): boolean => c.rapor?.sablon === 'mahkeme' && !tutanakMi(c)
 
 const metin = (v: unknown) => String(v ?? '').trim()
 /** "../../...." gibi doldurulmamış tarih kalıbı boş sayılır */
@@ -130,6 +132,7 @@ function sonucBloklari(c: CaseData, kartlar: EvaluatedCard[], tarih: string): Ra
 
 /** Raporun bölüm planı, dosyada seçili düzene göre (önizleme / PDF, DOCX ve UYAP aynı planı kullanır). */
 export function sablonluRaporPlani(c: CaseData, settings: Settings, all: Map<string, EvaluatedCard>, secim: RaporSecimi, uretim = new Date()): RaporBolumu[] {
+  if (tutanakMi(c)) return tutanakPlani(c, secim, uretim)
   const plan = kartlariDuzelt(raporPlani(c, settings, all, secim), c, settings)
   const dahil = (id: string) => bolumDahil(secim.bolumler, id)
   const ekb = dahil(EK_BILIRKISI_BOLUMU.id) ? ekBilirkisiBloklari(c, all) : []

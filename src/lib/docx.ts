@@ -9,6 +9,8 @@ import { raporModeli, type DocxBlok, type RaporOzeti } from './raporModeli'
 import type { RaporSecimi } from './rapor'
 import { belgeBasligiVar, belgeBasligiVerisi } from './belgeBasligi'
 import { mahkemeSablonuMu, sayfaBasi } from './mahkemeSablonu'
+import { ciktiAdi, tutanakMi } from './raporTuru'
+import { tutanakSayfaBasi } from './tutanak'
 import { parcala, RENKLER, YAZI_TIPLERI, type Parca } from './yaziBicimi'
 import { gorselBilgisi, sigdir } from './ekler'
 
@@ -133,6 +135,6 @@ function mahkemeBelgesi(children: ReturnType<typeof buildDocxChildren>, basi: st
 export async function exportDocx(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim: RaporSecimi = { bolumler: {}, haricKartlar: new Set() }, gorseller?: GorselHaritasi, damga?: string) {
   // Logo alınamazsa (çevrimdışı) başlık logosuz yazılır
   const baslik = belgeBasligiVar(c) ? docxBelgeBasligi(c, settings.reportMetaOverrides, new Date(), await fetch('/brand/logo.jpg').then((r) => (r.ok ? r.arrayBuffer() : undefined)).catch(() => undefined)) : undefined
-  const doc = docxBelgesi(buildDocxChildren(c, summary, all, settings, secim, gorseller), damga, mahkemeSablonuMu(c) ? sayfaBasi(c) : undefined, baslik)
-  download(`${(c.dosya.dosyaNo || 'rapor').toString().replace(/[^\w.-]+/g, '_')}.docx`, await Packer.toBlob(doc))
+  const doc = docxBelgesi(buildDocxChildren(c, summary, all, settings, secim, gorseller), damga, tutanakMi(c) ? tutanakSayfaBasi(c) : mahkemeSablonuMu(c) ? sayfaBasi(c) : undefined, baslik)
+  download(`${ciktiAdi(c)}.docx`, await Packer.toBlob(doc))
 }

@@ -7,9 +7,11 @@ import { REPORT_META } from '@/content'
 import { formatDateTR } from '@/engine/excel-compat'
 import type { CaseData } from '@/model/case'
 import { mahkemeSablonuMu } from './mahkemeSablonu'
+import { tutanakMi } from './raporTuru'
 
 export const BELGE_BASLIGI = { id: 'belge-basligi', label: 'Sayfa üstü belge başlığı (Dok.No, revizyon…)' }
-export const belgeBasligiVar = (c: CaseData): boolean => c.rapor?.bolumler?.[BELGE_BASLIGI.id] ?? !mahkemeSablonuMu(c)
+/** Kaza tutanağında hiç yoktur (firma ve Dok.No bilgisi bilirkişi raporuna aittir) */
+export const belgeBasligiVar = (c: CaseData): boolean => !tutanakMi(c) && (c.rapor?.bolumler?.[BELGE_BASLIGI.id] ?? !mahkemeSablonuMu(c))
 
 /** Başlık tablosunun hücreleri; `sayfa` verilen yere sayfa numarası yazılır */
 export function belgeBasligiVerisi(c: CaseData, metaOv: Record<string, string>, tarih: Date) {

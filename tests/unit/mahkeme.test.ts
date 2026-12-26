@@ -11,9 +11,9 @@ describe('Mahkemenin ili', () => {
     expect(raporBasligi({ ...d, mahkemeIli: 'İzmir' })).toBe('İZMİR 3 AĞIR CEZA MAHKEMESİ BİLİRKİŞİ RAPORUDUR')
     for (const mahkemeIli of [undefined, '', ' ']) expect(mahkemeTamAdi({ ...d, mahkemeIli })).toBe('3 AĞIR CEZA MAHKEMESİ')
   })
-  it('rapor türü seçenekleri: dört tür; istem üzerine düzenlenenler mahkemeden çizgiyle ayrılır', () => {
+  it('rapor türü seçenekleri: dört rapor türü ve kaza tutanağı; istem üzerine düzenlenenler mahkemeden çizgiyle ayrılır', () => {
     const turler = listItems('rapor-turu')
-    expect(turler).toEqual(['BİLİRKİŞİ RAPORUDUR', 'UZMAN GÖRÜŞÜDÜR', 'MAHKEME İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR', 'KOLLUK İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR'])
+    expect(turler).toEqual(['BİLİRKİŞİ RAPORUDUR', 'UZMAN GÖRÜŞÜDÜR', 'MAHKEME İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR', 'KOLLUK İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR', 'KOLLUK KUVVETLER YARALAMALI ÖLÜMLÜ KAZA TUTANAĞI'])
     expect(raporBasligi({ ...d, raporTuru: turler[1] })).toBe('3 AĞIR CEZA MAHKEMESİ UZMAN GÖRÜŞÜDÜR')
     expect(raporBasligi({ ...d, raporTuru: turler[2] })).toBe('3 AĞIR CEZA MAHKEMESİ – MAHKEME İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR')
     expect(raporBasligi({ raporTuru: turler[3] })).toBe('KOLLUK İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR')

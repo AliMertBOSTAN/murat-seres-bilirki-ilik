@@ -107,6 +107,8 @@ export type RaporBolumu = { /** önizlemede eklenen yazılar: bölümün / kart�
   // Yalnız mahkeme şablonunda (lib/mahkemeSablonu): kapak + taraf tablosu, içindekiler, numaralı ana bölüm, metin blokları
   | { tur: 'mahkeme-kapak'; kapak: boolean; satirlar: [string, string][] } | { tur: 'icindekiler'; basliklar: { id: string; baslik: string }[] }
   | { tur: 'ana'; id: string; baslik: string } | { tur: 'blok'; bloklar: RaporBlok[] }
+  // Yalnız kaza tutanağında (lib/tutanak): ortalı başlık satırları
+  | { tur: 'tutanak-baslik'; satirlar: string[] }
   // Ek bilirkişi ihtiyacı / heyet (lib/ekBilirkisi)
   | { tur: 'ek-bilirkisi'; baslik: string; bloklar: RaporBlok[] })
 

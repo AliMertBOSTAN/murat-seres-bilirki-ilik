@@ -14,6 +14,7 @@
 import { taslaklariYaz } from '@/lib/mutalaaYaz'
 import { useSettingsStore } from '@/store/settingsStore'
 import { mahkemeTamAdi } from '@/lib/mahkeme'
+import { tutanakMi } from '@/lib/raporTuru'
 import type { CaseData } from '@/model/case'
 
 /** 'udf': UYAP Doküman Editörü dosyası (düzenlenebilir; DOCX gibi sayılır) */
@@ -46,9 +47,10 @@ export function raporIstegi(c: CaseData): RaporIstegi {
   const metin = (v: unknown) => (v === null || v === undefined ? undefined : String(v).trim() || undefined)
   return {
     caseId: c.id,
-    kimlik: { dosyaAdi: metin(c.title) ?? null, dosyaNo: metin(d.dosyaNo) ?? null, mahkeme: metin(mahkemeTamAdi(d)) ?? null },
+    // Tutanakta boş alan "—" gider: sunucu boş kimliği kopyadaki mahkeme / dosya no ile doldurur
+    kimlik: { dosyaAdi: metin(c.title) ?? null, ...(tutanakMi(c) ? { dosyaNo: metin(d.tutanakNo) ?? '—', mahkeme: metin(d.trafikBuro) ?? '—' } : { dosyaNo: metin(d.dosyaNo) ?? null, mahkeme: metin(mahkemeTamAdi(d)) ?? null }) },
     // Hazır mütalaalar düz metin olarak dondurulur: suret, kurallar sonradan değişse de aynı kalır
-    snapshot: { ...taslaklariYaz(c, useSettingsStore.getState().settings), rapor: { ...(c.rapor ?? { bolumler: {}, haricKartlar: [] }), veriTablolari: 2, durumKurali: 'derece' } },
+    snapshot: { ...taslaklariYaz(c, useSettingsStore.getState().settings), rapor: { ...(c.rapor ?? { bolumler: {}, haricKartlar: [] }), veriTablolari: 2, durumKurali: 'derece', tutanak: tutanakMi(c) } },
   }
 }
 

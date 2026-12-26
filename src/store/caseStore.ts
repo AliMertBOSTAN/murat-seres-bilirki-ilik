@@ -91,8 +91,8 @@ export const useCaseStore = create<CaseStore>()(
       const oncekiTur = st.caseData.dosya.dosyaTuru ?? 'ceza'
       setPath(st.caseData as unknown as Record<string, unknown>, path, value)
       // İl değişince ilçe/mahalle sıfırlanır (bağımlı liste)
-      if (path === 'dosya.il') { st.caseData.dosya.ilce = ''; st.caseData.dosya.mahalle = '' }
-      if (path === 'dosya.ilce') st.caseData.dosya.mahalle = ''
+      if (path === 'dosya.il') { st.caseData.dosya.ilce = ''; st.caseData.dosya.mahalle = ''; st.caseData.dosya.trafikBuro = undefined }
+      if (path === 'dosya.ilce') { st.caseData.dosya.mahalle = ''; st.caseData.dosya.trafikBuro = undefined }
       // Mahkeme seçilince dosya türü (taraf başlıkları, Açıklamalar) ona göre gelir; elle de değiştirilebilir
       if (path === 'dosya.mahkemeAdi') { const tur = mahkemeTuru(value as string); if (tur) st.caseData.dosya.dosyaTuru = tur
         // Mahkeme seçilince rapor o mahkemenin şablonuyla düzenlenir; bilirkişi "bağımsız" seçtiyse dokunulmaz

@@ -41,6 +41,9 @@ import { DuzenBaglami, EkYazilar, useYerindeYaz, Yazi, YaziEkle } from '@/compon
 import { bolumYeri, gorunen, kartYeri, satirlariDuzelt, satirYeri, yaziHaritasi, yerAdi, type Duzeltme, type EkYazi } from '@/lib/onizlemeDuzeni'
 import { useEkUrl } from '@/components/EkListesi'
 import { boyutMetni } from '@/lib/ekler'
+import { tutanakMi } from '@/lib/raporTuru'
+import { RaporaCevir } from '@/components/RaporaCevir'
+import { TUTANAK_BOLUMLERI, tutanakEksikleri, tutanakSayfaBasi } from '@/lib/tutanak'
 import { raporGorselleri } from '@/lib/ekDepo'
 import { NormatifRaporBlok } from '@/components/NormatifPanel'
 import type { EvaluatedCard } from '@/engine/selectors'
@@ -191,15 +194,19 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const etkinModuller = raporModulleri(settings)
   /** Mahkeme şablonu mu, mahkemeden bağımsız kendi düzeni mi (dosyada saklanır: rapor.sablon) */
   const mahkeme = mahkemeSablonuMu(c)
+  /** Kaza tutanağı: kendi bölümleri ve eksik listesi vardır; kart, modül ve mütalaa yoktur (lib/tutanak) */
+  const tutanak = tutanakMi(c)
   const baslikVar = belgeBasligiVar(c)
-  const tumBolumIdleri = [...SABIT_BOLUMLER.map((b) => b.id), ...VERI_BOLUMLERI.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, EK_BILIRKISI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
+  const tumBolumIdleri = tutanak ? [...TUTANAK_BOLUMLERI.map((b) => b.id as string), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id] : [...SABIT_BOLUMLER.map((b) => b.id), ...VERI_BOLUMLERI.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, EK_BILIRKISI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
   const tumKartAnahtarlari = groups.flatMap((x) => x.cards.map((k) => keyOf(k.def.id, k.entityIndex)))
   const setHaric = (next: Set<string>) => setField('rapor.haricKartlar', [...next])
   const toggleKart = (k: EvaluatedCard, on: boolean) => { const next = new Set(haric); const key = keyOf(k.def.id, k.entityIndex); if (on) next.delete(key); else next.add(key); setHaric(next) }
   // Bunlar içerik seçimi değildir: toplu seçim düğmeleri belge başlığını, "Tümünü seç" ayrıca açılmış giriş yazısını değiştirmez
   const korunan = (idler: string[]) => Object.fromEntries(Object.entries(bolumler).filter(([id]) => idler.includes(id)))
-  const tumunuSec = () => setFields({ 'rapor.bolumler': korunan([BELGE_BASLIGI.id, GIRIS_YAZISI.id]), 'rapor.haricKartlar': [], 'rapor.haricDurumlar': [] })
-  const hicbiriniSecme = () => setFields({ 'rapor.bolumler': { ...korunan([BELGE_BASLIGI.id]), ...Object.fromEntries(tumBolumIdleri.map((id) => [id, false])) }, 'rapor.haricKartlar': tumKartAnahtarlari })
+  // Tutanakta yalnız tutanağın bölümleri değişir: rapor düzeninin seçimi olduğu gibi kalır
+  const tutanakSec = (v: boolean) => setField('rapor.bolumler', { ...bolumler, ...Object.fromEntries(tumBolumIdleri.map((id) => [id, v])) })
+  const tumunuSec = () => tutanak ? tutanakSec(true) : setFields({ 'rapor.bolumler': korunan([BELGE_BASLIGI.id, GIRIS_YAZISI.id]), 'rapor.haricKartlar': [], 'rapor.haricDurumlar': [] })
+  const hicbiriniSecme = () => tutanak ? tutanakSec(false) : setFields({ 'rapor.bolumler': { ...korunan([BELGE_BASLIGI.id]), ...Object.fromEntries(tumBolumIdleri.map((id) => [id, false])) }, 'rapor.haricKartlar': tumKartAnahtarlari })
 
   // Kart sayfaları ölçülerek doldurulur: her kart bloğunun yüksekliği ekranda ölçülür (A4 içerik genişliği yazdırmayla
   // aynı: 182 mm), kartlar yazdırılabilir alana sığdığı kadar aynı sayfaya konur (bkz. lib/sayfalama). Ölçüm gelene kadar 3'er kart.
@@ -336,6 +343,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
       b.bloklar.forEach((x, i) => akisaEkle(`ekb-${i}`, <>{i === 0 && <RaporBlokGorunumu b={{ tur: 'altbaslik', metin: b.baslik }} />}<RaporBlokGorunumu b={x} />{i === b.bloklar.length - 1 && <><EkYazilar liste={b.ekYazi} /><YaziEkle yer={yer!} /></>}</>))
       return
     }
+    if (b.tur === 'tutanak-baslik') { akisaEkle('tutanak-baslik', <div className="pb-4 pt-2 text-center font-bold" data-testid="tutanak-baslik">{b.satirlar.map((x, i) => <div key={i} className={i === b.satirlar.length - 1 ? 'mt-3 text-lg' : 'text-[13px]'}>{x}</div>)}</div>); return }
     if (b.tur === 'ana') { bekleyen.push(b); if (b.ekYazi) akisaEkle(`ek-${b.id}`, <EkYazilar liste={b.ekYazi} />) }
     else if (b.tur === 'blok') b.bloklar.forEach((x, i) => {
       // Alt başlık kendinden sonraki blokla birlikte taşınır (sayfa sonunda yalnız kalmaz)
@@ -365,10 +373,10 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     </div>) })
 
   // --- Eksikler: rapora dahil bölümler için doldurulmamış alanlar ---
-  const eksikler = eksikleriBul(c, labelSet.labels, dahil, raporKartlari, etkinModuller.filter((m) => dahil(modulBolumId(m))))
+  const eksikler: Eksik[] = tutanak ? tutanakEksikleri(c) : eksikleriBul(c, labelSet.labels, dahil, raporKartlari, etkinModuller.filter((m) => dahil(modulBolumId(m))))
   // Oran / mütalaa yazılmış ama bölüm rapora alınmamış
   const kusurModulu = etkinModuller.find((m) => m.manifest.id === 'sorumluluk')
-  if (kusurModulu && !(dahil(modulBolumId(kusurModulu)) && modulRapordaMi(c, kusurModulu)) && kusurGirildi(c.modules.sorumluluk as SorumlulukVeri | undefined)) eksikler.unshift({ id: 'kusur:raporda-degil', level: 'uyari', label: 'Kusur oranı / mütalaa girildi ama «Rapora ekle» kapalı', to: '/modul/sorumluluk' })
+  if (!tutanak && kusurModulu && !(dahil(modulBolumId(kusurModulu)) && modulRapordaMi(c, kusurModulu)) && kusurGirildi(c.modules.sorumluluk as SorumlulukVeri | undefined)) eksikler.unshift({ id: 'kusur:raporda-degil', level: 'uyari', label: 'Kusur oranı / mütalaa girildi ama «Rapora ekle» kapalı', to: '/modul/sorumluluk' })
   // Mahkeme şablonunun beklediği ama boş ya da kapalı olanlar
   if (mahkeme) {
     const acik = (id: string, v: unknown) => dahil(id) && bos(v) && !c.rapor?.ekYazilar?.some((x) => x.yer === `ana|${id}` && x.metin)
@@ -380,10 +388,10 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     if (acik('mb-konu', c.gorevlendirme.konu)) ekle('konu', '1. İnceleme konusu', '/dosya/veri#gorevlendirme.konu')
   }
   const veriBolumleri = useMemo(() => new Set<string>(veriTablolari(c).map((t) => t.bolum)), [c])
-  const bosMutalaa = useMemo(() => (salt ? [] : doldurulabilir(all.values(), c)), [salt, all, c])
+  const bosMutalaa = useMemo(() => (salt || tutanak ? [] : doldurulabilir(all.values(), c)), [salt, tutanak, all, c])
   const ekBilirkisiler = useMemo(() => bilirkisiSatirlari(c, all).filter((r) => !r.cikarildi && r.uzmanlik.trim()), [c, all])
   const ekBilirkisiSayisi = ekBilirkisiler.length
-  if (dahil(EK_BILIRKISI_BOLUMU.id)) for (const r of ekBilirkisiler) {
+  if (!tutanak && dahil(EK_BILIRKISI_BOLUMU.id)) for (const r of ekBilirkisiler) {
     if (bicimi(c) === 'heyet' ? !r.ad.trim() : !r.gerekce.trim()) eksikler.push({ id: `ekb:${r.id}`, level: 'uyari', label: `Ek bilirkişi (${r.uzmanlik}): ${bicimi(c) === 'heyet' ? 'adı soyadı' : 'gerekçe'}`, to: EK_BILIRKISI_YOLU })
   }
   const hataSayisi = eksikler.filter((e) => e.level === 'hata').length
@@ -443,8 +451,8 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
         </div>
         {uyari && <div role="alert" data-testid="rapor-engel" className="no-print -mt-2 mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{uyari}</div>}
       </> : <>
-      <PageHeader title="Rapor Önizleme — A4 Belge Modu" subtitle={`${pages.length} sayfa. Raporun çıktıdaki hâli: soldan bölüm ve kart seçin, eksikleri tamamlayın, ardından PDF / DOCX / UYAP olarak alın.`}
-        actions={<><Toggle checked={yazmaAcik} onChange={setYazmaAcik} label={<span className="text-xs" title="Rapordaki yazıya tıklayıp üstüne yazın; araya yazı eklemek için yazıların arasındaki + işaretine basın. Hesaplanan değerler kilitlidir.">Üstüne yazarak düzenle</span>} /><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" disabled={!!engel} title={engel ?? undefined} onClick={() => void ciktiIzni('docx').then((ok) => { if (ok) return Promise.all([import('@/lib/docx'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportDocx(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>DOCX</button><button className="btn-outline" disabled={!!engel} title={engel ?? 'UYAP Doküman Editörü dosyası (.udf): UYAP Editör\'de açıp e-imza / m-imza ile imzalayın, Bilirkişi Portalı › Mahkemeye Evrak Gönder › Bilirkişi Raporu ile gönderin. Bir rapor hakkı düşer.'} data-testid="udf-indir" onClick={() => void ciktiIzni('udf').then((ok) => { if (ok) return Promise.all([import('@/lib/udf'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportUdf(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>UYAP (.udf)</button><button className="btn-primary" disabled={!!engel} title={engel ?? undefined} onClick={() => void yazdir()}>PDF / Yazdır</button></>} />
+      <PageHeader title={tutanak ? 'Tutanak Önizleme — A4 Belge Modu' : 'Rapor Önizleme — A4 Belge Modu'} subtitle={tutanak ? `${pages.length} sayfa. Tutanağın çıktıdaki hâli: soldan bölümleri seçin, eksikleri tamamlayın, ardından PDF / DOCX / UYAP olarak alın.` : `${pages.length} sayfa. Raporun çıktıdaki hâli: soldan bölüm ve kart seçin, eksikleri tamamlayın, ardından PDF / DOCX / UYAP olarak alın.`}
+        actions={<><RaporaCevir /><Toggle checked={yazmaAcik} onChange={setYazmaAcik} label={<span className="text-xs" title="Rapordaki yazıya tıklayıp üstüne yazın; araya yazı eklemek için yazıların arasındaki + işaretine basın. Hesaplanan değerler kilitlidir.">Üstüne yazarak düzenle</span>} /><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" disabled={!!engel} title={engel ?? undefined} onClick={() => void ciktiIzni('docx').then((ok) => { if (ok) return Promise.all([import('@/lib/docx'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportDocx(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>DOCX</button><button className="btn-outline" disabled={!!engel} title={engel ?? 'UYAP Doküman Editörü dosyası (.udf): UYAP Editör\'de açıp e-imza / m-imza ile imzalayın, Bilirkişi Portalı › Mahkemeye Evrak Gönder › Bilirkişi Raporu ile gönderin. Bir rapor hakkı düşer.'} data-testid="udf-indir" onClick={() => void ciktiIzni('udf').then((ok) => { if (ok) return Promise.all([import('@/lib/udf'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportUdf(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>UYAP (.udf)</button><button className="btn-primary" disabled={!!engel} title={engel ?? undefined} onClick={() => void yazdir()}>PDF / Yazdır</button></>} />
       {(uyari ?? engel) && <div role="alert" data-testid="rapor-engel" className="no-print -mt-2 mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{uyari ?? engel}</div>}
       {!engel && typeof user?.kalanPdf === 'number' && <p className="no-print -mt-2 mb-3 text-xs text-gri">Kalan rapor çıktısı hakkı (PDF + DOCX + UYAP): <b>{user.kalanPdf}</b>{user.pdfSiniri != null ? ` / ${user.pdfSiniri}` : ''}</p>}
       {user?.role !== 'admin' && (
@@ -473,16 +481,24 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
             <DuzenListesi duzeltmeler={duzeltmeler} ekYazilar={ekYazilar} asillar={asillar} all={all} onDuzeltme={duzeltmeYaz} onEk={ekYaz} />
           ) : panel !== 'eksikler' ? (
             <div className="mt-3">
-              <div className="mb-3 rounded-lg border border-krem-200 bg-white/70 p-2" data-testid="rapor-duzeni">
+              {!tutanak && <div className="mb-3 rounded-lg border border-krem-200 bg-white/70 p-2" data-testid="rapor-duzeni">
                 <div className="etiket mb-1">Rapor düzeni</div>
                 <Segmented options={['mahkeme', 'serbest'] as ('mahkeme' | 'serbest')[]} value={mahkeme ? 'mahkeme' : 'serbest'} onChange={(v) => { if (v) setField('rapor.sablon', v) }} labels={RAPOR_DUZENI} size="xs" />
                 <p className="mt-1 text-[11px] text-gri">{mahkeme ? `${labelSet.title.trim()} şablonu: kapak, içindekiler ve 7 ana bölüm. Aşağıda seçtikleriniz ilgili bölüme yerleşir.` : 'Mahkemeden bağımsız: SERESLER kendi rapor düzeni.'}</p>
                 <div className="mt-2"><Toggle checked={baslikVar} onChange={(v) => setField(`rapor.bolumler.${BELGE_BASLIGI.id}`, v)} label={<span className="text-xs">{BELGE_BASLIGI.label}</span>} /></div>
-              </div>
+              </div>}
               <div className="mb-2 flex items-center justify-between gap-2" data-rehber="rapor-icerigi">
-                <span className="etiket">Rapor İçeriği</span>
+                <span className="etiket">{tutanak ? 'Tutanak İçeriği' : 'Rapor İçeriği'}</span>
                 <span className="flex gap-1"><button className="btn-outline !px-2 !py-0.5 text-[11px]" onClick={tumunuSec}>Tümünü seç</button><button className="btn-outline !px-2 !py-0.5 text-[11px]" onClick={hicbiriniSecme}>Hiçbirini seçme</button></span>
               </div>
+              {tutanak ? <>
+                <ul className="space-y-1 text-sm" data-testid="tutanak-icerigi">
+                  {TUTANAK_BOLUMLERI.map((b) => <li key={b.id}><BolumKutusu checked={dahil(b.id)} onChange={(v) => setField(`rapor.bolumler.${b.id}`, v)} label={b.baslik} /></li>)}
+                  {raporaGirenAranmadilar(c).length > 0 && <li><BolumKutusu checked={dahil(ARANMADI_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${ARANMADI_BOLUMU.id}`, v)} label={ARANMADI_BOLUMU.label} /></li>}
+                  {ekAdayVar && <li><BolumKutusu checked={dahil(EKLER_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${EKLER_BOLUMU.id}`, v)} label={EKLER_BOLUMU.label} /></li>}
+                </ul>
+                <p className="mt-3 text-[11px] text-gri">Boş bölümler tutanağa yazılmaz. Kazanın oluşunu, başlığının altındaki + ile önizlemede yazabilirsiniz.</p>
+              </> : <>
               <DurumFiltresi cards={groups.flatMap((x) => x.cards)} haric={haricDurum} onToggle={toggleDurum} onYalniz={yalnizDurum} onHepsi={() => setField('rapor.haricDurumlar', [])} />
               <ul className="space-y-1 text-sm">
                 {mahkeme && <>
@@ -514,6 +530,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
                 {!mahkeme && <li><BolumKutusu checked={dahil('sonuc')} onChange={(v) => setField('rapor.bolumler.sonuc', v)} label="Sonuç ve imza" /></li>}
               </ul>
               <p className="mt-3 text-[11px] text-gri">Seçimler Dosya ile birlikte saklanır; DOCX ve yazdırma aynı içeriği kullanır. Hariç tutulan kart: {haric.size}.</p>
+              </>}
             </div>
           ) : (
             <div className="mt-3">
@@ -535,17 +552,18 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
           )}
         </aside>}
 
-        <DuzenBaglami.Provider value={duzenBaglami}>{duzenle && <BicimCubugu />}<div ref={belgeRef} data-rehber="rapor-belgesi" onClick={belgeTikla} className={cn('belge belge-kaydir min-w-0', duzenle && 'belge-duzenle', mahkeme && 'belge-mahkeme', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
+        <DuzenBaglami.Provider value={duzenBaglami}>{duzenle && <BicimCubugu />}<div ref={belgeRef} data-rehber="rapor-belgesi" onClick={belgeTikla} className={cn('belge belge-kaydir min-w-0', duzenle && 'belge-duzenle', (mahkeme || tutanak) && 'belge-mahkeme', !salt && 'belge-onizleme')} onCopy={korumali ? (e) => e.preventDefault() : undefined} onCut={korumali ? (e) => e.preventDefault() : undefined}>
           {pages.map((p, i) => (
             <div key={i} className={cn('a4', p.tekSayfa && 'a4-tek')}>
               {salt && <div className="suret-isaret mb-1 border-2 border-black px-2 py-0.5 text-center text-[11px] font-bold tracking-wide" data-testid="suret-isaret">{suretMetni(salt.kayit)}</div>}
               <div data-sayfa-ust className="flow-root">
                 {baslikVar && <ReportHeader pageNo={i + 1} total={pages.length} logo={p.logo} frozenDate={generatedAt} caseData={c} />}
-                {mahkeme ? <div className={cn(baslikVar && 'mt-2')}><MahkemeSayfaBasi c={c} /></div>
+                {tutanak ? <div className="pb-2 text-right text-[11px] font-bold">{tutanakSayfaBasi(c)}</div>
+                  : mahkeme ? <div className={cn(baslikVar && 'mt-2')}><MahkemeSayfaBasi c={c} /></div>
                   : <div className={cn('mt-2 flex items-center justify-between text-[9px] text-gray-600', !baslikVar && 'mb-2')}><span>{p.title}</span><span>{c.dosya.dosyaNo}{!baslikVar && ` · Sayfa ${i + 1} / ${pages.length}`}</span></div>}
               </div>
               {p.body}
-              <div className="absolute inset-x-[14mm] bottom-[8mm]">{mahkeme ? <MahkemeSayfaAlti no={i + 1} toplam={pages.length} /> : <ReportFooter />}{damga && <div className="rapor-damga mt-0.5 text-center font-mono text-[7.5px]" data-testid="rapor-damga">{damga}</div>}</div>
+              <div className="absolute inset-x-[14mm] bottom-[8mm]">{mahkeme || tutanak ? <MahkemeSayfaAlti no={i + 1} toplam={pages.length} /> : <ReportFooter />}{damga && <div className="rapor-damga mt-0.5 text-center font-mono text-[7.5px]" data-testid="rapor-damga">{damga}</div>}</div>
             </div>
           ))}
           {pages.length === 0 && <div className="kart p-8 text-center text-sm text-gri">Hiçbir bölüm seçilmedi. Soldaki "Rapor İçeriği" panelinden bölüm seçin.</div>}

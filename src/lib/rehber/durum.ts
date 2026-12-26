@@ -4,6 +4,7 @@ import { raporMenusu } from '@/layout/raporMenusu'
 import type { KullaniciRolu, UserRole } from '@/lib/central'
 import { veriGirisiMi, yolIzinli } from '@/lib/yetki'
 import { useAuthStore } from '@/store/authStore'
+import { tutanakYoluAcik } from '@/lib/raporTuru'
 import type { CaseData } from '@/model/case'
 import { MODULES } from '@/modules/registry'
 import type { useSettingsStore } from '@/store/settingsStore'
@@ -39,8 +40,8 @@ type Ayarlar = ReturnType<typeof useSettingsStore.getState>['settings']
 type Kim = { role?: UserRole; rol?: KullaniciRolu } | null | undefined
 
 /** Kullanıcının rolüne ve açık modüllere göre gösterilecek bölümler */
-export function gorunenBolumler(hepsi: RehberBolumu[], user: Kim, acikModuller: string[]): RehberBolumu[] {
-  return hepsi.filter((b) => yolIzinli(user, b.yol.split('#')[0]) && (!b.modul || acikModuller.includes(b.modul))
+export function gorunenBolumler(hepsi: RehberBolumu[], user: Kim, acikModuller: string[], tutanak = false): RehberBolumu[] {
+  return hepsi.filter((b) => (!tutanak || tutanakYoluAcik(b.yol.split('#')[0])) && yolIzinli(user, b.yol.split('#')[0]) && (!b.modul || acikModuller.includes(b.modul))
     && (b.yalniz === 'yonetici' ? user?.role === 'admin' : b.yalniz === 'veri-girisi' ? veriGirisiMi(user) : true))
     .map((b) => (veriGirisiMi(user) ? { ...b, adimlar: b.adimlar.filter((a) => !a.veriGirisindeYok) } : b))
 }

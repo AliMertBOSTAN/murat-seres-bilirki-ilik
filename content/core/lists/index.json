@@ -5830,7 +5830,8 @@
     "BİLİRKİŞİ RAPORUDUR",
     "UZMAN GÖRÜŞÜDÜR",
     "MAHKEME İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR",
-    "KOLLUK İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR"
+    "KOLLUK İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR",
+    "KOLLUK KUVVETLER YARALAMALI ÖLÜMLÜ KAZA TUTANAĞI"
    ],
    "usedBy": [],
    "named": true,
@@ -6714,6 +6715,20 @@
    "items": [
     "Sekreterya",
     "Komisyon"
+   ],
+   "usedBy": [],
+   "named": true
+  },
+  "trafik-buro": {
+   "id": "trafik-buro",
+   "source": "Ürün sahibi kararı (26.12.2026)",
+   "items": [
+    "{İLÇE} TRAFİK BÜRO MÜDÜRLÜĞÜ",
+    "{İL} TRAFİK BÜRO MÜDÜRLÜĞÜ",
+    "{İL} TRAFİK DENETLEME ŞUBE MÜDÜRLÜĞÜ",
+    "{İL} BÖLGE TRAFİK DENETLEME ŞUBE MÜDÜRLÜĞÜ",
+    "{İLÇE} TRAFİK DENETLEME BÜRO AMİRLİĞİ",
+    "{İLÇE} İLÇE JANDARMA KOMUTANLIĞI"
    ],
    "usedBy": [],
    "named": true

@@ -166,6 +166,13 @@ Kartlardaki **6. Somut tespitler** ve **8. Tedbir alma durumu** listeleri kullan
 - Durumu belirleyen seçim bütün kartlarda Tanım'ın yanında, telefonda altındadır (`src/components/DurumSecimi.tsx`).
 - Kart sırası, kaldırılan / boşaltılan kartlar ve durum kuralı: `scripts/extract/urun_sahibi_kararlari.py`.
 
+## Rapor türü → sistem düzeni (kaza tutanağı)
+Sistemin düzenini Giriş'teki **rapor türü** belirler; kararın tek yeri `src/lib/raporTuru.ts`. Adında "TUTANAK" geçen tür tutanak düzenini açar, öteki bütün türler rapor düzenindedir.
+- Giriş'te mahkeme / bilirkişi alanları yerine trafik büro, tutanak no, personel ve sicil no (`dosya.trafikBuro / tutanakNo / tutanakPersoneli / tutanakSicilNo`); öteki alanların kaydı silinmez.
+- Veri Girişi'nde "Taraflar ve Görevlendirme" gizlidir; **Rapora çevir** düğmesi (`src/components/RaporaCevir.tsx`) aynı dosyayı bilirkişi raporu yapar ve bu sekmeyi açar.
+- Menüde yalnız veri sayfaları ve Tutanak Önizleme vardır; analiz yolları Giriş'e yönlenir. Çıktının içeriği `src/lib/tutanak.ts` (A4, Word, UYAP ortak).
+- Trafik büro önerileri: Ayarlar › Listeler › Trafik büro müdürlüğü (`{İL}`, `{İLÇE}` yer tutucuları).
+
 ## Sorumluluk Puanlaması modülü
 
 Kaynak `Trafik Kazası Bilirkişiliği 001.xlsb` (TKSR · SKKİ · KŞDZ · KNAT; Excel analizi `docs/sorumluluk-puanlamasi.md`, metinler `scripts/extract/build_sorumluluk.py` → `content/modules/sorumluluk/content.json`).

@@ -21,6 +21,7 @@ import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
 import { mahkemeTamAdi } from '@/lib/mahkeme'
 import { Rehber, SayfaRehberi } from '@/components/Rehber'
 import { raporMenusu, type NavItem } from '@/layout/raporMenusu'
+import { TUTANAK_KAPALI_SAYFA, tutanakMi, tutanakYoluAcik } from '@/lib/raporTuru'
 
 interface NavGroup { title: string; items: NavItem[] }
 
@@ -95,9 +96,14 @@ export function AppShell() {
   const modulAdi = (ad: string) => ad.replace(/\s*\((Sayfa \d+|Solar Glare)\)\s*$/i, '').replace(/\s+Modülü$/i, '').trim()
   const taslakGruplar = GROUP_META.filter((g) => g.count === g.drafts).map((g) => g.group)
   const veriGirisi = veriGirisiMi(user)
+  // Kaza tutanağı: yalnız veri sayfaları ve tutanağın önizlemesi (lib/raporTuru)
+  const tutanak = tutanakMi(c)
   const dosyaGrubu: NavGroup = { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş ve Kapak' }, { to: '/dosya/veri', label: 'Veri Girişi' }, { to: '/dosya/ekler', label: 'Fotoğraflar ve Ekler' }] }
   // Veri girişi rolü: yalnız veri girişi sayfaları + Bilirkişiye Ata (bkz. lib/yetki)
-  const groups: NavGroup[] = veriGirisi ? [dosyaGrubu, { title: 'Atama', items: [{ to: '/atama', label: 'Bilirkişiye Ata ve Atadıklarım' }] }] : [
+  const groups: NavGroup[] = veriGirisi ? [dosyaGrubu, { title: 'Atama', items: [{ to: '/atama', label: 'Bilirkişiye Ata ve Atadıklarım' }] }] : tutanak ? [
+    dosyaGrubu,
+    { title: 'Kontrol ve Çıktı', items: [{ to: '/rapor/onizleme', label: 'Tutanak Önizleme' }, ...(isAdmin ? [{ to: '/ayarlar', label: 'Ayarlar' }] : [])] },
+  ] : [
     dosyaGrubu,
     { title: 'Rapor', items: raporItems },
     { title: 'Modüller', items: MODULES.filter((m) => !raporItems.some((x) => x.to === m.pages[0]?.route)).map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: modulAdi(m.name), badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
@@ -186,12 +192,12 @@ export function AppShell() {
           <button className="btn-ghost h-11 w-11 shrink-0 justify-center !px-0 text-lg lg:hidden" onClick={() => setNavOpen((v) => !v)} aria-label="Menü" aria-expanded={navOpen} aria-controls="ana-menu">☰</button>
           <div className="flex min-w-0 flex-1 items-center gap-x-5 gap-y-1 overflow-hidden text-xs xl:flex-wrap">
             <Kimlik label="Dosya" etiketClass="hidden sm:inline" value={c.title} />
-            <Kimlik className="hidden xl:flex" label="Dosya No" value={String(c.dosya.dosyaNo ?? '—')} />
-            <Kimlik className="hidden xl:flex" label="Mahkeme" value={mahkemeTamAdi(c.dosya) || '—'} />
+            <Kimlik className="hidden xl:flex" label={tutanak ? 'Tutanak No' : 'Dosya No'} value={String((tutanak ? c.dosya.tutanakNo : c.dosya.dosyaNo) ?? '—')} />
+            <Kimlik className="hidden xl:flex" label={tutanak ? 'Trafik büro' : 'Mahkeme'} value={(tutanak ? c.dosya.trafikBuro : mahkemeTamAdi(c.dosya)) || '—'} />
             <Kimlik className="hidden xl:flex" label="Yer" value={[c.dosya.il, c.dosya.ilce].filter(Boolean).join(' / ') || '—'} />
             <Kimlik className="hidden xl:flex" label="Tarih" value={formatDateTR(c.kazaYeri.tarih) || '—'} />
           </div>
-          {!veriGirisi && <div className="flex shrink-0 items-center gap-2 rounded-lg border border-krem-200 bg-white px-2 py-1 shadow-sm sm:px-3 sm:py-1.5" title="Canlı sonuç sayacı">
+          {!veriGirisi && !tutanak && <div className="flex shrink-0 items-center gap-2 rounded-lg border border-krem-200 bg-white px-2 py-1 shadow-sm sm:px-3 sm:py-1.5" title="Canlı sonuç sayacı">
             <span className="etiket hidden sm:inline">Sonuç</span>
             <span className="flex items-center gap-1 text-xs font-semibold" title="ETKEN"><span className="h-2.5 w-2.5 rounded-full bg-d-etken" /> <span className="max-sm:hidden">ETKEN</span> <AnimatedNumber value={summary.etken} /></span>
             <span className="flex items-center gap-1 text-xs font-semibold" title="İNCELENMELİ"><span className="h-2.5 w-2.5 rounded-full bg-d-incelenmeli" /> <span className="max-sm:hidden">İNCELENMELİ</span> <AnimatedNumber value={summary.incelenmeli} /></span>
@@ -217,7 +223,8 @@ export function AppShell() {
         </div>}
         {warn && <div className="no-print mx-4 mt-3 flex items-center justify-between rounded-lg border border-altin/60 bg-altin-100 px-3 py-2 text-sm text-bronz lg:mx-8" role="status">{warn}<button className="ml-3 text-xs underline" onClick={() => setWarn(null)}>kapat</button></div>}
         <main className="scroll-thin flex-1 overflow-y-auto px-4 py-5 lg:px-8">
-          {yolIzinli(user, loc.pathname) ? <Outlet /> : <Navigate to="/dosya/giris" replace state={{ warn: YETKISIZ_SAYFA }} />}
+          {!yolIzinli(user, loc.pathname) ? <Navigate to="/dosya/giris" replace state={{ warn: YETKISIZ_SAYFA }} />
+            : tutanak && !tutanakYoluAcik(loc.pathname) ? <Navigate to="/dosya/giris" replace state={{ warn: TUTANAK_KAPALI_SAYFA }} /> : <Outlet />}
         </main>
       </div>
       <ProfilSihirbazi />

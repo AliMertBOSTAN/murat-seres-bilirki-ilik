@@ -21,6 +21,7 @@ import { fotoEtiketi, fotoNoMetni, normatifBasligi, tarafSatirlari, yerZamanSati
 import { kurumSatiri, mahkemeRaporAdi, mahkemeSablonuMu, mahkemeYerZaman, sablonluRaporPlani } from './mahkemeSablonu'
 import { satirlariDuzelt, type EkYazi } from './onizlemeDuzeni'
 import { boyutMetni } from './ekler'
+import { tutanakMi } from './raporTuru'
 
 /** DOCX için ek blok türleri: kapak satırı (ortalı) ve dipnot. Başlık düzeyi: 'baslik' = Başlık 1, 'altbaslik' = Başlık 2. */
 export type DocxBlok = RaporBlok | { tur: 'kapak'; metin: string; boyut: 'buyuk' | 'orta' | 'normal' } | { tur: 'bosluk' }
@@ -74,6 +75,9 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         if (b.kapak) out.push({ tur: 'kapak', metin: 'T.C.', boyut: 'orta' }, { tur: 'kapak', metin: kurumSatiri(c), boyut: 'orta' }, { tur: 'bosluk' }, { tur: 'kapak', metin: mahkemeRaporAdi(c), boyut: 'buyuk' }, { tur: 'bosluk' })
         if (b.satirlar.length) out.push({ tur: 'tablo', satirlar: b.satirlar, etiketSutunu: true })
         out.push({ tur: 'sayfa-sonu' })
+        break
+      case 'tutanak-baslik':
+        out.push(...b.satirlar.map((metin, i): DocxBlok => ({ tur: 'kapak', metin, boyut: i === b.satirlar.length - 1 ? 'buyuk' : 'orta' })), { tur: 'bosluk' })
         break
       case 'icindekiler':
         out.push({ tur: 'icindekiler', basliklar: b.basliklar.map((x) => x.baslik) }, { tur: 'sayfa-sonu' })
@@ -158,6 +162,6 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
     }
     if (b.tur !== 'sonuc') ekle(b.ekYazi)
   }
-  if (!mahkeme && !out.some((b) => b.tur === 'baslik' && b.metin === 'SONUÇ')) out.push({ tur: 'bosluk' }, { tur: 'paragraf', kucuk: true, metin: `İçerik v${CONTENT_VERSION} · Ayar sürümü ${settings.version} (#${c.settingsVersionHash || settings.lastHash}) · ${uretim.toLocaleString('tr-TR')}` })
+  if (!mahkeme && !tutanakMi(c) && !out.some((b) => b.tur === 'baslik' && b.metin === 'SONUÇ')) out.push({ tur: 'bosluk' }, { tur: 'paragraf', kucuk: true, metin: `İçerik v${CONTENT_VERSION} · Ayar sürümü ${settings.version} (#${c.settingsVersionHash || settings.lastHash}) · ${uretim.toLocaleString('tr-TR')}` })
   return out
 }

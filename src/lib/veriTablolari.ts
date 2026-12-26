@@ -72,6 +72,8 @@ const tabloSureti = (c: CaseData): CaseData => (c.rapor?.veriTablolari ? c
   : { ...c, rapor: { ...(c.rapor ?? { haricKartlar: [] }), bolumler: { ...(c.rapor?.bolumler ?? {}), ...Object.fromEntries(VERI_BOLUMLERI.map((b) => [b.id, false])) } } })
 /** Dondurulmuş kopyanın gösterileceği hâli: tablolar ve kart durumları raporun alındığı günkü kurallarla (işaretsiz kopyada durumu İnceleme Durumu belirliyordu) */
 export const suretIcin = (c: CaseData): CaseData => {
-  const s = tabloSureti(c)
+  const t = tabloSureti(c)
+  // Tutanak düzeninden önce alınmış kopya, rapor türünün adı ne olursa olsun rapor düzeniyle kalır
+  const s: CaseData = t.rapor?.tutanak !== undefined ? t : { ...t, rapor: { ...(t.rapor ?? { bolumler: {}, haricKartlar: [] }), tutanak: false } }
   return s.rapor?.durumKurali ? s : { ...s, rapor: { ...(s.rapor ?? { bolumler: {}, haricKartlar: [] }), durumKurali: 'inceleme' } }
 }

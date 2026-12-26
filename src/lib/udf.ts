@@ -17,6 +17,7 @@
  * UYAP Editör'ün bu dosyayı nasıl dizdiği resmî olarak belgelenmemiştir: ilk kullanımda dosya UYAP Editör'de açılıp kontrol edilmelidir.
  * Bu modül `docx` kütüphanesine bağımlı değildir; aynı rapor modelini (lib/raporModeli) kullanır, bölüm sırası PDF / DOCX ile aynıdır.
  */
+import { ciktiAdi } from './raporTuru'
 import { raporModeli, type DocxBlok, type RaporOzeti } from './raporModeli'
 import type { CaseData } from '@/model/case'
 import type { EvaluatedCard } from '@/engine/selectors'
@@ -218,7 +219,7 @@ export async function udfPaketle(xml: string): Promise<Blob> {
 }
 
 /** Dosya adı: dosya no'dan güvenli ad. */
-export const udfDosyaAdi = (c: CaseData) => `${(c.dosya.dosyaNo || 'rapor').toString().replace(/[^\w.-]+/g, '_')}.udf`
+export const udfDosyaAdi = (c: CaseData) => `${ciktiAdi(c)}.udf`
 
 /** Raporu .udf olarak indirir (DOCX ile aynı model, aynı bölüm seçimi; `damga` her sayfanın altbilgisinde). */
 export async function exportUdf(c: CaseData, summary: RaporOzeti, all: Map<string, EvaluatedCard>, settings: Settings, secim: RaporSecimi = { bolumler: {}, haricKartlar: new Set() }, gorseller?: GorselHaritasi, damga?: string) {

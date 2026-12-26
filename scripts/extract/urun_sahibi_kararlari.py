@@ -376,7 +376,9 @@ CINSIYET_LISTESI = "grs-1-i137-m137"
 SURUCU_BELGE_DURUMU = ["Belgesi var", "Belge yetersiz", "Belgesi yok", "Geçici alımda", "Daimi iptal", "Belirsiz"]
 
 
-RAPOR_TURLERI = ["BİLİRKİŞİ RAPORUDUR", "UZMAN GÖRÜŞÜDÜR", "MAHKEME İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR", "KOLLUK İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR"]
+RAPOR_TURLERI = ["BİLİRKİŞİ RAPORUDUR", "UZMAN GÖRÜŞÜDÜR", "MAHKEME İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR", "KOLLUK İSTEMİ ÜZERİNE DÜZENLENEN RAPORDUR", "KOLLUK KUVVETLER YARALAMALI ÖLÜMLÜ KAZA TUTANAĞI"]
+# Kaza tutanağında trafik büro önerileri; {İL} / {İLÇE} Giriş sayfasında seçilen yerle doldurulur (src/lib/raporTuru.ts)
+TRAFIK_BURO = ["{İLÇE} TRAFİK BÜRO MÜDÜRLÜĞÜ", "{İL} TRAFİK BÜRO MÜDÜRLÜĞÜ", "{İL} TRAFİK DENETLEME ŞUBE MÜDÜRLÜĞÜ", "{İL} BÖLGE TRAFİK DENETLEME ŞUBE MÜDÜRLÜĞÜ", "{İLÇE} TRAFİK DENETLEME BÜRO AMİRLİĞİ", "{İLÇE} İLÇE JANDARMA KOMUTANLIĞI"]
 
 
 def _gorevlendirme_tarihi(note):
@@ -420,6 +422,7 @@ def _uzmanlik(note):
 def _rapor_turu(note):
     raw_l, ldata = _oku("content/core/lists/index.json")
     ldata["lists"]["rapor-turu"].update(items=RAPOR_TURLERI, source="Ürün sahibi kararı (19.12.2026)")
+    ldata["lists"]["trafik-buro"] = {"id": "trafik-buro", "source": "Ürün sahibi kararı (26.12.2026)", "items": TRAFIK_BURO, "usedBy": [], "named": True}
     mahkeme = ldata["lists"]["mahkeme"]["items"]
     if "CUMHURİYET BAŞSAVCILIĞI" not in mahkeme:
         mahkeme.append("CUMHURİYET BAŞSAVCILIĞI")

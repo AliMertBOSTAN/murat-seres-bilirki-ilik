@@ -1,0 +1,29 @@
+/**
+ * Rapor türü → sistem düzeni. Seçilen rapor türü giriş sayfasını, menüyü, açık sayfaları ve çıktının biçimini belirler;
+ * kararın tek yeri burasıdır. Yeni bir türün kendi düzeni olacaksa SistemDuzeni'ne eklenir. Tanınmayan her tür 'rapor'dur.
+ *  - 'rapor': bilirkişi raporu / uzman görüşü (mahkeme şablonu ya da SERESLER düzeni)
+ *  - 'tutanak': kolluğun kaza tutanağı; dolduran personeldir, mahkeme / bilirkişi / etken / kusur yoktur (lib/tutanak)
+ */
+import type { CaseData } from '@/model/case'
+
+export type SistemDuzeni = 'rapor' | 'tutanak'
+type Dosya = Pick<CaseData, 'dosya' | 'rapor'>
+
+/** Dondurulmuş eski kopyada `rapor.tutanak: false` bulunur (veriTablolari › suretIcin): o rapor alındığı düzenle kalır */
+export const sistemDuzeni = (c: Dosya): SistemDuzeni =>
+  c.rapor?.tutanak !== false && /TUTANA[KĞ]/.test(String(c.dosya?.raporTuru ?? '').toLocaleUpperCase('tr-TR')) ? 'tutanak' : 'rapor'
+export const tutanakMi = (c: Dosya): boolean => sistemDuzeni(c) === 'tutanak'
+
+/** Tutanak düzeninde açık sayfalar; ötekiler (analiz, modül, sonuç, açıklamalar) Giriş'e yönlenir */
+const TUTANAK_YOLLARI = ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/rapor/onizleme', '/atama', '/hesabim', '/ayarlar']
+export const tutanakYoluAcik = (yol: string) => TUTANAK_YOLLARI.some((p) => yol === p || yol.startsWith(`${p}/`))
+export const TUTANAK_KAPALI_SAYFA = 'Bu sayfa kaza tutanağında kullanılmaz. Analiz sayfaları için Giriş ve Kapak\'ta rapor türünü değiştirin.'
+
+/** Trafik büro seçenekleri: listedeki {İL} / {İLÇE} seçilen yerle doldurulur; yeri seçilmemiş kalıp gösterilmez */
+export function trafikBuroSecenekleri(liste: string[], il?: string, ilce?: string): string[] {
+  const buyuk = (s?: string) => String(s ?? '').trim().toLocaleUpperCase('tr-TR')
+  return [...new Set(liste.filter((x) => (!x.includes('{İL}') || buyuk(il)) && (!x.includes('{İLÇE}') || buyuk(ilce)))
+    .map((x) => x.replaceAll('{İL}', buyuk(il)).replaceAll('{İLÇE}', buyuk(ilce))))]
+}
+/** Çıktı dosyasının adı: tutanakta tutanak no, raporda dosya no */
+export const ciktiAdi = (c: Dosya): string => (tutanakMi(c) ? String(c.dosya.tutanakNo || 'kaza-tutanagi') : String(c.dosya.dosyaNo || 'rapor')).replace(/[^\w.-]+/g, '_')

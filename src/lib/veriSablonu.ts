@@ -64,6 +64,7 @@ export function dosyaAlanlari(kolSayisi = SABLON_KOL_SAYISI): { path: string; bo
   add('title', 'Dosya', 'Dosya başlığı', null, null)
   for (const g of FIELDS.giris) add(g.path, 'Giriş', g.label, g.listId, g.path === 'dosya.dosyaTuru' ? ['ceza', 'hukuk', 'savcilik', 'icra'] : null)
   add('dosya.mahkemeIli', 'Giriş', 'Mahkemenin ili (isteğe bağlı)', null, ILLER)
+  for (const [p, l] of [['trafikBuro', 'Trafik büro müdürlüğü'], ['tutanakPersoneli', 'Tutanağı dolduran personel'], ['tutanakSicilNo', 'Personel sicil no'], ['tutanakNo', 'Tutanak no']]) add(`dosya.${p}`, 'Giriş', `${l} (yalnız kaza tutanağı)`, null, null)
   for (const f of FIELDS.grs1) if (f.kind === 'scalar' && !BIRLESEN_ALANLAR[f.path]) {
     add(f.path, f.section, f.label, f.listId, f.options)
     // yapısal adres parçaları (1.7 Adres bunlardan oluşur) ve konum Veri Girişi'nde 1.7 Adres'in yanında
