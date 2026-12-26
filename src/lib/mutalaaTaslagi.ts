@@ -11,6 +11,7 @@
  *  - Kişi kartlarında "Yok" her zaman kazanın nedeni değildir (kemer sonucu etkiler; geçmiş kayıt bu olayın bulgusu değildir): nedensellik
  *    iddia edilmez, "eksiklik" denerek yükümlülük varsayılmaz, kural farklı söylüyorsa uyarılır.
  *  - Kusur ve hukuki nitelendirme yapılmaz.
+ *  - "Aranmadı" derecesinde (26.12.2026) etken olmadığı yönündeki kanaat, kesin kanaat bildirilemediği kaydıyla birlikte yazılır.
  *  - Varlığa bağlı kartta özne kişinin adı ya da aracın plakasıdır ("sürücü Ahmet YILMAZ’ın …", "06 ABC 123 plakalı aracın …"); Veri
  *    Girişi'nde yoksa sıra numarası yazılır ("1. sürücünün …"). T.C. kimlik numarası metne alınmaz.
  *  - Sürücü, yolcu, yaya, araç ek ve 2.2 kartlarında da durumu nedensellik derecesi belirler (22.12.2026); İnceleme Durumu bulgudur ve
@@ -114,16 +115,22 @@ const birlestir = (...xs: string[]) => xs.filter(Boolean).join(' ')
 
 const CELISKI = 'Seçimler birbiriyle çelişiyor; bu yüzden hazır mütalaa yazılmadı'
 
-type DereceTipi = 'yok' | 'ortam' | 'katki' | 'dogrudan' | 'kritik' | 'belirsiz'
-const dereceTipi = (d: string): DereceTipi | null => { const derece = kucuk(temiz(d)); return derece === 'bağ yok' ? 'yok' : derece === 'ortam belirleyici' ? 'ortam' : derece === 'katkı sağlayıcı' ? 'katki' : derece === 'doğrudan etkili' ? 'dogrudan' : derece === 'kritik / zorunlu bağ' ? 'kritik' : derece === 'belirlenemedi' ? 'belirsiz' : null }
+type DereceTipi = 'yok' | 'ortam' | 'katki' | 'dogrudan' | 'kritik' | 'belirsiz' | 'aranmadi'
+const dereceTipi = (d: string): DereceTipi | null => { const derece = kucuk(temiz(d)); return derece === 'bağ yok' ? 'yok' : derece === 'ortam belirleyici' ? 'ortam' : derece === 'katkı sağlayıcı' ? 'katki' : derece === 'doğrudan etkili' ? 'dogrudan' : derece === 'kritik / zorunlu bağ' ? 'kritik' : derece === 'belirlenemedi' ? 'belirsiz' : derece === 'aranmadı' ? 'aranmadi' : null }
 /** Seçilen nedensellik derecesinin sonuç cümlesi (ST-02 ve kişi kartlarında ortak); "yok" ayrı kurulur */
-const dereceSonucu = (tip: Exclude<DereceTipi, 'yok'>, ilgi: string): string => ({
+const dereceSonucu = (tip: Exclude<DereceTipi, 'yok' | 'aranmadi'>, ilgi: string): string => ({
   ortam: `${bas(ilgi)} olayın meydana geldiği koşulları belirleyen unsurlar arasında yer aldığı değerlendirilmiştir. Olayın oluşumuna etkisi, diğer teknik bulgularla birlikte değerlendirilmelidir.`,
   katki: `${bas(ilgi)} olayın oluşumuna katkı sağlayan nitelikte olduğu değerlendirilmiştir. Katkının kapsamı diğer teknik bulgularla birlikte ele alınmalıdır.`,
   dogrudan: `${bas(ilgi)} olayın oluşumuna doğrudan etkili olduğu ve olayda etken niteliği taşıdığı değerlendirilmiştir.`,
   kritik: `${bas(ilgi)} olayın oluş mekanizması bakımından zorunlu unsur niteliği taşıdığı değerlendirilmiştir. Bu değerlendirme diğer teknik bulgularla birlikte ele alınmalıdır.`,
   belirsiz: `Mevcut veriler ${ilgi} olayla teknik bağlantısını belirlemeye yeterli olmadığından olumlu veya olumsuz kesin kanaat bildirilememiştir.`,
 }[tip])
+/**
+ * "Aranmadı" derecesi (ÖZEL İNCELEMELİ) cümlesi; ürün sahibinin örneği (26.12.2026): "Sürücü …’ün … yönünden bu kazada etken olmadığı …".
+ * Adı "Sürücünün / Aracın …" diye başlayan başlıkta özne kişi ya da araçtır; ötekilerde (yol, araçtaki donanım) hususun kendisidir.
+ */
+const arastirilmadi = (ad: string, { yalin, ilgi }: { yalin: string; ilgi: string }) =>
+  `${bas(/^(sürücünün|yolcunun|yayanın|aracın) /.test(kucuk(ad)) ? `${yalin} yönünden` : ilgi)} bu kazada etken olmadığı kanaatine varılmakla birlikte, mevcut verilerle olayla ilişkisi belirlenemediğinden kesin kanaat bildirilememiştir.`
 const bagYokSonucu = (ilgi: string, olusumYonunden: boolean) => (olusumYonunden ? `${bas(ilgi)} olayın oluşumuyla teknik bağlantısı tespit edilmemiş olup olayın oluşumu yönünden etken olmadığı değerlendirilmiştir.` : `${bas(ilgi)} olayın oluşumuyla teknik bağlantısı tespit edilmemiş olup olaya etken olmadığı değerlendirilmiştir.`)
 
 function st02Taslagi(k: Kart, tur: TaslakTuru, takdir: string, b: Baglam): Taslak {
@@ -162,7 +169,12 @@ function st02Taslagi(k: Kart, tur: TaslakTuru, takdir: string, b: Baglam): Tasla
   if (varOlan) return celiski(varOlan, inceleme)
   const olmayan = (etkiliTip || tip === 'ortam') && belliSinif.length && belliSinif.every(konuYok) ? belliSinif[0] : undefined
   if (olmayan) return celiski(s.derece, olmayan)
-  const beklenen = tip === 'yok' ? ['ETKEN DEĞİL'] : tip === 'dogrudan' ? ['ETKEN'] : tip === 'ortam' || tip === 'katki' || tip === 'kritik' ? ['İNCELENMELİ', 'ETKEN'] : null
+  // Araştırılmadığı söylenen konuda inceleme sonucu ya da somut tespit bulunamaz
+  if (tip === 'aranmadi' && !uygulanmayan) {
+    if (inceleme && !incelenmeyen) return celiski(s.derece, inceleme)
+    if (belliSomut.length) return celiski(s.derece, belliSomut[0])
+  }
+  const beklenen = tip === 'aranmadi' ? ['ÖZEL İNCELEMELİ', 'ÖZEL İSTEMLİ', 'İNCELENMELİ', 'ETKEN DEĞİL'] : tip === 'yok' ? ['ETKEN DEĞİL'] : tip === 'dogrudan' ? ['ETKEN'] : tip === 'ortam' || tip === 'katki' || tip === 'kritik' ? ['İNCELENMELİ', 'ETKEN'] : null
   if (beklenen && (!r.durumDefined || !beklenen.includes(r.durum))) return { metin: '', uyari: `${CELISKI}: derece ${tirnak(s.derece)} ama kartın durumu ${tirnak(r.durum || 'tanımsız')}. Kural Profilleri’ni kontrol edin ya da mütalaayı kendiniz yazın.` }
 
   const siddetVar = secimler.some(siddetVarDer)
@@ -179,6 +191,8 @@ function st02Taslagi(k: Kart, tur: TaslakTuru, takdir: string, b: Baglam): Tasla
   if (uygulanmayan) {
     giris = `${yalin}, somut olayda uygulanabilir nitelikte değildir.`
     sonuc = tip === 'yok' ? 'Bu husus yönünden olaya etken bir durum bulunmamaktadır.' : 'Bu nedenle olayla teknik bağlantısı konusunda kanaat bildirilmemiştir.'
+  } else if (tip === 'aranmadi') {
+    giris = ''; sonuc = arastirilmadi(bilinen?.ad ?? '', konu)
   } else if (incelenmeyen) {
     giris = `${yalin} incelenmemiştir.`; sonuc = 'Bu nedenle olayla teknik bağlantısı konusunda olumlu veya olumsuz kanaat bildirilmemiştir.'
     if (tip === 'yok') uyari = `“Bağ yok” seçilmiş ama inceleme durumu ${tirnak(inceleme)}. İncelenmeyen konuda bağ bulunmadığı yazılamaz; metin kanaat bildirilmediğini söyler. İncelediyseniz inceleme durumunu düzeltin.`
@@ -188,7 +202,7 @@ function st02Taslagi(k: Kart, tur: TaslakTuru, takdir: string, b: Baglam): Tasla
   } else sonuc = tip === 'yok' ? bagYokSonucu(ilgi, siddetVar) : dereceSonucu(tip, ilgi)
   if (!uyari && (etkiliTip || tip === 'ortam') && !uygulanmayan && !incelenmeyen) uyari = bilinen?.kayit ? `${bilinen.ad} bir kayıt veya belge konusudur; olayın koşulu ya da oluşumuna etkili olduğunu yazmadan önce dereceyi kontrol edin ve gerekçenizi ekleyin.`
     : bilinen?.sonuc ? `${bilinen.ad} kazanın oluşumunu değil sonucunun ağırlığını etkiler; olayın koşulu ya da oluşumuna etkili olduğunu yazmadan önce dereceyi kontrol edin ve gerekçenizi ekleyin.` : undefined
-  const kapali = !!incelenmeyen || !!uygulanmayan
+  const kapali = !!incelenmeyen || !!uygulanmayan || tip === 'aranmadi'
   const siddet = siddetVar ? ' Sonucun ağırlığına etkisi yönündeki tespit, olayın oluşumundan ayrı olarak değerlendirilmelidir.' : ''
   if (tur === 'kisa') return { metin: birlestir(bas(giris), `${sonuc}${siddet}`, takdir), uyari }
 
@@ -313,6 +327,8 @@ function kisiTaslagi(k: Kart, tur: TaslakTuru, takdir: string, b: Baglam): Tasla
   const etkiliTip = tip === 'katki' || tip === 'dogrudan' || tip === 'kritik', kosulTip = etkiliTip || tip === 'ortam'
   if (kosulTip && (inceleme === 'Aranmadı' || inceleme === 'Belirsiz')) return celiski(derece, inceleme, 'derece')
   if (kosulTip && deger && (belirsizDer(deger) || tamamlanmadiDer(deger))) return celiski(derece, deger, 'derece', 'değer')
+  if (tip === 'aranmadi' && inceleme && inceleme !== 'Aranmadı') return celiski(derece, inceleme, 'derece')
+  if (tip === 'aranmadi' && somut.length) return celiski(derece, somut[0], 'derece', 'somut tespit')
   if (inceleme === 'Aranmadı' && somut.length) return celiski(inceleme, somut[0], 'inceleme durumu', 'somut tespit')
 
   const alt = temiz(k.entry?.altSecim)
@@ -323,7 +339,9 @@ function kisiTaslagi(k: Kart, tur: TaslakTuru, takdir: string, b: Baglam): Tasla
   const kayitYok = inceleme === 'Yok' && !veri.cumle
   let giris: string, sonuc: string, dereceYazildi = false
   if (dereceli && !derece) uyarilar.push('Nedensellik derecesi seçilmedi: kartın durumu boş kalır, metin yalnız İnceleme Durumu’na dayanır.')
-  if (inceleme === 'Aranmadı') {
+  if (tip === 'aranmadi') {
+    giris = ''; sonuc = arastirilmadi(bilinen ? konuBasligi : '', { yalin, ilgi })
+  } else if (inceleme === 'Aranmadı') {
     giris = `${yalin} araştırılmamıştır.`; sonuc = 'Bu nedenle olayla ilişkisi konusunda olumlu veya olumsuz kanaat bildirilmemiştir.'
     if (tip === 'yok') uyarilar.push('“Bağ yok” seçilmiş ama inceleme durumu “Aranmadı”. Araştırılmayan konuda bağ bulunmadığı yazılamaz; metin kanaat bildirilmediğini söyler. İncelediyseniz inceleme durumunu düzeltin.')
   } else {
@@ -370,7 +388,7 @@ function kisiTaslagi(k: Kart, tur: TaslakTuru, takdir: string, b: Baglam): Tasla
       : `Kart kuralı “Yok” seçimini ETKEN sayıyor. ${konuBasligi} konusunda kaydın bulunmaması tek başına kazanın nedeni sayılamaz; durumu kontrol edin, mütalaada gerekçenizi yazın.`)
   }
   const uyari = uyarilar.join(' ') || undefined
-  const arandi = inceleme !== 'Aranmadı'
+  const arandi = inceleme !== 'Aranmadı' && tip !== 'aranmadi'
   const bilgi = arandi ? veri.cumle : ''
   if (tur === 'kisa') return { metin: birlestir(bas(giris), bilgi, sonuc, takdir), uyari }
   const t = k.entry?.tespit

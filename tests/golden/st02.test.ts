@@ -164,7 +164,7 @@ describe('Grş 1 v2 giriş alanları (Bil List) ve listeler', () => {
     expect(LISTS['suc-turu'].items[0]).toBe('1. Kişilere karşı suçlar')
     expect(LISTS['personel'].items).toEqual(['Murat Rasim SERES', 'Mehmet ÖNEL', 'Mustafa NAZLIGÜL'])
     expect(LISTS['gun-durumu-v2'].items.length).toBe(7)
-    expect(LISTS['st02-derece'].items).toEqual(['Bağ yok', 'Ortam belirleyici', 'Katkı sağlayıcı', 'Doğrudan etkili', 'Kritik / zorunlu bağ', 'Belirlenemedi'])
+    expect(LISTS['st02-derece'].items).toEqual(['Bağ yok', 'Ortam belirleyici', 'Katkı sağlayıcı', 'Doğrudan etkili', 'Kritik / zorunlu bağ', 'Belirlenemedi', 'Aranmadı']) // ilk altısı Excel; Aranmadı 26.12.2026 ürün sahibi kararı
     expect(LISTS['il'].items.length).toBe(81) // v2 DS4:DS85 eksikti → v1 arşivi
   })
   it('v2 örnek dosya: Ankara / Ayaş / ŞEYHMUHİTTİN, dosya türü Grş 1!B1=1 → ceza, mahkeme no 1', () => {

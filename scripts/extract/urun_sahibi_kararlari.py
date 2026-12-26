@@ -50,6 +50,10 @@ build_content.py sonunda çalışır; tek başına da çalıştırılabilir (`py
   alanında durur; bu karardan önce alınmış raporların suretleri onunla değerlendirilir. Eski şablon (legacy) kartlar ve
   diğer taslak bölümler Excel kuralında kalır.
 
+26.12.2026 — Nedensellik derecesine "Aranmadı"
+  Olayla illiyet bağına işaret eden bulgu bulunmadığı için araştırılmayan husus: durum ÖZEL İNCELEMELİ (gri). Excel'de yoktu;
+  excelFormula kaynak bilgisi olarak değişmeden durur. Kartlardaki teknik tanımı src/engine/durumKurali.ts verir.
+
 22.12.2026 — Yolcu ve yaya kartlarının sırası (test geri bildirimi)
   Yolcu: Adı Soyadı ve T.C. Nosu başa alınır; "a. Maddesi" ve "Baba Adı" kaldırılır (legacy); sonraki dört kartın başlığı ve
   içeriği boşaltılır (kart kimlikleri durur, ileride doldurulabilir; eski başlık `eskiBaslik` alanında saklanır).
@@ -161,6 +165,7 @@ def apply(note=print):
     _kart_veri_alanlari(note)
     _derece_belirler(note)
     _kart_metinleri(note)
+    _aranmadi_derecesi(note)
 
 
 # Excel'de eksik ya da bozuk kart metinleri (22.12.2026)
@@ -288,6 +293,20 @@ KART_VERI_ALANLARI = {
     "yaya.kaza-oncesi-aani-ve-sonrasi-hareketi": ["kazaOncesiHareket"],
     "yaya.yayanin-sorumlulugunu-kuran-illiyet": ["sorumlulukKuranIlliyet"],
 }
+
+
+def _aranmadi_derecesi(note):
+    raw, data = _oku("content/core/rules/status-profiles.json")
+    p = next(x for x in data["profiles"] if x.get("id") == "st02")
+    p["mapping"]["Aranmadı"] = "ÖZEL İNCELEMELİ"
+    p["urunSahibiKarari"] = "26.12.2026: Aranmadı → ÖZEL İNCELEMELİ — scripts/extract/urun_sahibi_kararlari.py"
+    a = _yaz("content/core/rules/status-profiles.json", raw, data)
+    raw, data = _oku("content/core/lists/index.json")
+    liste = data["lists"]["st02-derece"]["items"]
+    if "Aranmadı" not in liste:
+        liste.append("Aranmadı")
+    if _yaz("content/core/lists/index.json", raw, data) or a:
+        note("[ürün sahibi] nedensellik derecesi: Aranmadı → ÖZEL İNCELEMELİ")
 
 
 def _kisi_profili(note):

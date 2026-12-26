@@ -611,7 +611,7 @@ function listeAdi(id: string, items: (string | number)[]): string {
 /* ───────────── Kural profilleri: düzenlenebilir matris ───────────── */
 
 function Kurallar({ settings, update }: P) {
-  const outputs = ['', 'ETKEN', 'ETKEN DEĞİL', 'İNCELENMELİ', 'ÖZEL İSTEMLİ', 'FALSE']
+  const outputs = ['', 'ETKEN', 'ETKEN DEĞİL', 'İNCELENMELİ', 'ÖZEL İSTEMLİ', 'ÖZEL İNCELEMELİ', 'FALSE']
   const profiles = effectiveProfileList(settings)
   const [err, setErr] = useState<string | null>(null)
   const defs = effectiveFactors(settings)

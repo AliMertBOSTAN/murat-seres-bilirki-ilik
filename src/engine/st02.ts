@@ -16,7 +16,7 @@ import type { EvalContext } from './factor'
 import { eqTR, excelText } from './excel-compat'
 import { getPath, withEntity } from './path'
 import { decideStatus } from './status'
-import { gecerliProfil } from './durumKurali'
+import { ARANMADI_DERECESI, gecerliProfil } from './durumKurali'
 
 const norm = (v: unknown) => String(v ?? '').trim()
 
@@ -99,7 +99,7 @@ export function evaluateSt02(def: FactorDef, entry: FactorEntry | undefined, ctx
 
   // Nedensellik derecesi → durum
   const derece = norm(e.derece)
-  const d = st.dereceler.find((x) => eqTR(x.ad, derece))
+  const d = st.dereceler.find((x) => eqTR(x.ad, derece)) ?? (eqTR(derece, ARANMADI_DERECESI.ad) ? ARANMADI_DERECESI : undefined)
   prov.push({ step: 'Nedensellik derecesi', detail: derece || '(boş)', source: cell('V', 5) })
   const profile = gecerliProfil(def, ctx.profiles, settings)
   let durum = '', durumDefined = true

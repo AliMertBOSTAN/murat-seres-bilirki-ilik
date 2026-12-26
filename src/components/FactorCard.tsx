@@ -24,7 +24,7 @@ import { excelText } from '@/engine/excel-compat'
 import { INPUT_FIELDS, INPUT_FIELDS_V1 } from '@/content'
 import { St02Card } from './St02Card'
 import { DereceSecimi, IncelemeSecimi, KART_GOVDE, KART_SIRASI, KART_SUTUN } from './DurumSecimi'
-import { dereceBekliyor, gecerliProfil } from '@/engine/durumKurali'
+import { dereceBekliyor, dereceSecenekleri, gecerliProfil } from '@/engine/durumKurali'
 import { YontemSecimi } from './TespitSecimi'
 import { DelilSecici } from './DelilSecici'
 import { yontemleriOku } from '@/lib/tespit'
@@ -72,7 +72,7 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
   const derece = result.durumGirdisi === 'derece'
   const numarali = derece || kisiTuruMu(def.perEntity)
   const profilAdi = useMemo(() => gecerliProfil(def, effectiveProfiles(settings), settings.engine)?.id ?? def.statusProfile, [def, settings])
-  const dereceler = listItems('st02-derece', settings.listOverrides)
+  const dereceler = dereceSecenekleri(listItems('st02-derece', settings.listOverrides))
   const st: St02Entry = entry?.st02 ?? {}
   const patchSt = (p: Partial<St02Entry>) => patch({ st02: { ...st, ...p } })
   const code = def.displayCode || ''

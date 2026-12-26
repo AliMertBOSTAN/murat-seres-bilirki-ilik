@@ -13,9 +13,10 @@ export function SonucPage() {
   const all = useAllResults()
   const settings = useSettingsStore((s) => s.settings)
   const update = useSettingsStore((s) => s.update)
-  const [filter, setFilter] = useState<'hepsi' | 'ETKEN' | 'İNCELENMELİ' | 'ÖZEL İSTEMLİ'>('hepsi')
+  const [filter, setFilter] = useState<'hepsi' | 'ETKEN' | 'İNCELENMELİ' | 'ÖZEL İNCELEMELİ' | 'ÖZEL İSTEMLİ'>('hepsi')
   const [showAll, setShowAll] = useState(false)
-  const rows = showAll
+  // Özet yalnız ETKEN ve İNCELENMELİ kartları sayar; özel durumlar süzülünce bütün kartlardan alınır
+  const rows = showAll || filter.startsWith('ÖZEL')
     ? [...all.values()].filter((k) => k.result.durum).map((k) => ({ factorId: k.def.id, title: k.def.title, durum: k.result.durum, muteala: String(k.entry?.muteala ?? ''), group: k.def.group, entityIndex: k.entityIndex }))
     : summary.rows
   const shown = rows.filter((r) => filter === 'hepsi' || r.durum === filter)
@@ -31,9 +32,9 @@ export function SonucPage() {
         <Stat label="ETKEN" value={summary.etken} color="#FF0000" />
         <Stat label="İNCELENMELİ" value={summary.incelenmeli} color="#00B0F0" />
         <Stat label="Toplam (sonuç1!A1)" value={summary.count} color="#0E2A47" />
-        <Stat label="Özel istemli / tanımsız" value={summary.ozel + summary.tanimsiz} color="#8497B0" />
+        <Stat label="Özel incelemeli / istemli / tanımsız" value={summary.ozel + summary.tanimsiz} color="#8497B0" />
       </div>
-      <div className="seg mb-3" data-rehber="sonuc-filtresi">{(['hepsi', 'ETKEN', 'İNCELENMELİ', 'ÖZEL İSTEMLİ'] as const).map((f) => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
+      <div className="seg mb-3" data-rehber="sonuc-filtresi">{(['hepsi', 'ETKEN', 'İNCELENMELİ', 'ÖZEL İNCELEMELİ', 'ÖZEL İSTEMLİ'] as const).map((f) => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
       <div className="kart overflow-hidden">
         {/* Telefonda tablo kart listesine döner (index.css › .kart-tablo) */}
         <table className="kart-tablo w-full text-sm">

@@ -4,7 +4,7 @@ import type { EkMeta } from '@/model/ek'
 export type IncelemeDurumu = '' | 'Yeterli' | 'Yetersiz' | 'Var' | 'Yok' | 'Yapıldı' | 'Aranmadı' | 'Belirsiz' | 'Davranış'
 export const INCELEME_DURUMLARI: IncelemeDurumu[] = ['Yeterli', 'Yetersiz', 'Var', 'Yok', 'Yapıldı', 'Aranmadı', 'Belirsiz', 'Davranış']
 
-export type Durum = 'ETKEN' | 'ETKEN DEĞİL' | 'İNCELENMELİ' | 'ÖZEL İSTEMLİ' | 'İNCELEMELİ' | '' | '⚠ Kural tanımsız' | string
+export type Durum = 'ETKEN' | 'ETKEN DEĞİL' | 'İNCELENMELİ' | 'ÖZEL İSTEMLİ' | 'ÖZEL İNCELEMELİ' | 'İNCELEMELİ' | '' | '⚠ Kural tanımsız' | string
 
 export interface Part {
   kind: 'value' | 'text' | 'literal' | 'blank' | 'hourOf' | 'incelemeDurumu' | 'subTitle' | 'error' | 'durum' | string

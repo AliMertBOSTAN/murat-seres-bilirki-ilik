@@ -28,7 +28,7 @@ import { ReportHeader, ReportFooter } from '@/components/ReportHeader'
 import { PageHeader, Toggle, Tabs, Badge, Segmented } from '@/ui/primitives'
 import { StatusChip } from '@/ui/StatusChip'
 import { cn } from '@/ui/cn'
-import { aranmadiKarti } from '@/engine/durumKurali'
+import { aranmadiKarti, OZEL_INCELEMELI } from '@/engine/durumKurali'
 import { formatDateTR, parseNumberTR } from '@/engine/excel-compat'
 import { aciklamaKaydi, aciklamaParagraflari, bicimliAciklama } from '@/lib/aciklamaMetinleri'
 import { ENTITY_KINDS, type CaseData } from '@/model/case'
@@ -634,6 +634,8 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
     ekle(`${key}:inceleme`, 'hata', `${ad}: ${r.durumGirdisi === 'derece' ? 'Nedensellik derecesi' : 'İnceleme Durumu'}`, to, r.durumSecimi)
     if (r.durum === 'ETKEN' || r.durum === 'İNCELENMELİ') ekle(`${key}:muteala`, 'hata', `${ad}: Müteala (${r.durum})`, to, e?.muteala)
     if (e?.mutalaaTaslak && e.muteala) out.push({ id: `${key}:taslak`, level: 'uyari', label: `${ad}: hazır mütalaayı gözden geçirin`, to })
+    // Araştırılmayan husus: tespit yöntemi ve sorumlu istenmez, yalnız gerekçesi (mütalaa) hatırlatılır
+    if (r.durum === OZEL_INCELEMELI) { ekle(`${key}:muteala`, 'uyari', `${ad}: Müteala (${r.durum})`, to, e?.muteala); continue }
     if (!(e?.tespit?.yontemler ?? []).some(Boolean)) out.push({ id: `${key}:tespit`, level: 'uyari', label: `${ad}: Tespit yöntemi`, to })
     ekle(`${key}:sorumlu`, 'uyari', `${ad}: Sorumlu`, to, e?.sorumlu)
   }
@@ -715,7 +717,7 @@ function BolumKutusu({ checked, onChange, label }: { checked: boolean; onChange:
   return <label className="flex items-start gap-2 rounded px-1 py-0.5 hover:bg-krem"><input type="checkbox" className="mt-1" checked={checked} onChange={(e) => onChange(e.target.checked)} /><span className={cn(!checked && 'text-gri line-through')}>{label}</span></label>
 }
 
-const DURUM_RENK: Record<string, string> = { ETKEN: 'bg-red-600', 'İNCELENMELİ': 'bg-sky-500', 'ETKEN DEĞİL': 'bg-emerald-600', diger: 'bg-amber-500', bos: 'bg-gray-300' }
+const DURUM_RENK: Record<string, string> = { ETKEN: 'bg-red-600', 'İNCELENMELİ': 'bg-sky-500', 'ETKEN DEĞİL': 'bg-emerald-600', 'ÖZEL İNCELEMELİ': 'bg-d-ozel', diger: 'bg-amber-500', bos: 'bg-gray-300' }
 function DurumNokta({ durum, defined }: { durum: string; defined: boolean }) {
   return <span className={cn('mr-1 inline-block h-2 w-2 rounded-full align-middle', DURUM_RENK[durumKategori(durum, defined)])} title={durum || 'durum yok'} />
 }

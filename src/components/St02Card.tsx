@@ -14,6 +14,7 @@ import { OrtakListeSecimi } from './OrtakListeSecimi'
 import { DelilSecici } from './DelilSecici'
 import { EgimTahmini } from './EgimTahmini'
 import { EGIM_KARTI } from '@/engine/egim'
+import { dereceSecenekleri } from '@/engine/durumKurali'
 import { EkBilirkisiIste } from './EkBilirkisiIste'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -45,7 +46,7 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
   const vs = def.valueSource as { kind: string; path?: string; cell?: string }
   const inputPath = vs.kind === 'input' && vs.path ? vs.path.replace('[]', `[${entityIndex ?? 0}]`) : null
   const sinifOptions = useMemo(() => st.siniflar.map((s) => ({ value: s.ad || s.kod, label: `${s.kod ? s.kod + ' — ' : ''}${s.ad}${s.grup ? `  (${s.grup})` : ''}` })), [st])
-  const dereceler = st.dereceler.length >= 4 ? st.dereceler.map((d) => d.ad) : listItems('st02-derece', settings.listOverrides)
+  const dereceler = dereceSecenekleri(st.dereceler.length >= 4 ? st.dereceler.map((d) => d.ad) : listItems('st02-derece', settings.listOverrides))
   const sorumluList = listItems('sorumlu', settings.listOverrides)
   const hakimList = listItems('hakim-savci-tespit', settings.listOverrides)
   const code = def.displayCode || ''

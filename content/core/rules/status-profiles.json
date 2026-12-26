@@ -99,7 +99,8 @@
     "Doğrudan etkili": "ETKEN",
     "Katkı sağlayıcı": "İNCELENMELİ",
     "Ortam belirleyici": "İNCELENMELİ",
-    "Bağ yok": "ETKEN DEĞİL"
+    "Bağ yok": "ETKEN DEĞİL",
+    "Aranmadı": "ÖZEL İNCELEMELİ"
    },
    "else": "FALSE",
    "rawKeys": {
@@ -117,7 +118,8 @@
     "3."
    ],
    "input": "nedensellikDerecesi",
-   "template": "st02"
+   "template": "st02",
+   "urunSahibiKarari": "26.12.2026: Aranmadı → ÖZEL İNCELEMELİ — scripts/extract/urun_sahibi_kararlari.py"
   }
  ],
  "inputs": [

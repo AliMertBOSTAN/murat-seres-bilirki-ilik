@@ -13,7 +13,7 @@ export const KART_SIRASI = { tanim: 'max-lg:-order-2', secim: 'max-lg:-order-1' 
 export const KART_GOVDE = 'flex flex-col gap-4 px-4 py-4 lg:grid lg:items-start'
 export const KART_SUTUN = 'contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4'
 
-const DERECE_RENK: Record<string, string> = { 'Bağ yok': '#92D050', 'Ortam belirleyici': '#00B0F0', 'Katkı sağlayıcı': '#00B0F0', 'Doğrudan etkili': '#FF0000', 'Kritik / zorunlu bağ': '#00B0F0', 'Belirlenemedi': '#92D050' }
+const DERECE_RENK: Record<string, string> = { 'Bağ yok': '#92D050', 'Ortam belirleyici': '#00B0F0', 'Katkı sağlayıcı': '#00B0F0', 'Doğrudan etkili': '#FF0000', 'Kritik / zorunlu bağ': '#00B0F0', 'Belirlenemedi': '#92D050', 'Aranmadı': '#8497B0' }
 
 function Cerceve({ baslik, bos, kaynak, isaret, belirler = true, children }: { baslik: string; bos: boolean; kaynak?: string; isaret: string; belirler?: boolean; children: ReactNode }) {
   return (

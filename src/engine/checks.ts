@@ -54,7 +54,7 @@ export function runConsistencyChecks(c: CaseData, all: Map<string, EvaluatedCard
   if (settings.enabledModules.includes('gunes-etkenligi')) {
     const saatKart = [...all.values()].find((k) => k.def.id === 'yol-elemanlari.saat-dakika') ?? [...all.values()].find((k) => k.def.id === 'yol-cevre.saat-dakika')
     const hava = String(c.yolCevre.havaDurumu ?? '')
-    if (saatKart && (eqTR(saatKart.result.incelemeDurumu, 'Aranmadı') || eqTR(saatKart.result.durumSecimi, 'Bağ yok')) && c.kazaYeri.konum && /Açık/i.test(hava)) out.push({ kind: 'öneri', level: 'bilgi', message: `Hava "${hava.trim()}" ve güneş modülü aktif; ${saatKart.def.title} kartında nedensellik aranmamış. Güneş önerisini inceleyin.`, link: `${saatKart.def.group === 'yol-elemanlari' ? '/analiz/yol-elemanlari' : '/analiz/yol-cevre'}#kart-${saatKart.def.id}-0` })
+    if (saatKart && (eqTR(saatKart.result.incelemeDurumu, 'Aranmadı') || ['Bağ yok', 'Aranmadı'].some((x) => eqTR(saatKart.result.durumSecimi, x))) && c.kazaYeri.konum && /Açık/i.test(hava)) out.push({ kind: 'öneri', level: 'bilgi', message: `Hava "${hava.trim()}" ve güneş modülü aktif; ${saatKart.def.title} kartında nedensellik aranmamış. Güneş önerisini inceleyin.`, link: `${saatKart.def.group === 'yol-elemanlari' ? '/analiz/yol-elemanlari' : '/analiz/yol-cevre'}#kart-${saatKart.def.id}-0` })
     if (!c.kazaYeri.konum) out.push({ kind: 'eksik', level: 'bilgi', message: 'Güneş modülü için konum (enlem/boylam) girilmemiş.', link: '/modul/gunes/vaka' })
   }
   for (const r of rules) {

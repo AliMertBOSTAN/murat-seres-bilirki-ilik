@@ -28,12 +28,13 @@ export const bolumDahil = (bolumler: Record<string, boolean>, id: string) => bol
 /** Rapor durum filtresi kategorileri (kartın hesaplanan durumu → kategori). */
 export const DURUM_KATEGORILERI = [
   { id: 'ETKEN', label: 'ETKEN' }, { id: 'İNCELENMELİ', label: 'İNCELENMELİ' }, { id: 'ETKEN DEĞİL', label: 'ETKEN DEĞİL' },
+  { id: 'ÖZEL İNCELEMELİ', label: 'ÖZEL İNCELEMELİ (Aranmadı)' },
   { id: 'diger', label: 'Diğer (özel istemli vb.)' }, { id: 'bos', label: 'Durumu boş / tanımsız' },
 ] as const
 export function durumKategori(durum: string | undefined, defined = true): string {
   const d = String(durum ?? '').trim().toLocaleUpperCase('tr-TR')
   if (!d || !defined) return 'bos'
-  if (d === 'ETKEN' || d === 'İNCELENMELİ' || d === 'ETKEN DEĞİL') return d
+  if (d === 'ETKEN' || d === 'İNCELENMELİ' || d === 'ETKEN DEĞİL' || d === 'ÖZEL İNCELEMELİ') return d
   return 'diger'
 }
 export const durumDahil = (haric: Set<string> | undefined, durum: string | undefined, defined = true) => !haric?.has(durumKategori(durum, defined))

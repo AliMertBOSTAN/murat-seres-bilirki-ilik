@@ -117,7 +117,7 @@ export function ozetHesapla(all: Map<string, EvaluatedCard>, summaryScope: Setti
   const s = buildSummary(items, groups)
   const etken = s.rows.filter((r) => r.durum === 'ETKEN').length
   const incelenmeli = s.rows.filter((r) => r.durum === 'İNCELENMELİ').length
-  const ozel = items.filter((i) => i.result.durum === 'ÖZEL İSTEMLİ' || i.result.durum === 'İNCELEMELİ').length
+  const ozel = items.filter((i) => i.result.durum === 'ÖZEL İSTEMLİ' || i.result.durum === 'ÖZEL İNCELEMELİ' || i.result.durum === 'İNCELEMELİ').length
   const tanimsiz = items.filter((i) => !i.result.durumDefined).length
   return { ...s, etken, incelenmeli, ozel, tanimsiz, total: items.length }
 }

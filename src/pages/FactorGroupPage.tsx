@@ -41,7 +41,7 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
   const n = Math.min(count, Math.max(1, Number(params.n ?? 1)))
   const idx = kind ? n - 1 : null
   const [compare, setCompare] = useState(false)
-  const [filter, setFilter] = useState<'hepsi' | 'ETKEN' | 'İNCELENMELİ' | 'bos'>('hepsi')
+  const [filter, setFilter] = useState<'hepsi' | 'ETKEN' | 'İNCELENMELİ' | 'ÖZEL İNCELEMELİ' | 'bos'>('hepsi')
   const [compact, setCompact] = useState(false)
   // Üst şeritten seçilen kart: yalnız o kart görünür, diğerleri gizlenir (DOM'da kalır; veri akışı değişmez)
   const [selected, setSelected] = useState<string | null>(null)
@@ -62,9 +62,10 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
     if (k.result.durum === 'ETKEN') return 'border-[#c40000] bg-d-etken text-white'
     if (k.result.durum === 'İNCELENMELİ') return 'border-[#0088c0] bg-d-incelenmeli text-white'
     if (k.result.durum === 'ETKEN DEĞİL') return 'border-[#6fae2e] bg-d-degil text-lacivert'
+    if (k.result.durum === 'ÖZEL İNCELEMELİ') return 'border-[#66799a] bg-d-ozel text-white'
     return 'border-krem-200 bg-krem text-lacivert'
   }
-  const stats = { etken: cards.filter((k) => k.result.durum === 'ETKEN').length, inc: cards.filter((k) => k.result.durum === 'İNCELENMELİ').length, bos: cards.filter((k) => !k.result.durumSecimi).length }
+  const stats = { etken: cards.filter((k) => k.result.durum === 'ETKEN').length, inc: cards.filter((k) => k.result.durum === 'İNCELENMELİ').length, ozel: cards.filter((k) => k.result.durum === 'ÖZEL İNCELEMELİ').length, bos: cards.filter((k) => !k.result.durumSecimi).length }
   // İnceleme Durumu seçilmiş, derecesi seçilmemiş kartlar: 22.12.2026'dan önce doldurulan dosyalarda durum derece seçilene dek boştur
   const bekleyen = cards.filter((k) => dereceBekliyor(k.result)).length
   const dereceli = meta?.template === 'st02' || (cards.length > 0 && cards.every((k) => k.result.durumGirdisi === 'derece'))
@@ -77,7 +78,7 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
           ? `${defs.length} inceleme kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. Her kartta Veri Girişi'nden gelen durumu kontrol edin, nedensellik derecesini seçin (kartın durumu buna göre ETKEN / İNCELENMELİ / ETKEN DEĞİL olur), gerekirse tespit, mütalaa ve sorumlu ekleyin.`
           : `${defs.length} etken kartı${perEntity ? ` · ${ek?.singular} ${n} / ${count}` : ''}. Her kart tek şablondan, kütüphane verisiyle üretilir.`}
         actions={<>
-          <div className="seg" data-rehber="kart-filtresi">{(['hepsi', 'ETKEN', 'İNCELENMELİ', 'bos'] as const).map((f) => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'hepsi' ? `Hepsi ${cards.length}` : f === 'bos' ? `Boş ${stats.bos}` : `${f} ${f === 'ETKEN' ? stats.etken : stats.inc}`}</button>)}</div>
+          <div className="seg" data-rehber="kart-filtresi">{(['hepsi', 'ETKEN', 'İNCELENMELİ', 'ÖZEL İNCELEMELİ', 'bos'] as const).map((f) => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'hepsi' ? `Hepsi ${cards.length}` : f === 'bos' ? `Boş ${stats.bos}` : `${f} ${f === 'ETKEN' ? stats.etken : f === 'İNCELENMELİ' ? stats.inc : stats.ozel}`}</button>)}</div>
           <Toggle checked={compact} onChange={setCompact} label={<span className="text-xs">Sıkışık</span>} />
           {kind === 'araclar' && count > 1 && <Toggle checked={compare} onChange={setCompare} label={<span className="text-xs">Yan yana (Araç 1 / Araç 2)</span>} />}
         </>} />

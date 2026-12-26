@@ -166,6 +166,11 @@ Kartlardaki **6. Somut tespitler** ve **8. Tedbir alma durumu** listeleri kullan
 - Durumu belirleyen seçim bütün kartlarda Tanım'ın yanında, telefonda altındadır (`src/components/DurumSecimi.tsx`).
 - Kart sırası, kaldırılan / boşaltılan kartlar ve durum kuralı: `scripts/extract/urun_sahibi_kararlari.py`.
 
+## Nedensellik derecesi: Aranmadı → ÖZEL İNCELEMELİ
+Olayla illiyet bağına işaret eden bulgu olmadığı için araştırılmayan husus. Durumu gri **ÖZEL İNCELEMELİ**'dir (`st02` profili); ETKEN / İNCELENMELİ sayacına girmez, ek dosya, tespit yöntemi ve sorumlu istemez.
+- Raporda Rapor Önizleme › Durum filtresi › "ÖZEL İNCELEMELİ (Aranmadı)" ile gösterilir / gizlenir; "Aranmadı kartları" ayarı bu kartlara uygulanmaz.
+- Hazır mütalaa: "Sürücü …’ün … yönünden bu kazada etken olmadığı kanaatine varılmakla birlikte … kesin kanaat bildirilememiştir."; ad, plaka ve başlık dosyadan gelir (`src/lib/mutalaaTaslagi.ts › arastirilmadi`).
+
 ## Rapor türü → sistem düzeni (kaza tutanağı)
 Sistemin düzenini Giriş'teki **rapor türü** belirler; kararın tek yeri `src/lib/raporTuru.ts`. Adında "TUTANAK" geçen tür tutanak düzenini açar, öteki bütün türler rapor düzenindedir.
 - Giriş'te mahkeme / bilirkişi alanları yerine trafik büro, tutanak no, personel ve sicil no (`dosya.trafikBuro / tutanakNo / tutanakPersoneli / tutanakSicilNo`); öteki alanların kaydı silinmez.

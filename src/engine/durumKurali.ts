@@ -10,6 +10,19 @@ import type { CaseData } from '@/model/case'
 import type { EngineSettings, FactorDef, FactorResult, StatusProfile } from './types'
 import { eqTR } from './excel-compat'
 
+/**
+ * 26.12.2026: nedensellik derecesi "Aranmadı" — olayla illiyet bağına işaret eden bulgu bulunmadığı için araştırılmayan husus.
+ * Durumu ÖZEL İNCELEMELİ'dir (gri); raporda kendi durum filtresi vardır. Belirlenemedi'den farkı: orada araştırma yapılmış, veri yetmemiştir.
+ */
+export const ARANMADI_DERECESI = {
+  ad: 'Aranmadı',
+  teknikTanim: 'Olayla illiyet bağı bulunduğuna işaret eden bir bulguya rastlanmadığından araştırılmamıştır',
+  uygulama: 'İlliyet bağının bulunmadığı yönünde kesin bir tespit niteliği taşımaz',
+}
+export const OZEL_INCELEMELI = 'ÖZEL İNCELEMELİ'
+/** Kartta seçilebilen dereceler. "Aranmadı", karttan önce eklenmiş etkenlerde ve yöneticinin eski listesinde yoksa sona eklenir. */
+export const dereceSecenekleri = (adlar: readonly string[]): string[] => (adlar.some((x) => eqTR(x, ARANMADI_DERECESI.ad)) ? [...adlar] : [...adlar, ARANMADI_DERECESI.ad])
+
 export type DurumGirdisi = FactorResult['durumGirdisi']
 export const profilGirdisi = (p: Pick<StatusProfile, 'input'> | undefined): DurumGirdisi => (p?.input === 'nedensellikDerecesi' ? 'derece' : 'inceleme')
 
@@ -33,6 +46,7 @@ export const oncekiKuralMi = (c: Pick<CaseData, 'rapor'>): boolean => c.rapor?.d
 export const dereceBekliyor = (r: Pick<FactorResult, 'durumGirdisi' | 'durumSecimi' | 'incelemeDurumu' | 'st02'>): boolean =>
   r.durumGirdisi === 'derece' && !r.st02 && !r.durumSecimi && !!r.incelemeDurumu
 
-/** "Aranmadı" kartı raporda kısa / gizli tutulur; durumu derece belirleyen kart ETKEN ya da İNCELENMELİ ise yine tam yazılır */
+/** "Aranmadı" kartı raporda kısa / gizli tutulur; durumu derece belirleyen kart ETKEN ya da İNCELENMELİ ise yine tam yazılır.
+ *  ÖZEL İNCELEMELİ kartı bu ayar değil raporun durum filtresi gösterir / gizler. */
 export const aranmadiKarti = (r: Pick<FactorResult, 'durumGirdisi' | 'incelemeDurumu' | 'durum'>): boolean =>
-  eqTR(r.incelemeDurumu, 'Aranmadı') && !(r.durumGirdisi === 'derece' && ['ETKEN', 'İNCELENMELİ'].includes(r.durum))
+  eqTR(r.incelemeDurumu, 'Aranmadı') && !(r.durumGirdisi === 'derece' && ['ETKEN', 'İNCELENMELİ', OZEL_INCELEMELI].includes(r.durum))
