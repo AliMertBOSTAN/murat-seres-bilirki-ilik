@@ -1,4 +1,5 @@
 /** Kavşak Analizi arayüzü: Veri Girişi blokları (dosya / araç / yaya), kavşak önizlemesi (SVG), modül sayfası, rapor bölümü. */
+import { DolduranYazisi } from '@/components/DolduranYazisi'
 import { modulAlanAciklamasi } from '@/content/modulAlanAciklamalari'
 import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { useMemo } from 'react'
@@ -206,7 +207,7 @@ export function KavsakSayfasi({ manifestAd, aciklama }: { manifestAd: string; ac
       <section className="kart p-4">
         <h3 className="mb-2 font-semibold text-lacivert">Detay inceleme kayıtları</h3>
         <div className="grid gap-3 md:grid-cols-2">{INCELEME_ALANLARI.map((f) => (
-          <Field key={f.key} label={f.label} bilgi={modulAlanAciklamasi('kavsak', f.key)} hint={f.ipucu}><TextArea rows={f.key === 'degerlendirme' ? 4 : 2} value={String(v.inceleme?.[f.key] ?? '')} onChange={(x) => setField(`modules.kavsak.inceleme.${f.key}`, x)} placeholder={f.ipucu} /></Field>))}</div>
+          <Field key={f.key} label={<DolduranYazisi>{f.label}</DolduranYazisi>} bilgi={modulAlanAciklamasi('kavsak', f.key)} hint={f.ipucu}><TextArea rows={f.key === 'degerlendirme' ? 4 : 2} value={String(v.inceleme?.[f.key] ?? '')} onChange={(x) => setField(`modules.kavsak.inceleme.${f.key}`, x)} placeholder={f.ipucu} /></Field>))}</div>
         <p className="mt-2 text-[11px] text-gri">Öneriler 2.27 Kavşak yapısı, 2.23.5 Işıklı kontrollü yol ve 2.17 Kör nokta kartlarında ve sürücü normatif kurallarında görünür; bilirkişi onayı olmadan yazılmaz.</p>
       </section>
     </div>

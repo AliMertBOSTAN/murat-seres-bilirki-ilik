@@ -1,4 +1,5 @@
 /** Emniyet Kemeri İncelemesi arayüzü: kişi başına form (Veri Girişi ve modül sayfasında aynı), sonuç özeti, rapor blokları. */
+import { DolduranYazisi } from '@/components/DolduranYazisi'
 import { Link } from 'react-router-dom'
 import type { CaseData } from '@/model/case'
 import { useCaseStore } from '@/store/caseStore'
@@ -42,7 +43,7 @@ export function KemerFormu({ tur, idx, sayfada = false }: { tur: KisiTuru; idx: 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {tur === 'yolcular' && <>
           <Field label="Kişi"><Select options={DURUMLAR.map((d) => ({ value: d.id, label: d.ad }))} value={s.durum} onChange={(v) => yaz({ durum: (v || undefined) as KemerVeri['durum'] })} aria-label="Kişi" /></Field>
-          <Field label="Oturduğu koltuk"><Select options={KOLTUKLAR.filter((k) => k.id !== 'surucu').map((k) => ({ value: k.id, label: k.ad }))} value={s.veri.koltuk ?? ''} onChange={(v) => yaz({ koltuk: (v || undefined) as KemerVeri['koltuk'] })} aria-label="Oturduğu koltuk" /></Field>
+          <Field label="Oturduğu koltuk"><Select options={KOLTUKLAR.filter((k) => k.id !== 'surucu').map((k) => ({ value: k.id, label: k.ad }))} value={s.veri.koltuk ?? ''} placeholder={s.koltukBelli && !s.veri.koltuk ? `Veri Girişi'nden: ${s.koltuk.ad}` : undefined} onChange={(v) => yaz({ koltuk: (v || undefined) as KemerVeri['koltuk'] })} aria-label="Oturduğu koltuk" /></Field>
           {s.durum === 'cocuk' && <Field label="Çocuk koltuğu grubu"><Select options={[...COCUK_GRUPLARI]} value={s.veri.cocukGrubu ?? ''} onChange={(v) => yaz({ cocukGrubu: v || undefined })} aria-label="Çocuk koltuğu grubu" /></Field>}
         </>}
         <Field label="İnceleme yöntemi"><Select options={[...KONTROL_YONTEMLERI]} value={s.veri.yontem ?? ''} onChange={(v) => yaz({ yontem: v || undefined })} aria-label="İnceleme yöntemi" /></Field>
@@ -63,7 +64,7 @@ export function KemerFormu({ tur, idx, sayfada = false }: { tur: KisiTuru; idx: 
         </div>
       </details>
       <div className="mt-3 grid gap-3 sm:grid-cols-[16rem_1fr]" data-rehber="kemer-kanaat">
-        <Field label="Bilirkişi kanaati" hint="Siz seçersiniz; cevaplardan kendiliğinden seçilmez."><Select options={[...KANAATLER]} value={s.kanaat ?? ''} onChange={(v) => yaz({ kanaat: v || undefined })} aria-label="Bilirkişi kanaati" /></Field>
+        <Field label={<DolduranYazisi>Bilirkişi kanaati</DolduranYazisi>} hint="Siz seçersiniz; cevaplardan kendiliğinden seçilmez."><Select options={[...KANAATLER]} value={s.kanaat ?? ''} onChange={(v) => yaz({ kanaat: v || undefined })} aria-label="Bilirkişi kanaati" /></Field>
         <Field label="Gerekçe / not"><TextArea rows={2} value={s.veri.not ?? ''} onChange={(v) => yaz({ not: v })} aria-label="Gerekçe / not" /></Field>
       </div>
       {s.veriVar && <KemerOzeti s={s} kisa={kemerKisileri(c).find((k) => k.tur === tur && k.index === idx)!.kisa} />}

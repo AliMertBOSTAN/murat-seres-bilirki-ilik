@@ -2,7 +2,7 @@
  * Rapor türü → sistem düzeni. Seçilen rapor türü giriş sayfasını, menüyü, açık sayfaları ve çıktının biçimini belirler;
  * kararın tek yeri burasıdır. Yeni bir türün kendi düzeni olacaksa SistemDuzeni'ne eklenir. Tanınmayan her tür 'rapor'dur.
  *  - 'rapor': bilirkişi raporu / uzman görüşü (mahkeme şablonu ya da SERESLER düzeni)
- *  - 'tutanak': kolluğun kaza tutanağı; dolduran personeldir, mahkeme / bilirkişi / etken / kusur yoktur (lib/tutanak)
+ *  - 'tutanak': kolluğun kaza tutanağı; dolduran personeldir, mahkeme / bilirkişi / etken / kusur yoktur; hesap modülleri isteğe bağlıdır (lib/tutanak)
  */
 import type { CaseData } from '@/model/case'
 
@@ -14,9 +14,15 @@ export const sistemDuzeni = (c: Dosya): SistemDuzeni =>
   c.rapor?.tutanak !== false && /TUTANA[KĞ]/.test(String(c.dosya?.raporTuru ?? '').toLocaleUpperCase('tr-TR')) ? 'tutanak' : 'rapor'
 export const tutanakMi = (c: Dosya): boolean => sistemDuzeni(c) === 'tutanak'
 
-/** Tutanak düzeninde açık sayfalar; ötekiler (analiz, modül, sonuç, açıklamalar) Giriş'e yönlenir */
-const TUTANAK_YOLLARI = ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/rapor/onizleme', '/atama', '/hesabim', '/ayarlar']
-export const tutanakYoluAcik = (yol: string) => TUTANAK_YOLLARI.some((p) => yol === p || yol.startsWith(`${p}/`))
+/** Kaçınma ve kusur modülleri değerlendirmedir; tutanakta kapalıdır. Öteki hesap modülleri (26.12.2026) isteğe bağlı kullanılır. */
+export const tutanakModuluMu = (id: string) => !['kacinma-mutalaa', 'sorumluluk'].includes(id)
+const KAPALI_MODUL_YOLLARI = /^\/modul\/(kacinma|sorumluluk|sucun-nevi)(\/|$)/
+/** Modül metinlerindeki "Bilirkişi notu / kanaati / değerlendirmesi": tutanağı personel doldurur ("bilirkişi kanaati yerine geçmez" çekincesi durur) */
+export const dolduranMetni = (s: string) => s.replace(/(B|b)ilirkişi (?=(notu|kanaati|değerlendirmesi)(?! yerine))/g, (_, b: string) => (b === 'B' ? 'Personel ' : 'personel '))
+
+/** Tutanak düzeninde açık sayfalar; ötekiler (analiz, kaçınma, kusur, sonuç, açıklamalar) Giriş'e yönlenir */
+const TUTANAK_YOLLARI = ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/rapor/onizleme', '/atama', '/hesabim', '/ayarlar', '/modul']
+export const tutanakYoluAcik = (yol: string) => !KAPALI_MODUL_YOLLARI.test(yol) && TUTANAK_YOLLARI.some((p) => yol === p || yol.startsWith(`${p}/`))
 export const TUTANAK_KAPALI_SAYFA = 'Bu sayfa kaza tutanağında kullanılmaz. Analiz sayfaları için Giriş ve Kapak\'ta rapor türünü değiştirin.'
 
 /** Trafik büro seçenekleri: listedeki {İL} / {İLÇE} seçilen yerle doldurulur; yeri seçilmemiş kalıp gösterilmez */

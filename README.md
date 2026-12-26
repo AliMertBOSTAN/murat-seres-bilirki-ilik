@@ -175,7 +175,12 @@ Olayla illiyet bağına işaret eden bulgu olmadığı için araştırılmayan h
 Sistemin düzenini Giriş'teki **rapor türü** belirler; kararın tek yeri `src/lib/raporTuru.ts`. Adında "TUTANAK" geçen tür tutanak düzenini açar, öteki bütün türler rapor düzenindedir.
 - Giriş'te mahkeme / bilirkişi alanları yerine trafik büro, tutanak no, personel ve sicil no (`dosya.trafikBuro / tutanakNo / tutanakPersoneli / tutanakSicilNo`); öteki alanların kaydı silinmez.
 - Veri Girişi'nde "Taraflar ve Görevlendirme" gizlidir; **Rapora çevir** düğmesi (`src/components/RaporaCevir.tsx`) aynı dosyayı bilirkişi raporu yapar ve bu sekmeyi açar.
-- Menüde yalnız veri sayfaları ve Tutanak Önizleme vardır; analiz yolları Giriş'e yönlenir. Çıktının içeriği `src/lib/tutanak.ts` (A4, Word, UYAP ortak).
+- Hesap modülleri (güneş, görüş / fren izi / hız, istatistik, ayna, kavşak, iz, kemer, sürücü) isteğe bağlıdır; sonuçları tutanağa yalnız önizlemede işaretlenirse yazılır. Kaçınma ve kusur kapalıdır.
+- Analiz yolları Giriş'e yönlenir.
+
+### Veri Girişi → modüller
+
+Modülün kendi alanı doluysa o geçerlidir; boşsa Veri Girişi'ndeki değer kullanılır ve kaynağı gösterilir. Araç hızı ve fren izi `src/engine/aracOlcu.ts` ile okunur ("70", "70,5", "70 km/sa"; aralık okunmaz). Kusur puanını etkileyen normatif araç hızı kendiliğinden doldurulmaz. Çıktının içeriği `src/lib/tutanak.ts` (A4, Word, UYAP ortak).
 - Trafik büro önerileri: Ayarlar › Listeler › Trafik büro müdürlüğü (`{İL}`, `{İLÇE}` yer tutucuları).
 
 ## Sorumluluk Puanlaması modülü

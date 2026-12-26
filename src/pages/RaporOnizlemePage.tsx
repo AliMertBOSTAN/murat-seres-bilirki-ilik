@@ -6,6 +6,7 @@ import { bicimYaz, type Parca } from '@/lib/yaziBicimi'
 import { bicimi, bilirkisiSatirlari, EK_BILIRKISI_BOLUMU, EK_BILIRKISI_YOLU, satirYaz } from '@/lib/ekBilirkisi'
 import { BELGE_BASLIGI, belgeBasligiVar } from '@/lib/belgeBasligi'
 import { raporBasligi } from '@/lib/mahkeme'
+import { kacinmaOlcusu } from '@/modules/kacinma-mutalaa/compute'
 import { kusurGirildi, type SorumlulukVeri } from '@/modules/sorumluluk/compute'
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { kartSayfalari, type SayfaOlcumu } from '@/lib/sayfalama'
@@ -43,7 +44,7 @@ import { useEkUrl } from '@/components/EkListesi'
 import { boyutMetni } from '@/lib/ekler'
 import { tutanakMi } from '@/lib/raporTuru'
 import { RaporaCevir } from '@/components/RaporaCevir'
-import { TUTANAK_BOLUMLERI, tutanakEksikleri, tutanakSayfaBasi } from '@/lib/tutanak'
+import { TUTANAK_BOLUMLERI, tutanakEksikleri, tutanakModulleri, tutanakSayfaBasi } from '@/lib/tutanak'
 import { raporGorselleri } from '@/lib/ekDepo'
 import { NormatifRaporBlok } from '@/components/NormatifPanel'
 import type { EvaluatedCard } from '@/engine/selectors'
@@ -194,10 +195,11 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const etkinModuller = raporModulleri(settings)
   /** Mahkeme şablonu mu, mahkemeden bağımsız kendi düzeni mi (dosyada saklanır: rapor.sablon) */
   const mahkeme = mahkemeSablonuMu(c)
-  /** Kaza tutanağı: kendi bölümleri ve eksik listesi vardır; kart, modül ve mütalaa yoktur (lib/tutanak) */
+  /** Kaza tutanağı: kendi bölümleri ve eksik listesi vardır; kart ve mütalaa yoktur, modüller istenirse eklenir (lib/tutanak) */
   const tutanak = tutanakMi(c)
+  const tutanakEkModul = tutanak ? tutanakModulleri(c, settings) : []
   const baslikVar = belgeBasligiVar(c)
-  const tumBolumIdleri = tutanak ? [...TUTANAK_BOLUMLERI.map((b) => b.id as string), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id] : [...SABIT_BOLUMLER.map((b) => b.id), ...VERI_BOLUMLERI.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, EK_BILIRKISI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
+  const tumBolumIdleri = tutanak ? [...TUTANAK_BOLUMLERI.map((b) => b.id as string), ...tutanakEkModul.map((m) => m.id), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id] : [...SABIT_BOLUMLER.map((b) => b.id), ...VERI_BOLUMLERI.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, EK_BILIRKISI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
   const tumKartAnahtarlari = groups.flatMap((x) => x.cards.map((k) => keyOf(k.def.id, k.entityIndex)))
   const setHaric = (next: Set<string>) => setField('rapor.haricKartlar', [...next])
   const toggleKart = (k: EvaluatedCard, on: boolean) => { const next = new Set(haric); const key = keyOf(k.def.id, k.entityIndex); if (on) next.delete(key); else next.add(key); setHaric(next) }
@@ -497,6 +499,11 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
                   {raporaGirenAranmadilar(c).length > 0 && <li><BolumKutusu checked={dahil(ARANMADI_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${ARANMADI_BOLUMU.id}`, v)} label={ARANMADI_BOLUMU.label} /></li>}
                   {ekAdayVar && <li><BolumKutusu checked={dahil(EKLER_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${EKLER_BOLUMU.id}`, v)} label={EKLER_BOLUMU.label} /></li>}
                 </ul>
+                {tutanakEkModul.length > 0 && <div className="mt-3" data-testid="tutanak-modulleri">
+                  <div className="etiket mb-1">Modül sonuçları (isteğe bağlı)</div>
+                  <ul className="space-y-1 text-sm">{tutanakEkModul.map((m) => <li key={m.id}><BolumKutusu checked={bolumler[m.id] === true} onChange={(v) => setField(`rapor.bolumler.${m.id}`, v)} label={m.baslik} /></li>)}</ul>
+                  <p className="mt-1 text-[11px] text-gri">İşaretlemediğiniz modül sonucu tutanağa yazılmaz.</p>
+                </div>}
                 <p className="mt-3 text-[11px] text-gri">Boş bölümler tutanağa yazılmaz. Kazanın oluşunu, başlığının altındaki + ile önizlemede yazabilirsiniz.</p>
               </> : <>
               <DurumFiltresi cards={groups.flatMap((x) => x.cards)} haric={haricDurum} onToggle={toggleDurum} onYalniz={yalnizDurum} onHepsi={() => setField('rapor.haricDurumlar', [])} />
@@ -648,9 +655,9 @@ function eksikleriBul(c: CaseData, labels: string[], dahil: (id: string) => bool
     if (m.manifest.id === 'kacinma-mutalaa') {
       const md = (c.modules['kacinma-mutalaa'] ?? {}) as { suruculer?: { aldigiYol?: unknown; yolunZamani?: unknown; temelKusurPuani?: unknown }[] }
       c.suruculer.forEach((_, i) => {
-        const s = md.suruculer?.[i] ?? {}
-        ekle(`kacinma:y${i}`, 'hata', `Kaçınma: Sürücü ${i + 1} aldığı yol (y)`, '/modul/kacinma', s.aldigiYol)
-        ekle(`kacinma:t${i}`, 'hata', `Kaçınma: Sürücü ${i + 1} yolun zamanı (t)`, '/modul/kacinma', s.yolunZamani)
+        const s = md.suruculer?.[i] ?? {}, o = kacinmaOlcusu(s, c.suruculer[i])
+        ekle(`kacinma:y${i}`, 'hata', `Kaçınma: Sürücü ${i + 1} aldığı yol (y)`, '/modul/kacinma', o.kamera ? o.y : s.aldigiYol)
+        ekle(`kacinma:t${i}`, 'hata', `Kaçınma: Sürücü ${i + 1} yolun zamanı (t)`, '/modul/kacinma', o.kamera ? o.t : s.yolunZamani)
         ekle(`kacinma:kusur${i}`, 'hata', `Kaçınma: Sürücü ${i + 1} temel kusur puanı`, '/modul/kacinma', s.temelKusurPuani)
       })
     }

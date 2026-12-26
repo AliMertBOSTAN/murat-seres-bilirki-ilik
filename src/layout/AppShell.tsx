@@ -21,7 +21,7 @@ import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
 import { mahkemeTamAdi } from '@/lib/mahkeme'
 import { Rehber, SayfaRehberi } from '@/components/Rehber'
 import { raporMenusu, type NavItem } from '@/layout/raporMenusu'
-import { TUTANAK_KAPALI_SAYFA, tutanakMi, tutanakYoluAcik } from '@/lib/raporTuru'
+import { TUTANAK_KAPALI_SAYFA, tutanakMi, tutanakModuluMu, tutanakYoluAcik } from '@/lib/raporTuru'
 
 interface NavGroup { title: string; items: NavItem[] }
 
@@ -96,12 +96,13 @@ export function AppShell() {
   const modulAdi = (ad: string) => ad.replace(/\s*\((Sayfa \d+|Solar Glare)\)\s*$/i, '').replace(/\s+Modülü$/i, '').trim()
   const taslakGruplar = GROUP_META.filter((g) => g.count === g.drafts).map((g) => g.group)
   const veriGirisi = veriGirisiMi(user)
-  // Kaza tutanağı: yalnız veri sayfaları ve tutanağın önizlemesi (lib/raporTuru)
+  // Kaza tutanağı: veri sayfaları, isteğe bağlı hesap modülleri ve tutanağın önizlemesi (lib/raporTuru)
   const tutanak = tutanakMi(c)
   const dosyaGrubu: NavGroup = { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş ve Kapak' }, { to: '/dosya/veri', label: 'Veri Girişi' }, { to: '/dosya/ekler', label: 'Fotoğraflar ve Ekler' }] }
   // Veri girişi rolü: yalnız veri girişi sayfaları + Bilirkişiye Ata (bkz. lib/yetki)
   const groups: NavGroup[] = veriGirisi ? [dosyaGrubu, { title: 'Atama', items: [{ to: '/atama', label: 'Bilirkişiye Ata ve Atadıklarım' }] }] : tutanak ? [
     dosyaGrubu,
+    { title: 'Modüller (isteğe bağlı)', items: MODULES.filter((m) => tutanakModuluMu(m.id) && settings.enabledModules.includes(m.id)).map((m) => ({ to: m.pages[0].route, label: modulAdi(m.name) })) },
     { title: 'Kontrol ve Çıktı', items: [{ to: '/rapor/onizleme', label: 'Tutanak Önizleme' }, ...(isAdmin ? [{ to: '/ayarlar', label: 'Ayarlar' }] : [])] },
   ] : [
     dosyaGrubu,

@@ -1,6 +1,6 @@
 /**
  * Kaza tutanağının içeriği (rapor türü tutanak ise; lib/raporTuru). Ortak rapor planını (RaporBolumu) kurar; A4 önizleme,
- * Word ve UYAP aynı planı çizer. Yalnız Veri Girişi'ndeki tespitler yazılır: etken, kusur, mütalaa, mahkeme ve bilirkişi yoktur.
+ * Word ve UYAP aynı planı çizer. Veri Girişi'ndeki tespitler ve istenirse hesap modüllerinin sonuçları yazılır: etken, kusur, mütalaa, mahkeme ve bilirkişi yoktur.
  */
 import { FACTOR_BY_ID, INPUT_FIELDS } from '@/content'
 import { alanEtiketi, cumleDuzeni } from '@/content/alanEtiketleri'
@@ -10,8 +10,10 @@ import { getPath, setPath } from '@/engine/path'
 import { kosulSecimEslesir } from '@/engine/selectors'
 import { BIRLESEN_ALANLAR, ENTITY_KINDS, type CaseData } from '@/model/case'
 import type { RaporBlok } from '@/modules/types'
+import type { Settings } from '@/store/settingsStore'
 import { ekYazilariBagla, satirlariDuzelt } from './onizlemeDuzeni'
-import { bolumDahil, EKLER_BOLUMU, raporEkleri, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
+import { bolumDahil, EKLER_BOLUMU, raporEkleri, raporModulleri, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
+import { dolduranMetni, tutanakModuluMu } from './raporTuru'
 import { veriTablolari } from './veriTablolari'
 
 /** Önizlemede açılıp kapanan bölümler. Kimlikler rapor düzenininkinden ayrıdır: tür değişince öteki seçim bozulmaz. */
@@ -87,8 +89,26 @@ function aranmayanlarsiz(c: CaseData): CaseData {
   return k
 }
 
+/** Uzun tablo A4 sayfasını taşırmasın diye bölünür */
+const TABLO_SATIRI = 18
+const tablolariBol = (b: RaporBlok): RaporBlok[] => (b.tur !== 'tablo' || b.satirlar.length <= TABLO_SATIRI ? [b]
+  : Array.from({ length: Math.ceil(b.satirlar.length / TABLO_SATIRI) }, (_, i) => ({ ...b, satirlar: b.satirlar.slice(i * TABLO_SATIRI, (i + 1) * TABLO_SATIRI) })))
+const metinleriCevir = <T,>(x: T): T => (typeof x === 'string' ? dolduranMetni(x) : Array.isArray(x) ? x.map(metinleriCevir) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, metinleriCevir(v)])) : x) as T
+/**
+ * Verisi girilmiş hesap modülleri. Tutanağa yalnız önizlemede işaretlenirse yazılır (`bolumler[id] === true`): hesap sonucu resmî
+ * tutanağa kendiliğinden girmez. Kaçınma ve kusur yoktur; sürücü yaşı / cinsiyeti / boyu modülünün metni mütalaa olduğundan yazılmaz.
+ */
+export function tutanakModulleri(c: CaseData, settings: Settings): { id: string; baslik: string; bloklar: RaporBlok[] }[] {
+  const s = { ...settings, kavsak: { ...settings.kavsak, kusurAtfi: false } }
+  return raporModulleri(settings).filter((m) => tutanakModuluMu(m.manifest.id) && m.manifest.id !== 'surucu-fizyo' && m.raporModeli && (m.rapordaMi?.(c, s) ?? true)).flatMap((m) => {
+    const bloklar = metinleriCevir(m.raporModeli!(c, s)).filter((b) => b.tur !== 'baslik').flatMap(tablolariBol)
+    // Verisi olmayan modül yalnız "girilmemiştir" açıklaması üretir; tablo yoktur
+    return bloklar.some((b) => b.tur === 'tablo') ? [{ id: `tut-modul-${m.manifest.id}`, baslik: m.manifest.reportSections![0].title, bloklar }] : []
+  })
+}
+
 /** Tutanağın bölüm planı: boş bölüm yazılmaz; "Kazanın oluşu" başlığı önizlemede elle yazılabilsin diye hep durur */
-export function tutanakPlani(c: CaseData, secim: RaporSecimi, uretim: Date): RaporBolumu[] {
+export function tutanakPlani(c: CaseData, settings: Settings, secim: RaporSecimi, uretim: Date): RaporBolumu[] {
   const out: RaporBolumu[] = [{ tur: 'tutanak-baslik', satirlar: tutanakBasligi(c) }]
   const k = kimlik(c), veri = aranmayanlarsiz(c)
   if (k.length) out.push({ tur: 'blok', bloklar: tablo(c, 'kimlik', null, k) })
@@ -99,6 +119,10 @@ export function tutanakPlani(c: CaseData, secim: RaporSecimi, uretim: Date): Rap
     if (!bloklar.length && b.id !== 'tut-olus') continue
     out.push({ tur: 'ana', id: b.id, baslik: `${++no}. ${b.baslik}` })
     if (bloklar.length) out.push({ tur: 'blok', bloklar })
+  }
+  for (const x of tutanakModulleri(veri, settings)) {
+    if (secim.bolumler[x.id] !== true) continue
+    out.push({ tur: 'ana', id: x.id, baslik: `${++no}. ${x.baslik.toLocaleUpperCase('tr-TR')}` }, { tur: 'blok', bloklar: x.bloklar })
   }
   if (bolumDahil(secim.bolumler, ARANMADI_BOLUMU.id)) {
     const x = raporaGirenAranmadilar(c).filter((s) => !/^(taraflar|bilirkisi|gorevlendirme)\./.test(s.yol) && !tutanakDisiAlan(s.yol))

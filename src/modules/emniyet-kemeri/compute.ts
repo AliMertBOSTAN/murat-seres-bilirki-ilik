@@ -6,7 +6,7 @@
  */
 import type { CaseData } from '@/model/case'
 import { aracAdi, surucununAraci } from '@/engine/aracSurucu'
-import { BASAMAKLAR, BOLUMLER, BULGULAR, DURUM_BOLUMLERI, DURUMLAR, KANAATLER, KOLTUKLAR, type BolumId, type Bulgu, type Cevap, type Kanaat, type KemerVeri, type KisiDurumu, type KisiTuru, type Soru } from './alanlar'
+import { BASAMAKLAR, BOLUMLER, BULGULAR, DURUM_BOLUMLERI, DURUMLAR, KANAATLER, KOLTUKLAR, type BolumId, type Bulgu, type Cevap, type Kanaat, type KemerVeri, type KisiDurumu, type KisiTuru, type KoltukId, type Soru } from './alanlar'
 
 export const cevap = (v: unknown): Cevap | undefined => { const s = String(v ?? '').trim().toLocaleLowerCase('tr-TR'); return s === 'evet' ? 'Evet' : s === 'hayır' ? 'Hayır' : s === 'belirlenemedi' || s === 'belirsiz' ? 'Belirlenemedi' : undefined }
 export const kemerVerisi = (c: Pick<CaseData, KisiTuru>, tur: KisiTuru, i: number): KemerVeri => ((c[tur][i] as Record<string, unknown> | undefined)?.kemer ?? {}) as KemerVeri
@@ -15,7 +15,7 @@ export interface BolumSonucu { id: BolumId; baslik: string; tur: 'sistem' | 'bic
 export type SistemDurumu = 'kusurlu' | 'saglam' | 'eksik' | 'bos'
 export type BulguSonucu = 'kullanilmis' | 'kullanilmamis' | 'celiskili' | 'yok'
 export interface KemerSonucu {
-  tur: KisiTuru; index: number; veri: KemerVeri; durum: KisiDurumu; koltuk: (typeof KOLTUKLAR)[number]; veriVar: boolean
+  tur: KisiTuru; index: number; veri: KemerVeri; durum: KisiDurumu; koltuk: (typeof KOLTUKLAR)[number]; koltukBelli: boolean; veriVar: boolean
   bolumler: BolumSonucu[]; sistem: SistemDurumu; sistemKusurlari: Soru[]; bicimKusurlari: Soru[]
   lehte: Bulgu[]; aleyhte: Bulgu[]; bulgu: BulguSonucu
   kanaat: Kanaat | undefined; uyarilar: string[]
@@ -23,10 +23,19 @@ export interface KemerSonucu {
 export const basamak = (puan: number) => BASAMAKLAR.find((b) => puan <= b.enCok)!.ad
 export const koltukMetni = (t: string, k: KemerSonucu['koltuk']) => t.replace('{iz}', k.iz).replace('{temas}', k.temas)
 
+/** Veri Girişi'ndeki "yolcunun araçta bulunduğu yer" yazısından otomobil koltuğu; açık değilse (ör. "arka", otobüs) seçilmez */
+export function koltukOku(v: unknown): KoltukId | undefined {
+  const s = String(v ?? '').toLocaleLowerCase('tr-TR'), sag = s.includes('sağ'), sol = s.includes('sol'), on = /(^|[^a-zçğıöşü])ön/.test(s), arka = s.includes('arka'), orta = s.includes('orta')
+  if (/otobüs|minibüs|kasa|ayakta/.test(s) || (on && arka) || (sag && sol)) return undefined
+  if (arka) return orta && !sag && !sol ? 'ortaArka' : orta ? undefined : sag ? 'sagArka' : sol ? 'solArka' : undefined
+  return on && sag && !orta ? 'sagOn' : undefined
+}
+
 export function kemerHesapla(c: Pick<CaseData, KisiTuru>, tur: KisiTuru, index: number): KemerSonucu {
   const veri = kemerVerisi(c, tur, index), cv = veri.cevaplar ?? {}
   const durum: KisiDurumu = tur === 'yolcular' && DURUMLAR.some((d) => d.id === veri.durum) ? veri.durum! : 'yetiskin'
-  const koltuk = KOLTUKLAR.find((k) => k.id === (tur === 'suruculer' ? 'surucu' : veri.koltuk ?? 'sagOn')) ?? KOLTUKLAR[1]
+  const yer = tur === 'yolcular' ? koltukOku((c[tur][index] as Record<string, unknown> | undefined)?.aractaYer) : undefined
+  const koltuk = KOLTUKLAR.find((k) => k.id === (tur === 'suruculer' ? 'surucu' : veri.koltuk ?? yer ?? 'sagOn')) ?? KOLTUKLAR[1]
   const bolumler = DURUM_BOLUMLERI[durum].map((id): BolumSonucu => {
     const b = BOLUMLER[id], sorular = b.sorular.map((soru) => { const x = cevap(cv[soru.id]); return { soru, cevap: x, kusurlu: x === soru.risk } }), kusurlar = sorular.filter((x) => x.kusurlu).map((x) => x.soru)
     return { id, baslik: b.baslik, tur: b.tur, sorular, cevaplanan: sorular.filter((x) => x.cevap).length, kusurlar, puan: kusurlar.length ? kusurlar.reduce((t, q) => t + q.puan, 0) / kusurlar.length : null }
@@ -49,8 +58,8 @@ export function kemerHesapla(c: Pick<CaseData, KisiTuru>, tur: KisiTuru, index: 
   if (kanaat === 'Kullanılmadı' && bolumler.some((b) => b.tur === 'bicim' && b.sorular.some((x) => x.cevap && x.cevap !== 'Belirlenemedi'))) uyarilar.push('Kemer takılmadıysa kullanım biçimi soruları cevaplanamaz; “Belirlenemedi” yapın ya da boş bırakın.')
   if (sistem === 'kusurlu' && kanaat === 'Kullanılmadı') uyarilar.push('Kemer sistemi kusurlu: kullanılmamanın kişiden mi arızadan mı kaynaklandığını ayrıca değerlendirin.')
   if (cevap(cv.bAci) === 'Evet' && sistemKusurlari.some((q) => q.id === 'm2' || q.id === 'm6')) uyarilar.push('Kemer kazada kilitli kalmış olabilir: sarma / açılma kusuru kazadan önceki bir arıza sayılmayabilir.')
-  if (tur === 'yolcular' && !veri.koltuk && BULGULAR.some((b) => cv[b.id])) uyarilar.push('Koltuk seçilmedi; beden bulguları sağ ön koltuğa göre gösteriliyor.')
-  return { tur, index, veri, durum, koltuk, veriVar: Object.values(cv).some((x) => cevap(x)) || !!kanaat || !!String(veri.not ?? '').trim(), bolumler, sistem, sistemKusurlari, bicimKusurlari, lehte, aleyhte, bulgu, kanaat, uyarilar }
+  if (tur === 'yolcular' && !veri.koltuk && !yer && BULGULAR.some((b) => cv[b.id])) uyarilar.push('Koltuk seçilmedi; beden bulguları sağ ön koltuğa göre gösteriliyor.')
+  return { tur, index, veri, durum, koltuk, koltukBelli: tur === 'suruculer' || !!veri.koltuk || !!yer, veriVar: Object.values(cv).some((x) => cevap(x)) || !!kanaat || !!String(veri.not ?? '').trim(), bolumler, sistem, sistemKusurlari, bicimKusurlari, lehte, aleyhte, bulgu, kanaat, uyarilar }
 }
 
 export interface Kisi { tur: KisiTuru; index: number; ad: string; kisa: string }

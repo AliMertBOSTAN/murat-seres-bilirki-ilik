@@ -1,12 +1,16 @@
 import { describe, it, expect, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
+import * as XLSX from 'xlsx'
+import { sheetsToCase } from '@/lib/veriSablonu'
+import { effectiveFactors } from '@/engine/selectors'
 import { listItems, SAMPLE_CASE } from '@/content'
 import { evaluateAll, ozetHesapla } from '@/engine/selectors'
 import { belgeBasligiVar } from '@/lib/belgeBasligi'
 import { mahkemeSablonuMu, sablonluRaporPlani } from '@/lib/mahkemeSablonu'
 import { raporIstegi } from '@/lib/raporKayitlari'
 import { raporModeli } from '@/lib/raporModeli'
-import { ciktiAdi, trafikBuroSecenekleri, tutanakMi, tutanakYoluAcik } from '@/lib/raporTuru'
-import { tutanakEksikleri } from '@/lib/tutanak'
+import { ciktiAdi, dolduranMetni, trafikBuroSecenekleri, tutanakMi, tutanakYoluAcik } from '@/lib/raporTuru'
+import { tutanakEksikleri, tutanakModulleri } from '@/lib/tutanak'
 import { suretIcin } from '@/lib/veriTablolari'
 import { udfIcerigi } from '@/lib/udf'
 import { normalizeCase, type CaseData } from '@/model/case'
@@ -33,8 +37,8 @@ describe('Rapor türü → sistem düzeni', () => {
     expect(tutanakMi({ dosya: {} })).toBe(false)
   })
   it('analiz sayfaları kapalı, veri ve çıktı sayfaları açık', () => {
-    for (const y of ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/rapor/onizleme', '/ayarlar/listeler']) expect(tutanakYoluAcik(y), y).toBe(true)
-    for (const y of ['/sonuc', '/analiz/surucu/1', '/modul/sorumluluk', '/rapor/aciklamalar', '/rapor/bilirkisiler', '/bag-haritasi']) expect(tutanakYoluAcik(y), y).toBe(false)
+    for (const y of ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/rapor/onizleme', '/ayarlar/listeler', '/modul/kavsak', '/modul/gunes/hesap', '/modul/iz-analizi']) expect(tutanakYoluAcik(y), y).toBe(true)
+    for (const y of ['/sonuc', '/analiz/surucu/1', '/modul/sorumluluk', '/modul/kacinma', '/modul/kacinma/surucu', '/modul/sucun-nevi/yaya', '/rapor/aciklamalar', '/rapor/bilirkisiler', '/bag-haritasi']) expect(tutanakYoluAcik(y), y).toBe(false)
   })
   it('trafik büro önerileri seçilen il ve ilçeyle dolar; yer yoksa kalıp görünmez', () => {
     const l = listItems('trafik-buro')
@@ -75,6 +79,35 @@ describe('Tutanak çıktısı', () => {
     const e = tutanakEksikleri({ ...normalizeCase({}), dosya: { raporTuru: TUR } })
     expect(e.map((x) => x.id)).toEqual(expect.arrayContaining(['dosya.trafikBuro', 'dosya.tutanakPersoneli', 'kazaYeri.tarih']))
     expect(e.some((x) => /mahkeme|bilirkisi/.test(x.id))).toBe(false)
+  })
+})
+
+describe('Tutanakta isteğe bağlı modüller', () => {
+  const dolu = () => {
+    const { caseData } = sheetsToCase(XLSX, XLSX.read(readFileSync('ornek-dosyalar/SERES_ornek_dolu.xlsx'), { type: 'buffer', cellDates: true }), 'paket', effectiveFactors({ ...S, showLegacy: true }))
+    caseData.dosya.raporTuru = TUR
+    caseData.suruculer[0].kemer = { kanaat: 'Kullanılmadı', cevaplar: { m3: 'Hayır' } } as never
+    return caseData
+  }
+  it('verisi olan modül seçenek olur, işaretlenmeden tutanağa yazılmaz; işaretlenince numaralı bölüm olur', () => {
+    const c = dolu(), idler = tutanakModulleri(c, S).map((m) => m.id)
+    expect(idler).toEqual(expect.arrayContaining(['tut-modul-kavsak', 'tut-modul-emniyet-kemeri']))
+    const basliklar = (b: Record<string, boolean>) => model(c, b).flatMap((x) => (x.tur === 'baslik' ? [String(x.metin)] : []))
+    const once = basliklar({})
+    expect(once.some((x) => /KAVŞAK ANALİZİ|KEMER/.test(x))).toBe(false)
+    expect(basliklar({ 'tut-modul-kavsak': true })).toEqual([...once.filter((x) => /^\d/.test(x)), expect.stringMatching(/^\d+\. KAVŞAK ANALİZİ$/), ...once.filter((x) => !/^\d/.test(x))])
+  })
+  it('kaçınma, kusur ve sürücü mütalaası seçenek değildir; bütün seçenekler açıkken de mahkeme / mütalaa / bilirkişi notu yazılmaz', () => {
+    const c = dolu(), l = tutanakModulleri(c, S)
+    expect(l.some((m) => /kacinma|sorumluluk|surucu-fizyo/.test(m.id))).toBe(false)
+    const metin = JSON.stringify(model(c, Object.fromEntries(l.map((m) => [m.id, true])))).toLocaleLowerCase('tr-TR')
+    expect(metin).toContain('personel kanaati')
+    expect(metin).not.toMatch(/mütalaa|sayın mahkeme|kusur atf|bilirkişi (notu|kanaati(?! yerine)|değerlendirmesi)/)
+  })
+  it('boş dosyada modül seçeneği çıkmaz', () => expect(tutanakModulleri({ ...normalizeCase({}), dosya: { raporTuru: TUR } }, S)).toEqual([]))
+  it('modül etiketi personele çevrilir, çekince cümlesi durur', () => {
+    expect(dolduranMetni('Bilirkişi notu: x')).toBe('Personel notu: x')
+    expect(dolduranMetni('Resmî hız tespiti veya bilirkişi kanaati yerine geçmez')).toBe('Resmî hız tespiti veya bilirkişi kanaati yerine geçmez')
   })
 })
 

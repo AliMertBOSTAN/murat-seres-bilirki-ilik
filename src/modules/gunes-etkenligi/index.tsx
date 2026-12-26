@@ -43,7 +43,7 @@ export const manifest: ModuleManifest = {
 }
 
 export { computeGunes, type GunesCompute } from './compute'
-import { computeGunes } from './compute'
+import { computeGunes, gunesHizi } from './compute'
 
 const f1 = (x: number | undefined) => (x === undefined ? '—' : formatNumberTR(x, 2))
 
@@ -93,9 +93,9 @@ function GunesPage() {
               {c.araclar.map((a, i) => { const s = aracinSurucusu(c, i); return (
                 <div key={i} className="grid grid-cols-5 items-end gap-2 rounded-lg bg-krem p-2 text-xs">
                   <div className="font-semibold">{i + 1}. Araç<br /><span className="font-normal text-gri">{String(a.plaka ?? '')}</span></div>
-                  <Field label="Heading °"><TextInput type="number" value={a.seyirYonu as number | undefined} onChange={(v) => setField(`araclar[${i}].seyirYonu`, v === '' ? undefined : Number(v))} placeholder="0=K 90=D" /></Field>
-                  <Field label="Hız km/s"><TextInput type="number" value={a.hiz as number | undefined} onChange={(v) => setField(`araclar[${i}].hiz`, v === '' ? undefined : Number(v))} placeholder="50" /></Field>
-                  <Field label="t (s)"><TextInput disabled={s === null} title={s === null ? 'Aracın sürücüsü seçilmedi (Veri Girişi › Araçlar)' : surucuAdi(c, s)} value={(c.suruculer[s ?? -1]?.reaksiyonSuresi as string) ?? ''} onChange={(v) => setField(`suruculer[${s}].reaksiyonSuresi`, v)} placeholder={String(settings.gunes.varsayilanReaksiyon)} /></Field>
+                  <Field label="Heading °"><TextInput inputMode="decimal" value={a.seyirYonu as number | string | undefined} onChange={(v) => setField(`araclar[${i}].seyirYonu`, v || undefined)} placeholder="0=K 90=D" /></Field>
+                  <Field label="Hız km/s"><TextInput inputMode="decimal" aria-label={`${i + 1}. aracın hızı`} value={a.hiz as number | string | undefined} onChange={(v) => setField(`araclar[${i}].hiz`, v || undefined)} placeholder={formatNumberTR(gunesHizi(c, i, settings).hiz, 0)} /></Field>
+                  <Field label="t (s)"><TextInput disabled={s === null} title={s === null ? 'Aracın sürücüsü seçilmedi (Veri Girişi › Araçlar)' : surucuAdi(c, s)} value={(c.suruculer[s ?? -1]?.reaksiyonSuresi as string) ?? ''} onChange={(v) => setField(`suruculer[${s}].reaksiyonSuresi`, v)} placeholder={String(gunesHizi(c, i, settings).reaksiyon).replace('.', ',')} /></Field>
                   <Field label="Pitch °"><TextInput disabled={s === null} title={s === null ? 'Aracın sürücüsü seçilmedi (Veri Girişi › Araçlar)' : surucuAdi(c, s)} value={(c.suruculer[s ?? -1]?.bakisEgimi as string) ?? ''} onChange={(v) => setField(`suruculer[${s}].bakisEgimi`, v)} placeholder={String(settings.gunes.varsayilanPitch)} /></Field>
                 </div>
               ) })}

@@ -1,0 +1,30 @@
+import { test, expect } from '@playwright/test'
+
+/** Veri Girişi'nde yazılan araç hızı ve fren izi modüllerin kendi sayfalarında görünür */
+test('araç hızı ve fren izi modül sayfalarına geçer', async ({ page }) => {
+  await page.goto('/giris')
+  await page.getByLabel('Kullanıcı adı').fill('bilirkisi')
+  await page.getByLabel('Parola').fill('seres123')
+  await page.getByRole('button', { name: 'Giriş', exact: true }).click()
+  await page.waitForURL(/\/dosya\/giris$/)
+  await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
+  const git = (yol: string) => page.evaluate((y) => { window.history.pushState({}, '', y); window.dispatchEvent(new PopStateEvent('popstate')) }, yol)
+  await git('/dosya/veri#araclar[0].hiz')
+  const hiz = page.locator('[id="alan-araclar[].hiz"] input').first(), fren = page.locator('[id="alan-araclar[].frenUzunlugu"] input').first()
+  await hiz.fill('70,5')
+  await fren.fill('20 m')
+  await expect(page.getByTestId('gunes-hiz')).toContainText('70,5 km/sa')
+  await git('/modul/gorus-fren-hiz')
+  await expect(page.getByTestId('gfh-arac-hizi')).toContainText('70,5 km/sa')
+  // Örnek dosyada modüle 12 m girilmiş: modüldeki değer önceliklidir ve fark söylenir; boşaltılınca Araçlar'daki gelir
+  await expect(page.locator('#gfh')).toContainText("Araçlar'da 20 m, bu modülde 12 m")
+  await git('/dosya/veri#suruculer[0].gfh.frenIzi')
+  await page.locator('[id="alan-suruculer[].gfh.frenIzi"] input').first().fill('')
+  await git('/modul/gorus-fren-hiz')
+  await expect(page.locator('#gfh')).toContainText('20,00‡')
+  await page.screenshot({ path: 'test-results/veri-modul-gfh.png', fullPage: true })
+  await git('/modul/gunes/vaka')
+  await expect(page.getByLabel('1. aracın hızı')).toHaveValue('70,5')
+  await git('/modul/kacinma/surucu')
+  await expect(page.getByText("Veri Girişi'ndeki hız: 70,5 km/s")).toBeVisible()
+})

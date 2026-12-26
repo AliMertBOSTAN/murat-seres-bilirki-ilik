@@ -1,4 +1,5 @@
 /** Ayna Görüş Analizi arayüzü: Veri Girişi bloğu, şematik plan (SVG), sonuç paneli, rapor bölümü. */
+import { DolduranYazisi } from '@/components/DolduranYazisi'
 import { modulAlanAciklamasi } from '@/content/modulAlanAciklamalari'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
@@ -12,7 +13,7 @@ import { Badge, Field, Select, TextInput } from '@/ui/primitives'
 import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { KATEGORI_AD, type AynaAyar, type Etiket } from './ayar'
 import { AYNA_ALANLARI, AYNA_GRUP_BASLIK, AYNA_MODUL_ID, type AynaAlan } from './alanlar'
-import { aynaVerisi, duzlemler, fmt, kategoriBelirle, sinifEtiketi, sinifKutulari, type AynaAnalizi, type Kutu } from './compute'
+import { aynaVerisi, bagilHizOnerisi, duzlemler, fmt, kategoriBelirle, sinifEtiketi, sinifKutulari, type AynaAnalizi, type Kutu } from './compute'
 import { analizEt, aynaAyari, aynaRaporModeli } from './rapor'
 import { parseNumberTR } from '@/engine/excel-compat'
 
@@ -31,12 +32,27 @@ function AlanGirdisi({ a, idx, placeholder }: { a: AynaAlan; idx: number; placeh
   const setField = useCaseStore((s) => s.setField)
   return (
     <AranmaKutusu id={`alan-${a.path}`} path={path} etkili={a.key !== 'not'}>
-      <Field label={<span>{a.label}{a.birim ? <span className="font-normal text-gri"> ({a.birim})</span> : null}</span>} bilgi={modulAlanAciklamasi('ayna', a.key)} hint={a.ipucu}>
+      <Field label={<span><DolduranYazisi>{a.label}</DolduranYazisi>{a.birim ? <span className="font-normal text-gri"> ({a.birim})</span> : null}</span>} bilgi={modulAlanAciklamasi('ayna', a.key)} hint={a.ipucu}>
         {a.tur === 'secim'
           ? <Select options={[...(a.secenekler ?? [])]} value={v ?? ''} onChange={(x) => setField(path, x)} placeholder={placeholder ?? '— seçin —'} aria-label={a.label} />
           : <TextInput value={v ?? ''} onChange={(x) => setField(path, x)} inputMode={a.tur === 'sayi' ? 'decimal' : undefined} placeholder={placeholder} aria-label={a.label} />}
       </Field>
     </AranmaKutusu>
+  )
+}
+
+/** Araçların Veri Girişi'ndeki hızlarından bağıl hız; kullanıcı düğmeye basınca yazılır */
+function BagilHizOnerisi({ idx }: { idx: number }) {
+  const c = useCaseStore((s) => s.caseData)
+  const setField = useCaseStore((s) => s.setField)
+  const o = bagilHizOnerisi(c, idx), v = aynaVerisi(c, idx)
+  if (!o || (parseNumberTR(v.vx) === o.vx && (parseNumberTR(v.vy) ?? 0) === o.vy)) return null
+  const yaz = (n: number) => String(n).replace('.', ',')
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-2 rounded bg-krem px-2 py-1.5 text-xs" data-testid="ayna-hiz-onerisi">
+      <span>Veri Girişi'ndeki hızlardan: boyuna <b>{yaz(o.vx)}</b>, yanal <b>{yaz(o.vy)}</b> km/sa ({o.hedef + 1}. araç − {idx + 1}. araç; {o.yonlu ? 'seyir yönleri hesaba katıldı' : 'aynı yönde gittikleri varsayıldı'})</span>
+      <button type="button" className="btn-outline !px-2 !py-0.5 text-xs" onClick={() => { setField(`araclar[${idx}].ayna.vx`, yaz(o.vx)); setField(`araclar[${idx}].ayna.vy`, yaz(o.vy)) }}>Bağıl hıza yaz</button>
+    </div>
   )
 }
 
@@ -66,6 +82,7 @@ export function AynaVeriGirisi({ idx, sayfada = false }: { idx: number; sayfada?
           <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {AYNA_ALANLARI.filter((a) => a.grup === g).map((a) => <AlanGirdisi key={a.key} a={a} idx={idx} placeholder={ph[a.key]} />)}
           </div>
+          {g === 'olay' && <BagilHizOnerisi idx={idx} />}
         </details>
       ))}
       {analiz?.veriVar && <div className="flex flex-wrap items-center gap-2 text-xs" data-testid="ayna-sonuc"><Badge tone={ETIKET_TON[analiz.etiket]}>{analiz.etiket}</Badge><span>{analiz.etiketMetni}</span>

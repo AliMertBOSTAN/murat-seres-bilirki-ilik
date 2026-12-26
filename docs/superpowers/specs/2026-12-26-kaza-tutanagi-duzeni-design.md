@@ -13,7 +13,7 @@ Tutanağı bilirkişi değil, kolluk personeli doldurur. **Öteki rapor türleri
   Yeni alanlar `dosya.trafikBuro / tutanakPersoneli / tutanakSicilNo / tutanakNo`: mahkeme ve bilirkişi alanlarına dokunulmaz, tür geri alınınca hepsi yerindedir.
 - **Trafik büro:** `trafik-buro` listesi ({İL} / {İLÇE} yer tutuculu, Ayarlar › Listeler'den düzenlenir); listede yoksa elle yazılır.
 - **Menü / yollar:** Giriş, Veri Girişi, Ekler, Tutanak Önizleme (+ Atama, Hesabım, Ayarlar). Analiz yolları Giriş'e yönlenir.
-- **Veri Girişi:** Taraflar ve Görevlendirme sekmesi gizlidir; «Rapora çevir» (Giriş ve önizleme) türü bilirkişi raporu yapar ve sekmeyi doldurulmak üzere açar. İzler, analiz modülü formları, "etkili olabilir" işareti ve kusur alanları görünmez; mahalle adres bloğunda kalır.
+- **Veri Girişi:** Taraflar ve Görevlendirme sekmesi gizlidir; «Rapora çevir» (Giriş ve önizleme) türü bilirkişi raporu yapar ve sekmeyi doldurulmak üzere açar. (26.12.2026 güncellemesi: İzler ve hesap modülü formları isteğe bağlı açıldı; aşağıdaki "yok" yalnız analiz kartları, kaçınma ve kusur için geçerlidir.) İzler, analiz modülü formları, "etkili olabilir" işareti ve kusur alanları görünmez; mahalle adres bloğunda kalır.
 - **Çıktı (A4 / Word / UYAP):** başlık, yer ve zaman, yol ve hava, araçlar, sürücüler, yolcular, yayalar, kazanın oluşu, ekler, personel imzası. Etken / kusur / mütalaa / mahkeme / bilirkişi yok.
 - **Eski suretler:** işaretsiz dondurulmuş kopya (`rapor.tutanak` yok) alındığı günkü rapor düzeniyle gösterilir.
 

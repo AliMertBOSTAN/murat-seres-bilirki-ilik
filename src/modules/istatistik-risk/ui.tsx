@@ -1,4 +1,5 @@
 /** İstatistik ve Risk modülü arayüzü: Veri Girişi bloğu, modül sayfası, rapor bölümü (A4). */
+import { DolduranYazisi } from '@/components/DolduranYazisi'
 import { modulAlanAciklamasi } from '@/content/modulAlanAciklamalari'
 import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { useMemo, useState } from 'react'
@@ -76,7 +77,7 @@ function IrVeriBlogu() {
           // Dönem uzunluğu: tarihlerden hesaplanan, salt okunur ("1 yıl 2 ay 4 gün")
           if (a.key === 'yilSayisi') return (
             <div key={a.key} id={`alan-${a.path}`}>
-              <Field label={a.label} bilgi={modulAlanAciklamasi('ir', a.key)} hint={a.ipucu}>
+              <Field label={<DolduranYazisi>{a.label}</DolduranYazisi>} bilgi={modulAlanAciklamasi('ir', a.key)} hint={a.ipucu}>
                 <div className="input bg-krem" data-testid="donem-suresi">{donemSuresiMetni(risk.donemBaslangic, risk.donemBitis) ?? '—'}</div>
               </Field>
             </div>
@@ -105,7 +106,7 @@ function IrVeriBlogu() {
           }
           return (
             <AranmaKutusu key={a.key} id={`alan-${a.path}`} path={a.path}>
-              <Field label={a.label} bilgi={modulAlanAciklamasi('ir', a.key)} hint={a.ipucu}>
+              <Field label={<DolduranYazisi>{a.label}</DolduranYazisi>} bilgi={modulAlanAciklamasi('ir', a.key)} hint={a.ipucu}>
                 {a.tur === 'secim' ? <Select options={a.secenekler ?? []} value={v ?? ''} onChange={(x) => setField(a.path, x)} aria-label={a.label} />
                   : <TextInput type={a.tur === 'tarih' ? 'date' : 'text'} inputMode={a.tur === 'sayi' ? 'decimal' : undefined} value={v ?? ''} onChange={(x) => setField(a.path, x)} aria-label={a.label} />}
               </Field>

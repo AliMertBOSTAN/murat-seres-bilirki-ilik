@@ -18,7 +18,7 @@ import content from '@content/modules/sorumluluk/content.json'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import { hesaplaListe, normalizeVeri, seciliListeler, type NormatifKapsam } from '@/engine/normatif'
-import { computeKurumKacinma, computeSurucuKacinma } from '@/modules/kacinma-mutalaa/compute'
+import { computeKurumKacinma, computeSurucuKacinma, kacinmaOlcusu } from '@/modules/kacinma-mutalaa/compute'
 import type { KacinmaData } from '@/modules/kacinma-mutalaa'
 
 export const SR = content as unknown as SorumlulukIcerik
@@ -131,7 +131,8 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
     const no = normatifOzeti(c, 'surucu', i, settings)
     const ks = kac.suruculer?.[i] ?? {}
     const temel = num(ks.temelKusurPuani) ?? no.toplam
-    const r = computeSurucuKacinma({ aldigiYol: num(ks.aldigiYol), yolunZamani: num(ks.yolunZamani), temelKusurPuani: temel, senaryoPuanlari: ks.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })
+    const o = kacinmaOlcusu(ks, s)
+    const r = computeSurucuKacinma({ aldigiYol: o.y, yolunZamani: o.t, temelKusurPuani: temel, senaryoPuanlari: ks.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })
     if (no.toplam === null && num(ks.temelKusurPuani) === null) uy.push('Normatif kurallar doldurulmamış (7. Normatif Kurallar › Sürücü).')
     if (!doluMu(ks.senaryoPuanlari ?? [])) uy.push('Kazadan kaçınma senaryoları puanlanmamış: kaçınma puanı 0 (Excel SKKİ ile aynı).')
     const kd = num(girdi.kd) ?? no.kd

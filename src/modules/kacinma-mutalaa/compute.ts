@@ -1,4 +1,5 @@
 /** Sayfa 19 — sürücü kazadan kaçınma hesabı ve kusur puanlaması (Excel formülleri birebir). */
+import { parseNumberTR } from '@/engine/excel-compat'
 
 export type KacinmaDurumu = 'KAZADAN KAÇINAMAZ' | 'KAZADAN KAÇINMA' | 'KAZADAN KAÇINABİLİRDİ' | ''
 
@@ -8,6 +9,15 @@ export interface SurucuKacinmaInput {
   temelKusurPuani: number | null | undefined // AR12 (dış dosya SRNK!AS47 → elle)
   senaryoPuanlari: (number | null | undefined)[] // AS13:AS17, 0–5
   bilincliTaksirCarpani?: number // AH21, varsayılan 1
+}
+
+const sayiOku = (v: unknown) => parseNumberTR(v)
+/** y ve t: modülde ikisi de boşsa sürücünün kamera ölçümü (Görüş – Fren İzi – Hız: mesafe, süre) — ikisi de V = y / t'nin aynı girdisidir */
+export function kacinmaOlcusu(s: { aldigiYol?: unknown; yolunZamani?: unknown }, surucu?: Record<string, unknown>): { y?: number; t?: number; kamera: boolean } {
+  const y = sayiOku(s.aldigiYol), t = sayiOku(s.yolunZamani)
+  if (y !== undefined || t !== undefined) return { y, t, kamera: false }
+  const g = (surucu?.gfh ?? {}) as { kameraMesafe?: unknown; kameraSure?: unknown }, ky = sayiOku(g.kameraMesafe), kt = sayiOku(g.kameraSure)
+  return ky !== undefined && kt ? { y: ky, t: kt, kamera: true } : { kamera: false }
 }
 
 export interface SurucuKacinmaResult {

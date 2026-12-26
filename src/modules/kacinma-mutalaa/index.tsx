@@ -3,7 +3,8 @@ import { useMemo } from 'react'
 import { KACINMA_ANAHTAR, normatifOzeti, type KacinmaKisi } from '@/modules/sorumluluk/compute'
 import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import type { ModuleDefinition, ModuleManifest } from '../types'
-import { computeSurucuKacinma, computeKurumKacinma, KURUM_CARPANLARI } from './compute'
+import { aracFrenIzi, aracHizi } from '@/engine/aracOlcu'
+import { kacinmaOlcusu, computeSurucuKacinma, computeKurumKacinma, KURUM_CARPANLARI } from './compute'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { PageHeader, Field, TextInput, TextArea, Select, Badge, Segmented } from '@/ui/primitives'
@@ -56,30 +57,31 @@ function KacinmaPage() {
   const temelOf = (s: SurucuK, i: number) => (s.temelKusurPuani === undefined || s.temelKusurPuani === '' || s.temelKusurPuani === null ? normatifTemel[i] : Number(s.temelKusurPuani))
   // Normatif kurallar ↔ kaçınma senaryoları (normatifBag.ts): ihlal puanlarının senaryolara dağılımı ve puan önerisi
   const baglar = useMemo(() => c.suruculer.map((_, i) => surucuNormatifBagi(c, i, settings)), [c, settings])
-  const results = useMemo(() => suruculer.map((s, i) => computeSurucuKacinma({ aldigiYol: Number(s.aldigiYol), yolunZamani: Number(s.yolunZamani), temelKusurPuani: temelOf(s, i), senaryoPuanlari: s.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })), [suruculer, settings.duzeltmeler.kacinmaCarpan, normatifTemel]) // eslint-disable-line react-hooks/exhaustive-deps
+  const olculer = useMemo(() => suruculer.map((s, i) => kacinmaOlcusu(s, c.suruculer[i])), [suruculer, c.suruculer])
+  const results = useMemo(() => suruculer.map((s, i) => computeSurucuKacinma({ aldigiYol: olculer[i].y, yolunZamani: olculer[i].t, temelKusurPuani: temelOf(s, i), senaryoPuanlari: s.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })), [suruculer, olculer, settings.duzeltmeler.kacinmaCarpan, normatifTemel]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader sheet="19" title={`Kazadan Kaçınma Senaryoları${alt ? ` — ${ALT_AD[alt]}` : ''}`} subtitle="Temel kusur puanı sürücünün normatif kural toplamından otomatik gelir; elle girilirse o kullanılır. İhlal edilen normatif maddeler eşlendikleri kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir (bilirkişi uygular). Kaçınma sonucu 10. Tespit, Kanaat ve Kusur Oranları sayfasına aktarılır." next={sonraki} />
       <div className="mb-4 grid gap-3 sm:grid-cols-4" data-rehber="kacinma-hizlar">
-        <Field label="Yolun hızı (mahal) km" source="19!M8"><TextInput type="number" value={data.yolHizi ?? ''} onChange={(v) => save({ yolHizi: v })} /></Field>
+        <Field label="Yolun hızı (mahal) km" source="19!M8"><TextInput type="number" value={data.yolHizi ?? ''} onChange={(v) => save({ yolHizi: v })} placeholder={String(c.kazaYeri.azamiHiz ?? '')} /></Field>
         <Field label="Yolun kavşak hızı km" source="19!AB8"><TextInput type="number" value={data.kavsakHizi ?? ''} onChange={(v) => save({ kavsakHizi: v })} /></Field>
         <div className="sm:col-span-2 text-xs text-gri self-end">Formül: <code>V = ((Tt × y) / t) / m</code>, Tt=3600 s, m=1000. Senaryo kusuru: temel kusur puanı / 5 × çarpan {settings.duzeltmeler.kacinmaCarpan ? '(düzeltilmiş: puan)' : '(eşleme: 1→5, 2→2, 3→3, 4→4)'}.</div>
       </div>
 
       {goster('surucu') && suruculer.map((s, i) => {
-        const r = results[i]
+        const r = results[i], o = olculer[i], arac = c.araclar[surucununAraci(c, i) ?? -1], hiz = aracHizi(arac), fren = aracFrenIzi(arac)
         return (
           <section key={i} className="kart mb-5 p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-lg font-semibold text-lacivert">{i + 1}. Sürücü <span className="text-sm font-normal text-gri">{String(c.suruculer[i]?.adi ?? '')} · {String(c.araclar[surucununAraci(c, i) ?? -1]?.plaka ?? '')}</span></h3>
-              <div className="flex items-center gap-3 text-sm"><Badge tone="cam">V = {r.hizKmS === '' ? '—' : formatNumberTR(r.hizKmS, 2)} km/s</Badge><Badge tone="cam">{r.hizMS === '' ? '—' : formatNumberTR(r.hizMS, 2)} m/s</Badge><Badge tone="altin">Kusur: {formatNumberTR(r.toplamKusur, 2)}</Badge></div>
+              <div className="flex items-center gap-3 text-sm"><Badge tone="cam">V = {r.hizKmS === '' ? '—' : formatNumberTR(r.hizKmS, 2)} km/s</Badge>{hiz !== undefined && <Badge tone="gri">Veri Girişi'ndeki hız: {formatNumberTR(hiz, 1)} km/s</Badge>}<Badge tone="cam">{r.hizMS === '' ? '—' : formatNumberTR(r.hizMS, 2)} m/s</Badge><Badge tone="altin">Kusur: {formatNumberTR(r.toplamKusur, 2)}</Badge></div>
             </div>
             <div className="grid gap-3 sm:grid-cols-4">
-              <Field label="Aldığı yol y (m)" source="19!R10 ← ZMN5"><TextInput type="number" step="0.01" value={s.aldigiYol ?? ''} onChange={(v) => setS(i, { aldigiYol: v })} /></Field>
-              <Field label="Yolun zamanı t (s)" source="19!V10 ← ZMN5"><TextInput type="number" step="0.01" value={s.yolunZamani ?? ''} onChange={(v) => setS(i, { yolunZamani: v })} /></Field>
+              <Field label="Aldığı yol y (m)" source="19!R10 ← ZMN5"><TextInput type="number" step="0.01" value={s.aldigiYol ?? ''} onChange={(v) => setS(i, { aldigiYol: v })} placeholder={o.kamera ? `kameradan: ${formatNumberTR(o.y!, 2)}` : ''} /></Field>
+              <Field label="Yolun zamanı t (s)" source="19!V10 ← ZMN5"><TextInput type="number" step="0.01" value={s.yolunZamani ?? ''} onChange={(v) => setS(i, { yolunZamani: v })} placeholder={o.kamera ? `kameradan: ${formatNumberTR(o.t!, 2)}` : ''} /></Field>
               <Field label="Temel kusur puanı AR12" source="19!AR12 ← SRNK!AS47" hint={normatifTemel[i] !== null ? `Boşsa normatif kurallardan: ${normatifTemel[i]!.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}` : 'Normatif kurallar doldurulunca otomatik gelir'}><TextInput type="number" value={s.temelKusurPuani ?? ''} onChange={(v) => setS(i, { temelKusurPuani: v })} placeholder={normatifTemel[i] !== null ? String(normatifTemel[i]) : ''} /></Field>
-              <Field label="Fren izi" source="19!AN10"><TextInput value={s.frenIzi ?? ''} onChange={(v) => setS(i, { frenIzi: v })} placeholder="Fren izi yok" /></Field>
+              <Field label="Fren izi" source="19!AN10"><TextInput value={s.frenIzi ?? ''} onChange={(v) => setS(i, { frenIzi: v })} placeholder={fren ? `Veri Girişi: ${formatNumberTR(fren, 2)} m` : 'Fren izi yok'} /></Field>
             </div>
             <Field label="Sürücü mütalaası" className="mt-3" source="19!G11"><TextArea value={s.muteala ?? ''} onChange={(v) => setS(i, { muteala: v })} /></Field>
             <NormatifOzet bag={baglar[i]} index={i} puanlar={s.senaryoPuanlari ?? []} onUygula={(p) => setS(i, { senaryoPuanlari: p })} />

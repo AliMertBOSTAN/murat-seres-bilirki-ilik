@@ -132,7 +132,7 @@ function sonucBloklari(c: CaseData, kartlar: EvaluatedCard[], tarih: string): Ra
 
 /** Raporun bölüm planı, dosyada seçili düzene göre (önizleme / PDF, DOCX ve UYAP aynı planı kullanır). */
 export function sablonluRaporPlani(c: CaseData, settings: Settings, all: Map<string, EvaluatedCard>, secim: RaporSecimi, uretim = new Date()): RaporBolumu[] {
-  if (tutanakMi(c)) return tutanakPlani(c, secim, uretim)
+  if (tutanakMi(c)) return tutanakPlani(c, settings, secim, uretim)
   const plan = kartlariDuzelt(raporPlani(c, settings, all, secim), c, settings)
   const dahil = (id: string) => bolumDahil(secim.bolumler, id)
   const ekb = dahil(EK_BILIRKISI_BOLUMU.id) ? ekBilirkisiBloklari(c, all) : []

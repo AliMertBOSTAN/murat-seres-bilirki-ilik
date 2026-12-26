@@ -8,6 +8,7 @@
  * hiçbir uyarı sayıyı değiştirmez.
  */
 import { surucununAraci } from '@/engine/aracSurucu'
+import { aracFrenIzi, aracHizi, okunamayanHiz } from '@/engine/aracOlcu'
 import content from '@content/modules/gorus-fren-hiz/content.json'
 import { parseNumberTR } from '@/engine/excel-compat'
 import { MU_VARSAYILAN, muBelirle, type MuSonuc, type MuTablosu } from './mu'
@@ -82,13 +83,15 @@ export const GFH_VARSAYILAN: GfhAyar = {
 export interface Uyari { tur: 'uyari' | 'bilgi'; metin: string; aciklamaNo?: number }
 export interface SurucuAnalizi {
   index: number; veriVar: boolean; girdi: Girdi
-  kaynak: Partial<Record<GirdiKey, 'girildi' | 'varsayilan' | 'surucu' | 'tablo'>>
+  kaynak: Partial<Record<GirdiKey, 'girildi' | 'varsayilan' | 'surucu' | 'tablo' | 'arac'>>
   sonuc: Sonuc; uyarilar: Uyari[]
   /** μ'nün nasıl belirlendiği (araç grubu × yüzey koşulu) */
   muBilgi: MuSonuc
+  /** Veri Girişi › Araçlar'daki hızla durma mesafesi (kamera hızından ayrı gösterilir; Excel sütunlarına karışmaz) */
+  aracHiz?: ReturnType<typeof kontrolSatiri>
 }
 /** Dosya düzeyindeki bağlam: azami hız, sürücünün aracı (sürücü i ↔ araç i), yol yüzeyi, hava durumu. */
-export interface GfhOrtam { azamiHiz?: unknown; aracCinsi?: unknown; yolYuzeyi?: unknown; havaDurumu?: unknown }
+export interface GfhOrtam { azamiHiz?: unknown; aracCinsi?: unknown; yolYuzeyi?: unknown; havaDurumu?: unknown; /** Veri Girişi › Araçlar: hız ve fren izi uzunluğu */ aracHiz?: number; aracFrenIzi?: number; okunamayanHiz?: string }
 
 const fmt = (v: number, d = 2) => v.toLocaleString('tr-TR', { maximumFractionDigits: d })
 
@@ -106,6 +109,7 @@ export function cozumle(surucu: Record<string, unknown> | undefined, index: numb
     if (k === 'mu') { girdi.mu = muBilgi.mu ?? ayar.mu; kaynak.mu = muBilgi.mu !== null ? 'tablo' : 'varsayilan'; continue }
     const v = parseNumberTR(raw[k])
     if (v !== undefined) { girdi[k] = v; kaynak[k] = 'girildi'; continue }
+    if (k === 'frenIzi' && ortam.aracFrenIzi !== undefined) { girdi[k] = ortam.aracFrenIzi; kaynak[k] = 'arac'; continue }
     if (s.tur === 'parametre') {
       // Tepki süresi: Güneş modülüyle ortak sürücü reaksiyon süresi girilmişse o kullanılır
       const ortak = k === 'tepkiSuresi' ? parseNumberTR(surucu?.reaksiyonSuresi) : undefined
@@ -121,9 +125,13 @@ export function cozumle(surucu: Record<string, unknown> | undefined, index: numb
       uyarilar.push({ tur: 'uyari', metin: `${s.label}: ${fmt(v)} Excel'in izin verdiği aralığın dışında (${s.sinir.min ?? '−∞'} – ${s.sinir.max ?? '∞'}).` })
   }
   const sonuc = hesapla(girdi, ayar.g)
-  if (!veriVar) return { index, veriVar, girdi, kaynak, sonuc, uyarilar, muBilgi }
+  const aracHiz = ortam.aracHiz ? kontrolSatiri(ortam.aracHiz, { mu: girdi.mu ?? ayar.mu, tepkiSuresi: girdi.tepkiSuresi ?? ayar.tepkiSuresi, egim: girdi.egim, gorusMesafesi: girdi.gorusMesafesi ?? 0, g: ayar.g }) : undefined
+  if (ortam.okunamayanHiz) uyarilar.push({ tur: 'bilgi', metin: `Veri Girişi'ndeki araç hızı "${ortam.okunamayanHiz}" sayıya çevrilemedi, hesaba katılmadı; tek değer yazın (ör. 70).` })
+  if (!veriVar) return { index, veriVar, girdi, kaynak, sonuc, uyarilar, muBilgi, aracHiz }
+  if (kaynak.frenIzi === 'arac') uyarilar.push({ tur: 'bilgi', metin: `Fren izi uzunluğu Veri Girişi › Araçlar'dan alındı (${fmt(girdi.frenIzi!)} m).` })
   if (muBilgi.mu !== null) uyarilar.push({ tur: 'bilgi', aciklamaNo: 3, metin: `Sürtünme katsayısı μ = ${fmt(muBilgi.mu)} sistemce belirlendi: ${muBilgi.aciklama}${ayar.muTablosu?.taslak ? ' — tablo taslak (literatür), Ayarlar › Katsayılar\'dan doğrulanmalı' : ''}.` })
   else uyarilar.push({ tur: 'uyari', aciklamaNo: 3, metin: `Sürtünme katsayısı tablodan belirlenemedi (${muBilgi.eksik.join('; ')}); yedek değer μ = ${fmt(ayar.mu)} kullanıldı.` })
+  if (kaynak.frenIzi === 'girildi' && ortam.aracFrenIzi !== undefined && ortam.aracFrenIzi !== girdi.frenIzi) uyarilar.push({ tur: 'bilgi', metin: `Fren izi iki yerde farklı: Araçlar'da ${fmt(ortam.aracFrenIzi)} m, bu modülde ${fmt(girdi.frenIzi!)} m. Hesapta modüldeki değer kullanıldı; Araçlar'daki değeri kullanmak için modüldekini boşaltın.` })
   const varsayilan = (['tepkiSuresi', 'egim'] as const).filter((k) => kaynak[k] === 'varsayilan')
   if (varsayilan.length) uyarilar.push({ tur: 'bilgi', aciklamaNo: 3, metin: `Varsayılan parametre kullanıldı: ${varsayilan.map((k) => `${SUTUN.get(k)!.label} = ${fmt(girdi[k]!)}`).join(', ')}. Dayanağı ayrıca kaydedilmelidir.` })
   if (kaynak.tepkiSuresi === 'surucu') uyarilar.push({ tur: 'bilgi', metin: `Tepki süresi sürücünün reaksiyon süresinden alındı (${fmt(girdi.tepkiSuresi!)} sn; Güneş modülüyle ortak).` })
@@ -132,7 +140,7 @@ export function cozumle(surucu: Record<string, unknown> | undefined, index: numb
   const yavas = ayar.g * ((girdi.mu ?? 0) + (girdi.egim ?? 0) / 100)
   if (yavas < GFH.minYavaslama) uyarilar.push({ tur: 'uyari', aciklamaNo: 7, metin: `μ + eğim/100 ≤ 0: etkin yavaşlama ${fmt(GFH.minYavaslama)} m/sn²'ye sabitlendi (Excel MAX); fren ve durma mesafeleri gerçekçi değildir (tutarsızlık #52).` })
   if (girdi.frenIzi === undefined || girdi.frenIzi === 0) uyarilar.push({ tur: 'bilgi', aciklamaNo: 9, metin: GFH.aciklamalar.find((a) => a.no === 9)?.metin ?? '' })
-  const hizlar = ([['kamera', sonuc.kameraHiz], ['fren izi', sonuc.frenIziHiz], ['görüşe göre azami', sonuc.gorusAzamiHiz]] as const).filter(([, v]) => v !== '' && v > 0)
+  const hizlar = ([['kamera', sonuc.kameraHiz], ['fren izi', sonuc.frenIziHiz], ['görüşe göre azami', sonuc.gorusAzamiHiz], ['Veri Girişi\'ndeki araç hızı', aracHiz?.hiz ?? '']] as const).filter(([, v]) => v !== '' && v > 0)
   if (hizlar.length >= 2) {
     const vs = hizlar.map(([, v]) => v as number)
     uyarilar.push({ tur: 'bilgi', aciklamaNo: 10, metin: `Hızlar ayrı tutulur (ortalanmaz): ${hizlar.map(([a, v]) => `${a} ${fmt(v as number, 1)}`).join(' · ')} km/sa; en büyük fark ${fmt(Math.max(...vs) - Math.min(...vs), 1)} km/sa.` })
@@ -140,13 +148,21 @@ export function cozumle(surucu: Record<string, unknown> | undefined, index: numb
   const limit = parseNumberTR(azamiHiz)
   if (limit !== undefined) {
     const asan = hizlar.filter(([a, v]) => a !== 'görüşe göre azami' && (v as number) > limit)
-    if (asan.length) uyarilar.push({ tur: 'bilgi', metin: `Kaza yeri azami hızı ${fmt(limit, 0)} km/sa (Veri Girişi): ${asan.map(([a, v]) => `${a} hızı ${fmt(v as number, 1)}`).join(', ')} km/sa bu sınırın üzerinde. (Ek bilgi; Excel ön değerlendirmesinde yoktur.)` })
+    if (asan.length) uyarilar.push({ tur: 'bilgi', metin: `Kaza yeri azami hızı ${fmt(limit, 0)} km/sa (Veri Girişi): ${asan.map(([a, v]) => `${a.endsWith('hızı') ? a : `${a} hızı`} ${fmt(v as number, 1)}`).join(', ')} km/sa bu sınırın üzerinde. (Ek bilgi; Excel ön değerlendirmesinde yoktur.)` })
   }
-  return { index, veriVar, girdi, kaynak, sonuc, uyarilar, muBilgi }
+  return { index, veriVar, girdi, kaynak, sonuc, uyarilar, muBilgi, aracHiz }
 }
 
 /** Dosyadaki tüm sürücüler (aracı: engine/aracSurucu). */
-export const cozumleHepsi = (c: { suruculer: Record<string, unknown>[]; araclar: Record<string, unknown>[]; kazaYeri: Record<string, unknown>; yolCevre: Record<string, unknown> }, ayar: GfhAyar) =>
-  c.suruculer.map((s, i) => cozumle(s, i, ayar, { azamiHiz: c.kazaYeri.azamiHiz, aracCinsi: c.araclar[surucununAraci(c, i) ?? -1]?.cinsi, yolYuzeyi: c.yolCevre.yolYuzeyi, havaDurumu: c.yolCevre.havaDurumu }))
+export const cozumleHepsi = (c: { suruculer: Record<string, unknown>[]; araclar: Record<string, unknown>[]; kazaYeri: Record<string, unknown>; yolCevre: Record<string, unknown>; aranmadi?: string[] }, ayar: GfhAyar) =>
+  c.suruculer.map((s, i) => {
+    const no = surucununAraci(c, i) ?? -1, arac = c.araclar[no], aranir = (yol: string) => !c.aranmadi?.includes(yol)
+    const hizAranir = aranir(`araclar[${no}].hiz`)
+    return cozumle(s, i, ayar, {
+      azamiHiz: c.kazaYeri.azamiHiz, aracCinsi: arac?.cinsi, yolYuzeyi: c.yolCevre.yolYuzeyi, havaDurumu: c.yolCevre.havaDurumu,
+      aracHiz: hizAranir ? aracHizi(arac) : undefined, okunamayanHiz: hizAranir ? okunamayanHiz(arac) : undefined,
+      aracFrenIzi: aranir(`araclar[${no}].frenUzunlugu`) && aranir(`suruculer[${i}].gfh.frenIzi`) ? aracFrenIzi(arac) : undefined,
+    })
+  })
 
 export const sayi = (v: Hucre | number | undefined, d = 2) => (v === '' || v === undefined ? '—' : v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }))

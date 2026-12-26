@@ -14,6 +14,7 @@ export const manifest: ModuleManifest = {
     ...GFH_GIRDI_ALANLARI.map((a) => ({ key: `${a.key}[]`, from: a.path, required: false, fallback: a.tur === 'parametre' ? ('setting' as const) : ('manual' as const) })),
     { key: 'tepkiOrtak[]', from: 'suruculer[].reaksiyonSuresi', required: false, fallback: 'setting' },
     { key: 'azamiHiz', from: 'kazaYeri.azamiHiz', required: false },
+    { key: 'aracHizi[]', from: 'araclar[].hiz', required: false }, { key: 'aracFrenIzi[]', from: 'araclar[].frenUzunlugu', required: false },
   ],
   outputs: GFH.sutunlar.filter((s) => s.tur === 'hesap').map((s) => ({ key: `surucu[].${s.key}`, label: s.label, unit: s.birim ?? undefined })),
   pages: [{ route: `/modul/${GFH_MODUL_ID}`, title: 'Görüş – Fren İzi – Hız', sheetName: 'Sürücü Analizi' }],

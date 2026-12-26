@@ -1,4 +1,5 @@
 /** Görüş – Fren izi – Hız modülü arayüz parçaları: Veri Girişi bloğu, detay inceleme (1. Kazanın Yeri…), rapor bölümü. */
+import { DolduranYazisi } from '@/components/DolduranYazisi'
 import { modulAlanAciklamasi } from '@/content/modulAlanAciklamalari'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -7,11 +8,12 @@ import { useSettingsStore } from '@/store/settingsStore'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import { getPath } from '@/engine/path'
+import { tutanakMi } from '@/lib/raporTuru'
 import { Badge, Field, Select, TextArea, TextInput } from '@/ui/primitives'
 import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { CIKTI_SUTUNLARI, GFH, GIRDI_SUTUNLARI, cozumleHepsi, kontrolSatiri, sayi, type Hucre, type SurucuAnalizi } from './compute'
 import { GFH_GIRDI_ALANLARI, GFH_INCELEME_ALANLARI, GFH_MODUL_ID } from './alanlar'
-import { GFH_RAPOR_BASLIK, GFH_RAPOR_BOS, GFH_TABLO_NOTU, gfhBosMetni, gfhCiktiMetni, gfhDipnot, gfhGirdiMetni, gfhIncelemeSatirlari, gfhSurucuBasligi, incelemeVar, surucuAdi } from './rapor'
+import { GFH_RAPOR_BASLIK, GFH_RAPOR_BOS, gfhAracHizSatirlari, gfhBosMetni, gfhTabloNotu, gfhCiktiMetni, gfhDipnot, gfhGirdiMetni, gfhIncelemeSatirlari, gfhSurucuBasligi, incelemeVar, surucuAdi } from './rapor'
 
 const TON = { olcum: '!bg-[#D9EAF7]', parametre: '!bg-[#FFF2CC]', hesap: '!bg-[#F2F2F2]' } as const
 const marjTon = (v: Hucre) => (v === '' ? '' : v < 0 ? 'bg-[#FCE4D6] text-red-800' : 'bg-[#E2F0D9] text-green-900')
@@ -42,7 +44,7 @@ export function GfhVeriGirisi({ idx }: { idx: number }) {
           <h3 className="font-semibold text-lacivert">{GFH.baslik.replace(/^\s*ST-02\s*\|\s*/, '')} <Badge tone="cam" className="ml-1">modül</Badge></h3>
           <p className="text-[11px] text-gri">{GFH.not}</p>
         </div>
-        <Link to="/analiz/yer-istatistik#gfh" className="btn-outline !py-1 text-xs">Sonuçlar ve detay inceleme →</Link>
+        <Link to={tutanakMi(c) ? `/modul/${GFH_MODUL_ID}` : '/analiz/yer-istatistik#gfh'} className="btn-outline !py-1 text-xs">Sonuçlar ve detay inceleme →</Link>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {GFH_GIRDI_ALANLARI.map((a) => {
@@ -54,13 +56,14 @@ export function GfhVeriGirisi({ idx }: { idx: number }) {
               <Field label={<span>{a.label}</span>} bilgi={modulAlanAciklamasi('gfh', a.key)} source={`${s.kaynak.replace(/4$/, String(5 + idx))}${a.tur === 'parametre' ? ' · sarı (ayarlanabilir)' : ' · mavi (ölçüm)'}`}
                 hint={s.yorum ?? (a.min !== null || a.max !== null ? `Geçerli aralık: ${a.min ?? '−∞'} – ${a.max ?? '∞'}` : undefined)}>
                 <TextInput className={TON[a.tur]} inputMode="decimal" value={v ?? ''} onChange={(x) => setField(path, x)}
-                  placeholder={a.tur === 'parametre' ? `varsayılan ${String(vars[a.key]).replace('.', ',')}${a.key === 'tepkiSuresi' && analiz?.kaynak.tepkiSuresi === 'surucu' ? ` (sürücü: ${String(analiz.girdi.tepkiSuresi).replace('.', ',')})` : ''}` : 'boş'} />
+                  placeholder={a.tur === 'parametre' ? `varsayılan ${String(vars[a.key]).replace('.', ',')}${a.key === 'tepkiSuresi' && analiz?.kaynak.tepkiSuresi === 'surucu' ? ` (sürücü: ${String(analiz.girdi.tepkiSuresi).replace('.', ',')})` : ''}` : a.key === 'frenIzi' && analiz?.kaynak.frenIzi === 'arac' ? `Araçlar'dan: ${sayi(analiz.girdi.frenIzi)}` : 'boş'} />
               </Field>
             </AranmaKutusu>
           )
         })}
       </div>
       <MuKutusu a={analiz} idx={idx} />
+      <AracHizKutusu a={analiz} />
       {analiz?.veriVar && (
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
           {(['kameraHiz', 'frenIziHiz', 'gorusAzamiHiz'] as const).map((k) => <span key={k} className="rounded bg-[#F2F2F2] px-2 py-1">{CIKTI_SUTUNLARI.find((s) => s.key === k)!.label}: <b>{sayi(analiz.sonuc[k], 1)}</b></span>)}
@@ -83,6 +86,13 @@ function MuKutusu({ a, idx }: { a: SurucuAnalizi | undefined; idx: number }) {
       <div className="mt-0.5 text-[11px] text-gri">Veri girişinde yazılmaz: {idx + 1}. aracın cinsi ve yolun yüzeyi (boşsa hava durumu) ile Ayarlar › Katsayılar tablosundan belirlenir.{tablo?.taslak ? ' Tablo şu an literatür değerli taslaktır.' : ''}</div>
     </div>
   )
+}
+
+/** Veri Girişi › Araçlar'daki hızla durma mesafesi */
+function AracHizKutusu({ a }: { a: SurucuAnalizi | undefined }) {
+  const l = gfhAracHizSatirlari(a)
+  if (!l.length) return null
+  return <div data-testid="gfh-arac-hizi" className="mt-3 rounded-lg border border-krem-200 bg-krem px-3 py-2 text-xs">{l.map(([k, v]) => <div key={k}>{k}: <b>{v}</b></div>)}<div className="mt-0.5 text-[11px] text-gri">Hız Veri Girişi › Araçlar'dan gelir; kamera hızından ayrı gösterilir.</div></div>
 }
 
 function Uyarilar({ a }: { a: SurucuAnalizi }) {
@@ -114,7 +124,7 @@ export function GfhTablo({ analiz, c, yazdir = false }: { analiz: SurucuAnalizi[
           ))}
         </tbody>
       </table></div>
-      <p className="mt-1 text-[10px] text-gri">{GFH_TABLO_NOTU}</p>
+      <p className="mt-1 text-[10px] text-gri">{gfhTabloNotu(satir)}</p>
     </div>
   )
 }
@@ -184,6 +194,7 @@ export function GfhDetay() {
           {surucuAdi(c, idx) && <span className="text-xs text-gri">{surucuAdi(c, idx)}</span>}
         </div>
         {!a?.veriVar && <p className="mb-2 text-xs text-gri">Bu sürücü için ölçüm girilmedi; inceleme kayıtları yine de tutulabilir.</p>}
+        <AracHizKutusu a={a} />
         {a && <Uyarilar a={a} />}
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           {GFH_INCELEME_ALANLARI.map((f) => {
@@ -192,7 +203,7 @@ export function GfhDetay() {
             const ac = GFH.aciklamalar.filter((x) => f.aciklama.includes(x.no))
             return (
               <div key={f.key} className={f.key === 'degerlendirme' || f.key === 'hizKarsilastirma' ? 'md:col-span-2' : ''}>
-                <Field label={f.label} bilgi={modulAlanAciklamasi('gfh', f.key)} source={`Açıklama ${f.aciklama.join(', ')}`} hint={<span title={ac.map((x) => `${x.no}. ${x.metin}`).join('\n')}>{f.ipucu ?? ac[0]?.baslik}</span>}>
+                <Field label={<DolduranYazisi>{f.label}</DolduranYazisi>} bilgi={modulAlanAciklamasi('gfh', f.key)} source={`Açıklama ${f.aciklama.join(', ')}`} hint={<span title={ac.map((x) => `${x.no}. ${x.metin}`).join('\n')}>{f.ipucu ?? ac[0]?.baslik}</span>}>
                   {f.tur === 'secim' ? <Select options={f.secenekler!} value={v ?? ''} onChange={(x) => setField(path, x)} />
                     : <TextArea rows={f.key === 'degerlendirme' ? 4 : 2} value={v ?? ''} onChange={(x) => setField(path, x)} placeholder={f.ipucu} />}
                 </Field>
@@ -210,7 +221,7 @@ export function GfhDetay() {
 /** Rapor bölümü (A4): sonuç tablosu + sürücü başına inceleme kayıtları ve uyarılar. */
 export function GfhReportSection({ caseData: c, settings }: { caseData: CaseData; settings: Settings }) {
   const analiz = cozumleHepsi(c as never, settings.gfh)
-  const idx = analiz.filter((a) => a.veriVar || incelemeVar(c, a.index))
+  const idx = analiz.filter((a) => a.veriVar || a.aracHiz || incelemeVar(c, a.index))
   return (
     <div className="text-[11px]">
       <h2 className="my-2 text-center text-sm font-bold">{GFH_RAPOR_BASLIK}</h2>
@@ -220,7 +231,7 @@ export function GfhReportSection({ caseData: c, settings }: { caseData: CaseData
           <div key={a.index} className="mt-2">
             <div className="font-bold">{gfhSurucuBasligi(c, a)}</div>
             <div className="tablo-kap"><table className="w-full border-collapse"><tbody>
-              {gfhIncelemeSatirlari(c, a.index).map(([l, v]) => <tr key={l}><td className="w-1/3 border border-black px-1 py-0.5 align-top font-semibold">{l}</td><td className="border border-black px-1 py-0.5 whitespace-pre-wrap">{v}</td></tr>)}
+              {gfhIncelemeSatirlari(c, a).map(([l, v]) => <tr key={l}><td className="w-1/3 border border-black px-1 py-0.5 align-top font-semibold">{l}</td><td className="border border-black px-1 py-0.5 whitespace-pre-wrap">{v}</td></tr>)}
             </tbody></table></div>
             {a.uyarilar.filter((u) => u.tur === 'uyari').map((u, i) => <div key={i} className="mt-0.5 italic">Not: {u.metin}</div>)}
           </div>

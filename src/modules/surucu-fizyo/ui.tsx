@@ -1,4 +1,5 @@
 /** Sürücü Yaşı, Cinsiyeti ve Boyu arayüzü: sürücü başına üç bölüm (Veri Girişi › Sürücüler ve modül sayfasında aynı form). Bölümler kapalı başlar; doldurmadan kapatılabilir. */
+import { DolduranYazisi } from '@/components/DolduranYazisi'
 import { Link } from 'react-router-dom'
 import type { CaseData } from '@/model/case'
 import { listItems } from '@/content'
@@ -74,7 +75,7 @@ function Bolum({ b, idx, s, sayfada }: { b: BolumId; idx: number; s: BolumSonucu
         <dl className="grid gap-x-4 gap-y-0.5 sm:grid-cols-2">{s.profil.map((p) => <div key={p.etiket} className="flex justify-between gap-2"><dt className="text-gri">{p.etiket}</dt><dd className="text-right font-semibold">{p.deger}</dd></div>)}</dl>
         {s.uyarilar.map((u) => <p key={u} className="mt-1 rounded bg-amber-50 px-2 py-1 text-amber-900" data-testid="fizyo-uyari">⚠ {u}</p>)}
       </div>
-      <div className="mt-3 etiket">Bilirkişi değerlendirmesi <span className="font-normal normal-case text-gri">— siz seçersiniz; hesaplardan kendiliğinden seçilmez.</span></div>
+      <div className="mt-3 etiket"><DolduranYazisi>Bilirkişi değerlendirmesi</DolduranYazisi> <span className="font-normal normal-case text-gri">— siz seçersiniz; hesaplardan kendiliğinden seçilmez.</span></div>
       <div className="mt-1 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {t.degerlendirme.map((a) => <AlanGirdisi key={a.id} a={a} deger={v.degerler?.[a.id]} onChange={(x) => deger(a.id, x)} />)}
       </div>
@@ -90,7 +91,7 @@ function Bolum({ b, idx, s, sayfada }: { b: BolumId; idx: number; s: BolumSonucu
         </div>
         {s.ceklist.cevaplanan < s.ceklist.toplam && <button type="button" className="btn-ghost mt-1 !py-0.5 text-[11px]" onClick={() => cevapla(Object.fromEntries(t.ceklist.filter((m) => !v.ceklist?.[m.no]).map((m) => [m.no, 'EVET'])))}>Boş kalanları “EVET” işaretle</button>}
       </details>
-      <Field label="Bilirkişi notu" hint="Mütalaanın sonuna eklenir." className="mt-3"><TextArea rows={2} value={v.not ?? ''} onChange={(x) => yaz({ not: x || undefined })} aria-label="Bilirkişi notu" /></Field>
+      <Field label={<DolduranYazisi>Bilirkişi notu</DolduranYazisi>} hint="Mütalaanın sonuna eklenir." className="mt-3"><TextArea rows={2} value={v.not ?? ''} onChange={(x) => yaz({ not: x || undefined })} aria-label="Bilirkişi notu" /></Field>
       <p className="mt-3 rounded-lg bg-krem/60 p-3 text-xs leading-relaxed" data-testid={`fizyo-${b}-metin`}>
         <b>{s.raporda ? 'Rapora giden metin' : 'Mütalaa (rapora eklenmedi)'}:</b> {!s.veriYeterli && <Badge tone="altin" className="mr-1">veri yetersiz</Badge>}{s.mutalaa}
       </p>

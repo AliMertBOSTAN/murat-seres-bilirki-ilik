@@ -7,6 +7,7 @@
  * Sonuçlar kusur nitelendirmesi içermez.
  */
 import { aracinSurucusu } from '@/engine/aracSurucu'
+import { aracHizi } from '@/engine/aracOlcu'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import { parseNumberTR } from '@/engine/excel-compat'
@@ -277,7 +278,7 @@ export function kavsakHesapla(c: CaseData, settings: Pick<Settings, 'gfh' | 'kav
     const kontrol = kolKontrolu(kol, v.isikDurumu)
     const s = gfh[aracinSurucusu(c, i) ?? -1]
     const kamera = s && typeof s.sonuc.kameraHiz === 'number' && s.sonuc.kameraHiz > 0 ? s.sonuc.kameraHiz : undefined
-    const aracHiz = n(a.hiz)
+    const aracHiz = aracHizi(a)
     const hiz = kamera ?? aracHiz ?? null
     const mu = s?.girdi.mu ?? settings.gfh.mu, t = s?.girdi.tepkiSuresi ?? settings.gfh.tepkiSuresi, egim = s?.girdi.egim ?? 0
     const gorusM = n(k.gorusMesafesi) ?? s?.girdi.gorusMesafesi

@@ -7,6 +7,7 @@
 import { EK_BILIRKISI_YOLU } from '@/lib/ekBilirkisi'
 import { GROUP_META } from '@/content'
 import { groupBase } from '@/engine/routes'
+import { tutanakMi, tutanakYoluAcik } from '@/lib/raporTuru'
 import type { CaseData } from '@/model/case'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -61,6 +62,8 @@ export function useRaporBolumu(to: string): { to: string; label: string } {
   const settings = useSettingsStore((s) => s.settings)
   const yol = to.split('#')[0]
   const it = raporMenusu(c, settings).find((x) => x.to === yol || x.to.replace(/\/1$/, '') === yol)
+  // Tutanakta analiz sayfaları kapalı: modülden sonra önizlemeye gidilir
+  if (tutanakMi(c) && !tutanakYoluAcik(yol)) return { to: '/rapor/onizleme', label: 'Tutanak Önizleme' }
   return { to, label: it?.label ?? to }
 }
 

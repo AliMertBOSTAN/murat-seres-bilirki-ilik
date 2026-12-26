@@ -7,13 +7,14 @@
 import { modulAlanAciklamasi } from '@/content/modulAlanAciklamalari'
 import { AranmaKutusu } from '@/components/AranmaDurumu'
 import { useMemo } from 'react'
+import { okunamayanHiz } from '@/engine/aracOlcu'
 import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { Badge, Field, TextInput } from '@/ui/primitives'
 import { parseNumberTR, formatNumberTR } from '@/engine/excel-compat'
 import { konumMetni } from '@/engine/konum'
-import { computeGunes } from './compute'
+import { computeGunes, gunesHizi } from './compute'
 
 const MODUL = 'gunes-etkenligi'
 
@@ -52,17 +53,18 @@ export function GunesAracGirisi({ idx }: { idx: number }) {
   if (!acik) return null
   const a = c.araclar[idx] ?? {}
   const g = res?.araclar.find((x) => x.index === idx)?.g
+  const hiz = gunesHizi(c, idx, settings)
   return (
     <section id="gunes-arac" className="mt-6 rounded-lg border border-camgobegi/40 bg-white p-4">
       <h3 className="mb-3 font-semibold text-lacivert">{idx + 1}. araç — seyir bilgisi <Badge tone="cam" className="ml-1">Güneş Etkenliği</Badge></h3>
       <div className="grid gap-3 sm:grid-cols-2">
         <AranmaKutusu id="alan-araclar[].seyirYonu" path={`araclar[${idx}].seyirYonu`}><Field label="Seyir yönü (°)" bilgi={modulAlanAciklamasi('gunes', 'seyirYonu')} source="araclar[].seyirYonu" hint="0 = Kuzey, 90 = Doğu, 180 = Güney, 270 = Batı (haritada okla da seçilir)">
-          <TextInput inputMode="decimal" value={(a.seyirYonu as number | string | undefined) ?? ''} onChange={(v) => setField(`araclar[${idx}].seyirYonu`, v === '' ? undefined : parseNumberTR(v) ?? v)} aria-label="Seyir yönü" /></Field></AranmaKutusu>
+          <TextInput inputMode="decimal" value={(a.seyirYonu as number | string | undefined) ?? ''} onChange={(v) => setField(`araclar[${idx}].seyirYonu`, v || undefined)} aria-label="Seyir yönü" /></Field></AranmaKutusu>
         <div className="rounded-lg bg-krem p-2 text-xs">{g
           ? <>θ <b>{formatNumberTR(g.theta, 1)}°</b> · {g.sinif} · K = {g.K}</>
           : <span className="text-gri">{res?.ok ? 'Seyir yönü girilince güneş etkisi hesaplanır.' : `Güneş hesabı için: ${res?.reason ?? ''}`}</span>}
           {/* Hız tek alandır (bu sekmedeki “Aracın hızı”); güneş hesabı oradan okur (19.12.2026, aynı başlıklar birleşti) */}
-          <span className="mt-1 block text-gri" data-testid="gunes-hiz">Reaksiyon mesafesi için hız: <a href="#alan-araclar[].hiz" className="text-camgobegi hover:underline">{a.hiz === undefined || a.hiz === '' ? 'girilmemiş (50 km/sa alınır)' : `${String(a.hiz)} km/sa`}</a></span></div>
+          <span className="mt-1 block text-gri" data-testid="gunes-hiz">Reaksiyon mesafesi için hız: <a href="#alan-araclar[].hiz" className="text-camgobegi hover:underline">{hiz.kaynak === 'arac' ? `${formatNumberTR(hiz.hiz, 1)} km/sa` : `${okunamayanHiz(a) ? `“${okunamayanHiz(a)}” okunamadı` : 'girilmemiş'} (${hiz.kaynak === 'kamera' ? `kamera hızı ${formatNumberTR(hiz.hiz, 1)}` : '50'} km/sa alınır)`}</a></span></div>
       </div>
     </section>
   )

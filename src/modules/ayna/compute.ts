@@ -9,6 +9,7 @@
  * Terim: R46 alanı dışında geçen süre "R46 asgari görüş alanı dışında geçen süre"dir; kör alan olduğu iddia edilmez.
  */
 import { aracinSurucusu } from '@/engine/aracSurucu'
+import { aracHizi } from '@/engine/aracOlcu'
 import { parseNumberTR } from '@/engine/excel-compat'
 import type { CaseData } from '@/model/case'
 import { KATEGORILER, kapsamDisiMi, type AynaAyar, type Etiket, type HucreKod, type Sinif, type SinifAlani } from './ayar'
@@ -243,6 +244,22 @@ export interface AynaAnalizi {
 
 export const AGIR = ['M2', 'M3', 'N2a', 'N2b', 'N3']
 
+/**
+ * Bağıl hız önerisi: hedef − bu araç, Veri Girişi › Araçlar'daki hızlardan. Hedef araç "2. Araç" yazımından; yazılmamışsa ve dosyada iki
+ * araç varsa ötekidir. İki aracın seyir yönü de girildiyse yön farkı hesaba katılır, yoksa aynı yön varsayılır. Kendiliğinden yazılmaz.
+ */
+export function bagilHizOnerisi(c: Pick<CaseData, 'araclar'>, i: number): { vx: number; vy: number; hedef: number; yonlu: boolean } | null {
+  const v = aynaVerisi(c as CaseData, i), yazi = String(v.hedef ?? '').trim(), no = /(\d+)\s*\.?\s*araç/iu.exec(yazi)?.[1]
+  if (/^(Yaya|Bisikletli|Engel)/.test(String(v.hedefTur ?? ''))) return null
+  const hedef = no ? Number(no) - 1 : !yazi && c.araclar.length === 2 ? 1 - i : -1
+  const kendi = aracHizi(c.araclar[i]), oteki = aracHizi(c.araclar[hedef])
+  if (hedef === i || kendi === undefined || oteki === undefined) return null
+  const a = num(c.araclar[i]?.seyirYonu), b = num(c.araclar[hedef]?.seyirYonu), yonlu = a !== undefined && b !== undefined
+  const f = yonlu ? ((b - a) * Math.PI) / 180 : 0, yuvarla = (x: number) => Math.round(x * 10) / 10 + 0
+  // Pusula açısı saat yönünde artar; y sola artıdır
+  return { vx: yuvarla(oteki * Math.cos(f) - kendi), vy: yuvarla(-oteki * Math.sin(f)), hedef, yonlu }
+}
+
 /** Araç i için analiz. tepkiSuresi: GFH (sürücü değeri yoksa ayar). */
 export function aynaAnalizi(c: Pick<CaseData, 'araclar' | 'suruculer'>, i: number, ayar: AynaAyar, tepkiVarsayilan: number): AynaAnalizi {
   const arac = (c.araclar[i] ?? {}) as Record<string, unknown>
@@ -251,7 +268,8 @@ export function aynaAnalizi(c: Pick<CaseData, 'araclar' | 'suruculer'>, i: numbe
   const kat = kategoriBelirle(v, arac.cinsi, ayar)
   const seri = seriSec(ayar, v.ilkTescil)
   const P = num(v.pencere) ?? ayar.pencere
-  const tepki = num(((c.suruculer[aracinSurucusu(c, i) ?? -1] ?? {}) as { gfh?: { tepkiSuresi?: unknown } }).gfh?.tepkiSuresi) ?? tepkiVarsayilan
+  const surucu = (c.suruculer[aracinSurucusu(c, i) ?? -1] ?? {}) as { gfh?: { tepkiSuresi?: unknown }; reaksiyonSuresi?: unknown }
+  const tepki = num(surucu.gfh?.tepkiSuresi) ?? num(surucu.reaksiyonSuresi) ?? tepkiVarsayilan
   const veriVar = AYNA_ALANLARI.some((a) => a.grup === 'olay' && String(v[a.key] ?? '').trim() !== '')
   const direksiyonSolda = String(v.direksiyon ?? 'Solda') !== 'Sağda'
   const bsis = String(v.bsis ?? '').trim(), mois = String(v.mois ?? '').trim()

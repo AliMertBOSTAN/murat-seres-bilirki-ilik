@@ -29,7 +29,7 @@ export function kemerMetni(s: KemerSonucu, kisa: string): string {
 function kisiBloklari(k: Kisi, s: KemerSonucu): RaporBlok[] {
   const cevapli = s.bolumler.filter((b) => b.cevaplanan)
   const out: RaporBlok[] = [{ tur: 'altbaslik', metin: k.ad }, { tur: 'tablo', etiketSutunu: true, satirlar: ([
-    ['Koltuk', s.koltuk.ad + (k.tur === 'yolcular' && !s.veri.koltuk ? ' (seçilmedi)' : '')], ...(s.durum !== 'yetiskin' ? [['Kişi', DURUMLAR.find((d) => d.id === s.durum)!.ad]] : []),
+    ['Koltuk', s.koltuk.ad + (s.koltukBelli ? '' : ' (seçilmedi)')], ...(s.durum !== 'yetiskin' ? [['Kişi', DURUMLAR.find((d) => d.id === s.durum)!.ad]] : []),
     ...(s.durum === 'cocuk' && s.veri.cocukGrubu ? [['Çocuk koltuğu', s.veri.cocukGrubu]] : []), ...(s.veri.yontem ? [['İnceleme yöntemi', s.veri.yontem]] : []),
     ['Kemer sistemi', SISTEM_METNI[s.sistem]], ['Kullanım bulguları', BULGU_METNI[s.bulgu]], ['Bilirkişi kanaati', s.kanaat ?? 'Bildirilmedi'],
   ] as string[][]) }]
