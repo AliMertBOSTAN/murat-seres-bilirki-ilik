@@ -9,6 +9,7 @@
  *   u/<kullanıcı>/index          → { cases: { [id]: Ozet } }  (liste; çöp kutusundakiler deletedAt ile)
  *   u/<kullanıcı>/c/<id>         → { case, updatedAt, size, deletedAt? }
  *   u/<kullanıcı>/f/<id>/<ek>    → ikili ekler (/api/case-files; bkz. _caseFilesCore.ts)
+ *   ist/<id>                     → dosyanın ANONİM istatistik kaydı (_istatistikCore.ts; ad, kimlik, plaka, adres, dosya no yok)
  *   meta/sayac                   → { [kullanıcı]: dosya sayısı } (yalnız yönetici özeti; içerik yok)
  *
  * Uç nokta /api/cases:

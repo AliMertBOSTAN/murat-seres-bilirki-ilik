@@ -25,12 +25,12 @@ describe('rehber içeriği', () => {
   it('menüdeki her rapor sayfasını ve her modülü anlatan bölüm var', () => {
     for (const x of raporMenusu(c, S)) expect(sayfaBolumu(REHBER, x.to)?.id, x.label).toBeTruthy()
     for (const m of MODULES) expect(sayfaBolumu(REHBER, m.pages[0].route)?.id, m.name).toBeTruthy()
-    for (const y of ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/bag-haritasi', '/rapor/onizleme', '/hesabim', '/ayarlar', '/atama']) expect(sayfaBolumu(REHBER, y)?.id, y).toBeTruthy()
+    for (const y of ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/bag-haritasi', '/rapor/onizleme', '/hesabim', '/ayarlar', '/atama', '/istatistik']) expect(sayfaBolumu(REHBER, y)?.id, y).toBeTruthy()
   })
   it('veri girişi rolü yalnız kendi sayfalarını, yönetici ayarları görür; kapalı modülün bölümü çıkmaz', () => {
     const veri = gorunenBolumler(REHBER, { role: 'kullanici', rol: 'veri-girisi' }, hepsiAcik)
     expect(veri.some((b) => b.yol.startsWith('/atama'))).toBe(true)
-    expect(veri.every((b) => /^\/(dosya|atama|hesabim)/.test(b.yol))).toBe(true)
+    expect(veri.every((b) => /^\/(dosya|atama|hesabim|istatistik)/.test(b.yol))).toBe(true)
     expect(veri.some((b) => b.adimlar.some((a) => a.veriGirisindeYok))).toBe(false)
     const tutanakta = gorunenBolumler(REHBER, { role: 'kullanici', rol: 'veri-girisi' }, hepsiAcik, true).map((b) => b.yol)
     expect(tutanakta.some((y) => y.startsWith('/rapor/onizleme'))).toBe(true)

@@ -26,6 +26,14 @@ export const KONTROL: RehberBolumu[] = [
     ],
   },
   {
+    id: 'sistem-istatistigi', grup: 'Kontrol ve Çıktı', baslik: 'Sistem İstatistiği', ozet: 'Bütün rapor ve tutanakların istatistiği, konuma göre süzme ve bu kazayla karşılaştırma sayfası.', yol: '/istatistik',
+    adimlar: [
+      { hedef: '[data-rehber="sistem-istatistigi"]', baslik: 'İstatistik nereden gelir?', metin: 'TÜİK 2023 il kaza sayılarıyla başlar. Sisteme kaydedilen her rapor ve tutanak bunun üzerine kendiliğinden eklenir; ayrıca bir şey girmezsiniz. Ad, kimlik no, plaka, adres ve dosya no alınmaz.' },
+      { hedef: '[data-rehber="sistem-istatistigi"]', baslik: 'Konuma göre süzme', metin: 'İl, ilçe ve mahalle seçin ya da **Bu kazanın ili / ilçesi / mahallesi** düğmelerini kullanın. Tablo, bu kazayı hem seçtiğiniz yerdeki hem de sistemin tamamındaki kazalarla karşılaştırır.' },
+      { hedef: '[data-rehber="sistem-istatistigi"]', baslik: 'Ek sayfa (PDF)', metin: '**Ek sayfayı PDF indir** karşılaştırmayı tek sayfalık ayrı bir belge olarak verir. Rapora ve tutanağa eklenmez, rapor hakkınızdan düşmez.', ipucu: 'Açılan yazdırma penceresinde hedef olarak «PDF olarak kaydet»i seçin.' },
+    ],
+  },
+  {
     id: 'hesabim', grup: 'Kontrol ve Çıktı', baslik: 'Hesabım', ozet: 'Hesap bilgileri, kalan rapor hakkı ve daha önce ürettiğiniz raporlar.', yol: '/hesabim',
     adimlar: [
       { hedef: '[data-testid="hesap-bilgileri"]', baslik: 'Bilgilerim', metin: 'Kullanıcı adınız, rolünüz ve hesabınızın bitiş tarihi burada yazar. Bu sayfaya üst çubukta adınıza basarak gelirsiniz.' },

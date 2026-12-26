@@ -32,6 +32,7 @@ import type { KV } from './_settingsCore.ts'
 import { aktifOturum, hesapEngeli, type KullaniciRolu, type Secrets, type TestUser } from './_usersCore.ts'
 import { adAlani, casesAnahtar as k, gecerliId, handleCases, indexOku, kaldir, sayacGuncelle, yeniZaman, type CaseKayit, type CasesKV } from './_casesCore.ts'
 import { handleCaseFiles, type FilesKV } from './_caseFilesCore.ts'
+import { istatistigeYazSessiz } from './_istatistikCore.ts'
 
 export type AtamaDurumu = 'atandi' | 'inceleniyor'
 /** Dosyanın içine de yazılan atama bilgisi (case.atama) */
@@ -191,13 +192,15 @@ export async function handleAtama(req: Request, kv: CasesKV, files: FilesKV, s: 
   return json({ ok: true, atama, ekSayisi: ekler.length })
 }
 
-/** /api/cases: atanmış dosyaya eski sahibin yazması 423; dosya listesinde atama bilgisi (bilirkişi: "Yeni atanan — <atayan>"). */
+/** /api/cases: kaydedilen dosya istatistiğe işlenir; atanmış dosyaya eski sahibin yazması 423; dosya listesinde atama bilgisi (bilirkişi: "Yeni atanan — <atayan>"). */
 export async function handleCasesAtamali(req: Request, kv: CasesKV, s: Secrets, usersKv?: KV): Promise<Response> {
   const q = new URL(req.url).searchParams
+  type Govde = { case?: { id?: unknown } } | null
+  let govde = null as Govde
   if (req.method === 'PUT') {
     const o = await aktifOturum(req, s, usersKv)
     if (o) {
-      const govde = (await req.clone().json().catch(() => null)) as { case?: { id?: unknown } } | null
+      govde = (await req.clone().json().catch(() => null)) as Govde
       const id = govde?.case?.id
       if (gecerliId(id)) { const g = await atandiMi(kv, o.username, id); if (g) return atandiYaniti(g) }
     }
@@ -208,6 +211,9 @@ export async function handleCasesAtamali(req: Request, kv: CasesKV, s: Secrets, 
     if (o && gecerliId(id)) { const g = await atandiMi(kv, o.username, id); if (g) return atandiYaniti(g) }
   }
   const r = await handleCases(req, kv, s, usersKv)
+  // Kaydedilen her dosya sistem istatistiğine de (anonim) işlenir
+  const kaydedilen = govde?.case
+  if (req.method === 'PUT' && r.status === 200 && kaydedilen && gecerliId(kaydedilen.id)) await istatistigeYazSessiz(kv, kaydedilen.id, kaydedilen)
   if (req.method !== 'GET' || q.get('id') !== null || q.get('ozet') === '1' || r.status !== 200) return r
   const o = await aktifOturum(req, s, usersKv)
   if (!o) return r

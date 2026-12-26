@@ -10,6 +10,7 @@ import { blokBasligi, blokSecimi, secenekSatirlari, secimDegistir } from '@/lib/
 import { computeIstatistik, type IstatistikRef, type IstatistikResult } from '@/engine/istatistik'
 import { loadIstatistikRef } from '@/data/reference'
 import { BolumEtkiliOzet } from '@/components/EtkiliUyari'
+import { SistemIstatistigi } from '@/components/istatistik/SistemIstatistigi'
 import { GfhDetay } from '@/modules/gorus-fren-hiz/ui'
 import { haritaBaglantisi, konumMetni } from '@/engine/konum'
 import { Field, TextInput, ComboInput, Select, PageHeader, Badge, Drawer } from '@/ui/primitives'
@@ -143,6 +144,7 @@ export function YerIstatistikPage() {
           </div>
         </section>
       </div>
+      <SistemIstatistigi className="mt-5" />
       <GfhDetay />
       <Drawer open={why} onClose={() => setWhy(false)} title="Neden? — Sayfa 2 hesapları">
         <ol className="space-y-2 text-sm">{res?.provenance.map((p, i) => <li key={i}><b>{p.step}:</b> {p.detail}{p.source && <div className="font-mono text-[11px] text-camgobegi">Kaynak: {p.source}</div>}</li>)}</ol>

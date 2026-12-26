@@ -2,13 +2,13 @@
  * Rol tabanlı sayfa yetkisi (istemci). Sunucu ayrıca denetler: rapor çıktısı (/api/usage) ve dosya atama (/api/atama).
  *
  * Veri girişi rolü ('veri-girisi') yalnız veri girişi sayfalarını görür: Giriş · Kapak, Veri Girişi, Fotoğraflar · Ekler,
- * Bilirkişiye Ata ve Hesabım. Etken grupları, modüller, sonuç, bağ haritası, açıklamalar, rapor önizleme ve ayarlar kapalıdır;
+ * Bilirkişiye Ata, Sistem İstatistiği (anonim toplamlar) ve Hesabım. Etken grupları, modüller, sonuç, bağ haritası, açıklamalar, rapor önizleme ve ayarlar kapalıdır;
  * bu yollara doğrudan gidilirse Giriş sayfasına yönlendirilir. Açık dosya kaza tutanağıysa tutanağın önizlemesi, çıktısı ve hesap
  * modülleri de açıktır; rapora çevrilince yeniden kapanır.
  */
 import type { KullaniciRolu, UserRole } from '@/lib/central'
 
-export const VERI_GIRISI_YOLLARI = ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/atama', '/hesabim'] as const
+export const VERI_GIRISI_YOLLARI = ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/atama', '/hesabim', '/istatistik'] as const
 
 type Kim = { role?: UserRole; rol?: KullaniciRolu } | null | undefined
 

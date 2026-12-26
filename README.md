@@ -128,8 +128,19 @@ Dosyalar önce tarayıcıda (IndexedDB) kaydedilir; oturum gerçek bir sunucu he
 - **Silme**: bu cihazdan silerken sunucu yedeğinin de silinip silinmeyeceği sorulur. Sunucudan silinen dosya **Çöp kutusu**'nda 30 gün kalır (geri al / kalıcı sil).
 - **Çevrimdışı**: bekleyen yüklemeler tarayıcıda (`localStorage › seres-esitleme:<kullanıcı>`) tutulur, bağlantı gelince artan aralıklarla yüklenir. Sunucu yoksa (statik önizleme, çevrimdışı demo girişi) uygulama eskisi gibi yalnız yerel çalışır ("çevrimdışı" notu).
 - **Tümünü JSON olarak indir**: bu tarayıcıdaki tüm dosyalar tek JSON dizisi; "İçe aktar" ile geri yüklenir (bu cihazdaki daha yeni dosya ezilmez).
-- **Gizlilik**: dosyalar kişisel veri içerir; yalnız sahibi okur/yazar (anahtarlar `u/<kullanıcı>/…`). Yönetici içerik göremez, yalnız kullanıcı başına dosya sayısını alabilir (`GET /api/cases?ozet=1`). İçerik loglanmaz. Örnek dosya ve bu tarayıcıda başka kullanıcının kaydettiği dosyalar yüklenmez. Silinen test kullanıcısının dosyaları depoda kalır ama erişilemez.
+- **Gizlilik**: dosyalar kişisel veri içerir; yalnız sahibi okur/yazar (anahtarlar `u/<kullanıcı>/…`). Yönetici içerik göremez, yalnız kullanıcı başına dosya sayısını (`GET /api/cases?ozet=1`) ve anonim istatistik kayıtlarını alabilir (aşağıda). İçerik loglanmaz. Örnek dosya ve bu tarayıcıda başka kullanıcının kaydettiği dosyalar yüklenmez. Silinen test kullanıcısının dosyaları depoda kalır ama erişilemez.
 - Sınır: dosya başına 5 MB (JSON). Ek içerikleri (fotoğraf, PDF) ayrı uç noktayla yedeklenir — aşağıdaki "Fotoğraflar ve ekler".
+
+## Sistem istatistiği ve karşılaştırma sayfası
+
+Sisteme kaydedilen **her** rapor ve tutanak anonim bir istatistik kaydı bırakır; menüde **Sistem İstatistiği** (`/istatistik`, bütün roller, tutanakta da açık) ve 1. bölümün istatistik sayfasında gösterilir. Mevcut rapora ve tutanağa hiçbir şey eklemez.
+
+- **Kayıt** (`netlify/functions/_istatistikCore.ts`; `cases` deposu, `ist/<dosyaId>`): dosya her sunucuya kaydedildiğinde ve çıktı alındığında yazılır. Eksik ya da eski sürüm kayıtlar (önceki dosyalar, yedekten dönenler) istatistik istenince taranıp tamamlanır (istek başına 60). Anahtar dosya kimliği olduğundan yeniden kaydetme ve atama çift sayılmaz. Dosya silinse de anonim kayıt kalır; yönetici deneme kayıtlarını sayfadan çıkarabilir. Örnek dosya, kaza bilgisi girilmemiş dosya ve sunucuya hiç yüklenmemiş dosya sayılmaz.
+- **Gizlilik** (`src/lib/sistemIstatistigi.ts`): ad, kimlik no, plaka, adres, dosya no, tam tarih ve kullanıcı adı alınmaz. Uç nokta yalnız toplam döner; listede olmayan elle yazılmış değerler "Listede olmayan" sayılır; sürücü dağılımları 3 kazadan az grupta gizlenir. Çıkarma kuralı değişince `KAYIT_SURUMU` artırılır.
+- **Başlangıç verisi**: il ve Türkiye kaza toplamları TÜİK 2023'ten (`data/reference/il-istatistik-2023.json`, Kitap1.xlsx ile aynı) gelir; güncel toplam = başlangıç + sisteme girilen. 2023 tarihli kazalar yeniden eklenmez. Kitap1'deki ilçe ve yol kesimi kaza sütunları dolgu değerdir (2 ve 1), başlangıç alınmaz. Sayfa 2'deki Rn / Rt değişmez.
+- **Konum süzgeci**: il → ilçe → mahalle. Oranlar açık dosya hariç hesaplanır.
+- **Ek sayfa**: tek A4 (`KarsilastirmaSayfasi`), `ekSayfaYazdir` ile yazdırma penceresinden ayrı PDF olur; yalnız bu sayfa basılır, rapor hakkından düşmez.
+- Uç nokta `/api/istatistik`: `GET ?il=&ilce=&mahalle=&haric=` · yönetici `GET ?islem=kayitlar`, `POST ?islem=haric`. Test `tests/unit/sistem-istatistigi.test.ts`, `tests/e2e/sistem-istatistigi.spec.ts`.
 
 ## Fotoğraflar ve ekler
 

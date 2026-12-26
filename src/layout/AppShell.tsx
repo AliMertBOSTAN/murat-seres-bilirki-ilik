@@ -21,7 +21,7 @@ import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
 import { mahkemeTamAdi } from '@/lib/mahkeme'
 import { Rehber, SayfaRehberi } from '@/components/Rehber'
 import { raporMenusu, type NavItem } from '@/layout/raporMenusu'
-import { TUTANAK_KAPALI_SAYFA, tutanakMi, tutanakModuluMu, tutanakYoluAcik } from '@/lib/raporTuru'
+import { ISTATISTIK_YOLU, TUTANAK_KAPALI_SAYFA, tutanakMi, tutanakModuluMu, tutanakYoluAcik } from '@/lib/raporTuru'
 
 interface NavGroup { title: string; items: NavItem[] }
 
@@ -101,17 +101,18 @@ export function AppShell() {
   const dosyaGrubu: NavGroup = { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş ve Kapak' }, { to: '/dosya/veri', label: 'Veri Girişi' }, { to: '/dosya/ekler', label: 'Fotoğraflar ve Ekler' }] }
   // Veri girişi rolü: yalnız veri girişi sayfaları + Bilirkişiye Ata (bkz. lib/yetki)
   const atamaGrubu: NavGroup = { title: 'Atama', items: [{ to: '/atama', label: 'Bilirkişiye Ata ve Atadıklarım' }] }
-  const groups: NavGroup[] = veriGirisi && !tutanak ? [dosyaGrubu, atamaGrubu] : tutanak ? [
+  const istatistik = { to: ISTATISTIK_YOLU, label: 'Sistem İstatistiği' }
+  const groups: NavGroup[] = veriGirisi && !tutanak ? [dosyaGrubu, { title: 'İstatistik', items: [istatistik] }, atamaGrubu] : tutanak ? [
     dosyaGrubu,
     { title: 'Modüller (isteğe bağlı)', items: MODULES.filter((m) => tutanakModuluMu(m.id) && settings.enabledModules.includes(m.id)).map((m) => ({ to: m.pages[0].route, label: modulAdi(m.name) })) },
-    { title: 'Kontrol ve Çıktı', items: [{ to: '/rapor/onizleme', label: 'Tutanak Önizleme' }, ...(isAdmin ? [{ to: '/ayarlar', label: 'Ayarlar' }] : [])] },
+    { title: 'Kontrol ve Çıktı', items: [{ to: '/rapor/onizleme', label: 'Tutanak Önizleme' }, istatistik, ...(isAdmin ? [{ to: '/ayarlar', label: 'Ayarlar' }] : [])] },
     ...(veriGirisi ? [atamaGrubu] : []),
   ] : [
     dosyaGrubu,
     { title: 'Rapor', items: raporItems },
     { title: 'Modüller', items: MODULES.filter((m) => !raporItems.some((x) => x.to === m.pages[0]?.route)).map((m) => ({ to: m.pages[0]?.route ?? `/modul/${m.id}`, label: modulAdi(m.name), badge: m.status === 'gelistiriliyor' ? 'geliştiriliyor' : settings.enabledModules.includes(m.id) ? undefined : 'kapalı' })) },
     ...(settings.showDrafts ? [{ title: 'Taslak gruplar', items: taslakGruplar.map((g) => ({ to: `/analiz/grup/${g}`, label: GROUP_TITLES[g] ?? g })) }] : []),
-    { title: 'Kontrol ve Çıktı', items: [{ to: '/bag-haritasi', label: 'Bağ Haritası ve Kontroller' }, { to: '/rapor/onizleme', label: 'Rapor Önizleme' }, ...(isAdmin ? [{ to: '/ayarlar', label: 'Ayarlar' }] : [])] },
+    { title: 'Kontrol ve Çıktı', items: [{ to: '/bag-haritasi', label: 'Bağ Haritası ve Kontroller' }, { to: '/rapor/onizleme', label: 'Rapor Önizleme' }, istatistik, ...(isAdmin ? [{ to: '/ayarlar', label: 'Ayarlar' }] : [])] },
   ]
 
   return (

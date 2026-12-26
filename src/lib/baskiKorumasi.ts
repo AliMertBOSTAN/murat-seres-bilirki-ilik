@@ -23,6 +23,30 @@ export function korumaUygula(korumali: boolean) {
   if (!korumali) onayiKaldir()
 }
 
+/**
+ * Rapordan bağımsız ek sayfa (ör. istatistik karşılaştırması): uygulama gizlenir, yalnız gövdedeki `.ek-cikti` basılır. Rapor bu yolla
+ * basılamadığından korumalı oturumda da çalışır ve rapor hakkından düşmez. `ad`: tarayıcının önerdiği PDF dosya adı.
+ */
+export const EK_BASKI = 'ek-baski'
+export function ekSayfaYazdir(ad: string, sonra?: () => void) {
+  const eskiAd = document.title
+  document.body.classList.add(EK_BASKI)
+  document.title = ad
+  let bitti = false
+  const kapat = () => {
+    if (bitti) return
+    bitti = true
+    window.clearTimeout(zamanlayici)
+    window.removeEventListener('afterprint', kapat)
+    document.body.classList.remove(EK_BASKI)
+    document.title = eskiAd
+    sonra?.()
+  }
+  const zamanlayici = window.setTimeout(kapat, ONAY_SURESI_MS)
+  window.addEventListener('afterprint', kapat)
+  window.print()
+}
+
 /** Şu an süren yazdırma sunucu onaylı mı? */
 export const onayliMi = () => document.body.classList.contains(ONAYLI)
 

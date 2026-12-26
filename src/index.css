@@ -87,6 +87,10 @@ h1, h2, h3 { @apply font-display; }
   /* Rapor çıktısı yetkisi yok (personel rolü / PDF sınırı doldu): daha belirgin gerekçe */
   body.yazdirma-engelli #root { display: none !important; }
   body.yazdirma-engelli::before, body.cikti-korumali.yazdirma-engelli::before { content: "Rapor yazdırma engellendi: bu hesabın rapor çıktısı alma yetkisi yok ya da PDF sınırı doldu. Yöneticiyle görüşün."; display: block; padding: 40mm 20mm; font: 14pt/1.5 sans-serif; text-align: center; color: #000; }
+  /* Rapordan bağımsız ek sayfa (lib/baskiKorumasi › ekSayfaYazdir): yalnız .ek-cikti basılır, rapor hiçbir durumda basılmaz */
+  body.ek-baski #root { display: none !important; }
+  body.ek-baski::before { content: none !important; display: none !important; }
+  body.ek-baski .ek-cikti { display: block !important; }
   /* Onaylı çıktının rapor kayıt no damgası yalnız baskıda */
   .rapor-damga { display: block !important; }
 }
@@ -98,7 +102,7 @@ body.cikti-korumali:not(.cikti-onayli) .belge-onizleme .a4::after {
   content: "ÖNİZLEME — rapor çıktısı değildir"; position: absolute; left: 0; right: 0; top: 45%; text-align: center;
   transform: rotate(-30deg); font: 700 22pt/1 sans-serif; color: rgba(17, 40, 77, .08); pointer-events: none; white-space: nowrap;
 }
-.rapor-damga { display: none; }
+.rapor-damga, .ek-cikti { display: none; }
 
 /* Bileşen sınıfları "components" katmanında: Tailwind yardımcıları (hidden, lg:hidden, w-24 …) bunları ezebilsin */
 @layer components {

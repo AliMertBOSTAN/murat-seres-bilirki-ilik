@@ -44,6 +44,9 @@ export function getMahalleler(il: string | undefined | null, ilce: string | unde
   })
 }
 
+/** İl nüfus / araç / kaza toplamları (TÜİK 2023) — sistem istatistiğinin başlangıç verisi */
+export const loadIlTabani = () => import('@data/reference/il-istatistik-2023.json').then((m) => m.default.data)
+
 export async function loadIstatistikRef() {
   const [ilIst, ilceNufus, kgm] = await Promise.all([
     import('@data/reference/il-istatistik-2023.json'), import('@data/reference/ilce-nufus-2023.json'), import('@data/reference/kgm-trafik-sayim.json'),

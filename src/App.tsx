@@ -24,6 +24,7 @@ const RaporOnizlemePage = L(() => import('@/pages/RaporOnizlemePage'), 'RaporOni
 const AyarlarPage = L(() => import('@/pages/AyarlarPage'), 'AyarlarPage')
 const EklerPage = L(() => import('@/pages/EklerPage'), 'EklerPage')
 const AtamaPage = L(() => import('@/pages/AtamaPage'), 'AtamaPage')
+const SistemIstatistikPage = L(() => import('@/pages/SistemIstatistikPage'), 'SistemIstatistikPage')
 const HesabimPage = L(() => import('@/pages/HesabimPage'), 'HesabimPage')
 const RaporKaydiPage = L(() => import('@/pages/RaporKaydiPage'), 'RaporKaydiPage')
 
@@ -40,6 +41,7 @@ export const router = createBrowserRouter([
       { path: 'dosya/veri', element: <VeriPage /> },
       { path: 'dosya/ekler', element: <EklerPage /> },
       { path: 'atama', element: <AtamaPage /> },
+      { path: 'istatistik', element: <SistemIstatistikPage /> },
       { path: 'rapor/aciklamalar', element: <AciklamalarPage /> },
       { path: 'rapor/bilirkisiler', element: <EkBilirkisiPage /> },
       { path: 'analiz/yer-istatistik', element: <YerIstatistikPage /> },
