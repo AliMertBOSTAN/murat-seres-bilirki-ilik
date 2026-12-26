@@ -13,7 +13,7 @@ import { DURUM_ETIKETI, tumAtamalar, type Kutuk } from '@/lib/atama'
 
 const tarih = (s: string | null) => (s ? new Date(s).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }) : '—')
 const gunTarih = (s: string) => new Date(`${s}T12:00:00`).toLocaleDateString('tr-TR')
-const ROL_SECENEK = [{ value: 'bilirkisi', label: 'Bilirkişi (tam kullanıcı)' }, { value: 'veri-girisi', label: 'Veri Girişi (yalnız veri girer, bilirkişiye atar)' }, { value: 'personel', label: 'Personel (analiz eder, rapor alamaz)' }]
+const ROL_SECENEK = [{ value: 'bilirkisi', label: 'Bilirkişi (tam kullanıcı)' }, { value: 'veri-girisi', label: 'Veri Girişi (veri girer, yalnız kaza tutanağı çıktısı alır, bilirkişiye atar)' }, { value: 'personel', label: 'Personel (analiz eder, yalnız kaza tutanağı çıktısı alır)' }]
 const ROL_ROZET: Record<KullaniciRolu, { metin: string; ton: 'altin' | 'cam' | 'yesil' }> = { bilirkisi: { metin: 'bilirkişi', ton: 'cam' }, personel: { metin: 'personel', ton: 'altin' }, 'veri-girisi': { metin: 'veri girişi', ton: 'yesil' } }
 /** Form: boş metin = sınırsız / süresiz */
 interface SinirFormu { bitis: string; pdfSiniri: string; rol: KullaniciRolu; pasif: boolean; note: string }

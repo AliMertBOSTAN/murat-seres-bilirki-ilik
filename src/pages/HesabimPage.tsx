@@ -42,7 +42,7 @@ export function HesabimPage() {
   if (!user) return null
   const isAdmin = user.role === 'admin'
   const veriGirisi = user.rol === 'veri-girisi' && !isAdmin
-  const rolAdi = isAdmin ? 'Yönetici' : user.rol === 'personel' ? 'Personel (rapor çıktısı alamaz)' : veriGirisi ? 'Veri Girişi (veri girer, bilirkişiye atar)' : 'Bilirkişi'
+  const rolAdi = isAdmin ? 'Yönetici' : user.rol === 'personel' ? 'Personel (yalnız kaza tutanağı çıktısı alır)' : veriGirisi ? 'Veri Girişi (veri girer, kaza tutanağı hazırlar, bilirkişiye atar)' : 'Bilirkişi'
   const sinir = typeof user.pdfSiniri === 'number' ? user.pdfSiniri : null
   const kalan = typeof user.kalanPdf === 'number' ? user.kalanPdf : null
   const kullanilan = typeof user.pdfCount === 'number' ? user.pdfCount : sinir !== null && kalan !== null ? sinir - kalan : null
@@ -69,7 +69,7 @@ export function HesabimPage() {
         <section className="kart p-4" aria-labelledby="hak-baslik" data-testid="rapor-hakki">
           <h2 id="hak-baslik" className="mb-3 font-semibold text-lacivert">Rapor çıktısı hakkı <span className="text-xs font-normal text-gri">(PDF + DOCX)</span></h2>
           {veriGirisi ? (
-            <p className="text-sm text-gri" data-testid="veri-girisi-hak">Veri girişi rolü rapor çıktısı almaz. Tamamladığınız dosyaları <Link to="/atama" className="text-camgobegi hover:underline">Bilirkişiye Ata</Link> sayfasından atayın; raporu bilirkişi kendi hakkından üretir.</p>
+            <p className="text-sm text-gri" data-testid="veri-girisi-hak">Veri girişi rolü yalnız kaza tutanağının çıktısını alır{kalan !== null && <> (kalan hak: <b>{kalan}</b>)</>}; rapor çıktısı almaz. Tamamladığınız dosyaları <Link to="/atama" className="text-camgobegi hover:underline">Bilirkişiye Ata</Link> sayfasından atayın; raporu bilirkişi kendi hakkından üretir.</p>
           ) : sinir === null ? (
             <p className="text-sm"><b>Sınırsız</b>{kullanilan !== null && <span className="text-gri"> · şimdiye kadar {kullanilan} çıktı</span>}</p>
           ) : (
@@ -88,11 +88,11 @@ export function HesabimPage() {
               )}
             </>
           )}
-          {user.rol === 'personel' && <p className="mt-2 text-xs text-gri">Personel rolü rapor yazdıramaz / dışa aktaramaz.</p>}
+          {user.rol === 'personel' && <p className="mt-2 text-xs text-gri">Personel rolü yalnız kaza tutanağının çıktısını alır; rapor yazdıramaz / dışa aktaramaz.</p>}
         </section>
       </div>
 
-      {!veriGirisi && <section className="kart p-4" aria-labelledby="raporlar-baslik" data-testid="raporlarim">
+      {(!veriGirisi || !!raporlar?.length) && <section className="kart p-4" aria-labelledby="raporlar-baslik" data-testid="raporlarim">
         <h2 id="raporlar-baslik" className="mb-1 font-semibold text-lacivert">Ürettiğim raporlar {raporlar && <Badge tone="gri">{raporlar.length}</Badge>}</h2>
         <p className="mb-3 text-xs text-gri">Her PDF / DOCX çıktısı, raporun üretildiği andaki dosya verisiyle birlikte kaydedilir. "Görüntüle" bu kopyayı salt okunur açar; açık dosyanız değişmez. Aynı raporun yeniden baskısı oradan <b>Suret yazdır</b> ile alınır: her sayfasında «SURET — rapor no» yazar, rapor hakkınızdan düşmez. Dosyayı değiştirip yeniden çıktı almak ise yeni bir rapordur (yeni numara, 1 hak).</p>
         {yukleniyor ? <p className="text-sm text-gri">Yükleniyor…</p>

@@ -23,13 +23,22 @@
 import { bearer, issueToken, json, tokenPayload, verifyToken } from './_auth.ts'
 import type { KV } from './_settingsCore.ts'
 import { adAlani, type CasesKV } from './_casesCore.ts'
+import { tutanakMi } from '../../src/lib/raporTuru.ts'
 import { KOPYA_SINIRI, raporHazirla, raporKaydet, type RaporKaydi } from './_raporlarCore.ts'
 
 /** 'bilirkisi' tam kullanıcı · 'personel' veri girer + analiz eder, rapor çıktısı alamaz · 'veri-girisi' yalnız veri girer, ekleri yükler
  *  ve dosyayı bir bilirkişiye atar (analiz / rapor sayfaları kapalı, çıktı alamaz; bkz. _atamaCore.ts). */
 export type KullaniciRolu = 'bilirkisi' | 'personel' | 'veri-girisi'
-/** Rapor çıktısı (PDF / DOCX) alamayan roller */
+/** Rapor çıktısı (PDF / DOCX) alamayan roller; yalnız kaza tutanağının çıktısını alabilirler (tutanakKopyasiMi) */
 export const CIKTI_ALAMAZ: readonly KullaniciRolu[] = ['personel', 'veri-girisi']
+/**
+ * Gönderilen dosya kopyası kaza tutanağı mı? Kopyasız istek tutanak sayılmaz. Belge istemcide dizildiğinden sunucu basılan sayfayı göremez;
+ * dayanak, kütükte dondurulan kopyadır (denetimde görülür).
+ */
+export const tutanakKopyasiMi = (v: unknown): boolean => {
+  const c = v as { dosya?: unknown; rapor?: { tutanak?: unknown } } | null
+  return !!c && typeof c === 'object' && !!c.dosya && c.rapor?.tutanak === true && tutanakMi(c as Parameters<typeof tutanakMi>[0])
+}
 export type PasifNedeni = 'pdf-siniri' | 'yonetici'
 export interface TestUser {
   username: string; salt: string; hash: string; createdAt: string; createdBy: string; note?: string; lastLoginAt?: string
@@ -290,7 +299,7 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets, depolar: { r
 
 /**
  * POST /api/usage {olay:'pdf'|'docx'|'udf', caseId?, kimlik?, snapshot?} — rapor çıktısı izni + sayaç + üretilen raporlar kütüğü.
- * Test kullanıcısında önce denetlenir: pasif / süresi dolmuş → 401; rol 'personel' ya da PDF sınırı dolmuş → 403 (sayaç artmaz).
+ * Test kullanıcısında önce denetlenir: pasif / süresi dolmuş → 401; rol 'personel' / 'veri-girisi' (kaza tutanağı dışında) ya da PDF sınırı dolmuş → 403 (sayaç artmaz).
  * Son hak kullanıldığında çıktı verilir (200) ve hesap otomatik pasif olur: yanıtta `hesapPasif: true` + `mesaj`.
  * `raporKv` verilirse başarılı çıktı kütüğe yazılır (yanıtta `kayit`); kopya 2 MB'ı aşarsa 413 (sayaç artmaz).
  * Yanıtta `kalanPdf` (null = sınırsız).
@@ -312,7 +321,7 @@ export async function handleUsage(req: Request, kv: KV, s: Secrets, raporKv?: Ca
     const engel = hesapEngeli(u, Date.now(), doc.stats[o.username])
     if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
     const rol = u.rol ?? 'bilirkisi'
-    if (CIKTI_ALAMAZ.includes(rol)) return json({ error: rol === 'veri-girisi' ? 'Veri girişi rolü rapor çıktısı alamaz; dosyayı bir bilirkişiye atayın.' : 'Personel rolü raporu yazdıramaz / dışa aktaramaz.', kod: rol, kalanPdf: 0 }, 403)
+    if (CIKTI_ALAMAZ.includes(rol) && !(raporKv && tutanakKopyasiMi(b.snapshot))) return json({ error: rol === 'veri-girisi' ? 'Veri girişi rolü yalnız kaza tutanağının çıktısını alabilir; rapor için dosyayı bir bilirkişiye atayın.' : 'Personel rolü yalnız kaza tutanağının çıktısını alabilir; raporu yazdıramaz / dışa aktaramaz.', kod: rol, kalanPdf: 0 }, 403)
     if (kalanPdf(u, doc.stats[o.username]) === 0) return json({ error: `PDF sınırına ulaşıldı (${u.pdfSiniri} rapor). Yöneticiyle görüşün.`, kod: 'sinir', kalanPdf: 0 }, 403)
   }
   // Kopya hak düşülmeden önce doğrulanır (çok büyükse reddedilir, sayaç artmaz)

@@ -9,10 +9,13 @@ import { Link } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { getPath } from '@/engine/path'
+import { aracHizi } from '@/engine/aracOlcu'
+import { surucununAraci } from '@/engine/aracSurucu'
+import { aranmadiMi } from '@/engine/aranma'
 import { Badge, Field, Segmented, Select, TextArea, TextInput } from '@/ui/primitives'
 import type { RaporBlok } from '@/modules/types'
 import { normatifOnerileri, type NormatifOneri } from '@/modules/normatifOneri'
-import { HIZ_BANTLARI, NORMATIF, hesaplaListe, listelerOf, normalizeVeri, seciliListeler, cevapVar, type ListeSonuc, type NormatifCevap, type NormatifKapsam, type NormatifKayit, type NormatifListe, type NormatifVeri } from '@/engine/normatif'
+import { HIZ_BANTLARI, hizBandi, NORMATIF, hesaplaListe, listelerOf, normalizeVeri, seciliListeler, cevapVar, type ListeSonuc, type NormatifCevap, type NormatifKapsam, type NormatifKayit, type NormatifListe, type NormatifVeri } from '@/engine/normatif'
 
 const CEVAPLAR = ['Evet', 'Hayır', 'Belirsiz', 'Aranmadı'] as const
 const fmt = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 })
@@ -42,7 +45,7 @@ function OneriCipi({ o, uygulandi, onUygula }: { o: NormatifOneri; uygulandi: bo
   )
 }
 
-function ListeBolumu({ liste, kayit, yolHizi, onChange, onRemove, oneriler = {} }: { liste: NormatifListe; kayit: NormatifKayit; yolHizi: unknown; onChange: (k: NormatifKayit) => void; onRemove?: () => void; oneriler?: Record<string, NormatifOneri> }) {
+function ListeBolumu({ liste, kayit, yolHizi, aracHiz, onChange, onRemove, oneriler = {} }: { liste: NormatifListe; kayit: NormatifKayit; yolHizi: unknown; /** Veri Girişi › Araçlar'daki hız; düğmeyle yazılır (hız bandı kusur puanını değiştirir) */ aracHiz?: number; onChange: (k: NormatifKayit) => void; onRemove?: () => void; oneriler?: Record<string, NormatifOneri> }) {
   const showRefs = false // kaynak hücre izleri gösterilmez
   const r = hesaplaListe(liste, kayit, yolHizi)
   const set = (patch: Partial<NormatifKayit>) => onChange({ ...kayit, ...patch })
@@ -66,6 +69,10 @@ function ListeBolumu({ liste, kayit, yolHizi, onChange, onRemove, oneriler = {} 
         {liste.bant.tur === 'hiz' ? (
           <Field label={liste.hizKaynagi === 'arac' ? 'Araç hızı (km/s)' : 'Yolun azami hızı (km/s)'} hint={<>Bant: <b>{HIZ_BANTLARI[r.band]}</b>. {liste.hizKaynagi === 'arac' ? "Aracın kaza anındaki hızı; boş bırakılırsa yolun azami hızı kullanılır." : <>Veri Girişi › kaza yeri azami hızı; burada ayrıca girilebilir. <Link to="/dosya/veri#kazaYeri.azamiHiz" className="text-camgobegi hover:underline">Veri Girişi</Link></>}</>}>
             <TextInput type="number" value={kayit.hiz ?? ''} onChange={(v) => set({ hiz: v === '' ? undefined : Number(v) })} placeholder={yolHizi === undefined || yolHizi === '' ? '—' : `${String(yolHizi)} (yol)`} />
+            {liste.hizKaynagi === 'arac' && aracHiz !== undefined && kayit.hiz !== aracHiz && <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px]" data-testid="normatif-arac-hizi">
+              <span>Veri Girişi'ndeki araç hızı: <b>{fmt(aracHiz)} km/s</b>{hizBandi(aracHiz) !== r.band ? ` — bant ${HIZ_BANTLARI[r.band]} → ${HIZ_BANTLARI[hizBandi(aracHiz)]}, puan değişir` : ' — bant aynı kalır'}</span>
+              <button type="button" className="btn-outline !px-2 !py-0.5 text-[11px]" onClick={() => set({ hiz: aracHiz })}>Bu hızı yaz</button>
+            </div>}
           </Field>
         ) : <div className="text-xs text-gri sm:pt-5">Puan sabit sütundan: <b>{HIZ_BANTLARI[liste.bant.indeks ?? 2]}</b></div>}
         {liste.sorumluKurum && <Field label="Sorumlu kurum"><TextInput value={kayit.sorumluKurum ?? ''} onChange={(v) => set({ sorumluKurum: v })} placeholder="ör. … Belediyesi" /></Field>}
@@ -134,6 +141,8 @@ export function NormatifPanel({ kapsam, index, kurum }: { kapsam: NormatifKapsam
   const secili = seciliListeler(kapsam, veri, ov).filter(bizim)
   const save = (v: NormatifVeri) => setField(yol, v)
   const yolHizi = (c.kazaYeri as Record<string, unknown>).azamiHiz
+  const aracNo = kapsam === 'surucu' ? surucununAraci(c, index ?? 0) : null
+  const aracHiz = aracNo !== null && !aranmadiMi(c, `araclar[${aracNo}].hiz`) ? aracHizi(c.araclar[aracNo]) : undefined
   const ent = kapsam === 'dosya' ? null : (getPath(c, yol.replace(/\.normatif$/, '')) as Record<string, unknown> | undefined)
   const ad = String(ent?.adi ?? ent?.adSoyad ?? '') || (index !== null ? `${index + 1}. ${NORMATIF.kapsamlar[kapsam].toLocaleLowerCase('tr-TR')}` : '')
   const toplamlar = secili.map((l) => hesaplaListe(l, veri.kayit?.[l.id], yolHizi)).filter((r) => r.islem > 0)
@@ -168,7 +177,7 @@ export function NormatifPanel({ kapsam, index, kurum }: { kapsam: NormatifKapsam
           )}
           {!secili.length && <p className="rounded-lg bg-krem/60 p-3 text-sm text-gri">Olaya uyan kural listesini ekleyin{kapsam === 'surucu' ? ' (ör. Kavşaklarda sürücü normatif kuralları; motosiklet ya da park gerekiyorsa onları da)' : ''}.</p>}
           {secili.map((l) => (
-            <ListeBolumu key={l.id} liste={l} kayit={veri.kayit?.[l.id] ?? {}} yolHizi={yolHizi} oneriler={oneriler[l.id]}
+            <ListeBolumu key={l.id} liste={l} kayit={veri.kayit?.[l.id] ?? {}} yolHizi={yolHizi} aracHiz={aracHiz} oneriler={oneriler[l.id]}
               onChange={(k) => save({ ...veri, listeler: veri.listeler ?? secili.map((x) => x.id), kayit: { ...(veri.kayit ?? {}), [l.id]: k } })}
               onRemove={tum.length > 1 ? () => save({ ...veri, listeler: (veri.listeler ?? []).filter((x) => x !== l.id) }) : undefined} />
           ))}

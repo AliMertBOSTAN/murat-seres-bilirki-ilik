@@ -16,7 +16,7 @@ import { flushSync } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
-import { ciktiKorumali, raporEngeli, useAuthStore } from '@/store/authStore'
+import { ciktiKorumali, raporEngeli, useAuthStore, yalnizTutanakRolu } from '@/store/authStore'
 import { onayliMi, onayliYazdir } from '@/lib/baskiKorumasi'
 import { oturumBilgisi, raporIzni } from '@/lib/central'
 import { konumOku } from '@/engine/konum'
@@ -81,9 +81,9 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   // Rapor çıktısı yetkisi (Ayarlar › Kullanıcılar): personel rolü ve PDF sınırı. Düğmeler önce sunucudan izin alır (sayaç orada artar);
   // korumalı oturumda Ctrl+P raporu basmaz (yalnız uyarı), sayaç da işlemez. Sınırsız kullanıcıda Ctrl+P eskisi gibi sayılır.
   const user = useAuthStore((s) => s.user)
-  const engel = raporEngeli(user)
+  const engel = raporEngeli(user, tutanakMi(c))
   const korumali = ciktiKorumali(user)
-  const suretEngeli = user?.rol === 'personel' && user.role !== 'admin' ? 'Personel rolü rapor yazdıramaz (suret dahil).' : null
+  const suretEngeli = yalnizTutanakRolu(user) && !tutanakMi(c) ? 'Bu rol rapor yazdıramaz (suret dahil); yalnız kaza tutanağı yazdırabilir.' : null
   const [uyari, setUyari] = useState<string | null>(null)
   /** Onaylı çıktının damgası (sunucunun verdiği rapor kayıt no); yalnız baskı süresince DOM'da */
   const [damga, setDamga] = useState<string | null>(null)
@@ -118,7 +118,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
       const u = useAuthStore.getState().user
       if (ciktiKorumali(u)) {
         // Korumalı oturum: yazdırma CSS'i raporu gizleyip uyarı basar; sayılmaz
-        const e = raporEngeli(u)
+        const e = raporEngeli(u, tutanakMi(cRef.current))
         if (e) document.body.classList.add('yazdirma-engelli')
         setUyari(e ?? KORUMA_UYARISI)
         return
@@ -138,7 +138,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const ciktiIzni = async (olay: 'pdf' | 'docx' | 'udf'): Promise<{ kayit: RaporKaydiOzu | null } | null> => {
     if (salt) return null
     const st = useAuthStore.getState()
-    const e = raporEngeli(st.user)
+    const e = raporEngeli(st.user, tutanakMi(cRef.current))
     if (e) { setUyari(e); return null }
     if (!st.user) return { kayit: null }
     const r = await raporIzni(st.user.token, olay, raporIstegi(cRef.current), ciktiKorumali(st.user))

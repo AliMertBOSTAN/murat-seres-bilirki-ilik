@@ -12,6 +12,12 @@ export function RaporaCevir() {
   const git = useNavigate()
   const tur = listItems('rapor-turu', listeler).find((raporTuru) => !tutanakMi({ dosya: { raporTuru } }))
   if (!tutanak || !tur) return null
+  // Önce sayfa, sonra tür: önizleme raporda veri girişi rolüne kapalıdır, tür önce değişirse yetki yönlendirmesi Giriş'e atar
+  const cevir = async () => {
+    await git('/dosya/veri', { flushSync: true })
+    setField('dosya.raporTuru', tur)
+    await git('/dosya/veri#taraflar.slot1', { replace: true })
+  }
   return <button type="button" className="btn-outline" data-testid="rapora-cevir" title="Aynı bilgilerle bilirkişi raporuna geçer; Taraflar ve Görevlendirme bölümü doldurulmak üzere açılır. Rapor türünü yeniden değiştirerek tutanağa dönebilirsiniz."
-    onClick={() => { setField('dosya.raporTuru', tur); git('/dosya/veri#taraflar.slot1') }}>Rapora çevir</button>
+    onClick={() => void cevir()}>Rapora çevir</button>
 }

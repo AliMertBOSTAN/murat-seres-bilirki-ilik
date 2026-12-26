@@ -40,13 +40,14 @@
  *     basabilirdi (özet, basılan içeriğe bağlanamaz).
  *   - Ücretsiz yeniden baskı yalnız SURET'tir: içerik sunucudaki dondurulmuş kopyadan (kayıt `id` → `hash`) gelir, dosya
  *     kimliği (`caseId`) ile ASLA eşleştirilmez; görünüm salt okunurdur, her sayfada "SURET — <rapor no> — <ilk tarih>" yazar,
- *     DOCX (düzenlenebilir) verilmez. Hak düşmez; sayısı kayda işlenir. Personel rolü suret de alamaz (403).
+ *     DOCX (düzenlenebilir) verilmez. Hak düşmez; sayısı kayda işlenir. Personel ve veri girişi rolleri yalnız kaza tutanağının
+ *     çıktısını ve suretini alır; ötekiler 403.
  *   - Dosya kilidi yok: dosya düzeltilebilir, ama düzeltilmiş içerikle her çıktı yeni, ücretli rapordur (yukarıdaki kural).
  */
 import { json } from './_auth.ts'
 import type { KV } from './_settingsCore.ts'
 import { adAlani, type CasesKV } from './_casesCore.ts'
-import { aktifOturum, yonetici, type Secrets } from './_usersCore.ts'
+import { aktifOturum, CIKTI_ALAMAZ, tutanakKopyasiMi, yonetici, type Secrets } from './_usersCore.ts'
 
 export const KOPYA_SINIRI = 2 * 1024 * 1024
 /** Dizinde tutulan en çok kayıt (kopyalar ayrı anahtarlarda kalır). */
@@ -147,7 +148,7 @@ async function suretVer(kv: CasesKV, u: string, id: string, simdi = new Date()):
 export async function handleRaporlar(req: Request, kv: CasesKV, s: Secrets, usersKv?: KV): Promise<Response> {
   const q = new URL(req.url).searchParams
   const hedef = q.get('user')
-  let u: string
+  let u: string, yalnizTutanak = false
   if (hedef !== null) {
     if (!(await yonetici(req, s))) return json({ error: 'Başka kullanıcının rapor kayıtlarını yalnız yönetici görebilir.' }, 403)
     const ad = hedef.trim().toLowerCase()
@@ -156,13 +157,15 @@ export async function handleRaporlar(req: Request, kv: CasesKV, s: Secrets, user
   } else {
     const o = await aktifOturum(req, s, usersKv)
     if (!o) return json({ error: 'Yetkisiz — yeniden giriş yapın.' }, 401)
-    if (req.method === 'POST' && o.rol === 'personel') return json({ error: 'Personel rolü rapor yazdıramaz (suret dahil).', kod: 'personel' }, 403)
+    yalnizTutanak = !!o.rol && CIKTI_ALAMAZ.includes(o.rol)
     u = adAlani(o.username)
   }
   const id = q.get('id')
   if (id !== null && !ID.test(id)) return json({ error: 'Geçersiz rapor kimliği' }, 400)
   if (req.method === 'POST') {
     if (q.get('islem') !== 'suret' || id === null) return json({ error: 'POST ?id=&islem=suret bekleniyor' }, 400)
+    // Çıktı alamayan roller yalnız kendi kaza tutanaklarının suretini basar
+    if (yalnizTutanak && !tutanakKopyasiMi(((await kv.get(k.kopya(u, id))) as RaporKopyasi | null)?.case)) return json({ error: 'Bu rol rapor yazdıramaz (suret dahil); yalnız kaza tutanağının sureti alınabilir.', kod: 'rol' }, 403)
     return suretVer(kv, u, id)
   }
   if (req.method !== 'GET') return json({ error: 'GET ya da POST bekleniyor' }, 405)

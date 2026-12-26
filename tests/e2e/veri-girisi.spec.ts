@@ -77,6 +77,27 @@ test('veri girişi: kapalı sayfalara doğrudan adresle gidilince Giriş sayfas�
   await expect(page.getByTestId('raporlarim')).toHaveCount(0)
 })
 
+test('veri girişi: kaza tutanağında modüller ve çıktı açılır; rapora çevrilince kapanır', async ({ page }) => {
+  await veriGirisi(page)
+  let istek: { olay?: string; snapshot?: { rapor?: { tutanak?: boolean } } } = {}
+  await page.route('**/api/usage', (r) => { istek = r.request().postDataJSON(); return json(r, { ok: true, kalanPdf: null, kayit: { id: 'R000001-abcdef', no: 1, hash: null, kopya: true } }) })
+  await page.getByLabel('Rapor türü', { exact: true }).selectOption('KOLLUK KUVVETLER YARALAMALI ÖLÜMLÜ KAZA TUTANAĞI')
+  const menu = page.locator('aside nav')
+  await expect(menu.getByRole('link', { name: /Bilirkişiye Ata/ })).toBeVisible()
+  await menu.getByRole('link', { name: /Kavşak/ }).click()
+  await page.waitForURL(/\/modul\/kavsak/)
+  await menu.getByRole('link', { name: 'Tutanak Önizleme' }).click()
+  await expect(page.getByTestId('rapor-engel')).toHaveCount(0)
+  const [indirilen] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /DOCX/ }).first().click()])
+  expect(indirilen.suggestedFilename()).toMatch(/\.docx$/)
+  expect(istek).toMatchObject({ olay: 'docx', snapshot: { rapor: { tutanak: true } } })
+  await page.getByTestId('rapora-cevir').click()
+  await page.waitForURL(/\/dosya\/veri/)
+  await expect(page.locator('[id="alan-gorevlendirme.konu"]')).toBeVisible()
+  await expect(page.getByText('veri girişi rolüne kapalıdır')).toHaveCount(0)
+  await expect(menu.getByRole('link', { name: /Önizleme|Kavşak/ })).toHaveCount(0)
+})
+
 test('veri girişi: dosya sunucuya yüklenir, bilirkişi seçilip atanır; dosya bu cihazdan kalkar, Atadığım dosyalar listesinde görünür', async ({ page }) => {
   const d = await veriGirisi(page)
   page.on('dialog', (dlg) => void dlg.accept())

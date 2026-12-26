@@ -4,10 +4,9 @@
  *  - 'rapor': bilirkişi raporu / uzman görüşü (mahkeme şablonu ya da SERESLER düzeni)
  *  - 'tutanak': kolluğun kaza tutanağı; dolduran personeldir, mahkeme / bilirkişi / etken / kusur yoktur; hesap modülleri isteğe bağlıdır (lib/tutanak)
  */
-import type { CaseData } from '@/model/case'
-
 export type SistemDuzeni = 'rapor' | 'tutanak'
-type Dosya = Pick<CaseData, 'dosya' | 'rapor'>
+/** CaseData'nın yalnız gereken alanları: sunucu işlevi de (netlify/functions/_usersCore) bu dosyayı kullanır, `@/` yolu içermemeli */
+interface Dosya { dosya: { raporTuru?: unknown; tutanakNo?: unknown; dosyaNo?: unknown }; rapor?: { tutanak?: boolean } }
 
 /** Dondurulmuş eski kopyada `rapor.tutanak: false` bulunur (veriTablolari › suretIcin): o rapor alındığı düzenle kalır */
 export const sistemDuzeni = (c: Dosya): SistemDuzeni =>

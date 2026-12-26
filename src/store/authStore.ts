@@ -60,11 +60,13 @@ export function ciktiKorumali(u: AuthUser | null): boolean {
   return !!u && u.role !== 'admin' && (u.test === true || u.rol === 'personel' || u.rol === 'veri-girisi')
 }
 
-/** Kullanıcı raporu yazdırabilir / dışa aktarabilir mi? Değilse Türkçe gerekçe. (Sunucu ayrıca denetler.) */
-export function raporEngeli(u: AuthUser | null): string | null {
+/** Veri girişi ve personel rolleri rapor çıktısı alamaz, yalnız kaza tutanağı alır */
+export const yalnizTutanakRolu = (u: AuthUser | null) => !!u && u.role !== 'admin' && (u.rol === 'personel' || u.rol === 'veri-girisi')
+/** Kullanıcı raporu (tutanak: açık belge kaza tutanağı) yazdırabilir / dışa aktarabilir mi? Değilse Türkçe gerekçe. (Sunucu ayrıca denetler.) */
+export function raporEngeli(u: AuthUser | null, tutanak = false): string | null {
   if (!u) return null
-  if (u.rol === 'veri-girisi') return 'Veri girişi rolü rapor çıktısı alamaz; dosyayı bir bilirkişiye atayın.'
-  if (u.rol === 'personel') return 'Personel rolü raporu yazdıramaz, PDF ya da DOCX olarak dışa aktaramaz. Rapor çıktısını bir bilirkişi almalıdır.'
+  if (!tutanak && u.rol === 'veri-girisi') return 'Veri girişi rolü rapor çıktısı alamaz; dosyayı bir bilirkişiye atayın.'
+  if (!tutanak && u.rol === 'personel') return 'Personel rolü raporu yazdıramaz, PDF ya da DOCX olarak dışa aktaramaz. Rapor çıktısını bir bilirkişi almalıdır.'
   if (typeof u.kalanPdf === 'number' && u.kalanPdf <= 0) return `PDF sınırına ulaşıldı${u.pdfSiniri != null ? ` (${u.pdfSiniri} rapor)` : ''}. Yeni rapor çıktısı için yöneticiyle görüşün.`
   return null
 }

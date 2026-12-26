@@ -98,6 +98,22 @@ describe('B. SURET: dondurulmuş kopyadan ücretsiz, salt okunur yeniden baskı'
     expect((await raporlar(ta, `?id=${r.j.kayit.id}`, 'POST')).status).toBe(400) // islem yok
     expect((await raporlar(tp, `?id=${r.j.kayit.id}&islem=suret`, 'POST')).status).toBe(403)
   })
+  it.each(['personel', 'veri-girisi'])('%s: yalnız kaza tutanağının çıktısını ve suretini alır; hak düşer, kopya saklanır', async (rol) => {
+    const { users, tok, usage, raporlar } = await kur()
+    await users('POST', { username: 'kolluk', password: 'gizli123', rol, pdfSiniri: 3 })
+    const t = await tok('kolluk'), ad = 'KOLLUK KUVVETLER YARALAMALI ÖLÜMLÜ KAZA TUTANAĞI'
+    const kopya = (raporTuru: string, tutanak?: boolean) => ({ ...dosya(), dosya: { raporTuru }, rapor: { tutanak } })
+    // rapor, kopyasız istek, işaretsiz ya da yalnız işaretli kopya: çıktı yok
+    for (const snapshot of [undefined, dosya(), kopya(ad), kopya(ad, false), kopya('BİLİRKİŞİ RAPORUDUR', true), 'tutanak', { rapor: { tutanak: true } }]) expect((await usage(t, { olay: 'pdf', snapshot })).status, JSON.stringify(snapshot)).toBe(403)
+    const r = await usage(t, { olay: 'pdf', snapshot: kopya(ad, true) })
+    expect(r.status).toBe(200); expect(r.j.kalanPdf).toBe(2); expect(r.j.kayit.kopya).toBe(true)
+    expect((await raporlar(t, `?id=${r.j.kayit.id}&islem=suret`, 'POST')).status).toBe(200)
+    // Bilirkişiyken üretilmiş raporun sureti, rol değişince alınamaz
+    await users('PATCH', { username: 'kolluk', rol: 'bilirkisi' })
+    const rapor = await usage(t, { olay: 'pdf', snapshot: dosya() })
+    await users('PATCH', { username: 'kolluk', rol })
+    expect((await raporlar(t, `?id=${rapor.j.kayit.id}&islem=suret`, 'POST')).status).toBe(403)
+  })
   it('hakkı biten (otomatik pasif) kullanıcı suret de alamaz (401); yönetici denetim için alabilir', async () => {
     const { users, tok, usage, raporlar, admin } = await kur()
     await users('POST', { username: 'deneme', password: 'gizli123', pdfSiniri: 1 })
