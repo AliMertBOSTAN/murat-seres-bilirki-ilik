@@ -194,13 +194,14 @@ export function udfIcerigi(bloklar: DocxBlok[], gorseller?: GorselHaritasi, damg
           const bilgi = bytes ? gorselBilgisi(bytes) : null
           const etiket = [{ metin: o.etiket, boyut: 9 }]
           if (bytes && bilgi && (bilgi.tur === 'jpg' || bilgi.tur === 'png')) {
-            const { w, h } = sigdir(bilgi.w || o.w, bilgi.h || o.h, FOTO_W, FOTO_H)
+            const { w, h } = sigdir(bilgi.w || o.w, bilgi.h || o.h, b.tek ? ICERIK_GENISLIGI - 14 : FOTO_W, b.tek ? 520 : FOTO_H)
             return { resim: { veri: bytes, w, h }, paragraflar: [etiket], hiza: 'orta' }
           }
           return { paragraflar: [[{ metin: bytes ? '(görsel biçimi UDF\'ye gömülemedi; JPEG / PNG olmalı)' : '(görsel bu cihazda bulunamadı)', italik: true, boyut: 9 }], etiket], hiza: 'orta' }
         }
         const satirlar: UdfHucre[][] = []
-        for (let i = 0; i < b.ogeler.length; i += 2) satirlar.push([hucre(b.ogeler[i]), hucre(b.ogeler[i + 1])])
+        if (b.tek) satirlar.push([hucre(b.ogeler[0])])
+        else for (let i = 0; i < b.ogeler.length; i += 2) satirlar.push([hucre(b.ogeler[i]), hucre(b.ogeler[i + 1])])
         if (satirlar.length) y.tablo(satirlar, { kenarsiz: true })
         break
       }

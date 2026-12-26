@@ -27,6 +27,7 @@ export function EklerPage() {
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader title="Fotoğraflar ve Ekler" subtitle="Olay yeri fotoğrafları, kroki, tutanak ve diğer belgeler. Görseller yüklenirken küçültülür (uzun kenar 1600 px, JPEG). 'Rapora ekle' işaretli görseller raporun EKLER — FOTOĞRAFLAR bölümünde açıklamalarıyla yer alır; diğer dosyalar adıyla listelenir." />
+      <p className="mb-3 text-sm text-gri">Kaza krokisini çizmek ya da kendi bölümünde sayfa genişliğinde bastırmak için <Link to="/dosya/kroki" className="text-camgobegi hover:underline">Kaza Krokisi</Link> sayfasını kullanın.</p>
       <div className="kart p-5" data-rehber="genel-ekler">
         <EkListesi ekler={ekler} guncelle={guncelle} baslik="Genel ekler (olay yeri, kroki, tutanak)" genis bosMetin="Henüz ek yok. '+ Dosya' ile seçin ya da dosyaları bu alana sürükleyin." />
       </div>

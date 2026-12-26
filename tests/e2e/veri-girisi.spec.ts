@@ -49,7 +49,7 @@ test('veri girişi: menüde yalnız veri girişi sayfaları + Bilirkişiye Ata; 
   await veriGirisi(page)
   const menu = page.locator('aside nav')
   // (Excel sayfa notu ayarı açıksa bağlantı metninde "Sayfa: …" de bulunur)
-  await expect(menu.getByRole('link')).toHaveText([/^Giriş ve Kapak/, /^Veri Girişi/, /^Fotoğraflar ve Ekler/, /^Sistem İstatistiği/, /^Bilirkişiye Ata ve Atadıklarım/])
+  await expect(menu.getByRole('link')).toHaveText([/^Giriş ve Kapak/, /^Veri Girişi/, /^Fotoğraflar ve Ekler/, /^Kaza Krokisi/, /^Sistem İstatistiği/, /^Bilirkişiye Ata ve Atadıklarım/])
   await expect(page.getByTestId('oturum')).toContainText('Veri Girişi')
   await expect(page.locator('header').getByText('ETKEN')).toHaveCount(0)
   await expect(page.getByTestId('veri-girisi-bilgi')).toBeVisible()

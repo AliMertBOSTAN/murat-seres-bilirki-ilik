@@ -98,7 +98,7 @@ export function AppShell() {
   const veriGirisi = veriGirisiMi(user)
   // Kaza tutanağı: veri sayfaları, isteğe bağlı hesap modülleri ve tutanağın önizlemesi (lib/raporTuru)
   const tutanak = tutanakMi(c)
-  const dosyaGrubu: NavGroup = { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş ve Kapak' }, { to: '/dosya/veri', label: 'Veri Girişi' }, { to: '/dosya/ekler', label: 'Fotoğraflar ve Ekler' }] }
+  const dosyaGrubu: NavGroup = { title: 'Dosya', items: [{ to: '/dosya/giris', label: 'Giriş ve Kapak' }, { to: '/dosya/veri', label: 'Veri Girişi' }, { to: '/dosya/ekler', label: 'Fotoğraflar ve Ekler' }, { to: '/dosya/kroki', label: 'Kaza Krokisi' }] }
   // Veri girişi rolü: yalnız veri girişi sayfaları + Bilirkişiye Ata (bkz. lib/yetki)
   const atamaGrubu: NavGroup = { title: 'Atama', items: [{ to: '/atama', label: 'Bilirkişiye Ata ve Atadıklarım' }] }
   const istatistik = { to: ISTATISTIK_YOLU, label: 'Sistem İstatistiği' }
@@ -242,6 +242,7 @@ const MENU_ACIKLAMA: [RegExp, string][] = [
   [/^\/dosya\/giris/, 'Kapak ve dosya kimliği: mahkeme, dosya no, il / ilçe. Yeni dosya buradan açılır.'],
   [/^\/dosya\/veri/, 'Kazaya ait tüm bilgiler: taraflar, yer ve zaman, yol, sürücü, araç, yaya, yolcu. Kaza Profili de buradadır.'],
   [/^\/dosya\/ekler/, 'Olay yeri fotoğrafları, kroki, tutanak ve diğer belgeler; rapora eklenecekleri seçin.'],
+  [/^\/dosya\/kroki/, 'Kaza krokisi: yol, araç ve işaretleri sürükleyerek çizin ya da hazır krokiyi yükleyin; istenirse rapora ve tutanağa eklenir.'],
   [/^\/rapor\/bilirkisiler/, 'Uzmanlık alanı dışında kalan konular için gereken bilirkişiler: kartlardan gelen istekler, görev ve gerekçe; rapora ihtiyaç bildirimi ya da heyet tablosu olarak girer.'],
   [/^\/rapor\/aciklamalar/, 'Raporun giriş açıklamaları: görevlendirme, inceleme yöntemi ve deliller.'],
   [/^\/analiz\/yer-istatistik/, 'Kaza yeri ve zamanının incelemesi; il / ilçe istatistikleri ve modül sonuçları.'],

@@ -15,7 +15,7 @@ import type { EvaluatedCard } from '@/engine/selectors'
 import type { CaseData, DosyaTuru } from '@/model/case'
 import type { RaporBlok } from '@/modules/types'
 import type { Settings } from '@/store/settingsStore'
-import { EKLER_BOLUMU, bolumDahil, raporEkleri, raporPlani, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
+import { EKLER_BOLUMU, bolumDahil, krokiBolumu, raporEkleri, raporPlani, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
 import { ekYazilariBagla, kartlariDuzelt, satirlariDuzelt } from './onizlemeDuzeni'
 import { bicimle } from './yaziBicimi'
 import { tutanakMi } from './raporTuru'
@@ -139,7 +139,7 @@ export function sablonluRaporPlani(c: CaseData, settings: Settings, all: Map<str
   const ekBilirkisi: RaporBolumu[] = ekb.length ? [{ tur: 'ek-bilirkisi', baslik: RAPOR_BASLIGI[bicimi(c)], bloklar: ekb }] : []
   if (!mahkemeSablonuMu(c)) {
     // Eklerden ve imzalı sonuçtan önce
-    const son = plan.findIndex((b) => b.tur === 'ekler' || b.tur === 'sonuc')
+    const son = plan.findIndex((b) => b.tur === 'kroki' || b.tur === 'ekler' || b.tur === 'sonuc')
     return ekYazilariBagla(ekBilirkisi.length ? [...plan.slice(0, son < 0 ? undefined : son), ...ekBilirkisi, ...(son < 0 ? [] : plan.slice(son))] : plan, c)
   }
   // Şablonda: ihtiyaç bildirimi değerlendirmenin (5) sonunda, imzalı heyet tablosu sonucun (6) sonunda
@@ -168,7 +168,7 @@ export function sablonluRaporPlani(c: CaseData, settings: Settings, all: Map<str
     'mb-yontem': () => blok(yontemBloklari(c, kartlar, analizIci)),
     'mb-analiz': () => { const m = ozelMetin(c, 'analiz'); return [...blok(m.length || analiz.length || (ekBilirkisi.length && !heyet) ? m : [belirtilmemis('metin|analiz|0')]), ...analiz, ...(heyet ? [] : ekBilirkisi)] },
     sonuc: () => [...blok(sonucBloklari(c, kartlar, raporTarihi)), ...(heyet ? ekBilirkisi : [])],
-    ekler: () => { const ek = raporEkleri(c, kartlar); return ek.ogeler.length ? [{ tur: 'ekler', ...ek }] : blok([{ tur: 'paragraf', metin: 'Rapora eklenen belge bulunmamaktadır.' }]) },
+    ekler: () => { const ek = raporEkleri(c, kartlar), kroki = krokiBolumu(c, secim.bolumler); return ek.ogeler.length || kroki.length ? [...kroki, ...(ek.ogeler.length ? [{ tur: 'ekler' as const, ...ek }] : [])] : blok([{ tur: 'paragraf', metin: 'Rapora eklenen belge bulunmamaktadır.' }]) },
   }
   const ana = ANA_BOLUMLER.filter((b) => dahil(b.id)).map((b, i) => ({ id: b.id, baslik: `${i + 1}. ${b.baslik}` }))
   const out: RaporBolumu[] = []

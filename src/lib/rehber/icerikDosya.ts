@@ -77,6 +77,15 @@ export const DOSYA: RehberBolumu[] = [
     ],
   },
   {
+    id: 'kroki', grup: 'Dosya', baslik: 'Kaza Krokisi', ozet: 'Krokiyi sistemde çizme ya da dosya olarak yükleme; rapora ve tutanağa ekleme.', yol: '/dosya/kroki',
+    adimlar: [
+      { hedef: '[data-testid="kroki-palet"]', baslik: 'Öğe ekleme', metin: 'Önce **Yol** sekmesinden yolu ya da kavşağı ekleyin. **Kaza** sekmesinde Veri Girişi\'ndeki araçlar hazır durur; bastığınız öğe çizim alanının ortasına gelir.' },
+      { hedef: '[data-testid="kroki-alan"]', baslik: 'Düzenleme', metin: 'Öğeyi sürükleyerek taşıyın. Seçili öğeyi mavi tutamaçtan döndürün, beyaz tutamaçtan büyütün. Yol, ok, fren izi ve ölçü çizgisi iki ucundan çekilir.', ipucu: 'Yolu yerine koyunca «Sabitle» ile kilitleyin; araçları taşırken oynamaz.' },
+      { hedef: '[data-testid="kroki-ayar"]', baslik: 'Seçili öğenin ayarları', metin: 'Şerit sayısı, orta çizgi, kaldırım, renk, açı ve yazı buradan değişir. Aynı aracı kopyalayıp **Soluk göster** ile kaza öncesi ya da son konumunu gösterebilirsiniz.' },
+      { hedef: '[data-testid="kroki-rapora-ekle"]', baslik: 'Rapora ya da tutanağa ekleme', metin: 'Kroki yalnız bu anahtar açıksa çıktıya girer; eklerden hemen önce kendi bölümünde yer alır. Çizimin altına ölçeksiz ve temsilî olduğu yazılır.' },
+    ],
+  },
+  {
     id: 'atama', grup: 'Dosya', baslik: 'Bilirkişiye Ata', ozet: 'Veri girişi biten dosyayı bir bilirkişiye devretme ve atadıklarınızı izleme.', yol: '/atama', yalniz: 'veri-girisi',
     adimlar: [
       { hedef: '[data-testid="atama-formu"]', baslik: 'Atanacak kayıt', metin: 'O an açık olan veri girişi kaydının özeti burada görünür: dosya, yer, kaç araç ve kişi, kaç ek. Atamadan önce doğru dosyanın açık olduğunu kontrol edin.' },

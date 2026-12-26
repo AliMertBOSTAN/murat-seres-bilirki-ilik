@@ -35,7 +35,7 @@ import { aciklamaKaydi, aciklamaParagraflari, bicimliAciklama } from '@/lib/acik
 import { ENTITY_KINDS, type CaseData } from '@/model/case'
 import type { ModuleDefinition } from '@/modules/types'
 import { kisiKartiSatirlari } from '@/lib/raporModeli'
-import { normatifBasligi, bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, modulYeri, raporModulleri, raporSirasi, raporGruplari, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, type RaporEkOgesi } from '@/lib/rapor'
+import { normatifBasligi, bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, modulYeri, raporModulleri, raporSirasi, raporGruplari, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, SECILINCE_GIREN, type RaporEkOgesi } from '@/lib/rapor'
 import { ANA_BOLUMLER, GIRIS_YAZISI, girisYazisiVar, ICINDEKILER_BOLUMU, mahkemeSablonuMu, mahkemeYerZaman, RAPOR_DUZENI, sablonluRaporPlani, satirlar, soruListesi } from '@/lib/mahkemeSablonu'
 import { AnaBaslik, Icindekiler, MahkemeKapagi, MahkemeMetinleri, MahkemeSayfaAlti, MahkemeSayfaBasi, RaporBlokGorunumu } from '@/components/MahkemeRapor'
 import { DuzenBaglami, EkYazilar, useYerindeYaz, Yazi, YaziEkle } from '@/components/OnizlemeDuzenle'
@@ -46,6 +46,8 @@ import { tutanakMi } from '@/lib/raporTuru'
 import { RaporaCevir } from '@/components/RaporaCevir'
 import { TUTANAK_BOLUMLERI, tutanakEksikleri, tutanakModulleri, tutanakSayfaBasi } from '@/lib/tutanak'
 import { raporGorselleri } from '@/lib/ekDepo'
+import { KROKI_BOLUMU, krokiOku, krokiVar } from '@/lib/kroki/model'
+import { KrokiGorunumu, krokiGorseli } from '@/components/kroki/KrokiGorunumu'
 import { NormatifRaporBlok } from '@/components/NormatifPanel'
 import type { EvaluatedCard } from '@/engine/selectors'
 
@@ -199,7 +201,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const tutanak = tutanakMi(c)
   const tutanakEkModul = tutanak ? tutanakModulleri(c, settings) : []
   const baslikVar = belgeBasligiVar(c)
-  const tumBolumIdleri = tutanak ? [...TUTANAK_BOLUMLERI.map((b) => b.id as string), ...tutanakEkModul.map((m) => m.id), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id] : [...SABIT_BOLUMLER.map((b) => b.id), ...VERI_BOLUMLERI.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, EK_BILIRKISI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
+  const tumBolumIdleri = tutanak ? [...TUTANAK_BOLUMLERI.map((b) => b.id as string), ...tutanakEkModul.map((m) => m.id), KROKI_BOLUMU.id, EKLER_BOLUMU.id, ARANMADI_BOLUMU.id] : [...SABIT_BOLUMLER.map((b) => b.id), ...VERI_BOLUMLERI.map((b) => b.id), ...groups.map((x) => x.g), ...etkinModuller.map(modulBolumId), KROKI_BOLUMU.id, EKLER_BOLUMU.id, ARANMADI_BOLUMU.id, EK_BILIRKISI_BOLUMU.id, 'sonuc', ...(mahkeme ? [ICINDEKILER_BOLUMU.id, ...ANA_BOLUMLER.map((b) => b.id)] : [])]
   const tumKartAnahtarlari = groups.flatMap((x) => x.cards.map((k) => keyOf(k.def.id, k.entityIndex)))
   const setHaric = (next: Set<string>) => setField('rapor.haricKartlar', [...next])
   const toggleKart = (k: EvaluatedCard, on: boolean) => { const next = new Set(haric); const key = keyOf(k.def.id, k.entityIndex); if (on) next.delete(key); else next.add(key); setHaric(next) }
@@ -207,7 +209,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const korunan = (idler: string[]) => Object.fromEntries(Object.entries(bolumler).filter(([id]) => idler.includes(id)))
   // Tutanakta yalnız tutanağın bölümleri değişir: rapor düzeninin seçimi olduğu gibi kalır
   const tutanakSec = (v: boolean) => setField('rapor.bolumler', { ...bolumler, ...Object.fromEntries(tumBolumIdleri.map((id) => [id, v])) })
-  const tumunuSec = () => tutanak ? tutanakSec(true) : setFields({ 'rapor.bolumler': korunan([BELGE_BASLIGI.id, GIRIS_YAZISI.id]), 'rapor.haricKartlar': [], 'rapor.haricDurumlar': [] })
+  const tumunuSec = () => tutanak ? tutanakSec(true) : setFields({ 'rapor.bolumler': { ...korunan([BELGE_BASLIGI.id, GIRIS_YAZISI.id]), ...Object.fromEntries([...SECILINCE_GIREN].map((id) => [id, true])) }, 'rapor.haricKartlar': [], 'rapor.haricDurumlar': [] })
   const hicbiriniSecme = () => tutanak ? tutanakSec(false) : setFields({ 'rapor.bolumler': { ...korunan([BELGE_BASLIGI.id]), ...Object.fromEntries(tumBolumIdleri.map((id) => [id, false])) }, 'rapor.haricKartlar': tumKartAnahtarlari })
 
   // Kart sayfaları ölçülerek doldurulur: her kart bloğunun yüksekliği ekranda ölçülür (A4 içerik genişliği yazdırmayla
@@ -259,6 +261,9 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   const raporKartlari: EvaluatedCard[] = plan.flatMap((b) => b.tur === 'kartlar' ? b.list : [])
   // Ekler — Fotoğraflar: seçim panelinde kutu yalnız rapora eklenecek ek varken; kartlarda "Ek: Fotoğraf n"
   const ekBolumu = plan.find((b): b is Extract<typeof b, { tur: 'ekler' }> => b.tur === 'ekler')
+  const krokiBol = plan.find((b): b is Extract<typeof b, { tur: 'kroki' }> => b.tur === 'kroki'), krokiAdayi = krokiVar(krokiOku(c))
+  /** Word / UYAP: rapordaki fotoğraflar ve kroki */
+  const ciktiGorselleri = async () => new Map([...(ekBolumu ? await raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : []), ...(krokiBol ? await krokiGorseli(c.id, krokiBol.kroki) : [])])
   const ekAdayVar = raporEkleri(c, raporKartlari).ogeler.length > 0
   const fotoNo = (k: EvaluatedCard) => ekBolumu?.kartFoto[keyOf(k.def.id, k.entityIndex)]
   const bolumuBas = (b: (typeof plan)[number]) => {
@@ -318,6 +323,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     }
     // Normatif kurallar: sürücü / yaya / yolcu kartlarının ardından; yol ve çevre (dosya) 2. Yol Elemanları'nın ardından
     // Ekler — Fotoğraflar: sayfa başına 4 görsel (2 × 2); diğer dosyalar son sayfada adıyla
+    else if (b.tur === 'kroki') pages.push({ title: KROKI_BOLUMU.label, body: <KrokiGorunumu caseId={c.id} kroki={b.kroki} baslik={b.basliksiz ? null : mahkeme ? KROKI_BOLUMU.label : KROKI_BOLUMU.baslik} /> })
     else if (b.tur === 'ekler') {
       const foto = b.ogeler.filter((o) => o.no), diger = b.ogeler.filter((o) => !o.no)
       const parca = Math.max(1, Math.ceil(foto.length / 4))
@@ -454,7 +460,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
         {uyari && <div role="alert" data-testid="rapor-engel" className="no-print -mt-2 mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{uyari}</div>}
       </> : <>
       <PageHeader title={tutanak ? 'Tutanak Önizleme — A4 Belge Modu' : 'Rapor Önizleme — A4 Belge Modu'} subtitle={tutanak ? `${pages.length} sayfa. Tutanağın çıktıdaki hâli: soldan bölümleri seçin, eksikleri tamamlayın, ardından PDF / DOCX / UYAP olarak alın.` : `${pages.length} sayfa. Raporun çıktıdaki hâli: soldan bölüm ve kart seçin, eksikleri tamamlayın, ardından PDF / DOCX / UYAP olarak alın.`}
-        actions={<><RaporaCevir /><Toggle checked={yazmaAcik} onChange={setYazmaAcik} label={<span className="text-xs" title="Rapordaki yazıya tıklayıp üstüne yazın; araya yazı eklemek için yazıların arasındaki + işaretine basın. Hesaplanan değerler kilitlidir.">Üstüne yazarak düzenle</span>} /><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" disabled={!!engel} title={engel ?? undefined} onClick={() => void ciktiIzni('docx').then((ok) => { if (ok) return Promise.all([import('@/lib/docx'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportDocx(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>DOCX</button><button className="btn-outline" disabled={!!engel} title={engel ?? 'UYAP Doküman Editörü dosyası (.udf): UYAP Editör\'de açıp e-imza / m-imza ile imzalayın, Bilirkişi Portalı › Mahkemeye Evrak Gönder › Bilirkişi Raporu ile gönderin. Bir rapor hakkı düşer.'} data-testid="udf-indir" onClick={() => void ciktiIzni('udf').then((ok) => { if (ok) return Promise.all([import('@/lib/udf'), ekBolumu ? raporGorselleri(c.id, ekBolumu.ogeler.filter((o) => o.no).map((o) => o.meta)) : undefined]).then(([m, gorseller]) => m.exportUdf(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>UYAP (.udf)</button><button className="btn-primary" disabled={!!engel} title={engel ?? undefined} onClick={() => void yazdir()}>PDF / Yazdır</button></>} />
+        actions={<><RaporaCevir /><Toggle checked={yazmaAcik} onChange={setYazmaAcik} label={<span className="text-xs" title="Rapordaki yazıya tıklayıp üstüne yazın; araya yazı eklemek için yazıların arasındaki + işaretine basın. Hesaplanan değerler kilitlidir.">Üstüne yazarak düzenle</span>} /><Toggle checked={vurgula} onChange={setVurgula} label={<span className="text-xs">Eksikleri vurgula</span>} /><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} /><button className="btn-outline" disabled={!!engel} title={engel ?? undefined} onClick={() => void ciktiIzni('docx').then((ok) => { if (ok) return Promise.all([import('@/lib/docx'), ciktiGorselleri()]).then(([m, gorseller]) => m.exportDocx(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>DOCX</button><button className="btn-outline" disabled={!!engel} title={engel ?? 'UYAP Doküman Editörü dosyası (.udf): UYAP Editör\'de açıp e-imza / m-imza ile imzalayın, Bilirkişi Portalı › Mahkemeye Evrak Gönder › Bilirkişi Raporu ile gönderin. Bir rapor hakkı düşer.'} data-testid="udf-indir" onClick={() => void ciktiIzni('udf').then((ok) => { if (ok) return Promise.all([import('@/lib/udf'), ciktiGorselleri()]).then(([m, gorseller]) => m.exportUdf(c, summary, all, settings, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, gorseller, damgaYap(ok.kayit) ?? undefined)) })}>UYAP (.udf)</button><button className="btn-primary" disabled={!!engel} title={engel ?? undefined} onClick={() => void yazdir()}>PDF / Yazdır</button></>} />
       {(uyari ?? engel) && <div role="alert" data-testid="rapor-engel" className="no-print -mt-2 mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{uyari ?? engel}</div>}
       {!engel && typeof user?.kalanPdf === 'number' && <p className="no-print -mt-2 mb-3 text-xs text-gri">Kalan rapor çıktısı hakkı (PDF + DOCX + UYAP): <b>{user.kalanPdf}</b>{user.pdfSiniri != null ? ` / ${user.pdfSiniri}` : ''}</p>}
       {user?.role !== 'admin' && (
@@ -497,6 +503,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
                 <ul className="space-y-1 text-sm" data-testid="tutanak-icerigi">
                   {TUTANAK_BOLUMLERI.map((b) => <li key={b.id}><BolumKutusu checked={dahil(b.id)} onChange={(v) => setField(`rapor.bolumler.${b.id}`, v)} label={b.baslik} /></li>)}
                   {raporaGirenAranmadilar(c).length > 0 && <li><BolumKutusu checked={dahil(ARANMADI_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${ARANMADI_BOLUMU.id}`, v)} label={ARANMADI_BOLUMU.label} /></li>}
+                  {krokiAdayi && <li><BolumKutusu checked={dahil(KROKI_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${KROKI_BOLUMU.id}`, v)} label={KROKI_BOLUMU.label} /></li>}
                   {ekAdayVar && <li><BolumKutusu checked={dahil(EKLER_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${EKLER_BOLUMU.id}`, v)} label={EKLER_BOLUMU.label} /></li>}
                 </ul>
                 {tutanakEkModul.length > 0 && <div className="mt-3" data-testid="tutanak-modulleri">
@@ -533,6 +540,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
                 {etkinModuller.filter((m) => modulYeri(m, order) === 'sonuc-oncesi').map((m) => <li key={m.manifest.id}><BolumKutusu checked={dahil(modulBolumId(m)) && modulRapordaMi(c, m)} onChange={(v) => { setField(`rapor.bolumler.${modulBolumId(m)}`, v); if (m.manifest.id === 'sorumluluk') setField('modules.sorumluluk.raporaEkle', v) }} label={<span>{m.manifest.reportSections![0].title} <Badge tone="cam" className="ml-1">modül</Badge></span>} /></li>)}
                 {raporaGirenAranmadilar(c).length > 0 && <li><BolumKutusu checked={dahil(ARANMADI_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${ARANMADI_BOLUMU.id}`, v)} label={`${ARANMADI_BOLUMU.label} (${raporaGirenAranmadilar(c).length})`} /></li>}
                 {(ekBilirkisiSayisi > 0) && <li><BolumKutusu checked={dahil(EK_BILIRKISI_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${EK_BILIRKISI_BOLUMU.id}`, v)} label={<>{EK_BILIRKISI_BOLUMU.label} ({ekBilirkisiSayisi}) <Link to={EK_BILIRKISI_YOLU} className="text-[11px] text-camgobegi hover:underline">düzenle</Link></>} /></li>}
+                {krokiAdayi && <li><BolumKutusu checked={dahil(KROKI_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${KROKI_BOLUMU.id}`, v)} label={KROKI_BOLUMU.label} /></li>}
                 {ekAdayVar && !mahkeme && <li><BolumKutusu checked={dahil(EKLER_BOLUMU.id)} onChange={(v) => setField(`rapor.bolumler.${EKLER_BOLUMU.id}`, v)} label={EKLER_BOLUMU.label} /></li>}
                 {!mahkeme && <li><BolumKutusu checked={dahil('sonuc')} onChange={(v) => setField('rapor.bolumler.sonuc', v)} label="Sonuç ve imza" /></li>}
               </ul>

@@ -32,6 +32,8 @@ export interface CaseData {
   factorEntries: FactorEntry[]
   /** Dosya düzeyi ekler (olay yeri fotoğrafları, kroki, tutanak…) — Fotoğraflar / Ekler sayfası */
   ekler?: EkMeta[]
+  /** Kaza krokisi: çizim ve / ya da yüklenen dosya (lib/kroki); yalnız krokiOku ile okunur */
+  kroki?: unknown
   /** Ek bilirkişi ihtiyacı / heyet tablosu (lib/ekBilirkisi); kartlardaki istekler FactorEntry.ekBilirkisi'nde */
   ekBilirkisi?: { bicim?: 'ihtiyac' | 'heyet'; satirlar?: { id: string; uzmanlik?: string; bolum?: string; gerekce?: string; gorev?: string; ad?: string; cikarildi?: boolean }[]; giris?: { ihtiyac?: string; heyet?: string } }
   /** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil) ve hariç tutulan kart anahtarları (`${factorId}#${entityIndex ?? 0}`). */

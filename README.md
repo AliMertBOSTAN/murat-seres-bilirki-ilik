@@ -226,6 +226,13 @@ Güneş modülü verisini Veri Girişi'nden alır (tek kaynak; modül sayfasınd
 - Sistem durumu, kullanım bulguları ve bilirkişi kanaati ayrıdır; kanaat cevaplardan üretilmez. Risk puanı kusurlu cevapların ortalamasıdır, kusur oranı değildir.
 - Sürücü / yolcu emniyet kemeri ve aracın emniyet kemeri kartlarına öneri verir. Excel'deki hatalar: tutarsızlık #66–70.
 
+## Kaza Krokisi
+
+`/dosya/kroki` (`src/pages/KrokiPage.tsx`). Kroki sistemde çizilir ya da dosya olarak yüklenir; ikisi birlikte `caseData.kroki` içinde saklanır, çıktıya `kaynak` ile seçilen girer.
+- `src/lib/kroki/model.ts`: öğe türleri, kayıttan okuma (`krokiOku`: her sayı sınırlanır, tanınmayan öğe atılır), düzenleme hesapları. Ölçüler metredir. `src/lib/kroki/cizim.ts`: tek SVG çizicisi; ekran, PDF, Word ve UYAP aynı çizimi kullanır (Word / UYAP için PNG'ye çevrilir).
+- Rapora ve tutanağa yalnız `rapor.bolumler.kroki === true` ise, eklerden hemen önce girer. Çizimin altına "ölçeksizdir, temsilîdir" yazılır.
+- Yeni öğe türü: `TANIM` satırı ve `cizim.ts` › `govde` + `sinir`.
+
 ## Araç Hasar Şeması modülü
 
 `src/modules/arac-hasar/`: parça tabloları ve tahminî değerler `veri.ts`, hesap `compute.ts`, SVG çizimleri `sema.ts`, rapor `rapor.ts`, form `ui.tsx`. Veri araçta durur: `araclar[i].hasar`. Form Veri Girişi › Araçlar ve modül sayfasında aynıdır. Kaynaklar ve sınırlar: `docs/moduller/arac-hasar.md`.

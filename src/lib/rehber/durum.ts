@@ -47,7 +47,7 @@ export function gorunenBolumler(hepsi: RehberBolumu[], user: Kim, acikModuller: 
 }
 
 const SABIT: Record<string, string> = {
-  '/dosya/giris': 'Giriş ve Kapak', '/dosya/veri': 'Veri Girişi', '/dosya/ekler': 'Fotoğraflar ve Ekler', '/atama': 'Bilirkişiye Ata ve Atadıklarım',
+  '/dosya/giris': 'Giriş ve Kapak', '/dosya/veri': 'Veri Girişi', '/dosya/ekler': 'Fotoğraflar ve Ekler', '/dosya/kroki': 'Kaza Krokisi', '/atama': 'Bilirkişiye Ata ve Atadıklarım',
   '/bag-haritasi': 'Bağ Haritası ve Kontroller', '/rapor/onizleme': 'Rapor Önizleme', '/ayarlar': 'Ayarlar', '/hesabim': 'Hesabım', '/istatistik': 'Sistem İstatistiği',
 }
 const taban = (y: string) => y.split('#')[0].replace(/\/\d+$/, '')

@@ -76,7 +76,7 @@ export function bolumYeri(b: RaporBolumu): string | null {
     case 'ana': return `ana|${b.id}`
     case 'modul': return `bolum|modul-${b.m.manifest.id}`
     case 'normatif': return `bolum|normatif-${b.g}-${b.idx ?? 0}`
-    case 'taraflar': case 'aciklamalar': case 'yer-zaman': case 'veri': case 'ekler': case 'aranmadi': case 'ek-bilirkisi': case 'sonuc': return `bolum|${b.tur}`
+    case 'taraflar': case 'aciklamalar': case 'yer-zaman': case 'veri': case 'kroki': case 'ekler': case 'aranmadi': case 'ek-bilirkisi': case 'sonuc': return `bolum|${b.tur}`
     default: return null
   }
 }

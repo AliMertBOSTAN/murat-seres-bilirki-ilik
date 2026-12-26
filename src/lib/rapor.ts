@@ -3,6 +3,7 @@
  * DOCX (lib/docx) aynı planı kullanır; böylece iki çıktı bölüm sırası ve seçimler açısından birebir aynıdır.
  * Bu dosya `docx` kütüphanesini içe aktarmaz (DOCX dışa aktarımı tıklanınca dinamik yüklenir).
  */
+import { KROKI_BOLUMU, krokiOku, krokiVar, type Kroki } from './kroki/model'
 import { veriTablolari, type VeriTablosu } from './veriTablolari'
 import { ARANMADI_BOLUMU, raporaGirenAranmadilar } from '@/engine/aranma'
 import type { CaseData } from '@/model/case'
@@ -24,7 +25,7 @@ import type { EkYazi } from './onizlemeDuzeni'
 /** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil), hariç tutulan kart anahtarları ve hariç tutulan durumlar. */
 export interface RaporSecimi { bolumler: Record<string, boolean>; haricKartlar: Set<string>; haricDurumlar?: Set<string> }
 /** Önizlemede ya da modülde açıkça seçilmedikçe rapora girmeyen bölümler */
-export const SECILINCE_GIREN = new Set(['modul-arac-hasar'])
+export const SECILINCE_GIREN = new Set(['modul-arac-hasar', KROKI_BOLUMU.id])
 export const bolumDahil = (bolumler: Record<string, boolean>, id: string) => (SECILINCE_GIREN.has(id) ? bolumler[id] === true : bolumler[id] !== false)
 
 /** Rapor durum filtresi kategorileri (kartın hesaplanan durumu → kategori). */
@@ -105,6 +106,8 @@ export type RaporBolumu = { /** önizlemede eklenen yazılar: bölümün / kart�
   | { tur: 'normatif'; g: string; idx: number | null; ek: EntityTanim | undefined; kapsam: 'surucu' | 'yaya' | 'yolcu' | 'dosya'; veri: unknown; baslik?: string }
   /** EKLER — FOTOĞRAFLAR (Sonuç'tan hemen önce). kartFoto: kart anahtarı → o kartın fotoğraf numaraları ("Ek: Fotoğraf n") */
   | { tur: 'ekler'; ogeler: RaporEkOgesi[]; kartFoto: Record<string, number[]> }
+  /** Kaza krokisi (lib/kroki): eklerden hemen önce, yalnız seçilince. basliksiz: üstünde ana bölüm başlığı var (tutanak) */
+  | { tur: 'kroki'; kroki: Kroki; basliksiz?: boolean }
   | { tur: 'aranmadi'; satirlar: { yol: string; neden: string; cumle: string }[] }
   | { tur: 'sonuc' }
   // Yalnız mahkeme şablonunda (lib/mahkemeSablonu): kapak + taraf tablosu, içindekiler, numaralı ana bölüm, metin blokları
@@ -145,6 +148,12 @@ export function raporEkleri(c: CaseData, kartlar: EvaluatedCard[]): { ogeler: Ra
 }
 /** Rapor seçim panelinde Ekler kutusu gösterilsin mi (rapora eklenecek en az bir ek var mı) */
 export const rapordaEkVar = (c: CaseData, kartlar: EvaluatedCard[]) => raporEkleri(c, kartlar).ogeler.length > 0
+
+/** Krokinin rapor / tutanak bölümü; seçilmediyse ya da boşsa yok */
+export function krokiBolumu(c: CaseData, bolumler: Record<string, boolean>, basliksiz?: boolean): Extract<RaporBolumu, { tur: 'kroki' }>[] {
+  const kroki = krokiOku(c)
+  return bolumDahil(bolumler, KROKI_BOLUMU.id) && krokiVar(kroki) ? [{ tur: 'kroki', kroki, ...(basliksiz ? { basliksiz } : {}) }] : []
+}
 
 /** 7. Normatif Kurallar bölümleri; bölümü (sürücüler, yayalar, yol…) rapordan çıkarılan kapsam alınmaz */
 function normatifBolumleri(c: CaseData, dahil: (id: string) => boolean): RaporBolumu[] {
@@ -204,6 +213,7 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
     const satirlar = raporaGirenAranmadilar(c)
     if (satirlar.length) out.push({ tur: 'aranmadi', satirlar })
   }
+  out.push(...krokiBolumu(c, secim.bolumler))
   // Ekler — Fotoğraflar: imzalı Sonuç'tan önce (imza tüm ekleri kapsar); rapora eklenecek ek yoksa bölüm yok
   if (dahil(EKLER_BOLUMU.id)) {
     const ek = raporEkleri(c, out.flatMap((b) => (b.tur === 'kartlar' ? b.list : [])))

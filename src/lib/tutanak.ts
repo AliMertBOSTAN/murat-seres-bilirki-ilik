@@ -12,7 +12,8 @@ import { BIRLESEN_ALANLAR, ENTITY_KINDS, type CaseData } from '@/model/case'
 import type { RaporBlok } from '@/modules/types'
 import type { Settings } from '@/store/settingsStore'
 import { ekYazilariBagla, satirlariDuzelt } from './onizlemeDuzeni'
-import { bolumDahil, EKLER_BOLUMU, raporEkleri, raporModulleri, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
+import { KROKI_BOLUMU } from './kroki/model'
+import { bolumDahil, EKLER_BOLUMU, krokiBolumu, raporEkleri, raporModulleri, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
 import { dolduranMetni, tutanakModuluMu } from './raporTuru'
 import { veriTablolari } from './veriTablolari'
 
@@ -124,6 +125,8 @@ export function tutanakPlani(c: CaseData, settings: Settings, secim: RaporSecimi
     if (secim.bolumler[x.id] !== true) continue
     out.push({ tur: 'ana', id: x.id, baslik: `${++no}. ${x.baslik.toLocaleUpperCase('tr-TR')}` }, { tur: 'blok', bloklar: x.bloklar })
   }
+  const kroki = krokiBolumu(c, secim.bolumler, true)
+  if (kroki.length) out.push({ tur: 'ana', id: KROKI_BOLUMU.id, baslik: `${++no}. ${KROKI_BOLUMU.baslik}` }, ...kroki)
   if (bolumDahil(secim.bolumler, ARANMADI_BOLUMU.id)) {
     const x = raporaGirenAranmadilar(c).filter((s) => !/^(taraflar|bilirkisi|gorevlendirme)\./.test(s.yol) && !tutanakDisiAlan(s.yol))
     if (x.length) out.push({ tur: 'aranmadi', satirlar: x })

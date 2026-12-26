@@ -20,7 +20,8 @@ import { keyOf } from '@/engine/selectors'
 import { fotoEtiketi, fotoNoMetni, normatifBasligi, tarafSatirlari, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
 import { kurumSatiri, mahkemeRaporAdi, mahkemeSablonuMu, mahkemeYerZaman, sablonluRaporPlani } from './mahkemeSablonu'
 import { satirlariDuzelt, type EkYazi } from './onizlemeDuzeni'
-import { boyutMetni } from './ekler'
+import { boyutMetni, gorselMi } from './ekler'
+import { KROKI_BOLUMU, KROKI_GORSEL_ID, krokiNotlari, ORAN } from './kroki/model'
 import { tutanakMi } from './raporTuru'
 
 /** DOCX için ek blok türleri: kapak satırı (ortalı) ve dipnot. Başlık düzeyi: 'baslik' = Başlık 1, 'altbaslik' = Başlık 2. */
@@ -28,7 +29,7 @@ export type DocxBlok = RaporBlok | { tur: 'kapak'; metin: string; boyut: 'buyuk'
   /** Mahkeme şablonu: içindekiler (ana bölüm başlıkları) ve sayfa sonu */
   | { tur: 'icindekiler'; basliklar: string[] } | { tur: 'sayfa-sonu' }
   /** Fotoğraf ızgarası (satırda 2); içerik DOCX oluşturulurken önceden getirilmiş görsel haritasından (id → bayt) gelir */
-  | { tur: 'gorseller'; ogeler: { id: string; etiket: string; w?: number; h?: number }[] }
+  | { tur: 'gorseller'; /** tek görsel, sayfa genişliğinde (kroki) */ tek?: true; ogeler: { id: string; etiket: string; w?: number; h?: number }[] }
 export interface RaporOzeti { rows: Pick<SummaryRow, 'title' | 'durum' | 'muteala' | 'entityIndex'>[]; etken: number; incelenmeli: number; count?: number }
 
 /** Sürücü / yolcu / yaya kartında araç kartıyla ortak bölümler ve Veri Girişi bilgisi (A4 ve DOCX ortak; boş olanlar yazılmaz) */
@@ -131,6 +132,15 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         out.push({ tur: 'baslik', metin: b.baslik ?? normatifBasligi(b) },
           ...normatifRaporModeli(b.kapsam, b.veri, yolHizi, settings.normatifOverrides as Record<string, { ad?: string }> | undefined))
         break
+      case 'kroki': {
+        const k = b.kroki, d = k.dosya
+        if (!b.basliksiz) out.push({ tur: 'baslik', metin: KROKI_BOLUMU.baslik })
+        if (k.kaynak === 'cizim') out.push({ tur: 'gorseller', tek: true, ogeler: [{ id: KROKI_GORSEL_ID, etiket: KROKI_BOLUMU.label, w: 1000, h: 1000 * ORAN }] })
+        else if (d && gorselMi(d.type, d.name)) out.push({ tur: 'gorseller', tek: true, ogeler: [{ id: d.id, etiket: KROKI_BOLUMU.label, w: d.w, h: d.h }] })
+        else if (d) out.push({ tur: 'paragraf', metin: `Kroki dosyası: ${d.name}` })
+        for (const x of krokiNotlari(k)) for (const p of x.split('\n')) if (p.trim()) out.push({ tur: 'paragraf', metin: p.trim() })
+        break
+      }
       case 'ekler': {
         if (!mahkeme) out.push({ tur: 'baslik', metin: 'EKLER — FOTOĞRAFLAR' })
         const foto = b.ogeler.filter((o) => o.no)

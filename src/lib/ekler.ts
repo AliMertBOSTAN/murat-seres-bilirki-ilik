@@ -74,9 +74,10 @@ export function gorselBilgisi(bytes: Uint8Array): { tur: 'png' | 'jpg' | 'gif' |
   return null
 }
 
-/** Dosyada üst verisi bulunan tüm ek kimlikleri (dosya düzeyi + kart ekleri) */
-export function ekIdleri(c: { ekler?: EkMeta[]; factorEntries?: { ekler?: EkMeta[] }[] }): Set<string> {
-  return new Set([...(c.ekler ?? []), ...(c.factorEntries ?? []).flatMap((e) => e.ekler ?? [])].map((e) => e.id))
+/** Dosyada üst verisi bulunan tüm ek kimlikleri (dosya düzeyi + yüklenen kroki + kart ekleri) */
+export function ekIdleri(c: { ekler?: EkMeta[]; kroki?: unknown; factorEntries?: { ekler?: EkMeta[] }[] }): Set<string> {
+  const kroki = (c.kroki as { dosya?: EkMeta } | undefined)?.dosya
+  return new Set([...(c.ekler ?? []), ...(kroki?.id ? [kroki] : []), ...(c.factorEntries ?? []).flatMap((e) => e.ekler ?? [])].map((e) => e.id))
 }
 
 export function yeniEkId(): string { return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}` }

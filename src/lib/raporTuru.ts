@@ -22,7 +22,7 @@ export const dolduranMetni = (s: string) => s.replace(/(B|b)ilirkişi (?=(notu|k
 /** Sistem istatistiği: bütün rollere ve düzenlere açık (rapordan ve tutanaktan bağımsız) */
 export const ISTATISTIK_YOLU = '/istatistik'
 /** Tutanak düzeninde açık sayfalar; ötekiler (analiz, kaçınma, kusur, sonuç, açıklamalar) Giriş'e yönlenir */
-const TUTANAK_YOLLARI = ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/rapor/onizleme', '/atama', '/hesabim', '/ayarlar', '/modul', ISTATISTIK_YOLU]
+const TUTANAK_YOLLARI = ['/dosya/giris', '/dosya/veri', '/dosya/ekler', '/dosya/kroki', '/rapor/onizleme', '/atama', '/hesabim', '/ayarlar', '/modul', ISTATISTIK_YOLU]
 export const tutanakYoluAcik = (yol: string) => !KAPALI_MODUL_YOLLARI.test(yol) && TUTANAK_YOLLARI.some((p) => yol === p || yol.startsWith(`${p}/`))
 export const TUTANAK_KAPALI_SAYFA = 'Bu sayfa kaza tutanağında kullanılmaz. Analiz sayfaları için Giriş ve Kapak\'ta rapor türünü değiştirin.'
 
