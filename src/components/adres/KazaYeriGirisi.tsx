@@ -194,9 +194,9 @@ export function KazaYeriGirisi({ kutu }: { kutu: Kutu }) {
         <div className="mt-3">
           <Suspense fallback={<div className="h-[45vh] max-h-[420px] min-h-64 rounded-lg bg-krem sm:h-80 sm:max-h-none" />}>
             <KonumHaritasi konum={konum} onKonum={(lat, lon) => konumYaz(lat, lon)} merkez={merkez} il={il || undefined} ilce={ilce || undefined}
-              yonler={gunes ? c.araclar.map((a) => parseNumberTR(a.seyirYonu)) : undefined} onYon={gunes ? (i, h) => setField(`araclar[${i}].seyirYonu`, h) : undefined} gunesAzimut={gunes?.sun?.azimuth} />
+              yonler={gunes ? c.araclar.map((a) => parseNumberTR(a.seyirYonu)) : undefined} aracAdlari={c.araclar.map((a) => (a.cinsi ? String(a.cinsi) : undefined))} onYon={gunes ? (i, h) => setField(`araclar[${i}].seyirYonu`, h) : undefined} gunesAzimut={gunes?.sun?.azimuth} />
           </Suspense>
-          <p className="mt-1 text-[11px] text-gri">Haritaya tıklayınca kaza yeri işaretlenir; kırmızı işaretçi sürüklenerek düzeltilir.{gunes ? ' Numaralı okları sürükleyince araçların seyir yönü değişir (Güneş Etkenliği).' : ''} Harita altlığı © OpenStreetMap katkıcıları.</p>
+          <p className="mt-1 text-[11px] text-gri">Haritaya tıklayınca kaza yeri işaretlenir; kırmızı işaretçi sürüklenerek düzeltilir.{gunes ? ' Numaralı okların ucu aracın gittiği yönü gösterir; oku sürükleyince o aracın seyir yönü değişir (Güneş Etkenliği).' : ''} Harita altlığı © OpenStreetMap katkıcıları.</p>
         </div>
       )}
     </div>

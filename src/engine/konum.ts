@@ -14,3 +14,12 @@ export function konumMetni(v: unknown): string {
   return `${f(k.lat)}° ${k.lat >= 0 ? 'K' : 'G'} · ${f(k.lon)}° ${k.lon >= 0 ? 'D' : 'B'}`
 }
 export const haritaBaglantisi = (v: unknown) => { const k = konumOku(v); return k ? `https://www.openstreetmap.org/?mlat=${k.lat}&mlon=${k.lon}#map=18/${k.lat}/${k.lon}` : '' }
+
+const YONLER = ['Kuzey', 'Kuzeydoğu', 'Doğu', 'Güneydoğu', 'Güney', 'Güneybatı', 'Batı', 'Kuzeybatı']
+/** Pusula derecesinin adı (0 = Kuzey, 90 = Doğu) */
+export const yonAdi = (derece: number): string => YONLER[Math.round((((derece % 360) + 360) % 360) / 45) % 8]
+/** Haritada yön oklarının uzunluğu (m): aynı yöne giden araçların okları üst üste binmesin diye sonraki daha uzağa konur */
+export function okUzakliklari(yonler: (number | undefined)[], ilk = 120, ek = 70): number[] {
+  const fark = (a: number, b: number) => { const f = Math.abs(a - b) % 360; return Math.min(f, 360 - f) }
+  return yonler.map((h, i) => ilk + ek * (h === undefined ? 0 : yonler.slice(0, i).filter((x) => x !== undefined && fark(x, h) < 25).length))
+}
