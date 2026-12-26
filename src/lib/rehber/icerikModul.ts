@@ -69,4 +69,12 @@ export const MODULLER: RehberBolumu[] = [
       { hedef: '[data-testid="fizyo-formu"] [data-testid^="fizyo-"]', baslik: 'Bir bölümü doldurma', metin: 'Bölüm açılınca girdileri doldurun; **Otomatik profil** hesaplanır. Değerlendirmeyi siz seçersiniz, kapanış çeklistini cevaplarsınız. Bölüm rapora yalnız **Rapora ekle** anahtarı açıksa girer.', ipucu: '«Kapat» girdiklerinizi silmez; bölümü rapordan çıkarır.' },
     ],
   },
+  {
+    id: 'arac-hasar', grup: 'Modüller', baslik: 'Araç Hasar Şeması', ozet: 'Araç türünün şemasında hasarlı parçalar, hasar türleri ve yaklaşık hasar payı.', yol: '/modul/arac-hasar', modul: 'arac-hasar',
+    adimlar: [
+      { hedef: '[data-testid="hasar-formu"]', baslik: 'Araç şeması', metin: 'Şema, Veri Girişi\'ndeki **araç cinsine** göre kendiliğinden gelir; gerekirse buradan değiştirin. Aynı form Veri Girişi\'nde Araçlar sekmesinin altında da vardır.', ipucu: 'Çekici + yarı römorkta iki şema birlikte gelir. Araç sekmesi yoksa önce Veri Girişi\'nde araç ekleyin.' },
+      { hedef: '[data-testid="hasar-formu"]', baslik: 'Hasarı işaretleme', metin: 'Hasarlı parçaya tıklayın, sonra **ezik, çizik, kırık** gibi hasar türünü seçin; bir parçada birden çok tür olabilir. Şemada görünmeyen parçalar (hava yastığı, şasi, motor…) çizimin altındaki listededir.' },
+      { hedef: '[data-testid="hasar-formu"]', baslik: 'Hasar payı ve rapor', metin: 'Yüzde; araç türüne göre tahminî parça paylarından hesaplanır, **onarım bedeli değildir**. Hasar rapora ya da tutanağa yalnız **ekle** anahtarı açılırsa girer; sistem istatistiğinde her durumda kullanılır.' },
+    ],
+  },
 ]

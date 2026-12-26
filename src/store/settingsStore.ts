@@ -6,6 +6,7 @@ import { CONTENT_VERSION } from '@/content'
 import { stampBases, trimAll, trimNormatif } from '@/engine/overrides'
 import { GFH_VARSAYILAN, type GfhAyar } from '@/modules/gorus-fren-hiz/compute'
 import { SORUMLULUK_VARSAYILAN, type SorumlulukAyar } from '@/modules/sorumluluk/ayar'
+import type { HasarAyar } from '@/modules/arac-hasar/compute'
 import { AYNA_VARSAYILAN, aynaAyarBirlestir, type AynaAyar } from '@/modules/ayna/ayar'
 import { KAVSAK_VARSAYILAN, mergeKavsakAyar, type KavsakAyar } from '@/modules/kavsak/ayar'
 import { IZ_VARSAYILAN, izAyarBirlestir, type IzAyar } from '@/modules/iz-analizi/ayar'
@@ -57,6 +58,8 @@ export interface Settings {
    * Yalnız yöneticinin değiştirdiği maddeler tutulur; diğerleri madde metninden otomatik (kacinma-mutalaa/normatifBag.ts).
    */
   kacinmaEslesme: Record<string, number[]>
+  /** Araç Hasar Şeması: yöneticinin değiştirdiği parça payları ve hasar ağırlıkları (yalnız farklar) */
+  hasar: HasarAyar
   /** İz Analizi modülü katsayıları, eşikleri, metinleri (μ tablosu ve g: gfh'den ortak) */
   iz: IzAyar
   /** İstatistik ve Risk modülü (referans oranlar, KGM kritik değer sabitleri, eşikler, zaman tabloları, rapor metinleri) */
@@ -92,12 +95,13 @@ export interface Settings {
 /** Varsayılan açık modüller (registry'deki hazır modüller). */
 /** knownModules alanından önceki sürümlerin bildiği modüller (kapatılmışlarsa yeniden açılmaz). */
 const ESKI_MODULLER = ['gunes-etkenligi', 'kacinma-mutalaa']
-export const VARSAYILAN_MODULLER = ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'istatistik-risk', 'iz-analizi', 'kavsak', 'ayna', 'emniyet-kemeri', 'surucu-fizyo']
+export const VARSAYILAN_MODULLER = ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'istatistik-risk', 'iz-analizi', 'kavsak', 'ayna', 'emniyet-kemeri', 'surucu-fizyo', 'arac-hasar']
 
 export const DEFAULT_SETTINGS: Settings = {
   engine: { renderMode: 'excel', statusProfileOverride: null, vlookupExactAlways: true },
   summaryScope: 'all', showDrafts: false, showLegacy: false, showExcelRefs: false, entityLimit: 6, enabledModules: [...VARSAYILAN_MODULLER], knownModules: [...VARSAYILAN_MODULLER], gfh: GFH_VARSAYILAN, sorumluluk: SORUMLULUK_VARSAYILAN, istatistikRisk: IR_VARSAYILAN, iz: IZ_VARSAYILAN, kavsak: KAVSAK_VARSAYILAN, kacinmaEslesme: {}, ayna: AYNA_VARSAYILAN, iletisim: ILETISIM_VARSAYILAN, adres: ADRES_AYAR_VARSAYILAN,
   reportAranmadi: 'tam', reportShowDrafts: false, numberingScheme: 'v1',
+  hasar: {},
   duzeltmeler: { siklikEslemesi: false, kacinmaCarpan: false, kurumAnlam: false, rkEtiket: false, ekDosyaIncelemeDurumu: false },
   gunes: { thetaBands: [{ max: 5, sinif: 'Tam körlük', K: 0.1 }, { max: 10, sinif: 'Çok yüksek', K: 0.4 }, { max: 20, sinif: 'Yüksek', K: 0.6 }, { max: 45, sinif: 'Orta', K: 0.8 }, { max: 180, sinif: 'Düşük/önemsiz', K: 1 }],
     varsayilanReaksiyon: 1.5, varsayilanPitch: 0, varsayilanUtcOfset: 3, oneriEslemesi: { 'Tam körlük': 'Yetersiz', 'Çok yüksek': 'Yetersiz', 'Yüksek': 'Belirsiz', 'Orta': 'Yeterli', 'Düşük/önemsiz': 'Yeterli' } },
@@ -123,6 +127,7 @@ export function mergeSettings(partial: Partial<Settings> | null | undefined): Se
     sorumluluk: { ...DEFAULT_SETTINGS.sorumluluk, ...(p.sorumluluk ?? {}) },
     ayna: aynaAyarBirlestir(p.ayna),
     iz: izAyarBirlestir(p.iz),
+    hasar: p.hasar ?? {},
     istatistikRisk: mergeIrAyar(p.istatistikRisk),
     gfh: { ...DEFAULT_SETTINGS.gfh, ...(p.gfh ?? {}), muTablosu: p.gfh?.muTablosu ?? DEFAULT_SETTINGS.gfh.muTablosu },
     kavsak: mergeKavsakAyar(p.kavsak),

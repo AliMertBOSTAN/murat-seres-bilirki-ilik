@@ -226,6 +226,14 @@ Güneş modülü verisini Veri Girişi'nden alır (tek kaynak; modül sayfasınd
 - Sistem durumu, kullanım bulguları ve bilirkişi kanaati ayrıdır; kanaat cevaplardan üretilmez. Risk puanı kusurlu cevapların ortalamasıdır, kusur oranı değildir.
 - Sürücü / yolcu emniyet kemeri ve aracın emniyet kemeri kartlarına öneri verir. Excel'deki hatalar: tutarsızlık #66–70.
 
+## Araç Hasar Şeması modülü
+
+`src/modules/arac-hasar/`: parça tabloları ve tahminî değerler `veri.ts`, hesap `compute.ts`, SVG çizimleri `sema.ts`, rapor `rapor.ts`, form `ui.tsx`. Veri araçta durur: `araclar[i].hasar`. Form Veri Girişi › Araçlar ve modül sayfasında aynıdır. Kaynaklar ve sınırlar: `docs/moduller/arac-hasar.md`.
+- Şema araç cinsinden gelir (12 tür), elle değiştirilebilir; işaretler şema başına saklanır. Çekici + yarı römorkta iki şema vardır.
+- Hasar payı = Σ parça payı × en ağır hasar türünün ağırlığı. **Paylar ve ağırlıklar tahmindir**; sonuç onarım bedeli değildir. Yönetici Ayarlar › Katsayılar'da değiştirir (`settings.hasar`, yalnız farklar).
+- Rapora ve tutanağa yalnız seçilince girer (`rapor.bolumler['modul-arac-hasar']` / `['tut-modul-arac-hasar']` `true` ise).
+- Sistem istatistiğinde dört alan: hasar payı grubu, hasarlı bölge, parça, tür. Kayıtta ham işaretler durur; pay grubu yayındaki katsayılarla hesaplanır. `veri.ts` ve `compute.ts` sunucuda da çalışır: `@/` yolu içermez.
+
 ## Sürücü Yaşı, Cinsiyeti ve Boyu modülü
 
 Kaynak `modulsxls/` (ST-02.4.14 yaş ve fizyo-risk, 4.15 cinsiyet ve ergonomi, 4.16 boy ve antropometri). `src/modules/surucu-fizyo/` (alanlar ve çeklistler `alanlar.ts`, Excel formülleri `compute.ts`, rapor `rapor.ts`). Veri sürücüde durur: `suruculer[i].fizyo.{yas,cinsiyet,boy}`; doğum tarihi, cinsiyet, boy, kaza tarihi ve gün durumu Veri Girişi alanlarından okunur (modülde düzenlenince aynı alana yazılır).

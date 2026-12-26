@@ -4,6 +4,7 @@
  * Yeni Excel'de bulunmayan v1 alanları (plaka, hız, oluş şekli…) EK_GRUPLAR'daki başlıklı gruplarda her zaman görünür: önemli olanlar sekmenin başında, ötekiler ana alanlardan hemen sonra.
  */
 import { KemerFormu } from '@/modules/emniyet-kemeri/ui'
+import { HasarFormu } from '@/modules/arac-hasar/ui'
 import { FizyoFormu } from '@/modules/surucu-fizyo/ui'
 import { AracSurucusu, SurucununAraci } from '@/components/AracSurucusu'
 import { EK_GRUPLAR, KAYIT_BILGISI_ALANLARI } from '@/lib/veriTablolari'
@@ -143,6 +144,11 @@ export function VeriPage() {
       const mm = /\[(\d+)\]/.exec(h)
       if (mm) setEntityIdx((p) => ({ ...p, araclar: +mm[1] }))
       setTimeout(() => document.getElementById(h === 'ayna-veri' ? 'ayna-veri' : `alan-${base}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80)
+      return
+    }
+    if (h === 'hasar-veri') {
+      setTab('araclar')
+      setTimeout(() => document.getElementById(h)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
       return
     }
     if (h === 'kavsak-veri' || h === 'kavsak-arac' || h === 'kavsak-yaya' || base.startsWith('modules.kavsak.') || base.startsWith('araclar[].kavsak.') || base.startsWith('yayalar[].kavsak.')) {
@@ -338,6 +344,7 @@ export function VeriPage() {
             {(tab === 'suruculer' || tab === 'yolcular') && <KemerFormu key={`${tab}-${idx}`} tur={tab} idx={idx} />}
             {tab === 'yer-zaman' && <GunesKonumGirisi />}
             {tab === 'yer-zaman' && <IrVeriGirisi />}
+            {tab === 'araclar' && <HasarFormu key={`hasar-${idx}`} idx={idx} />}
             {tab === 'araclar' && <GunesAracGirisi idx={idx} />}
             {tab === 'araclar' && <AynaVeriGirisi idx={idx} />}
             {tab === 'araclar' && <KavsakAracGirisi idx={idx} />}

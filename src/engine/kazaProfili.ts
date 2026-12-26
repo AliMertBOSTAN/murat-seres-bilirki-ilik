@@ -35,6 +35,7 @@ export const modulBolumu = (id: string) => `modul-${id}`
 /** Modül şu an bu dosyanın raporunda mı (Sorumluluk Puanlaması ayrıca "rapora ekle" ister) */
 export function modulRapordaMi(c: CaseData, id: string): boolean {
   if ((c.rapor?.bolumler ?? {})[modulBolumu(id)] === false) return false
+  if (id === 'arac-hasar') return (c.rapor?.bolumler ?? {})[modulBolumu(id)] === true
   if (id === 'sorumluluk') return !!(c.modules?.sorumluluk as { raporaEkle?: boolean } | undefined)?.raporaEkle
   return true
 }

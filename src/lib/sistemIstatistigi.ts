@@ -7,9 +7,11 @@
  * Sunucu da kullandığı için `@/` yolu içermez.
  */
 import { SOZLUK } from './istatistikSozlugu.ts'
+import { aracHasari, BOLGELER, hasarGrubu, hasarKodu, parcaBolgesi, type HasarAyar } from '../modules/arac-hasar/compute.ts'
+import { AILELER, HASAR_TURLERI } from '../modules/arac-hasar/veri.ts'
 
 /** Çıkarma kuralı değişince artırılır: eski kayıtlar dosyadan yeniden çıkarılır */
-export const KAYIT_SURUMU = 1
+export const KAYIT_SURUMU = 2
 export const ORNEK_DOSYA_ID = 'ornek-excel'
 /** Kişiye ait dağılımlar (yaş, alkol…) bundan az kazalık grupta gösterilmez */
 export const KISI_ESIGI = 3
@@ -36,6 +38,10 @@ export const IST_ALANLARI: IstAlani[] = [
   { id: 'aracCinsi', ad: 'Araç cinsi', grup: 'Araç', coklu: true },
   { id: 'kullanimAmaci', ad: 'Kullanım amacı', grup: 'Araç', coklu: true },
   { id: 'aracHizi', ad: 'Araç hızı', grup: 'Araç', coklu: true },
+  { id: 'hasarOrani', ad: 'Araç hasar payı', grup: 'Araç', coklu: true },
+  { id: 'hasarBolgesi', ad: 'Araçta hasarlı bölge', grup: 'Araç' },
+  { id: 'hasarParcasi', ad: 'Hasarlı parça', grup: 'Araç' },
+  { id: 'hasarTuru', ad: 'Hasar türü', grup: 'Araç' },
   { id: 'yas', ad: 'Sürücü yaş grubu', grup: 'Sürücü', coklu: true, kisi: true },
   { id: 'cinsiyet', ad: 'Sürücü cinsiyeti', grup: 'Sürücü', coklu: true, kisi: true },
   { id: 'belgeDurumu', ad: 'Sürücü belgesi', grup: 'Sürücü', coklu: true, kisi: true },
@@ -132,6 +138,12 @@ export function istatistikKaydi(dosyaVerisi: unknown): IstKaydi | null {
   yaz('aracCinsi', araclar.flatMap((a) => secilen(a.cinsi)))
   yaz('kullanimAmaci', araclar.flatMap((a) => secilen(a.kullanimAmaci)))
   yaz('aracHizi', araclar.map((a) => { const h = hiz(a.hiz); return h === null ? '' : hizGrubu(h) }))
+  // Oran ham işaretlerle yazılır, gösterilirken yayındaki katsayılarla gruplanır (etiketleyici)
+  const hasar = araclar.flatMap((a) => aracHasari(a)).filter((s) => s.satirlar.length), hepsi = (f: (s: (typeof hasar)[number]) => string[]) => [...new Set(hasar.flatMap(f))]
+  yaz('hasarOrani', hasar.map(hasarKodu))
+  yaz('hasarBolgesi', hepsi((s) => s.satirlar.map((x) => parcaBolgesi(x.parca, s.aile))))
+  yaz('hasarParcasi', hepsi((s) => s.satirlar.map((x) => x.parca.ad)))
+  yaz('hasarTuru', hepsi((s) => s.satirlar.flatMap((x) => x.isaret.t.map((t) => HASAR_TURLERI.find((h) => h.id === t)!.ad))))
   yaz('yas', suruculer.map((s) => yasGrubu(s.dogumTarihi, yer.tarih)))
   yaz('cinsiyet', suruculer.flatMap((s) => secilen(s.cinsiyet)))
   yaz('belgeDurumu', suruculer.flatMap((s) => secilen(s.belgeDurumu)))
@@ -145,7 +157,8 @@ export function istatistikKaydi(dosyaVerisi: unknown): IstKaydi | null {
 }
 
 /* ---------------- toplama ---------------- */
-export interface SozlukAyari { listOverrides?: Record<string, unknown>; contentOverrides?: Record<string, unknown> }
+export interface SozlukAyari { listOverrides?: Record<string, unknown>; contentOverrides?: Record<string, unknown>; hasar?: HasarAyar }
+const HASAR_DEGERLERI: Record<string, string[]> = { hasarBolgesi: [...BOLGELER], hasarParcasi: [...new Set(AILELER.flatMap((a) => a.parcalar.map((p) => p.ad)))], hasarTuru: HASAR_TURLERI.map((t) => t.ad) }
 export type Etiketleyici = (alan: string, deger: string) => string
 /** Listede (yöneticinin yayınladığı değişiklikler dahil) olmayan elle yazılmış değer adıyla gösterilmez: kişisel bilgi içerebilir */
 export function etiketleyici(ayar?: SozlukAyari): Etiketleyici {
@@ -156,7 +169,8 @@ export function etiketleyici(ayar?: SozlukAyari): Etiketleyici {
     for (const x of [...s.degerler, ...(Array.isArray(ek) ? ek : [])]) { const ad = numarasiz(yazi(x)); if (ad && !m.has(degerAnahtari(ad))) m.set(degerAnahtari(ad), ad) }
     harita.set(alan, m)
   }
-  return (alan, deger) => { const m = harita.get(alan); return m ? m.get(degerAnahtari(deger)) ?? LISTE_DISI : deger }
+  for (const [alan, l] of Object.entries(HASAR_DEGERLERI)) harita.set(alan, new Map(l.map((x) => [degerAnahtari(x), x])))
+  return (alan, deger) => { if (alan === 'hasarOrani') return hasarGrubu(deger, ayar?.hasar) ?? LISTE_DISI; const m = harita.get(alan); return m ? m.get(degerAnahtari(deger)) ?? LISTE_DISI : deger }
 }
 
 export interface AlanOzeti { /** Bu bilgisi kayıtlı kaza (çoklu alanda araç / sürücü) sayısı */ n: number; degerler: [string, number][] }

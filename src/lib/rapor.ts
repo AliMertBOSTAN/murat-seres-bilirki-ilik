@@ -23,7 +23,9 @@ import type { EkYazi } from './onizlemeDuzeni'
 
 /** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil), hariç tutulan kart anahtarları ve hariç tutulan durumlar. */
 export interface RaporSecimi { bolumler: Record<string, boolean>; haricKartlar: Set<string>; haricDurumlar?: Set<string> }
-export const bolumDahil = (bolumler: Record<string, boolean>, id: string) => bolumler[id] !== false
+/** Önizlemede ya da modülde açıkça seçilmedikçe rapora girmeyen bölümler */
+export const SECILINCE_GIREN = new Set(['modul-arac-hasar'])
+export const bolumDahil = (bolumler: Record<string, boolean>, id: string) => (SECILINCE_GIREN.has(id) ? bolumler[id] === true : bolumler[id] !== false)
 
 /** Rapor durum filtresi kategorileri (kartın hesaplanan durumu → kategori). */
 export const DURUM_KATEGORILERI = [
