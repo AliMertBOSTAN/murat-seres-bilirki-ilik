@@ -1,0 +1,893 @@
+{
+ "kaynak": "bilgi-bankasi/Kitap1.xlsx (26.12.2026)",
+ "betik": "scripts/bilgi/istatistik_metinleri_2026_12_26.py",
+ "duzeltmeler": [
+  {
+   "eski": "Devrilme- Düşme",
+   "yeni": "Devrilme-Düşme"
+  },
+  {
+   "eski": "Araçtan- Yukarıdan Düşen Cisim",
+   "yeni": "Araçtan-Yukarıdan Düşen Cisim"
+  },
+  {
+   "eski": "Yoldan-Baket Kaldırım Çıkma",
+   "yeni": "Yoldan-Banket Kaldırım Çıkma"
+  },
+  {
+   "eski": "Yaya ya Çarpma",
+   "yeni": "Yayaya Çarpma"
+  },
+  {
+   "eski": "Tekerlek çıkması,",
+   "yeni": "Tekerlek çıkması"
+  },
+  {
+   "eski": "Yoldaki mataryeli kaldırma",
+   "yeni": "Yoldaki materyali kaldırma"
+  },
+  {
+   "eski": "Araçda Yangın veya Arıza olması",
+   "yeni": "Araçta Yangın veya Arıza olması"
+  },
+  {
+   "eski": "Sağa dönüş kuralaları eğitimi",
+   "yeni": "Sağa dönüş kuralları eğitimi"
+  },
+  {
+   "eski": "Afat - İtfaiye - Ambulans Kolluk kuvveti",
+   "yeni": "AFAD - İtfaiye - Ambulans - Kolluk Kuvveti"
+  },
+  {
+   "eski": "Afat - İtfaiye - Ambulans",
+   "yeni": "AFAD - İtfaiye - Ambulans"
+  },
+  {
+   "eski": "Emniyet Karayollar Bölge Müd.",
+   "yeni": "Emniyet Karayolları Bölge Müd."
+  },
+  {
+   "eski": "sol tarafı Dar yol",
+   "yeni": "Sol tarafı dar yol"
+  },
+  {
+   "eski": "Yol Satında Gevşek Malz",
+   "yeni": "Yol Sathında Gevşek Malzeme"
+  },
+  {
+   "eski": "Siyalize sistem",
+   "yeni": "Sinyalizasyon sistemi"
+  },
+  {
+   "eski": "Dingil Başina ... Tondan Fazla Yük Düşen Taşıt Giremez",
+   "yeni": "Dingil Başına ... Tondan Fazla Yük Düşen Taşıt Giremez"
+  },
+  {
+   "eski": "Duraklamak ve Parketmek Yasaktır",
+   "yeni": "Duraklamak ve Park Etmek Yasaktır"
+  },
+  {
+   "eski": "Haftanın Çift Günlerinde Parketmek Yasaktır",
+   "yeni": "Haftanın Çift Günlerinde Park Etmek Yasaktır"
+  },
+  {
+   "eski": "Haftanın Tek Günlerinde Parketmek Yasaktır",
+   "yeni": "Haftanın Tek Günlerinde Park Etmek Yasaktır"
+  },
+  {
+   "eski": "Parketmek Yasaktır",
+   "yeni": "Park Etmek Yasaktır"
+  },
+  {
+   "eski": "İki Yönlu Trafik",
+   "yeni": "İki Yönlü Trafik"
+  },
+  {
+   "eski": "iş makinası çıkabilir",
+   "yeni": "İş makinası çıkabilir"
+  },
+  {
+   "eski": "Otoyol Şerit Düzenleme Levhasi",
+   "yeni": "Otoyol Şerit Düzenleme Levhası"
+  },
+  {
+   "eski": "Bisiklet:",
+   "yeni": "Bisiklet"
+  },
+  {
+   "eski": "Kamu Hizmeti Taşıtı:",
+   "yeni": "Kamu Hizmeti Taşıtı"
+  },
+  {
+   "eski": "diğerleri",
+   "yeni": "Diğerleri"
+  },
+  {
+   "eski": "e DEVLET",
+   "yeni": "e-Devlet"
+  },
+  {
+   "eski": "Bölge karayolları Müdürlüğü",
+   "yeni": "Bölge Karayolları Müdürlüğü"
+  },
+  {
+   "eski": "Çevre ve şehircilik bakanlığı",
+   "yeni": "Çevre ve Şehircilik Bakanlığı"
+  },
+  {
+   "eski": "İç İşleri Bakanliği",
+   "yeni": "İçişleri Bakanlığı"
+  },
+  {
+   "eski": "Polis Akadesi Trafik Ensitisü",
+   "yeni": "Polis Akademisi Trafik Enstitüsü"
+  }
+ ],
+ "birlestirilenler": [
+  {
+   "parcalar": [
+    "Belirli Miktardan",
+    "Fazla Patlayıcı ve Parlayıcı Madde",
+    "Fazla Su Kirletici Madde Taşıyan",
+    "Giremez",
+    "Taşıyan Taşıt"
+   ],
+   "tam": [
+    "Belirli Miktardan Fazla Patlayıcı ve Parlayıcı Madde Taşıyan Taşıt Giremez",
+    "Belirli Miktardan Fazla Su Kirletici Madde Taşıyan Taşıt Giremez"
+   ]
+  },
+  {
+   "parcalar": [
+    "Deniz veya Nehir",
+    "Kıyısında Biten Yol"
+   ],
+   "tam": [
+    "Deniz veya Nehir Kıyısında Biten Yol"
+   ]
+  }
+ ],
+ "cikarilanlar": [
+  {
+   "blok": "acil-durum",
+   "metin": "Restoranlar veya kafeler",
+   "neden": "'Restoranlar veya kafe' ile mükerrer"
+  },
+  {
+   "blok": "geregi-icin",
+   "metin": "JANDARMA GENEL KOMUTANLIĞI",
+   "neden": "mükerrer"
+  },
+  {
+   "blok": "bilgi-icin",
+   "metin": "JANDARMA GENEL KOMUTANLIĞI",
+   "neden": "mükerrer"
+  },
+  {
+   "blok": "bilgi-icin",
+   "metin": "Emniyet Genel Müdürlüğü",
+   "neden": "mükerrer"
+  },
+  {
+   "blok": "bilgi-icin",
+   "metin": "İç İşleri Bakanliği",
+   "neden": "mükerrer"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "kaza-cesitleri",
+   "title": "YOLDA OLUŞABİLECEK KAZA ÇEŞİTLERİ",
+   "kaynak": "1!B4:B19",
+   "items": [
+    "Karşılıklı Çarpışma",
+    "Arkadan Çarpma",
+    "Yandan Çarpma",
+    "Yandan Çarpışma",
+    "Duran Araca Çarpma",
+    "Sabit Cisme Çarpma",
+    "Hayvana çarpma-ısırması",
+    "Devrilme-Düşme",
+    "Araçtan-Yukarıdan Düşen Cisim",
+    "Yoldan-Banket Kaldırım Çıkma",
+    "Yayaya Çarpma",
+    "Yaya Çarpması",
+    "Yukarıdan çarpma",
+    "Araç Yangını",
+    "Tekerlek çıkması",
+    "Duran araca sürtme"
+   ]
+  },
+  {
+   "id": "yol-ozelligi",
+   "title": "YOL ÖZELLİKLERİNE GÖRE",
+   "kaynak": "15!B62:B66",
+   "items": [
+    "Asfalt yollar: Genellikle yüksek trafik yoğunluğuna sahip, dayanıklı ve konforlu yollardır.",
+    "Beton yollar: Asfalt yollara göre daha dayanıklıdırlar ancak yapım maliyetleri daha yüksektir.",
+    "Stabilize yollar: Toprak veya diğer malzemelerin sıkıştırılmasıyla oluşturulan, genellikle düşük trafik yoğunluğuna sahip yollardır.",
+    "Parke yollar: Taş veya beton blokların döşenmesiyle oluşturulan, genellikle tarihi veya turistik bölgelerde kullanılan yollardır.",
+    "Toprak yollar: Doğal zemin üzerine yapılan, genellikle kırsal alanlarda veya orman yollarında bulunan yollardır."
+   ]
+  },
+  {
+   "id": "yol-geometrisi",
+   "title": "GEOMETRİSİNE GÖRE",
+   "kaynak": "15!B68:B71",
+   "items": [
+    "Düz yollar: Eğimsiz ve virajsız yollardır.",
+    "Eğimli yollar: Yükselti farkının olduğu yollardır.",
+    "Virajlı yollar: Dönemeçli yollardır.",
+    "Rampalı yollar: Yüksek eğime sahip yollardır."
+   ]
+  },
+  {
+   "id": "trafik-yogunlugu",
+   "title": "TRAFİK YOĞUNLUĞUNA GÖRE",
+   "kaynak": "15!B73:B75",
+   "items": [
+    "Yoğun trafikli yollar: Taşıt trafiğinin yoğun olduğu yollardır.",
+    "Orta yoğunluklu yollar: Taşıt trafiğinin orta düzeyde olduğu yollardır.",
+    "Düşük yoğunluklu yollar: Taşıt trafiğinin az olduğu yollardır."
+   ]
+  },
+  {
+   "id": "yol-cevre-kullanim",
+   "title": "ÇEVRE VE KULLANIM AMACINA GÖRE",
+   "kaynak": "15!B77:B84",
+   "items": [
+    "Otoyollar: Yüksek hızlı ve kontrollü erişimli yollardır.",
+    "Şehir içi yollar: Şehir merkezlerinde ve yerleşim alanlarında bulunan yollardır.",
+    "Köy yolları: Kırsal alanlarda ve köylerde bulunan yollardır.",
+    "Özel amaçlı yollar: Sadece belirli araçlar veya kişiler tarafından kullanılan yollardır (örneğin, askeri yollar, havaalanı pistleri).",
+    "Kentsel yollar: Şehirlerde bulunan, genellikle yoğun trafik ve yapılaşma olan yollardır.",
+    "Kırsal yollar: Kırsal alanlarda bulunan, genellikle daha az trafik ve doğal çevre ile iç içe olan yollardır.",
+    "Doğal yollar: Doğal alanlarda bulunan, genellikle toprak veya stabilize malzemeden yapılmış yollardır.",
+    "İlçeler arası yollar: Doğal alanlarda bulunan, genellikle asfalt veya stabilize malzemeden yapılmış yollardır."
+   ]
+  },
+  {
+   "id": "yolun-etkisi",
+   "title": "YOLUN KAZAYA ETKİSİ",
+   "kaynak": "12!B4:B42",
+   "items": [
+    "Aydınlatma: Tüneller, köprüler",
+    "Boşluklar ve Çatlaklar: Yol yüzeyindeki bozulmalar, araçların hasar görmesine ve sürücülerin manevra kabiliyetini kaybetmesine yol açabilir.",
+    "Dikey İşaretlemelerde eksiklik",
+    "Düşük Banket",
+    "Düzenli Bakım: Yolların düzenli olarak kontrol edilmesi ve bakımının yapılması, bozulmaların önlenmesine yardımcı olur.",
+    "Eğim: Yolun eğimi, özellikle virajlarda, araçların kontrolünü zorlaştırarak kaza riskini artırır.",
+    "Eksik veya Yanlış İşaretler: Sürücüleri yanıltarak kaza riskini artırır.",
+    "Engeller: Bariyerler, ağaçlar",
+    "Görüş Mesafesi: Yolun çevresindeki engeller, görüş mesafesini azaltarak kaza riskini artırır.",
+    "Görüşe engel Ağaç",
+    "Görüşe Engel Cisim-materyal",
+    "Görüşe Engel Duvar",
+    "Hava Akımı Yoğunluğu",
+    "Hava koşullarının yol üzerindeki etkileri: Buzlanma, çamur",
+    "Heyelandan şerit çökmesi",
+    "İki Tarafı Dar Yol",
+    "Kavşak sistemi",
+    "Kavşak Yöneticisi",
+    "Kayganlık: Yağmur, kar, buz gibi hava koşullarında yol yüzeyinin kayganlaşması, araçların kontrolünü zorlaştırarak kazalara neden olur.",
+    "Kısmi Münferit Çökme",
+    "Korunmasız Yol Kenarları: Araçların yoldan çıkmasına ve ciddi kazalara neden olabilir.",
+    "Köprü-saha bina Çökmesi",
+    "Pürüzlülük: Yetersiz pürüzlülük, özellikle ıslak havalarda araçların yola tutunmasını zorlaştırır. Aşırı pürüzlülük ise konforu azaltır ve gürültüye neden olur.",
+    "Sağ tarafı dar yol",
+    "Sinyal sistemi",
+    "Sol tarafı dar yol",
+    "Tekerlek İzinde Oturma",
+    "Yarıçap: Virajların yarıçapı, aracın güvenli bir şekilde dönmesini etkiler. Dar virajlar, yüksek hızlarda kaza riskini artırır.",
+    "Yatay İşaretlemelerde eksiklik",
+    "Yetersiz Aydınlatma: Özellikle gece saatlerinde görüş mesafesini azaltarak kazalara neden olur.",
+    "Yol işaretlemeleri: Oklar, çizgiler, levhalar",
+    "Yol Sathında Gevşek Malzeme",
+    "Yol Sorunu Yok",
+    "Yol tasarımı: Eğimler, virajlar, görüş mesafesi",
+    "Yol yapımı",
+    "Yol yüzeyi: Asfalt kalitesi, kayganlık",
+    "Yolda Bulunan Engeller: Çukurlar, çöpler, hayvanlar gibi engeller, ani manevralara neden olarak kazalara yol açabilir.",
+    "Yolda Münferit Çukur",
+    "Yolda sahada Çalışma"
+   ]
+  },
+  {
+   "id": "yol-eksiklikleri",
+   "title": "YOLDAKİ EKSİKLİKLER",
+   "kaynak": "önceki içerik (2.!B34:Z81) + 14!B4:B7 + 14!B41:B151",
+   "items": [
+    "EKSİK YOK",
+    "Yatay İşaretlemeler",
+    "Dikey İşaretlemeler",
+    "Sinyalizasyon sistemi",
+    "Kontrolsüz Kavşak levhası",
+    "Açılan Köprü",
+    "Ada Etrafında Dönünüz",
+    "Ana Yol - Tali Yol Kavşağı",
+    "At Arabası Giremez",
+    "Azami Hız Sınırlaması",
+    "Belirli Miktardan Fazla Patlayıcı ve Parlayıcı Madde Taşıyan Taşıt Giremez",
+    "Belirli Miktardan Fazla Su Kirletici Madde Taşıyan Taşıt Giremez",
+    "Bisiklet Geçebilir",
+    "Bisiklet Giremez",
+    "Bütün Yasaklama ve Kısıtlamaların Sonu",
+    "Demir Bariyer",
+    "Deniz veya Nehir Kıyısında Biten Yol",
+    "Dikkat",
+    "Dingil Başına ... Tondan Fazla Yük Düşen Taşıt Giremez",
+    "Dönel Kavşak Yaklaşımı",
+    "DUR",
+    "Duraklamak ve Park Etmek Yasaktır",
+    "Ehli Hayvanlar Geçebilir",
+    "El Arabası Giremez",
+    "Geçme Yasağı Sonu",
+    "Genişliği ... Metreden Fazla Olan Taşıt Giremez",
+    "Gevşek Malzemeli Zemin",
+    "Gevşek Şev",
+    "Gümrük - Durmadan Geçmek Yasaktır",
+    "Haftanın Çift Günlerinde Park Etmek Yasaktır",
+    "Haftanın Tek Günlerinde Park Etmek Yasaktır",
+    "Hava Alanı (Alçak Uçuş)",
+    "Her İki Yandan Gidiniz",
+    "Hız kesici şeritler",
+    "Hız Sınırlaması Sonu",
+    "Işıklı İşaret Cihazı",
+    "İki Taraflı Daralan Yol",
+    "İki Taraftan genişletilen yol",
+    "İki Taraftan Daralan Kaplama",
+    "İki Yönlü Trafik",
+    "İleri Mecburi Yön",
+    "İleri ve Sağa Mecburi Yön",
+    "İleri ve Sola Mecburi Yön",
+    "İş makinası çıkabilir",
+    "Kamyon Giremez",
+    "Kamyonlar İçin Geçme Yasağı Sonu",
+    "Kamyonlar İçin Öndeki Taşıtı Geçmek Yasaktır",
+    "Karşıdan Gelene Yol Ver",
+    "Kasisli Köprü Yaklaşımı",
+    "Kasisli Yol",
+    "Kaygan Yol",
+    "Kontrollü Demiryolu Geçidi",
+    "Kontrolsüz Demiryolu",
+    "Kontrolsüz Kavşak",
+    "Mecburi Asgari Hız",
+    "Mecburi Asgari Hız Sonu",
+    "Mecburi At Yolu",
+    "Mecburi Bisiklet Yolu",
+    "Mecburi Yaya Yolu",
+    "Mopet Giremez",
+    "Motorlu Taşıt Giremez",
+    "Motosiklet Giremez",
+    "Motosiklet Hariç Motorlu Taşıt Trafiğine Kapalı Yol",
+    "Okul Geçidi",
+    "Otobüs Giremez",
+    "Otoyol Band Değiştirme",
+    "Otoyol Başlangıcı",
+    "Otoyol Bilgi İşaretleri (Refuj Ortası Yön Levhası)",
+    "Otoyol Çıkış Levhası",
+    "Otoyol Sonu",
+    "Otoyol Şerit Düzenleme Levhası",
+    "Otoyol Şerit Kapatma Levhası",
+    "Öndeki Taşıt ... Metreden Daha Yakın Takip Edilmez",
+    "Park Yeri",
+    "Park Etmek Yasaktır",
+    "Sağa Dönülmez",
+    "Sağa Mecburi Yön",
+    "Sağa Tehlikeli Devamlı Virajlar",
+    "Sağa Tehlikeli Viraj",
+    "Sağa ve Sola Mecburi Yön",
+    "Sağdan Ana Yola Giriş",
+    "Sağdan Daralan Kaplama",
+    "Sağdan Gidiniz",
+    "Sesli İkaz Cihazlarının Kullanımı Yasaktır",
+    "Sınırlı Süreli Park",
+    "Sola Dönülmez",
+    "Sola Mecburi Yön",
+    "Sola Tehlikeli Devamlı Virajlar",
+    "Sola Tehlikeli Viraj",
+    "Soldan Ana Yola Giriş",
+    "Soldan Daralan Kaplama",
+    "Su Kanalı",
+    "Tarım Aracı çıkabilir",
+    "Tarım Traktörü Giremez",
+    "Taşıt Giremez",
+    "Taşıt Trafiğine Kapalı Yol",
+    "Tehlikeli Eğim (Çıkış)",
+    "Tehlikeli Eğim (İniş)",
+    "Treyler Giremez",
+    "U Dönüşü Yapılmaz",
+    "Uzunluğu ... Metreden Fazla Olan Araç Giremez",
+    "Vahşi Hayvanlar Geçebilir",
+    "Yandan Rüzgar",
+    "Yaya Geçidi",
+    "Yaya Giremez",
+    "Yol Ver",
+    "Yola katılım şeridi",
+    "Yolda Çalışma Var",
+    "Yüklü Ağırlığı ... Tondan Fazla Olan Taşıt Giremez",
+    "Yüksekliği ... Metreden Fazla Olan Taşıt Giremez",
+    "Zincir Takma Mecburiyeti Sonu",
+    "Zincir Takmak Mecburidir",
+    "Diğerleri"
+   ]
+  },
+  {
+   "id": "arac-cinsleri",
+   "title": "YOLUN YOĞUN ARAÇ CİNSLERİ",
+   "kaynak": "20!B3:B29",
+   "items": [
+    "Arazi Taşıtı",
+    "Bisiklet",
+    "Çekici",
+    "Hafif Römork Traktör-Kamyonet Otomobil",
+    "İş Makinası",
+    "Kamp Taşıtı",
+    "Kamu Hizmeti Taşıtı",
+    "Kamyon",
+    "Kamyonet",
+    "Lastik Tekerlekli Traktör",
+    "Minibüs",
+    "Motorlu bisiklet (Moped)",
+    "Motosiklet",
+    "Okul Taşıtı",
+    "Otobüs",
+    "Otomobil",
+    "Özel Amaçlı Taşıt",
+    "Özel Güvenlik Bölmeli Taksi",
+    "Personel Servis Aracı",
+    "Römorklu Traktör-Kamyon",
+    "Taksi",
+    "Taksi Dolmuş",
+    "Taşıt Katarı",
+    "Tirbitör",
+    "Tramvay",
+    "Umum Servis Aracı",
+    "Yarı Römork Traktör-Kamyon"
+   ]
+  },
+  {
+   "id": "siklik-arac",
+   "title": "OLASI SIKLIK ARAÇ",
+   "kaynak": "16!G4:G11",
+   "items": [
+    "1 Gün",
+    "1 Hafta",
+    "1 Ay",
+    "3 Ay",
+    "6 Ay",
+    "1 Yıl",
+    "5 Yıl",
+    "10 Yıl"
+   ]
+  },
+  {
+   "id": "siklik-yaya",
+   "title": "OLASI SIKLIK YAYA",
+   "kaynak": "16!G4:G11",
+   "items": [
+    "1 Gün",
+    "1 Hafta",
+    "1 Ay",
+    "3 Ay",
+    "6 Ay",
+    "1 Yıl",
+    "5 Yıl",
+    "10 Yıl"
+   ]
+  },
+  {
+   "id": "acil-durum",
+   "title": "SABOTAJ, ACİL DURUMLAR VE DİNLENME / BEKLEME YERLERİ",
+   "kaynak": "4!B3:B18 + önceki içerik (2.!B34:Z81) + 13!B4:B17",
+   "items": [
+    "SABOTAJ",
+    "Yangın",
+    "Sel",
+    "Savaş",
+    "Terör",
+    "Deprem",
+    "Kar",
+    "Tipi",
+    "Tipili Kar",
+    "Trafik Kazası",
+    "Orman Yangını",
+    "Yolda Yangın",
+    "Araçta Yangın veya Arıza olması",
+    "Dinlenme Tesisi",
+    "Uygun Değil",
+    "En Yakın bekleme yerine dön",
+    "Uygun",
+    "Dinlenme tesisleri veya tesisler",
+    "Benzin istasyonları",
+    "Restoranlar veya kafe",
+    "Açık hava dinlenme alanları",
+    "İstasyonlar ve mola noktaları",
+    "AVM'ler",
+    "Polis karakolları",
+    "Otobüs veya tren istasyonları",
+    "Toplu taşıma durakları",
+    "Kamu binaları veya belediye binaları",
+    "Boş Araziler",
+    "Futbol sahaları",
+    "Güvenli yer Yok"
+   ]
+  },
+  {
+   "id": "kayiplar",
+   "title": "KAZADA OLUŞABİLECEK MADDİ VE MANEVİ KAYIPLAR",
+   "kaynak": "2!B4:B51 + 19!E57:E63",
+   "items": [
+    "Tıbbi Masraflar:",
+    "İlk yardım ve acil müdahale masrafları",
+    "Hastanede yatış, ameliyat ve diğer tıbbi işlemler",
+    "Fizik tedavi, rehabilitasyon ve protez gibi uzun süreli tedavi giderleri",
+    "Özel bakıcı veya evde bakım hizmetleri",
+    "Reçeteli ilaçlar ve tıbbi malzemeler",
+    "Araç İlişkili Masraflar:",
+    "Aracın tamir veya yenilenme masrafları",
+    "Kurtarma ve çekme işlemleri",
+    "Kiralık araç veya toplu taşıma masrafları",
+    "Sigorta hasar değerlendirme ve ekspertiz ücretleri",
+    "Gelir Kaybı:",
+    "İş göremezlik süresince kaybedilen ücret",
+    "İşten çıkarılma veya iş değişikliği nedeniyle oluşan gelir kayıpları",
+    "Gelecekteki kazanç potansiyelinin azalması",
+    "Diğer Maddi Kayıplar:",
+    "Kişisel eşyaların zarar görmesi veya kaybolması",
+    "Ev işlerinde yardım almanın gerekli olması durumunda oluşan ek masraflar",
+    "Eğitim hayatının aksamasından kaynaklanan kayıplar (ders tekrarı, özel ders vb.)",
+    "Manevi Kayıplar",
+    "Psikolojik Rahatsızlıklar:",
+    "Travma sonrası stres bozukluğu (TSSB)",
+    "Depresyon",
+    "Anksiyete bozuklukları",
+    "Panik atak",
+    "Uyku bozuklukları",
+    "Sosyal fobi",
+    "Yaşam Kalitesindeki Düşüş:",
+    "Fiziksel aktivitelerin kısıtlanması",
+    "Sosyal ilişkilerin zayıflaması",
+    "Hobilerin ve ilgi alanlarının bırakılması",
+    "Korku ve endişe nedeniyle günlük yaşamın olumsuz etkilenmesi",
+    "Aile ve Çevre İlişkilerindeki Değişimler:",
+    "Aile içindeki rollerin değişmesi",
+    "Sosyal çevreden uzaklaşma",
+    "Yakın ilişkilerdeki gerginlikler",
+    "Geleceğe Yönelik Kaygılar:",
+    "İş hayatına dönememe korkusu",
+    "Mali güvencenin kaybolması",
+    "Sağlık sorunlarının kalıcı hale gelmesi endişesi",
+    "Ölümlü Kazalarda Yaşananlar:",
+    "Yakınlarının kaybı nedeniyle yaşanan derin üzüntü, keder ve acı",
+    "Hayata tutunma güçlüğü",
+    "Suçluluk duyguları",
+    "Tazminat Talebi ve Hukuki Süreç",
+    "Maddi zararlar: Tıbbi raporlar, faturalar, gelir kaybı belgeleri gibi somut delillerle ispatlanır.",
+    "Manevi zararlar: Psikolog raporları, tanık ifadeleri gibi delillerle desteklenir.",
+    "Hâkim, olayı ve delilleri değerlendirerek, maddi ve manevi tazminat miktarını belirler.",
+    "Tedavi Masrafları: Hastanede yatış, ameliyat, ilaç, fizik tedavi gibi tüm tedavi masrafları.",
+    "Kazanın Oluşturduğu Diğer Malvarlığı Kayıpları: Kazada zarar gören kişisel eşyalar, kıyafetler gibi diğer malvarlığı kayıpları.",
+    "Acı ve Elem: Fiziksel ağrı, sakatlık ve hastalık nedeniyle yaşanan acı ve ıstırap.",
+    "Yakınlarının Üzüntüsü: Kazada hayatını kaybeden veya yaralanan kişinin yakınlarının yaşadığı derin üzüntü, keder ve acı.",
+    "Kazanın Sonucu İş Gücü Kaybı: Kazanın neden olduğu iş göremezlik süresi boyunca kaybedilen gelir ve gelecekteki kazanç kayıpları.",
+    "Ulaşım Masrafları: Tedaviye gidiş gelişlerde veya diğer ihtiyaçlar için yapılan ulaşım masrafları.",
+    "Yaşam Kalitesindeki Düşüş: Sakatlıklar nedeniyle fiziksel aktivitelerin kısıtlanması, sosyal hayattan uzaklaşma ve yaşam kalitesinin düşmesi."
+   ]
+  },
+  {
+   "id": "cevre-zarari",
+   "title": "KAZA SONRASI ÇEVREYE VERİLEBİLECEK ZARARLAR",
+   "kaynak": "5!B4:B20",
+   "items": [
+    "Hava Kirliliği",
+    "Toprak Kirliliği",
+    "Su Kirliliği",
+    "Gürültü Kirliliği",
+    "Doğal Yaşam Üzerindeki Etkiler",
+    "Yakıt Sızıntısı:",
+    "Yağ ve Soğutucu Sıvılar",
+    "Lastik Parçaları",
+    "Yakıt ve Yağ Lekeleri:",
+    "Metal Parçacıkları:",
+    "Zehirli Maddeler",
+    "söndürme malzemeleri de çevreye zararlı kimyasallar",
+    "Kazadan Kalan Enkaz",
+    "akü asitleri ve diğer sıvılar",
+    "Plastik ve cam kırıkları",
+    "zehirli gazlar",
+    "Çarpışma Sesleri:"
+   ]
+  },
+  {
+   "id": "cevre-egitimi",
+   "title": "KAZA ÖNCESİ, SONRASI ÇEVREYE VERİLEBİLECEK ZARARLAR EĞİTİMİ",
+   "kaynak": "6!B4:B31",
+   "items": [
+    "Araç Bakımı:",
+    "Sürücü Eğitimi:",
+    "Atık Yönetimi:",
+    "Çevresel etkilerin farkındalığı: Doğanın önemi",
+    "Kirlilik türleri ve etkileri: Hava, su, toprak kirliliği",
+    "Temizleme yöntemleri: Doğru temizleme teknikleri",
+    "Atık yönetimi: Tehlikeli atıkların bertarafı",
+    "Sürdürülebilirlik: Çevreye duyarlı davranışlar",
+    "İnsan hayatına ve sağlığa etkileri",
+    "Ekonomik kayıplar",
+    "Sosyal etkiler",
+    "Hava kirliliği (yakıt sızıntıları, yangınlar)",
+    "Su kirliliği (yağ, akü asidi sızıntıları)",
+    "Toprak kirliliği (enkaz, yağ lekeleri)",
+    "Doğal yaşamın bozulması (habitat kaybı, hayvan ölümleri)",
+    "Gürültü kirliliği",
+    "Çevre Dostu Sürüş Alışkanlıkları:",
+    "Hız sınırlarına uymak",
+    "Araç bakımlarını düzenli yaptırmak",
+    "Toplu taşıma araçlarını kullanmak",
+    "Bisiklet veya yürüyüş EĞİTİMİ",
+    "Araç paylaşımı uygulamalarını kullanmak",
+    "Kazaların yasal sonuçları ve cezai yaptırımlar",
+    "Çevreye verilen zararların telafisi",
+    "Çevre Dostu Teknolojiler:",
+    "Elektrikli ve hibrit araçlar",
+    "Biyo yakıtlar",
+    "Çevre dostu üretim teknolojileri"
+   ]
+  },
+  {
+   "id": "isg-sonuclari",
+   "title": "KAZA SONRASI İŞ SAĞLIĞI VE GÜVENLİĞİ SONUÇLARI",
+   "kaynak": "11!B4:B29",
+   "items": [
+    "Çalışanlar İçin Sonuçlar:",
+    "Fiziksel Yaralanmalar: Kalıcı sakatlıklar, iş göremezlik, ölüm gibi ağır sonuçlara yol açabilir.",
+    "Psikolojik Travmalar: Kaza sonrasında psikolojik sorunlar (kaygı, depresyon vb.) yaşanabilir.",
+    "Ekonomik Kayıplar: Gelir kaybı, tedavi masrafları gibi ekonomik zorluklarla karşılaşılabilir.",
+    "Sosyal Hayatta Değişimler: Kazanın etkisiyle sosyal ilişkilerde ve yaşam kalitesinde düşüşler görülebilir.",
+    "İşverenler İçin Sonuçlar:",
+    "Mali Kayıplar:",
+    "Sigorta Prim Artışları: İş kazası oranlarının artmasıyla sigorta primlerinde yükselme yaşanır.",
+    "Tazminat Ödemeleri: Çalışana ödenmesi gereken tazminatlar işletmeye mali yük getirir.",
+    "Üretimde Düşüş: Kaza nedeniyle iş gücü kaybı yaşanması üretimde düşüşe neden olur.",
+    "Cezai İşlemler: İşveren, iş sağlığı ve güvenliği mevzuatına uymadığı takdirde idari para cezalarıyla karşılaşabilir.",
+    "Repütasyon Kaybı: İşletmenin kamuoyundaki imajı olumsuz etkilenebilir.",
+    "Yasal Süreçler: Çalışan veya yakınları tarafından açılan davalar işletmeyi yasal süreçlere sürükleyebilir.",
+    "İşletme İçin Genel Sonuçlar:",
+    "Verimlilik Kaybı: Kaza sonucu iş gücü kaybı, iş süreçlerinde aksaklıklar ve moral bozulması gibi nedenlerle verimlilik düşebilir.",
+    "Motivasyon Kaybı: Çalışanlar arasında güvensizlik ve korku ortamı oluşabilir, bu da motivasyon kaybına neden olur.",
+    "İş Gücü Dönüşümü: Kazadan sonra çalışanların işten ayrılması veya iş yerinde yer değişikliği yapılması gerekebilir.",
+    "İş Sağlığı ve Güvenliği Açısından Sonuçlar:",
+    "Mevzuata Uygunluk Sorunları: İşletmenin iş sağlığı ve güvenliği mevzuatına uygunluk sorunu ortaya çıkabilir.",
+    "Risk Değerlendirmesi Eksiklikleri: İş yerindeki risklerin yeterince değerlendirilmediği anlaşılır.",
+    "Eğitim Eksiklikleri: Çalışanların iş sağlığı ve güvenliği konusunda yeterli eğitimi almadığı ortaya çıkabilir.",
+    "Önlemlerin Yetersizliği: Kazanın önlenmesi için gerekli önlemlerin alınmadığı veya yetersiz olduğu anlaşılır.",
+    "Acil müdahale ekiplerinin riski: Çarpılma, yaralanma, bulaşma",
+    "Kurtarma çalışmalarındaki riskler: Ağır kaldırma, kesici aletler",
+    "Trafik akışının durması nedeniyle oluşan riskler: Çevre kirliliği, gürültü",
+    "Psikolojik etkiler: Travma sonrası stres bozukluğu, depresyon"
+   ]
+  },
+  {
+   "id": "isg-egitimi",
+   "title": "KAZA ÖNCESİ, SONRASI İSG EĞİTİMİ",
+   "kaynak": "7!B3:B39",
+   "items": [
+    "Sürücü Eğitimi:",
+    "Acil durum prosedürleri",
+    "Araç bakımı ve güvenlik sistemleri",
+    "Araç Geçme-Geçilme eğitimi",
+    "Çift yönlü yolda sollama eğitimi",
+    "Daralan yol eğitimi",
+    "Döner kavşak eğitimi",
+    "Durma duraklama eğitimi",
+    "Hava koşullarına göre sürüş",
+    "Kontrolsüz kavşak eğitimi",
+    "T-X-Y- + ve Çoklu kavşak eğitimi",
+    "Sağa dönüş kuralları eğitimi",
+    "Savunmacı sürüş teknikleri",
+    "Servis alanından çıkma ve çıkan araç eğitimi",
+    "Sola dönüş kuralları",
+    "Tali yol giriş ve çıkış eğitimi",
+    "Tali yoldan gelen giren araç eğitimi",
+    "Trafik işaretleri ve kuralları",
+    "Yaya geçişleri eğitimi",
+    "Yorgunluk ve dikkat dağınıklığının etkileri",
+    "İş Yeri Eğitimi:",
+    "İş yolunda güvenlik",
+    "Toplu taşıma kullanımı",
+    "Servis araçları ile ilgili güvenlik önlemleri",
+    "Kaza durumunda yapılması gerekenler",
+    "İlk yardım eğitimi",
+    "Yöneticiler İçin Eğitim:",
+    "İSG mevzuatı",
+    "Risk değerlendirmesi",
+    "İş yeri incelemeleri",
+    "Kaza soruşturmaları",
+    "Çalışanlara yönelik eğitim programlarının planlanması",
+    "Acil durum müdahalesi: İlk yardım, yangın söndürme",
+    "Risk değerlendirmesi: Kaza nedenlerinin analizi, önlemler",
+    "Kişisel koruyucu donanımlar: Kullanımı ve önemi",
+    "Güvenli çalışma prensipleri: İş güvenliği kuralları",
+    "Psikolojik destek: Travma sonrası destek"
+   ]
+  },
+  {
+   "id": "egitim-sistemi",
+   "title": "EĞİTİM SİSTEMİ",
+   "kaynak": "10!B4:B21 + önceki içerik (2.!B34:Z81)",
+   "items": [
+    "Acil Durum Planları: Kaza durumunda yapılacakların belirlendiği detaylı bir planın hazırlanması ve çalışanlara bu planın anlatılması.",
+    "Araç Filosunun Düzenli Bakımı: İş yerinde kullanılan tüm araçların periyodik olarak bakımlarının yapılması, güvenlik sistemlerinin kontrol edilmesi.",
+    "Eğitim Yöntemleri:",
+    "E-öğrenme: Online platformlar üzerinden eğitimlerin verilmesi",
+    "İş Birliği: Çalışan temsilcileri ve iş güvenliği uzmanlarıyla iş birliği yapma",
+    "İş Birliği: Karayolları Trafik Güvenliği ve İl Trafik Denetleme Müdürlükleri ile iş birliği yapılması.",
+    "Kaynak Ayırma: İş sağlığı ve güvenliği eğitimleri ve önlemleri için gerekli kaynakları ayırma",
+    "Örnek Olma: İşverenlerin, trafik kurallarına uyarak çalışanlarına örnek olması",
+    "Pratik eğitimler: Araç üzerinde yapılan uygulamalı eğitimler",
+    "Psikolojik Destek: Kaza geçiren çalışanlara psikolojik destek verilmesi.",
+    "Risk Değerlendirmesi: İş yolundaki tüm risklerin detaylı bir şekilde analiz edilmesi ve risklerin ortadan kaldırılması veya en aza indirilmesi için gerekli önlemlerin alınması.",
+    "Sınıf eğitimleri: Teorik bilgilerin verildiği eğitimler",
+    "Sigorta Kapsamının Genişletilmesi: İş yolunda meydana gelebilecek kazalar için kapsamlı bir sigorta poliçesi yaptırılması.",
+    "Simülasyon eğitimleri: Sürüş simülatörleri ile gerçekçi bir ortamda eğitim verilmesi",
+    "Sürücü Seçimi: Sürücülerin ehliyet durumları, sağlık kontrolleri, geçmiş trafik kayıtları gibi kriterlere göre seçilmesi.",
+    "Teknolojik Destek: Araç takip sistemleri, hız sınırlayıcılar gibi teknolojik çözümlerin kullanılması.",
+    "Trafik Kazalarının Önlenmesinde İşverenlerin Rolü:",
+    "Yol Güvenliği Kampanyaları: Çalışanların trafik güvenliği konusunda bilinçlendirilmesi için çeşitli kampanyalar düzenlenmesi.",
+    "e-Devlet",
+    "İlgili Bakanlık"
+   ]
+  },
+  {
+   "id": "onleme-onerisi",
+   "title": "OLABİLECEK KAZALARI ÖNLEME ÖNERİMİZ",
+   "kaynak": "3!B4:B15",
+   "items": [
+    "Önlenebilir",
+    "Önlenemez",
+    "Makro Çalışma",
+    "Mikro çalışma",
+    "Takipte",
+    "Yolda önleme öneri",
+    "İşaretlemelerde öneri",
+    "Tehlike Önerileri",
+    "Bilgi Önerileri",
+    "Yol önerileri",
+    "Yoldaki materyali kaldırma",
+    "Ağaç budama yapılması"
+   ]
+  },
+  {
+   "id": "onlenebilecek-kazalar",
+   "title": "ÖNLENEBİLECEK KAZALAR",
+   "kaynak": "1!B4:B19",
+   "items": [
+    "Karşılıklı Çarpışma",
+    "Arkadan Çarpma",
+    "Yandan Çarpma",
+    "Yandan Çarpışma",
+    "Duran Araca Çarpma",
+    "Sabit Cisme Çarpma",
+    "Hayvana çarpma-ısırması",
+    "Devrilme-Düşme",
+    "Araçtan-Yukarıdan Düşen Cisim",
+    "Yoldan-Banket Kaldırım Çıkma",
+    "Yayaya Çarpma",
+    "Yaya Çarpması",
+    "Yukarıdan çarpma",
+    "Araç Yangını",
+    "Tekerlek çıkması",
+    "Duran araca sürtme"
+   ],
+   "agirlik": {
+    "Yandan Çarpma": 1,
+    "Sabit Cisme Çarpma": 1.25,
+    "Yoldan-Banket Kaldırım Çıkma": 2.25
+   }
+  },
+  {
+   "id": "kazaya-yardim",
+   "title": "KAZAYA YARDIM",
+   "kaynak": "8!B3:B5 + önceki içerik (2.!B34:Z81)",
+   "items": [
+    "İlk Yardım",
+    "AFAD - İtfaiye - Ambulans - Kolluk Kuvveti",
+    "Paydaş Firma - Dörtler Nakliyat",
+    "AFAD - İtfaiye - Ambulans"
+   ]
+  },
+  {
+   "id": "kazaya-guvenlik",
+   "title": "KAZAYA GÜVENLİK",
+   "kaynak": "8!B6:B9",
+   "items": [
+    "Emniyet Karayolları Bölge Müd.",
+    "Emniyet-Belediye",
+    "Jandarma - Belediye",
+    "Jandarma Karayolları Bölge Müd"
+   ]
+  },
+  {
+   "id": "yardim-zamanlama",
+   "title": "YARDIM ZAMANLAMA",
+   "kaynak": "9!B4:B8",
+   "items": [
+    "Çok Yetersiz 25 Dk fazla",
+    "Yetersiz 20 Dk fazla",
+    "Normal 15 Dk fazla",
+    "Yeterli 10 Dk fazla",
+    "Çok Yeterli 10< Dk AZ İSE"
+   ]
+  },
+  {
+   "id": "geregi-icin",
+   "title": "GEREĞİ İÇİN",
+   "kaynak": "15!B3:B27 + önceki içerik (2.!B34:Z81)",
+   "items": [
+    "KARAYOLLARI GENEL MÜDÜRLÜĞÜ",
+    "EMNİYET GENEL MÜDÜRLÜĞÜ",
+    "JANDARMA GENEL KOMUTANLIĞI",
+    "EMNİYET GENEL MÜDÜRLÜĞÜNE",
+    "BÜYÜKŞEHİR BELEDİYESİ BAŞKANLIĞINA",
+    "BELEDİYESİ BAŞKANLIĞINA",
+    "CUMHURBAŞKANI YARDIMCISI",
+    "ADALET BAKANLIĞI",
+    "AİLE VE SOSYAL HİZMETLER BAKANLIĞI",
+    "ÇALIŞMA VE SOSYAL GÜVENLİK BAKANLIĞI",
+    "ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI",
+    "DIŞİŞLERİ BAKANLIĞI",
+    "ENERJİ VE TABİİ KAYNAKLAR BAKANLIĞI",
+    "GENÇLİK VE SPOR BAKANLIĞI",
+    "HAZİNE VE MALİYE BAKANLIĞI",
+    "İÇİŞLERİ BAKANLIĞI",
+    "KÜLTÜR VE TURİZM BAKANLIĞI",
+    "MİLLÎ EĞİTİM BAKANLIĞI",
+    "MİLLÎ SAVUNMA BAKANLIĞI",
+    "SAĞLIK BAKANLIĞI",
+    "SANAYİ VE TEKNOLOJİ BAKANLIĞI",
+    "TARIM VE ORMAN BAKANLIĞI",
+    "TİCARET BAKANLIĞI",
+    "ULAŞTIRMA VE ALTYAPI BAKANLIĞI",
+    "Bölge Karayolları Müdürlüğü"
+   ]
+  },
+  {
+   "id": "bilgi-icin",
+   "title": "BİLGİ İÇİN",
+   "kaynak": "15!B3:B27 + önceki içerik (2.!B34:Z81)",
+   "items": [
+    "KARAYOLLARI GENEL MÜDÜRLÜĞÜ",
+    "EMNİYET GENEL MÜDÜRLÜĞÜ",
+    "JANDARMA GENEL KOMUTANLIĞI",
+    "EMNİYET GENEL MÜDÜRLÜĞÜNE",
+    "BÜYÜKŞEHİR BELEDİYESİ BAŞKANLIĞINA",
+    "BELEDİYESİ BAŞKANLIĞINA",
+    "CUMHURBAŞKANI YARDIMCISI",
+    "ADALET BAKANLIĞI",
+    "AİLE VE SOSYAL HİZMETLER BAKANLIĞI",
+    "ÇALIŞMA VE SOSYAL GÜVENLİK BAKANLIĞI",
+    "ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI",
+    "DIŞİŞLERİ BAKANLIĞI",
+    "ENERJİ VE TABİİ KAYNAKLAR BAKANLIĞI",
+    "GENÇLİK VE SPOR BAKANLIĞI",
+    "HAZİNE VE MALİYE BAKANLIĞI",
+    "İÇİŞLERİ BAKANLIĞI",
+    "KÜLTÜR VE TURİZM BAKANLIĞI",
+    "MİLLÎ EĞİTİM BAKANLIĞI",
+    "MİLLÎ SAVUNMA BAKANLIĞI",
+    "SAĞLIK BAKANLIĞI",
+    "SANAYİ VE TEKNOLOJİ BAKANLIĞI",
+    "TARIM VE ORMAN BAKANLIĞI",
+    "TİCARET BAKANLIĞI",
+    "ULAŞTIRMA VE ALTYAPI BAKANLIĞI",
+    "İlçe Jandarma",
+    "İl Trafik",
+    "Ulaştırma Bakanlığı",
+    "Çevre ve Şehircilik Bakanlığı",
+    "Paydaş firma",
+    "Arem ARAŞTIRMA ve ETÜTLER MERKEZİ",
+    "Polis Akademisi Trafik Enstitüsü"
+   ]
+  }
+ ]
+}

@@ -111,9 +111,9 @@ Yönetici, **Ayarlar › Kullanıcılar** sekmesinden test kullanıcısı (kulla
 
 ### Veri girişi rolü ve bilirkişiye atama
 
-Test kullanıcısının rolü (Ayarlar › Kullanıcılar): **Bilirkişi** (tam kullanıcı) · **Veri Girişi** · **Personel** (eski; analiz eder, rapor çıktısı alamaz — mevcut kayıtlar aynen çalışır).
+Test kullanıcısının rolü (Ayarlar › Kullanıcılar): **Bilirkişi** (tam kullanıcı) · **Veri Girişi** · **Personel** (eski; analiz eder, kaza tutanağı dışında çıktı alamaz — mevcut kayıtlar aynen çalışır).
 
-- **Veri Girişi** (`rol: 'veri-girisi'`): menüde yalnız Giriş · Kapak, Veri Girişi, Fotoğraflar · Kroki · Ekler, Bilirkişiye Ata ve Hesabım. Etken grupları, modüller, sonuç, bağ haritası, açıklamalar, rapor önizleme ve ayarlar kapalıdır; doğrudan adresle gidilirse Giriş'e yönlendirilir (`src/lib/yetki.ts`). Rapor çıktısı alamaz (`POST /api/usage` → 403 `kod: 'veri-girisi'`); Excel'e aktar / JSON yedeği düğmeleri gizli.
+- **Veri Girişi** (`rol: 'veri-girisi'`): menüde yalnız Giriş · Kapak, Veri Girişi, Fotoğraflar · Kroki · Ekler, Bilirkişiye Ata ve Hesabım. Etken grupları, modüller, sonuç, bağ haritası, açıklamalar, rapor önizleme ve ayarlar kapalıdır; doğrudan adresle gidilirse Giriş'e yönlendirilir (`src/lib/yetki.ts`). Rapor çıktısı alamaz (`POST /api/usage` → 403 `kod: 'veri-girisi'`). Açık dosya kaza tutanağıysa hesap modülleri, Tutanak Önizleme ve çıktı açıktır; sunucu gönderilen kopyanın tutanak olduğunu denetler (`tutanakKopyasiMi`), PDF hakkı ve kütük aynen işler; Excel'e aktar / JSON yedeği düğmeleri gizli.
 - **Atama** (`/atama`, `src/pages/AtamaPage.tsx`, `src/lib/atama.ts`): kayıt ve ekler sunucuya yüklenir, bilirkişi seçilir (+ isteğe bağlı not), `POST /api/atama` dosyayı ve eklerini bilirkişinin sunucu alanına **taşır** (dosyanın içine `atama {atayan, atanan, atanmaTarihi, durum, not}` yazılır). Veri girişi kullanıcısında yalnız "Atadığım dosyalar" izi kalır; o dosyaya yazma (`PUT /api/cases`, `/api/case-files`, geri yükleme) 423 ile reddedilir.
 - **Bilirkişi**: atanan dosya Kayıtlı dosyalar listesinde "Yeni atanan — <atayan>" rozetiyle görünür; açınca durum iki tarafta "Bilirkişi inceliyor" olur. Raporu kendi hakkından üretir.
 - **Yönetici**: Kullanıcılar sekmesinde "Dosya atamaları" kütüğü (kim, kime, ne zaman, durum; dosya adı / not gösterilmez).
@@ -157,6 +157,15 @@ Kartlardaki **6. Somut tespitler** ve **8. Tedbir alma durumu** listeleri kullan
 - Kaydı ekleyen kişi ya da yönetici siler; dosyalardaki seçimler değişmez.
 - Sunucu: `/api/ortak-liste` (`_ortakListeCore.ts`), `settings` deposunda `ortak-liste`; yönetici yedeğine girer. Bağlantı yoksa kayıt tarayıcıda bekler (`src/lib/ortakListe.ts`).
 
+## İstatistik sayfasındaki metin blokları (26.12.2026)
+
+**Kazanın Yeri, Zamanı ve İstatistik › Metin blokları (seçilebilir)** 24 bloktan oluşur (`content/core/knowledge/istatistik-metinleri.json`); her bloğun seçenekleri `ist-<kimlik>` listesindedir. Yönetici blok başlığının yanındaki **✎** ile Ayarlar › Listeler'de o listeyi açar: seçenek ekler, siler, sıralar, Excel'den toplu yapıştırır ve **Blok başlığı** alanından başlığı değiştirir. Değişiklik öteki listeler gibi taslaktır, **Yayınla** ile bütün kullanıcılara gider.
+
+- Başlık `settings.textOverrides['istatistik.baslik.<kimlik>']` altında tutulur; boş ya da varsayılanla aynı bırakılınca kayıt silinir. "Varsayılana dön" başlığı ve seçenekleri birlikte geri alır.
+- Dosyadaki seçimler `istatistik.metinSecimleri[<kimlik>]` altındadır. Eski dosyalarda anahtar başlığın kendisiydi; `normalizeCase` bunları kimliğe taşır, yazımı düzeltilen seçenekleri yenisine çevirir (`src/lib/istatistikMetinleri.ts`).
+- Seçili bir metin sonradan listeden kaldırılır ya da adı değişirse dosyada **listede yok** notuyla işaretli kalır; işareti kaldırılınca dosyadan çıkar.
+- Sonu iki noktayla biten seçenek grup başlığı gibi koyu görünür, yine seçilebilir. Seçimler şimdilik rapor çıktısına girmez.
+
 ## Rapor menüsü 7–11 ve kişi kartları (22.12.2026 test geri bildirimi)
 
 - Menü: **7. Normatif Kurallar** (`/analiz/normatif/:kisi`), **8. Kazadan Kaçınma Senaryoları** (`/modul/kacinma/:kisi`), ikisinde de sürücü / yaya / yolcu / kurum / kuruluş alt sayfaları; **9. Suçun Nevi ve Kaza Hareketleri** (`/modul/sucun-nevi`), **10. Tespit, Kanaat ve Kusur Oranları** (`/modul/sorumluluk`), **11. Ek Bilirkişiler**. Raporda normatif kurallar yaya kartlarından sonra gelir.
@@ -180,7 +189,7 @@ Sistemin düzenini Giriş'teki **rapor türü** belirler; kararın tek yeri `src
 
 ### Veri Girişi → modüller
 
-Modülün kendi alanı doluysa o geçerlidir; boşsa Veri Girişi'ndeki değer kullanılır ve kaynağı gösterilir. Araç hızı ve fren izi `src/engine/aracOlcu.ts` ile okunur ("70", "70,5", "70 km/sa"; aralık okunmaz). Kusur puanını etkileyen normatif araç hızı kendiliğinden doldurulmaz. Çıktının içeriği `src/lib/tutanak.ts` (A4, Word, UYAP ortak).
+Modülün kendi alanı doluysa o geçerlidir; boşsa Veri Girişi'ndeki değer kullanılır ve kaynağı gösterilir. Araç hızı ve fren izi `src/engine/aracOlcu.ts` ile okunur ("70", "70,5", "70 km/sa"; aralık okunmaz). Kusur puanını etkileyen normatif araç hızı kendiliğinden doldurulmaz; Normatif Kurallar › Sürücü'de (motosiklet ve park listeleri) "Bu hızı yaz" düğmesiyle yazılır, bandın değişip değişmeyeceği düğmenin yanında yazar. Çıktının içeriği `src/lib/tutanak.ts` (A4, Word, UYAP ortak).
 - Trafik büro önerileri: Ayarlar › Listeler › Trafik büro müdürlüğü (`{İL}`, `{İLÇE}` yer tutucuları).
 
 ## Sorumluluk Puanlaması modülü

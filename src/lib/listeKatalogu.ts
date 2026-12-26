@@ -5,12 +5,13 @@
  *  - sinif: ST-02 kartının sınıfları; hem kartta hem Veri Girişi'ndeki alanda (değişiklik contentOverrides[kart].st02.siniflar)
  *  - kart / sekme: başka ekranda düzenlenir; aramada bulunup oraya götürür
  */
-import { INPUT_FIELDS, listIdForCell, listItems, LISTS, effectiveEvidenceCodes } from '@/content'
+import { INPUT_FIELDS, ISTATISTIK_METINLERI, listIdForCell, listItems, LISTS, effectiveEvidenceCodes } from '@/content'
 import { alanEtiketi } from '@/content/alanEtiketleri'
 import { applyOverride } from '@/engine/overrides'
 import { effectiveFactors, groupTitle } from '@/engine/selectors'
 import type { FactorDef } from '@/engine/types'
 import { numarasiz } from '@/lib/etiket'
+import { baslikAnahtari, blokBasligi, istatistikBloklari, type IstatistikBlok } from '@/lib/istatistikMetinleri'
 import { BIRLESEN_ALANLAR } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 
@@ -24,6 +25,8 @@ export interface ListeKaydi {
   /** kart / sekme: düzenlendiği ekran */
   to?: string
   uyari?: string
+  /** İstatistik metin bloğu: başlığı da buradan düzenlenir (settings.textOverrides[istatistik.baslik.<kimlik>]) */
+  blok?: IstatistikBlok
 }
 
 type Alan = { path: string; section: string; label: string; listId: string | null; options?: string[] | null; localOptions?: string[] | null; st02FactorId?: string | null; kind: string }
@@ -52,6 +55,10 @@ const ADLI: [string, string, string, ListeYeri[], string?][] = [
   ['tespit-dogrulama', 'Tespit doğrulama', 'Kartlarda ortak', [{ ad: 'Sürücü, yolcu ve yaya kartları › Tespit doğrulama' }]],
   ['yol-kesim', 'KGM yol / kesim no', 'İstatistik', [{ ad: 'Kazanın Yeri, Zamanı ve İstatistik', to: '/analiz/yer-istatistik' }]],
 ]
+/** İstatistik sayfasındaki metin blokları (paket içeriği) */
+export const ISTATISTIK_BLOKLARI: IstatistikBlok[] = istatistikBloklari(ISTATISTIK_METINLERI)
+export const ISTATISTIK_BOLUMU = 'İstatistik › Metin blokları'
+export const blokAdresi = (id: string) => `/analiz/yer-istatistik#blok-${id}`
 const sinifAdlari = (f: FactorDef | undefined) => [...new Set((f?.st02?.siniflar ?? []).map((s) => s.ad.trim()).filter(Boolean))]
 
 /** Veri Girişi alanının seçenekleri: liste, kartın yöneticice düzenlenmiş sınıfları ya da paketteki seçenekler */
@@ -86,6 +93,11 @@ export function listeKatalogu(settings: Settings): ListeKaydi[] {
     }
   }
   for (const [id, ad, bolum, yerler, uyari] of ADLI.filter((x) => x[2] !== 'Giriş ve Kapak')) listeEkle(id, ad, bolum, yerler, uyari)
+  for (const b of ISTATISTIK_BLOKLARI) {
+    const ad = blokBasligi(b, settings.textOverrides)
+    out.set(b.liste, { id: b.liste, tur: 'liste', ad, bolum: ISTATISTIK_BOLUMU, yerler: [{ ad: `Kazanın Yeri, Zamanı ve İstatistik › Metin blokları › ${ad}`, to: blokAdresi(b.id) }], ogeler: listItems(b.liste, settings.listOverrides), degisti: !!settings.listOverrides[b.liste] || settings.textOverrides[baslikAnahtari(b.id)] !== undefined, blok: b,
+      uyari: 'Sonu iki noktayla (:) biten seçenek grup başlığı gibi koyu görünür. Silinen ya da adı değişen seçenek, seçildiği dosyalarda «listede yok» notuyla kalır.' })
+  }
   for (const k of kartlar) {
     if (out.has(k.id)) continue
     const bolum = `Kartlar › ${numarasiz(groupTitle(settings, k.group))}`, ad = baslik(k.title)

@@ -59,6 +59,12 @@ build_content.py sonunda çalışır; tek başına da çalıştırılabilir (`py
   içeriği boşaltılır (kart kimlikleri durur, ileride doldurulabilir; eski başlık `eskiBaslik` alanında saklanır).
   Yaya: Baba Adı kaldırılır; T.C. Nosu, Adı Soyadı ve Cinsiyeti başa alınır; kalan kartların hepsi görünür.
   Yaya Veri Girişi: "sorumluluğunu kuran illiyet" kartına (6.16) kadar olan başlıkların alanları vardır, sonrakilerin yoktur.
+26.12.2026 — İstatistik sayfası "Metin blokları (seçilebilir)": tam seçenek listeleri (bilgi-bankasi/Kitap1.xlsx)
+  Excel formundan (2.!B34:Z81) yalnız o an seçili duran değerler geliyordu. Kitap1'in 1-15 ve 20 numaralı sayfaları listelerin
+  tamamını verir; scripts/bilgi/istatistik_metinleri_2026_12_26.py bunları (yazım düzeltme tablosuyla) okuyup
+  data/source/istatistik-metinleri/2026-12-26-kitap1.json'a yazar. Burada o JSON'dan iki dosya üretilir (Excel gerekmez):
+  knowledge/istatistik-metinleri.json blokları (id, title, liste, kaynak, agirlik) ve lists/index.json'da her blok için
+  adlandırılmış "ist-<id>" listesi (seçenekler; yönetici sunucuda düzenler). footnote ve basliklar Excel'den geldiği gibi kalır.
 """
 import json
 import os
@@ -166,6 +172,7 @@ def apply(note=print):
     _derece_belirler(note)
     _kart_metinleri(note)
     _aranmadi_derecesi(note)
+    _istatistik_metinleri(note)
 
 
 # Excel'de eksik ya da bozuk kart metinleri (22.12.2026)
@@ -477,6 +484,37 @@ BIRLESEN_KARTLAR = {
 # Yolun yüzeyi: ikinci bloktan eklenen sınıflar (kod, ad, ikinci bloktaki ad)
 # YÜZ-13 / YÜZ-14 kitapta "Diğer" / "Belirlenemedi"; eklenenler 15 ve 16 (ilk birleştirmede kodlar çakışıyordu, 19.12.2026 düzeltildi)
 YUZEY_EK_SINIFLAR = [("YÜZ-15", "Kırağılı / donmuş", "Kırağılı / donmuş"), ("YÜZ-16", "Kirlenmiş / yabancı madde bulunan", "Kirlenmiş / yabancı madde bulunan")]
+
+
+# İstatistik metin blokları (26.12.2026) — kaynak JSON'u scripts/bilgi/istatistik_metinleri_2026_12_26.py üretir
+ISTATISTIK_KAYNAK = "data/source/istatistik-metinleri/2026-12-26-kitap1.json"
+ISTATISTIK_NOT = (
+    "26.12.2026: bloklar ve seçenek listeleri bilgi-bankasi/Kitap1.xlsx'ten (sayfa 1-15, 16!G4:G11, 19!E57:E63, 20); seçenekler "
+    "lists/index.json › ist-<id> listelerinde, blokta yalnız liste kimliği durur. Önceki içerik (2.!B34:Z81, v2) formda seçili "
+    "duran değerlerdi; Kitap1'de bulunmayanları ilgili listeye eklendi. footnote ve basliklar 2. sayfasından (v2) gelir. "
+    "Üretim: scripts/extract/urun_sahibi_kararlari.py › _istatistik_metinleri."
+)
+
+
+def _istatistik_metinleri(note):
+    kaynak = _oku(ISTATISTIK_KAYNAK)[1]
+    raw_l, ldata = _oku("content/core/lists/index.json")
+    bloklar = []
+    for b in kaynak["blocks"]:
+        lid = f"ist-{b['id']}"
+        ldata["lists"][lid] = {"id": lid, "source": f"Kitap1.xlsx › {b['kaynak']}", "items": b["items"], "usedBy": [], "named": True}
+        blok = {"id": b["id"], "title": b["title"], "liste": lid, "kaynak": b["kaynak"]}
+        if b.get("agirlik"):
+            blok["agirlik"] = b["agirlik"]
+        bloklar.append(blok)
+    if _yaz("content/core/lists/index.json", raw_l, ldata):
+        note(f"[ürün sahibi] listeler: istatistik metin bloklarının {len(bloklar)} listesi (ist-…) yazıldı")
+    rel = "content/core/knowledge/istatistik-metinleri.json"
+    raw, eski = _oku(rel)
+    yeni = {"source": f"{kaynak['kaynak']}; footnote / basliklar: 2.!B34:Z81 (v2)", "blocks": bloklar,
+            "footnote": eski.get("footnote"), "basliklar": eski.get("basliklar"), "note": ISTATISTIK_NOT}
+    if _yaz(rel, raw, yeni):
+        note("[ürün sahibi] istatistik-metinleri: bloklar Kitap1 listelerine bağlandı")
 
 
 def _birlestir(note):

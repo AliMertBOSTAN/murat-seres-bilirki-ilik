@@ -3,7 +3,10 @@ import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
-import { CONSTANTS, ISTATISTIK_METINLERI, listItems } from '@/content'
+import { CONSTANTS, listItems } from '@/content'
+import { ListeBaglantisi } from '@/components/ListeBaglantisi'
+import { aramaAnahtari, ISTATISTIK_BLOKLARI } from '@/lib/listeKatalogu'
+import { blokBasligi, blokSecimi, secenekSatirlari, secimDegistir } from '@/lib/istatistikMetinleri'
 import { computeIstatistik, type IstatistikRef, type IstatistikResult } from '@/engine/istatistik'
 import { loadIstatistikRef } from '@/data/reference'
 import { BolumEtkiliOzet } from '@/components/EtkiliUyari'
@@ -28,9 +31,27 @@ export function YerIstatistikPage() {
   const res: IstatistikResult | null = useMemo(() => ref ? computeIstatistik({ il: c.dosya.il, ilce: c.dosya.ilce, yolKesimNo: ist.yolKesimNo as string, yon: Number(ist.yon) || 0, hareket: Number(ist.hareket) || 0, yayaKatsayi: Number(ist.yayaKatsayi) || 0, aracKatsayi: Number(ist.aracKatsayi) || 0, siklikArac: ist.siklikArac as string, siklikYaya: ist.siklikYaya as string, siklikAracCarpan: Number(ist.siklikAracCarpan) || 0, siklikYayaCarpan: Number(ist.siklikYayaCarpan) || 0 }, ref,
     { sabit1: C.oranSabitleri.sabit1_D23, sabit2: C.oranSabitleri.sabit2_G23, sabit3: C.oranSabitleri.sabit3_K23, sabit4: C.oranSabitleri.sabit4_O23, riskKatsayisi: C.riskKatsayisi_AC12, siklikTablosu: C.siklikTablosu, siklikEslemesi: C.siklikEslemesi_AD14, duzeltilmisSiklik: settings.duzeltmeler.siklikEslemesi }) : null, [c, ref, settings.duzeltmeler.siklikEslemesi, ist])
   const kesimler = useMemo(() => ref ? ref.kgm.filter((k) => k.key).map((k) => k.key as string) : listItems('yol-kesim', settings.listOverrides), [ref, settings.listOverrides])
-  const blocks = (ISTATISTIK_METINLERI as { blocks: { title: string; cell: string; items: { text: string; weight?: number }[] }[] }).blocks
-  const secimler = (ist.metinSecimleri ?? {}) as Record<string, string[]>
-  const toggle = (blockTitle: string, text: string) => { const cur = secimler[blockTitle] ?? []; setField(`istatistik.metinSecimleri.${blockTitle.replace(/[.\[\]]/g, '')}`, cur.includes(text) ? cur.filter((t) => t !== text) : [...cur, text]) }
+  // Metin blokları: seçenekler Ayarlar › Listeler'deki `ist-<kimlik>` listesinden, başlık yönetici katmanından; seçimler blok kimliğiyle saklanır
+  const [blokAra, setBlokAra] = useState('')
+  const [acik, setAcik] = useState<Record<string, boolean>>({})
+  const aranan = aramaAnahtari(blokAra.trim()).split(/\s+/).filter(Boolean)
+  const uyar = (t: string) => { const x = aramaAnahtari(t); return aranan.every((w) => x.includes(w)) }
+  const bloklar = ISTATISTIK_BLOKLARI.map((b) => {
+    const baslik = blokBasligi(b, settings.textOverrides), secili = blokSecimi(ist.metinSecimleri, b.id)
+    const satirlar = secenekSatirlari(listItems(b.liste, settings.listOverrides), secili)
+    const gorunen = !aranan.length || uyar(baslik) ? satirlar : satirlar.filter((x) => uyar(x.metin))
+    return { b, baslik, secili, satirlar, gorunen, goster: !aranan.length || uyar(baslik) || gorunen.length > 0 }
+  })
+  const gorunenBloklar = bloklar.filter((x) => x.goster)
+  const toplamSecili = bloklar.reduce((t, x) => t + x.secili.length, 0)
+  const sec = (id: string, secili: string[], metin: string) => { setAcik((a) => ({ ...a, [id]: true })); setField(`istatistik.metinSecimleri.${id}`, secimDegistir(secili, metin)) }
+  // Ayarlar › Listeler'den "göründüğü yer" bağlantısıyla gelindiğinde (#blok-<kimlik>) o blok açılır
+  useEffect(() => {
+    const id = /^#blok-(.+)$/.exec(decodeURIComponent(window.location.hash))?.[1]
+    if (!id) return
+    setAcik((a) => ({ ...a, [id]: true }))
+    requestAnimationFrame(() => document.getElementById(`blok-${id}`)?.scrollIntoView({ block: 'center' }))
+  }, [])
   const risk = (v: number) => (v <= 5 ? '#92D050' : v <= 10 ? '#00B0F0' : v <= 15 ? '#FFC000' : '#FF0000')
   const n = (v: unknown) => (typeof v === 'number' ? v : null)
 
@@ -98,13 +119,25 @@ export function YerIstatistikPage() {
           )}
           <p className="text-[11px] text-gri">Temel risk = yön × hareket × 0,0035 · yaya riski = temel risk × yaya katsayısı (× sıklık) · araç riski = temel risk × araç katsayısı. {settings.duzeltmeler.siklikEslemesi ? 'Düzeltilmiş sıklık eşlemesi.' : 'Kaynak tablo eşlemesi (5 Yıl→Günlük, 10 Yıl→5 Yıllık).'}</p>
         </section>
-        <section className="kart p-4">
-          <h3 className="mb-3 text-base font-semibold text-lacivert">Metin blokları (seçilebilir)</h3>
+        <section className="kart min-w-0 p-4" data-rehber="metin-bloklari" data-testid="metin-bloklari">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-base font-semibold text-lacivert">Metin blokları (seçilebilir) {toplamSecili > 0 && <Badge tone="gri">{toplamSecili} seçili</Badge>}</h3>
+            <input type="search" className="input !w-full !px-2 !py-1 !text-xs sm:!w-56" value={blokAra} onChange={(e) => setBlokAra(e.target.value)} placeholder="Bloklarda ara: başlık ya da seçenek…" aria-label="Metin bloklarında ara" />
+          </div>
+          {aranan.length > 0 && <p className="mb-2 text-[11px] text-gri" role="status">{gorunenBloklar.length ? `${gorunenBloklar.length} blokta bulundu.` : `«${blokAra.trim()}» hiçbir blokta geçmiyor.`} <button type="button" className="text-camgobegi hover:underline" onClick={() => setBlokAra('')}>Aramayı temizle</button></p>}
+          {!bloklar.length && <p className="text-sm text-gri">Metin blokları yüklenemedi.</p>}
           <div className="scroll-thin max-h-[32rem] space-y-3 overflow-y-auto pr-1">
-            {blocks.map((b) => (
-              <details key={b.cell} className="rounded-lg border border-krem-200 p-2" open={!!secimler[b.title.replace(/[.\[\]]/g, '')]?.length}>
-                <summary className="cursor-pointer text-xs font-semibold text-lacivert">{b.title} <span className="font-normal text-gri">({b.items.length}) · 2.!{b.cell}</span></summary>
-                <ul className="mt-1 space-y-0.5">{b.items.map((it) => { const key = b.title.replace(/[.\[\]]/g, ''); const on = (secimler[key] ?? []).includes(it.text); return <li key={it.text}><label className="flex items-start gap-2 text-xs"><input type="checkbox" checked={on} onChange={() => toggle(b.title, it.text)} className="mt-0.5" /><span>{it.text}{it.weight !== undefined && <Badge tone="altin" className="ml-1">ağırlık {it.weight}</Badge>}</span></label></li> })}</ul>
+            {gorunenBloklar.map(({ b, baslik, secili, satirlar, gorunen }) => (
+              <details key={b.id} id={`blok-${b.id}`} data-testid={`blok-${b.id}`} className="rounded-lg border border-krem-200 p-2" open={aranan.length ? true : acik[b.id] ?? secili.length > 0}
+                onToggle={(e) => { const o = e.currentTarget.open; if (!aranan.length) setAcik((a) => (a[b.id] === o ? a : { ...a, [b.id]: o })) }}>
+                <summary className="cursor-pointer break-words text-xs font-semibold text-lacivert max-sm:py-1.5">{baslik} <span className="font-normal text-gri">({satirlar.length} seçenek{secili.length > 0 && <> · <b className="text-lacivert">{secili.length} seçili</b></>})</span><ListeBaglantisi liste={b.liste} /></summary>
+                <ul className="mt-1 space-y-0.5">
+                  {gorunen.map((x) => (
+                    <li key={x.metin}><label className="flex cursor-pointer items-start gap-2 text-xs max-sm:py-1"><input type="checkbox" checked={x.secili} onChange={() => sec(b.id, secili, x.metin)} className="mt-0.5 shrink-0" />
+                      <span className={x.grup ? 'min-w-0 break-words font-semibold text-lacivert' : 'min-w-0 break-words'}>{x.metin}{b.agirlik?.[x.metin] !== undefined && <Badge tone="altin" className="ml-1">ağırlık {b.agirlik[x.metin]}</Badge>}{x.listedeYok && <span className="ml-1 rounded bg-amber-100 px-1 text-[10px] font-normal text-amber-900" title="Bu metin dosyada seçili, ama listeden kaldırılmış ya da adı değişmiş. İşareti kaldırırsanız dosyadan da çıkar.">listede yok</span>}</span></label></li>
+                  ))}
+                  {!gorunen.length && <li className="text-xs text-gri">Bu blokta seçenek yok.</li>}
+                </ul>
               </details>
             ))}
           </div>

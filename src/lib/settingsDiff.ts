@@ -2,7 +2,8 @@
  * İki ayar durumu arasındaki farkı okunur maddelere çevirir (yayın öncesi "neler değişti?" ve sürüm geçmişi).
  * Anahtarlar kararlıdır (ör. `contentOverrides.yol-cevre.gun-durumu`); yöneticinin notları `changeNotes[anahtar]`da tutulur.
  */
-import { FACTOR_BY_ID, GROUP_TITLES } from '@/content'
+import { FACTOR_BY_ID, GROUP_TITLES, ISTATISTIK_METINLERI } from '@/content'
+import { baslikKimligi, istatistikBloklari } from '@/lib/istatistikMetinleri'
 import type { Settings } from '@/store/settingsStore'
 
 export interface ChangeItem { key: string; label: string; kind: 'eklendi' | 'değişti' | 'kaldırıldı' }
@@ -13,6 +14,13 @@ const SECTION: Record<string, string> = {
   entityLimit: 'Genel › Varlık üst sınırı', enabledModules: 'Modüller', reportAranmadi: 'Genel › Aranmadı kartları', reportShowDrafts: 'Genel › Taslak kartlar raporda', numberingScheme: 'Numaralandırma', iletisim: 'Genel › İletişim (giriş ekranı)', adres: 'Genel › Kaza yeri adresi ve konum',
   duzeltmeler: 'Tutarsızlık düzeltmeleri', gunes: 'Katsayılar › Güneş modülü', gfh: 'Katsayılar › Görüş – Fren izi – Hız modülü', sorumluluk: 'Katsayılar › Kusur Oranları ve Mütalaa', istatistikRisk: 'Katsayılar › İstatistik ve Risk', iz: 'Katsayılar › İz Analizi', kavsak: 'Katsayılar › Kavşak Analizi', kacinmaEslesme: 'Katsayılar › Kazadan Kaçınma normatif eşlemesi', ayna: 'Katsayılar › Ayna Görüş Analizi', knownModules: 'Modüller (görülen)', contentOverrides: 'Etken', listOverrides: 'Liste', textOverrides: 'Hukuki metin', reportMetaOverrides: 'Rapor meta',
   evidenceOverrides: 'Delil kodu', profileOverrides: 'Kural profili', customFactors: 'Yeni etken', removedFactors: 'Kaldırılan etken', customGroups: 'Yeni bölüm', normatifOverrides: 'Normatif kurallar',
+}
+
+const BLOKLAR = istatistikBloklari(ISTATISTIK_METINLERI)
+/** İstatistik metin bloğunun başlığı (textOverrides) ya da seçenek listesi (listOverrides) ise okunur adı */
+const blokEtiketi = (k: string, sub: string): string | null => {
+  const b = k === 'textOverrides' ? BLOKLAR.find((x) => x.id === baslikKimligi(sub)) : k === 'listOverrides' ? BLOKLAR.find((x) => x.liste === sub) : undefined
+  return b ? `İstatistik › Metin bloğu ${k === 'textOverrides' ? 'başlığı' : 'seçenekleri'}: ${b.title}` : null
 }
 
 const eq = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
@@ -57,7 +65,7 @@ export function diffSettings(base: Settings, next: Settings): ChangeItem[] {
       for (const sub of new Set([...Object.keys(ao), ...Object.keys(bo)])) {
         if (eq(ao[sub], bo[sub])) continue
         const name = k === 'contentOverrides' ? factorTitle(sub) : k === 'profileOverrides' ? sub : (GROUP_TITLES[sub] ?? sub)
-        out.push({ key: `${k}.${sub}`, label: `${sec}: ${name}`, kind: k.endsWith('Overrides') ? 'değişti' : kindOf(ao[sub], bo[sub]) })
+        out.push({ key: `${k}.${sub}`, label: blokEtiketi(k, sub) ?? `${sec}: ${name}`, kind: k.endsWith('Overrides') ? 'değişti' : kindOf(ao[sub], bo[sub]) })
       }
       continue
     }

@@ -1,6 +1,7 @@
 import type { EgimTahmini } from '@/engine/egim'
 import type { FactorEntry } from '@/engine/types'
 import type { EkMeta } from './ek'
+import { secimleriGoc } from '@/lib/istatistikMetinleri'
 
 export type EntityKind = 'araclar' | 'suruculer' | 'yayalar' | 'yolcular'
 export type DosyaTuru = 'ceza' | 'hukuk' | 'savcilik' | 'icra'
@@ -83,6 +84,8 @@ export function normalizeCase(c: Partial<CaseData>): CaseData {
   const ist = out.istatistik as Record<string, unknown>
   if (!ist.saatler || typeof ist.saatler !== 'object') ist.saatler = {}
   if (!ist.metinSecimleri || typeof ist.metinSecimleri !== 'object') ist.metinSecimleri = {}
+  // Metin bloklarının seçimleri blok kimliğiyle tutulur (26.12.2026: başlıklar yöneticice değiştirilebilir oldu); eski başlık anahtarları taşınır.
+  else { const goc = secimleriGoc(ist.metinSecimleri as Record<string, unknown>); if (goc !== ist.metinSecimleri) out.istatistik = { ...ist, metinSecimleri: goc } as CaseData['istatistik'] }
   if (!out.rapor || typeof out.rapor !== 'object') out.rapor = { bolumler: {}, haricKartlar: [] }
   if (!out.rapor.bolumler || typeof out.rapor.bolumler !== 'object') out.rapor.bolumler = {}
   if (!Array.isArray(out.rapor.haricKartlar)) out.rapor.haricKartlar = []

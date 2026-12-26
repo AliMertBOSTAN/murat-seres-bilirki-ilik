@@ -11,6 +11,8 @@ import { IstatistikRiskEditor } from './ayarlar/IstatistikRiskEditor'
 import { AdresAyarEditor } from './ayarlar/AdresAyarEditor'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ListelerPanel } from './ayarlar/ListelerPanel'
+import { ISTATISTIK_BLOKLARI } from '@/lib/listeKatalogu'
+import { baslikKimligi } from '@/lib/istatistikMetinleri'
 import { useSettingsStore, DEFAULT_SETTINGS, type Settings, type EvidenceOverrides, type CustomGroup } from '@/store/settingsStore'
 import { bilinenGirdiYollari } from '@/lib/girdiYollari'
 import { alanEtiketi, cumleDuzeni } from '@/content/alanEtiketleri'
@@ -223,7 +225,8 @@ function buildChangeLog(settings: Settings, update: P['update']): LogRow[] {
   for (const [key, text] of Object.entries(settings.textOverrides)) {
     const m = /^legal\.(\d+)\.(\d+)$/.exec(key), h = /^aciklama\.(ceza|hukuk|savcilik|icra|uzman)\.(kisa|ayrintili)$/.exec(key)
     const def = m ? lt.blocks[Number(m[1]) === 0 ? 1 : 0]?.paragraphs[Number(m[2])] : h ? hazirHam(h[1] as MetinTuru, h[2] as 'kisa' | 'ayrintili') : TAKDIR_TURLERI.map((t) => [takdirAnahtari(t.id), TAKDIR[t.id]]).find(([a]) => a === key)?.[1]
-    rows.push({ kaynak: 'Hukuki metin', alan: key, eski: short(def), yeni: short(text), undo: () => update((s) => { const o = { ...s.textOverrides }; delete o[key]; return { textOverrides: o } }) })
+    const blok = ISTATISTIK_BLOKLARI.find((b) => b.id === baslikKimligi(key))
+    rows.push({ kaynak: blok ? 'İstatistik blok başlığı' : 'Hukuki metin', alan: blok ? blok.title : key, eski: short(blok ? blok.title : def), yeni: short(text), undo: () => update((s) => { const o = { ...s.textOverrides }; delete o[key]; return { textOverrides: o } }) })
   }
   for (const [key, text] of Object.entries(settings.reportMetaOverrides)) {
     rows.push({ kaynak: 'Rapor meta', alan: key, eski: short(meta[key]), yeni: short(text), undo: () => update((s) => { const o = { ...s.reportMetaOverrides }; delete o[key]; return { reportMetaOverrides: o } }) })
@@ -602,6 +605,8 @@ const listeKullanimi = (id: string): string[] => LISTE_KULLANIMI.get(id) ?? []
 /** Listenin ekranda görünen adı: kod adı, ilk kullanıldığı alan ya da ilk öğeleri */
 function listeAdi(id: string, items: (string | number)[]): string {
   if (ADLI_LISTE[id]) return ADLI_LISTE[id]
+  const blok = ISTATISTIK_BLOKLARI.find((b) => b.liste === id)
+  if (blok) return `İstatistik › ${blok.title}`
   const k = listeKullanimi(id)[0]
   if (k) return k.replace(/^Veri Girişi › /, '').replace(/^Kart /, '')
   const ilk = items.slice(0, 3).map(String).join(', ')

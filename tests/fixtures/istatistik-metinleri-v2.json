@@ -1,0 +1,223 @@
+{
+ "blocks": [
+  {
+   "title": "YOLDA OLUŞABİLECEK KAZA ÇEŞİTLERİ",
+   "items": [
+    "Yandan Çarpışma",
+    "Yandan Çarpma",
+    "Karşılıklı Çarpışma",
+    "Sabit Cisme Çarpma",
+    "Duran Araca Çarpma",
+    "Devrilme- Düşme",
+    "Yoldan-Baket Kaldırım Çıkma"
+   ]
+  },
+  {
+   "title": "KAZA SONRASI ÇEVREYE VERİLEBİLECEK ZARARLAR",
+   "items": [
+    "Hava Kirliliği",
+    "Toprak Kirliliği",
+    "Su Kirliliği",
+    "Yağ ve Soğutucu Sıvılar",
+    "Doğal Yaşam Üzerindeki Etkiler"
+   ]
+  },
+  {
+   "title": "KAZA ÖNCESİ, SONRASI ÇEVREYE VERİLEBİLECEK ZARARLAR EĞİTİMİ",
+   "items": [
+    "Sürücü Eğitimi:",
+    "Çevresel etkilerin farkındalığı: Doğanın önemi",
+    "Atık yönetimi: Tehlikeli atıkların bertarafı",
+    "Kirlilik türleri ve etkileri: Hava, su, toprak kirliliği",
+    "Temizleme yöntemleri: Doğru temizleme teknikleri",
+    "Ekonomik kayıplar",
+    "Hava kirliliği (yakıt sızıntıları, yangınlar)"
+   ]
+  },
+  {
+   "title": "YOLUN KAZAYA ETKİSİ",
+   "items": [
+    "Düşük Banket ",
+    "Eğim: Yolun eğimi, özellikle virajlarda, araçların kontrolünü zorlaştırarak kaza riskini artırır.",
+    "Engeller: Bariyerler, ağaçlar",
+    "Görüş Mesafesi: Yolun çevresindeki engeller, görüş mesafesini azaltarak kaza riskini artırır.",
+    "Engeller: Bariyerler, ağaçlar"
+   ]
+  },
+  {
+   "title": "OLASI SIKLIK ARAÇ",
+   "items": [
+    "1 Hafta"
+   ]
+  },
+  {
+   "title": "OLASI SIKLIK YAYA",
+   "items": [
+    "5 Yıl"
+   ]
+  },
+  {
+   "title": "YOLDAKİ EKSİKLİKLER",
+   "items": [
+    "diğerleri",
+    "EKSİK YOK"
+   ]
+  },
+  {
+   "title": "EĞİTİM SİSTEMİ",
+   "items": [
+    "e DEVLET",
+    "İlgili Bakanlık"
+   ]
+  },
+  {
+   "title": "GEREĞİ İÇİN",
+   "items": [
+    "Bölge karayolları Müdürlüğü"
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "items": [
+    "İlçe Jandarma"
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "items": [
+    "İl Trafik"
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "items": [
+    "Emniyet Genel Müdürlüğü"
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "items": [
+    "Ulaştırma Bakanlığı"
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "items": [
+    "Çevre ve şehircilik bakanlığı"
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "items": [
+    "Paydaş firma"
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "items": [
+    "İç İşleri Bakanliği"
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "items": [
+    "Arem ARAŞTIRMA ve ETÜTLER MERKEZİ "
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "items": [
+    "Polis Akadesi Trafik Ensitisü"
+   ]
+  },
+  {
+   "title": "BİLGİ İÇİN",
+   "items": []
+  },
+  {
+   "title": "ÇEVREYE VERİLEBİLECEK ZARARLAR",
+   "items": [
+    "Hava Kirliliği",
+    "Toprak Kirliliği",
+    "Su Kirliliği",
+    "Yağ ve Soğutucu Sıvılar",
+    "Doğal Yaşam Üzerindeki Etkiler"
+   ]
+  },
+  {
+   "title": "KAZA SONRASI İŞ SAĞLIĞI VE GÜVENLİĞİ SONUÇLARI",
+   "items": [
+    "Fiziksel Yaralanmalar: Kalıcı sakatlıklar, iş göremezlik, ölüm gibi ağır sonuçlara yol açabilir.",
+    "Psikolojik Travmalar: Kaza sonrasında psikolojik sorunlar (kaygı, depresyon vb.) yaşanabilir.",
+    "Ekonomik Kayıplar: Gelir kaybı, tedavi masrafları gibi ekonomik zorluklarla karşılaşılabilir.",
+    "Sosyal Hayatta Değişimler: Kazanın etkisiyle sosyal ilişkilerde ve yaşam kalitesinde düşüşler görülebilir.",
+    "Sigorta Prim Artışları: İş kazası oranlarının artmasıyla sigorta primlerinde yükselme yaşanır.",
+    "Yasal Süreçler: Çalışan veya yakınları tarafından açılan davalar işletmeyi yasal süreçlere sürükleyebilir.",
+    "Psikolojik etkiler: Travma sonrası stres bozukluğu, depresyon"
+   ]
+  },
+  {
+   "title": "KAZA ÖNCESİ, SONRASI İSG NE ETKİ EĞİTİMİ",
+   "items": [
+    "Savunmacı sürüş teknikleri",
+    "Hava koşullarına göre sürüş",
+    "Durma duraklama eğitimi",
+    "Servis alanından çıkma ve çıkan araç eğitimi",
+    "Uygun",
+    "Restoranlar veya kafe",
+    "Dinlenme tesisleri veya tesisler",
+    "İstasyonlar ve mola noktaları",
+    "Açık hava dinlenme alanları"
+   ]
+  },
+  {
+   "title": "OLABİLECEK KAZALARI ÖNLEME ÖNERİMİZ",
+   "items": [
+    "Önlenebilir",
+    "Makro Çalışma",
+    "Tehlike Önerileri",
+    "Ağaç budama yapılması",
+    "Yoldaki mataryeli kaldırma",
+    "Yol önerileri"
+   ]
+  },
+  {
+   "title": "YOLUN YOĞUN ARAÇ CİNSLERİ",
+   "items": [
+    "Römorklu Traktör-Kamyon",
+    "Yarı Römork Traktör-Kamyon",
+    "Arazi Taşıtı",
+    "İş Makinası",
+    "Kamyon",
+    "Kamu Hizmeti Taşıtı: "
+   ]
+  },
+  {
+   "title": "KAZAYA YARDIM",
+   "items": [
+    "Afat - İtfaiye - Ambulans",
+    "Paydaş Firma - Dörtler Nakliyat"
+   ]
+  },
+  {
+   "title": "KAZAYA GÜVENLİK",
+   "items": [
+    "Emniyet Karayollar Bölge Müd."
+   ]
+  },
+  {
+   "title": "YARDIM ZAMANLAMA",
+   "items": [
+    "Çok Yetersiz 25 Dk fazla"
+   ]
+  },
+  {
+   "title": "ÖNLENEBİLECEK KAZALAR",
+   "items": [
+    "Yandan Çarpma",
+    "Sabit Cisme Çarpma",
+    "Yoldan-Baket Kaldırım Çıkma"
+   ]
+  }
+ ]
+}

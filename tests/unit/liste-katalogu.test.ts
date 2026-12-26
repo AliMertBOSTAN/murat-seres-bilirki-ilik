@@ -13,7 +13,8 @@ const alan = (path: string) => ALANLAR.find((f) => f.path === path)!
 describe('Listeler kataloğu', () => {
   it('yalnız ekrana gelen listeler: tekil, adı ve yeri belli, Excel kalıntısı yok', () => {
     expect(new Set(katalog.map((k) => k.id)).size).toBe(katalog.length)
-    expect(katalog.filter((k) => k.tur === 'liste').length).toBeLessThan(Object.keys(LISTS).length / 4)
+    // İstatistik metin bloklarının listeleri (ist-…) ekranda görünür; Excel kalıntısı ölçüsüne iki yanda da katılmaz
+    expect(katalog.filter((k) => k.tur === 'liste' && !k.id.startsWith('ist-')).length).toBeLessThan(Object.keys(LISTS).filter((id) => !id.startsWith('ist-')).length / 4)
     for (const k of katalog) { expect(k.ad, k.id).toBeTruthy(); expect(k.yerler.length, k.id).toBeGreaterThan(0) }
     // Seçeneği olmayan yalnız, listesi henüz doldurulmamış birkaç kart
     expect(katalog.filter((k) => k.tur !== 'sekme' && !k.ogeler.length && !k.bolum.startsWith('Kartlar ›')).map((k) => k.id)).toEqual([])

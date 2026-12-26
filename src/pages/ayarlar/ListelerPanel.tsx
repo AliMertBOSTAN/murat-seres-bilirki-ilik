@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FACTOR_BY_ID } from '@/content'
 import { aramaAnahtari, duzenliKart, etkenAdresi, etkisizDegisiklikler, listeAra, listeKatalogu, siniflariYaz, type ListeKaydi } from '@/lib/listeKatalogu'
+import { baslikAnahtari, baslikYaz, blokBasligi } from '@/lib/istatistikMetinleri'
 import type { Settings } from '@/store/settingsStore'
 import { cn } from '@/ui/cn'
 import { Badge, TextArea } from '@/ui/primitives'
@@ -84,7 +85,7 @@ function ListeDuzenle({ k, settings, update }: { k: ListeKaydi; settings: Settin
   const tasi = (i: number, y: number) => { const xs = [...satirlar]; [xs[i], xs[y]] = [xs[y], xs[i]]; yaz(xs) }
   const tekrar = !!yeni.trim() && satirlar.some((x) => aramaAnahtari(x.ad.trim()) === aramaAnahtari(yeni.trim()))
   const ekle = () => { if (!yeni.trim() || tekrar) return; yaz([...satirlar, { ad: yeni.trim(), grup: st?.kademeli ? satirlar.at(-1)?.grup : '' }]); setYeni(''); setSuz('') }
-  const sifirla = () => { if (confirm(`«${k.ad}» listesindeki değişiklikleriniz silinip ilk hâline dönülsün mü?`)) update((s) => { if (st) return siniflariYaz(s, k.id, undefined); const o = { ...s.listOverrides }; delete o[k.id]; return { listOverrides: o } }) }
+  const sifirla = () => { if (confirm(`«${k.ad}» listesindeki değişiklikleriniz silinip ilk hâline dönülsün mü?`)) update((s) => { if (st) return siniflariYaz(s, k.id, undefined); const o = { ...s.listOverrides }; delete o[k.id]; if (!k.blok) return { listOverrides: o }; const t = { ...s.textOverrides }; delete t[baslikAnahtari(k.blok.id)]; return { listOverrides: o, textOverrides: t } }) }
   const gorunen = satirlar.map((x, i) => ({ x, i })).filter(({ x }) => !suz.trim() || aramaAnahtari(x.ad).includes(aramaAnahtari(suz.trim())))
   const inp = 'input !px-2 !py-1 !text-sm'
   return (
@@ -94,6 +95,7 @@ function ListeDuzenle({ k, settings, update }: { k: ListeKaydi; settings: Settin
           <p className="text-xs text-gri">Göründüğü yer: {k.yerler.map((y, i) => <span key={i}>{i > 0 && ' · '}{y.to ? <Link className="text-camgobegi hover:underline" to={y.to}>{y.ad}</Link> : y.ad}</span>)}</p></div>
         {k.degisti && !k.to && <button type="button" className="btn-ghost !py-1 text-xs text-red-700" onClick={sifirla}>Varsayılana dön</button>}
       </div>
+      {k.blok && <BlokBasligi k={k} settings={settings} update={update} />}
       {k.uyari && <p className="mt-2 rounded bg-amber-50 px-2 py-1.5 text-xs text-amber-900">{k.uyari}</p>}
       {k.to ? <>
         <p className="mt-3 text-sm">{k.tur === 'kart' ? 'Bu kartın seçeneklerine açıklama ve durum metinleri bağlıdır; birlikte düzenlenir.' : 'Bunlar kendi sekmesinde düzenlenir.'}</p>
@@ -129,5 +131,24 @@ function ListeDuzenle({ k, settings, update }: { k: ListeKaydi; settings: Settin
       </>}
       {!k.to && <p className="mt-2 text-[11px] text-gri">Değişiklik bu tarayıcıda hemen görünür; bütün kullanıcılara gitmesi için yukarıdan <b>Yayınla</b>. Silinen ya da adı değişen bir seçenek, daha önce seçildiği dosyalarda olduğu gibi kalır.{st && <> Bu kartın tespit, tedbir ve delil listeleri: <Link className="text-camgobegi hover:underline" to={etkenAdresi(k.id)}>Bilgi Bankası'nda aç</Link>.</>}</p>}
     </div>
+  )
+}
+
+/** İstatistik metin bloğunun başlığı: boş ya da varsayılanla aynı bırakılırsa değişiklik kalkar */
+function BlokBasligi({ k, settings, update }: { k: ListeKaydi; settings: Settings; update: Guncelle }) {
+  const b = k.blok!
+  const [v, setV] = useState(() => blokBasligi(b, settings.textOverrides))
+  const ozel = settings.textOverrides[baslikAnahtari(b.id)] !== undefined
+  const kutu = useRef<HTMLInputElement>(null)
+  // "Varsayılana dön" ya da geri alma: yazı kutusu varsayılan ada döner (yazarken kutuya dokunulmaz)
+  useEffect(() => { if (!ozel && document.activeElement !== kutu.current) setV(b.title) }, [ozel, b.title])
+  return (
+    <label className="mt-3 block" data-testid="blok-basligi">
+      <span className="etiket">Blok başlığı</span>
+      <input ref={kutu} className="input mt-0.5 !px-2 !py-1 !text-sm" value={v} placeholder={b.title} aria-label="Blok başlığı"
+        onChange={(e) => { setV(e.target.value); update((s) => ({ textOverrides: baslikYaz(s.textOverrides, b, e.target.value) })) }}
+        onBlur={() => setV(blokBasligi(b, settings.textOverrides))} />
+      <span className="mt-0.5 block text-[11px] text-gri">İstatistik sayfasında bloğun üstünde görünen ad.{ozel ? <> Varsayılan: <b>{b.title}</b>. Boş bırakırsanız varsayılana döner.</> : ' Boş bırakırsanız varsayılan ad kalır.'}</span>
+    </label>
   )
 }
