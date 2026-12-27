@@ -130,7 +130,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         break
       case 'normatif':
         out.push({ tur: 'baslik', metin: b.baslik ?? normatifBasligi(b) },
-          ...normatifRaporModeli(b.kapsam, b.veri, yolHizi, settings.normatifOverrides as Record<string, { ad?: string }> | undefined))
+          ...normatifRaporModeli(b.kapsam, b.veri, yolHizi, settings.normatifOverrides as Record<string, { ad?: string }> | undefined, settings.listOverrides))
         break
       case 'kroki': {
         const k = b.kroki, d = k.dosya

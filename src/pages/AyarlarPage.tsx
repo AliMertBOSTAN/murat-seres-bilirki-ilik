@@ -33,6 +33,7 @@ import { effectiveFactors, effectiveGroups, groupTitle } from '@/engine/selector
 import { applyOverride } from '@/engine/overrides'
 import { blankFactor, copyFactor, newGroupId, withOptionTables, withoutOption } from '@/lib/newFactor'
 import { YayinPanel, usePendingChanges, setChangeNote } from '@/pages/ayarlar/YayinPanel'
+import { kusurListesi } from '@/lib/kusurMetinleri'
 import { NormatifEditor } from '@/pages/ayarlar/NormatifEditor'
 import { useAuthStore } from '@/store/authStore'
 import { KullanicilarPanel } from './ayarlar/KullanicilarPanel'
@@ -221,7 +222,8 @@ function buildChangeLog(settings: Settings, update: P['update']): LogRow[] {
   for (const id of settings.removedFactors) rows.push({ kaynak: 'Kaldırılan etken', alan: FACTOR_BY_ID.get(id)?.title ?? id, eski: 'bilgi bankasında', yeni: 'kaldırıldı', undo: () => update((s) => ({ removedFactors: s.removedFactors.filter((x) => x !== id) })) })
   for (const g of settings.customGroups) rows.push({ kaynak: 'Yeni bölüm', alan: g.title, eski: '—', yeni: 'eklendi', undo: () => update((s) => ({ customGroups: s.customGroups.filter((x) => x.id !== g.id) })) })
   for (const [id, items] of Object.entries(settings.listOverrides)) {
-    rows.push({ kaynak: 'Liste', alan: listeAdi(id, LISTS[id]?.items ?? []), eski: short(LISTS[id]?.items.map(String).join(' | ')), yeni: short(items.join(' | ')), undo: () => update((s) => { const o = { ...s.listOverrides }; delete o[id]; return { listOverrides: o } }) })
+    const kusur = kusurListesi(id)
+    rows.push({ kaynak: kusur ? 'Bölüm metni' : 'Liste', alan: kusur ? `${kusur.bolum} › ${kusur.ad}` : listeAdi(id, LISTS[id]?.items ?? []), eski: short((kusur?.varsayilan ?? LISTS[id]?.items.map(String))?.join(' | ')), yeni: short(items.join(' | ')), undo: () => update((s) => { const o = { ...s.listOverrides }; delete o[id]; return { listOverrides: o } }) })
   }
   for (const [key, text] of Object.entries(settings.textOverrides)) {
     const m = /^legal\.(\d+)\.(\d+)$/.exec(key), h = /^aciklama\.(ceza|hukuk|savcilik|icra|uzman)\.(kisa|ayrintili)$/.exec(key)
@@ -250,7 +252,9 @@ function buildChangeLog(settings: Settings, update: P['update']): LogRow[] {
 }
 
 function BilgiBankasi({ settings, update }: P) {
-  const [sub, setSub] = useState<'editor' | 'bolumler' | 'normatif' | 'gunluk'>('editor')
+  const [sp] = useSearchParams()
+  // 7. bölümdeki ✎ işaretinden gelindiyse (?normatif=liste) doğrudan kural listesi açılır
+  const [sub, setSub] = useState<'editor' | 'bolumler' | 'normatif' | 'gunluk'>(sp.get('normatif') ? 'normatif' : 'editor')
   const [rehber, setRehber] = useState(false)
   const log = useMemo(() => buildChangeLog(settings, update), [settings, update])
   return (

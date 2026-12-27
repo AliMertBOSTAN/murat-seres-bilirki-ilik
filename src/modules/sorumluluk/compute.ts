@@ -15,6 +15,7 @@
  */
 import { surucununAraci } from '@/engine/aracSurucu'
 import content from '@content/modules/sorumluluk/content.json'
+import { kusurMetni, type TarafCinsi } from '@/lib/kusurMetinleri'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import { hesaplaListe, normalizeVeri, seciliListeler, type NormatifKapsam } from '@/engine/normatif'
@@ -67,7 +68,8 @@ export function kanaatPuani(S: number, kd: number | null, carpan: number, W: num
   return kd !== null && kd > 0 ? S * (1 + kd * carpan) - (S * w) / 100 : S * (1 - w / 100)
 }
 /** TKSR!AA148:AJ148 bantları (Taksir 0-8 / Yükseltici 9-17 / Takdir Bilinçli 18-26 / Bilinçli taksir 27-35) */
-export const sinifBul = (sn: number | null) => (sn === null ? null : SR.carpan.siniflar.find((b) => sn >= b.min && sn <= b.max) ?? null)
+export const sinifBul = (sn: number | null, adlar?: string[]) => (sn === null ? null : siniflar(adlar).find((b) => sn >= b.min && sn <= b.max) ?? null)
+export const siniflar = (adlar?: string[]) => SR.carpan.siniflar.map((b, i) => ({ ...b, ad: adlar?.[i] ?? b.ad }))
 /** KNAT!AL9: büyükten küçüğe sıra (RANK.EQ — eşitler aynı sırayı alır); 0 → KUSURSUZ */
 export function etiketle(degerler: number[]): string[] {
   return degerler.map((x) => {
@@ -109,14 +111,14 @@ export type KacinmaKisi = 'surucu' | 'yaya' | 'yolcu'
 export const KACINMA_ANAHTAR = { surucu: 'suruculer', yaya: 'yayalar', yolcu: 'yolcular' } as const
 
 export interface Taraf {
-  key: string; tur: TarafTuru; ad: string; altBilgi: string
+  key: string; tur: TarafTuru; /** metin listelerinin tarafı: soru, hareket, delil, örnek */ cins: TarafCinsi; ad: string; altBilgi: string
   N: number | null; S: number; Skaynak: string; kd: number | null; kdKaynak: string
   sn: number | null; kh: number | null; carpan: number; sinif: string | null
   W: number; siddet: number | null; AA: number; X: number
   hesaplananOran: number; etiket: string; sonOran: number | null; sonEtiket: string
   dahil: boolean; uyarilar: string[]; girdi: TarafGirdi
 }
-export interface SorumlulukSonuc { taraflar: Taraf[]; cikarilanlar: { key: string; ad: string; altBilgi: string }[]; agirlikli: boolean; sonOranToplam: number | null; sonOranTamam: boolean; uyarilar: string[]; ulkeEtiket: string; olusumEtiket: string; karsilastirma: string }
+export interface SorumlulukSonuc { taraflar: Taraf[]; cikarilanlar: { key: string; ad: string; altBilgi: string }[]; agirlikli: boolean; sonOranToplam: number | null; sonOranTamam: boolean; uyarilar: string[]; ulkeEtiket: string; olusumEtiket: string; karsilastirma: string; /** iki düzey aynı mı */ siddetEsit: boolean }
 
 export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSonuc {
   const ayar = settings.sorumluluk ?? SORUMLULUK_VARSAYILAN
@@ -136,7 +138,7 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
     if (no.toplam === null && num(ks.temelKusurPuani) === null) uy.push('Normatif kurallar doldurulmamış (7. Normatif Kurallar › Sürücü).')
     if (!doluMu(ks.senaryoPuanlari ?? [])) uy.push('Kazadan kaçınma senaryoları puanlanmamış: kaçınma puanı 0 (Excel SKKİ ile aynı).')
     const kd = num(girdi.kd) ?? no.kd
-    ham.push({ key, tur: 'surucu', ad: String(s.adi ?? '').trim() || `${i + 1}. Sürücü`, altBilgi: [`${i + 1}. sürücü`, c.araclar[surucununAraci(c, i) ?? -1]?.plaka].filter(Boolean).join(' · '),
+    ham.push({ key, tur: 'surucu', cins: 'surucu', ad: String(s.adi ?? '').trim() || `${i + 1}. Sürücü`, altBilgi: [`${i + 1}. sürücü`, c.araclar[surucununAraci(c, i) ?? -1]?.plaka].filter(Boolean).join(' · '),
       N: no.toplam, S: r.toplamKusur, Skaynak: `Kaçınma: ${r.senaryolar.filter((x) => x.durum === 'KAZADAN KAÇINABİLİRDİ').length} senaryoda kaçınabilirdi · temel puan ${temel ?? '—'}${num(ks.temelKusurPuani) === null && no.toplam !== null ? ' (normatif toplamdan)' : ''}`,
       kd, kdKaynak: num(girdi.kd) !== null ? 'elle' : no.kd !== null ? 'normatif listeden (1.SRC81 KD)' : '—', dahil: girdi.dahil ?? true, uyarilar: uy, girdi })
   })
@@ -145,7 +147,7 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
     const key = `kurum-${i}`, girdi = g(key), uy: string[] = []
     const r = computeKurumKacinma({ temelKusur: num(k.temelKusur), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
     if (num(k.temelKusur) === null) uy.push('Kurumun temel kusur puanı girilmemiş (Kazadan Kaçınma › Sorumlu kurum).')
-    ham.push({ key, tur: 'kurum', ad: String(k.kurum ?? '').trim() || `${i + 1}. ${k.tur === 'kurulus' ? 'Kuruluş' : 'Kurum'}`, altBilgi: [k.sube, k.zilyetlik].filter(Boolean).join(' · ') || (k.tur === 'kurulus' ? 'Sorumlu kuruluş' : 'Sorumlu kurum / zilyet'),
+    ham.push({ key, tur: 'kurum', cins: k.tur === 'kurulus' ? 'kurulus' : 'kurum', ad: String(k.kurum ?? '').trim() || `${i + 1}. ${k.tur === 'kurulus' ? 'Kuruluş' : 'Kurum'}`, altBilgi: [k.sube, k.zilyetlik].filter(Boolean).join(' · ') || (k.tur === 'kurulus' ? 'Sorumlu kuruluş' : 'Sorumlu kurum / zilyet'),
       N: num(k.temelKusur), S: r.AR, Skaynak: `Taban ${num(k.temelKusur) ?? '—'} × bilgi süresi (${k.bilgiSuresi || 'Belirsiz'})`,
       kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : 'yok (Excel: kurumlarda KD yok)', dahil: girdi.dahil ?? true, uyarilar: uy, girdi })
   })
@@ -156,14 +158,14 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
     const ky = kac.yayalar?.[i]
     const kacinma = doluMu(ky?.senaryoPuanlari ?? []) ? computeSurucuKacinma({ aldigiYol: num(ky?.aldigiYol), yolunZamani: num(ky?.yolunZamani), temelKusurPuani: kacinmaTemel(c, i, settings, 'yaya'), senaryoPuanlari: ky?.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan }).toplamKusur : null
     if (no.toplam === null && num(girdi.S) === null && kacinma === null) return
-    ham.push({ key, tur: 'yaya', ad: String((y as Record<string, unknown>).adSoyad ?? '').trim() || `${i + 1}. Yaya`, altBilgi: `${i + 1}. yaya`,
+    ham.push({ key, tur: 'yaya', cins: 'yaya', ad: String((y as Record<string, unknown>).adSoyad ?? '').trim() || `${i + 1}. Yaya`, altBilgi: `${i + 1}. yaya`,
       N: no.toplam, S: num(girdi.S) ?? kacinma ?? no.toplam ?? 0, Skaynak: num(girdi.S) !== null ? 'elle' : kacinma !== null ? 'Kazadan kaçınma senaryoları' : 'Yaya normatif toplamı (Excel KNAT\'ta yaya satırı yok)',
       kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : '—', dahil: girdi.dahil ?? true, uyarilar: [], girdi })
   })
   // Ek taraflar (yolcu, kurum, diğer): S elle
   ;(veri.ekTaraflar ?? []).forEach((e) => {
     const key = `ek-${e.id}`, girdi = g(key)
-    ham.push({ key, tur: 'ek', ad: e.ad || 'Ek taraf', altBilgi: { kurum: 'Kurum / kuruluş', yaya: 'Yaya', yolcu: 'Yolcu', diger: 'Diğer' }[e.tur],
+    ham.push({ key, tur: 'ek', cins: e.tur === 'diger' ? 'surucu' : e.tur, ad: e.ad || 'Ek taraf', altBilgi: { kurum: 'Kurum / kuruluş', yaya: 'Yaya', yolcu: 'Yolcu', diger: 'Diğer' }[e.tur],
       N: null, S: num(girdi.S) ?? 0, Skaynak: 'elle', kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : '—', dahil: girdi.dahil ?? true,
       uyarilar: num(girdi.S) === null ? ['Puan (S) girilmemiş.'] : [], girdi })
   })
@@ -171,13 +173,14 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
   // Değerlendirmeden kaldırılan otomatik taraflar (geri eklenebilir)
   const cikSet = new Set(veri.cikarilanlar ?? [])
   const cikarilanlar = ham.filter((t) => cikSet.has(t.key)).map((t) => ({ key: t.key, ad: t.ad, altBilgi: t.altBilgi }))
+  const sinifAdlari = kusurMetni(settings.listOverrides, 'nevi-sinif')
   const tam = ham.filter((t) => !cikSet.has(t.key)).map((t) => {
     const sn = doluMu(t.girdi.sucunNevi ?? []) ? topla(t.girdi.sucunNevi ?? []) : null
     const kh = doluMu(Object.values(t.girdi.kazaHareketi ?? {})) ? topla(Object.values(t.girdi.kazaHareketi ?? {})) : null
     const carpan = ayar.carpanKullan ? carpanHesapla(sn, kh, ayar.carpanKatsayisi) : 0
     const W = Math.max(-20, Math.min(20, num(t.girdi.W) ?? 0))
     const AA = t.dahil ? kanaatPuani(t.S, ayar.kdKullan ? t.kd : null, carpan, W) : 0
-    return { ...t, sn, kh, carpan, sinif: sinifBul(sn)?.ad ?? null, W, siddet: num(t.girdi.siddet), AA }
+    return { ...t, sn, kh, carpan, sinif: sinifBul(sn, sinifAdlari)?.ad ?? null, W, siddet: num(t.girdi.siddet), AA }
   })
   const uyarilar: string[] = []
   const aktif = tam.filter((t) => t.dahil && t.AA > 0)
@@ -194,8 +197,9 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
   if (girilen.length && !sonOranTamam) uyarilar.push(`Bilirkişi oranları ${girilen.length < tam.filter((t) => t.dahil).length ? 'her taraf için girilmeli' : `toplamı %100 olmalı (şu an %${(sonOranToplam ?? 0).toLocaleString('tr-TR')})`}.`)
   const sonEtiketler = sonOranTamam ? etiketle(son.map((x) => x ?? 0)) : etiketler
   const taraflar: Taraf[] = tam.map((t, i) => ({ ...t, X: X[i], hesaplananOran: hesaplanan[i], etiket: t.dahil ? etiketler[i] : 'Değerlendirme dışı', sonOran: son[i], sonEtiket: t.dahil ? sonEtiketler[i] : 'Değerlendirme dışı' }))
-  const sE = (v: unknown) => { const n = num(v); return n !== null && n >= 1 && n <= 5 ? SR.siddet.etiketler[n - 1] : '' }
+  const siddetAdlari = kusurMetni(settings.listOverrides, 'siddet'), sonuclar = kusurMetni(settings.listOverrides, 'siddet-sonuc')
+  const sE = (v: unknown) => { const n = num(v); return n !== null && n >= 1 && n <= 5 ? siddetAdlari[n - 1] : '' }
   const u = num(veri.ulkeSiddet), o = num(veri.olusumSiddet)
-  const karsilastirma = u === null || o === null ? '' : u === o ? SR.siddet.karsilastirma[0] : u > o ? SR.siddet.karsilastirma[1] : SR.siddet.karsilastirma[2]
-  return { taraflar, cikarilanlar, agirlikli, sonOranToplam, sonOranTamam, uyarilar, ulkeEtiket: sE(u), olusumEtiket: sE(o), karsilastirma }
+  const karsilastirma = u === null || o === null ? '' : u === o ? sonuclar[0] : u > o ? sonuclar[1] : sonuclar[2]
+  return { taraflar, cikarilanlar, agirlikli, sonOranToplam, sonOranTamam, uyarilar, ulkeEtiket: sE(u), olusumEtiket: sE(o), karsilastirma, siddetEsit: u !== null && u === o }
 }

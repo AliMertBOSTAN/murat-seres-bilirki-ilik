@@ -3,9 +3,10 @@
  * düzenlenir. Düzenleme settings.normatifOverrides'a yazılır; yayınlanınca herkes için geçerlidir. Yeni bir Excel sürümü
  * aynı listeyi değiştirirse Yayın sekmesinde "paket güncellemesi sonrası kontrol" olarak görünür (engine/overrides).
  */
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useSettingsStore, type Settings } from '@/store/settingsStore'
-import { NORMATIF, effectiveListeler, type NormatifMadde } from '@/engine/normatif'
+import { NORMATIF, effectiveListeler, type NormatifMadde, type NormatifOverride } from '@/engine/normatif'
 import { setChangeNote } from '@/pages/ayarlar/YayinPanel'
 import { Badge, Field, TextInput } from '@/ui/primitives'
 
@@ -14,14 +15,17 @@ const BANT = ['91>', '51–90', '0–50']
 const inp = 'input !px-1.5 !py-0.5 !text-xs'
 
 export function NormatifEditor({ settings, update }: { settings: Settings; update: Update }) {
-  const [sel, setSel] = useState<string>(NORMATIF.listeler[0]?.id ?? '')
+  // Seçili liste adreste durur: 7. bölümdeki ✎ doğrudan listesini açar
+  const [sp, setSp] = useSearchParams()
+  const sel = NORMATIF.listeler.some((l) => l.id === sp.get('normatif')) ? sp.get('normatif')! : NORMATIF.listeler[0]?.id ?? ''
+  const setSel = (id: string) => setSp({ normatif: id }, { replace: true })
   const listeler = useMemo(() => effectiveListeler(settings.normatifOverrides), [settings.normatifOverrides])
   const liste = listeler.find((l) => l.id === sel)
   const ov = settings.normatifOverrides[sel]
   const noteKey = `normatifOverrides.${sel}`
   if (!liste) return null
 
-  const setListe = (patch: { ad?: string; maddeler?: NormatifMadde[] }) => update((s) => ({ normatifOverrides: { ...s.normatifOverrides, [sel]: { ...s.normatifOverrides[sel], ...patch } } }))
+  const setListe = (patch: NormatifOverride) => update((s) => ({ normatifOverrides: { ...s.normatifOverrides, [sel]: { ...s.normatifOverrides[sel], ...patch } } }))
   const setMadde = (i: number, patch: Partial<NormatifMadde>) => { const m = [...liste.maddeler]; m[i] = { ...m[i], ...patch }; setListe({ maddeler: m }) }
   const setW = (i: number, alan: 'tehlike' | 'risk', b: number, v: string) => { const arr = [...liste.maddeler[i][alan]]; arr[b] = Number(v) || 0; setMadde(i, { [alan]: arr }) }
   const ekle = (baslik: boolean) => {
@@ -61,6 +65,22 @@ export function NormatifEditor({ settings, update }: { settings: Settings; updat
           <Field label="Liste adı"><TextInput value={liste.ad} onChange={(v) => setListe({ ad: v })} /></Field>
           <Field label="Bu listedeki değişikliğin açıklaması" hint="Yayın sekmesinde ve sürüm geçmişinde görünür."><TextInput value={settings.changeNotes[noteKey] ?? ''} onChange={(v) => setChangeNote(noteKey, v)} placeholder="ör. 2025 yönetmelik değişikliğine göre güncellendi" /></Field>
         </div>
+        <details className="rounded-lg border border-krem-200 p-3" data-testid="normatif-ust-metin">
+          <summary className="cursor-pointer text-sm font-semibold text-lacivert">Üst başlık, dayanak ve not</summary>
+          <div className="mt-2 space-y-3">
+            <Field label="Rapordaki üst başlık" hint="Raporda liste adının önüne yazılır; boş bırakılabilir."><TextInput value={liste.baslik} onChange={(v) => setListe({ baslik: v })} /></Field>
+            {liste.dayanak.map((d, i) => (
+              <div key={i} className="grid gap-2 sm:grid-cols-[9rem_1fr_auto] sm:items-start">
+                <TextInput aria-label={`${i + 1}. dayanak: madde`} value={d.kod} placeholder="ör. KTK 52" onChange={(v) => setListe({ dayanak: liste.dayanak.map((x, j) => (j === i ? { ...x, kod: v } : x)) })} />
+                <textarea className="input !text-sm" rows={2} aria-label={`${i + 1}. dayanak: metin`} value={d.metin} onChange={(e) => setListe({ dayanak: liste.dayanak.map((x, j) => (j === i ? { ...x, metin: e.target.value } : x)) })} />
+                <button type="button" className="text-gri hover:text-red-600" aria-label={`${i + 1}. dayanağı sil`} onClick={() => setListe({ dayanak: liste.dayanak.filter((_, j) => j !== i) })}>✕</button>
+              </div>
+            ))}
+            <button type="button" className="btn-ghost !py-1 text-xs" onClick={() => setListe({ dayanak: [...liste.dayanak, { kod: '', metin: '' }] })}>+ Dayanak</button>
+            <Field label="Not" hint="Listenin üstünde görünen açıklama; rapora girmez."><TextInput value={liste.not ?? ''} onChange={(v) => setListe({ not: v })} /></Field>
+            {liste.gruplar?.map((g, i) => <Field key={g.id} label={`${i + 1}. grup başlığı`}><TextInput value={g.ad} onChange={(v) => setListe({ gruplar: liste.gruplar!.map((x) => (x.id === g.id ? { ...x, ad: v } : x)) })} /></Field>)}
+          </div>
+        </details>
         <div className="scroll-thin max-h-[60vh] overflow-auto rounded border border-krem-200">
           <table className="w-full text-xs"><thead className="sticky top-0 bg-krem text-left text-[10px] uppercase tracking-wider text-gri"><tr>
             <th className="px-1 py-1" /><th className="px-2 py-1">Kural / ara başlık</th>

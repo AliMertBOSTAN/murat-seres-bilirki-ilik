@@ -11,7 +11,8 @@
  */
 import { FACTOR_BY_ID, LISTS } from '@/content'
 import type { FactorDef } from './types'
-import { NORMATIF, type NormatifOverride } from './normatif'
+import { NORMATIF, NORMATIF_ALANLARI, type NormatifOverride } from './normatif'
+import { kusurListesi } from '@/lib/kusurMetinleri'
 
 /** Düzenlemeyi paket tanımına uygular; st02 bölüm bölüm birleşir. */
 export function applyOverride(def: FactorDef, ov?: Partial<FactorDef>): FactorDef {
@@ -64,8 +65,7 @@ export function trimNormatif(ov: Record<string, NormatifOverride>): Record<strin
     const pkg = NORMATIF.listeler.find((l) => l.id === id)
     if (!pkg) { out[id] = o; continue }
     const t: NormatifOverride = {}
-    if (o.ad !== undefined && o.ad !== pkg.ad) t.ad = o.ad
-    if (o.maddeler !== undefined && !same(o.maddeler, pkg.maddeler)) t.maddeler = o.maddeler
+    for (const k of NORMATIF_ALANLARI) if (o[k] !== undefined && !same(o[k], pkg[k] ?? (typeof o[k] === 'string' ? '' : undefined))) (t as Record<string, unknown>)[k] = o[k]
     if (Object.keys(t).length) out[id] = t
   }
   return out
@@ -89,7 +89,7 @@ export function overrideKeys(s: OvState): string[] {
 
 /** Anahtarın paketteki güncel değeri; paket o etkeni/listeyi artık içermiyorsa undefined. */
 export function packageValueOf(key: string): { exists: boolean; value: unknown } {
-  if (key.startsWith('l:')) { const l = LISTS[key.slice(2)]; return l ? { exists: true, value: l.items.map(String) } : { exists: false, value: undefined } }
+  if (key.startsWith('l:')) { const kusur = kusurListesi(key.slice(2)); if (kusur) return { exists: true, value: kusur.varsayilan }; const l = LISTS[key.slice(2)]; return l ? { exists: true, value: l.items.map(String) } : { exists: false, value: undefined } }
   if (key.startsWith('n:')) {
     const [, id, field] = key.split(':')
     const l = NORMATIF.listeler.find((x) => x.id === id)
@@ -117,6 +117,9 @@ export function stampBases(s: OvState & { overrideBase?: Record<string, string> 
 
 export interface OverrideConflict { key: string; etken: string; alan: string; kind: 'paket-degisti' | 'sahipsiz' }
 
+const NORMATIF_ALAN_ADI: Record<string, string> = { ad: 'Liste adı', baslik: 'Rapor üst başlığı', dayanak: 'Dayanak', not: 'Not', gruplar: 'Grup başlıkları', maddeler: 'Maddeler' }
+const kusurAdi = (id: string) => { const l = kusurListesi(id); return l ? `${l.bolum} › ${l.ad}` : id }
+
 const KEY_LABEL: Record<string, string> = {
   title: 'Başlık', subTitle: 'Alt başlık', displayCode: 'Görünen numara', aranan: 'Aranan', options: 'Seçenekler', fields: 'Metinler', group: 'Bölüm', order: 'Sıra',
   'st02.tanim': '1. Tanım', 'st02.tanimEk': '1. Tanım (ek)', 'st02.nedensellikAdedi': '2. Kaç nedenselliği var', 'st02.nedensellikTanimi': '3. Nedensellik tanımı',
@@ -135,8 +138,8 @@ export function findConflicts(s: OvState & { overrideBase?: Record<string, strin
     const id = isList ? k.slice(2) : k.split(':')[1]
     if (!isList && !isNorm && custom.has(id)) continue
     const p = packageValueOf(k)
-    const etken = isList ? `Liste: ${id}` : isNorm ? `Normatif: ${NORMATIF.listeler.find((l) => l.id === id)?.ad ?? id}` : (FACTOR_BY_ID.get(id)?.title ?? id)
-    const alan = isList ? 'öğeler' : isNorm ? (k.endsWith(':ad') ? 'Liste adı' : 'Maddeler') : (KEY_LABEL[k.split(':').slice(2).join(':')] ?? k.split(':').slice(2).join(':'))
+    const etken = isList ? `Liste: ${kusurAdi(id)}` : isNorm ? `Normatif: ${NORMATIF.listeler.find((l) => l.id === id)?.ad ?? id}` : (FACTOR_BY_ID.get(id)?.title ?? id)
+    const alan = isList ? 'öğeler' : isNorm ? (NORMATIF_ALAN_ADI[k.split(':')[2]] ?? 'Maddeler') : (KEY_LABEL[k.split(':').slice(2).join(':')] ?? k.split(':').slice(2).join(':'))
     if (!p.exists) {
       const ok = isList ? k : isNorm ? `n:${id}` : `c:${id}`
       if (!seenOrphan.has(ok)) { seenOrphan.add(ok); out.push({ key: ok, etken, alan: isList ? 'öğeler' : 'tüm düzenlemeler', kind: 'sahipsiz' }) }

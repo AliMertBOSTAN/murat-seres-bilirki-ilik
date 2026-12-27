@@ -4,6 +4,7 @@
  *  - liste: seçenekler LISTS'ten (yönetici değişikliği settings.listOverrides)
  *  - sinif: ST-02 kartının sınıfları; hem kartta hem Veri Girişi'ndeki alanda (değişiklik contentOverrides[kart].st02.siniflar)
  *  - kartListesi: bir kartın tespit / inceleme / tedbir / delil listeleri (lib/kartListeleri); aramada hep en sondadır
+ *  - kusur: raporun 7–10. bölümlerinin metinleri; tarafa göre ayrı (lib/kusurMetinleri)
  *  - kart / sekme: başka ekranda düzenlenir; aramada bulunup oraya götürür
  */
 import { INPUT_FIELDS, ISTATISTIK_METINLERI, listIdForCell, listItems, LISTS, effectiveEvidenceCodes } from '@/content'
@@ -14,6 +15,7 @@ import type { FactorDef } from '@/engine/types'
 import { numarasiz } from '@/lib/etiket'
 import { KART_BOLUMLERI, kartListesiDegisti, kartSecenekleri } from '@/lib/kartListeleri'
 import { baslikAnahtari, blokBasligi, istatistikBloklari, type IstatistikBlok } from '@/lib/istatistikMetinleri'
+import { gecerliMetinler, KUSUR_LISTELERI, type KusurListesi } from '@/lib/kusurMetinleri'
 import { BIRLESEN_ALANLAR } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 
@@ -21,7 +23,7 @@ export interface ListeYeri { ad: string; to?: string }
 export interface ListeKaydi {
   /** liste kimliği ya da kart kimliği (adres: /ayarlar/listeler?liste=…) */
   id: string
-  tur: 'liste' | 'sinif' | 'kart' | 'sekme' | 'kartListesi'
+  tur: 'liste' | 'sinif' | 'kart' | 'sekme' | 'kartListesi' | 'kusur'
   /** kartListesi: kart kimliği */
   kart?: string
   ad: string; bolum: string; yerler: ListeYeri[]
@@ -31,6 +33,7 @@ export interface ListeKaydi {
   uyari?: string
   /** İstatistik metin bloğu: başlığı da buradan düzenlenir (settings.textOverrides[istatistik.baslik.<kimlik>]) */
   blok?: IstatistikBlok
+  kusur?: KusurListesi
 }
 
 type Alan = { path: string; section: string; label: string; listId: string | null; options?: string[] | null; localOptions?: string[] | null; st02FactorId?: string | null; kind: string }
@@ -102,6 +105,7 @@ export function listeKatalogu(settings: Settings): ListeKaydi[] {
     out.set(b.liste, { id: b.liste, tur: 'liste', ad, bolum: ISTATISTIK_BOLUMU, yerler: [{ ad: `Kazanın Yeri, Zamanı ve İstatistik › Metin blokları › ${ad}`, to: blokAdresi(b.id) }], ogeler: listItems(b.liste, settings.listOverrides), degisti: !!settings.listOverrides[b.liste] || settings.textOverrides[baslikAnahtari(b.id)] !== undefined, blok: b,
       uyari: 'Sonu iki noktayla (:) biten seçenek grup başlığı gibi koyu görünür. Silinen ya da adı değişen seçenek, seçildiği dosyalarda «listede yok» notuyla kalır.' })
   }
+  for (const l of KUSUR_LISTELERI) out.set(l.id, { id: l.id, tur: 'kusur', kusur: l, ad: l.ad, bolum: l.bolum, yerler: [l.yer], ogeler: gecerliMetinler(l, settings.listOverrides), degisti: !!settings.listOverrides[l.id], uyari: l.uyari })
   for (const k of kartlar) {
     if (out.has(k.id)) continue
     const bolum = `Kartlar › ${numarasiz(groupTitle(settings, k.group))}`, ad = baslik(k.title)

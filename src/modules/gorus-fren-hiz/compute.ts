@@ -75,12 +75,14 @@ export function kontrolSatiri(hiz: number, p: { mu: number; tepkiSuresi: number;
 
 /**
  * Hız Kontrol Tablosu'nun satırları, yolun azami hızına göre: `azamiMarj` = azami hızdaki durma mesafesi − bu hızdaki durma mesafesi
- * (+ sınırın altında, − sınırın üstünde). Azami hız listede yoksa kendi satırı eklenir. Görüş marjı (Excel H sütunu) aynen kalır.
+ * (+ sınırın altında, − sınırın üstünde). Azami hız ve tavsiye hız (Veri Girişi 1.10, azami hız önerisi) işaretlenir, listede yoksa kendi satırı eklenir. Görüş marjı (Excel H sütunu) aynen kalır.
  */
-export function kontrolSatirlari(hizlar: number[], p: Parameters<typeof kontrolSatiri>[1], azamiHiz?: unknown) {
-  const v = parseNumberTR(azamiHiz), azami = v !== undefined && v > 0 ? kontrolSatiri(v, p) : undefined
-  const liste = azami && !hizlar.includes(azami.hiz) ? [...hizlar, azami.hiz].sort((a, b) => a - b) : hizlar
-  return { azami, satirlar: liste.map((h) => { const r = kontrolSatiri(h, p); return { ...r, azamiMi: h === azami?.hiz, azamiMarj: azami ? azami.durmaMesafesi - r.durmaMesafesi : undefined } }) }
+export function kontrolSatirlari(hizlar: number[], p: Parameters<typeof kontrolSatiri>[1], azamiHiz?: unknown, tavsiyeHiz?: unknown) {
+  const oku = (x: unknown) => { const v = parseNumberTR(x); return v !== undefined && v > 0 ? kontrolSatiri(v, p) : undefined }
+  const azami = oku(azamiHiz), tavsiye = oku(tavsiyeHiz)
+  const ek = [azami, tavsiye].flatMap((r) => (r && !hizlar.includes(r.hiz) ? [r.hiz] : []))
+  const liste = ek.length ? [...new Set([...hizlar, ...ek])].sort((a, b) => a - b) : hizlar
+  return { azami, tavsiye, satirlar: liste.map((h) => { const r = kontrolSatiri(h, p); return { ...r, azamiMi: h === azami?.hiz, tavsiyeMi: h === tavsiye?.hiz, azamiMarj: azami ? azami.durmaMesafesi - r.durmaMesafesi : undefined } }) }
 }
 
 /** `mu`: tablo değeri belirlenemezse kullanılan yedek; asıl μ `muTablosu`ndan (araç grubu × yüzey koşulu). */

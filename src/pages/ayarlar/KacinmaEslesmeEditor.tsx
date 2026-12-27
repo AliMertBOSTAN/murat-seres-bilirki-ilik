@@ -4,14 +4,14 @@
  */
 import { useMemo, useState } from 'react'
 import type { Settings } from '@/store/settingsStore'
-import { CONSTANTS } from '@/content'
+import { kusurMetni } from '@/lib/kusurMetinleri'
 import { eslesmeTablosu } from '@/modules/kacinma-mutalaa/normatifBag'
 import { Select } from '@/ui/primitives'
 
 type U = (patch: Partial<Settings> | ((s: Settings) => Partial<Settings>)) => void
-const SENARYOLAR = (CONSTANTS as { kacinma: { senaryolar: string[] } }).kacinma.senaryolar
 
 export function KacinmaEslesmeEditor({ settings, update }: { settings: Settings; update: U }) {
+  const SENARYOLAR = kusurMetni(settings.listOverrides, 'senaryo', 'surucu')
   const tablo = useMemo(() => eslesmeTablosu(settings), [settings])
   const [listeId, setListeId] = useState(tablo[0]?.liste.id ?? '')
   const secili = tablo.find((t) => t.liste.id === listeId) ?? tablo[0]

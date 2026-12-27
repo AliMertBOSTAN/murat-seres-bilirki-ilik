@@ -177,6 +177,17 @@ Kartlardaki **6. Somut tespitler**, **7. İnceleme durumu**, **8. Tedbir alma du
 - Kod `src/lib/kartListeleri.ts`: ST-02 kartında `st02.*`, öteki kartlarda `kartListeleri.*` (`contentOverrides`). Liste değişikliği kartın durumunu etkilemez.
 - Karta bağlı genel delil kodları aynı yerde listelenir, Ayarlar › Delil Kodları'nda (`?kart=…` süzgeciyle) düzenlenir.
 
+## 7–10. bölüm metinlerinin düzenlenmesi (27.12.2026)
+
+Normatif Kurallar, Kazadan Kaçınma, Suçun Nevi ve Kaza Hareketleri ile Tespit, Kanaat ve Kusur Oranları sayfalarındaki **✎** (yalnız yönetici) ilgili metni Ayarlar'da açar. Tanımlar `src/lib/kusurMetinleri.ts`; değişiklik `settings.listOverrides['kusur:<grup>.<taraf>']` altında taslaktır, **Yayınla** ile herkese gider.
+
+- **Tarafa göre ayrı** (sürücü, yaya, yolcu, kurum, kuruluş): normatif panel başlıkları, suçun nevi soruları, kaza hareketleri, hareket puan adları, inceleme delilleri, 9. bölüm başlıkları. Kaçınma manevraları sürücü / yaya / yolcu, kaçınma senaryoları kurum / kuruluş için ayrıdır.
+- **Ortak**: suçun nevi puan ve sınıf adları, normatif seviye adları, şiddet düzeyleri, sayfa ve rapor metinleri, TCK 22 / 137.
+- Satır sayısı sabit listelerde yalnız yazı değişir: cevaplar dosyada sıra ya da kodla (`sucunNevi[i]`, `kazaHareketi['1.1']`, `senaryoPuanlari[k]`) durur. Boş satır varsayılana döner. Delil ve TCK listeleri serbesttir.
+- Düzenlenemeyenler (hesap bunlara bağlı): ASLİ / TALİ KUSUR / KUSURSUZ, Evet / Hayır / Belirsiz / Aranmadı, bilgi süresi ve çarpanları, sınıf bantlarının sınırları, senaryo puanları.
+- 7. bölümdeki kural listeleri Bilgi Bankası › Normatif kurallar'da (`?normatif=<liste>`) düzenlenir; rapordaki üst başlık, dayanak, not ve grup başlıkları da oradadır (`normatifOverrides`).
+- Kurum kaza hareketlerinde kaynakta iki kez geçen 1.1 kodu 1.1 ve 1.2 olarak ayrıldı; eski dosyada verilen puan 1.1'de kalır.
+
 ## İstatistik sayfasındaki metin blokları (26.12.2026)
 
 **Kazanın Yeri, Zamanı ve İstatistik › Metin blokları (seçilebilir)** 24 bloktan oluşur (`content/core/knowledge/istatistik-metinleri.json`); her bloğun seçenekleri `ist-<kimlik>` listesindedir. Yönetici blok başlığının yanındaki **✎** ile Ayarlar › Listeler'de o listeyi açar: seçenek ekler, siler, sıralar, Excel'den toplu yapıştırır ve **Blok başlığı** alanından başlığı değiştirir. Değişiklik öteki listeler gibi taslaktır, **Yayınla** ile bütün kullanıcılara gider.
@@ -199,6 +210,7 @@ Kartlardaki **6. Somut tespitler**, **7. İnceleme durumu**, **8. Tedbir alma du
 Olayla illiyet bağına işaret eden bulgu olmadığı için araştırılmayan husus. Durumu gri **ÖZEL İNCELEMELİ**'dir (`st02` profili); ETKEN / İNCELENMELİ sayacına girmez, ek dosya, tespit yöntemi ve sorumlu istemez.
 - Raporda Rapor Önizleme › Durum filtresi › "ÖZEL İNCELEMELİ (Aranmadı)" ile gösterilir / gizlenir; "Aranmadı kartları" ayarı bu kartlara uygulanmaz.
 - Hazır mütalaa: "Sürücü …’ün … yönünden bu kazada etken olmadığı kanaatine varılmakla birlikte … kesin kanaat bildirilememiştir."; ad, plaka ve başlık dosyadan gelir (`src/lib/mutalaaTaslagi.ts › arastirilmadi`).
+- Derece seçilmemiş yol / araç kartında da hazır mütalaa gelir: yalnız kaydedilen sınıf, tespit ve inceleme durumunu aktarır, olayla bağ konusunda sonuç bildirmez; kutunun altında derecenin eksik olduğu yazar. Çelişen seçimlerde metin yazılmaz, nedeni gösterilir.
 
 ## Rapor türü → sistem düzeni (kaza tutanağı)
 Sistemin düzenini Giriş'teki **rapor türü** belirler; kararın tek yeri `src/lib/raporTuru.ts`. Adında "TUTANAK" geçen tür tutanak düzenini açar, öteki bütün türler rapor düzenindedir.

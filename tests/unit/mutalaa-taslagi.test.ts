@@ -99,7 +99,38 @@ describe('Hazır mütalaa — mantık', () => {
     expect(metin({ derece: 'Bağ yok', sinif: 'Asfalt' }).metin).toBe('Yolun kaplama cinsi “Asfalt” olarak kaydedilmiştir. Yolun kaplama cinsinin olayın oluşumuyla teknik bağlantısı tespit edilmemiş olup olaya etken olmadığı değerlendirilmiştir. Kesin hukuki nitelendirme ve sorumluluk takdiri Sayın Mahkemenin/Hâkimin takdirindedir.')
     expect(metin({ derece: 'Doğrudan etkili', sinif: 'Asfalt' }).metin).toContain('olayda etken niteliği taşıdığı')
     expect(metin({ derece: 'Belirlenemedi', sinif: 'Asfalt' }).metin).toContain('kesin kanaat bildirilememiştir')
-    expect(metin({ sinif: 'Asfalt' }).metin).toBe('')
+    expect(metin({})).toEqual({ metin: '' })
+  })
+  it('derece seçilmeden: kaydedileni aktarır, bağ konusunda sonuç bildirmez, eksik derece söylenir', () => {
+    const x = metin({ sinif: 'Asfalt' })
+    expect(x.metin).toBe(`Yolun kaplama cinsi “Asfalt” olarak kaydedilmiştir. Bu hususun olayla ilişkisi, diğer teknik bulgularla birlikte değerlendirilmelidir. ${TAKDIR.ceza}`)
+    expect(x.uyari).toContain('Nedensellik derecesi seçilmedi')
+    expect(metin({ incelemeDurumu: 'Aranmadı / İncelenmedi' }).metin).toContain('incelenmemiştir')
+    expect(metin({ incelemeDurumu: 'Belirsiz' }).metin).toContain('kesin kanaat bildirilememiştir')
+    expect(metin({ sinif: 'Asfalt' }, 'ayrintili').metin).not.toContain('Nedensellik derecesi')
+    expect(metin({ tedbirler: ['x'] })).toMatchObject({ metin: '', uyari: expect.stringContaining('nedensellik derecesi seçin') })
+  })
+  it('2.28, 2.29 ve bütün yol / araç kartları: derecesiz hiçbir seçim sessiz kalmaz, hiçbiri sonuç iddia etmez', () => {
+    for (const id of ['yol-elemanlari.gorus-mesafesi-ve-gorulebilirlik-alani', 'yol-elemanlari.drenaj-ve-su-tahliyesi']) expect(ST.some((f) => f.id === id), id).toBe(true)
+    for (const def of ST) {
+      const s = def.st02!
+      let metinli = 0
+      const secimler: St02Entry[] = [...s.siniflar.map((x) => ({ sinif: x.ad })), ...s.incelemeDurumlari.map((x) => ({ incelemeDurumu: x.metin })), ...s.somutTespitler.map((x) => ({ somutTespitler: [x.metin] })),
+        ...s.siniflar.map((x, i) => ({ sinif: x.ad, incelemeDurumu: s.incelemeDurumlari[i % Math.max(1, s.incelemeDurumlari.length)]?.metin, somutTespitler: s.somutTespitler.length ? [s.somutTespitler[i % s.somutTespitler.length].metin] : [] }))]
+      for (const e of secimler) for (const t of ['kisa', 'ayrintili'] as const) {
+        const x = mutalaaTaslagi(st02Kart(def, { ...e, derece: '' }), t), yer = `${def.id} ${JSON.stringify(e)} ${t}`
+        if ([e.sinif, e.incelemeDurumu, ...(e.somutTespitler ?? [])].some(Boolean)) expect(x.uyari, yer).toBeTruthy()
+        if (!x.metin) continue
+        metinli++
+        expect(x.metin, yer).not.toMatch(YASAK); BICIM(x.metin)
+        expect(tirnaksiz(x.metin), yer).not.toMatch(KUSUR); expect(tirnaksiz(x.metin), yer).not.toMatch(/etken|zorunlu unsur|katkı sağlayan|tespit edilmemiş/)
+      }
+      expect(metinli, def.id).toBeGreaterThan(0)
+    }
+  }, 60_000)
+  it('derece kaldırılınca eski sonuç cümlesi kalmaz', () => {
+    expect(metin({ derece: 'Doğrudan etkili', sinif: 'Asfalt' }).metin).toContain('etken niteliği')
+    expect(metin({ derece: '', sinif: 'Asfalt' }).metin).not.toContain('etken')
   })
   it('çelişkide metin yazılmaz, nedeni söylenir', () => {
     for (const e of [{ derece: 'Doğrudan etkili', incelemeDurumu: 'Teknik bağlantı bulunmadı' }, { derece: 'Bağ yok', incelemeDurumu: 'Teknik bağlantı mevcut' }, { derece: 'Katkı sağlayıcı', incelemeDurumu: 'Aranmadı / İncelenmedi' }, { derece: 'Doğrudan etkili', sinif: 'Belirlenemedi' }]) {

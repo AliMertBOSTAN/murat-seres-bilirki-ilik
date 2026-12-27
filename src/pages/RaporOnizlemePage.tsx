@@ -343,7 +343,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
         <p className="mb-2 text-justify">Aşağıdaki hususlar dosya kapsamında araştırılamamış, tespit veya belirlenememiş ya da inceleme konusu dışında kalmış olup değerlendirmede bu durum dikkate alınmıştır:</p>
         <ol className="list-decimal space-y-1 pl-6 text-justify">{b.satirlar.map((s) => <li key={s.yol}>{s.cumle}</li>)}</ol>
       </div>) })
-    else if (b.tur === 'normatif') pages.push({ title: normatifBasligi(b), logo: LOGO[b.g], body: <>{b.baslik && <h3 className="pb-1 text-[12px] font-bold">{b.baslik}</h3>}<NormatifRaporBlok kapsam={b.kapsam} veri={b.veri} yolHizi={(c.kazaYeri as Record<string, unknown>).azamiHiz} overrides={settings.normatifOverrides} /></> })
+    else if (b.tur === 'normatif') pages.push({ title: normatifBasligi(b), logo: LOGO[b.g], body: <>{b.baslik && <h3 className="pb-1 text-[12px] font-bold">{b.baslik}</h3>}<NormatifRaporBlok kapsam={b.kapsam} veri={b.veri} yolHizi={(c.kazaYeri as Record<string, unknown>).azamiHiz} overrides={settings.normatifOverrides} listOverrides={settings.listOverrides} /></> })
   }
   plan.forEach((b, n) => {
     const yer = bolumYeri(b)

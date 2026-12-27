@@ -94,9 +94,11 @@ export function normalizeVeri(kapsam: NormatifKapsam, v: unknown): NormatifVeri 
 }
 
 /** Paket listeleri + yönetici düzenlemeleri (Ayarlar › Bilgi Bankası › Normatif kurallar). */
-export interface NormatifOverride { ad?: string; maddeler?: NormatifMadde[] }
+export interface NormatifOverride { ad?: string; maddeler?: NormatifMadde[]; /** rapordaki üst başlık */ baslik?: string; dayanak?: NormatifListe['dayanak']; not?: string; /** yalnız adları değişir */ gruplar?: NormatifListe['gruplar'] }
+/** Yöneticinin değiştirebildiği alanlar (ad dışında boş bırakılabilir) */
+export const NORMATIF_ALANLARI = ['ad', 'baslik', 'dayanak', 'not', 'gruplar', 'maddeler'] as const
 export function effectiveListeler(overrides?: Record<string, NormatifOverride>): NormatifListe[] {
-  return NORMATIF.listeler.map((l) => { const o = overrides?.[l.id]; return o ? { ...l, ...(o.ad ? { ad: o.ad } : {}), ...(o.maddeler ? { maddeler: o.maddeler } : {}) } : l })
+  return NORMATIF.listeler.map((l) => { const o = overrides?.[l.id]; return o ? { ...l, ...(o.ad ? { ad: o.ad } : {}), ...(o.maddeler ? { maddeler: o.maddeler } : {}), ...(o.baslik !== undefined ? { baslik: o.baslik } : {}), ...(o.dayanak ? { dayanak: o.dayanak } : {}), ...(o.not !== undefined ? { not: o.not } : {}), ...(o.gruplar ? { gruplar: o.gruplar } : {}) } : l })
 }
 export function listelerOf(kapsam: NormatifKapsam, overrides?: Record<string, NormatifOverride>): NormatifListe[] {
   return effectiveListeler(overrides).filter((l) => l.kapsam === kapsam)

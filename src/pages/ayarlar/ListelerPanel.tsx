@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { FACTOR_BY_ID } from '@/content'
 import { aramaAnahtari, duzenliKart, etkisizDegisiklikler, listeAra, kartListeKimligi, listeKatalogu, siniflariYaz, type ListeKaydi } from '@/lib/listeKatalogu'
 import { baslikAnahtari, baslikYaz, blokBasligi } from '@/lib/istatistikMetinleri'
+import { kardesListeler, kusurYaz } from '@/lib/kusurMetinleri'
 import type { Settings } from '@/store/settingsStore'
 import { cn } from '@/ui/cn'
 import { ElleEklenenlerPaneli, KartListeleri } from './KartListeleri'
@@ -82,6 +83,7 @@ function ListeDuzenle({ k, settings, update }: { k: ListeKaydi; settings: Settin
   const satirlar: Satir[] = st ? st.siniflar : (settings.listOverrides[k.id] ?? k.ogeler).map((ad) => ({ ad }))
   const yaz = (xs: Satir[]) => update((s) => st
     ? siniflariYaz(s, k.id, xs.map((x) => ({ kod: x.kod ?? '', ad: x.ad, aciklama: x.aciklama ?? '', grup: x.grup ?? '', row: x.row ?? 0 })) as typeof st.siniflar)
+    : k.kusur ? { listOverrides: kusurYaz(s.listOverrides, k.id, xs.map((x) => x.ad)) }
     : { listOverrides: { ...s.listOverrides, [k.id]: xs.map((x) => x.ad) } })
   const degis = (i: number, p: Partial<Satir>) => yaz(satirlar.map((x, j) => (j === i ? { ...x, ...p } : x)))
   const tasi = (i: number, y: number) => { const xs = [...satirlar]; [xs[i], xs[y]] = [xs[y], xs[i]]; yaz(xs) }
@@ -97,13 +99,14 @@ function ListeDuzenle({ k, settings, update }: { k: ListeKaydi; settings: Settin
           <p className="text-xs text-gri">Göründüğü yer: {k.yerler.map((y, i) => <span key={i}>{i > 0 && ' · '}{y.to ? <Link className="text-camgobegi hover:underline" to={y.to}>{y.ad}</Link> : y.ad}</span>)}</p></div>
         {k.degisti && !k.to && <button type="button" className="btn-ghost !py-1 text-xs text-red-700" onClick={sifirla}>Varsayılana dön</button>}
       </div>
+      {k.kusur?.taraf && <TarafSekmeleri k={k} settings={settings} />}
       {k.blok && <BlokBasligi k={k} settings={settings} update={update} />}
       {k.uyari && <p className="mt-2 rounded bg-amber-50 px-2 py-1.5 text-xs text-amber-900">{k.uyari}</p>}
       {k.to ? <>
         <p className="mt-3 text-sm">{k.tur === 'kart' ? 'Bu kartın seçeneklerine açıklama ve durum metinleri bağlıdır; birlikte düzenlenir.' : 'Bunlar kendi sekmesinde düzenlenir.'}</p>
         <Link className="btn-primary mt-2 inline-flex" to={k.to}>Düzenlemeye git →</Link>
         {k.ogeler.length > 0 && <ul className="scroll-thin mt-3 max-h-[45vh] list-disc overflow-y-auto pl-5 text-sm text-gri">{k.ogeler.map((o) => <li key={o}>{o}</li>)}</ul>}
-      </> : toplu ? <>
+      </> : k.kusur?.satirlar ? <SatirliMetinler k={k} settings={settings} update={update} /> : toplu ? <>
         <TextArea aria-label="Toplu düzenleme" value={satirlar.map((x) => x.ad).join('\n')} onChange={(v) => yaz(v.split('\n').map((ad) => ({ ad })))} className="mt-3 !min-h-[45vh] !text-sm" />
         <div className="mt-1 flex justify-between text-[11px] text-gri"><span>Her satır bir seçenek. Excel'den kopyalayıp yapıştırabilirsiniz.</span><button type="button" className="text-camgobegi hover:underline" onClick={() => { yaz(satirlar.filter((x) => x.ad.trim())); setToplu(false) }}>Tek tek düzenlemeye dön</button></div>
       </> : <>
@@ -131,8 +134,39 @@ function ListeDuzenle({ k, settings, update }: { k: ListeKaydi; settings: Settin
           {!gorunen.length && <li className="p-3 text-center text-sm text-gri">{satirlar.length ? 'Eşleşen seçenek yok.' : 'Liste boş.'}</li>}
         </ol>
       </>}
-      {!k.to && <p className="mt-2 text-[11px] text-gri">Değişiklik bu tarayıcıda hemen görünür; bütün kullanıcılara gitmesi için yukarıdan <b>Yayınla</b>. Silinen ya da adı değişen bir seçenek, daha önce seçildiği dosyalarda olduğu gibi kalır.{st && <> Bu kartın <Link className="text-camgobegi hover:underline" to={`/ayarlar/listeler?liste=${encodeURIComponent(kartListeKimligi(k.id))}`}>tespit, inceleme, tedbir ve delil listeleri</Link>.</>}</p>}
+      {!k.to && <p className="mt-2 text-[11px] text-gri">Değişiklik bu tarayıcıda hemen görünür; bütün kullanıcılara gitmesi için yukarıdan <b>Yayınla</b>.{!k.kusur?.satirlar && ' Silinen ya da adı değişen bir seçenek, daha önce seçildiği dosyalarda olduğu gibi kalır.'}{st && <> Bu kartın <Link className="text-camgobegi hover:underline" to={`/ayarlar/listeler?liste=${encodeURIComponent(kartListeKimligi(k.id))}`}>tespit, inceleme, tedbir ve delil listeleri</Link>.</>}</p>}
     </div>
+  )
+}
+
+/** 7–10. bölüm metinleri: aynı listenin sürücü, yaya, yolcu, kurum ve kuruluş karşılıkları arasında geçiş */
+function TarafSekmeleri({ k, settings }: { k: ListeKaydi; settings: Settings }) {
+  return (
+    <div className="seg mt-3 !flex-wrap" role="tablist" aria-label="Taraf" data-testid="taraf-sekmeleri">
+      {kardesListeler(k.kusur!).map((x) => <Link key={x.id} role="tab" aria-selected={x.id === k.id} to={`/ayarlar/listeler?liste=${encodeURIComponent(x.id)}`} replace
+        className={cn('rounded px-2.5 py-1 text-xs max-sm:py-2', x.id === k.id ? 'bg-lacivert text-white' : 'text-lacivert hover:bg-krem')}>{x.ad.split(' — ').at(-1)}{settings.listOverrides[x.id] && ' •'}</Link>)}
+    </div>
+  )
+}
+
+/** Satır sayısı sabit metinler (soru, manevra, puan adı, başlık): yalnız yazı değişir, boş satır varsayılana döner */
+function SatirliMetinler({ k, settings, update }: { k: ListeKaydi; settings: Settings; update: Guncelle }) {
+  const l = k.kusur!, satirlar = l.satirlar!
+  const metinler = l.varsayilan.map((v, i) => settings.listOverrides[l.id]?.[i] ?? v)
+  const yaz = (i: number, v: string) => update((s) => ({ listOverrides: kusurYaz(s.listOverrides, l.id, l.varsayilan.map((d, j) => (j === i ? v.replace(/\s*\n\s*/g, ' ') : s.listOverrides[l.id]?.[j] ?? d))) }))
+  return (
+    <ol className="mt-3 space-y-2" data-testid="liste-satirlari">
+      {satirlar.map((x, i) => {
+        const farkli = metinler[i] !== l.varsayilan[i], uzun = Math.max(metinler[i].length, l.varsayilan[i].length)
+        return (
+          <li key={x.anahtar} className="rounded-lg border border-krem-200 p-2">
+            <div className="mb-1 flex items-center justify-between gap-2 text-xs"><b className="text-lacivert">{x.etiket}</b>
+              {farkli && <button type="button" className="text-camgobegi hover:underline" onClick={() => yaz(i, l.varsayilan[i])}>Varsayılan metin</button>}</div>
+            <textarea className="input !px-2 !py-1 !text-sm" rows={Math.min(8, Math.ceil(uzun / 65))} value={metinler[i]} placeholder={l.varsayilan[i]} onChange={(e) => yaz(i, e.target.value)} aria-label={x.etiket} />
+          </li>
+        )
+      })}
+    </ol>
   )
 }
 

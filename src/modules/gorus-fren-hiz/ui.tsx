@@ -133,13 +133,14 @@ export function GfhTablo({ analiz, c, yazdir = false }: { analiz: SurucuAnalizi[
 function KontrolTablosu({ analiz }: { analiz: SurucuAnalizi[] }) {
   const ayar = useSettingsStore((s) => s.settings.gfh)
   const azamiHiz = useCaseStore((s) => (s.caseData.kazaYeri as Record<string, unknown>).azamiHiz)
+  const tavsiyeHiz = useCaseStore((s) => (s.caseData.kazaYeri as Record<string, unknown>).azamiHizOnerisi)
   const [kaynak, setKaynak] = useState('')
   const sec = kaynak ? analiz[Number(kaynak)] : undefined
   const p = sec
     ? { mu: sec.girdi.mu ?? ayar.mu, tepkiSuresi: sec.girdi.tepkiSuresi ?? ayar.tepkiSuresi, egim: sec.girdi.egim ?? 0, gorusMesafesi: sec.girdi.gorusMesafesi ?? ayar.kontrolGorus, g: ayar.g }
     : { mu: ayar.mu, tepkiSuresi: ayar.tepkiSuresi, gorusMesafesi: ayar.kontrolGorus, g: ayar.g }
   const b = GFH.kontrolTablosu.basliklar
-  const { azami, satirlar } = kontrolSatirlari(ayar.kontrolHizlar, p, azamiHiz)
+  const { azami, tavsiye, satirlar } = kontrolSatirlari(ayar.kontrolHizlar, p, azamiHiz, tavsiyeHiz)
   const th = 'border border-krem-200 bg-krem px-1.5 py-1 text-left', td = 'border border-krem-200 px-1.5 py-0.5 text-right'
   return (
     <details className="rounded-lg border border-krem-200 p-3">
@@ -153,10 +154,13 @@ function KontrolTablosu({ analiz }: { analiz: SurucuAnalizi[] }) {
       {azami
         ? <p data-testid="gfh-azami" className="mt-2 rounded bg-krem px-2 py-1 text-xs text-lacivert">Yolun azami hızı <b>{sayi(azami.hiz, 0)} km/sa</b> (Veri Girişi): durma mesafesi <b>{sayi(azami.durmaMesafesi)} m</b> (tepki {sayi(azami.tepkiMesafesi)} m + fren {sayi(azami.frenMesafesi)} m). Azami hız marjı, bu mesafe ile satırdaki hızın durma mesafesi arasındaki farktır; eksi değer, sınırın üstündeki hızda duruşun o kadar uzadığını gösterir.</p>
         : <p data-testid="gfh-azami" className="mt-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900">Yolun azami hızı girilmediği için tablo yalnız görüş mesafesine göre gösteriliyor. <Link className="underline" to="/dosya/veri#kazaYeri.azamiHiz">Azami hızı girin →</Link></p>}
+      {tavsiye
+        ? <p data-testid="gfh-tavsiye" className="mt-1 rounded bg-[#D9EAF7] px-2 py-1 text-xs text-lacivert">Tavsiye hız <b>{sayi(tavsiye.hiz, 0)} km/sa</b> (Veri Girişi, azami hız önerisi): durma mesafesi <b>{sayi(tavsiye.durmaMesafesi)} m</b> (tepki {sayi(tavsiye.tepkiMesafesi)} m + fren {sayi(tavsiye.frenMesafesi)} m).</p>
+        : <p data-testid="gfh-tavsiye" className="mt-1 px-2 text-[11px] text-gri">Tavsiye hız girilmedi. <Link className="text-camgobegi hover:underline" to="/dosya/veri#kazaYeri.azamiHizOnerisi">Azami hız önerisini girin →</Link></p>}
       <div className="tablo-kap"><table data-testid="gfh-kontrol" className="mt-2 w-full border-collapse text-[11px]">
         <thead><tr>{b.slice(0, 7).map((h, i) => <th key={i} className={th}>{h}</th>)}{azami && <th className={th}>Azami hıza ({sayi(azami.hiz, 0)} km/sa) göre marj (m)</th>}<th className={th}>{p.gorusMesafesi} m görüşte marj (m)</th></tr></thead>
         <tbody>{satirlar.map((r) => (
-          <tr key={r.hiz} className={r.azamiMi ? 'bg-[#FFF2CC] font-semibold' : ''}>{[r.hiz, r.hizMs, r.tepkiSuresi, r.tepkiMesafesi, r.etkinYavaslama, r.frenMesafesi, r.durmaMesafesi].map((v, i) => <td key={i} className={td}>{i === 0 ? <>{v}{r.azamiMi && <span className="block text-[10px] font-normal">azami hız</span>}</> : sayi(v)}</td>)}{r.azamiMarj !== undefined && <td className={`${td} ${marjTon(r.azamiMarj)}`}>{sayi(r.azamiMarj)}</td>}<td className={`${td} ${marjTon(r.marj)}`}>{sayi(r.marj)}</td></tr>))}</tbody>
+          <tr key={r.hiz} className={r.azamiMi ? 'bg-[#FFF2CC] font-semibold' : r.tavsiyeMi ? 'bg-[#D9EAF7] font-semibold' : ''}>{[r.hiz, r.hizMs, r.tepkiSuresi, r.tepkiMesafesi, r.etkinYavaslama, r.frenMesafesi, r.durmaMesafesi].map((v, i) => <td key={i} className={td}>{i === 0 ? <>{v}{(r.azamiMi || r.tavsiyeMi) && <span className="block text-[10px] font-normal">{[r.azamiMi && 'azami hız', r.tavsiyeMi && 'tavsiye hız'].filter(Boolean).join(' · ')}</span>}</> : sayi(v)}</td>)}{r.azamiMarj !== undefined && <td className={`${td} ${marjTon(r.azamiMarj)}`}>{sayi(r.azamiMarj)}</td>}<td className={`${td} ${marjTon(r.marj)}`}>{sayi(r.marj)}</td></tr>))}</tbody>
       </table></div>
     </details>
   )

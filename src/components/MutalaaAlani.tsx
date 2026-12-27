@@ -17,6 +17,8 @@ export function MutalaaAlani({ def, entityIndex, entry, result }: { def: FactorD
   const kendi = isaret ? '' : entry?.muteala ?? ''
   const metin = isaret ? taslak.metin : kendi
   const yedek = entry?.mutalaaYedek ?? ''
+  /** Kartta seçim yok (değer yalnız Veri Girişi'nden): uyarı yerine metnin nasıl geleceği söylenir */
+  const dokunulmadi = !entry
   // Bilirkişinin yazdığı metin silinmez: yedeğe alınır, "Yazdığım metne dön" ile geri gelir
   const getir = (tur: TaslakTuru) => patch({ muteala: '', mutalaaTaslak: tur, ...(kendi.trim() ? { mutalaaYedek: kendi } : {}) })
   const bag = (tur: TaslakTuru, ad: string) => <button type="button" aria-pressed={isaret === tur} className={isaret === tur ? 'font-semibold text-lacivert' : 'text-camgobegi hover:underline'} onClick={() => isaret !== tur && getir(tur)}>{ad}</button>
@@ -29,7 +31,9 @@ export function MutalaaAlani({ def, entityIndex, entry, result }: { def: FactorD
       <TextArea value={metin} rows={isaret === 'ayrintili' ? 10 : 5} onChange={(v) => patch({ muteala: v, mutalaaTaslak: null })} placeholder="Bilirkişi mütalaası…" aria-label="Mütalaa" />
       {isaret && yedek && <button type="button" className="mt-1 text-[11px] font-semibold text-camgobegi hover:underline" onClick={() => patch({ muteala: yedek, mutalaaTaslak: null, mutalaaYedek: undefined })}>↩ Yazdığım metne dön: “{yedek.slice(0, 60)}{yedek.length > 60 ? '…' : ''}”</button>}
       {isaret && metin && <p className="mt-1 text-[11px] text-gri">Seçimlerinizden kuruldu, seçim değişince güncellenir. Üstüne yazınca sizin metniniz olur ve değişmez. Rapora girer; okuyup onaylamadan bırakmayın.</p>}
-      {!kendi.trim() && taslak.uyari && <p className="mt-1 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900" data-testid="mutalaa-uyari">⚠ {taslak.uyari}</p>}
+      {!kendi.trim() && taslak.uyari && !dokunulmadi && <p className="mt-1 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900" data-testid="mutalaa-uyari">⚠ {taslak.uyari}</p>}
+      {!metin && !isaret && (dokunulmadi || !taslak.uyari) && !taslak.metin && entry?.mutalaaTaslak === undefined && <p className="mt-1 text-[11px] text-gri" data-testid="mutalaa-ipucu">Hazır metin, bu kartta {def.st02 ? 'nedensellik derecesi, durum sınıfı, somut tespit ya da inceleme durumu' : 'İnceleme Durumu ya da nedensellik derecesi'} seçince kendiliğinden gelir.</p>}
+      {!metin && !isaret && taslak.metin && <p className="mt-1 text-[11px] text-gri" data-testid="mutalaa-ipucu">Seçimler hazır metne yetiyor: yukarıdan “kısa” ya da “ayrıntılı”ya basın{entry?.mutalaaTaslak === undefined ? ' ya da kartta bir seçim yapın' : ''}.</p>}
       {entry?.excelMuteala && !metin && <button className="mt-1 text-[11px] text-camgobegi hover:underline" onClick={() => patch({ muteala: String(entry.excelMuteala), mutalaaTaslak: null })}>Örnek dosyadaki metni al: “{String(entry.excelMuteala).slice(0, 60)}”</button>}
     </div>
   )

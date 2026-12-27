@@ -5,22 +5,21 @@ import type { Settings } from '@/store/settingsStore'
 import type { RaporBlok } from '../types'
 import { kacinmaOlcusu, computeSurucuKacinma, computeKurumKacinma } from './compute'
 import { formatNumberTR } from '@/engine/excel-compat'
-import { CONSTANTS } from '@/content'
+import { kusurMetni, kusurSozleri } from '@/lib/kusurMetinleri'
 import type { KacinmaData, SurucuK } from './index'
 import { KACINMA_ANAHTAR, kacinmaTemel } from '@/modules/sorumluluk/compute'
 import { surucuNormatifBagi, kisaMadde } from './normatifBag'
 
 /** JSX'in yazdığı metin (null / undefined / boolean boş) */
 const t = (v: unknown) => (v === null || v === undefined || typeof v === 'boolean' ? '' : String(v))
-const BASLIK = 'SÜRÜCÜ KAZADAN KAÇINMA HESAPLAMASI (MÜTALAA)'
-const BASLIK_TARAFLAR = 'KAZADAN KAÇINMA HESAPLAMASI (MÜTALAA)'
 /** Yaya / yolcu satırı yalnız doldurulmuşsa rapora girer */
 const dolu = (s: SurucuK | undefined) => !!s && (!!(s.muteala || s.sonucMuteala || s.aldigiYol || s.yolunZamani || s.temelKusurPuani) || !!s.senaryoPuanlari?.some((x) => Number(x) > 0) || !!s.senaryoMutealalari?.some(Boolean))
 
 /** Rapor bölümünün verisi (A4 ve DOCX ortak): sürücü / kurum başına hesap ve metinler. */
 export function kacinmaRaporVerisi(caseData: CaseData, settings: Settings) {
   const d = (caseData.modules['kacinma-mutalaa'] ?? {}) as KacinmaData
-  const sen = (CONSTANTS as { kacinma: { senaryolar: string[] } }).kacinma.senaryolar
+  const senaryoAdlari = (tur: 'surucu' | 'yaya' | 'yolcu') => kusurMetni(settings.listOverrides, 'senaryo', tur)
+  const sozler = kusurSozleri(settings.listOverrides, 'kacinma-sayfa')
   const suruculer = (d.suruculer ?? []).map((s, i) => {
     const o = kacinmaOlcusu(s, caseData.suruculer[i])
     const r = computeSurucuKacinma({ aldigiYol: o.y, yolunZamani: o.t, temelKusurPuani: kacinmaTemel(caseData, i, settings), senaryoPuanlari: s.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })
@@ -35,7 +34,7 @@ export function kacinmaRaporVerisi(caseData: CaseData, settings: Settings) {
       key: `surucu-${i}`, ad: `${i + 1}. Sürücü`, i, s, r, dayanak,
       /** "1. Sürücü" başlığından sonraki satır */
       ozet: ` ${String(caseData.suruculer[i]?.adi ?? '')} · ${String(caseData.araclar[surucununAraci(caseData, i) ?? -1]?.plaka ?? '')} — y = ${o.kamera ? formatNumberTR(o.y!, 2) : t(s.aldigiYol)} m, t = ${o.kamera ? formatNumberTR(o.t!, 2) : t(s.yolunZamani)} s → V = ${r.hizKmS === '' ? '—' : formatNumberTR(r.hizKmS, 2)} km/s (${r.hizMS === '' ? '—' : formatNumberTR(r.hizMS, 2)} m/s)`,
-      senaryolar: sen.map((ad, k) => [`${k + 1}- ${ad}`, t(r.senaryolar[k]?.durum), formatNumberTR(Number(r.senaryolar[k]?.kusur || 0), 0), ...(normatifVar ? [normatifHucre(k)] : []), t(s.senaryoMutealalari?.[k])]),
+      senaryolar: senaryoAdlari('surucu').map((ad, k) => [`${k + 1}- ${ad}`, t(r.senaryolar[k]?.durum), formatNumberTR(Number(r.senaryolar[k]?.kusur || 0), 0), ...(normatifVar ? [normatifHucre(k)] : []), t(s.senaryoMutealalari?.[k])]),
       kusur: formatNumberTR(r.toplamKusur, 0),
     }
   })
@@ -45,13 +44,13 @@ export function kacinmaRaporVerisi(caseData: CaseData, settings: Settings) {
     const r = computeSurucuKacinma({ aldigiYol: Number(s.aldigiYol), yolunZamani: Number(s.yolunZamani), temelKusurPuani: kacinmaTemel(caseData, i, settings, tur), senaryoPuanlari: s.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })
     const hiz = r.hizKmS === '' ? '' : ` — y = ${t(s.aldigiYol)} m, t = ${t(s.yolunZamani)} s → V = ${formatNumberTR(r.hizKmS, 2)} km/s`
     return [{ key: `${tur}-${i}`, ad: `${i + 1}. ${tur === 'yaya' ? 'Yaya' : 'Yolcu'}`, i, s, r, dayanak: '', ozet: ` ${t(kayit.adSoyad)}${hiz}`, kusur: formatNumberTR(r.toplamKusur, 0),
-      senaryolar: sen.map((ad, k) => [`${k + 1}- ${ad}`, t(r.senaryolar[k]?.durum) || 'KAZADAN KAÇINAMAZ', formatNumberTR(Number(r.senaryolar[k]?.kusur || 0), 0), t(s.senaryoMutealalari?.[k])]) }]
+      senaryolar: senaryoAdlari(tur).map((ad, k) => [`${k + 1}- ${ad}`, t(r.senaryolar[k]?.durum) || 'KAZADAN KAÇINAMAZ', formatNumberTR(Number(r.senaryolar[k]?.kusur || 0), 0), t(s.senaryoMutealalari?.[k])]) }]
   }))
   const kurumlar = (d.kurumlar ?? []).map((k, i) => {
     const r = computeKurumKacinma({ temelKusur: Number(k.temelKusur), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
     return { i, k, r, ozet: ` ${t(k.kurum)} / ${t(k.sube)} — bilgi süresi ${t(k.bilgiSuresi)}, kusur ${formatNumberTR(r.kusur, 0)} (${r.durum})` }
   })
-  return { baslik: kisiler.length ? BASLIK_TARAFLAR : BASLIK, kisiler: [...suruculer, ...kisiler], kurumlar }
+  return { baslik: kisiler.length ? sozler.raporBaslikTaraflar : sozler.raporBaslik, kisiler: [...suruculer, ...kisiler], kurumlar }
 }
 
 export function KacinmaReportSection({ caseData, settings }: { caseData: CaseData; settings: Settings }) {

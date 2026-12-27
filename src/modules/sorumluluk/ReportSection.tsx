@@ -4,14 +4,13 @@ import type { Settings } from '@/store/settingsStore'
 import type { RaporBlok } from '../types'
 import { computeSurucuKacinma } from '@/modules/kacinma-mutalaa/compute'
 import type { KacinmaData } from '@/modules/kacinma-mutalaa'
-import { SR, kacinmaTemel, sorumlulukHesapla, type SorumlulukVeri } from './compute'
+import { kusurSozleri } from '@/lib/kusurMetinleri'
+import { kacinmaTemel, sorumlulukHesapla, type SorumlulukVeri } from './compute'
 
 const f = (v: number | null | undefined, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? '—' : v.toLocaleString('tr-TR', { maximumFractionDigits: d }))
 const td = 'border border-black px-1.5 py-0.5'
-const BASLIK = 'KUSUR ORANLARI VE MÜTALAA'
-const TABLO_BASLIKLARI = ['Sorumlu taraf', 'Suçun nevi', 'Kanaat puanı', 'Kusur oranı', 'Kusur durumu']
-const HESAPLANAN_NOTU = 'Oranlar hesaplanan değerlerdir; bilirkişi son oranları girilmemiştir.'
-const hakimNotu = () => `${SR.kanaat.hakimNotu} Bu değerlendirme bilgi amaçlıdır; kusur oranının takdiri mahkemeye aittir.`
+/** Bölümün yöneticinin düzenleyebildiği metinleri (10. bölüm › Rapor metinleri) */
+const raporSozleri = (settings: Settings) => { const m = kusurSozleri(settings.listOverrides, 'kanaat-rapor'); return { ...m, sutunlar: [m.s1, m.s2, m.s3, m.s4, m.s5], son: `${m.hakim} ${m.takdir}` } as { baslik: string; ulke: string; olusum: string; hesaplanan: string; sutunlar: string[]; son: string } }
 
 /** Kaçınma cümlesi (SKKİ F18 kalıbı; sayılar hesaptan — Excel'de elle yazılmıştı, #61) */
 export function kacinmaCumlesi(c: CaseData, i: number, settings: Settings): string | null {
@@ -37,42 +36,42 @@ export function sorumlulukRaporVerisi(c: CaseData, settings: Settings) {
     return { key: t.key, ad: t.ad, kac, muteala: t.girdi.muteala, metin: (kac || t.girdi.muteala) ? `${kac ?? ''}${kac && t.girdi.muteala ? ' ' : ''}${t.girdi.muteala ?? ''}` : null }
   })
   const siddet = (r.ulkeEtiket || r.olusumEtiket) ? { ulke: r.ulkeEtiket || '—', olusum: r.olusumEtiket || '—', ek: r.karsilastirma ? ` · ${r.karsilastirma}` : '' } : null
-  return { veri, r, oranSon, taraflar, notlar, siddet }
+  return { veri, r, oranSon, taraflar, notlar, siddet, m: raporSozleri(settings) }
 }
 
 export function SorumlulukReportSection({ caseData: c, settings }: { caseData: CaseData; settings: Settings }) {
-  const { veri, oranSon, taraflar, notlar, siddet } = sorumlulukRaporVerisi(c, settings)
+  const { veri, oranSon, taraflar, notlar, siddet, m } = sorumlulukRaporVerisi(c, settings)
   return (
     <div className="text-[11px]">
-      <h2 className="my-2 text-center text-sm font-bold">{BASLIK}</h2>
-      {siddet && <p className="mb-2"><b>{SR.siddet.ulkeBaslik}:</b> {siddet.ulke} · <b>{SR.siddet.olusumBaslik}:</b> {siddet.olusum}{siddet.ek}</p>}
+      <h2 className="my-2 text-center text-sm font-bold">{m.baslik}</h2>
+      {siddet && <p className="mb-2"><b>{m.ulke}:</b> {siddet.ulke} · <b>{m.olusum}:</b> {siddet.olusum}{siddet.ek}</p>}
       {!taraflar.length ? <p>Değerlendirmeye alınan taraf yoktur.</p> : (
         <table className="w-full border-collapse">
-          <thead><tr className="text-left"><th className={td}>{TABLO_BASLIKLARI[0]}</th><th className={td}>{TABLO_BASLIKLARI[1]}</th><th className={`${td} text-right`}>{TABLO_BASLIKLARI[2]}</th><th className={`${td} text-right`}>{TABLO_BASLIKLARI[3]}</th><th className={td}>{TABLO_BASLIKLARI[4]}</th></tr></thead>
+          <thead><tr className="text-left"><th className={td}>{m.sutunlar[0]}</th><th className={td}>{m.sutunlar[1]}</th><th className={`${td} text-right`}>{m.sutunlar[2]}</th><th className={`${td} text-right`}>{m.sutunlar[3]}</th><th className={td}>{m.sutunlar[4]}</th></tr></thead>
           <tbody>{taraflar.map(({ t, nevi, kanaat, oran, durum }) => (
             <tr key={t.key}><td className={td}><b>{t.ad}</b> <span className="text-[9px]">({t.altBilgi})</span></td><td className={td}>{nevi}</td><td className={`${td} text-right`}>{kanaat}</td>
               <td className={`${td} text-right font-bold`}>{oran}</td><td className={`${td} font-bold`}>{durum}</td></tr>
           ))}</tbody>
         </table>
       )}
-      {!oranSon && taraflar.length > 0 && <p className="mt-1 italic">{HESAPLANAN_NOTU}</p>}
+      {!oranSon && taraflar.length > 0 && <p className="mt-1 italic">{m.hesaplanan}</p>}
       {notlar.map((n) => n.metin ? <div key={n.key} className="mt-2"><b>{n.ad}:</b> {n.kac}{n.kac && n.muteala ? ' ' : ''}{n.muteala}</div> : null)}
       {veri.genelMuteala && <p className="mt-2 whitespace-pre-wrap">{veri.genelMuteala}</p>}
-      <p className="mt-2 text-[9px] italic">{hakimNotu()}</p>
+      <p className="mt-2 text-[9px] italic">{m.son}</p>
     </div>
   )
 }
 
 /** Rapor modeli (DOCX): SorumlulukReportSection ile aynı içerik. */
 export function sorumlulukRaporModeli(c: CaseData, settings: Settings): RaporBlok[] {
-  const { veri, oranSon, taraflar, notlar, siddet } = sorumlulukRaporVerisi(c, settings)
-  const out: RaporBlok[] = [{ tur: 'baslik', metin: BASLIK }]
-  if (siddet) out.push({ tur: 'paragraf', metin: [{ metin: `${SR.siddet.ulkeBaslik}:`, kalin: true }, { metin: ` ${siddet.ulke} · ` }, { metin: `${SR.siddet.olusumBaslik}:`, kalin: true }, { metin: ` ${siddet.olusum}${siddet.ek}` }] })
+  const { veri, oranSon, taraflar, notlar, siddet, m } = sorumlulukRaporVerisi(c, settings)
+  const out: RaporBlok[] = [{ tur: 'baslik', metin: m.baslik }]
+  if (siddet) out.push({ tur: 'paragraf', metin: [{ metin: `${m.ulke}:`, kalin: true }, { metin: ` ${siddet.ulke} · ` }, { metin: `${m.olusum}:`, kalin: true }, { metin: ` ${siddet.olusum}${siddet.ek}` }] })
   if (!taraflar.length) out.push({ tur: 'paragraf', metin: 'Değerlendirmeye alınan taraf yoktur.' })
-  else out.push({ tur: 'tablo', basliklar: TABLO_BASLIKLARI, satirlar: taraflar.map(({ t, nevi, kanaat, oran, durum }) => [`${t.ad} (${t.altBilgi})`, nevi, kanaat, oran, durum]) })
-  if (!oranSon && taraflar.length > 0) out.push({ tur: 'paragraf', metin: HESAPLANAN_NOTU, italik: true })
+  else out.push({ tur: 'tablo', basliklar: m.sutunlar, satirlar: taraflar.map(({ t, nevi, kanaat, oran, durum }) => [`${t.ad} (${t.altBilgi})`, nevi, kanaat, oran, durum]) })
+  if (!oranSon && taraflar.length > 0) out.push({ tur: 'paragraf', metin: m.hesaplanan, italik: true })
   for (const n of notlar) if (n.metin) out.push({ tur: 'paragraf', metin: [{ metin: `${n.ad}:`, kalin: true }, { metin: ` ${n.metin}` }] })
   if (veri.genelMuteala) out.push({ tur: 'paragraf', metin: veri.genelMuteala })
-  out.push({ tur: 'paragraf', metin: hakimNotu(), italik: true, kucuk: true })
+  out.push({ tur: 'paragraf', metin: m.son, italik: true, kucuk: true })
   return out
 }

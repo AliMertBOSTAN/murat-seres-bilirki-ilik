@@ -4,6 +4,7 @@
  */
 import { FACTOR_BY_ID, GROUP_TITLES, ISTATISTIK_METINLERI } from '@/content'
 import { baslikKimligi, istatistikBloklari } from '@/lib/istatistikMetinleri'
+import { kusurListesi } from '@/lib/kusurMetinleri'
 import type { Settings } from '@/store/settingsStore'
 
 export interface ChangeItem { key: string; label: string; kind: 'eklendi' | 'değişti' | 'kaldırıldı' }
@@ -20,6 +21,8 @@ const SECTION: Record<string, string> = {
 const BLOKLAR = istatistikBloklari(ISTATISTIK_METINLERI)
 /** İstatistik metin bloğunun başlığı (textOverrides) ya da seçenek listesi (listOverrides) ise okunur adı */
 const blokEtiketi = (k: string, sub: string): string | null => {
+  const kusur = k === 'listOverrides' ? kusurListesi(sub) : undefined
+  if (kusur) return `${kusur.bolum} › ${kusur.ad}`
   const b = k === 'textOverrides' ? BLOKLAR.find((x) => x.id === baslikKimligi(sub)) : k === 'listOverrides' ? BLOKLAR.find((x) => x.liste === sub) : undefined
   return b ? `İstatistik › Metin bloğu ${k === 'textOverrides' ? 'başlığı' : 'seçenekleri'}: ${b.title}` : null
 }

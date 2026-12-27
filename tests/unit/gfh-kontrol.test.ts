@@ -12,6 +12,11 @@ describe('kontrol tablosu — azami hız', () => {
   })
   it('azami hız listede yoksa sırasına eklenir; boş ya da geçersizse tablo eskisi gibidir', () => {
     expect(kontrolSatirlari([30, 50, 70], p, 82).satirlar.map((r) => r.hiz)).toEqual([30, 50, 70, 82]); expect(kontrolSatirlari([80, 90], p, 82).satirlar[1].azamiMi).toBe(true)
+    const t = kontrolSatirlari([30, 50, 70], p, 82, '65').satirlar
+    expect(t.map((r) => [r.hiz, r.azamiMi, r.tavsiyeMi])).toEqual([[30, false, false], [50, false, false], [65, false, true], [70, false, false], [82, true, false]])
+    const ayni = kontrolSatirlari([30, 50], p, 82, 82).satirlar; expect(ayni).toHaveLength(3); expect(ayni[2]).toMatchObject({ azamiMi: true, tavsiyeMi: true })
+    // Azami hız olmadan da işaretlenir, marj sütunu çıkmaz
+    expect(kontrolSatirlari([30, 50], p, '', 50).satirlar[1]).toMatchObject({ tavsiyeMi: true, azamiMarj: undefined })
     for (const x of [undefined, '', 0, 'yok']) { const r = kontrolSatirlari([30, 50], p, x); expect(r.azami).toBeUndefined(); expect(r.satirlar.map((s) => [s.hiz, s.azamiMarj])).toEqual([[30, undefined], [50, undefined]]) }
   })
 })

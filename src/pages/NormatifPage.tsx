@@ -1,6 +1,9 @@
 /** 7. Normatif Kurallar: sürücü, yaya, yolcu, kurum ve kuruluş alt sayfaları (alt sayfa seçilmemişse hepsi). */
 import { Link, useParams } from 'react-router-dom'
 import { NORMATIF_ALT, NormatifPanel } from '@/components/NormatifPanel'
+import { ListeBaglantisi } from '@/components/ListeBaglantisi'
+import { kusurKimligi, kusurSozleri } from '@/lib/kusurMetinleri'
+import { useSettingsStore } from '@/store/settingsStore'
 import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import { useCaseStore } from '@/store/caseStore'
 import { PageHeader } from '@/ui/primitives'
@@ -10,12 +13,13 @@ const KIND = { surucu: 'suruculer', yaya: 'yayalar', yolcu: 'yolcular' } as cons
 export function NormatifPage() {
   const { kisi } = useParams()
   const c = useCaseStore((s) => s.caseData)
+  const ov = useSettingsStore((s) => s.settings.listOverrides)
   const alt = NORMATIF_ALT.find((x) => x.id === kisi)
   const sonraki = useSonrakiRaporBolumu(alt ? `/analiz/normatif/${alt.id}` : '/analiz/normatif')
   return (
     <div className="mx-auto max-w-7xl">
       <PageHeader title={`7. Normatif Kurallar${alt ? ` — ${alt.ad}` : ''}`} next={sonraki}
-        subtitle="Tarafların uyması gereken kuralları madde madde işaretleyin. İhlal puanları kazadan kaçınma senaryolarına ve kusur oranlarına aktarılır, rapora 7. bölüm olarak girer." />
+        subtitle={<>{kusurSozleri(ov, 'normatif-sayfa').aciklama}<ListeBaglantisi liste={kusurKimligi('normatif-sayfa')} /></>} />
       {(alt ? [alt] : NORMATIF_ALT).map(({ id, ad }) => {
         if (id === 'kurum' || id === 'kurulus') return <NormatifPanel key={id} kapsam="dosya" index={null} kurum={id} />
         const kayitlar = c[KIND[id]]

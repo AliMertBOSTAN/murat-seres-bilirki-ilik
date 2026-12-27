@@ -10,6 +10,8 @@ import { useSettingsStore } from '@/store/settingsStore'
 import { PageHeader, Field, TextInput, TextArea, Select, Badge, Segmented } from '@/ui/primitives'
 import { formatNumberTR } from '@/engine/excel-compat'
 import { CONSTANTS } from '@/content'
+import { ListeBaglantisi } from '@/components/ListeBaglantisi'
+import { kusurKimligi, kusurMetni, kusurSozleri } from '@/lib/kusurMetinleri'
 import { Link, useParams } from 'react-router-dom'
 import { surucuNormatifBagi, kisaMadde } from './normatifBag'
 import { KacinmaReportSection, kacinmaRaporBloklari, kacinmaRaporModeli } from './ReportSection'
@@ -33,7 +35,8 @@ export interface SurucuK { aldigiYol?: number | string; yolunZamani?: number | s
 interface KurumK { /** yoksa kurum */ tur?: 'kurum' | 'kurulus'; kurum?: string; sube?: string; zilyetlik?: string; temelKusur?: number | string; bilgiSuresi?: string; senaryoPuani?: number | null; senaryoIndex?: number; muteala?: string }
 export interface KacinmaData { yolHizi?: number | string; kavsakHizi?: number | string; suruculer?: SurucuK[]; yayalar?: SurucuK[]; yolcular?: SurucuK[]; kurumlar?: KurumK[] }
 
-const SENARYOLAR = (CONSTANTS as { kacinma: { senaryolar: string[]; kurumSenaryolar: { puan: number | string; ad: string; aciklama: string }[] } }).kacinma
+/** Kurum senaryolarının puanları (adları ve açıklamaları lib/kusurMetinleri'nden, kurum ve kuruluş için ayrı) */
+const KURUM_PUANLARI = (CONSTANTS as { kacinma: { kurumSenaryolar: { puan: number | string }[] } }).kacinma.kurumSenaryolar.map((s) => s.puan)
 
 const ALT_AD: Record<string, string> = { surucu: 'Sürücü', yaya: 'Yaya', yolcu: 'Yolcu', kurum: 'Kurum', kurulus: 'Kuruluş' }
 
@@ -46,6 +49,7 @@ function KacinmaPage() {
   const c = useCaseStore((s) => s.caseData)
   const setModuleData = useCaseStore((s) => s.setModuleData)
   const settings = useSettingsStore((s) => s.settings)
+  const ov = settings.listOverrides, sozler = kusurSozleri(ov, 'kacinma-sayfa')
   const data = (c.modules['kacinma-mutalaa'] ?? {}) as KacinmaData
   const suruculer: SurucuK[] = data.suruculer?.length ? data.suruculer : c.suruculer.map(() => ({}))
   const kurumlar: KurumK[] = data.kurumlar ?? []
@@ -62,7 +66,7 @@ function KacinmaPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader sheet="19" title={`Kazadan Kaçınma Senaryoları${alt ? ` — ${ALT_AD[alt]}` : ''}`} subtitle="Temel kusur puanı sürücünün normatif kural toplamından otomatik gelir; elle girilirse o kullanılır. İhlal edilen normatif maddeler eşlendikleri kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir (bilirkişi uygular). Kaçınma sonucu 10. Tespit, Kanaat ve Kusur Oranları sayfasına aktarılır." next={sonraki} />
+      <PageHeader sheet="19" title={`Kazadan Kaçınma Senaryoları${alt ? ` — ${ALT_AD[alt]}` : ''}`} subtitle={<>{sozler.aciklama}<ListeBaglantisi liste={kusurKimligi('kacinma-sayfa')} /></>} next={sonraki} />
       <div className="mb-4 grid gap-3 sm:grid-cols-4" data-rehber="kacinma-hizlar">
         <Field label="Yolun hızı (mahal) km" source="19!M8"><TextInput type="number" value={data.yolHizi ?? ''} onChange={(v) => save({ yolHizi: v })} placeholder={String(c.kazaYeri.azamiHiz ?? '')} /></Field>
         <Field label="Yolun kavşak hızı km" source="19!AB8"><TextInput type="number" value={data.kavsakHizi ?? ''} onChange={(v) => save({ kavsakHizi: v })} /></Field>
@@ -86,8 +90,8 @@ function KacinmaPage() {
             <Field label="Sürücü mütalaası" className="mt-3" source="19!G11"><TextArea value={s.muteala ?? ''} onChange={(v) => setS(i, { muteala: v })} /></Field>
             <NormatifOzet bag={baglar[i]} index={i} puanlar={s.senaryoPuanlari ?? []} onUygula={(p) => setS(i, { senaryoPuanlari: p })} />
             <div className="tablo-kap"><table className="mt-3 w-full text-sm">
-              <thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th className="py-1 pr-2">SN</th><th className="pr-2">Kaçınma manevrası</th><th className="pr-2">Puan (0–5)</th><th className="pr-2">Durum</th><th className="pr-2 text-right">Kusur</th><th className="pr-2">Normatif dayanak</th><th>Mütalaa</th></tr></thead>
-              <tbody>{SENARYOLAR.senaryolar.map((ad, k) => (
+              <thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th className="py-1 pr-2">SN</th><th className="pr-2">Kaçınma manevrası<ListeBaglantisi liste={kusurKimligi('senaryo', 'surucu')} /></th><th className="pr-2">Puan (0–5)</th><th className="pr-2">Durum</th><th className="pr-2 text-right">Kusur</th><th className="pr-2">Normatif dayanak</th><th>Mütalaa</th></tr></thead>
+              <tbody>{kusurMetni(settings.listOverrides, 'senaryo', 'surucu').map((ad, k) => (
                 <tr key={k} className="border-t border-krem-200 align-top">
                   <td className="py-1 pr-2">{k + 1}</td><td className="pr-2">{ad}</td>
                   <td className="pr-2"><Segmented options={['0', '1', '2', '3', '4', '5']} value={String(s.senaryoPuanlari?.[k] ?? 0)} onChange={(v) => { const p = [...(s.senaryoPuanlari ?? [0, 0, 0, 0, 0])]; p[k] = v === '' ? 0 : Number(v); setS(i, { senaryoPuanlari: p }) }} size="xs" /></td>
@@ -119,7 +123,7 @@ function KacinmaPage() {
       {(goster('kurum') || goster('kurulus')) && <section className="kart p-5" data-rehber="kacinma-kurum">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h3 className="text-lg font-semibold text-lacivert">Sorumlu {alt === 'kurum' ? 'kurum' : alt === 'kurulus' ? 'kuruluş' : 'kurum / kuruluş'} kaçınmaları</h3>
           <div className="flex gap-2">{(['kurum', 'kurulus'] as const).filter(goster).map((t) => <button key={t} className="btn-outline !py-1 text-xs" onClick={() => save({ kurumlar: [...kurumlar, { tur: t, bilgiSuresi: 'Belirsiz' }] })}>+ {ALT_AD[t]} ekle</button>)}</div></div>
-        {!kurumlar.some((k) => goster(k.tur ?? 'kurum')) && <p className="text-sm text-gri">Kayıt eklenmedi. Yol, işaretleme ya da bakım sorumluluğu incelenen belediye, müteahhit firma gibi kurumları buradan ekleyin.</p>}
+        {!kurumlar.some((k) => goster(k.tur ?? 'kurum')) && <p className="text-sm text-gri">{sozler.kurumBos}</p>}
         {kurumlar.map((k, i) => {
           if (!goster(k.tur ?? 'kurum')) return null
           const r = computeKurumKacinma({ temelKusur: Number(k.temelKusur), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
@@ -133,10 +137,11 @@ function KacinmaPage() {
               </div>
               <div className="mt-2 grid gap-2 sm:grid-cols-[9rem_1fr_auto]">
                 <Select aria-label="Kurum / kuruluş türü" options={[{ value: 'kurum', label: 'Kurum' }, { value: 'kurulus', label: 'Kuruluş' }]} value={k.tur ?? 'kurum'} onChange={(v) => setK(i, { tur: v === 'kurulus' ? 'kurulus' : 'kurum' })} />
-                <Select options={SENARYOLAR.kurumSenaryolar.map((s, j) => ({ value: String(j), label: `${s.puan} — ${s.ad}` }))} value={k.senaryoIndex !== undefined ? String(k.senaryoIndex) : ''} onChange={(v) => { const j = v === '' ? undefined : Number(v); setK(i, { senaryoIndex: j, senaryoPuani: j === undefined ? null : Number(SENARYOLAR.kurumSenaryolar[j].puan) || 0 }) }} placeholder="Kaçınma senaryosu" />
+                <Select options={kusurMetni(ov, 'kurum-senaryo', k.tur ?? 'kurum').map((ad, j) => ({ value: String(j), label: `${KURUM_PUANLARI[j]} — ${ad}` }))} value={k.senaryoIndex !== undefined ? String(k.senaryoIndex) : ''} onChange={(v) => { const j = v === '' ? undefined : Number(v); setK(i, { senaryoIndex: j, senaryoPuani: j === undefined ? null : Number(KURUM_PUANLARI[j]) || 0 }) }} placeholder="Kaçınma senaryosu" />
                 <div className="flex items-center gap-2 text-sm"><Badge tone="altin">AR = {formatNumberTR(r.AR, 1)}</Badge><Badge tone={r.durum === 'KAZADAN KAÇINMA' ? 'kirmizi' : 'gri'}>{r.durum || '—'}</Badge><Badge tone="cam">Kusur {formatNumberTR(r.kusur, 1)}</Badge></div>
               </div>
-              <TextArea className="mt-2" value={k.muteala ?? ''} onChange={(v) => setK(i, { muteala: v })} placeholder="Tehlike mütalaası (19!G88)" />
+              <p className="mt-1 text-[11px] text-gri" data-testid={`kurum-senaryo-${i}`}>{k.senaryoIndex !== undefined && kusurMetni(ov, 'kurum-senaryo-aciklama', k.tur ?? 'kurum')[k.senaryoIndex]}<ListeBaglantisi liste={kusurKimligi('kurum-senaryo', k.tur ?? 'kurum')} metin="senaryolar" /><ListeBaglantisi liste={kusurKimligi('kurum-senaryo-aciklama', k.tur ?? 'kurum')} metin="açıklamalar" /></p>
+              <TextArea className="mt-2" value={k.muteala ?? ''} onChange={(v) => setK(i, { muteala: v })} placeholder={sozler.kurumOrnek} />
               <p className="mt-1 text-[11px] text-amber-800">⚠ Kurum satırlarında puan anlamı sürücünün tersidir (0 = kaçınabilirdi, 5 = kaçınamazdı). {settings.duzeltmeler.kurumAnlam ? 'Düzeltilmiş anlam uygulanıyor.' : 'Kaynak tablodaki anlam uygulanıyor.'}</p>
             </div>
           )
@@ -170,8 +175,8 @@ function KisiKacinma({ tur, i, data, save }: { tur: Exclude<KacinmaKisi, 'surucu
       </div>
       <Field label={`${ALT_AD[tur]} mütalaası`} className="mt-3"><TextArea value={s.muteala ?? ''} onChange={(v) => set({ muteala: v })} /></Field>
       <div className="tablo-kap"><table className="mt-3 w-full text-sm">
-        <thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th className="py-1 pr-2">SN</th><th className="pr-2">Kaçınma manevrası</th><th className="pr-2">Puan (0–5)</th><th className="pr-2">Durum</th><th className="pr-2 text-right">Kusur</th><th>Mütalaa</th></tr></thead>
-        <tbody>{SENARYOLAR.senaryolar.map((ad, k) => (
+        <thead className="text-left text-xs uppercase tracking-wider text-gri"><tr><th className="py-1 pr-2">SN</th><th className="pr-2">Kaçınma manevrası<ListeBaglantisi liste={kusurKimligi('senaryo', tur)} /></th><th className="pr-2">Puan (0–5)</th><th className="pr-2">Durum</th><th className="pr-2 text-right">Kusur</th><th>Mütalaa</th></tr></thead>
+        <tbody>{kusurMetni(settings.listOverrides, 'senaryo', tur).map((ad, k) => (
           <tr key={k} className="border-t border-krem-200 align-top">
             <td className="py-1 pr-2">{k + 1}</td><td className="pr-2">{ad}</td>
             <td className="pr-2"><Segmented options={['0', '1', '2', '3', '4', '5']} value={String(s.senaryoPuanlari?.[k] ?? 0)} onChange={(v) => set({ senaryoPuanlari: dizi<number | null>(s.senaryoPuanlari, k, Number(v) || 0, 0) })} size="xs" /></td>
