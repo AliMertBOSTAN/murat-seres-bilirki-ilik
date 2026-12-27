@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import type { RaporBlok } from '../types'
+import { kacinmaTespitleri, kurumTemeli, tespitKusurlari } from '../kurum-tespit/kusur'
 import { kacinmaOlcusu, computeSurucuKacinma, computeKurumKacinma } from './compute'
 import { formatNumberTR } from '@/engine/excel-compat'
 import { kusurMetni, kusurSozleri } from '@/lib/kusurMetinleri'
@@ -46,8 +47,9 @@ export function kacinmaRaporVerisi(caseData: CaseData, settings: Settings) {
     return [{ key: `${tur}-${i}`, ad: `${i + 1}. ${tur === 'yaya' ? 'Yaya' : 'Yolcu'}`, i, s, r, dayanak: '', ozet: ` ${t(kayit.adSoyad)}${hiz}`, kusur: formatNumberTR(r.toplamKusur, 0),
       senaryolar: senaryoAdlari(tur).map((ad, k) => [`${k + 1}- ${ad}`, t(r.senaryolar[k]?.durum) || 'KAZADAN KAÇINAMAZ', formatNumberTR(Number(r.senaryolar[k]?.kusur || 0), 0), t(s.senaryoMutealalari?.[k])]) }]
   }))
+  const tespitler = kacinmaTespitleri(d.kurumlar ?? [], tespitKusurlari(caseData, settings))
   const kurumlar = (d.kurumlar ?? []).map((k, i) => {
-    const r = computeKurumKacinma({ temelKusur: Number(k.temelKusur), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
+    const r = computeKurumKacinma({ temelKusur: kurumTemeli(k, tespitler[i]), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
     return { i, k, r, ozet: ` ${t(k.kurum)} / ${t(k.sube)} — bilgi süresi ${t(k.bilgiSuresi)}, kusur ${formatNumberTR(r.kusur, 0)} (${r.durum})` }
   })
   return { baslik: kisiler.length ? sozler.raporBaslikTaraflar : sozler.raporBaslik, kisiler: [...suruculer, ...kisiler], kurumlar }

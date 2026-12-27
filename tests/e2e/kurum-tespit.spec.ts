@@ -35,3 +35,12 @@ test('telefonda sayfa yana taşmaz', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await hazirla(page); await doldur(page); await ekran(page, 'kt-telefon')
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
 })
+test('kurum → Suçun Nevi → Tespit, Kanaat: bilgiler taşınır, doldurulunca adıyla tabloya geçer', async ({ page }) => {
+  await hazirla(page); await doldur(page); await expect(page.getByTestId('tespit-kusur')).toContainText('Kusur puanı: 20'); await page.waitForTimeout(700)
+  const satir = page.getByLabel('Sorumluluk tablosu').getByRole('row').filter({ hasText: 'Örnek Belediyesi' })
+  await page.goto('/modul/sorumluluk'); await expect(satir).toHaveCount(0); await page.getByTestId('kusur-bekleyen').getByRole('link', { name: 'Örnek Belediyesi' }).click()
+  await expect(page.getByTestId('nevi-tespit')).toContainText('TT-2 Dur Levhası (eksik, 20 puan)'); await page.getByRole('group', { name: 'Soru 1', exact: true }).getByRole('button').first().click()
+  await ekran(page, 'kt-nevi'); await page.waitForTimeout(700)
+  await page.getByTestId('nevi-tespit').getByRole('link', { name: /^Tespit, Kanaat/ }).click()
+  await expect(satir).toHaveCount(1); await expect(satir.getByRole('cell').nth(2)).toHaveText('20'); await expect(page.getByTestId('kusur-bekleyen')).toHaveCount(0); await ekran(page, 'kt-kusur')
+})

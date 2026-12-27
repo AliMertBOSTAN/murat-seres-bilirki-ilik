@@ -4,6 +4,7 @@ import { KACINMA_ANAHTAR, normatifOzeti, type KacinmaKisi } from '@/modules/soru
 import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import type { ModuleDefinition, ModuleManifest } from '../types'
 import { aracFrenIzi, aracHizi } from '@/engine/aracOlcu'
+import { kacinmaTespitleri, kurumTemeli, tespitKusurlari } from '../kurum-tespit/kusur'
 import { kacinmaOlcusu, computeSurucuKacinma, computeKurumKacinma, KURUM_CARPANLARI } from './compute'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -53,6 +54,7 @@ function KacinmaPage() {
   const data = (c.modules['kacinma-mutalaa'] ?? {}) as KacinmaData
   const suruculer: SurucuK[] = data.suruculer?.length ? data.suruculer : c.suruculer.map(() => ({}))
   const kurumlar: KurumK[] = data.kurumlar ?? []
+  const tespitler = useMemo(() => kacinmaTespitleri(kurumlar, tespitKusurlari(c, settings)), [c, settings]) // eslint-disable-line react-hooks/exhaustive-deps
   const save = (patch: Partial<KacinmaData>) => setModuleData('kacinma-mutalaa', { ...data, suruculer, kurumlar, ...patch })
   const setS = (i: number, p: Partial<SurucuK>) => { const next = suruculer.map((s, j) => (j === i ? { ...s, ...p } : s)); save({ suruculer: next }) }
   const setK = (i: number, p: Partial<KurumK>) => { const next = kurumlar.map((k, j) => (j === i ? { ...k, ...p } : k)); save({ kurumlar: next }) }
@@ -126,13 +128,13 @@ function KacinmaPage() {
         {!kurumlar.some((k) => goster(k.tur ?? 'kurum')) && <p className="text-sm text-gri">{sozler.kurumBos}</p>}
         {kurumlar.map((k, i) => {
           if (!goster(k.tur ?? 'kurum')) return null
-          const r = computeKurumKacinma({ temelKusur: Number(k.temelKusur), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
+          const r = computeKurumKacinma({ temelKusur: kurumTemeli(k, tespitler[i]), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
           return (
             <div key={i} className="mb-3 rounded-lg border border-krem-200 p-3">
               <div className="grid gap-3 sm:grid-cols-4">
                 <Field label={k.tur === 'kurulus' ? 'Sorumlu kuruluş' : 'Sorumlu kurum'} source="19!J85"><TextInput value={k.kurum ?? ''} onChange={(v) => setK(i, { kurum: v })} /></Field>
                 <Field label="Şube / zilyetlik" source="19!J86, B87"><TextInput value={k.sube ?? ''} onChange={(v) => setK(i, { sube: v })} /></Field>
-                <Field label="Temel kusur O" source="19!O87 ← İŞRNK/BRYR"><TextInput type="number" value={k.temelKusur ?? ''} onChange={(v) => setK(i, { temelKusur: v })} /></Field>
+                <Field label="Temel kusur O" source="19!O87 ← İŞRNK/BRYR" hint={tespitler[i] ? `Boşsa ${k.tur === 'kurulus' ? 'Kuruluşlar' : 'Kurumlar'} tespitinden: ${formatNumberTR(tespitler[i]!.puan, 1)}` : undefined}><TextInput type="number" placeholder={tespitler[i] ? formatNumberTR(tespitler[i]!.puan, 1) : undefined} value={k.temelKusur ?? ''} onChange={(v) => setK(i, { temelKusur: v })} /></Field>
                 <Field label="Bilgi süresi" source="19!AQ86"><Select options={['Belirsiz', ...Object.keys(KURUM_CARPANLARI)]} value={k.bilgiSuresi ?? 'Belirsiz'} onChange={(v) => setK(i, { bilgiSuresi: v })} /></Field>
               </div>
               <div className="mt-2 grid gap-2 sm:grid-cols-[9rem_1fr_auto]">

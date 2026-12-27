@@ -734,6 +734,7 @@ function Katsayilar({ settings, update }: P) {
           <Toggle checked={settings.sorumluluk.carpanKullan} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, carpanKullan: v } })} label={<span className="text-xs">Suçun nevi çarpanı (AP7)</span>} />
           <Toggle checked={settings.sorumluluk.kdKullan} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, kdKullan: v } })} label={<span className="text-xs">Kusur değeri KD (AQ7)</span>} />
           <Toggle checked={settings.sorumluluk.siddetAgirlikli} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, siddetAgirlikli: v } })} label={<span className="text-xs">Şiddet ağırlıklı oran (AO7)</span>} />
+          <Field label="Kurum / kuruluş tespit katsayısı" hint="Tespit puanlarının toplamı bununla çarpılır; 0 yazılırsa orana etki etmez."><TextInput type="number" step="0.1" min={0} value={settings.sorumluluk.tespitKatsayisi} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, tespitKatsayisi: Math.max(0, Number(v) || 0) } })} /></Field>
         </div>
       </div>
       <div className="kart p-4 lg:col-span-2"><h3 className="mb-2 font-semibold text-lacivert">Güneş modülü — θ bantları ve varsayılanlar</h3>

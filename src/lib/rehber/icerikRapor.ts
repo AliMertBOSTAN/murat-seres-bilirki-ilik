@@ -98,7 +98,7 @@ export const RAPOR: RehberBolumu[] = [
     adimlar: [
       { hedef: 'main', baslik: 'Kurumu ekleyin', metin: '**+ Kurum ekle** ile yolun yapımından, bakımından ya da işaretlenmesinden sorumlu kurumu ekleyin ve **Kesim türü**nü seçin (T kavşak, viraj, yaya geçidi…). Veri Girişi ve kartlar bir tür gösteriyorsa düğme olarak önerilir.' },
       { hedef: 'main', baslik: 'İşaretlerin durumunu girin', metin: 'Seçtiğiniz kesim için zorunlu ve önerilen işaretler tablo olarak açılır. **Saha durumu**nu seçin; eksik ya da uygunsuzsa olasılık (O) ve şiddet (Ş) verin. Kartlardan gelen durumlar tablonun üstünde listelenir, siz uygulamadan yazılmaz.', ipucu: 'Bakılmayan işareti **Aranmadı** bırakın; eksik sayılmaz.' },
-      { hedef: 'main', baslik: 'Rapora ekleyin', metin: 'Mütalaa kendiliğinden hazırlanır, **Metni düzenle** ile değiştirebilirsiniz. Bölüm ancak üstteki **Bu bölümü rapora ekle** açıkken rapora girer; kapalıyken rapordaki numaralar atlamadan sürer.' },
+      { hedef: 'main', baslik: 'Rapora ekleyin', metin: 'Kalem puanlarının toplamı kusur puanıdır. Eklediğiniz kurum bilgileriyle **{menu:/modul/sucun-nevi}** sayfasına gelir; orada doldurulunca adıyla **{menu:/modul/sorumluluk}** tablosuna geçer. Mütalaa kendiliğinden hazırlanır, **Metni düzenle** ile değiştirebilirsiniz. Bölüm ancak üstteki **Bu bölümü rapora ekle** açıkken rapora girer; kapalıyken rapordaki numaralar atlamadan sürer.' },
     ],
   },
   {
@@ -129,7 +129,7 @@ export const RAPOR: RehberBolumu[] = [
   {
     id: 'sucun-nevi', grup: 'Rapor', baslik: 'Suçun Nevi ve Kaza Hareketleri', ozet: 'Her taraf için suçun nevi sorularını ve kaza hareketlerini puanlama.', yol: '/modul/sucun-nevi', modul: 'sorumluluk',
     adimlar: [
-      { hedef: '[data-rehber="nevi-taraflar"]', baslik: 'Tarafı seçin', metin: 'Sorular her taraf için ayrı cevaplanır. Önce buradan tarafı seçin.', ipucu: 'Taraf görünmüyorsa Veri Girişi\'nde sürücü ekleyin ya da kaçınma sayfasında sorumlu kurum tanımlayın.' },
+      { hedef: '[data-rehber="nevi-taraflar"]', baslik: 'Tarafı seçin', metin: 'Sorular her taraf için ayrı cevaplanır. Önce buradan tarafı seçin. Kurumlar ve Kuruluşlar sayfasında ekledikleriniz tespit bilgileriyle burada görünür; cevap girilince kusur oranları tablosuna geçer.', ipucu: 'Taraf görünmüyorsa Veri Girişi\'nde sürücü ekleyin ya da Kurumlar / Kuruluşlar sayfasında kurum ekleyin.' },
       { hedef: '[data-taraf-detay] details', baslik: 'Suçun nevi soruları', metin: 'Her soru için ölçekten bir değer seçin. Toplam puan ve karşılık geldiği sınıf başlıkta görünür.' },
       { hedef: '[data-taraf-detay] details + details', baslik: 'Kaza hareketleri', metin: 'Tarafın kaza öncesi ve kaza anındaki hareketlerini madde madde puanlayın, altından dayandığınız delil türünü işaretleyin. İki puanın ortalaması **{menu:/modul/sorumluluk}** sayfasındaki çarpanı belirler.' },
     ],
@@ -140,7 +140,7 @@ export const RAPOR: RehberBolumu[] = [
       { hedef: 'main header > div:last-child', baslik: 'Rapora ekle', metin: 'Bu bölüm rapora ancak **Rapora ekle** anahtarı açıkken girer. Oran ya da mütalaa girip anahtarı açmadıysanız sayfa sizi uyarır.' },
       { hedef: '[data-rehber="kusur-siddet"]', baslik: 'Kazanın şiddet düzeyi', metin: 'Kazanın ülke geneline göre ve oluşumuna göre şiddet düzeyini seçin (ölümlü, yaralamalı, maddi hasarlı…). İkisi seçilince karşılaştırması yanında görünür.' },
       { hedef: '[data-testid="kusur-tespitler"]', baslik: 'Tespitler', metin: 'Kartlarda ETKEN ve İNCELENMELİ çıkan maddeler mütalaalarıyla burada toplanır. Kanaatinizi yazarken elinizin altında durur; düzeltme kartın kendisinde yapılır.' },
-      { hedef: '[data-rehber="kusur-tablosu"]', baslik: 'Taraflar ve oranlar', metin: 'Her taraf için normatif puan, kaçınma puanı ve çarpandan bir **hesaplanan oran** çıkar. Hesap bilgi amaçlıdır: son oranı **Bilirkişi oranı** sütununa siz yazarsınız ya da **Hesaplanan oranları bilirkişi oranına aktar**\'a basarsınız.', ipucu: 'Bilirkişi oranlarının toplamı %100 olmalıdır; tamamlanınca ASLİ / TALİ kusur durumu bu oranlara göre belirlenir ve raporda kullanılır.' },
+      { hedef: '[data-rehber="kusur-tablosu"]', baslik: 'Taraflar ve oranlar', metin: 'Her taraf için normatif puan, kaçınma puanı ve çarpandan bir **hesaplanan oran** çıkar. Kurum ve kuruluşların puanı {menu:/modul/kurumlar} ve {menu:/modul/kuruluslar} sayfalarındaki tespitten gelir. Hesap bilgi amaçlıdır: son oranı **Bilirkişi oranı** sütununa siz yazarsınız ya da **Hesaplanan oranları bilirkişi oranına aktar**\'a basarsınız.', ipucu: 'Bilirkişi oranlarının toplamı %100 olmalıdır; tamamlanınca ASLİ / TALİ kusur durumu bu oranlara göre belirlenir ve raporda kullanılır.' },
       { hedef: '[data-rehber="kusur-tablosu"] tbody button', baslik: 'Tarafın ayrıntısı', metin: 'Tarafın adına basınca altında ayrıntısı açılır: kusur değeri, kanaat düzeltmesi, şiddet düzeyindeki etkenlik ve rapora giren **taraf mütalaası**. Listede olmayan bir tarafı **+ Taraf ekle** ile eklersiniz.' },
       { hedef: '[data-rehber="kusur-genel"]', baslik: 'Genel kanaat / mütalaa', metin: 'Bütün değerlendirmenin sonucunu buraya yazın; rapora kusur oranları tablosuyla birlikte girer.' },
     ],

@@ -3,6 +3,7 @@
  *
  *   N   normatif toplam            = (1 + KD)·ΣP                      (SRNK!AS47; uygulamada normatif listeler)
  *   S   kaçınma puanı              = Σ f(senaryo)·N / kurum: taban × bilgi süresi çarpanı   (SKKİ!AM20 / AR90)
+ *   Kurum / kuruluş tabanı boşsa Kurumlar / Kuruluşlar sayfasındaki tespitin kusur puanıdır (ΣO×Ş; modules/kurum-tespit/kusur)
  *   SN  suçun nevi                 = Σ 7 cevap (Evet 5 … Hayır 1)       (TKSR!AP20)
  *   KH  kaza hareketleri           = Σ 5 madde (1–5)                     (TKSR!AP87)
  *   Ç   çarpan                     = ORTALAMA(SN, KH) × 0,05             (TKSR!AR148 — Excel'de başvurular karışık, #57)
@@ -21,6 +22,8 @@ import type { Settings } from '@/store/settingsStore'
 import { hesaplaListe, normalizeVeri, seciliListeler, type NormatifKapsam } from '@/engine/normatif'
 import { computeKurumKacinma, computeSurucuKacinma, kacinmaOlcusu } from '@/modules/kacinma-mutalaa/compute'
 import type { KacinmaData } from '@/modules/kacinma-mutalaa'
+import { kacinmaTespitleri, tespitKusurlari, type TespitKusuru } from '@/modules/kurum-tespit/kusur'
+import { TARAF_AYARI } from '@/modules/kurum-tespit/veri'
 
 export const SR = content as unknown as SorumlulukIcerik
 export interface SorumlulukIcerik {
@@ -117,8 +120,10 @@ export interface Taraf {
   W: number; siddet: number | null; AA: number; X: number
   hesaplananOran: number; etiket: string; sonOran: number | null; sonEtiket: string
   dahil: boolean; uyarilar: string[]; girdi: TarafGirdi
+  /** Kurumlar / Kuruluşlar sayfasındaki tespit */ tespit?: TespitKusuru
+  /** tespitten geldi, Suçun Nevi ve Kaza Hareketleri'nde henüz cevap girilmedi: kusur tablosuna alınmaz */ bekliyor?: boolean
 }
-export interface SorumlulukSonuc { taraflar: Taraf[]; cikarilanlar: { key: string; ad: string; altBilgi: string }[]; agirlikli: boolean; sonOranToplam: number | null; sonOranTamam: boolean; uyarilar: string[]; ulkeEtiket: string; olusumEtiket: string; karsilastirma: string; /** iki düzey aynı mı */ siddetEsit: boolean }
+export interface SorumlulukSonuc { taraflar: Taraf[]; /** Suçun Nevi'de doldurulunca tabloya geçecek kurum / kuruluşlar */ bekleyenler: Taraf[]; cikarilanlar: { key: string; ad: string; altBilgi: string }[]; agirlikli: boolean; sonOranToplam: number | null; sonOranTamam: boolean; uyarilar: string[]; ulkeEtiket: string; olusumEtiket: string; karsilastirma: string; /** iki düzey aynı mı */ siddetEsit: boolean }
 
 export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSonuc {
   const ayar = settings.sorumluluk ?? SORUMLULUK_VARSAYILAN
@@ -143,13 +148,25 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
       kd, kdKaynak: num(girdi.kd) !== null ? 'elle' : no.kd !== null ? 'normatif listeden (1.SRC81 KD)' : '—', dahil: girdi.dahil ?? true, uyarilar: uy, girdi })
   })
   // Kurum / zilyet: S = taban × bilgi süresi çarpanı (SKKİ!AR90)
+  const tespitler = tespitKusurlari(c, settings), eslesen = kacinmaTespitleri(kac.kurumlar ?? [], tespitler)
+  const tespitMetni = (t: TespitKusuru) => `${TARAF_AYARI[t.taraf].menu} sayfasındaki tespit (${t.kalem} kalem)`
+  const puansizUyarisi = (t: TespitKusuru) => (t.puansiz ? [`${t.puansiz} uygunsuz kalemde olasılık ve şiddet girilmemiş; puana katılmadı (${TARAF_AYARI[t.taraf].menu}).`] : [])
   ;(kac.kurumlar ?? []).forEach((k, i) => {
-    const key = `kurum-${i}`, girdi = g(key), uy: string[] = []
-    const r = computeKurumKacinma({ temelKusur: num(k.temelKusur), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
-    if (num(k.temelKusur) === null) uy.push('Kurumun temel kusur puanı girilmemiş (Kazadan Kaçınma › Sorumlu kurum).')
+    const key = `kurum-${i}`, tespit = eslesen[i], elle = num(k.temelKusur), temel = elle ?? (tespit?.puan || null), uy: string[] = tespit && elle === null ? puansizUyarisi(tespit) : []
+    // Tespit tarafına girilenler, aynı ad sonradan kaçınma sayfasına da eklenince kaybolmaz
+    const girdi: TarafGirdi = tespit ? { ...g(tespit.key), ...g(key) } : g(key)
+    const r = computeKurumKacinma({ temelKusur: temel, bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
+    if (temel === null) uy.push('Kurumun temel kusur puanı yok: Kurumlar / Kuruluşlar sayfasında aynı adla tespit yapın ya da Kazadan Kaçınma › Sorumlu kurum bölümünde elle yazın.')
+    if (elle !== null && tespit?.puan) uy.push(`Kazadan Kaçınma'da elle yazılan temel kusur (${elle.toLocaleString('tr-TR')}) geçerli; tespitten gelen ${tespit.puan.toLocaleString('tr-TR')} puan için oradaki kutuyu boşaltın.`)
     ham.push({ key, tur: 'kurum', cins: k.tur === 'kurulus' ? 'kurulus' : 'kurum', ad: String(k.kurum ?? '').trim() || `${i + 1}. ${k.tur === 'kurulus' ? 'Kuruluş' : 'Kurum'}`, altBilgi: [k.sube, k.zilyetlik].filter(Boolean).join(' · ') || (k.tur === 'kurulus' ? 'Sorumlu kuruluş' : 'Sorumlu kurum / zilyet'),
-      N: num(k.temelKusur), S: r.AR, Skaynak: `Taban ${num(k.temelKusur) ?? '—'} × bilgi süresi (${k.bilgiSuresi || 'Belirsiz'})`,
-      kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : 'yok (Excel: kurumlarda KD yok)', dahil: girdi.dahil ?? true, uyarilar: uy, girdi })
+      N: temel, S: r.AR, Skaynak: `Taban ${temel?.toLocaleString('tr-TR') ?? '—'}${tespit?.puan && elle === null ? ` (${tespitMetni(tespit)})` : ''} × bilgi süresi (${k.bilgiSuresi || 'Belirsiz'})`,
+      kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : 'yok (Excel: kurumlarda KD yok)', dahil: girdi.dahil ?? true, uyarilar: uy, girdi, ...(tespit ? { tespit } : {}) })
+  })
+  // Kaçınma sayfasında olmayan kurum / kuruluş: tespit puanı doğrudan S olur; Suçun Nevi'de doldurulana kadar tabloya girmez
+  tespitler.filter((t) => !eslesen.includes(t)).forEach((t) => {
+    const girdi = g(t.key), dolu = doluMu(girdi.sucunNevi ?? []) || doluMu(Object.values(girdi.kazaHareketi ?? {}))
+    ham.push({ key: t.key, tur: 'kurum', cins: t.taraf, ad: t.ad, altBilgi: t.birim || (t.taraf === 'kurulus' ? 'Sorumlu kuruluş' : 'Sorumlu kurum'), N: t.puan, S: t.puan, Skaynak: tespitMetni(t),
+      kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : 'yok (Excel: kurumlarda KD yok)', dahil: girdi.dahil ?? true, uyarilar: t.puan ? puansizUyarisi(t) : [`Tespitte puan yok: ${TARAF_AYARI[t.taraf].menu} sayfasında uygunsuz kalemlere olasılık ve şiddet girin.`], girdi, tespit: t, bekliyor: !dolu })
   })
   // Yayalar: Excel KNAT'ta yaya satırı yok — kaçınma senaryoları puanlandıysa kaçınma puanı, yoksa normatif (YYNK) toplamı S olur
   c.yayalar.forEach((y, i) => {
@@ -174,7 +191,7 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
   const cikSet = new Set(veri.cikarilanlar ?? [])
   const cikarilanlar = ham.filter((t) => cikSet.has(t.key)).map((t) => ({ key: t.key, ad: t.ad, altBilgi: t.altBilgi }))
   const sinifAdlari = kusurMetni(settings.listOverrides, 'nevi-sinif')
-  const tam = ham.filter((t) => !cikSet.has(t.key)).map((t) => {
+  const hepsi = ham.filter((t) => !cikSet.has(t.key)).map((t) => {
     const sn = doluMu(t.girdi.sucunNevi ?? []) ? topla(t.girdi.sucunNevi ?? []) : null
     const kh = doluMu(Object.values(t.girdi.kazaHareketi ?? {})) ? topla(Object.values(t.girdi.kazaHareketi ?? {})) : null
     const carpan = ayar.carpanKullan ? carpanHesapla(sn, kh, ayar.carpanKatsayisi) : 0
@@ -182,6 +199,8 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
     const AA = t.dahil ? kanaatPuani(t.S, ayar.kdKullan ? t.kd : null, carpan, W) : 0
     return { ...t, sn, kh, carpan, sinif: sinifBul(sn, sinifAdlari)?.ad ?? null, W, siddet: num(t.girdi.siddet), AA }
   })
+  const tam = hepsi.filter((t) => !t.bekliyor)
+  const bekleyenler: Taraf[] = hepsi.filter((t) => t.bekliyor).map((t) => ({ ...t, X: 0, hesaplananOran: 0, etiket: '', sonOran: null, sonEtiket: '' }))
   const uyarilar: string[] = []
   const aktif = tam.filter((t) => t.dahil && t.AA > 0)
   const agirlikli = ayar.siddetAgirlikli && aktif.length > 0 && aktif.every((t) => t.siddet !== null && t.siddet > 0)
@@ -201,5 +220,5 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
   const sE = (v: unknown) => { const n = num(v); return n !== null && n >= 1 && n <= 5 ? siddetAdlari[n - 1] : '' }
   const u = num(veri.ulkeSiddet), o = num(veri.olusumSiddet)
   const karsilastirma = u === null || o === null ? '' : u === o ? sonuclar[0] : u > o ? sonuclar[1] : sonuclar[2]
-  return { taraflar, cikarilanlar, agirlikli, sonOranToplam, sonOranTamam, uyarilar, ulkeEtiket: sE(u), olusumEtiket: sE(o), karsilastirma, siddetEsit: u !== null && u === o }
+  return { taraflar, bekleyenler, cikarilanlar, agirlikli, sonOranToplam, sonOranTamam, uyarilar, ulkeEtiket: sE(u), olusumEtiket: sE(o), karsilastirma, siddetEsit: u !== null && u === o }
 }

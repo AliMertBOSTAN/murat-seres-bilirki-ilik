@@ -3,7 +3,7 @@
  *  - Puan = olasılık × şiddet; yalnız eksik ya da uygunsuz kaydedilen, kapsamdaki kalemde. "Mevcut" kalem puan almaz, "Aranmadı" ya da
  *    boş kalem eksik sayılmaz, ayrıca bildirilir (Excel ikisini de eksik / puanlı sayıyordu).
  *  - Düzey ve kademe tek skaladan (veri.ts › BANTLAR, KADEMELER). 4. kademe yalnız girilen sayım / kaza sayısı eşiği aşarsa.
- * Kusur oranı ya da hukuki sonuç üretmez.
+ * Mütalaa kusur oranı ya da hukuki sonuç bildirmez; kalem puanlarının toplamı kusur oranları hesabına girer (kusur.ts).
  */
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'

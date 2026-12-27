@@ -77,5 +77,6 @@ export const suretIcin = (c: CaseData): CaseData => {
   let s: CaseData = t.rapor?.tutanak !== undefined ? t : { ...t, rapor: { ...(t.rapor ?? { bolumler: {}, haricKartlar: [] }), tutanak: false } }
   // Bölüm numaraları rapordaki sıraya göre verilmeden önce alınmış kopya o günkü numaralarla kalır
   if (!s.rapor?.numaralama) s = { ...s, rapor: { ...(s.rapor ?? { bolumler: {}, haricKartlar: [] }), numaralama: 'eski' } }
+  if (s.rapor?.tespitKusuru === undefined) s = { ...s, rapor: { ...s.rapor!, tespitKusuru: false } }
   return s.rapor?.durumKurali ? s : { ...s, rapor: { ...(s.rapor ?? { bolumler: {}, haricKartlar: [] }), durumKurali: 'inceleme' } }
 }

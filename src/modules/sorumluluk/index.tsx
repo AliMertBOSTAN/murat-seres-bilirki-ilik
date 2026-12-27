@@ -1,6 +1,7 @@
 /** Kusur Oranları ve Mütalaa modülü (eski adı: Sorumluluk Puanlaması) — bilirkişi incelemesi ve oran (Trafik Kazası Bilirkişiliği 001.xlsb: TKSR / SKKİ / KŞDZ / KNAT). */
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { TARAF_AYARI } from '../kurum-tespit/veri'
 import type { ModuleDefinition, ModuleManifest } from '../types'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -124,23 +125,41 @@ function NeviDetay({ t }: { t: Taraf }) {
   )
 }
 
+const TARAF_SIRASI: Record<Taraf['tur'], number> = { surucu: 0, kurum: 1, yaya: 2, ek: 3 }
+/** Kurumlar / Kuruluşlar sayfasında girilenlerin özeti */
+function TespitBilgisi({ t }: { t: Taraf }) {
+  const x = t.tespit!, a = TARAF_AYARI[x.taraf]
+  return (
+    <div className="mb-4 rounded-lg bg-krem/60 p-3 text-xs" data-testid="nevi-tespit">
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-2"><b className="text-lacivert">{a.menu} sayfasındaki tespit</b><Link className="text-camgobegi underline" to={a.yol}>Tespiti aç</Link></div>
+      <p>{a.secim}: <b>{x.turler.join(', ') || 'seçilmedi'}</b>{x.birim ? ` · Birim: ${x.birim}` : ''} · Kusur puanı: <b>{f(x.puan)}</b></p>
+      {x.kalemler.length > 0 && <p className="mt-1">Eksik ya da uygunsuz: {x.kalemler.join('; ')}</p>}
+      <p className="mt-1 text-gri">{t.bekliyor ? <>Aşağıda en az bir cevap girilince bu {a.kisi.toLocaleLowerCase('tr-TR')} adıyla <b>Tespit, Kanaat ve Kusur Oranları</b> tablosuna geçer.</> : <><Link className="text-camgobegi underline" to="/modul/sorumluluk">Tespit, Kanaat ve Kusur Oranları</Link> tablosunda.</>}</p>
+    </div>
+  )
+}
+
 /** Suçun Nevi ve Kaza Hareketleri */
 function SucunNeviPage() {
   const sonraki = useSonrakiRaporBolumu(SUCUN_NEVI_YOLU)
   const c = useCaseStore((s) => s.caseData)
   const settings = useSettingsStore((s) => s.settings)
   const r = useMemo(() => sorumlulukHesapla(c, settings), [c, settings])
-  const [acik, setAcik] = useState<string | null>(null)
-  const t = r.taraflar.find((x) => x.key === acik) ?? r.taraflar[0]
+  // Kurumlar / Kuruluşlar sayfasından gelindiyse (?taraf=…) o taraf açılır; bekleyenler burada doldurulunca kusur tablosuna geçer
+  const [sp] = useSearchParams()
+  const [acik, setAcik] = useState<string | null>(sp.get('taraf'))
+  const taraflar = [...r.taraflar, ...r.bekleyenler].sort((a, b) => TARAF_SIRASI[a.tur] - TARAF_SIRASI[b.tur])
+  const t = taraflar.find((x) => x.key === acik || (!!x.tespit && x.tespit.ids.some((id) => `tespit-${id}` === acik))) ?? taraflar[0]
   return (
     <div className="mx-auto max-w-7xl">
       <PageHeader sheet="TKSR" title="Suçun Nevi ve Kaza Hareketleri" next={sonraki} subtitle={<>{kusurSozleri(settings.listOverrides, 'nevi-sayfa').aciklama}<ListeBaglantisi liste={kusurKimligi('nevi-sayfa')} /></>} />
-      {!t ? <p className="kart p-4 text-sm text-gri">Taraf yok: Veri Girişi'nde sürücü ekleyin ya da Kazadan Kaçınma sayfasında sorumlu kurum tanımlayın.</p> : <>
+      {!t ? <p className="kart p-4 text-sm text-gri">Taraf yok: Veri Girişi'nde sürücü ekleyin ya da Kurumlar / Kuruluşlar sayfasında kurum ekleyin.</p> : <>
         <div className="seg mb-4 !flex-wrap" role="group" aria-label="Taraf" data-rehber="nevi-taraflar">
-          {r.taraflar.map((x) => <button key={x.key} type="button" aria-pressed={x.key === t.key} onClick={() => setAcik(x.key)}>{x.ad} <span className="text-[10px] opacity-70">{x.altBilgi}</span></button>)}
+          {taraflar.map((x) => <button key={x.key} type="button" aria-pressed={x.key === t.key} onClick={() => setAcik(x.key)}>{x.ad} <span className="text-[10px] opacity-70">{x.altBilgi}</span></button>)}
         </div>
         <section className="kart p-4" key={t.key}>
           <h3 className="mb-3 font-semibold text-lacivert">{t.ad} <span className="text-xs font-normal text-gri">{t.altBilgi}</span></h3>
+          {t.tespit && <TespitBilgisi t={t} />}
           <NeviDetay t={t} />
         </section>
       </>}
@@ -213,7 +232,7 @@ function SorumlulukPage() {
         <Field liste={kusurKimligi('siddet')} label={rm.ulke} source="KNAT!AR7"><Select options={siddetSecenek} value={veri.ulkeSiddet ? String(veri.ulkeSiddet) : ''} onChange={(v) => kaydet({ ulkeSiddet: v ? Number(v) : null })} /></Field>
         <Field liste={kusurKimligi('siddet')} label={rm.olusum} source="KNAT!AS7"><Select options={siddetSecenek} value={veri.olusumSiddet ? String(veri.olusumSiddet) : ''} onChange={(v) => kaydet({ olusumSiddet: v ? Number(v) : null })} /></Field>
         <div className="self-end text-xs">{r.karsilastirma ? <Badge tone={r.siddetEsit ? 'yesil' : 'altin'}>{r.karsilastirma}</Badge> : <span className="text-gri">İki şiddet düzeyi seçilince karşılaştırılır (KNAT!X20).</span>}<ListeBaglantisi liste={kusurKimligi('siddet-sonuc')} />
-          <div className="mt-1 text-gri">Veriler: <Link className="text-camgobegi underline" to="/analiz/normatif">Normatif Kurallar</Link> · <Link className="text-camgobegi underline" to="/modul/kacinma">Kazadan Kaçınma</Link></div></div>
+          <div className="mt-1 text-gri">Veriler: <Link className="text-camgobegi underline" to="/analiz/normatif">Normatif Kurallar</Link> · <Link className="text-camgobegi underline" to="/modul/kacinma">Kazadan Kaçınma</Link>{Object.values(TARAF_AYARI).filter((t) => settings.enabledModules.includes(t.modul)).map((t) => <span key={t.modul}> · <Link className="text-camgobegi underline" to={t.yol}>{t.menu}</Link></span>)}</div></div>
       </div>
 
       <Tespitler />
@@ -226,7 +245,8 @@ function SorumlulukPage() {
             <Select className="!w-auto !py-1 !text-xs" value="" onChange={(v) => { if (!v) return; if (v.startsWith('geri:')) geriEkle(v.slice(5)); else ekle(v as EkTaraf['tur']) }} placeholder="+ Taraf ekle" options={tarafSecenekleri} aria-label="Taraf ekle" />
           </div>
         </div>
-        {!r.taraflar.length ? <p className="text-sm text-gri">Taraf yok: Veri Girişi'nde sürücü ekleyin, Kazadan Kaçınma modülünde sorumlu kurum tanımlayın ya da "+ Taraf ekle".</p> : (
+        {r.bekleyenler.length > 0 && <p className="mb-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900" data-testid="kusur-bekleyen">Suçun Nevi ve Kaza Hareketleri doldurulunca tabloya geçecek: {r.bekleyenler.map((t, i) => <span key={t.key}>{i ? ', ' : ''}<Link className="font-semibold underline" to={`${SUCUN_NEVI_YOLU}?taraf=${encodeURIComponent(t.key)}`}>{t.ad}</Link></span>)}</p>}
+        {!r.taraflar.length ? <p className="text-sm text-gri">Taraf yok: Veri Girişi'nde sürücü ekleyin, Kurumlar ya da Kuruluşlar sayfasında tespit yapın ya da "+ Taraf ekle".</p> : (
           <div className="tablo-kap"><table className="w-full text-xs" aria-label="Sorumluluk tablosu">
             <thead><tr className="text-left text-gri [&>th]:px-1.5 [&>th]:py-1">
               <th>Taraf</th><th className="text-right">N</th><th className="text-right">S</th><th className="text-right">KD</th><th className="text-right">Suçun nevi</th><th className="text-right">Ç</th><th className="text-right">W</th><th className="text-right">Kanaat puanı</th><th className="text-right">Şiddet</th><th className="text-right">Hesaplanan %</th><th>Hesaplanan durum</th><th className="text-right">Bilirkişi %</th><th>Son durum</th><th />

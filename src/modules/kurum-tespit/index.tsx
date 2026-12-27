@@ -24,6 +24,7 @@ function Kayit({ taraf, r, i, settings, onYaz, onSil }: { taraf: TespitTarafi; r
   const c = useCaseStore((s) => s.caseData), all = useAllResults()
   const [hepsi, setHepsi] = useState(false)
   const a = TARAF_AYARI[taraf], x = tespitHesapla(r, settings, taraf, yerlesimDisiMi(c)), t = turler(settings, taraf), durum = durumAdlari(settings), ger = gereklilikAdlari(settings), b = bantlar(settings), kd = kademeler(settings)
+  const toplam = x.satirlar.reduce((n, y) => n + (y.puan ?? 0), 0) * settings.sorumluluk.tespitKatsayisi
   const tur = t.find((y) => y.id === r.tur), e = esikler(settings)
   const yazKalem = (id: string, p: Partial<KalemKaydi>) => {
     const y = { ...(r.kalemler?.[id] ?? {}), ...p }
@@ -99,6 +100,7 @@ function Kayit({ taraf, r, i, settings, onYaz, onSil }: { taraf: TespitTarafi; r
             {x.enYuksek ? <><p><span className={`mr-2 inline-block rounded px-2 py-0.5 font-semibold ${BANT_RENK[x.bant]}`}>{x.enYuksek}</span>{b[x.bant].ad}</p><p className="mt-1 text-xs text-gri">{b[x.bant].anlam} Ortalama puan {x.ort!.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}.</p></> : <p className="text-gri">Henüz puan yok.</p>}
             {x.kademe && <p className="mt-2 text-sm">{kd.find((y) => y.no === x.kademe)!.ad}</p>}
             {x.proje.length > 0 && <p className="mt-2 text-sm">{kd[3].ad}: {x.proje.join('; ')}</p>}
+            <p className="mt-2 border-t border-krem-200 pt-2 text-sm" data-testid="tespit-kusur">Kusur puanı: <b>{toplam.toLocaleString('tr-TR')}</b> <span className="text-xs text-gri">(kalem puanlarının toplamı)</span>{settings.enabledModules.includes('sorumluluk') && <Link className="btn-outline mt-2 !py-1 text-xs" to={`/modul/sucun-nevi?taraf=tespit-${r.id}`}>Suçun Nevi ve Kaza Hareketleri →</Link>}</p>
             <p className="mt-2 text-xs"><ListeBaglantisi liste={kusurKimligi('tespit-kademe')} metin="kademeler" /><ListeBaglantisi liste={kusurKimligi('tespit-bant')} metin="düzeyler" /></p>
           </div>
           <div>
