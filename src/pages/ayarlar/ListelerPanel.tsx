@@ -139,7 +139,7 @@ function ListeDuzenle({ k, settings, update }: { k: ListeKaydi; settings: Settin
   )
 }
 
-/** 7–10. bölüm metinleri: aynı listenin sürücü, yaya, yolcu, kurum ve kuruluş karşılıkları arasında geçiş */
+/** Kurumlar'dan Kusur Oranları'na kadarki bölüm metinleri: aynı listenin sürücü, yaya, yolcu, kurum ve kuruluş karşılıkları arasında geçiş */
 function TarafSekmeleri({ k, settings }: { k: ListeKaydi; settings: Settings }) {
   return (
     <div className="seg mt-3 !flex-wrap" role="tablist" aria-label="Taraf" data-testid="taraf-sekmeleri">

@@ -195,7 +195,7 @@ function KisiKacinma({ tur, i, data, save }: { tur: Exclude<KacinmaKisi, 'surucu
 /** Sürücünün normatif ihlalleri ve kaçınma senaryolarına dağılımı (öneri bilirkişi onayıyla uygulanır) */
 function NormatifOzet({ bag, index, puanlar, onUygula }: { bag: ReturnType<typeof surucuNormatifBagi> | undefined; index: number; puanlar: (number | null)[]; onUygula: (p: number[]) => void }) {
   if (!bag || !bag.ihlaller.length) return (
-    <p className="mt-3 rounded-lg bg-krem/60 px-3 py-2 text-xs text-gri" data-testid={`kacinma-normatif-yok-${index}`}>Bu sürücü için normatif kural ihlali işaretlenmemiş. <Link className="text-camgobegi underline" to={`/analiz/normatif/surucu#normatif-surucu-${index}`}>7. Normatif Kurallar › Sürücü</Link> doldurulunca ihlal puanları kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir.</p>
+    <p className="mt-3 rounded-lg bg-krem/60 px-3 py-2 text-xs text-gri" data-testid={`kacinma-normatif-yok-${index}`}>Bu sürücü için normatif kural ihlali işaretlenmemiş. <Link className="text-camgobegi underline" to={`/analiz/normatif/surucu#normatif-surucu-${index}`}>Normatif Kurallar › Sürücü</Link> doldurulunca ihlal puanları kaçınma senaryolarına dağıtılır ve senaryo puanı önerilir.</p>
   )
   const oneriler = bag.senaryolar.map((s, k) => s.oneri ?? Number(puanlar[k] ?? 0))
   const farkli = bag.senaryolar.some((s, k) => s.oneri !== null && s.oneri !== Number(puanlar[k] ?? 0))

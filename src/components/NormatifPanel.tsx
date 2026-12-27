@@ -112,7 +112,7 @@ function ListeBolumu({ cins, liste, kayit, yolHizi, aracHiz, onChange, onRemove,
   )
 }
 
-/** 7. bölümün alt modülleri (menü sırası). Kurum ve kuruluş, yol ve çevre listelerini paylaşır: pano sahibi kuruluşlar (elektrik, PTT) ayrı, gerisi kurum. */
+/** Normatif Kurallar'ın alt modülleri (menü sırası). Kurum ve kuruluş, yol ve çevre listelerini paylaşır: pano sahibi kuruluşlar (elektrik, PTT) ayrı, gerisi kurum. */
 export const NORMATIF_ALT = [
   { id: 'surucu', ad: 'Sürücü' }, { id: 'yaya', ad: 'Yaya' }, { id: 'yolcu', ad: 'Yolcu' }, { id: 'kurum', ad: 'Kurum' }, { id: 'kurulus', ad: 'Kuruluş' },
 ] as const

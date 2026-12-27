@@ -1,4 +1,4 @@
-/** 22.12.2026 test geri bildirimi: kişi kartları, menü 7–11, normatif / kaçınma alt bölümleri */
+/** 22.12.2026 test geri bildirimi: kişi kartları, menü 7–13, normatif / kaçınma alt bölümleri */
 import { describe, expect, it } from 'vitest'
 import { ALL_FACTORS, INPUT_FIELDS } from '@/content'
 import { evaluateAll, keyOf } from '@/engine/selectors'
@@ -58,11 +58,11 @@ describe('kişi kartının bölümleri', () => {
   })
 })
 
-describe('menü 7–11 ve alt bölümler', () => {
+describe('menü 7–13 ve alt bölümler', () => {
   it('sıra, numara ve alt modüller', () => {
     const m = raporMenusu(dosya(), DEFAULT_SETTINGS)
     const ana = m.filter((x) => /^\d/.test(x.label)).map((x) => x.label)
-    expect(ana.slice(6)).toEqual(['7. Normatif Kurallar', '8. Kazadan Kaçınma Senaryoları', '9. Suçun Nevi ve Kaza Hareketleri', '10. Tespit, Kanaat ve Kusur Oranları', '11. Ek Bilirkişiler'])
+    expect(ana.slice(6)).toEqual(['7. Kurumlar', '8. Kuruluşlar', '9. Normatif Kurallar', '10. Kazadan Kaçınma Senaryoları', '11. Suçun Nevi ve Kaza Hareketleri', '12. Tespit, Kanaat ve Kusur Oranları', '13. Ek Bilirkişiler'])
     for (const y of ['/analiz/normatif/', '/modul/kacinma/']) expect(m.filter((x) => x.to.startsWith(y)).map((x) => x.label)).toEqual(['Sürücü', 'Yaya', 'Yolcu', 'Kurum', 'Kuruluş'])
   })
   it('normatif bölümleri raporda yaya kartlarından sonra', () => {

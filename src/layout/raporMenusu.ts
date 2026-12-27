@@ -1,12 +1,14 @@
 /**
  * Rapor bölümlerinin menü sırası ve numarası — sol menü ile sayfalardaki "sonraki bölüm" düğmeleri aynı listeyi kullanır.
  * Sıra rapordaki sıradır: Açıklamalar → 1. Yer ve zaman → 2. Yol ve çevre → 3. Araçlar (alt: araç ek tespitleri) →
- * 4. Sürücüler → 5. Yolcular → 6. Yayalar → 7. Normatif Kurallar → 8. Kazadan Kaçınma Senaryoları → (yönetici bölümleri) →
- * 9. Suçun Nevi ve Kaza Hareketleri → 10. Tespit, Kanaat ve Kusur Oranları → 11. Ek Bilirkişiler → Sonuç Özeti.
+ * 4. Sürücüler → 5. Yolcular → 6. Yayalar → 7. Kurumlar → 8. Kuruluşlar → 9. Normatif Kurallar → 10. Kazadan Kaçınma Senaryoları →
+ * (yönetici bölümleri) → 11. Suçun Nevi ve Kaza Hareketleri → 12. Tespit, Kanaat ve Kusur Oranları → 13. Ek Bilirkişiler → Sonuç Özeti.
+ * Numara sıradan verilir: kapatılan modülün ardındakiler kayar. Raporda yalnız rapora giren bölümler sayılır (lib/raporNumara).
  */
 import { EK_BILIRKISI_YOLU } from '@/lib/ekBilirkisi'
 import { GROUP_META } from '@/content'
 import { groupBase } from '@/engine/routes'
+import { TARAF_AYARI } from '@/modules/kurum-tespit/veri'
 import { tutanakMi, tutanakYoluAcik } from '@/lib/raporTuru'
 import type { CaseData } from '@/model/case'
 import { useCaseStore } from '@/store/caseStore'
@@ -40,6 +42,7 @@ export function raporMenusu(c: CaseData, settings: Ayarlar): NavItem[] {
   const numarali: NavItem[] = [
     { to: '/analiz/yer-istatistik', label: 'Kazanın Yeri, Zamanı ve İstatistik' },
     ...MENU_GRUPLARI.map((x) => groupItem(x.g, x.ad, x.alt)).filter((x): x is NavItem => !!x),
+    ...Object.values(TARAF_AYARI).filter((t) => settings.enabledModules.includes(t.modul)).map((t) => ({ to: t.yol, label: t.menu })),
     { to: NORMATIF_YOLU, label: 'Normatif Kurallar' }, ...altlar(NORMATIF_YOLU),
     ...(settings.enabledModules.includes('kacinma-mutalaa') ? [{ to: KACINMA_YOLU, label: 'Kazadan Kaçınma Senaryoları' }, ...altlar(KACINMA_YOLU)] : []),
     // Yöneticinin bilgi bankasına eklediği bölümler (Ayarlar › Bilgi Bankası › Bölümler)

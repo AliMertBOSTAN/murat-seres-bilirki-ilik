@@ -14,7 +14,7 @@ const SECTION: Record<string, string> = {
   engine: 'Genel › Motor', summaryScope: 'Genel › Sonuç özeti kapsamı', showDrafts: 'Genel › Taslakları göster', showLegacy: 'Genel › v1 kartları', showExcelRefs: 'Genel › Excel izleri',
   entityLimit: 'Genel › Varlık üst sınırı', enabledModules: 'Modüller', reportAranmadi: 'Genel › Aranmadı kartları', reportShowDrafts: 'Genel › Taslak kartlar raporda', numberingScheme: 'Numaralandırma', iletisim: 'Genel › İletişim (giriş ekranı)', adres: 'Genel › Kaza yeri adresi ve konum',
   duzeltmeler: 'Tutarsızlık düzeltmeleri', gunes: 'Katsayılar › Güneş modülü', gfh: 'Katsayılar › Görüş – Fren izi – Hız modülü', sorumluluk: 'Katsayılar › Kusur Oranları ve Mütalaa', istatistikRisk: 'Katsayılar › İstatistik ve Risk', iz: 'Katsayılar › İz Analizi', kavsak: 'Katsayılar › Kavşak Analizi', kacinmaEslesme: 'Katsayılar › Kazadan Kaçınma normatif eşlemesi', ayna: 'Katsayılar › Ayna Görüş Analizi', knownModules: 'Modüller (görülen)', contentOverrides: 'Etken', listOverrides: 'Liste', textOverrides: 'Hukuki metin', reportMetaOverrides: 'Rapor meta',
-  hasar: 'Katsayılar › Araç Hasar Şeması', elleEklenenler: 'Listeler › Elle eklenen tespit ve tedbirleri kim görür',
+  hasar: 'Katsayılar › Araç Hasar Şeması', kurumTespit: 'Katsayılar › Kurumlar ve Kuruluşlar tespiti', elleEklenenler: 'Listeler › Elle eklenen tespit ve tedbirleri kim görür',
   evidenceOverrides: 'Delil kodu', profileOverrides: 'Kural profili', customFactors: 'Yeni etken', removedFactors: 'Kaldırılan etken', customGroups: 'Yeni bölüm', normatifOverrides: 'Normatif kurallar',
 }
 
@@ -68,7 +68,7 @@ export function diffSettings(base: Settings, next: Settings): ChangeItem[] {
       const ao = a as Record<string, unknown>, bo = b as Record<string, unknown>
       for (const sub of new Set([...Object.keys(ao), ...Object.keys(bo)])) {
         if (eq(ao[sub], bo[sub])) continue
-        const name = k === 'contentOverrides' ? factorTitle(sub) : k === 'profileOverrides' ? sub : k === 'hasar' ? (sub === 'pay' ? 'parça payları' : 'hasar ağırlıkları') : (GROUP_TITLES[sub] ?? sub)
+        const name = k === 'contentOverrides' ? factorTitle(sub) : k === 'profileOverrides' ? sub : k === 'hasar' ? (sub === 'pay' ? 'parça payları' : 'hasar ağırlıkları') : k === 'kurumTespit' ? ({ kurum: 'kurum kalemleri', kurulus: 'kuruluş kalemleri', esik: 'proje eşikleri' }[sub] ?? sub) : (GROUP_TITLES[sub] ?? sub)
         out.push({ key: `${k}.${sub}`, label: blokEtiketi(k, sub) ?? `${sec}: ${name}`, kind: k.endsWith('Overrides') ? 'değişti' : kindOf(ao[sub], bo[sub]) })
       }
       continue

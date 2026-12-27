@@ -74,6 +74,8 @@ const tabloSureti = (c: CaseData): CaseData => (c.rapor?.veriTablolari ? c
 export const suretIcin = (c: CaseData): CaseData => {
   const t = tabloSureti(c)
   // Tutanak düzeninden önce alınmış kopya, rapor türünün adı ne olursa olsun rapor düzeniyle kalır
-  const s: CaseData = t.rapor?.tutanak !== undefined ? t : { ...t, rapor: { ...(t.rapor ?? { bolumler: {}, haricKartlar: [] }), tutanak: false } }
+  let s: CaseData = t.rapor?.tutanak !== undefined ? t : { ...t, rapor: { ...(t.rapor ?? { bolumler: {}, haricKartlar: [] }), tutanak: false } }
+  // Bölüm numaraları rapordaki sıraya göre verilmeden önce alınmış kopya o günkü numaralarla kalır
+  if (!s.rapor?.numaralama) s = { ...s, rapor: { ...(s.rapor ?? { bolumler: {}, haricKartlar: [] }), numaralama: 'eski' } }
   return s.rapor?.durumKurali ? s : { ...s, rapor: { ...(s.rapor ?? { bolumler: {}, haricKartlar: [] }), durumKurali: 'inceleme' } }
 }

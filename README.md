@@ -197,9 +197,18 @@ Normatif Kurallar, Kazadan Kaçınma, Suçun Nevi ve Kaza Hareketleri ile Tespit
 - Seçili bir metin sonradan listeden kaldırılır ya da adı değişirse dosyada **listede yok** notuyla işaretli kalır; işareti kaldırılınca dosyadan çıkar.
 - Sonu iki noktayla biten seçenek grup başlığı gibi koyu görünür, yine seçilebilir. Seçimler şimdilik rapor çıktısına girmez.
 
-## Rapor menüsü 7–11 ve kişi kartları (22.12.2026 test geri bildirimi)
+## Kurumlar ve Kuruluşlar tespiti (`src/modules/kurum-tespit`)
 
-- Menü: **7. Normatif Kurallar** (`/analiz/normatif/:kisi`), **8. Kazadan Kaçınma Senaryoları** (`/modul/kacinma/:kisi`), ikisinde de sürücü / yaya / yolcu / kurum / kuruluş alt sayfaları; **9. Suçun Nevi ve Kaza Hareketleri** (`/modul/sucun-nevi`), **10. Tespit, Kanaat ve Kusur Oranları** (`/modul/sorumluluk`), **11. Ek Bilirkişiler**. Raporda normatif kurallar yaya kartlarından sonra gelir.
+- İki sayfa, tek hesap: tür seçilir → kalemlerin gerekliliği (Zorunlu / Önerilen / Kapsam dışı) → saha durumu, olasılık × şiddet (1–25) → düzey, müdahale kademesi, hazır mütalaa. Kaynak: ST02.04.33.02 Excel'i; kuruluş kalemleri başlangıç önerisidir.
+- Puan yalnız eksik / uygunsuz kalemde hesaplanır; Aranmadı eksik sayılmaz. 4. kademe (proje) yalnız girilen sayım ya da kaza sayısından doğar. Kusur oranı üretmez.
+- Öneriler Veri Girişi ve 2. bölüm kartlarından gelir (`oneri.ts`), uygulanmadan yazılmaz.
+- Rapora yalnız istenince girer (`SECILINCE_GIREN`); tutanakta kapalıdır.
+- Yönetici: metinler Listeler sekmesinde (`tespit-*`), kalemler, gereklilik ve eşikler Katsayılar'da (`settings.kurumTespit`, yalnız farklar).
+- **Rapor numaraları** `src/lib/raporNumara.ts`'te verilir: yalnız rapora giren bölümler ve kartlar sayılır, atlama olmaz. `rapor.numaralama` işareti olmayan eski suretler alındıkları günkü numaralarla kalır.
+
+## Rapor menüsü 7–13 ve kişi kartları (22.12.2026 test geri bildirimi)
+
+- Menü: **7. Kurumlar**, **8. Kuruluşlar**, **9. Normatif Kurallar** (`/analiz/normatif/:kisi`), **10. Kazadan Kaçınma Senaryoları** (`/modul/kacinma/:kisi`), ikisinde de sürücü / yaya / yolcu / kurum / kuruluş alt sayfaları; **11. Suçun Nevi ve Kaza Hareketleri** (`/modul/sucun-nevi`), **12. Tespit, Kanaat ve Kusur Oranları** (`/modul/sorumluluk`), **13. Ek Bilirkişiler**. Raporda normatif kurallar yaya kartlarından sonra gelir.
 - Kurum ve kuruluş normatifleri aynı dosya kaydını (`normatif`) paylaşır: elektrik ve PTT panoları kuruluş, gerisi kurum.
 - Sürücü / yolcu / yaya kartı Veri Girişi bilgisiyle başlar (`FactorDef.veriAlanlari`) ve araç kartının bölümlerini taşır (`entry.st02`). Araç Ek Tespitleri ve 2.2 Saat / Dakika da aynı düzendedir. Bu kartlarda durumu nedensellik derecesi belirler (profil `st02`, 22.12.2026); İnceleme Durumu bulgudur. Derece boşsa durum boştur.
 - Durumu hangi seçimin belirlediği profilin `input` alanından gelir (`src/engine/durumKurali.ts`). Excel kuralı kartın `oncekiKural` alanındadır: `rapor.durumKurali` işareti olmayan eski suretler onunla değerlendirilir (`suretIcin`).

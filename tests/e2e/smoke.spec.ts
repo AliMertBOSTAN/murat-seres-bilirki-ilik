@@ -250,11 +250,11 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     expect(i(/^1\. Kazanın Yeri/)).toBeLessThan(i(/^2\. Yol ve Çevre/))
     expect(i(/^2\. Yol ve Çevre/)).toBeLessThan(i(/^3\. Araçlar/))
     expect(i(/^3\. Araçlar/)).toBeLessThan(i(/^4\. Sürücüler/))
-    expect(i(/^6\. Yayalar/)).toBeLessThan(i(/^7\. Normatif Kurallar/))
-    expect(i(/^7\. Normatif Kurallar/)).toBeLessThan(i(/^8\. Kazadan Kaçınma Senaryoları/))
-    expect(i(/^8\. Kazadan Kaçınma/)).toBeLessThan(i(/^9\. Suçun Nevi ve Kaza Hareketleri/))
-    expect(i(/^9\. Suçun Nevi/)).toBeLessThan(i(/^10\. Tespit, Kanaat ve Kusur Oranları/))
-    expect(i(/^10\. Tespit, Kanaat ve Kusur Oranları/)).toBeLessThan(i(/^Sonuç Özeti/))
+    expect(i(/^6\. Yayalar/)).toBeLessThan(i(/^9\. Normatif Kurallar/))
+    expect(i(/^9\. Normatif Kurallar/)).toBeLessThan(i(/^10\. Kazadan Kaçınma Senaryoları/))
+    expect(i(/^10\. Kazadan Kaçınma/)).toBeLessThan(i(/^11\. Suçun Nevi ve Kaza Hareketleri/))
+    expect(i(/^11\. Suçun Nevi/)).toBeLessThan(i(/^12\. Tespit, Kanaat ve Kusur Oranları/))
+    expect(i(/^12\. Tespit, Kanaat ve Kusur Oranları/)).toBeLessThan(i(/^Sonuç Özeti/))
     expect(rapor.filter((t) => /Kusur Oranları/.test(t))).toHaveLength(1)
     // Grup kapatma: Modüller kapanınca öğeleri gizlenir, tercih yenilemeden sonra kalır; açılınca geri gelir
     const moduller = menu.locator('[data-grup="Modüller"]')
@@ -287,11 +287,13 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
       ['/analiz/yer-istatistik', /^2\. Yol ve Çevre Elemanları →$/],
       ['/analiz/yol-elemanlari', /^3\. Araçlar →$/],
       ['/analiz/arac/1', /^4\. Sürücüler →$/],
-      ['/analiz/yaya', /^7\. Normatif Kurallar →$/],
-      ['/analiz/normatif/kurulus', /^8\. Kazadan Kaçınma Senaryoları →$/],
-      ['/modul/kacinma/kurulus', /^9\. Suçun Nevi ve Kaza Hareketleri →$/],
-      ['/modul/sucun-nevi', /^10\. Tespit, Kanaat ve Kusur Oranları →$/],
-      ['/modul/sorumluluk', /^11\. Ek Bilirkişiler →$/],
+      ['/analiz/yaya', /^7\. Kurumlar →$/],
+      ['/modul/kurumlar', /^8\. Kuruluşlar →$/],
+      ['/modul/kuruluslar', /^9\. Normatif Kurallar →$/],
+      ['/analiz/normatif/kurulus', /^10\. Kazadan Kaçınma Senaryoları →$/],
+      ['/modul/kacinma/kurulus', /^11\. Suçun Nevi ve Kaza Hareketleri →$/],
+      ['/modul/sucun-nevi', /^12\. Tespit, Kanaat ve Kusur Oranları →$/],
+      ['/modul/sorumluluk', /^13\. Ek Bilirkişiler →$/],
       ['/rapor/bilirkisiler', /^Sonuç Özeti →$/],
       ['/sonuc', /^Rapor Önizleme →$/],
     ]
@@ -363,7 +365,7 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
   test('Kusur Oranları ve Mütalaa: taraflar, suçun nevi, bilirkişi oranı (%100) ve rapora ekleme', async ({ page }) => {
     await page.goto('/dosya/giris')
     await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click()
-    await page.locator('aside nav').getByRole('link', { name: /^9\. Suçun Nevi/ }).click()
+    await page.locator('aside nav').getByRole('link', { name: /^11\. Suçun Nevi/ }).click()
     await expect(page.getByText('Modül geliştiriliyor')).toHaveCount(0)
     // 1. taraf: suçun nevi 7 soru "Normatif 3" → 21 puan, Takdir Bilinçli
     const d = page.locator('[data-taraf-detay]')
@@ -371,7 +373,7 @@ test.describe('Uçtan uca duman testi (EĞİTİM 001 v2 — ST-02 akışı)', ()
     await expect(d.getByText(/21 puan/)).toBeVisible()
     await expect(d.getByText('Takdir Bilinçli').first()).toBeVisible()
     // 10. sayfa: taraflar ve oranlar; 9. sayfadaki puan burada görünür
-    await page.locator('aside nav').getByRole('link', { name: /^10\. Tespit, Kanaat/ }).click()
+    await page.locator('aside nav').getByRole('link', { name: /^12\. Tespit, Kanaat/ }).click()
     const satirlar = page.locator('tr[data-taraf]')
     await expect(satirlar.first()).toContainText('21')
     await expect(page.getByTestId('kusur-tespitler')).toBeVisible()

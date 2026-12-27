@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { GFH, GFH_VARSAYILAN } from '@/modules/gorus-fren-hiz/compute'
 import { KacinmaEslesmeEditor } from './ayarlar/KacinmaEslesmeEditor'
 import { MuTablosuEditor } from './ayarlar/MuTablosuEditor'
+import { KurumTespitEditor } from './ayarlar/KurumTespitEditor'
 import { HasarAyarEditor } from './ayarlar/HasarAyarEditor'
 import { AynaAyarEditor } from './ayarlar/AynaAyarEditor'
 import { KavsakAyarEditor } from './ayarlar/KavsakAyarEditor'
@@ -253,7 +254,7 @@ function buildChangeLog(settings: Settings, update: P['update']): LogRow[] {
 
 function BilgiBankasi({ settings, update }: P) {
   const [sp] = useSearchParams()
-  // 7. bölümdeki ✎ işaretinden gelindiyse (?normatif=liste) doğrudan kural listesi açılır
+  // Normatif Kurallar'daki ✎ işaretinden gelindiyse (?normatif=liste) doğrudan kural listesi açılır
   const [sub, setSub] = useState<'editor' | 'bolumler' | 'normatif' | 'gunluk'>(sp.get('normatif') ? 'normatif' : 'editor')
   const [rehber, setRehber] = useState(false)
   const log = useMemo(() => buildChangeLog(settings, update), [settings, update])
@@ -721,6 +722,7 @@ function Katsayilar({ settings, update }: P) {
       <MuTablosuEditor settings={settings} update={update} />
       <KacinmaEslesmeEditor settings={settings} update={update} />
       <AynaAyarEditor settings={settings} update={update} />
+      <KurumTespitEditor settings={settings} update={update} />
       <HasarAyarEditor settings={settings} update={update} />
       <KavsakAyarEditor settings={settings} update={update} />
       <IzAyarEditor settings={settings} update={update} />

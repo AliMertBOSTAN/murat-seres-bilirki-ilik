@@ -9,7 +9,7 @@ import { kacinmaTemel, sorumlulukHesapla, type SorumlulukVeri } from './compute'
 
 const f = (v: number | null | undefined, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? '—' : v.toLocaleString('tr-TR', { maximumFractionDigits: d }))
 const td = 'border border-black px-1.5 py-0.5'
-/** Bölümün yöneticinin düzenleyebildiği metinleri (10. bölüm › Rapor metinleri) */
+/** Bölümün yöneticinin düzenleyebildiği metinleri (Tespit, Kanaat ve Kusur Oranları › Rapor metinleri) */
 const raporSozleri = (settings: Settings) => { const m = kusurSozleri(settings.listOverrides, 'kanaat-rapor'); return { ...m, sutunlar: [m.s1, m.s2, m.s3, m.s4, m.s5], son: `${m.hakim} ${m.takdir}` } as { baslik: string; ulke: string; olusum: string; hesaplanan: string; sutunlar: string[]; son: string } }
 
 /** Kaçınma cümlesi (SKKİ F18 kalıbı; sayılar hesaptan — Excel'de elle yazılmıştı, #61) */

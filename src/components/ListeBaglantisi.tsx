@@ -5,7 +5,7 @@ import { kartListeKimligi } from '@/lib/listeKatalogu'
 import { useAuthStore } from '@/store/authStore'
 
 const SINIF = 'no-print ml-1 text-[11px] font-normal normal-case tracking-normal text-camgobegi hover:underline'
-/** 7. bölüm: kural listesinin düzenlendiği ekran (Bilgi Bankası › Normatif kurallar) */
+/** Normatif Kurallar: kural listesinin düzenlendiği ekran (Bilgi Bankası › Normatif kurallar) */
 export function NormatifBaglantisi({ liste, metin }: { liste: string; metin?: string }) {
   const yonetici = useAuthStore((s) => s.user?.role === 'admin')
   if (!yonetici) return null

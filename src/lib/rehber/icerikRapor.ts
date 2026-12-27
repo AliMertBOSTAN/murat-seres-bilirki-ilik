@@ -94,6 +94,20 @@ export const RAPOR: RehberBolumu[] = [
     ],
   },
   {
+    id: 'kurumlar', grup: 'Rapor', baslik: 'Kurumlar', ozet: 'Yoldan sorumlu kurum yönünden işaret ve donatı tespiti; 1–25 puan ve müdahale kademesi.', yol: '/modul/kurumlar', modul: 'kurumlar',
+    adimlar: [
+      { hedef: 'main', baslik: 'Kurumu ekleyin', metin: '**+ Kurum ekle** ile yolun yapımından, bakımından ya da işaretlenmesinden sorumlu kurumu ekleyin ve **Kesim türü**nü seçin (T kavşak, viraj, yaya geçidi…). Veri Girişi ve kartlar bir tür gösteriyorsa düğme olarak önerilir.' },
+      { hedef: 'main', baslik: 'İşaretlerin durumunu girin', metin: 'Seçtiğiniz kesim için zorunlu ve önerilen işaretler tablo olarak açılır. **Saha durumu**nu seçin; eksik ya da uygunsuzsa olasılık (O) ve şiddet (Ş) verin. Kartlardan gelen durumlar tablonun üstünde listelenir, siz uygulamadan yazılmaz.', ipucu: 'Bakılmayan işareti **Aranmadı** bırakın; eksik sayılmaz.' },
+      { hedef: 'main', baslik: 'Rapora ekleyin', metin: 'Mütalaa kendiliğinden hazırlanır, **Metni düzenle** ile değiştirebilirsiniz. Bölüm ancak üstteki **Bu bölümü rapora ekle** açıkken rapora girer; kapalıyken rapordaki numaralar atlamadan sürer.' },
+    ],
+  },
+  {
+    id: 'kuruluslar', grup: 'Rapor', baslik: 'Kuruluşlar', ozet: 'Pano, kazı, kapak ve direk sahibi kuruluş yönünden tesis ve çalışma alanı tespiti.', yol: '/modul/kuruluslar', modul: 'kuruluslar',
+    adimlar: [
+      { hedef: 'main', baslik: 'Kuruluşu ve tesis türünü seçin', metin: '**+ Kuruluş ekle** ile tesisin ya da çalışmanın sahibini ekleyin, **Tesis / çalışma türü**nü seçin (elektrik panosu, kazı, rögar kapağı…). Gerekli kalemler tabloda açılır; doldurma biçimi **{menu:/modul/kurumlar}** sayfasıyla aynıdır.' },
+    ],
+  },
+  {
     id: 'normatif', grup: 'Rapor', baslik: 'Normatif Kurallar', ozet: 'Tarafların uyması gereken kuralları madde madde işaretleme; ihlal puanları.', yol: '/analiz/normatif',
     adimlar: [
       { hedef: 'main h1', baslik: 'Bu sayfa ne işe yarar?', metin: 'Sürücü, yaya, yolcu ile yoldan sorumlu kurum ve kuruluşun uyması gereken kurallar burada madde madde işaretlenir. İhlal puanları kazadan kaçınma ve kusur oranı sayfalarına aktarılır.', ipucu: 'Menüde bu sayfanın altındaki Sürücü, Yaya, Yolcu, Kurum ve Kuruluş satırları yalnız o tarafın kurallarını açar.' },

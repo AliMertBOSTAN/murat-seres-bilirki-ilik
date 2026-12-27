@@ -66,7 +66,7 @@ function TarafDetay({ t }: { t: Taraf }) {
       </div>
       {t.uyarilar.map((u, i) => <p key={i} className="rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-900">⚠ {u}</p>)}
 
-      <p className="text-xs text-gri">Suçun nevi: <b>{t.sn ?? '—'}</b> puan{t.sinif ? ` (${t.sinif})` : ''} · Kaza hareketleri: <b>{t.kh ?? '—'}</b> puan. <Link className="text-camgobegi underline" to={SUCUN_NEVI_YOLU}>9. Suçun Nevi ve Kaza Hareketleri</Link> sayfasında doldurulur.</p>
+      <p className="text-xs text-gri">Suçun nevi: <b>{t.sn ?? '—'}</b> puan{t.sinif ? ` (${t.sinif})` : ''} · Kaza hareketleri: <b>{t.kh ?? '—'}</b> puan. <Link className="text-camgobegi underline" to={SUCUN_NEVI_YOLU}>Suçun Nevi ve Kaza Hareketleri</Link> sayfasında doldurulur.</p>
 
       <div className="grid gap-3 md:grid-cols-3">
         <Field label="Kanaat düzeltmesi W (−20 … +20 %)" hint={kusurSozleri(ov, 'kanaat-rapor').hakim + ' (+ puanı azaltır, − artırır)'} liste={kusurKimligi('kanaat-rapor')}>
@@ -124,7 +124,7 @@ function NeviDetay({ t }: { t: Taraf }) {
   )
 }
 
-/** 9. Suçun Nevi ve Kaza Hareketleri */
+/** Suçun Nevi ve Kaza Hareketleri */
 function SucunNeviPage() {
   const sonraki = useSonrakiRaporBolumu(SUCUN_NEVI_YOLU)
   const c = useCaseStore((s) => s.caseData)
@@ -278,5 +278,5 @@ function SorumlulukPage() {
 }
 
 export const sorumlulukModule: ModuleDefinition = { manifest, Page: SorumlulukPage, ReportSection: SorumlulukReportSection, raporModeli: sorumlulukRaporModeli }
-/** 9. bölüm: aynı modülün suçun nevi sayfası (veri ve açık / kapalı ayarı ortaktır) */
+/** Suçun Nevi: aynı modülün suçun nevi sayfası (veri ve açık / kapalı ayarı ortaktır) */
 export const sucunNeviModule: ModuleDefinition = { ...sorumlulukModule, Page: SucunNeviPage }

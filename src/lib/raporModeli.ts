@@ -17,7 +17,8 @@ import { formatDateTR } from '@/engine/excel-compat'
 import { bicimliAciklama } from './aciklamaMetinleri'
 import { normatifRaporModeli } from '@/components/NormatifPanel'
 import { keyOf } from '@/engine/selectors'
-import { fotoEtiketi, fotoNoMetni, normatifBasligi, tarafSatirlari, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
+import { raporKartAdi } from './raporNumara'
+import { bolumNumarali, fotoEtiketi, fotoNoMetni, normatifBasligi, tarafSatirlari, yerZamanSatirlari, type RaporBolumu, type RaporSecimi } from './rapor'
 import { kurumSatiri, mahkemeRaporAdi, mahkemeSablonuMu, mahkemeYerZaman, sablonluRaporPlani } from './mahkemeSablonu'
 import { satirlariDuzelt, type EkYazi } from './onizlemeDuzeni'
 import { boyutMetni, gorselMi } from './ekler'
@@ -69,6 +70,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
   const mahkeme = mahkemeSablonuMu(c)
   /** Önizlemede eklenen yazılar; her satır ayrı paragraf */
   const ekle = (xs: EkYazi[] | undefined) => { for (const x of xs ?? []) for (const p of x.metin.split('\n')) if (p.trim()) out.push({ tur: 'paragraf', metin: p.trim() }) }
+  const kartAdi = raporKartAdi(plan, c)
   for (const b of plan) {
     const bas = out.length
     switch (b.tur) {
@@ -114,11 +116,12 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
         break
       case 'modul': {
         const blok = b.m.raporModeli?.(c, settings)
+        if (bolumNumarali(b.m)) out.push({ tur: 'baslik', metin: b.baslik })
         out.push(...(blok?.length ? blok : [{ tur: 'baslik' as const, metin: b.baslik.toLocaleUpperCase('tr-TR') }]))
         break
       }
       case 'kartlar':
-        out.push({ tur: 'baslik', metin: b.baslik ?? `${groupTitle(settings, b.g)}${b.idx !== null ? ` — ${b.ek?.singular ?? ''} ${b.idx + 1}` : ''}` })
+        out.push({ tur: 'baslik', metin: b.baslik ?? `${b.ad ?? groupTitle(settings, b.g)}${b.idx !== null ? ` — ${b.ek?.singular ?? ''} ${b.idx + 1}` : ''}` })
         for (const k of b.list) {
           out.push({ tur: 'altbaslik', metin: `${k.def.title}${k.entityIndex !== null ? ` (#${k.entityIndex + 1})` : ''}` })
           const rows = kartSatirlari(k, settings.reportAranmadi === 'kisa' && aranmadiKarti(k.result), effectiveEvidenceCodes(settings))
@@ -157,7 +160,7 @@ export function raporModeli(c: CaseData, summary: RaporOzeti, all: Map<string, E
       case 'sonuc':
         out.push({ tur: 'baslik', metin: 'SONUÇ' },
           { tur: 'paragraf', metin: [{ metin: 'Yapılan incelemede ' }, { metin: String(summary.etken), kalin: true }, { metin: ' etken, ' }, { metin: String(summary.incelenmeli), kalin: true }, { metin: ` incelenmeli başlık tespit edilmiştir (toplam ${summary.count ?? summary.rows.length}).` }] },
-          { tur: 'tablo', basliklar: ['Başlık', 'Durum', 'Müteala'], satirlar: summary.rows.map((r) => [`${r.title}${r.entityIndex !== null && r.entityIndex !== undefined ? ` (#${r.entityIndex + 1})` : ''}`, r.durum, r.muteala]) })
+          { tur: 'tablo', basliklar: ['Başlık', 'Durum', 'Müteala'], satirlar: summary.rows.map((r) => [`${kartAdi(r)}${r.entityIndex !== null && r.entityIndex !== undefined ? ` (#${r.entityIndex + 1})` : ''}`, r.durum, r.muteala]) })
         ekle(b.ekYazi)
         out.push({ tur: 'bosluk' },
           { tur: 'tablo', satirlar: [[c.bilirkisi.ad || 'Bilirkişi', 'İmza'], [`${c.bilirkisi.uzmanlik ?? ''} · Sicil ${c.bilirkisi.sicilNo ?? ''}`, '']] },

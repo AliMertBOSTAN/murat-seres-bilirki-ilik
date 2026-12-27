@@ -15,7 +15,7 @@ const BANT = ['91>', '51–90', '0–50']
 const inp = 'input !px-1.5 !py-0.5 !text-xs'
 
 export function NormatifEditor({ settings, update }: { settings: Settings; update: Update }) {
-  // Seçili liste adreste durur: 7. bölümdeki ✎ doğrudan listesini açar
+  // Seçili liste adreste durur: Normatif Kurallar'daki ✎ doğrudan listesini açar
   const [sp, setSp] = useSearchParams()
   const sel = NORMATIF.listeler.some((l) => l.id === sp.get('normatif')) ? sp.get('normatif')! : NORMATIF.listeler[0]?.id ?? ''
   const setSel = (id: string) => setSp({ normatif: id }, { replace: true })

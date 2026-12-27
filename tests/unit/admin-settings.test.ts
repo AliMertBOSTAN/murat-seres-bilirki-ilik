@@ -120,11 +120,11 @@ describe('Yeni modül geçişi (knownModules)', () => {
   it('eski kayıtlı ayarlarda Görüş–Fren–Hız açılır; kapatılmış eski modül kapalı kalır; sonradan kapatılan yeni modül kapalı kalır', async () => {
     const { mergeSettings } = await import('@/store/settingsStore')
     const eski = mergeSettings({ enabledModules: ['kacinma-mutalaa'] } as never)
-    expect(eski.enabledModules).toEqual(['kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'istatistik-risk', 'iz-analizi', 'kavsak', 'ayna', 'emniyet-kemeri', 'surucu-fizyo', 'arac-hasar'])
+    expect(eski.enabledModules).toEqual(['kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'istatistik-risk', 'iz-analizi', 'kavsak', 'ayna', 'emniyet-kemeri', 'surucu-fizyo', 'arac-hasar', 'kurumlar', 'kuruluslar'])
     const kapali = mergeSettings({ enabledModules: ['kacinma-mutalaa'], knownModules: ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'istatistik-risk'] } as never)
     // İz Analizi, Kavşak Analizi ve Ayna bu kayıtlı ayardan sonra eklendi (knownModules'ta yok) → açılır; kapatılmış olanlar kapalı kalır
-    expect(kapali.enabledModules).toEqual(['kacinma-mutalaa', 'iz-analizi', 'kavsak', 'ayna', 'emniyet-kemeri', 'surucu-fizyo', 'arac-hasar'])
-    expect(mergeSettings({ enabledModules: ['kacinma-mutalaa'], knownModules: ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'istatistik-risk', 'iz-analizi', 'kavsak', 'ayna', 'emniyet-kemeri', 'surucu-fizyo', 'arac-hasar'] } as never).enabledModules).toEqual(['kacinma-mutalaa'])
+    expect(kapali.enabledModules).toEqual(['kacinma-mutalaa', 'iz-analizi', 'kavsak', 'ayna', 'emniyet-kemeri', 'surucu-fizyo', 'arac-hasar', 'kurumlar', 'kuruluslar'])
+    expect(mergeSettings({ enabledModules: ['kacinma-mutalaa'], knownModules: ['gunes-etkenligi', 'kacinma-mutalaa', 'gorus-fren-hiz', 'sorumluluk', 'istatistik-risk', 'iz-analizi', 'kavsak', 'ayna', 'emniyet-kemeri', 'surucu-fizyo', 'arac-hasar', 'kurumlar', 'kuruluslar'] } as never).enabledModules).toEqual(['kacinma-mutalaa'])
     expect(mergeSettings({ gfh: { mu: 0.7 } } as never).gfh).toMatchObject({ mu: 0.7, tepkiSuresi: 1.5, kontrolGorus: 50 })
   })
 })

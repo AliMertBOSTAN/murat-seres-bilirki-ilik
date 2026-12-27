@@ -132,8 +132,8 @@ export function FactorGroupPage({ group: groupProp }: { group?: string }) {
           </div>
         ))}
       </div>
-      {(group === 'surucu' || group === 'yaya' || group === 'yolcu') && idx !== null && <p className="mt-4 text-sm text-gri" data-rehber="normatif-baglantisi">Normatif kurallar ayrı bölümdedir: <Link className="text-camgobegi underline" to={`/analiz/normatif/${group}#normatif-${group}-${idx}`}>7. Normatif Kurallar</Link></p>}
-      {group === 'yol-elemanlari' && <p className="mt-4 text-sm text-gri">Yol ve çevre normatif kuralları ayrı bölümdedir: <Link className="text-camgobegi underline" to="/analiz/normatif/kurum">7. Normatif Kurallar › Kurum</Link> · <Link className="text-camgobegi underline" to="/analiz/normatif/kurulus">Kuruluş</Link></p>}
+      {(group === 'surucu' || group === 'yaya' || group === 'yolcu') && idx !== null && <p className="mt-4 text-sm text-gri" data-rehber="normatif-baglantisi">Normatif kurallar ayrı bölümdedir: <Link className="text-camgobegi underline" to={`/analiz/normatif/${group}#normatif-${group}-${idx}`}>Normatif Kurallar</Link></p>}
+      {group === 'yol-elemanlari' && <p className="mt-4 text-sm text-gri">Yol ve çevre normatif kuralları ayrı bölümdedir: <Link className="text-camgobegi underline" to="/analiz/normatif/kurum">Normatif Kurallar › Kurum</Link> · <Link className="text-camgobegi underline" to="/analiz/normatif/kurulus">Kuruluş</Link></p>}
       {group === 'arac' && <p className="mt-4 text-xs text-gri"><Badge tone="altin">Not</Badge> Her araç aynı şablondan, kendi Veri Girişi bilgileriyle değerlendirilir; araç değiştirmek için üstteki araç seçimini kullanın.</p>}
     </div>
   )

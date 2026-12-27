@@ -1,0 +1,37 @@
+import { test, expect, type Page } from '@playwright/test'
+
+/** 7. Kurumlar ve 8. Kuruluşlar: tespit, rapora ekleme, numaralar, yönetici düzenlemesi */
+async function hazirla(page: Page) {
+  await page.goto('/giris'); await page.getByLabel('Kullanıcı adı').fill('admin'); await page.getByLabel('Parola').fill('seres')
+  await page.getByRole('button', { name: 'Giriş', exact: true }).click(); await page.waitForURL((x) => !x.pathname.startsWith('/giris'))
+  await page.goto('/dosya/giris'); await page.getByRole('button', { name: /Örnek dosyayı yükle/ }).click(); await page.waitForTimeout(900)
+}
+const ekran = async (page: Page, ad: string) => { if (process.env.EKRAN) await page.screenshot({ path: `${process.env.EKRAN}/${ad}.png`, fullPage: true }) }
+async function doldur(page: Page) {
+  await page.goto('/modul/kurumlar'); await page.getByRole('button', { name: '+ Kurum ekle' }).click()
+  await page.getByLabel('1. Kurum adı').fill('Örnek Belediyesi'); await page.getByLabel('1. Kurum: Kesim türü').selectOption('t-kavsak')
+  const satir = page.getByTestId('kalem-tt-2'); await satir.getByLabel(/^Saha durumu/).selectOption('eksik'); await satir.getByLabel(/^Olasılık/).selectOption('4'); await satir.getByLabel(/^Şiddet/).selectOption('5')
+}
+test('kurum tespiti: puan, mütalaa, rapora ekleme ve atlamayan numara', async ({ page }) => {
+  await hazirla(page); await doldur(page)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('7. Kurumlar')
+  await expect(page.getByTestId('tespit-sonuc')).toContainText('20'); await expect(page.getByTestId('hazir-mutalaa')).toContainText('TT-2 Dur Levhası')
+  await page.waitForTimeout(700); await ekran(page, 'kt-kurum')
+  await page.goto('/rapor/onizleme'); await expect(page.getByText(/^\d+\. Kurumlar — Yol İşaretleme/)).toHaveCount(0)
+  await page.goto('/modul/kurumlar'); await page.getByText('Bu bölümü rapora ekle').click(); await page.waitForTimeout(700)
+  await page.reload(); await expect(page.getByLabel('1. Kurum adı')).toHaveValue('Örnek Belediyesi')
+  await page.goto('/rapor/onizleme'); await expect(page.getByText(/Kurumlar — Yol İşaretleme/).first()).toBeVisible(); await ekran(page, 'kt-rapor')
+})
+test('kuruluş sayfası ve yönetici: kalem adı değişir, sayfada görünür, varsayılana döner', async ({ page }) => {
+  await hazirla(page); await page.goto('/modul/kuruluslar'); await expect(page.getByRole('heading', { level: 1 })).toHaveText('8. Kuruluşlar')
+  await page.getByRole('button', { name: '+ Kuruluş ekle' }).click(); await page.getByLabel('1. Kuruluş: Tesis / çalışma türü').selectOption('pano-elektrik'); await page.waitForTimeout(700); await ekran(page, 'kt-kurulus')
+  await page.getByRole('link', { name: '✎ kalemler ve gereklilik' }).click()
+  const ayar = page.getByTestId('kurum-tespit-ayar'), k = ayar.getByTestId('ayar-kalem-kr-01'); await k.getByRole('button', { expanded: false }).first().click()
+  await k.getByLabel('Ad: kr-01').fill('Pano yola uzak mı'); await k.getByLabel('Ad: kr-01').blur(); await expect(k.getByText('değişti')).toBeVisible(); await ekran(page, 'kt-ayar')
+  await page.goto('/modul/kuruluslar'); await expect(page.getByText('Pano yola uzak mı')).toBeVisible()
+  await page.goto('/ayarlar/katsayilar?tespit=kurulus'); await k.getByRole('button', { name: /^Varsayılana dön/ }).click(); await expect(k.getByText('değişti')).toHaveCount(0)
+})
+test('telefonda sayfa yana taşmaz', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); await hazirla(page); await doldur(page); await ekran(page, 'kt-telefon')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
+})

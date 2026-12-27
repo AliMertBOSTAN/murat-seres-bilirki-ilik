@@ -4,7 +4,7 @@
  *  - liste: seçenekler LISTS'ten (yönetici değişikliği settings.listOverrides)
  *  - sinif: ST-02 kartının sınıfları; hem kartta hem Veri Girişi'ndeki alanda (değişiklik contentOverrides[kart].st02.siniflar)
  *  - kartListesi: bir kartın tespit / inceleme / tedbir / delil listeleri (lib/kartListeleri); aramada hep en sondadır
- *  - kusur: raporun 7–10. bölümlerinin metinleri; tarafa göre ayrı (lib/kusurMetinleri)
+ *  - kusur: raporun Kurumlar'dan Kusur Oranları'na kadarki bölümlerinin metinleri; tarafa göre ayrı (lib/kusurMetinleri)
  *  - kart / sekme: başka ekranda düzenlenir; aramada bulunup oraya götürür
  */
 import { INPUT_FIELDS, ISTATISTIK_METINLERI, listIdForCell, listItems, LISTS, effectiveEvidenceCodes } from '@/content'

@@ -13,9 +13,9 @@ export const sistemDuzeni = (c: Dosya): SistemDuzeni =>
   c.rapor?.tutanak !== false && /TUTANA[KĞ]/.test(String(c.dosya?.raporTuru ?? '').toLocaleUpperCase('tr-TR')) ? 'tutanak' : 'rapor'
 export const tutanakMi = (c: Dosya): boolean => sistemDuzeni(c) === 'tutanak'
 
-/** Kaçınma ve kusur modülleri değerlendirmedir; tutanakta kapalıdır. Öteki hesap modülleri (26.12.2026) isteğe bağlı kullanılır. */
-export const tutanakModuluMu = (id: string) => !['kacinma-mutalaa', 'sorumluluk'].includes(id)
-const KAPALI_MODUL_YOLLARI = /^\/modul\/(kacinma|sorumluluk|sucun-nevi)(\/|$)/
+/** Kurum / kuruluş tespiti, kaçınma ve kusur modülleri değerlendirmedir; tutanakta kapalıdır. Öteki hesap modülleri (26.12.2026) isteğe bağlı kullanılır. */
+export const tutanakModuluMu = (id: string) => !['kurumlar', 'kuruluslar', 'kacinma-mutalaa', 'sorumluluk'].includes(id)
+const KAPALI_MODUL_YOLLARI = /^\/modul\/(kurumlar|kuruluslar|kacinma|sorumluluk|sucun-nevi)(\/|$)/
 /** Modül metinlerindeki "Bilirkişi notu / kanaati / değerlendirmesi": tutanağı personel doldurur ("bilirkişi kanaati yerine geçmez" çekincesi durur) */
 export const dolduranMetni = (s: string) => s.replace(/(B|b)ilirkişi (?=(notu|kanaati|değerlendirmesi)(?! yerine))/g, (_, b: string) => (b === 'B' ? 'Personel ' : 'personel '))
 

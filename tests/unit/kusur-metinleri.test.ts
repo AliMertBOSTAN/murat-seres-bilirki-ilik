@@ -70,7 +70,7 @@ describe('7–10. bölüm metinleri', () => {
     const id = kusurKimligi('delil', 'kurulus'), s = ile({ [id]: ['Bakım kaydı'] })
     expect(listeKatalogu(s).find((k) => k.id === id)).toMatchObject({ tur: 'kusur', degisti: true, ogeler: ['Bakım kaydı'] })
     expect(etkisizDegisiklikler(s, listeKatalogu(s))).toEqual([]); expect(findConflicts(s)).toEqual([])
-    expect(diffSettings(S, s).map((x) => x.label)).toEqual(['9. Suçun Nevi ve Kaza Hareketleri › İnceleme delilleri — Kuruluş'])
+    expect(diffSettings(S, s).map((x) => x.label)).toEqual(['Suçun Nevi ve Kaza Hareketleri › İnceleme delilleri — Kuruluş'])
   })
   it('normatif listenin üst başlığı, dayanağı ve notu düzenlenir; pakete eşitse düzenleme kalmaz', () => {
     const l = effectiveListeler().find((x) => x.id === 'yynk')!

@@ -8,8 +8,9 @@
  *  - Alt kırılım korunur: aynı üst maddenin alt kartları x.y.1, x.y.2 … olur (sigorta kartları 3.12.1 …).
  *  - Araç Ek Tespitleri, Araçlar'ın devamıdır (3. bölümün son numarasından sonra gelir).
  *  - Taslak kartlar görünenlerden sonra numara alır (taslaklar açılınca da çakışma olmaz).
- *  - 7–11 menüde normatif kurallar, kaçınma senaryoları, suçun nevi, kusur oranları ve ek bilirkişilerdir; raporda yer
- *    almayan taslak gruplar (izler, ölü-yaralı izleri, kaza nedeni) bu yüzden 12'den başlar.
+ *  - 7–13 menüde kurumlar, kuruluşlar, normatif kurallar, kaçınma senaryoları, suçun nevi, kusur oranları ve ek bilirkişilerdir;
+ *    raporda yer almayan taslak gruplar (izler, ölü-yaralı izleri, kaza nedeni) bu yüzden 14'ten başlar.
+ * Rapordaki numara ayrıca lib/raporNumara'da verilir: yalnız rapora giren bölümler ve kartlar sayılır.
  * Kart kimlikleri değişmez; kayıtlı dosyalar etkilenmez. Eski (legacy) kartlara dokunulmaz.
  */
 import type { FactorDef } from '@/engine/types'
@@ -17,7 +18,7 @@ import type { FactorDef } from '@/engine/types'
 /** Grup → bölüm numarası. Aynı numaralı gruplar (araçlar + ek tespitler + dorse) tek sayaçla sürer. */
 const BOLUM_NO: Record<string, string> = {
   'yol-elemanlari': '2', 'arac-st02': '3', arac: '3', dorse: '3', surucu: '4', yolcu: '5', yaya: '6',
-  iz: '12', 'olu-yarali': '13', 'kaza-nedeni': '14',
+  iz: '14', 'olu-yarali': '15', 'kaza-nedeni': '16',
 }
 /** Kart sırası: görünenler önce (gruplar bu sırayla), sonra taslaklar */
 const SIRA = ['yol-elemanlari', 'arac-st02', 'arac', 'dorse', 'surucu', 'yolcu', 'yaya', 'iz', 'olu-yarali', 'kaza-nedeni']
@@ -32,9 +33,9 @@ export const BOLUM_BASLIKLARI: Record<string, string> = {
   surucu: '4. Sürücüler',
   yolcu: '5. Yolcular',
   yaya: '6. Yayalar',
-  iz: '12. İzler',
-  'olu-yarali': '13. Ölü-Yaralıya Ait İzler',
-  'kaza-nedeni': '14. Kaza Nedeni Mütalaası',
+  iz: '14. İzler',
+  'olu-yarali': '15. Ölü-Yaralıya Ait İzler',
+  'kaza-nedeni': '16. Kaza Nedeni Mütalaası',
 }
 
 const BAS_NUMARA = /^\s*\d+(?:\s*\.+\s*\d+)*\s*\.*\s*/

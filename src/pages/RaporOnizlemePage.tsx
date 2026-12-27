@@ -35,7 +35,8 @@ import { aciklamaKaydi, aciklamaParagraflari, bicimliAciklama } from '@/lib/acik
 import { ENTITY_KINDS, type CaseData } from '@/model/case'
 import type { ModuleDefinition } from '@/modules/types'
 import { kisiKartiSatirlari } from '@/lib/raporModeli'
-import { normatifBasligi, bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, modulYeri, raporModulleri, raporSirasi, raporGruplari, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, SECILINCE_GIREN, type RaporEkOgesi } from '@/lib/rapor'
+import { raporKartAdi } from '@/lib/raporNumara'
+import { bolumNumarali, normatifBasligi, bolumDahil, DURUM_KATEGORILERI, durumKategori, SABIT_BOLUMLER, modulBolumId, modulRapordaMi, modulYeri, raporModulleri, raporSirasi, raporGruplari, tarafSatirlari, yerZamanSatirlari, EKLER_BOLUMU, fotoEtiketi, fotoNoMetni, raporEkleri, SECILINCE_GIREN, type RaporEkOgesi } from '@/lib/rapor'
 import { ANA_BOLUMLER, GIRIS_YAZISI, girisYazisiVar, ICINDEKILER_BOLUMU, mahkemeSablonuMu, mahkemeYerZaman, RAPOR_DUZENI, sablonluRaporPlani, satirlar, soruListesi } from '@/lib/mahkemeSablonu'
 import { AnaBaslik, Icindekiler, MahkemeKapagi, MahkemeMetinleri, MahkemeSayfaAlti, MahkemeSayfaBasi, RaporBlokGorunumu } from '@/components/MahkemeRapor'
 import { DuzenBaglami, EkYazilar, useYerindeYaz, Yazi, YaziEkle } from '@/components/OnizlemeDuzenle'
@@ -258,6 +259,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
   let anaBekliyor = 0
 
   const plan = sablonluRaporPlani(c, settings, all, { bolumler, haricKartlar: haric, haricDurumlar: haricDurum }, new Date(generatedAt))
+  const kartAdi = raporKartAdi(plan, c)
   const raporKartlari: EvaluatedCard[] = plan.flatMap((b) => b.tur === 'kartlar' ? b.list : [])
   // Ekler — Fotoğraflar: seçim panelinde kutu yalnız rapora eklenecek ek varken; kartlarda "Ek: Fotoğraf n"
   const ekBolumu = plan.find((b): b is Extract<typeof b, { tur: 'ekler' }> => b.tur === 'ekler')
@@ -301,7 +303,9 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     }
     // Modül bölümleri (1. bölüme / ilgili gruba bağlı ya da sonuçtan önce)
     else if (b.tur === 'modul') {
-      const bloklar = b.m.reportBloklari?.(c, settings)
+      const ham = b.m.reportBloklari?.(c, settings)
+      // Numaralı bölümün (Kurumlar, Kuruluşlar) başlığını rapor yazar; ilk blokla aynı sayfada kalır
+      const bloklar = ham?.length && bolumNumarali(b.m) ? [<div key="b0"><h2 className="my-2 text-center text-sm font-bold">{b.baslik}</h2>{ham[0]}</div>, ...ham.slice(1)] : ham
       if (bloklar?.length) {
         // Uzun modül bölümü: bloklar ölçülerek sayfalara bölünür (ölçüm gelene kadar tek sayfa)
         const anahtar = (n: number) => `modul-${b.m.manifest.id}-${n}`
@@ -314,7 +318,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
       const { g, idx, ek, list } = b
       const kartKey = (k: EvaluatedCard) => keyOf(k.def.id, k.entityIndex)
       kartSayfalari(list.map(kartKey), olcum, 3, anaEk ? anaEk + (olcum?.baslik ?? 0) : undefined).forEach(([bas, son], i) => {
-        pages.push({ title: `${groupTitle(settings, g)}${idx !== null ? ` — ${ek?.singular} ${idx + 1}` : ''}`, logo: LOGO[g], body: (
+        pages.push({ title: `${b.ad ?? groupTitle(settings, g)}${idx !== null ? ` — ${ek?.singular} ${idx + 1}` : ''}`, logo: LOGO[g], body: (
           <div className="text-[11px]">
             {i === 0 && <h2 data-grup-baslik className="my-2 text-center text-sm font-bold">{b.baslik ?? title}{!b.baslik && idx !== null ? ` — ${(ek?.singular ?? '').toLocaleUpperCase('tr-TR')} ${idx + 1}` : ''}</h2>}
             {list.slice(bas, son).map((k) => <div key={k.def.id} data-olc={kartKey(k)} className="rapor-kart flow-root"><KartBlok k={k} kisa={settings.reportAranmadi === 'kisa' && aranmadiKarti(k.result)} showProv={showProv} vurgula={vurgula} fotoNo={fotoNo(k)} /><EkYazilar liste={b.kartEk?.[kartKey(k)]} /><YaziEkle yer={`kart|${kartKey(k)}`} /></div>)}
@@ -373,7 +377,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
       <h2 className="my-3 text-center text-base font-bold">SONUÇ</h2>
       <p className="mb-2">Yapılan incelemede <b>{summary.etken}</b> etken, <b>{summary.incelenmeli}</b> incelenmeli başlık tespit edilmiştir (toplam {summary.count}).</p>
       <table className="w-full border-collapse"><thead><tr><th className="border border-black px-2 py-0.5 text-left">Başlık</th><th className="border border-black px-2 py-0.5 text-left">Durum</th><th className="border border-black px-2 py-0.5 text-left">Müteala</th></tr></thead><tbody>
-        {summary.rows.map((r) => <tr key={`${r.factorId}-${r.entityIndex ?? 0}`}><td className="border border-black px-2 py-0.5">{r.title}{r.entityIndex !== null && r.entityIndex !== undefined ? ` (#${r.entityIndex + 1})` : ''}</td><td className="border border-black px-2 py-0.5">{r.durum}</td><td className="border border-black px-2 py-0.5">{r.muteala}</td></tr>)}
+        {summary.rows.map((r) => <tr key={`${r.factorId}-${r.entityIndex ?? 0}`}><td className="border border-black px-2 py-0.5">{kartAdi(r)}{r.entityIndex !== null && r.entityIndex !== undefined ? ` (#${r.entityIndex + 1})` : ''}</td><td className="border border-black px-2 py-0.5">{r.durum}</td><td className="border border-black px-2 py-0.5">{r.muteala}</td></tr>)}
       </tbody></table>
       <div className="pt-2"><EkYazilar liste={sonucBolumu.ekYazi} /><YaziEkle yer="bolum|sonuc" /></div>
       <div className="mt-8 grid grid-cols-2 gap-8 text-center"><div><div className="border-t border-black pt-1">{c.bilirkisi.ad || 'Bilirkişi'}</div><div className="text-[10px]">{c.bilirkisi.uzmanlik} · Sicil {c.bilirkisi.sicilNo}</div></div><div><div className="border-t border-black pt-1">İmza</div></div></div>

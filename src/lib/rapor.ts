@@ -21,11 +21,12 @@ import { normatifRaporVar } from '@/components/NormatifPanel'
 import type { EkMeta } from '@/model/ek'
 import { gorselMi, rapordaMi } from './ekler'
 import type { EkYazi } from './onizlemeDuzeni'
+import { numarala } from './raporNumara'
 
 /** Rapor içeriği seçimi: bölüm bayrakları (anahtar yoksa dahil), hariç tutulan kart anahtarları ve hariç tutulan durumlar. */
 export interface RaporSecimi { bolumler: Record<string, boolean>; haricKartlar: Set<string>; haricDurumlar?: Set<string> }
 /** Önizlemede ya da modülde açıkça seçilmedikçe rapora girmeyen bölümler */
-export const SECILINCE_GIREN = new Set(['modul-arac-hasar', KROKI_BOLUMU.id])
+export const SECILINCE_GIREN = new Set(['modul-arac-hasar', 'modul-kurumlar', 'modul-kuruluslar', KROKI_BOLUMU.id])
 export const bolumDahil = (bolumler: Record<string, boolean>, id: string) => (SECILINCE_GIREN.has(id) ? bolumler[id] === true : bolumler[id] !== false)
 
 /** Rapor durum filtresi kategorileri (kartın hesaplanan durumu → kategori). */
@@ -50,6 +51,8 @@ export const raporSirasi = (settings: Pick<Settings, 'customGroups'>) => [...RAP
 export const SABIT_BOLUMLER: { id: string; label: string }[] = [
   { id: 'kapak', label: 'Kapak' }, { id: 'taraflar', label: 'Taraflar ve Görevlendirme' }, { id: 'aciklamalar', label: 'Açıklamalar' }, { id: 'yer-zaman', label: '1. Kazanın Yeri ve Zamanı' },
 ]
+/** Raporda numaralı ana bölüm olan modül (Kurumlar, Kuruluşlar): başlığını rapor yazar */
+export const bolumNumarali = (m: ModuleDefinition) => !!m.manifest.reportSections?.[0]?.numarali
 export const modulBolumId = (m: ModuleDefinition) => `modul-${m.manifest.id}`
 /** Sorumluluk bölümü yalnız bilirkişi modülde "Rapora ekle" dediyse girer */
 export const modulRapordaMi = (c: CaseData, m: ModuleDefinition) => m.manifest.id !== 'sorumluluk' || !!(c.modules.sorumluluk as { raporaEkle?: boolean } | undefined)?.raporaEkle
@@ -102,8 +105,8 @@ export type RaporBolumu = { /** önizlemede eklenen yazılar: bölümün / kart�
   | { tur: 'veri'; tablolar: VeriTablosu[] }
   | { tur: 'modul'; m: ModuleDefinition; baslik: string }
   /** Bir grubun (varlık başına) rapora alınan kartları; list boş değildir */
-  | { tur: 'kartlar'; g: string; idx: number | null; ek: EntityTanim | undefined; list: EvaluatedCard[]; baslik?: string }
-  | { tur: 'normatif'; g: string; idx: number | null; ek: EntityTanim | undefined; kapsam: 'surucu' | 'yaya' | 'yolcu' | 'dosya'; veri: unknown; baslik?: string }
+  | { tur: 'kartlar'; g: string; idx: number | null; ek: EntityTanim | undefined; list: EvaluatedCard[]; baslik?: string; /** rapordaki numarasıyla bölüm adı (lib/raporNumara) */ ad?: string }
+  | { tur: 'normatif'; g: string; idx: number | null; ek: EntityTanim | undefined; kapsam: 'surucu' | 'yaya' | 'yolcu' | 'dosya'; veri: unknown; baslik?: string; /** rapordaki bölüm numarası */ no?: number }
   /** EKLER — FOTOĞRAFLAR (Sonuç'tan hemen önce). kartFoto: kart anahtarı → o kartın fotoğraf numaraları ("Ek: Fotoğraf n") */
   | { tur: 'ekler'; ogeler: RaporEkOgesi[]; kartFoto: Record<string, number[]> }
   /** Kaza krokisi (lib/kroki): eklerden hemen önce, yalnız seçilince. basliksiz: üstünde ana bölüm başlığı var (tutanak) */
@@ -155,7 +158,7 @@ export function krokiBolumu(c: CaseData, bolumler: Record<string, boolean>, basl
   return bolumDahil(bolumler, KROKI_BOLUMU.id) && krokiVar(kroki) ? [{ tur: 'kroki', kroki, ...(basliksiz ? { basliksiz } : {}) }] : []
 }
 
-/** 7. Normatif Kurallar bölümleri; bölümü (sürücüler, yayalar, yol…) rapordan çıkarılan kapsam alınmaz */
+/** Normatif Kurallar bölümleri; bölümü (sürücüler, yayalar, yol…) rapordan çıkarılan kapsam alınmaz */
 function normatifBolumleri(c: CaseData, dahil: (id: string) => boolean): RaporBolumu[] {
   const out: RaporBolumu[] = []
   for (const [g, liste] of [['surucu', c.suruculer], ['yaya', c.yayalar], ['yolcu', c.yolcular]] as const) {
@@ -167,7 +170,7 @@ function normatifBolumleri(c: CaseData, dahil: (id: string) => boolean): RaporBo
   return out
 }
 /** Normatif bölümünün başlığı (A4 ve DOCX) */
-export const normatifBasligi = (b: Extract<RaporBolumu, { tur: 'normatif' }>) => `7. Normatif Kurallar — ${b.kapsam === 'dosya' ? 'Kurum / Kuruluş (yol ve çevre)' : `${b.ek?.singular ?? ''} ${b.idx! + 1}`}`
+export const normatifBasligi = (b: Extract<RaporBolumu, { tur: 'normatif' }>) => `${b.no ? `${b.no}. ` : ''}Normatif Kurallar — ${b.kapsam === 'dosya' ? 'Kurum / Kuruluş (yol ve çevre)' : `${b.ek?.singular ?? ''} ${b.idx! + 1}`}`
 
 /** Raporun bölüm planı (sıra ve dahil olma koşulları). */
 export function raporPlani(c: CaseData, settings: Settings, all: Map<string, EvaluatedCard>, secim: RaporSecimi): RaporBolumu[] {
@@ -177,9 +180,9 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
   const visible = (k: EvaluatedCard) => settings.reportAranmadi === 'gizle' ? !aranmadiKarti(k.result) : true
   const kartDahil = (k: EvaluatedCard) => !secim.haricKartlar.has(keyOf(k.def.id, k.entityIndex)) && durumDahil(secim.haricDurumlar, k.result.durum, k.result.durumDefined)
   const moduller = raporModulleri(settings)
-  const modul = (m: ModuleDefinition): RaporBolumu => ({ tur: 'modul', m, baslik: m.manifest.reportSections![0].title })
+  const modul = (m: ModuleDefinition): RaporBolumu => ({ tur: 'modul', m, baslik: m.raporBasligi?.(settings) ?? m.manifest.reportSections![0].title })
   const modulSonra = (after: string) => moduller.filter((m) => modulYeri(m, order) === after && dahil(modulBolumId(m)) && (m.rapordaMi?.(c, settings) ?? true))
-  const out: RaporBolumu[] = []
+  let out: RaporBolumu[] = []
   if (dahil('kapak')) out.push({ tur: 'kapak' })
   if (dahil('taraflar')) out.push({ tur: 'taraflar' })
   if (dahil('aciklamalar')) out.push({ tur: 'aciklamalar' })
@@ -202,9 +205,11 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
         if (list.length) out.push({ tur: 'kartlar', g, idx, ek, list })
       }
     }
-    // 7. Normatif Kurallar: 6. Yayalar'ın ardından, menüdeki sırayla (sürücü, yaya, yolcu, kurum / kuruluş)
+    // Yayalar'ın ardından menüdeki sıra: Kurumlar, Kuruluşlar, Normatif Kurallar (sürücü, yaya, yolcu, kurum / kuruluş), öteki modüller
+    const sonra = modulSonra(g)
+    out.push(...sonra.filter(bolumNumarali).map(modul))
     if (g === 'yaya') out.push(...normatifBolumleri(c, dahil))
-    out.push(...modulSonra(g).map(modul))
+    out.push(...sonra.filter((m) => !bolumNumarali(m)).map(modul))
   }
   // Sonuçtan önce gelen modül bölümleri (ör. Kusur Oranları ve Mütalaa — yalnız modülde "Rapora ekle" açıksa)
   out.push(...modulSonra('sonuc-oncesi').filter((m) => modulRapordaMi(c, m)).map(modul))
@@ -213,6 +218,7 @@ export function raporPlani(c: CaseData, settings: Settings, all: Map<string, Eva
     const satirlar = raporaGirenAranmadilar(c)
     if (satirlar.length) out.push({ tur: 'aranmadi', satirlar })
   }
+  out = numarala(out, c, settings)
   out.push(...krokiBolumu(c, secim.bolumler))
   // Ekler — Fotoğraflar: imzalı Sonuç'tan önce (imza tüm ekleri kapsar); rapora eklenecek ek yoksa bölüm yok
   if (dahil(EKLER_BOLUMU.id)) {

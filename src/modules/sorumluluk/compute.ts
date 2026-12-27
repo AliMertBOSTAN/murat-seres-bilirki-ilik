@@ -135,7 +135,7 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
     const temel = num(ks.temelKusurPuani) ?? no.toplam
     const o = kacinmaOlcusu(ks, s)
     const r = computeSurucuKacinma({ aldigiYol: o.y, yolunZamani: o.t, temelKusurPuani: temel, senaryoPuanlari: ks.senaryoPuanlari ?? [] }, { duzeltilmisCarpan: settings.duzeltmeler.kacinmaCarpan })
-    if (no.toplam === null && num(ks.temelKusurPuani) === null) uy.push('Normatif kurallar doldurulmamış (7. Normatif Kurallar › Sürücü).')
+    if (no.toplam === null && num(ks.temelKusurPuani) === null) uy.push('Normatif kurallar doldurulmamış (Normatif Kurallar › Sürücü).')
     if (!doluMu(ks.senaryoPuanlari ?? [])) uy.push('Kazadan kaçınma senaryoları puanlanmamış: kaçınma puanı 0 (Excel SKKİ ile aynı).')
     const kd = num(girdi.kd) ?? no.kd
     ham.push({ key, tur: 'surucu', cins: 'surucu', ad: String(s.adi ?? '').trim() || `${i + 1}. Sürücü`, altBilgi: [`${i + 1}. sürücü`, c.araclar[surucununAraci(c, i) ?? -1]?.plaka].filter(Boolean).join(' · '),

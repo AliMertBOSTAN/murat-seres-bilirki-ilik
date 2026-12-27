@@ -19,7 +19,8 @@ export interface ModuleManifest {
   factors?: string[]
   hooks?: { targetFactorId: string; suggest: string }[]
   settingsSchema?: string
-  reportSections?: { id: string; title: string; after: string }[]
+  /** numarali: raporda numaralı ana bölümdür; başlığını (raporBasligi) rapor yazar, modül yazmaz */
+  reportSections?: { id: string; title: string; after: string; numarali?: boolean }[]
   goldenTests?: string
 }
 
@@ -61,6 +62,8 @@ export interface ModuleDefinition {
   reportBloklari?: (caseData: CaseData, settings: Settings) => ReactNode[]
   /** Aynı rapor bölümünün biçimden bağımsız modeli (DOCX). */
   raporModeli?: (caseData: CaseData, settings: Settings) => RaporBlok[]
+  /** Bölümün yöneticinin düzenleyebildiği başlığı (yoksa reportSections title) */
+  raporBasligi?: (settings: Settings) => string
   /** Bölüm bu dosyada rapora girer mi (yoksa her zaman). Ör. veri girilmemişse boş bölüm basılmaz. */
   rapordaMi?: (caseData: CaseData, settings: Settings) => boolean
 }

@@ -40,7 +40,7 @@ export function AppShell() {
   // Menü grupları (Dosya, Rapor, Modüller …) ayrı ayrı kapatılıp açılır; tercih bu tarayıcıda hatırlanır
   const [kapaliGruplar, setKapaliGruplar] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem('seres-menu-kapali') ?? '[]') as string[] } catch { return [] } })
   const grupAcKapat = (t: string) => setKapaliGruplar((x) => { const y = x.includes(t) ? x.filter((v) => v !== t) : [...x, t]; try { localStorage.setItem('seres-menu-kapali', JSON.stringify(y)) } catch { /* yok say */ } return y })
-  // Alt başlığı olan bölümler (3. Araçlar, 7. Normatif Kurallar, 8. Kazadan Kaçınma) kapalı başlar; okla ya da bölüme girince açılır, tercih hatırlanır
+  // Alt başlığı olan bölümler (Araçlar, Normatif Kurallar, Kazadan Kaçınma) kapalı başlar; okla ya da bölüme girince açılır, tercih hatırlanır
   const [acikAltlar, setAcikAltlar] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem('seres-menu-acik-alt') ?? '[]') as string[] } catch { return [] } })
   const altAcKapat = (to: string, ac?: boolean) => setAcikAltlar((x) => { const y = ac ?? !x.includes(to) ? [...x.filter((v) => v !== to), to] : x.filter((v) => v !== to); try { localStorage.setItem('seres-menu-acik-alt', JSON.stringify(y)) } catch { /* yok say */ } return y })
   const darAyarla = (v: boolean) => { setDar(v); try { localStorage.setItem('seres-menu-dar', v ? '1' : '0') } catch { /* yok say */ } }
@@ -253,6 +253,8 @@ const MENU_ACIKLAMA: [RegExp, string][] = [
   [/^\/analiz\/grup\/yolcu|^\/analiz\/yolcu/, 'Yolculara ait maddeler; durumu nedensellik derecesi belirler.'],
   [/^\/analiz\/grup\/yaya|^\/analiz\/yaya/, 'Yayalara ait maddeler; durumu nedensellik derecesi belirler.'],
   [/^\/analiz\/normatif/, 'Sürücü, yaya, yolcu, kurum ve kuruluşun uyması gereken kurallar; ihlaller puanlanır.'],
+  [/^\/modul\/kurumlar/, 'Yoldan sorumlu kurum yönünden işaretleme ve donatı tespiti: kesim türüne göre gerekli işaretler, saha durumu, 1–25 puan.'],
+  [/^\/modul\/kuruluslar/, 'Pano, kazı, kapak ve direk sahibi kuruluş yönünden tesis ve çalışma alanı tespiti; 1–25 puan.'],
   [/^\/modul\/kacinma/, 'Kazadan kaçınma senaryoları: sola, sağa, durma, ileri ve normatif hız; her taraf için ayrı.'],
   [/^\/modul\/sucun-nevi/, 'Her taraf için suçun nevi soruları ve kaza hareketleri; kusur hesabındaki çarpanı belirler.'],
   [/^\/modul\/sorumluluk/, 'Tespitler, bilirkişi kanaati ve kusur oranları bir arada.'],

@@ -41,6 +41,6 @@ describe('rehber içeriği', () => {
     expect(gorunenBolumler(REHBER, { role: 'admin' }, []).some((b) => b.modul)).toBe(false)
   })
   it('alt sayfanın adı üst bölümle birlikte', () => {
-    expect(menuAdi('/modul/kacinma/yaya', c, S)).toBe('8. Kazadan Kaçınma Senaryoları › Yaya')
+    expect(menuAdi('/modul/kacinma/yaya', c, S)).toBe('10. Kazadan Kaçınma Senaryoları › Yaya')
   })
 })

@@ -9,6 +9,7 @@ import { izAnaliziModule } from './iz-analizi'
 import { emniyetKemeriModule } from './emniyet-kemeri'
 import { surucuFizyoModule } from './surucu-fizyo'
 import { aracHasarModule } from './arac-hasar'
+import { kurumlarModule, kuruluslarModule } from './kurum-tespit'
 import { istatistikRiskModule } from './istatistik-risk'
 
 function skeleton(id: string, name: string, description: string, after = 'sonuc'): ModuleDefinition {
@@ -18,6 +19,8 @@ function skeleton(id: string, name: string, description: string, after = 'sonuc'
 
 /** Derleme zamanı kayıt defteri. Sıra: navigasyon sırası. */
 export const MODULE_DEFS: ModuleDefinition[] = [
+  kurumlarModule,
+  kuruluslarModule,
   kacinmaModule,
   gunesModule,
   gorusFrenHizModule,
