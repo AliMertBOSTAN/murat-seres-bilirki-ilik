@@ -10,7 +10,7 @@ import { konumOku, type Konum } from './konum'
 
 export type Nokta = [x: number, y: number]
 /** Kaza noktası merkezli yerel düzlemde (m; x doğu, y kuzey) yol parçası */
-export interface YolParcasi { ad: string; sinif: string; yapi?: 'kopru' | 'tunel'; hat: Nokta[] }
+export interface YolParcasi { ad: string; sinif: string; yapi?: 'kopru' | 'tunel'; /** hat yönünde tek yönlü */ tekYon?: true; hat: Nokta[] }
 export interface EgimTahmini {
   lat: number; lon: number
   /** `yon` doğrultusunda gidişte boyuna eğim (%): + çıkış, − iniş */

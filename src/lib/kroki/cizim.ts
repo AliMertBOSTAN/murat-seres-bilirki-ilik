@@ -3,6 +3,7 @@
  * metinler kaçışlanır (çıktı sayfaya HTML olarak konur).
  */
 import { ORAN, TANIM, type Kroki, type Oge } from './model'
+import { cizgiParcalari, dunyaya, komsular, koseler, yumusat, type AgYolu, type N } from './yolAgi'
 import type { AileId } from '@/modules/arac-hasar/veri'
 
 const n = (v: number) => String(Math.round(v * 1000) / 1000)
@@ -65,6 +66,17 @@ function viraj(o: Oge): string {
   return (kk ? cizgi(yay(0), KALDIRIM, W + 2 * kk) : '') + cizgi(yay(0), ASFALT, W) + seritler(o, yay)
 }
 
+/* ---- noktalı yol: kavşaklar öteki noktalı yollara bakılarak kurulur (yolAgi) ---- */
+const hatYolu = (p: N[]) => p.map(([x, y], i) => `${i ? 'L' : 'M'}${n(x)} ${n(y)}`).join('')
+const agYolu = (o: Oge): AgYolu => ({ id: o.id, eksen: yumusat(o.noktalar!).map((p) => dunyaya(o, p)), yari: yolEni(o) / 2, kaldirim: !!o.kaldirim })
+export const yolAgi = (ogeler: Oge[]): AgYolu[] => ogeler.filter((o) => o.tur === 'hat').map(agYolu)
+const hatCiz = (o: Oge, ag: AgYolu[]) => { const komsu = komsular(o.id, ag); return cizgi(hatYolu(yumusat(o.noktalar!)), ASFALT, yolEni(o), ' stroke-linejoin="round"') + seritler(o, (k) => cizgiParcalari(o, k, komsu).map(hatYolu).join('')) }
+/** Bütün yolların altına bir kez çizilen kaldırım ve kavşak köşeleri */
+export function yolAltligi(ag: AgYolu[]): string {
+  const kk = ag.filter((y) => y.kaldirim), dolgu = (l: string[], r: string) => (l.length ? `<path d="${l.join('')}" fill="${r}"/>` : '')
+  return kk.map((y) => cizgi(hatYolu(y.eksen), KALDIRIM, 2 * (y.yari + KALDIRIM_EN), ' stroke-linejoin="round"')).join('') + dolgu(koseler(kk, KALDIRIM_EN), KALDIRIM) + dolgu(koseler(ag), ASFALT)
+}
+
 /* ---- araçlar: ön taraf yukarı, L boy, W en ---- */
 const kenar = ` stroke="${KOYU}" stroke-width="0.07"`
 const teker = (x: number, y: number, w: number, h: number) => dik(x - w / 2, y - h / 2, w, h, Math.min(w, h) * 0.25, KOYU)
@@ -111,10 +123,11 @@ function levha(o: Oge): string {
 export const olcuYazisi = (o: Oge) => { const s = o.yazi?.trim(); return s ? (/^\d+([.,]\d+)?$/.test(s) ? `${s} m` : s) : `${o.boy.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} m` }
 
 /** Öğenin kendi eksenindeki çizimi (açı ve konum uygulanmamış) */
-function govde(o: Oge): string {
+function govde(o: Oge, ag: AgYolu[]): string {
   const h = o.boy / 2, r = o.renk ?? '#475569'
   switch (o.tur) {
     case 'yol': { const W = yolEni(o), kk = o.kaldirim ? KALDIRIM_EN : 0; return (kk ? dik(-W / 2 - kk, -h, W + 2 * kk, o.boy, 0, KALDIRIM) : '') + dik(-W / 2, -h, W, o.boy, 0, ASFALT) + seritler(o, (x) => `M${n(x)} ${n(h)}V${n(-h)}`) }
+    case 'hat': return hatCiz(o, ag)
     case 'viraj': return viraj(o)
     case 'kavsak-t': return kavsak(o, [90, 180, 270])
     case 'kavsak-4': return kavsak(o, [0, 90, 180, 270])
@@ -154,14 +167,15 @@ function etiket(o: Oge, kat: number): string {
   }
   return dik(x - w / 2, y - b * 0.72, w, b * 1.44, b * 0.7, '#fff', o.tur === 'olcu' ? '' : ` stroke="${KOYU}" stroke-width="${n(b * 0.08)}"`) + metin(s, x, y, b)
 }
-/** Öğenin yerleştirilmiş çizimi; `alan` yalnız etiketlerin okunur kalması içindir */
-export const ogeSvg = (o: Oge, alan = 60): string => `<g${o.soluk ? ' opacity="0.45"' : ''}><g transform="translate(${n(o.x)} ${n(o.y)})"><g transform="rotate(${n(o.aci)})">${govde(o)}</g>${etiket(o, Math.max(1, alan / 60))}</g></g>`
+/** Öğenin yerleştirilmiş çizimi; `alan` yalnız etiketlerin okunur kalması, `ag` noktalı yolların kavşakları içindir */
+export const ogeSvg = (o: Oge, alan = 60, ag: AgYolu[] = []): string => `<g${o.soluk ? ' opacity="0.45"' : ''}><g transform="translate(${n(o.x)} ${n(o.y)})"><g transform="rotate(${n(o.aci)})">${govde(o, ag)}</g>${etiket(o, Math.max(1, alan / 60))}</g></g>`
 
 /** Öğenin kendi eksenindeki sınır kutusu (seçim çerçevesi ve tıklama alanı) */
 export function sinir(o: Oge): { x: number; y: number; w: number; h: number } {
   const kutu = (w: number, h: number) => ({ x: -w / 2, y: -h / 2, w, h })
   switch (o.tur) {
     case 'yol': return kutu(yolEni(o), o.boy)
+    case 'hat': { const W = yolEni(o) / 2, X = o.noktalar!.map((p) => p[0]), Y = o.noktalar!.map((p) => p[1]), x = Math.min(...X) - W, y = Math.min(...Y) - W; return { x, y, w: Math.max(...X) + W - x, h: Math.max(...Y) + W - y } }
     case 'viraj': { const W = yolEni(o) / 2, y = ((o.donus ?? 90) * Math.PI) / 360, dis = (o.boy + W) * Math.sin(Math.min(y, Math.PI / 2)), sag = o.boy - Math.max(0, o.boy - W) * Math.cos(y); return { x: -W, y: -dis, w: sag + W, h: 2 * dis } }
     case 'kavsak-t': { const u = yolEni(o) / 2; return { x: -o.boy, y: -u, w: 2 * o.boy, h: u + o.boy } }
     case 'kavsak-4': case 'donel': return kutu(o.boy * 2, o.boy * 2)
@@ -179,5 +193,6 @@ export const gorusKutusu = (alan: number) => `${n(-alan / 2)} ${n((-alan * ORAN)
 export const zemin = (alan: number) => dik(-alan / 2, (-alan * ORAN) / 2, alan, alan * ORAN, 0, ZEMIN)
 /** Bütün kroki (bağımsız SVG belgesi) */
 export function krokiSvg(k: Pick<Kroki, 'alan' | 'ogeler'>, genislik = 1000): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${gorusKutusu(k.alan)}" width="${genislik}" height="${Math.round(genislik * ORAN)}">${zemin(k.alan)}${cizimSirasi(k.ogeler).map((o) => ogeSvg(o, k.alan)).join('')}</svg>`
+  const ag = yolAgi(k.ogeler)
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${gorusKutusu(k.alan)}" width="${genislik}" height="${Math.round(genislik * ORAN)}">${zemin(k.alan)}${yolAltligi(ag)}${cizimSirasi(k.ogeler).map((o) => ogeSvg(o, k.alan, ag)).join('')}</svg>`
 }

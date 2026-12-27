@@ -239,6 +239,8 @@ Güneş modülü verisini Veri Girişi'nden alır (tek kaynak; modül sayfasınd
 
 `/dosya/kroki` (`src/pages/KrokiPage.tsx`). Kroki sistemde çizilir ya da dosya olarak yüklenir; ikisi birlikte `caseData.kroki` içinde saklanır, çıktıya `kaynak` ile seçilen girer.
 - `src/lib/kroki/model.ts`: öğe türleri, kayıttan okuma (`krokiOku`: her sayı sınırlanır, tanınmayan öğe atılır), düzenleme hesapları. Ölçüler metredir. `src/lib/kroki/cizim.ts`: tek SVG çizicisi; ekran, PDF, Word ve UYAP aynı çizimi kullanır (Word / UYAP için PNG'ye çevrilir).
+- **Yolu haritadan getir** (`src/components/kroki/HaritadanYol.tsx`, `src/lib/kroki/harita.ts`): `kazaYeri.konum` çevresindeki yollar OpenStreetMap verisinden (eğim hesabıyla aynı kaynak: `lib/egimVeri` › `yollariGetir`), seçili alan genişliği kadar gelir. Haritadan yolun şekli, adı ve tek yön bilgisi; Veri Girişi'nden şerit sayısı, bölünmüş yol / refüj, kaldırım, yaya geçidi, ışık ve hız levhası alınır. Veri Girişi yalnız kaza yerine en yakın yola uygulanır (kaldırım bütün yollara). Koordinat yolun dışına en çok 25 m düşüyorsa çizim yola ortalanır ve bu yazılır. Sunucu kesin koordinatı görmez. Ayarlar › Genel › Kaza yeri adresi ve konum'daki açık veri izniyle kapanır.
+- Gelen yollar `hat` (noktalı yol) öğesidir, her noktasından düzenlenir; kavşaklar kayıtlı değildir, yollar kesiştikçe çizim sırasında kurulur (`src/lib/kroki/yolAgi.ts`). Haritadan gelen öğeler `harita: true` taşır; yeniden getirince yalnız onlar yenilenir, çıktıya kaynak notu düşer.
 - Rapora ve tutanağa yalnız `rapor.bolumler.kroki === true` ise, eklerden hemen önce girer. Çizimin altına "ölçeksizdir, temsilîdir" yazılır.
 - Yeni öğe türü: `TANIM` satırı ve `cizim.ts` › `govde` + `sinir`.
 

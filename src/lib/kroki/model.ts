@@ -8,7 +8,7 @@ import type { CaseData } from '@/model/case'
 import { AILE, type AileId } from '@/modules/arac-hasar/veri'
 import { aracSemalari } from '@/modules/arac-hasar/compute'
 
-export type OgeTuru = 'yol' | 'viraj' | 'kavsak-t' | 'kavsak-4' | 'donel' | 'gecit'
+export type OgeTuru = 'yol' | 'hat' | 'viraj' | 'kavsak-t' | 'kavsak-4' | 'donel' | 'gecit'
   | 'arac' | 'yaya' | 'carpisma' | 'ok' | 'iz'
   | 'isik' | 'levha' | 'agac' | 'direk' | 'bariyer' | 'bina' | 'olcu' | 'yazi' | 'kuzey'
 export type Cizgi = 'kesik' | 'duz' | 'cift' | 'yok'
@@ -20,6 +20,8 @@ export interface Oge {
   en?: number; serit?: number; seritEn?: number; refuj?: boolean; kaldirim?: boolean; gecit?: boolean; cizgi?: Cizgi
   /** Virajın dönüş açısı (derece) */ donus?: number
   /** Ok ve izde eğrilik: ortasının yana kayması (m) */ egri?: number
+  /** Noktalı yolun noktaları (öğenin kendi ekseninde, m) */ noktalar?: [number, number][]
+  /** Haritadan getirildi: yeniden getirince yenilenir, çıktıya kaynak notu düşer */ harita?: boolean
   aile?: AileId; levha?: Levha; renk?: string; yazi?: string
   /** Gösterimdeki tam ad: "1. Araç — Otomobil" */ ad?: string
   /** Soluk: aracın ya da yayanın başka andaki konumu */ soluk?: boolean
@@ -32,9 +34,11 @@ export const KROKI_YOLU = '/dosya/kroki'
 /** Çizimin çıktıdaki görsel kimliği (ek değildir; Word / UYAP için o an PNG'ye çevrilir) */
 export const KROKI_GORSEL_ID = 'kroki-cizim'
 export const OLCEKSIZ = 'Kroki ölçeksizdir, temsilîdir.'
-export const ALANLAR = [30, 45, 60, 100, 150]
+export const ALANLAR = [15, 30, 45, 60, 100, 150]
 export const ORAN = 0.75
 export const OGE_SINIRI = 300
+export const NOKTA_SINIRI = 60
+export const HARITA_NOTU = 'Yol şekli OpenStreetMap verisinden yaklaşık olarak alınmıştır (© OpenStreetMap katkıda bulunanlar).'
 
 export const ARAC_RENKLERI = ['#2563EB', '#D97706', '#059669', '#9333EA', '#DB2777', '#475569', '#DC2626', '#F8FAFC']
 /** Üstten görünüş boyutları [boy, en] (m); yaklaşık, sık görülen ölçüler */
@@ -49,12 +53,13 @@ export type OgeAlani = 'boy' | 'en' | 'serit' | 'seritEn' | 'refuj' | 'kaldirim'
 export interface OgeTanimi {
   ad: string; grup: 'Yol' | 'Kaza' | 'İşaret' | 'Çevre'
   /** Çizim sırası: yollar her zaman en altta */ katman: 0 | 1 | 2
-  /** uc: iki ucundan çekilir (boy + yön); boyut: köşesinden büyür, ayrıca döndürülür */ tutamac: 'uc' | 'boyut'
+  /** uc: iki ucundan çekilir (boy + yön); boyut: köşesinden büyür, ayrıca döndürülür; nokta: her noktasından çekilir */ tutamac: 'uc' | 'boyut' | 'nokta'
   ilk: Partial<Oge> & { boy: number }; alanlar: OgeAlani[]; boyAdi?: string; enAz: number; enCok: number
 }
 const YOL = { serit: 2, seritEn: 3.5, cizgi: 'kesik' as Cizgi, kaldirim: true }
 export const TANIM: Record<OgeTuru, OgeTanimi> = {
   yol: { ad: 'Düz yol', grup: 'Yol', katman: 0, tutamac: 'uc', ilk: { ...YOL, boy: 60, aci: 90 }, alanlar: ['boy', 'serit', 'seritEn', 'cizgi', 'refuj', 'kaldirim'], enAz: 4, enCok: 400 },
+  hat: { ad: 'Eğri yol (noktalı)', grup: 'Yol', katman: 0, tutamac: 'nokta', ilk: { ...YOL, boy: 60, noktalar: [[-32, 8], [-12, 5], [8, -3], [32, -5]] }, alanlar: ['serit', 'seritEn', 'cizgi', 'refuj', 'kaldirim'], enAz: 1, enCok: 1000 },
   viraj: { ad: 'Viraj', grup: 'Yol', katman: 0, tutamac: 'boyut', ilk: { ...YOL, boy: 25, donus: 90 }, alanlar: ['boy', 'donus', 'serit', 'seritEn', 'cizgi', 'refuj', 'kaldirim'], boyAdi: 'Yarıçap (m)', enAz: 8, enCok: 300 },
   'kavsak-t': { ad: 'T kavşak', grup: 'Yol', katman: 0, tutamac: 'boyut', ilk: { ...YOL, boy: 32, gecit: false }, alanlar: ['boy', 'serit', 'seritEn', 'cizgi', 'refuj', 'kaldirim', 'gecit'], boyAdi: 'Kol uzunluğu (m)', enAz: 12, enCok: 200 },
   'kavsak-4': { ad: 'Dört kollu kavşak', grup: 'Yol', katman: 0, tutamac: 'boyut', ilk: { ...YOL, boy: 32, gecit: false }, alanlar: ['boy', 'serit', 'seritEn', 'cizgi', 'refuj', 'kaldirim', 'gecit'], boyAdi: 'Kol uzunluğu (m)', enAz: 12, enCok: 200 },
@@ -83,28 +88,33 @@ const sayi = (v: unknown, a: number, b: number): number | undefined => (typeof v
 const yazi = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : undefined)
 const icinde = <T extends string>(t: Record<T, unknown>, v: unknown): T | undefined => (typeof v === 'string' && Object.hasOwn(t, v) ? (v as T) : undefined)
 
+const noktaOku = (v: unknown): [number, number][] | undefined => {
+  const l = (Array.isArray(v) ? v.slice(0, NOKTA_SINIRI) : []).map((p) => (Array.isArray(p) ? [sayi(p[0], -500, 500), sayi(p[1], -500, 500)] : [])).filter((p): p is [number, number] => p[0] !== undefined && p[1] !== undefined)
+  return l.length > 1 ? l : undefined
+}
 /** Kayıttan (içe aktarma, atama, eski kopya) gelen öğe: tanınmayan tür atılır, sayılar sınırlanır; çizici yalnız bunu görür */
 function ogeOku(x: unknown, i: number): Oge | null {
   if (!x || typeof x !== 'object') return null
   const o = x as Record<string, unknown>, tur = icinde(TANIM, o.tur)
   const px = sayi(o.x, -500, 500), py = sayi(o.y, -500, 500)
   if (!tur || px === undefined || py === undefined) return null
-  const t = TANIM[tur]
+  const t = TANIM[tur], noktalar = tur === 'hat' ? noktaOku(o.noktalar) : undefined
+  if (tur === 'hat' && !noktalar) return null
   const ham: Oge = {
     id: yazi(o.id, 40) || `o${i}`, tur, x: px, y: py, aci: aciDuzelt(sayi(o.aci, -3600, 3600) ?? 0), boy: sayi(o.boy, t.enAz, t.enCok) ?? t.ilk.boy,
     en: sayi(o.en, 0.3, 150) ?? t.ilk.en, serit: sayi(o.serit, 1, 8) ?? t.ilk.serit, seritEn: sayi(o.seritEn, 2, 6) ?? t.ilk.seritEn, donus: sayi(o.donus, 10, 180) ?? t.ilk.donus, egri: sayi(o.egri, -60, 60),
     cizgi: icinde(CIZGILER, o.cizgi) ?? t.ilk.cizgi, aile: icinde(AILE, o.aile) ?? t.ilk.aile, levha: icinde(LEVHALAR, o.levha) ?? t.ilk.levha,
-    renk: typeof o.renk === 'string' && /^#[0-9a-f]{6}$/i.test(o.renk) ? o.renk : undefined, yazi: yazi(o.yazi, 80), ad: yazi(o.ad, 120),
+    renk: typeof o.renk === 'string' && /^#[0-9a-f]{6}$/i.test(o.renk) ? o.renk : undefined, yazi: yazi(o.yazi, 80), ad: yazi(o.ad, 120), noktalar,
   }
   if (ham.serit) ham.serit = Math.round(ham.serit)
-  for (const k of ['refuj', 'kaldirim', 'gecit', 'soluk', 'kilit'] as const) if (o[k] === true) ham[k] = true
+  for (const k of ['refuj', 'kaldirim', 'gecit', 'soluk', 'kilit', 'harita'] as const) if (o[k] === true) ham[k] = true
   return Object.fromEntries(Object.entries(ham).filter(([, v]) => v !== undefined)) as unknown as Oge
 }
 export function krokiOku(c: Pick<CaseData, 'kroki'>): Kroki {
   const k = (c.kroki && typeof c.kroki === 'object' ? c.kroki : {}) as Partial<Kroki>
   const d = k.dosya as Partial<EkMeta> | undefined
   return {
-    kaynak: k.kaynak === 'dosya' ? 'dosya' : 'cizim', alan: sayi(k.alan, 20, 300) ?? 60,
+    kaynak: k.kaynak === 'dosya' ? 'dosya' : 'cizim', alan: sayi(k.alan, 15, 300) ?? 60,
     ogeler: (Array.isArray(k.ogeler) ? k.ogeler : []).slice(0, OGE_SINIRI).map(ogeOku).filter((x): x is Oge => !!x),
     ...(d && typeof d.id === 'string' && typeof d.name === 'string' ? { dosya: d as EkMeta } : {}), aciklama: yazi(k.aciklama, 500) ?? '',
   }
@@ -118,7 +128,7 @@ export const ogeId = () => `k${Date.now().toString(36)}${(sira++).toString(36)}`
 export function yeniOge(tur: OgeTuru, alan: number, ogeler: Oge[], ek: Partial<Oge> = {}): Oge {
   const t = TANIM[tur], kat = Math.max(1, alan / 60)
   const buyuyen = t.grup === 'İşaret' && t.tutamac === 'boyut'
-  const o: Oge = { id: ogeId(), tur, x: 0, y: 0, aci: 0, ...t.ilk, ...(buyuyen ? { boy: yuvarla(t.ilk.boy * kat) } : {}), ...(tur === 'yol' ? { boy: Math.max(t.ilk.boy, alan) } : {}), ...ek }
+  const o: Oge = { id: ogeId(), tur, x: 0, y: 0, aci: 0, ...t.ilk, ...(buyuyen ? { boy: yuvarla(t.ilk.boy * kat) } : {}), ...(tur === 'yol' ? { boy: Math.max(t.ilk.boy, alan) } : {}), ...(tur === 'hat' ? { noktalar: t.ilk.noktalar!.map(([x, y]): [number, number] => [yuvarla((x * alan) / 60), yuvarla((y * alan) / 60)]) } : {}), ...ek }
   if (t.katman === 0) return o
   const adim = 3 * kat
   while (ogeler.some((x) => TANIM[x.tur].katman > 0 && Math.hypot(x.x - o.x, x.y - o.y) < adim / 2) && o.x < alan / 2 - adim) o.x = yuvarla(o.x + adim)
@@ -147,7 +157,7 @@ export function gosterim(k: Kroki): string {
   return l.length ? `Gösterim: ${l.join('; ')}.` : ''
 }
 /** Çıktıda krokinin altındaki satırlar */
-export const krokiNotlari = (k: Kroki): string[] => [k.aciklama?.trim() ?? '', ...(k.kaynak === 'cizim' ? [gosterim(k), OLCEKSIZ] : [])].filter(Boolean)
+export const krokiNotlari = (k: Kroki): string[] => [k.aciklama?.trim() ?? '', ...(k.kaynak === 'cizim' ? [gosterim(k), k.ogeler.some((o) => o.harita && o.tur === 'hat') ? HARITA_NOTU : '', OLCEKSIZ] : [])].filter(Boolean)
 
 /* ---- düzenleme hesapları ---- */
 /** Dik ve 45° yönlere 3° kala oturur */
@@ -174,3 +184,7 @@ export function boyutla(o: Oge, bas: [number, number], simdi: [number, number]):
   const f = Math.hypot(...simdi) / Math.max(0.1, Math.hypot(...bas)), boy = kisit(o.boy * f, t.enAz, t.enCok)
   return { ...o, boy: yuvarla(boy), ...(o.tur === 'arac' && o.en ? { en: yuvarla(kisit((o.en * boy) / o.boy, 0.3, 150)) } : {}) }
 }
+/** Noktalı yol: noktayı taşı / araya nokta koy / nokta sil (en az iki nokta kalır) */
+export const noktaTasi = (o: Oge, i: number, p: [number, number]): Oge => ({ ...o, noktalar: o.noktalar!.map((q, k) => (k === i ? [yuvarla(p[0]), yuvarla(p[1])] : q)) })
+export const noktaEkle = (o: Oge, i: number, p: [number, number]): Oge => ({ ...o, noktalar: [...o.noktalar!.slice(0, i), [yuvarla(p[0]), yuvarla(p[1])], ...o.noktalar!.slice(i)] })
+export const noktaSil = (o: Oge, i: number): Oge => (o.noktalar!.length > 2 ? { ...o, noktalar: o.noktalar!.filter((_, k) => k !== i) } : o)

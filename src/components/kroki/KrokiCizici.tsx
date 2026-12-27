@@ -9,10 +9,12 @@ import type { AileId } from '@/modules/arac-hasar/veri'
 import { AILELER } from '@/modules/arac-hasar/veri'
 import { cn } from '@/ui/cn'
 import { Field, Select, TextInput, Toggle } from '@/ui/primitives'
-import { cizimSirasi, gorusKutusu, ogeSvg, sinir, zemin } from '@/lib/kroki/cizim'
-import { aciDuzelt, aciOturt, ALANLAR, aracOgeleri, ARAC_BOYUTU, ARAC_RENKLERI, boyutla, CIZGILER, dosyaAraclari, LEVHALAR, OGE_SINIRI, ogeId, ORAN, TANIM, uclar, ucCek, yeniOge, yon, type Cizgi, type Levha, type Oge, type OgeAlani, type OgeTuru } from '@/lib/kroki/model'
+import { cizimSirasi, gorusKutusu, ogeSvg, sinir, yolAgi, yolAltligi, zemin } from '@/lib/kroki/cizim'
+import { dunyaya, yerele } from '@/lib/kroki/yolAgi'
+import { HaritadanYol } from './HaritadanYol'
+import { aciDuzelt, aciOturt, ALANLAR, aracOgeleri, ARAC_BOYUTU, ARAC_RENKLERI, boyutla, CIZGILER, dosyaAraclari, LEVHALAR, NOKTA_SINIRI, noktaEkle, noktaSil, noktaTasi, OGE_SINIRI, ogeId, ORAN, TANIM, uclar, ucCek, yeniOge, yon, type Cizgi, type Levha, type Oge, type OgeAlani, type OgeTuru } from '@/lib/kroki/model'
 
-type Surukleme = { tip: 'tasi' | 'don' | 'boyut' | 'uc0' | 'uc1'; id: number; bas: [number, number]; oge: Oge; degisti: boolean; /** Ölç aracıyla çizilen, henüz listede olmayan öğe */ yeni?: boolean }
+type Surukleme = { tip: 'tasi' | 'don' | 'boyut' | 'uc0' | 'uc1' | 'nokta'; /** noktalı yolda çekilen nokta */ i?: number; id: number; bas: [number, number]; oge: Oge; degisti: boolean; /** Ölç aracıyla çizilen, henüz listede olmayan öğe */ yeni?: boolean }
 const GRUPLAR = ['Yol', 'Kaza', 'İşaret', 'Çevre'] as const
 const ALAN_ADI: Record<OgeAlani, string> = { boy: 'Uzunluk (m)', en: 'Genişlik (m)', serit: 'Şerit sayısı (toplam)', seritEn: 'Şerit genişliği (m)', refuj: 'Bölünmüş yol (refüj)', kaldirim: 'Kaldırım', gecit: 'Yaya geçidi', cizgi: 'Orta çizgi', donus: 'Dönüş (derece)', egri: 'Eğrilik (m; eksi: öteki yana)', levha: 'Levha', renk: 'Renk', yazi: 'Yazı', soluk: 'Soluk göster (başka andaki konum)' }
 const alanAdi = (o: Oge, a: OgeAlani) => (a === 'boy' ? TANIM[o.tur].boyAdi : a === 'en' && o.tur === 'donel' ? 'Orta ada çapı (m)' : a === 'yazi' && (o.tur === 'arac' || o.tur === 'yaya') ? 'Üzerindeki numara / yazı' : undefined) ?? ALAN_ADI[a]
@@ -46,6 +48,8 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
   const svg = useRef<SVGSVGElement>(null), surukle = useRef<Surukleme | null>(null)
   const gecmis = useRef<{ geri: Oge[][]; ileri: Oge[][] }>({ geri: [], ileri: [] }), sonAyar = useRef('')
   const [, tazele] = useState(0)
+  /** Noktalı yolda son tutulan nokta */
+  const [nokta1, setNokta1] = useState<{ id: string; i: number } | null>(null)
   useEffect(() => {
     const e = svg.current
     if (!e) return
@@ -57,6 +61,7 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
   }, [])
   const dizi = !canli ? ogeler : ogeler.some((o) => o.id === canli.id) ? ogeler.map((o) => (o.id === canli.id ? canli : o)) : [...ogeler, canli]
   const o = dizi.find((x) => x.id === secili), mpp = alan / en
+  const ag = yolAgi(dizi), seciliNokta = o?.tur === 'hat' && nokta1?.id === o.id && nokta1.i < o.noktalar!.length ? nokta1.i : null
 
   /** `ayar`: aynı ayarın art arda değişmesi (yazı yazmak) tek geri alma adımıdır */
   const uygula = (yeni: Oge[], ayar = '') => {
@@ -75,6 +80,14 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
     setArac(null)
     uygula([...ogeler, ...yeni]); setSecili(yeni[0].id)
   }
+  /** Haritadan gelenler: yalnız önceki harita öğelerinin yerine geçer; elle eklenenlere dokunulmaz. (İstek sürerken yapılan değişiklik kaybolmasın diye ref) */
+  const haritaYaz = useRef<(yeni: Oge[]) => boolean>(() => false)
+  haritaYaz.current = (yeni) => {
+    const kalan = ogeler.filter((x) => !x.harita)
+    if (kalan.length + yeni.length > OGE_SINIRI) return false
+    uygula([...yeni, ...kalan]); setArac(null); setSecili(null)
+    return true
+  }
   const degistir = (p: Partial<Oge>, ayar: string) => { if (o) uygula(ogeler.map((x) => (x.id === o.id ? { ...x, ...p } : x)), `${o.id}:${ayar}`) }
   const sil = () => { if (!o) return; uygula(ogeler.filter((x) => x.id !== o.id)); setSecili(null) }
   const kopyala = () => { if (o) ekle([{ ...o, id: ogeId(), x: yuvarla(o.x + 3), y: yuvarla(o.y + 3), kilit: undefined }]) }
@@ -82,12 +95,13 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
   const sirala = (one: boolean) => { if (!o) return; const k = ogeler.filter((x) => x.id !== o.id), asil = ogeler.find((x) => x.id === o.id)!; uygula(one ? [...k, asil] : [asil, ...k]) }
 
   const nokta = (e: { clientX: number; clientY: number }): [number, number] => { const m = svg.current!.getScreenCTM()!.inverse(); return [e.clientX * m.a + m.e, e.clientY * m.d + m.f] }
-  const basla = (e: RPointer, x: Oge, tip: Surukleme['tip']) => {
+  const basla = (e: RPointer, x: Oge, tip: Surukleme['tip'], i?: number) => {
     if (e.button || surukle.current) return
     e.stopPropagation(); setSecili(x.id)
     svg.current?.focus({ preventScroll: true })
     if (x.kilit) return
-    surukle.current = { tip, id: e.pointerId, bas: nokta(e), oge: x, degisti: false }
+    if (i !== undefined) setNokta1({ id: x.id, i })
+    surukle.current = { tip, i, id: e.pointerId, bas: nokta(e), oge: x, degisti: false }
     svg.current?.setPointerCapture(e.pointerId)
   }
   /** Araç açıkken basılan yer: öğelerin üstünde de çalışır, onları oynatmaz */
@@ -111,6 +125,7 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
     // İşaretler alanın içinde bütün kalır; araç ve yol kenardan taşabilir
     const k = sinir(b), pay = TANIM[b.tur].grup === 'İşaret' && TANIM[b.tur].tutamac === 'boyut' && b.tur !== 'yazi' ? Math.min(Math.max(k.w, k.h) / 2, alan / 4) + alan / 100 : 0
     setCanli(s.tip === 'tasi' ? { ...b, x: sinirla(b.x + dx, alan / 2 - pay), y: sinirla(b.y + dy, (alan * ORAN) / 2 - pay) }
+      : s.tip === 'nokta' ? noktaTasi(b, s.i!, yerele(b, [x, y]))
       : s.tip === 'don' ? { ...b, aci: aciOturt(yon(x - b.x, y - b.y)) }
         : s.tip === 'boyut' ? boyutla(b, [s.bas[0] - b.x, s.bas[1] - b.y], [x - b.x, y - b.y]) : ucCek(b, s.tip === 'uc0' ? 0 : 1, x, y))
   }
@@ -145,6 +160,20 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
   const secimCercevesi = () => {
     if (!o) return null
     const s = sinir(o), pay = 4 * mpp, r = 7 * mpp, dokun = 15 * mpp
+    const icerde = ([x, y]: [number, number]): [number, number] => { const mx = alan / 2 - 10 * mpp, my = (alan * ORAN) / 2 - 10 * mpp; return [Math.min(mx, Math.max(-mx, x)), Math.min(my, Math.max(-my, y))] }
+    if (o.tur === 'hat') {
+      const l = o.noktalar!, w = l.map((p) => dunyaya(o, p))
+      return <>
+        <polyline points={w.map((p) => p.join(',')).join(' ')} fill="none" stroke="#0E7490" strokeWidth={1.5 * mpp} strokeDasharray={`${5 * mpp} ${3 * mpp}`} pointerEvents="none" />
+        {/* Aradaki küçük artı: basıp çekince oraya yeni nokta konur */}
+        {!o.kilit && l.length < NOKTA_SINIRI && w.slice(1).map((q, i) => { const m: [number, number] = [(w[i][0] + q[0]) / 2, (w[i][1] + q[1]) / 2], [x, y] = icerde(m); return Math.hypot(q[0] - w[i][0], q[1] - w[i][1]) < 34 * mpp || Math.hypot(x - m[0], y - m[1]) > 0.01 ? null : (
+          <g key={`a${i}`} data-tutamac="ara" style={{ cursor: 'copy', touchAction: 'none' }} onPointerDown={(e) => basla(e, noktaEkle(o, i + 1, yerele(o, m)), 'nokta', i + 1)}>
+            <title>Çekince buraya nokta eklenir</title><circle cx={x} cy={y} r={11 * mpp} fill="transparent" /><circle cx={x} cy={y} r={5 * mpp} fill="#fff" stroke="#0E7490" strokeWidth={mpp} /><path d={`M${x - 3 * mpp} ${y}h${6 * mpp}M${x} ${y - 3 * mpp}v${6 * mpp}`} stroke="#0E7490" strokeWidth={1.2 * mpp} /></g>) })}
+        {!o.kilit && w.map((p, i) => { const [x, y] = icerde(p); return (
+          <g key={i} data-tutamac="nokta" style={{ cursor: 'move', touchAction: 'none' }} onPointerDown={(e) => basla(e, o, 'nokta', i)}>
+            <title>Noktayı çekin</title><circle cx={x} cy={y} r={dokun} fill="transparent" /><circle cx={x} cy={y} r={r} fill={seciliNokta === i ? '#0E7490' : '#fff'} stroke="#0E7490" strokeWidth={2 * mpp} /></g>) })}
+      </>
+    }
     const tutamac = (x: number, y: number, tip: Surukleme['tip'], ad: string) => (
       <g key={tip} data-tutamac={tip} style={{ cursor: tip === 'don' ? 'grab' : 'nwse-resize', touchAction: 'none' }} onPointerDown={(e) => basla(e, o, tip)}>
         <title>{ad}</title><circle cx={x} cy={y} r={dokun} fill="transparent" /><circle cx={x} cy={y} r={r} fill={tip === 'don' ? '#0E7490' : '#fff'} stroke="#0E7490" strokeWidth={2 * mpp} />
@@ -153,7 +182,7 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
     // Büyük öğede (kavşak) tutamaçlar görünen alanın içinde kalır
     const k = [s.x + s.w, s.y + s.h], olcek = Math.min(1, (alan * 0.32) / Math.hypot(k[0], k[1])), ust = -Math.min(-s.y + 24 * mpp, alan * 0.3)
     const don = (x: number, y: number): [number, number] => { const a = (o.aci * Math.PI) / 180; return [o.x + x * Math.cos(a) - y * Math.sin(a), o.y + x * Math.sin(a) + y * Math.cos(a)] }
-    const ic = (p: [number, number]): [number, number] => { const mx = alan / 2 - 10 * mpp, my = (alan * ORAN) / 2 - 10 * mpp; return [Math.min(mx, Math.max(-mx, p[0])), Math.min(my, Math.max(-my, p[1]))] }
+    const ic = icerde
     const kose = don(k[0] * olcek + pay, k[1] * olcek + pay), tepe = don(0, ust)
     return <>
       <rect x={s.x - pay} y={s.y - pay} width={s.w + 2 * pay} height={s.h + 2 * pay} transform={`translate(${o.x} ${o.y}) rotate(${o.aci})`} fill="none" stroke="#0E7490" strokeWidth={1.5 * mpp} strokeDasharray={`${5 * mpp} ${3 * mpp}`} pointerEvents="none" />
@@ -198,6 +227,7 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
 
       {/* Çizim alanı */}
       <section aria-label="Çizim alanı" className="min-w-0 max-xl:order-first">
+        <HaritadanYol c={c} alan={alan} varMi={ogeler.some((x) => x.harita)} kuzeyVar={ogeler.some((x) => x.tur === 'kuzey' && !x.harita)} onYollar={(yeni) => haritaYaz.current(yeni)} />
         <div className="mb-2 flex flex-wrap items-center gap-1.5">
           {([['olcu', 'Ölç', Ruler], ['yazi', 'Yazı', Type]] as const).map(([id, ad, Ikon]) => <button key={id} type="button" aria-pressed={arac === id} data-arac={id} className={cn('!px-2.5 !py-1 text-xs', arac === id ? 'btn-primary' : 'btn-outline')} onClick={() => { setArac((a) => (a === id ? null : id)); setSecili(null); svg.current?.focus({ preventScroll: true }) }}><Ikon className="h-3.5 w-3.5" aria-hidden /> {ad}</button>)}
           <button type="button" className="btn-outline !px-2.5 !py-1 text-xs" onClick={() => gez('geri')} disabled={!gecmis.current.geri.length}><Undo2 className="h-3.5 w-3.5" aria-hidden /> Geri al</button>
@@ -211,11 +241,11 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
             onPointerDownCapture={aracBasla}
             onDoubleClick={() => { if (o?.tur === 'olcu' || o?.tur === 'yazi') setOdak((v) => v + 1) }}
             onPointerDown={() => { if (!surukle.current) setSecili(null) }} onPointerMove={surdur} onPointerUp={(e) => birak(e)} onPointerCancel={(e) => birak(e, true)} onKeyDown={tus}>
-            <g dangerouslySetInnerHTML={{ __html: zemin(alan) }} />
+            <g dangerouslySetInnerHTML={{ __html: zemin(alan) + yolAltligi(ag) }} />
             {cizimSirasi(dizi).map((x) => {
               const s = sinir(x), yol = TANIM[x.tur].katman === 0, p = yol ? 0 : Math.max(0, 9 * mpp - Math.min(s.w, s.h) / 2)
               return <g key={x.id} data-oge={x.tur} data-secili={x.id === secili || undefined} style={{ cursor: arac ? 'crosshair' : x.kilit ? 'pointer' : 'move', touchAction: x.kilit || yol ? 'auto' : 'none' }} onPointerDown={(e) => basla(e, x, 'tasi')}>
-                <g dangerouslySetInnerHTML={{ __html: ogeSvg(x, alan) }} />
+                <g dangerouslySetInnerHTML={{ __html: ogeSvg(x, alan, ag) }} />
                 {!yol && <rect x={s.x - p} y={s.y - p} width={s.w + 2 * p} height={s.h + 2 * p} transform={`translate(${x.x} ${x.y}) rotate(${x.aci})`} fill="transparent" />}
               </g>
             })}
@@ -243,6 +273,8 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
           <Toggle checked={!!o.kilit} onChange={(v) => degistir({ kilit: v || undefined }, '')} label={<span className="text-xs">Sabitle (sürüklenmesin)</span>} />
           <SayiGirdisi key={`${o.id}-aci`} ad="Açı (derece, saat yönünde)" deger={o.aci} enAz={-360} enCok={360} onChange={(v) => degistir({ aci: aciDuzelt(v) }, 'aci')} />
           {TANIM[o.tur].alanlar.map(ayar)}
+          {o.tur === 'hat' && <div><button type="button" className="btn-outline !px-2.5 !py-1 text-xs" disabled={seciliNokta === null || o.noktalar!.length < 3} onClick={() => { uygula(ogeler.map((x) => (x.id === o.id ? noktaSil(x, seciliNokta!) : x))); setNokta1(null) }}>Seçili noktayı sil</button>
+            <p className="mt-1 text-[11px] text-gri">Yolun şekli beyaz noktalardan çekilerek düzeltilir; aradaki küçük + yeni nokta ekler.</p></div>}
         </> : <p className="text-sm text-gri">Ayarlarını görmek için krokide bir öğeye tıklayın.</p>}
         {ogeler.length > 0 && <details><summary className="cursor-pointer text-xs font-semibold text-lacivert">Krokideki öğeler ({ogeler.length})</summary><ul className="mt-1 max-h-56 overflow-auto text-xs">{ogeler.map((x) => <li key={x.id}><button type="button" className={cn('min-h-8 w-full truncate rounded px-2 py-1 text-left hover:bg-krem', x.id === secili && 'bg-camgobegi-100 font-semibold')} onClick={() => setSecili(x.id)}>{ogeAdi(x)}{x.kilit ? ' 🔒' : ''}</button></li>)}</ul></details>}
       </section>
