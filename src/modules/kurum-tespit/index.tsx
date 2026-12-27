@@ -12,8 +12,10 @@ import { kusurKimligi, kusurMetni, kusurSozleri } from '@/lib/kusurMetinleri'
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { Badge, ComboInput, Empty, Field, PageHeader, Select, TextArea, TextInput, Toggle } from '@/ui/primitives'
 import { RaporBloklari } from '../kavsak/ui'
-import { bantlar, durumAdlari, esikler, gereklilikAdlari, hazirMutalaa, kademeler, kayitlari, tespitHesapla, turler, yerlesimDisiMi, type KalemKaydi, type TespitKaydi } from './compute'
+import { bantlar, durumAdlari, esikler, gereklilikAdlari, hesapCumlesi, kademeler, kayitlari, mutalaaMetni, puanHesabi, tespitHesapla, turler, yerlesimDisiMi, type KalemKaydi, type TespitKaydi } from './compute'
 import { durumOnerileri, turOnerileri } from './oneri'
+import { kurumAdaylari, type KurumAdayi } from './kaynak'
+import { PuanHesabi } from './puan'
 import { raporaGirenler, tespitRaporModeli } from './rapor'
 import { DURUMLAR, GEREKLILIKLER, TARAF_AYARI, type Durum, type Gereklilik, type TespitTarafi } from './veri'
 
@@ -24,7 +26,7 @@ function Kayit({ taraf, r, i, settings, onYaz, onSil }: { taraf: TespitTarafi; r
   const c = useCaseStore((s) => s.caseData), all = useAllResults()
   const [hepsi, setHepsi] = useState(false)
   const a = TARAF_AYARI[taraf], x = tespitHesapla(r, settings, taraf, yerlesimDisiMi(c)), t = turler(settings, taraf), durum = durumAdlari(settings), ger = gereklilikAdlari(settings), b = bantlar(settings), kd = kademeler(settings)
-  const toplam = x.satirlar.reduce((n, y) => n + (y.puan ?? 0), 0) * settings.sorumluluk.tespitKatsayisi
+  const kusur = puanHesabi(x, settings, taraf).kusur
   const tur = t.find((y) => y.id === r.tur), e = esikler(settings)
   const yazKalem = (id: string, p: Partial<KalemKaydi>) => {
     const y = { ...(r.kalemler?.[id] ?? {}), ...p }
@@ -40,7 +42,6 @@ function Kayit({ taraf, r, i, settings, onYaz, onSil }: { taraf: TespitTarafi; r
     .filter((o) => !Object.values(r.kalemler ?? {}).some((y) => y.kaynak === o.kaynak && y.durum === o.durum))
     .map((o) => ({ ...o, kalemler: o.kalemler.filter((id) => !r.kalemler?.[id]?.durum) })).filter((o) => o.kalemler.length) : []
   const gorunen = hepsi ? x.satirlar : kapsamda
-  const hazir = hazirMutalaa(r, x, settings, taraf)
   const sayim = (k: 'toplam' | 'tali' | 'yaya' | 'kaza') => (v: string) => onYaz({ sayim: { ...r.sayim, [k]: v } })
   return (
     <section className="kart mb-5 p-4" data-testid={`tespit-${taraf}-${i}`}>
@@ -100,13 +101,15 @@ function Kayit({ taraf, r, i, settings, onYaz, onSil }: { taraf: TespitTarafi; r
             {x.enYuksek ? <><p><span className={`mr-2 inline-block rounded px-2 py-0.5 font-semibold ${BANT_RENK[x.bant]}`}>{x.enYuksek}</span>{b[x.bant].ad}</p><p className="mt-1 text-xs text-gri">{b[x.bant].anlam} Ortalama puan {x.ort!.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}.</p></> : <p className="text-gri">Henüz puan yok.</p>}
             {x.kademe && <p className="mt-2 text-sm">{kd.find((y) => y.no === x.kademe)!.ad}</p>}
             {x.proje.length > 0 && <p className="mt-2 text-sm">{kd[3].ad}: {x.proje.join('; ')}</p>}
-            <p className="mt-2 border-t border-krem-200 pt-2 text-sm" data-testid="tespit-kusur">Kusur puanı: <b>{toplam.toLocaleString('tr-TR')}</b> <span className="text-xs text-gri">(kalem puanlarının toplamı)</span>{settings.enabledModules.includes('sorumluluk') && <Link className="btn-outline mt-2 !py-1 text-xs" to={`/modul/sucun-nevi?taraf=tespit-${r.id}`}>Suçun Nevi ve Kaza Hareketleri →</Link>}</p>
+            <p className="mt-2 border-t border-krem-200 pt-2 text-sm" data-testid="tespit-kusur">Kusur puanı: <b>{kusur.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}</b> <span className="text-xs text-gri">(kalem puanlarının toplamı × katsayı)</span>{settings.enabledModules.includes('sorumluluk') && <Link className="btn-outline mt-2 !py-1 text-xs" to={`/modul/sucun-nevi?taraf=tespit-${r.id}`}>Suçun Nevi ve Kaza Hareketleri →</Link>}</p>
             <p className="mt-2 text-xs"><ListeBaglantisi liste={kusurKimligi('tespit-kademe')} metin="kademeler" /><ListeBaglantisi liste={kusurKimligi('tespit-bant')} metin="düzeyler" /></p>
           </div>
           <div>
             <div className="mb-1 flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-semibold text-lacivert">Mütalaa <ListeBaglantisi liste={kusurKimligi('tespit-metin', taraf)} metin="hazır cümleler" /></span>
-              {r.mutalaa ? <button type="button" className="btn-ghost !py-0.5 text-xs" onClick={() => onYaz({ mutalaa: undefined })}>Hazır metne dön</button> : <button type="button" className="btn-ghost !py-0.5 text-xs" onClick={() => onYaz({ mutalaa: hazir })}>Metni düzenle</button>}</div>
-            {r.mutalaa !== undefined && r.mutalaa !== '' ? <TextArea aria-label={`${i + 1}. ${a.kisi} mütalaası`} className="min-h-40" value={r.mutalaa} onChange={(v) => onYaz({ mutalaa: v || undefined })} /> : <p className="rounded-lg border border-krem-200 bg-white p-3 text-sm leading-relaxed" data-testid="hazir-mutalaa">{hazir}</p>}
+              {r.mutalaa ? <button type="button" className="btn-ghost !py-0.5 text-xs" onClick={() => onYaz({ mutalaa: undefined })}>Hazır metne dön</button> : <button type="button" className="btn-ghost !py-0.5 text-xs" onClick={() => onYaz({ mutalaa: mutalaaMetni(r, x, settings, taraf), hesapMetni: undefined })}>Metni düzenle</button>}</div>
+            {r.mutalaa !== undefined && r.mutalaa !== '' ? <TextArea aria-label={`${i + 1}. ${a.kisi} mütalaası`} className="min-h-40" value={r.mutalaa} onChange={(v) => onYaz({ mutalaa: v || undefined })} /> : <p className="rounded-lg border border-krem-200 bg-white p-3 text-sm leading-relaxed" data-testid="hazir-mutalaa">{mutalaaMetni(r, x, settings, taraf)}</p>}
+            {!!r.mutalaa && r.hesapMetni && <p className="mt-1 text-sm">{hesapCumlesi(x, settings, taraf)}</p>}
+            <div className="mt-3 space-y-2"><PuanHesabi taraf={taraf} id={r.id} /><Toggle checked={!!r.hesapMetni} onChange={(v) => onYaz({ hesapMetni: v || undefined })} label={<span className="text-xs">Puan hesabını mütalaanın sonuna ekle</span>} /></div>
           </div>
         </div>
       </>}
@@ -131,10 +134,9 @@ function tarafModulu(taraf: TespitTarafi, name: string, description: string): Mo
     const bolum = useRaporBolumu(a.yol), sonraki = useSonrakiRaporBolumu(a.yol)
     const liste = kayitlari(c, taraf), m = kusurSozleri(settings.listOverrides, 'tespit-sayfa', taraf)
     const yaz = (kayitlar: TespitKaydi[]) => setModuleData(a.modul, { ...((c.modules[a.modul] as object | undefined) ?? {}), kayitlar })
-    const ekle = (ad?: string) => yaz([...liste, { id: newId(), ...(ad ? { ad } : {}) }])
-    // Kaçınma sayfasında bu tarafa yazılmış adlar: kısayol; o sayfanın kaydı ve hesabı değişmez
-    const kacinma = ((c.modules['kacinma-mutalaa'] as { kurumlar?: { tur?: string; kurum?: string }[] } | undefined)?.kurumlar ?? []).filter((k) => (k.tur ?? 'kurum') === taraf).map((k) => String(k.kurum ?? '').trim())
-    const adaylar = [...new Set(kacinma)].filter((k) => k && !liste.some((r) => r.ad?.trim() === k))
+    const ekle = (...xs: Partial<KurumAdayi>[]) => yaz([...liste, ...xs.map(({ ad, birim }) => ({ id: newId(), ...(ad ? { ad } : {}), ...(birim ? { birim } : {}) }))])
+    // Yalnız öneri: tıklanmadan dosyaya yazılmaz; kaynak sayfanın kaydı değişmez
+    const adaylar = kurumAdaylari(c, settings, taraf), dosyadan = adaylar.filter((k) => !k.yer), yerden = adaylar.filter((k) => k.yer)
     const giren = raporaGirenler(c, settings, taraf).length, raporda = !!c.rapor?.bolumler?.[`modul-${a.modul}`]
     const model = giren ? tespitRaporModeli(c, settings, taraf) : []
     return (
@@ -150,8 +152,14 @@ function tarafModulu(taraf: TespitTarafi, name: string, description: string): Mo
           const son = kayitlari(useCaseStore.getState().caseData as CaseData, taraf)
           yaz(son.map((k) => (k.id === r.id ? { ...k, ...p } : k)))
         }} onSil={() => { if (window.confirm(`${r.ad?.trim() || `${i + 1}. ${a.kisi}`} kaydı silinsin mi?`)) yaz(liste.filter((k) => k.id !== r.id)) }} />)}
-        <div className="my-4 flex flex-wrap gap-2"><button type="button" className="btn-outline" onClick={() => ekle()}>+ {a.kisi} ekle</button>
-          {adaylar.map((k) => <button key={k} type="button" className="btn-ghost text-xs" onClick={() => ekle(k)}>+ {k} (kaçınma sayfasından)</button>)}</div>
+        <div className="my-4 flex flex-wrap gap-2"><button type="button" className="btn-outline" onClick={() => ekle({})}>+ {a.kisi} ekle</button></div>
+        <section className="kart mb-4 p-4 text-sm" data-testid="kurum-getir">
+          <h2 className="mb-2 font-semibold text-lacivert">Hazır {taraf === 'kurum' ? 'kurumlar' : 'kuruluşlar'} <ListeBaglantisi liste={kusurKimligi('tespit-yetkili', taraf)} metin="yer → yetkili listesi" /></h2>
+          {dosyadan.length > 0 && <div className="mb-3"><p className="mb-1 text-xs text-gri">Dosyada adı geçenler</p><div className="flex flex-wrap gap-2">{dosyadan.map((k) => <button key={k.ad} type="button" className="btn-outline !py-1 text-xs" onClick={() => ekle(k)}>+ {k.ad} <span className="text-gri">({k.kaynak})</span></button>)}
+            {dosyadan.length > 1 && <button type="button" className="btn-ghost !py-1 text-xs" onClick={() => ekle(...dosyadan)}>Hepsini ekle</button>}</div></div>}
+          {yerden.length > 0 ? <div><p className="mb-1 text-xs text-gri">Kaza yerine göre ({yerden[0].kaynak}); yolun ya da tesisin gerçek sorumlusunu siz seçin</p><div className="flex flex-wrap gap-2">{yerden.map((k) => <button key={k.ad} type="button" className="btn-outline !py-1 text-xs" onClick={() => ekle(k)}>+ {k.ad}{k.not ? ` (${k.not})` : ''}</button>)}</div></div>
+            : !c.dosya.il && <p className="text-xs text-gri">Veri Girişi'nde kaza ili seçilince o yerin yetkilileri burada çıkar.</p>}
+        </section>
         {model.length > 0 && <details className="mt-6 rounded-lg border border-krem-200 p-3"><summary className="cursor-pointer text-sm font-semibold text-lacivert">Rapor bölümü önizlemesi</summary><RaporBloklari bloklar={model} /></details>}
       </div>
     )

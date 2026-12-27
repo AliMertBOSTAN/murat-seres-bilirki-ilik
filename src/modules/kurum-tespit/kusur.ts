@@ -9,7 +9,7 @@
 import { foldTR } from '@/engine/yerlesim'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
-import { durumAdlari, kayitlari, tespitHesapla, turler } from './compute'
+import { durumAdlari, kayitlari, puanHesabi, tespitHesapla, turler } from './compute'
 import { TARAF_AYARI, type TespitTarafi } from './veri'
 
 export interface TespitKusuru { key: string; /** birleşen kayıtların kimlikleri */ ids: string[]; taraf: TespitTarafi; ad: string; birim: string; puan: number; kalem: number; puansiz: number; /** kesim / tesis türleri */ turler: string[]; /** eksik ya da uygunsuz kalemler */ kalemler: string[] }
@@ -19,12 +19,12 @@ const adKey = (s: unknown) => foldTR(String(s ?? '').replace(/\s+/g, ' '))
 export function tespitKusurlari(c: CaseData, s: Ayar): TespitKusuru[] {
   // Bu bağlantıdan önce alınmış rapor sureti o günkü oranlarla kalır
   if (c.rapor?.tespitKusuru === false) return []
-  const katsayi = s.sorumluluk.tespitKatsayisi, out = new Map<string, TespitKusuru>()
+  const out = new Map<string, TespitKusuru>()
   for (const taraf of ['kurum', 'kurulus'] as const) {
     if (!s.enabledModules.includes(TARAF_AYARI[taraf].modul)) continue
     const adlar = turler(s, taraf), durum = durumAdlari(s)
     kayitlari(c, taraf).forEach((r, i) => {
-      const x = tespitHesapla(r, s, taraf), puanli = x.satirlar.filter((y) => y.puan), puan = puanli.reduce((t, y) => t + y.puan!, 0) * katsayi
+      const x = tespitHesapla(r, s, taraf), puanli = x.satirlar.filter((y) => y.puan), puan = puanHesabi(x, s, taraf).kusur
       const ad = String(r.ad ?? '').trim(), tur = adlar.find((y) => y.id === r.tur)?.ad
       if (!ad && !tur) return
       const uygunsuz = x.satirlar.filter((y) => y.uygunsuz).map((y) => `${y.k.kod} ${y.k.ad} (${durum[y.kayit.durum!].toLocaleLowerCase('tr-TR')}${y.puan ? `, ${y.puan} puan` : ''})`)

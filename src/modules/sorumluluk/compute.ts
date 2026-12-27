@@ -20,7 +20,7 @@ import { kusurMetni, type TarafCinsi } from '@/lib/kusurMetinleri'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import { hesaplaListe, normalizeVeri, seciliListeler, type NormatifKapsam } from '@/engine/normatif'
-import { computeKurumKacinma, computeSurucuKacinma, kacinmaOlcusu } from '@/modules/kacinma-mutalaa/compute'
+import { computeKurumKacinma, kurumCarpanlari, computeSurucuKacinma, kacinmaOlcusu } from '@/modules/kacinma-mutalaa/compute'
 import type { KacinmaData } from '@/modules/kacinma-mutalaa'
 import { kacinmaTespitleri, tespitKusurlari, type TespitKusuru } from '@/modules/kurum-tespit/kusur'
 import { TARAF_AYARI } from '@/modules/kurum-tespit/veri'
@@ -155,7 +155,7 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
     const key = `kurum-${i}`, tespit = eslesen[i], elle = num(k.temelKusur), temel = elle ?? (tespit?.puan || null), uy: string[] = tespit && elle === null ? puansizUyarisi(tespit) : []
     // Tespit tarafına girilenler, aynı ad sonradan kaçınma sayfasına da eklenince kaybolmaz
     const girdi: TarafGirdi = tespit ? { ...g(tespit.key), ...g(key) } : g(key)
-    const r = computeKurumKacinma({ temelKusur: temel, bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
+    const r = computeKurumKacinma({ temelKusur: temel, bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null, carpanlar: kurumCarpanlari(settings) }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
     if (temel === null) uy.push('Kurumun temel kusur puanı yok: Kurumlar / Kuruluşlar sayfasında aynı adla tespit yapın ya da Kazadan Kaçınma › Sorumlu kurum bölümünde elle yazın.')
     if (elle !== null && tespit?.puan) uy.push(`Kazadan Kaçınma'da elle yazılan temel kusur (${elle.toLocaleString('tr-TR')}) geçerli; tespitten gelen ${tespit.puan.toLocaleString('tr-TR')} puan için oradaki kutuyu boşaltın.`)
     ham.push({ key, tur: 'kurum', cins: k.tur === 'kurulus' ? 'kurulus' : 'kurum', ad: String(k.kurum ?? '').trim() || `${i + 1}. ${k.tur === 'kurulus' ? 'Kuruluş' : 'Kurum'}`, altBilgi: [k.sube, k.zilyetlik].filter(Boolean).join(' · ') || (k.tur === 'kurulus' ? 'Sorumlu kuruluş' : 'Sorumlu kurum / zilyet'),

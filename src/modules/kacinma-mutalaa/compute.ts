@@ -70,6 +70,9 @@ export interface KurumKacinmaInput {
 
 export const KURUM_CARPANLARI: Record<string, number> = { '1 Ay': 1.1, '3 Ay': 1.3, '6 Ay': 1.5, '12 Ay': 1.7, 'İşleme alınmamış': 2 }
 
+/** Yöneticinin değiştirdikleriyle bilgi süresi çarpanları (Ayarlar › Katsayılar › Kusur Oranları) */
+export const kurumCarpanlari = (s: { sorumluluk: { bilgiSuresi?: Record<string, number> } }) => ({ ...KURUM_CARPANLARI, ...s.sorumluluk.bilgiSuresi })
+
 export function computeKurumKacinma(i: KurumKacinmaInput, opts: { duzeltilmisAnlam?: boolean } = {}) {
   const O = Number(i.temelKusur) || 0
   const c = i.carpanlar ?? KURUM_CARPANLARI

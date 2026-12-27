@@ -1,6 +1,7 @@
 /** Kusur Oranları ve Mütalaa modülü (eski adı: Sorumluluk Puanlaması) — bilirkişi incelemesi ve oran (Trafik Kazası Bilirkişiliği 001.xlsb: TKSR / SKKİ / KŞDZ / KNAT). */
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { PuanHesabi } from '../kurum-tespit/puan'
 import { TARAF_AYARI } from '../kurum-tespit/veri'
 import type { ModuleDefinition, ModuleManifest } from '../types'
 import { useCaseStore } from '@/store/caseStore'
@@ -78,6 +79,7 @@ function TarafDetay({ t }: { t: Taraf }) {
         </Field>
         <div className="self-end"><Toggle checked={g.dahil ?? true} onChange={(v) => set({ dahil: v })} label={<span className="text-xs">Bu taraf değerlendirmeye dahil</span>} /></div>
       </div>
+      {t.tespit?.ids.map((id) => <PuanHesabi key={id} taraf={t.tespit!.taraf} id={id} metneEkle={(cumle) => set({ muteala: [String(g.muteala ?? '').trim(), cumle].filter(Boolean).join(' ') })} />)}
       <Field label="Taraf mütalaası (rapora girer)" liste={kusurKimligi('mutalaa-ornek')}><TextArea rows={3} value={g.muteala ?? ''} onChange={(v) => set({ muteala: v })} placeholder={kusurSozleri(ov, 'mutalaa-ornek')[t.cins]} /></Field>
     </div>
   )

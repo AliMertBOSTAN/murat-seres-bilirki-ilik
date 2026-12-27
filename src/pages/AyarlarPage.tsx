@@ -1,4 +1,5 @@
 import { TAKDIR, TAKDIR_TURLERI, takdirAnahtari } from '@/lib/mutalaaTaslagi'
+import { KURUM_CARPANLARI } from '@/modules/kacinma-mutalaa/compute'
 import { hazirAnahtar, hazirHam, METIN_TURLERI, VERI_ALANLARI, type MetinTuru } from '@/lib/aciklamaMetinleri'
 import { useEffect, useMemo, useState } from 'react'
 import { GFH, GFH_VARSAYILAN } from '@/modules/gorus-fren-hiz/compute'
@@ -727,15 +728,19 @@ function Katsayilar({ settings, update }: P) {
       <KavsakAyarEditor settings={settings} update={update} />
       <IzAyarEditor settings={settings} update={update} />
       <IstatistikRiskEditor settings={settings} update={update} />
-      <div className="kart p-4 lg:col-span-2" id="sorumluluk-ayar"><h3 className="mb-1 font-semibold text-lacivert">Kusur Oranları ve Mütalaa — hesap anahtarları (KNAT)</h3>
+      <div className="kart p-4 lg:col-span-2" id="sorumluluk-ayar" ref={(el) => { if (el && !el.dataset.gidildi && window.location.hash === '#sorumluluk-ayar') { el.dataset.gidildi = '1'; el.scrollIntoView({ block: 'start' }) } }}><h3 className="mb-1 font-semibold text-lacivert">Kusur Oranları ve Mütalaa — hesap anahtarları (KNAT)</h3>
         <p className="mb-2 text-xs text-gri">Kusur oranı hesabındaki kanaat anahtarları. Kanaat puanı = S·(1 + KD·Ç) − S·W/100; Ç = ORTALAMA(suçun nevi, kaza hareketleri) × katsayı. Son oranı her zaman bilirkişi verir.</p>
         <div className="grid gap-3 sm:grid-cols-4 sm:items-end">
           <Field label="Çarpan katsayısı (TKSR!Y148)"><TextInput type="number" step="0.01" value={settings.sorumluluk.carpanKatsayisi} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, carpanKatsayisi: Number(v) } })} /></Field>
           <Toggle checked={settings.sorumluluk.carpanKullan} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, carpanKullan: v } })} label={<span className="text-xs">Suçun nevi çarpanı (AP7)</span>} />
           <Toggle checked={settings.sorumluluk.kdKullan} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, kdKullan: v } })} label={<span className="text-xs">Kusur değeri KD (AQ7)</span>} />
           <Toggle checked={settings.sorumluluk.siddetAgirlikli} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, siddetAgirlikli: v } })} label={<span className="text-xs">Şiddet ağırlıklı oran (AO7)</span>} />
-          <Field label="Kurum / kuruluş tespit katsayısı" hint="Tespit puanlarının toplamı bununla çarpılır; 0 yazılırsa orana etki etmez."><TextInput type="number" step="0.1" min={0} value={settings.sorumluluk.tespitKatsayisi} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, tespitKatsayisi: Math.max(0, Number(v) || 0) } })} /></Field>
+          <Field label="Kurum tespit katsayısı" hint="Tespit puanlarının toplamı bununla çarpılır; 0 yazılırsa orana etki etmez."><TextInput type="number" step="0.1" min={0} value={settings.sorumluluk.tespitKatsayisi} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, tespitKatsayisi: Math.max(0, Number(v) || 0) } })} /></Field>
+          <Field label="Kuruluş tespit katsayısı" hint="Boşsa kurum katsayısı kullanılır."><TextInput type="number" step="0.1" min={0} placeholder={String(settings.sorumluluk.tespitKatsayisi)} value={settings.sorumluluk.kurulusKatsayisi ?? ''} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, kurulusKatsayisi: v === '' ? undefined : Math.max(0, Number(v) || 0) } })} /></Field>
         </div>
+        <h4 className="mb-1 mt-4 text-sm font-semibold text-lacivert">Kurumun bilgi süresi çarpanları</h4>
+        <p className="mb-2 text-xs text-gri">Kazadan Kaçınma'da seçilen bilgi süresine göre kurumun temel puanı bununla çarpılır; kutu boşaltılırsa paketteki değere döner.</p>
+        <div className="grid gap-3 sm:grid-cols-5">{Object.entries(KURUM_CARPANLARI).map(([ad, n]) => <Field key={ad} label={ad}><TextInput type="number" step="0.1" min={0} aria-label={`Bilgi süresi çarpanı: ${ad}`} placeholder={String(n)} value={settings.sorumluluk.bilgiSuresi?.[ad] ?? ''} onChange={(v) => { const b = { ...settings.sorumluluk.bilgiSuresi }; if (v === '') delete b[ad]; else b[ad] = Math.max(0, Number(v) || 0); update({ sorumluluk: { ...settings.sorumluluk, bilgiSuresi: b } }) }} /></Field>)}</div>
       </div>
       <div className="kart p-4 lg:col-span-2"><h3 className="mb-2 font-semibold text-lacivert">Güneş modülü — θ bantları ve varsayılanlar</h3>
         <div className="grid gap-3 sm:grid-cols-3">

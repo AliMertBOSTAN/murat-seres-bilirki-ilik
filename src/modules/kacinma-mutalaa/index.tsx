@@ -5,7 +5,7 @@ import { useSonrakiRaporBolumu } from '@/layout/raporMenusu'
 import type { ModuleDefinition, ModuleManifest } from '../types'
 import { aracFrenIzi, aracHizi } from '@/engine/aracOlcu'
 import { kacinmaTespitleri, kurumTemeli, tespitKusurlari } from '../kurum-tespit/kusur'
-import { kacinmaOlcusu, computeSurucuKacinma, computeKurumKacinma, KURUM_CARPANLARI } from './compute'
+import { kacinmaOlcusu, computeSurucuKacinma, computeKurumKacinma, kurumCarpanlari, KURUM_CARPANLARI } from './compute'
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { PageHeader, Field, TextInput, TextArea, Select, Badge, Segmented } from '@/ui/primitives'
@@ -128,7 +128,7 @@ function KacinmaPage() {
         {!kurumlar.some((k) => goster(k.tur ?? 'kurum')) && <p className="text-sm text-gri">{sozler.kurumBos}</p>}
         {kurumlar.map((k, i) => {
           if (!goster(k.tur ?? 'kurum')) return null
-          const r = computeKurumKacinma({ temelKusur: kurumTemeli(k, tespitler[i]), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
+          const r = computeKurumKacinma({ temelKusur: kurumTemeli(k, tespitler[i]), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null, carpanlar: kurumCarpanlari(settings) }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
           return (
             <div key={i} className="mb-3 rounded-lg border border-krem-200 p-3">
               <div className="grid gap-3 sm:grid-cols-4">

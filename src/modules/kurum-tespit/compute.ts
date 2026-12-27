@@ -12,7 +12,7 @@ import { parseNumberTR } from '@/engine/excel-compat'
 import { BANTLAR, DURUMLAR, ESIKLER, GEREKLILIKLER, KADEMELER, KALEMLER, TARAF_AYARI, TURLER, type Durum, type Esikler, type Gereklilik, type KalemTanimi, type TespitTarafi } from './veri'
 
 export interface KalemKaydi { durum?: Durum; o?: number; s?: number; not?: string; /** bu dosyada gereklilik matristekinden farklıysa */ gereklilik?: Gereklilik; /** durumun geldiği öneri ("2.25 …: …") */ kaynak?: string }
-export interface TespitKaydi { id: string; ad?: string; birim?: string; tur?: string; kalemler?: Record<string, KalemKaydi>; sayim?: { toplam?: string; tali?: string; yaya?: string; kaza?: string }; /** boşsa hazır metin kullanılır */ mutalaa?: string }
+export interface TespitKaydi { id: string; ad?: string; birim?: string; tur?: string; kalemler?: Record<string, KalemKaydi>; sayim?: { toplam?: string; tali?: string; yaya?: string; kaza?: string }; /** boşsa hazır metin kullanılır */ mutalaa?: string; /** puan hesabı cümlesi mütalaanın sonuna eklensin */ hesapMetni?: boolean }
 
 export const kayitlari = (c: Pick<CaseData, 'modules'>, taraf: TespitTarafi): TespitKaydi[] => {
   const x = (c.modules?.[TARAF_AYARI[taraf].modul] as { kayitlar?: unknown } | undefined)?.kayitlar
@@ -116,4 +116,16 @@ export function hazirMutalaa(r: TespitKaydi, x: TespitSonucu, s: Ayar, taraf: Te
     m.son,
   ].filter(Boolean).join(' ')
 }
-export const mutalaaMetni = (r: TespitKaydi, x: TespitSonucu, s: Ayar, taraf: TespitTarafi) => String(r.mutalaa ?? '').trim() || hazirMutalaa(r, x, s, taraf)
+type HesapAyari = Ayar & Pick<Settings, 'sorumluluk'>
+/** Kusur puanı = kalem puanlarının toplamı × katsayı */
+export const tespitCarpani = (s: Pick<Settings, 'sorumluluk'>, taraf: TespitTarafi) => (taraf === 'kurulus' ? s.sorumluluk.kurulusKatsayisi ?? s.sorumluluk.tespitKatsayisi : s.sorumluluk.tespitKatsayisi)
+export function puanHesabi(x: TespitSonucu, s: Pick<Settings, 'sorumluluk'>, taraf: TespitTarafi) {
+  const toplam = x.satirlar.reduce((n, y) => n + (y.puan ?? 0), 0), katsayi = tespitCarpani(s, taraf)
+  return { toplam, katsayi, kusur: toplam * katsayi }
+}
+export function hesapCumlesi(x: TespitSonucu, s: HesapAyari, taraf: TespitTarafi): string {
+  const h = puanHesabi(x, s, taraf), f = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 })
+  return h.toplam ? doldur(kusurSozleri(s.listOverrides, 'tespit-metin', taraf).hesap, { toplam: f(h.toplam), katsayı: f(h.katsayi), kusur: f(h.kusur) }) : ''
+}
+export const mutalaaMetni = (r: TespitKaydi, x: TespitSonucu, s: HesapAyari, taraf: TespitTarafi) =>
+  [String(r.mutalaa ?? '').trim() || hazirMutalaa(r, x, s, taraf), r.hesapMetni ? hesapCumlesi(x, s, taraf) : ''].filter(Boolean).join(' ')

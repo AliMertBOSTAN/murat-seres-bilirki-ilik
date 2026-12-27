@@ -4,7 +4,7 @@ import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import type { RaporBlok } from '../types'
 import { kacinmaTespitleri, kurumTemeli, tespitKusurlari } from '../kurum-tespit/kusur'
-import { kacinmaOlcusu, computeSurucuKacinma, computeKurumKacinma } from './compute'
+import { kacinmaOlcusu, computeSurucuKacinma, computeKurumKacinma, kurumCarpanlari } from './compute'
 import { formatNumberTR } from '@/engine/excel-compat'
 import { kusurMetni, kusurSozleri } from '@/lib/kusurMetinleri'
 import type { KacinmaData, SurucuK } from './index'
@@ -49,7 +49,7 @@ export function kacinmaRaporVerisi(caseData: CaseData, settings: Settings) {
   }))
   const tespitler = kacinmaTespitleri(d.kurumlar ?? [], tespitKusurlari(caseData, settings))
   const kurumlar = (d.kurumlar ?? []).map((k, i) => {
-    const r = computeKurumKacinma({ temelKusur: kurumTemeli(k, tespitler[i]), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
+    const r = computeKurumKacinma({ temelKusur: kurumTemeli(k, tespitler[i]), bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null, carpanlar: kurumCarpanlari(settings) }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
     return { i, k, r, ozet: ` ${t(k.kurum)} / ${t(k.sube)} — bilgi süresi ${t(k.bilgiSuresi)}, kusur ${formatNumberTR(r.kusur, 0)} (${r.durum})` }
   })
   return { baslik: kisiler.length ? sozler.raporBaslikTaraflar : sozler.raporBaslik, kisiler: [...suruculer, ...kisiler], kurumlar }

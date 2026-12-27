@@ -98,7 +98,7 @@ export const RAPOR: RehberBolumu[] = [
     adimlar: [
       { hedef: 'main', baslik: 'Kurumu ekleyin', metin: '**+ Kurum ekle** ile yolun yapımından, bakımından ya da işaretlenmesinden sorumlu kurumu ekleyin ve **Kesim türü**nü seçin (T kavşak, viraj, yaya geçidi…). Veri Girişi ve kartlar bir tür gösteriyorsa düğme olarak önerilir.' },
       { hedef: 'main', baslik: 'İşaretlerin durumunu girin', metin: 'Seçtiğiniz kesim için zorunlu ve önerilen işaretler tablo olarak açılır. **Saha durumu**nu seçin; eksik ya da uygunsuzsa olasılık (O) ve şiddet (Ş) verin. Kartlardan gelen durumlar tablonun üstünde listelenir, siz uygulamadan yazılmaz.', ipucu: 'Bakılmayan işareti **Aranmadı** bırakın; eksik sayılmaz.' },
-      { hedef: 'main', baslik: 'Rapora ekleyin', metin: 'Kalem puanlarının toplamı kusur puanıdır. Eklediğiniz kurum bilgileriyle **{menu:/modul/sucun-nevi}** sayfasına gelir; orada doldurulunca adıyla **{menu:/modul/sorumluluk}** tablosuna geçer. Mütalaa kendiliğinden hazırlanır, **Metni düzenle** ile değiştirebilirsiniz. Bölüm ancak üstteki **Bu bölümü rapora ekle** açıkken rapora girer; kapalıyken rapordaki numaralar atlamadan sürer.' },
+      { hedef: 'main', baslik: 'Rapora ekleyin', metin: 'Dosyada geçen ve kaza yerinde yetkili kurumlar tek tıkla eklenir. Kalem puanlarının toplamı, katsayıyla çarpılıp kusur puanı olur; mütalaanın altındaki puan hesabından da değiştirilebilir. Eklediğiniz kurum bilgileriyle **{menu:/modul/sucun-nevi}** sayfasına gelir; orada doldurulunca adıyla **{menu:/modul/sorumluluk}** tablosuna geçer. Mütalaa kendiliğinden hazırlanır, **Metni düzenle** ile değiştirebilirsiniz. Bölüm ancak üstteki **Bu bölümü rapora ekle** açıkken rapora girer; kapalıyken rapordaki numaralar atlamadan sürer.' },
     ],
   },
   {

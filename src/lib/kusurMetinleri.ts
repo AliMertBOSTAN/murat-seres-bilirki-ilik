@@ -95,6 +95,11 @@ export const KUSUR_LISTELERI: KusurListesi[] = [
     tanim('tespit-ad', TESPIT, 'Önerilen adlar', { varsayilan: t === 'kurum'
       ? ['Karayolları Genel Müdürlüğü', 'Büyükşehir Belediyesi', 'İlçe Belediyesi', 'Belediye', 'İl Özel İdaresi', 'Köy Tüzel Kişiliği', 'Yol yapım / bakım yüklenicisi']
       : ['Elektrik dağıtım şirketi', 'Doğal gaz dağıtım şirketi', 'Su ve kanalizasyon idaresi', 'Telekomünikasyon şirketi', 'PTT', 'TCDD', 'Altyapı yüklenicisi', 'Reklam / açık hava ilan şirketi'], uyari: 'Ad kutusunda öneri olarak çıkar; başka bir ad da yazılabilir.' }, t),
+    // Dağıtım şirketi → il: enerjiatlasi.com/elektrik-dagitim-sirketleri (27.12.2026). Karayolları bölgelerinin illeri doğrulanamadığından bölge yazılmadı.
+    tanim('tespit-yetkili', TESPIT, 'Kaza yerine göre yetkililer', { varsayilan: t === 'kurum'
+      ? ['Karayolları Genel Müdürlüğü: her il', '{il} Büyükşehir Belediyesi: büyükşehir', '{ilçe} Belediyesi: her il', '{il} İl Özel İdaresi: büyükşehir dışı']
+      : ['BEDAŞ: İstanbul (Avrupa yakası)', 'AYEDAŞ: İstanbul (Anadolu yakası)', 'Toroslar EDAŞ: Adana, Gaziantep, Mersin, Hatay, Osmaniye, Kilis', 'Başkent EDAŞ: Ankara, Zonguldak, Kastamonu, Kırıkkale, Karabük, Çankırı, Bartın', 'Dicle EDAŞ: Şanlıurfa, Diyarbakır, Mardin, Batman, Şırnak, Siirt', 'Gediz EDAŞ: İzmir, Manisa', 'Uludağ EDAŞ: Bursa, Balıkesir, Çanakkale, Yalova', 'MEDAŞ: Konya, Aksaray, Niğde, Nevşehir, Karaman, Kırşehir', 'SEDAŞ: Kocaeli, Sakarya, Düzce, Bolu', 'YEDAŞ: Samsun, Ordu, Çorum, Amasya, Sinop', 'Aydem EDAŞ: Aydın, Denizli, Muğla', 'Akdeniz EDAŞ: Antalya, Isparta, Burdur', 'OEDAŞ: Eskişehir, Afyonkarahisar, Kütahya, Uşak, Bilecik', 'Aras EDAŞ: Erzurum, Ağrı, Kars, Erzincan, Iğdır, Ardahan, Bayburt', 'VEDAŞ: Van, Muş, Bitlis, Hakkari', 'Çoruh EDAŞ: Trabzon, Giresun, Rize, Artvin, Gümüşhane', 'Fırat EDAŞ: Malatya, Elazığ, Bingöl, Tunceli', 'AKEDAŞ: Kahramanmaraş, Adıyaman', 'ÇEDAŞ: Sivas, Tokat, Yozgat', 'TREDAŞ: Tekirdağ, Kırklareli, Edirne', 'KCETAŞ: Kayseri', 'PTT: her il'],
+      uyari: 'Her satır "Ad: iller" biçimindedir; kaza iline uyanlar sayfada tek tıkla eklenir. İl adı yerine "her il", "büyükşehir" ya da "büyükşehir dışı" yazılabilir; adda {il} ve {ilçe} kullanılabilir. Örnek: Karayolları 4. Bölge Müdürlüğü: Ankara' }, t),
     tanim('tespit-tur', TESPIT, TARAF_AYARI[t].secim, sirali(TURLER[t].map((x) => x.ad), (i) => TURLER[t][i].ad, `${SABIT} ${RAPORDA}`), t),
     tanim('tespit-tur-not', TESPIT, `${TARAF_AYARI[t].secim}: risk notu`, sirali(TURLER[t].map((x) => x.not), (i) => TURLER[t][i].ad, 'Tür seçilince altında görünür; rapora girmez.'), t),
     tanim('tespit-metin', TESPIT, 'Hazır mütalaa cümleleri', sozler({
@@ -105,6 +110,7 @@ export const KUSUR_LISTELERI: KusurListesi[] = [
       puan: ['Puan (ardından kademe metni gelir)', 'Güvenlik istem şiddeti en çok {puan} puandır ({düzey}).'], puansiz: ['Puan verilmediyse', 'Olasılık ve şiddet girilmediğinden müdahale kademesi belirlenmemiştir.'],
       proje: ['Proje eşiği (ardından 4. kademe metni gelir)', 'Bildirilen değerler proje eşiğini aşmaktadır: {gerekçe}.'],
       son: ['Son cümle', 'Bu değerlendirme teknik tespittir; kusur oranı ve hukuki sorumluluk mahkemenin takdirindedir.'],
+      hesap: ['Puan hesabı (istenirse en sona eklenir)', 'Kalem puanlarının toplamı {toplam}, katsayı {katsayı} alınarak kusur puanı {kusur} olarak hesaplanmıştır.'],
     }, `Süslü parantezli sözcüklerin yerine değerler gelir; aynen bırakın. ${RAPORDA}`), t),
   ]),
   tanim('tespit-durum', TESPIT, 'Saha durumları', { ...sirali(DURUMLAR.map((d) => d.ad), (i) => DURUMLAR[i].ad, `İlk satır uygun, son satır aranmadı sayılır; ötekiler eksik ya da uygunsuz sayılıp puan alır. ${SABIT} ${RAPORDA}`) }),
