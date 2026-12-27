@@ -81,6 +81,7 @@ export const DOSYA: RehberBolumu[] = [
     adimlar: [
       { hedef: '[data-testid="kroki-palet"]', baslik: 'Öğe ekleme', metin: 'Önce **Yol** sekmesinden yolu ya da kavşağı ekleyin. **Kaza** sekmesinde Veri Girişi\'ndeki araçlar hazır durur; bastığınız öğe çizim alanının ortasına gelir.' },
       { hedef: '[data-testid="kroki-alan"]', baslik: 'Düzenleme', metin: 'Öğeyi sürükleyerek taşıyın. Seçili öğeyi mavi tutamaçtan döndürün, beyaz tutamaçtan büyütün. Yol, ok, fren izi ve ölçü çizgisi iki ucundan çekilir.', ipucu: 'Yolu yerine koyunca «Sabitle» ile kilitleyin; araçları taşırken oynamaz.' },
+      { hedef: '[data-arac="olcu"]', baslik: 'Ölçü ve yazı', metin: '**Ölç** düğmesine basın, krokide iki nokta arasını cetvel gibi çekin ve altta açılan kutuya ölçüyü yazın (örnek: 12 m). **Yazı** ile tıkladığınız yere yazı koyarsınız. Sonradan değiştirmek için yazıya çift tıklayın.' },
       { hedef: '[data-testid="kroki-ayar"]', baslik: 'Seçili öğenin ayarları', metin: 'Şerit sayısı, orta çizgi, kaldırım, renk, açı ve yazı buradan değişir. Aynı aracı kopyalayıp **Soluk göster** ile kaza öncesi ya da son konumunu gösterebilirsiniz.' },
       { hedef: '[data-testid="kroki-rapora-ekle"]', baslik: 'Rapora ya da tutanağa ekleme', metin: 'Kroki yalnız bu anahtar açıksa çıktıya girer; eklerden hemen önce kendi bölümünde yer alır. Çizimin altına ölçeksiz ve temsilî olduğu yazılır.' },
     ],

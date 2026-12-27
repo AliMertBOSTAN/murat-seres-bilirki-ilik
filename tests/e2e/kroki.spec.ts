@@ -52,6 +52,28 @@ test('kroki çizilir, sürüklenir, döndürülür, geri alınır; rapora yalnı
   fs.writeFileSync(info.outputPath('word.png'), b)
 })
 
+test('Ölç ile cetvel gibi çekilip ölçü, Yazı ile tıklanan yere metin yazılır', async ({ page }, info) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await ac(page); await menu(page, /Kaza Krokisi/); await ekle(page, 'Yol', 'Düz yol')
+  const k = (await alan(page).boundingBox())!, yol = await orta(page, '[data-oge="yol"]'), kutu = page.getByTestId('kroki-yazi').getByRole('textbox')
+  // Yolun üstünden başlasa da yol oynamaz; çizilen uçlar basılan ve bırakılan yerdedir
+  await page.getByRole('button', { name: 'Ölç', exact: true }).click(); await surukle(page, [k.x + 150, k.y + k.height / 2], 260, 0)
+  const olcu = alan(page).locator('[data-oge="olcu"]'); await expect(olcu).toHaveCount(1); await expect(kutu).toBeFocused()
+  const uc = [await orta(page, '[data-tutamac="uc0"]'), await orta(page, '[data-tutamac="uc1"]')]; expect(Math.abs(uc[0][0] - k.x - 410)).toBeLessThan(4); expect(Math.abs(uc[1][0] - k.x - 150)).toBeLessThan(4)
+  await page.keyboard.type('12'); await expect(olcu.locator('text')).toHaveText('12 m'); await page.keyboard.press('Enter')
+  expect((await orta(page, '[data-oge="yol"]'))[1]).toBeCloseTo(yol[1], 0)
+  await page.getByRole('button', { name: 'Ölç', exact: true }).click(); await surukle(page, [k.x + 300, k.y + 60], 0, 25); await page.keyboard.type('Fren izi 4 m'); await page.keyboard.press('Enter')
+  await page.getByRole('button', { name: 'Yazı', exact: true }).first().click(); await page.mouse.click(k.x + 160, k.y + 80); await expect(kutu).toBeFocused(); await page.keyboard.type('Atatürk Caddesi'); await page.keyboard.press('Enter')
+  await expect(alan(page).locator('[data-oge="yazi"] text')).toHaveText('Atatürk Caddesi')
+  // Çift tıklayınca yeniden yazılır
+  await page.mouse.dblclick(k.x + 280, k.y + k.height / 2); await expect(kutu).toBeFocused(); await page.keyboard.type('15,5'); await expect(olcu.first().locator('text')).toHaveText('15,5 m'); await page.keyboard.press('Enter')
+  await page.screenshot({ path: info.outputPath('olcu.png') })
+  // Boş bırakılan yazı krokide kalmaz; Esc aracı kapatır
+  await page.getByRole('button', { name: 'Yazı', exact: true }).first().click(); await page.mouse.click(k.x + 400, k.y + 330); await page.keyboard.press('Backspace'); await page.keyboard.press('Enter'); await expect(alan(page).locator('[data-oge="yazi"]')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Ölç', exact: true }).click(); await page.keyboard.press('Escape'); await expect(page.locator('[data-arac="olcu"]')).toHaveAttribute('aria-pressed', 'false')
+  await page.getByText('Krokiyi rapora ekle').click(); await menu(page, /Rapor Önizleme/); await expect(page.getByTestId('rapor-kroki')).toContainText('15,5 m'); await expect(page.getByTestId('rapor-kroki')).toContainText('Atatürk Caddesi')
+})
+
 test('tutanakta numaralı bölüm; yüklenen dosya da kullanılabilir, çizim silinmez', async ({ page }) => {
   await ac(page, { raporTuru: 'KOLLUK KUVVETLER YARALAMALI ÖLÜMLÜ KAZA TUTANAĞI' }); await menu(page, /Kaza Krokisi/)
   await ekle(page, 'Yol', 'T kavşak'); await page.getByText('Krokiyi tutanağa ekle').click()
@@ -73,6 +95,8 @@ test('telefonda dokunarak sürüklenir, sayfa taşmaz', async ({ browser }, info
   const cdp = await ctx.newCDPSession(page), dokun = (type: 'touchStart' | 'touchMove' | 'touchEnd', p?: [number, number]) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: p ? [{ x: p[0], y: p[1] }] : [] })
   await dokun('touchStart', [x, y]); for (let i = 1; i <= 6; i++) await dokun('touchMove', [x + i * 10, y + i * 12]); await dokun('touchEnd')
   const s = await orta(page, '[data-oge="arac"]'); expect(Math.abs(s[0] - x - 60)).toBeLessThan(5); expect(Math.abs(s[1] - y - 72)).toBeLessThan(5)
+  await page.getByRole('button', { name: 'Ölç', exact: true }).tap(); const a = (await alan(page).boundingBox())!, ox = a.x + 60, oy = a.y + 40
+  await dokun('touchStart', [ox, oy]); for (let i = 1; i <= 6; i++) await dokun('touchMove', [ox + i * 25, oy]); await dokun('touchEnd'); await expect(alan(page).locator('[data-oge="olcu"]')).toHaveCount(1); await expect(page.getByTestId('kroki-yazi')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
   await page.screenshot({ path: info.outputPath('mobil.png') }); await ctx.close()
 })

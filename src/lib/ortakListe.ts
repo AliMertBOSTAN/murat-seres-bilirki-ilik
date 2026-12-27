@@ -1,42 +1,60 @@
 /**
  * Ortak tespit / tedbir listesi istemcisi (/api/ortak-liste; sunucu: netlify/functions/_ortakListeCore.ts).
- * Liste bu tarayıcıda da tutulur: sunucuya ulaşılamazsa eklenen kayıt bekler, bağlantı gelince gönderilir. Çevrimdışı demo
- * oturumunda liste yalnız bu tarayıcıdadır.
+ * Liste bu tarayıcıda da tutulur: sunucuya ulaşılamazsa eklenen kayıt bekler, bağlantı gelince gönderilir. Liste
+ * kullanıcı başına saklanır: aynı bilgisayarda oturum açan başka biri, ötekinin özel kayıtlarını görmez. Çevrimdışı demo oturumunda
+ * liste yalnız bu tarayıcıdadır.
  */
 import { create } from 'zustand'
 import type { CaseData } from '@/model/case'
 import { useAuthStore } from '@/store/authStore'
-import { METIN_SINIRI, kisiselBicim, metinAnahtari, metinDuzelt, siralama, type OrtakListeler, type OrtakOge, type OrtakTur } from '../../netlify/functions/_ortakListeBicim'
+import { useSettingsStore } from '@/store/settingsStore'
+import { METIN_SINIRI, kisiselBicim, metinAnahtari, metinDuzelt, siralama, type OrtakKayit, type OrtakListeler, type OrtakOge, type OrtakTur } from '../../netlify/functions/_ortakListeBicim'
 
-export type { OrtakOge, OrtakTur }
+export type { OrtakKayit, OrtakOge, OrtakTur }
 export { metinAnahtari, metinDuzelt }
-interface Islem { kart: string; tur: OrtakTur; metin: string }
-interface Durum { listeler: OrtakListeler; bekleyen: Islem[] }
+interface Islem { kart: string; tur: OrtakTur; metin: string; ozel?: true }
+/** ozel: sunucudaki yayımlı ayar (elle eklenenler yalnız ekleyene mi görünüyor); sunucuya hiç ulaşılmadıysa yok */
+interface Durum { listeler: OrtakListeler; bekleyen: Islem[]; ozel?: boolean }
 const ANAHTAR = 'seres-ortak-liste'
+/** Oturum başına kayıt; demo oturumu eski ortak anahtarı kullanır */
+const anahtar = () => { const u = useAuthStore.getState().user; return u && !u.token.startsWith('local.') ? `${ANAHTAR}:${u.username}` : ANAHTAR }
+/** Kullanıcı başına saklamadan önceki kayıt, oturum açan ilk kullanıcıya bir kez aktarılır (o listede yalnız paylaşılanlar vardı) */
+function kayitliMetin(): string | null {
+  const a = anahtar(), v = localStorage.getItem(a)
+  if (v !== null || a === ANAHTAR) return v
+  const eski = localStorage.getItem(ANAHTAR)
+  if (eski !== null) { localStorage.setItem(a, eski); localStorage.removeItem(ANAHTAR) }
+  return eski
+}
 const oku = (): Durum => {
-  try { const d = JSON.parse(localStorage.getItem(ANAHTAR) ?? '{}') as Partial<Durum>; return { listeler: d.listeler ?? {}, bekleyen: Array.isArray(d.bekleyen) ? d.bekleyen : [] } } catch { return { listeler: {}, bekleyen: [] } }
+  try { const d = JSON.parse(kayitliMetin() ?? '{}') as Partial<Durum>; return { listeler: d.listeler ?? {}, bekleyen: Array.isArray(d.bekleyen) ? d.bekleyen : [], ozel: d.ozel } } catch { return { listeler: {}, bekleyen: [] } }
 }
 export const useOrtakListe = create<Durum>(() => oku())
-useOrtakListe.subscribe((d) => { try { localStorage.setItem(ANAHTAR, JSON.stringify(d)) } catch { /* depolama kapalı: liste oturum boyunca yaşar */ } })
+useOrtakListe.subscribe((d) => { try { localStorage.setItem(anahtar(), JSON.stringify(d)) } catch { /* depolama kapalı: liste oturum boyunca yaşar */ } })
+
+/** Aynı dosyada aynı kaydı işaretleyip kaldırmak kullanım sayısını şişirmesin */
+const sayilan = new Set<string>()
+let sahip = anahtar()
+useAuthStore.subscribe(() => { if (anahtar() !== sahip) { sahip = anahtar(); sayilan.clear(); useOrtakListe.setState(oku(), true) } })
 
 const BOS: OrtakOge[] = []
 export const ortakOgeler = (l: OrtakListeler, kart: string, tur: OrtakTur): OrtakOge[] => l[kart]?.[tur] ?? BOS
 /** Kaydı listeye işler: yoksa ekler, varsa kullanım sayısını artırır */
 export function isle(l: OrtakListeler, i: Islem, simdi = new Date().toISOString()): OrtakListeler {
   const eski = ortakOgeler(l, i.kart, i.tur), a = metinAnahtari(i.metin), var_ = eski.some((x) => metinAnahtari(x.m) === a)
-  const yeni = var_ ? eski.map((x) => (metinAnahtari(x.m) === a ? { ...x, n: x.n + 1, s: simdi } : x)) : [...eski, { m: i.metin, n: 1, s: simdi, benim: true }]
+  const yeni = var_ ? eski.map((x) => (metinAnahtari(x.m) === a ? { ...x, n: x.n + 1, s: simdi } : x)) : [...eski, { m: i.metin, n: 1, s: simdi, benim: true, ...(i.ozel ? { ozel: true } : {}) }]
   return { ...l, [i.kart]: { ...l[i.kart], [i.tur]: [...yeni].sort(siralama) } }
 }
 
 const token = () => { const u = useAuthStore.getState().user; return u && !u.token.startsWith('local.') ? u.token : null }
-async function istek(method: 'GET' | 'POST' | 'DELETE', govde?: unknown): Promise<{ listeler: OrtakListeler } | { red: string } | null> {
+async function istek(method: 'GET' | 'POST' | 'DELETE', govde?: unknown, sorgu = ''): Promise<{ listeler: OrtakListeler; ozel?: boolean; kayitlar?: OrtakKayit[] } | { red: string } | null> {
   const t = token()
   if (!t) return null
   try {
-    const r = await fetch('/api/ortak-liste', { method, headers: { 'content-type': 'application/json', authorization: `Bearer ${t}` }, body: govde === undefined ? undefined : JSON.stringify(govde), cache: 'no-store' })
+    const r = await fetch(`/api/ortak-liste${sorgu}`, { method, headers: { 'content-type': 'application/json', authorization: `Bearer ${t}` }, body: govde === undefined ? undefined : JSON.stringify(govde), cache: 'no-store' })
     if (!(r.headers.get('content-type') ?? '').includes('application/json')) return null
-    const j = (await r.json()) as { listeler?: OrtakListeler; error?: string }
-    if (r.ok && j.listeler) return { listeler: j.listeler }
+    const j = (await r.json()) as { listeler?: OrtakListeler; ozel?: boolean; kayitlar?: OrtakKayit[]; error?: string }
+    if (r.ok && j.listeler) return { listeler: j.listeler, ozel: j.ozel, kayitlar: j.kayitlar }
     return r.status === 400 || r.status === 403 ? { red: j.error ?? 'İstek kabul edilmedi.' } : null
   } catch { return null }
 }
@@ -44,33 +62,36 @@ async function istek(method: 'GET' | 'POST' | 'DELETE', govde?: unknown): Promis
 let suren: Promise<void> | null = null
 /** Bekleyen kayıtları gönderir, güncel listeyi alır (açılışta, pencereye dönüşte ve kayıt eklenince) */
 export function ortakListeyiEsitle(): Promise<void> {
+  const kim = sahip
   suren ??= (async () => {
     for (let tur = 0; tur < 10; tur++) {
       const giden = useOrtakListe.getState().bekleyen.slice(0, 50)
       const r = await (giden.length ? istek('POST', { islemler: giden }) : istek('GET'))
-      if (!r) return
+      // Yanıt beklenirken kullanıcı değiştiyse eskisinin listesi yenisine yazılmaz
+      if (!r || kim !== sahip) return
       // Yanıt beklenirken eklenenler yerinde kalır
       const kalan = useOrtakListe.getState().bekleyen.slice(giden.length)
       const temel = 'listeler' in r ? r.listeler : useOrtakListe.getState().listeler
-      useOrtakListe.setState({ bekleyen: kalan, listeler: 'listeler' in r ? kalan.reduce((l, i) => isle(l, i), temel) : temel })
+      useOrtakListe.setState({ bekleyen: kalan, listeler: 'listeler' in r ? kalan.reduce((l, i) => isle(l, i), temel) : temel, ...('listeler' in r ? { ozel: r.ozel } : {}) })
       if (!kalan.length) return
     }
-  })().finally(() => { suren = null })
+  })().finally(() => { suren = null; if (kim !== sahip) void ortakListeyiEsitle() })
   return suren
 }
 
-/** Aynı dosyada aynı kaydı işaretleyip kaldırmak kullanım sayısını şişirmesin */
-const sayilan = new Set<string>()
+/** Elle eklenenler yalnız ekleyene mi görünüyor? Sunucunun yayımlı ayarı; ona hiç ulaşılmadıysa bu tarayıcıdaki ayar */
+export const ozelMi = (d: Pick<Durum, 'ozel'>): boolean => d.ozel ?? useSettingsStore.getState().settings.elleEklenenler === 'ozel'
+
 export function ortakListeyeIsle(caseId: string, kart: string, tur: OrtakTur, metin: string) {
   const m = metinDuzelt(metin), iz = `${caseId}|${kart}|${tur}|${metinAnahtari(m)}`
   if (!m || m.length > METIN_SINIRI || sayilan.has(iz)) return
   sayilan.add(iz)
-  const i: Islem = { kart, tur, metin: m }
+  const i: Islem = { kart, tur, metin: m, ...(ozelMi(useOrtakListe.getState()) ? { ozel: true as const } : {}) }
   useOrtakListe.setState((d) => ({ listeler: isle(d.listeler, i), bekleyen: token() ? [...d.bekleyen, i].slice(-500) : d.bekleyen }))
   void ortakListeyiEsitle()
 }
-/** Kaydı ortak listeden siler (yalnız ekleyen ya da yönetici); dosyalardaki seçimlere dokunmaz. Olmadıysa gerekçesi döner. */
-export async function ortakListedenSil(kart: string, tur: OrtakTur, metin: string): Promise<string | null> {
+/** Kaydı ortak listeden siler (yalnız ekleyen ya da yönetici; hepsi: yönetici, herkesin aynı kaydını); dosyalardaki seçimlere dokunmaz. Olmadıysa gerekçesi döner. */
+export async function ortakListedenSil(kart: string, tur: OrtakTur, metin: string, hepsi = false): Promise<string | null> {
   const a = metinAnahtari(metin), i: Islem = { kart, tur, metin }
   const cikar = (d: Durum): Durum => ({
     bekleyen: d.bekleyen.filter((x) => !(x.kart === kart && x.tur === tur && metinAnahtari(x.metin) === a)),
@@ -79,11 +100,19 @@ export async function ortakListedenSil(kart: string, tur: OrtakTur, metin: strin
   for (const iz of sayilan) if (iz.endsWith(`|${kart}|${tur}|${a}`)) sayilan.delete(iz)
   if (!token()) { useOrtakListe.setState(cikar); return null }
   await suren
-  const r = await istek('DELETE', i)
+  const r = await istek('DELETE', hepsi ? { ...i, hepsi } : i)
   if (!r) return 'Sunucuya ulaşılamadı; kayıt silinmedi.'
   if ('red' in r) return r.red
   useOrtakListe.setState((d) => ({ ...cikar(d), listeler: r.listeler }))
   return null
+}
+
+/** Yönetici: herkesin elle ekledikleri (özel kayıtlar dahil). Çevrimdışı demoda yalnız bu tarayıcıdakiler; hata olursa gerekçesi. */
+export async function tumKayitlar(): Promise<OrtakKayit[] | string> {
+  if (!token()) return Object.entries(useOrtakListe.getState().listeler).flatMap(([kart, l]) => (Object.keys(l) as OrtakTur[]).flatMap((tur) => (l[tur] ?? []).map((x) => ({ kart, tur, m: x.m, n: x.n, s: x.s, kisi: 1, ozel: !!x.ozel })))).sort(siralama)
+  await ortakListeyiEsitle()
+  const r = await istek('GET', undefined, '?hepsi=1')
+  return !r ? 'Sunucuya ulaşılamadı.' : 'red' in r ? r.red : r.kayitlar ?? []
 }
 
 /** Metinde kişisel bilgi var mı? Biçiminden belli olanlar + bu dosyadaki kişi adları ve plakalar. Varsa ortak listeye girmez. */

@@ -50,6 +50,43 @@ describe('ortak liste — sunucu', () => {
   })
 })
 
+describe('ortak liste — yalnız ekleyen görsün ayarı', () => {
+  const ayar = (kv: { set: (k: string, v: unknown) => Promise<void> }, elleEklenenler: string) => kv.set('current', { settings: { elleEklenenler }, publishedAt: '', publishedBy: '' })
+  const metinler = (l: OrtakListeler | undefined) => (l?.[K]?.tespit ?? []).map((x) => x.m).sort()
+  it('özelken herkes yalnız kendi eklediğini görür; aynı metni iki kişi ayrı ayrı ekleyebilir', async () => {
+    const { kv, iste, ayse, veli } = await kur(); await ayar(kv, 'ozel')
+    await iste(ayse, 'POST', { islemler: [i('Ayşenin kaydı'), i('Aynı metin')] })
+    const v = await iste(veli, 'POST', { islemler: [i('aynı metin')] })
+    expect(v.l![K].tespit).toMatchObject([{ m: 'aynı metin', n: 1, benim: true, ozel: true }])
+    expect(metinler((await iste(ayse, 'GET')).l)).toEqual(['Aynı metin', 'Ayşenin kaydı'].sort())
+  })
+  it('özelken eklenen, ayar ortak yapılınca açılmaz; ortakken eklenen, özelde yalnız ekleyene kalır', async () => {
+    const { kv, iste, ayse, veli } = await kur()
+    await iste(ayse, 'POST', { islemler: [i('Paylaşılan')] }); await ayar(kv, 'ozel'); await iste(ayse, 'POST', { islemler: [i('Özel kalan')] })
+    expect(metinler((await iste(veli, 'GET')).l)).toEqual([]); expect(metinler((await iste(ayse, 'GET')).l)).toEqual(['Paylaşılan', 'Özel kalan'].sort())
+    await ayar(kv, 'ortak'); expect(metinler((await iste(veli, 'GET')).l)).toEqual(['Paylaşılan'])
+    // Özel yazılıp geç gönderilen kayıt da özel kalır
+    await iste(ayse, 'POST', { islemler: [{ ...i('Geç giden'), ozel: true }] }); expect(metinler((await iste(veli, 'GET')).l)).toEqual(['Paylaşılan'])
+  })
+  it('döküm yalnız yöneticiye: özel kayıtlar dahil, ad yok; başkasının özel kaydı silinemez, varlığı da bildirilmez', async () => {
+    const { kv, iste, ayse, veli, admin } = await kur(); await ayar(kv, 'ozel')
+    await iste(ayse, 'POST', { islemler: [i('Aynı metin')] }); await iste(veli, 'POST', { islemler: [i('Aynı metin'), i('Velinin')] })
+    const git = async (t: string) => { const r = await handleOrtakListe(istek('GET', 'ortak-liste?hepsi=1', undefined, t), kv, S); return { status: r.status, metin: await r.text() } }
+    expect((await git(ayse)).status).toBe(403)
+    const d = await git(admin); expect(d.metin).not.toContain('ayse'); expect(d.metin).not.toContain('"veli"')
+    expect(JSON.parse(d.metin).kayitlar).toMatchObject([{ kart: K, tur: 'tespit', m: 'Aynı metin', n: 2, kisi: 2, ozel: true }, { m: 'Velinin', kisi: 1 }])
+    expect((await iste(ayse, 'DELETE', i('Velinin'))).status).toBe(200); expect(metinler((await iste(veli, 'GET')).l)).toContain('Velinin')
+    expect((await iste(ayse, 'DELETE', { ...i('Velinin'), hepsi: true })).status).toBe(403)
+    await iste(ayse, 'DELETE', i('Aynı metin')); expect(metinler((await iste(veli, 'GET')).l)).toContain('Aynı metin')
+    await iste(admin, 'DELETE', { ...i('Aynı metin'), hepsi: true }); expect(metinler((await iste(veli, 'GET')).l)).toEqual(['Velinin'])
+  })
+  it('sınır dolunca kimsenin özel kaydı başkasınınki yüzünden düşmez', async () => {
+    const { kv, iste, ayse, veli } = await kur(); await ayar(kv, 'ozel'); await iste(ayse, 'POST', { islemler: [i('Ayşenin')] })
+    for (let t = 0; t < 7; t++) await iste(veli, 'POST', { islemler: Array.from({ length: 50 }, (_, x) => i(`Kayıt ${t}-${x}`)) })
+    expect(metinler((await iste(ayse, 'GET')).l)).toEqual(['Ayşenin']); expect(metinler((await iste(veli, 'GET')).l)).toHaveLength(300)
+  })
+})
+
 describe('ortak liste — kişisel bilgi', () => {
   it('biçiminden belli olanlar; ölçüler kişisel bilgi sayılmaz', () => {
     for (const m of ['34 XY 4567 plakalı', 'Tel 0532 123 45 67', 'a@b.com', '12345678901']) expect(kisiselBicim(m), m).toBe(true)

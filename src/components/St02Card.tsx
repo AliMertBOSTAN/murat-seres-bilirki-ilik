@@ -1,11 +1,11 @@
 /**
  * ST-02 Etken Kartı (EĞİTİM 001 v2, '3.' sayfası düzeni).
  * Bölümler: 1. Tanım, yanında (telefonda altında) 4. Nedensellik derecesi (→ durum) · 2. Kaç nedenselliği var · 3. Nedensellik tanımı ·
- * 5. Durum sınıflandırması · 6. Somut tespitler · 7. İnceleme durumu · 8. Tedbir alma durumu · Mütalaa · Sorumlu / Hâkim-Savcı tespiti.
+ * 5. Durum sınıflandırması · 6. Somut tespitler · 7. İnceleme durumu · 8. Tedbir alma durumu · 9. Delil kodlaması · Mütalaa · Sorumlu / Hâkim-Savcı tespiti.
  */
 import { MutalaaAlani } from '@/components/MutalaaAlani'
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { FactorDef, FactorEntry, FactorResult, St02Entry } from '@/engine/types'
 import { listItems, loadLibraryRows, ALL_FACTORS, FACTOR_BY_ID } from '@/content'
@@ -150,14 +150,13 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
           <ModuleSuggestionStrip def={def} entityIndex={entityIndex} result={result} entry={entry} />
           {/* 6 / 7 / 8 */}
           <div className="rounded-lg border border-krem-200 bg-white p-3" data-rehber="st02-tespitler">
-            <ListeBaglantisi etken={def.id} metin="Bu kartın tespit, tedbir ve delil listelerini düzenle" />
             <OrtakListeSecimi kart={def.id} kartAdi={def.title} tur="tespit" label="6. Somut tespitler" items={st.somutTespitler} value={somutListesi(e)} onChange={(list) => patchSt({ somutTespitler: list, somutTespit: list.join('; ') })} source={src('F', 16)} />
-            <KodluSecim label="7. İnceleme durumu" items={st.incelemeDurumlari} value={e.incelemeDurumu} onChange={(v) => patchSt({ incelemeDurumu: v })} source={src('F', 18)} />
+            <KodluSecim label="7. İnceleme durumu" kalem={<ListeBaglantisi kart={{ id: def.id, bolum: 'inceleme' }} />} items={st.incelemeDurumlari} value={e.incelemeDurumu} onChange={(v) => patchSt({ incelemeDurumu: v })} source={src('F', 18)} />
             <OrtakListeSecimi kart={def.id} kartAdi={def.title} tur="tedbir" label="8. Tedbir alma durumu" items={st.tedbirler} value={tedbirListesi(e)} onChange={(list) => patchSt({ tedbirler: list, tedbir: list.join('; ') })} source={src('F', 20)} />
           </div>
-          {/* 8. Delil kodlaması: seçilen kodlar rapora/PDF'e girer. Örnek uygulama "Neden / Nasıl?" penceresindedir */}
+          {/* 9. Delil kodlaması: seçilen kodlar rapora/PDF'e girer. Örnek uygulama "Neden / Nasıl?" penceresindedir */}
           <div className="rounded-lg border border-krem-200 bg-white p-3" data-rehber="kart-delil">
-            <DelilSecici def={def} label="8. Delil kodlaması" value={delilListesi(e)} onChange={(list) => patchSt({ delilKodlari: list })} />
+            <DelilSecici def={def} label="9. Delil kodlaması" value={delilListesi(e)} onChange={(list) => patchSt({ delilKodlari: list })} />
           </div>
           <EkBilirkisiIste def={def} entityIndex={entityIndex} entry={entry} />
           <div className="grid gap-2 sm:grid-cols-2" data-rehber="kart-sorumlu">
@@ -198,13 +197,13 @@ export function St02Card({ def, entityIndex, entry, result, compact = false }: {
   )
 }
 
-function KodluSecim({ label, items, value, onChange, source }: { label: string; items: { kod: string; metin: string }[]; value: string | undefined; onChange: (v: string) => void; source?: string }) {
+function KodluSecim({ label, kalem, items, value, onChange, source }: { label: string; kalem?: ReactNode; items: { kod: string; metin: string }[]; value: string | undefined; onChange: (v: string) => void; source?: string }) {
   const options = items.filter((i) => i.metin).map((i) => `${i.kod ? i.kod + ' — ' : ''}${i.metin}`)
   const cur = value ? (items.find((i) => i.metin === value || i.kod === value) ?? null) : null
   const curLabel = cur ? `${cur.kod ? cur.kod + ' — ' : ''}${cur.metin}` : (value ?? '')
   return (
     <div className="mb-2 last:mb-0">
-      <div className="flex items-center justify-between"><span className="etiket">{label}</span>{source && <span className="font-mono text-[10px] text-gri">{source}</span>}</div>
+      <div className="flex items-center justify-between"><span className="flex items-center"><span className="etiket">{label}</span>{kalem}</span>{source && <span className="font-mono text-[10px] text-gri">{source}</span>}</div>
       {items.length > 0 ? (
         <ComboInput options={options} value={curLabel} onChange={(v) => { const hit = items.find((i) => `${i.kod ? i.kod + ' — ' : ''}${i.metin}` === v); onChange(hit ? hit.metin : v) }} placeholder="Listeden seçin veya yazın" className="!text-xs" />
       ) : <p className="text-[11px] text-gri">Bu blokta liste yok.</p>}
@@ -240,7 +239,7 @@ function Tamamlayicilar({ def, eslesen }: { def: FactorDef; eslesen: NonNullable
   )
 }
 
-const BOLUM_ADI: Record<string, string> = { tanim: '1. Tanım', mutalaa: 'Mütalaa şablonu', adet: '2. Kaç nedenselliği var', nedTanim: '3. Nedensellik tanımı', derece: '4. Nedensellik derecesi', sinif: '5. Durum sınıflandırması', somut: '6. Somut tespitler', inceleme: '7. İnceleme durumu', delil: '8. Delil kodlaması', ornek: '9. Örnek uygulama', tedbir: 'Tedbir alma durumu' }
+const BOLUM_ADI: Record<string, string> = { tanim: '1. Tanım', mutalaa: 'Mütalaa şablonu', adet: '2. Kaç nedenselliği var', nedTanim: '3. Nedensellik tanımı', derece: '4. Nedensellik derecesi', sinif: '5. Durum sınıflandırması', somut: '6. Somut tespitler', inceleme: '7. İnceleme durumu', tedbir: '8. Tedbir alma durumu', delil: '9. Delil kodlaması', ornek: 'Örnek uygulama' }
 
 /** ST.02 kontrol tabloları ve bölüm notları: bilirkişiye rehber (Excel'deki '........' alanları raporda doldurulur). */
 function KontrolTablolari({ st }: { st: NonNullable<FactorDef['st02']> }) {

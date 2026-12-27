@@ -9,6 +9,7 @@
  */
 import { ALL_FACTORS, delilGrubu, delilKoduNormal, DELIL_GRUP_ADI, effectiveEvidenceCodes } from '@/content'
 import { DELIL_ES_KART } from '@/content/delilBasliklari'
+import { delilMaddeSayisi } from './kartListeleri'
 import { DELIL_AYRAC, delilCoz, delilYaz } from './delilMetni'
 import type { FactorDef, FactorEntry } from '@/engine/types'
 
@@ -22,8 +23,8 @@ const basliksiz = (t: string) => { const s = t.replace(/^\s*[\d.]+\s*/, ''); con
 /** ST-02 kartının kendi delil maddeleri. Listenin sonundaki açıklama satırları (kodu ve kaynağı olmayan) madde değildir. */
 export function st02Delilleri(def: FactorDef): DelilOge[] {
   const out: DelilOge[] = []
-  for (const d of def.st02?.delilKodlama ?? []) {
-    if (!d.kod && !d.kaynak) break
+  const l = def.st02?.delilKodlama ?? []
+  for (const d of l.slice(0, delilMaddeSayisi(l))) {
     if (d.kod || d.alan) out.push({ deger: d.kod || d.alan, kod: d.kod, ad: d.alan || d.kod, ek: d.kaynak })
   }
   return out

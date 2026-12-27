@@ -533,7 +533,7 @@ test.describe('ST-02 kart çoklu seçimleri', () => {
     await page.locator('aside nav').locator('a[href^="/analiz/yol-elemanlari"]').first().click()
     const kart = page.locator('[id="kart-yol-elemanlari.yolun-tipi-0"]')
     await kart.scrollIntoViewIfNeeded()
-    for (const bolum of ['8. Delil kodlaması', '6. Somut tespitler', '8. Tedbir alma durumu']) {
+    for (const bolum of ['9. Delil kodlaması', '6. Somut tespitler', '8. Tedbir alma durumu']) {
       const blok = kart.locator('div.mb-2', { has: page.getByText(bolum, { exact: true }) })
       const n = await blok.getByRole('checkbox').evaluateAll((els) => els.findIndex((e) => !(e as HTMLInputElement).checked))
       const kutu = blok.getByRole('checkbox').nth(n)
@@ -799,7 +799,7 @@ test.describe('Örnek uygulama ve kaldırılan mühendislik alanı', () => {
     const kart = page.locator('[id="kart-yol-elemanlari.yolun-tipi-0"]')
     await expect(kart.getByText(/Örnek uygulama/i)).toHaveCount(0)
     // Öteki numaralar yerinde
-    await expect(kart.getByText('8. Delil kodlaması')).toBeVisible()
+    await expect(kart.getByText('9. Delil kodlaması')).toBeVisible()
     await kart.getByRole('button', { name: 'Neden / Nasıl?' }).click()
     await expect(page.getByTestId('ornek-uygulama').locator('dt').first()).toBeVisible()
     await page.getByRole('dialog').getByRole('button', { name: 'Kapat' }).click()

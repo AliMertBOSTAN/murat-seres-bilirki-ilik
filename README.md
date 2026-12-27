@@ -166,7 +166,16 @@ Kartlardaki **6. Somut tespitler** ve **8. Tedbir alma durumu** listeleri kullan
 - Listeler karta özeldir. Aynı kayıt (büyük / küçük harf ve sondaki nokta ayırt edilmez) yinelenmez, kullanım sayısı artar.
 - T.C. kimlik no, plaka, telefon, e-posta ya da dosyadaki kişi adı geçen metin yalnız dosyaya yazılır, listeye girmez. Bilirkişi "Listeye de kaydet" işaretini kaldırabilir.
 - Kaydı ekleyen kişi ya da yönetici siler; dosyalardaki seçimler değişmez.
+- **Kim görsün?** Ayarlar › Listeler'in başındaki ayar (`settings.elleEklenenler`): `ortak` (varsayılan) herkes, `ozel` yalnız ekleyen. Kuralı sunucu yayımlı ayara göre uygular. Özelken eklenen kayıt işaretlidir, ayar sonradan `ortak` yapılınca da açılmaz. Ortakken eklenmiş kayıtlar ayar `ozel` olunca yalnız ekleyene kalır; yeniden `ortak` yapılınca geri gelir.
+- Yönetici bütün kayıtları (özel olanlar dahil, ekleyenin adı olmadan) Ayarlar › Listeler'de görür; **Sisteme ekle** kaydı kartın kendi listesine alır, **Yayınla** ile herkese gider.
 - Sunucu: `/api/ortak-liste` (`_ortakListeCore.ts`), `settings` deposunda `ortak-liste`; yönetici yedeğine girer. Bağlantı yoksa kayıt tarayıcıda bekler (`src/lib/ortakListe.ts`).
+
+## Kart listelerinin düzenlenmesi (27.12.2026)
+
+Kartlardaki **6. Somut tespitler**, **7. İnceleme durumu**, **8. Tedbir alma durumu** ve **9. Delil kodlaması** başlıklarının yanındaki **✎** (yalnız yönetici) Ayarlar › Listeler'de o kartın listesini açar: tek tek eklenir, düzenlenir, sıralanır, silinir ya da toplu yapıştırılır (`kod | metin`; delilde `kod | inceleme alanı | kaynak`; Excel sütunları da olur).
+
+- Kod `src/lib/kartListeleri.ts`: ST-02 kartında `st02.*`, öteki kartlarda `kartListeleri.*` (`contentOverrides`). Liste değişikliği kartın durumunu etkilemez.
+- Karta bağlı genel delil kodları aynı yerde listelenir, Ayarlar › Delil Kodları'nda (`?kart=…` süzgeciyle) düzenlenir.
 
 ## İstatistik sayfasındaki metin blokları (26.12.2026)
 

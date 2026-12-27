@@ -3,6 +3,7 @@
  * hiçbir yerde kullanılmaz ya da kullanılan bir listenin kopyasıdır; burada yalnız gerçekten ekrana gelenler bulunur.
  *  - liste: seçenekler LISTS'ten (yönetici değişikliği settings.listOverrides)
  *  - sinif: ST-02 kartının sınıfları; hem kartta hem Veri Girişi'ndeki alanda (değişiklik contentOverrides[kart].st02.siniflar)
+ *  - kartListesi: bir kartın tespit / inceleme / tedbir / delil listeleri (lib/kartListeleri); aramada hep en sondadır
  *  - kart / sekme: başka ekranda düzenlenir; aramada bulunup oraya götürür
  */
 import { INPUT_FIELDS, ISTATISTIK_METINLERI, listIdForCell, listItems, LISTS, effectiveEvidenceCodes } from '@/content'
@@ -11,6 +12,7 @@ import { applyOverride } from '@/engine/overrides'
 import { effectiveFactors, groupTitle } from '@/engine/selectors'
 import type { FactorDef } from '@/engine/types'
 import { numarasiz } from '@/lib/etiket'
+import { KART_BOLUMLERI, kartListesiDegisti, kartSecenekleri } from '@/lib/kartListeleri'
 import { baslikAnahtari, blokBasligi, istatistikBloklari, type IstatistikBlok } from '@/lib/istatistikMetinleri'
 import { BIRLESEN_ALANLAR } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
@@ -19,7 +21,9 @@ export interface ListeYeri { ad: string; to?: string }
 export interface ListeKaydi {
   /** liste kimliği ya da kart kimliği (adres: /ayarlar/listeler?liste=…) */
   id: string
-  tur: 'liste' | 'sinif' | 'kart' | 'sekme'
+  tur: 'liste' | 'sinif' | 'kart' | 'sekme' | 'kartListesi'
+  /** kartListesi: kart kimliği */
+  kart?: string
   ad: string; bolum: string; yerler: ListeYeri[]
   ogeler: string[]; degisti: boolean
   /** kart / sekme: düzenlendiği ekran */
@@ -110,16 +114,25 @@ export function listeKatalogu(settings: Settings): ListeKaydi[] {
     else if (secenekler.length) out.set(k.id, { id: k.id, tur: 'kart', ad, bolum, yerler: [{ ad: `Kart ${k.title} › ${k.subTitle || 'Değer'}` }], ogeler: secenekler, degisti: !!settings.contentOverrides[k.id]?.options, to: etkenAdresi(k.id) })
   }
   const sekme = (id: string, ad: string, yer: string, ogeler: string[]) => out.set(id, { id, tur: 'sekme', ad, bolum: 'Başka sekmede düzenlenenler', yerler: [{ ad: yer }], ogeler, degisti: false, to: `/ayarlar/${id}` })
-  sekme('delil', 'Delil kodları', 'Kartlar › 8. Delil kodlaması (delil kodu seçimi)', effectiveEvidenceCodes(settings).map((c) => `${c.kod} — ${c.ad}`))
+  sekme('delil', 'Delil kodları', 'Kartlar › 9. Delil kodlaması (delil kodu seçimi)', effectiveEvidenceCodes(settings).map((c) => `${c.kod} — ${c.ad}`))
   sekme('hukuki', 'Açıklamalar hazır metinleri', 'Açıklamalar sayfası', [])
+  for (const k of kartlar) out.set(kartListeKimligi(k.id), {
+    id: kartListeKimligi(k.id), kart: k.id, tur: 'kartListesi', ad: `${baslik(k.title)}: kart listeleri`, bolum: `Kart listeleri › ${numarasiz(groupTitle(settings, k.group))}`,
+    yerler: [{ ad: `Kart ${k.title} › 6–9. bölümler` }], ogeler: KART_BOLUMLERI.flatMap((b) => kartSecenekleri(k, b).map((x) => x.metin)), degisti: KART_BOLUMLERI.some((b) => kartListesiDegisti(settings, k.id, b)),
+  })
   return [...out.values()]
 }
+export const kartListeKimligi = (id: string) => `kart:${id}`
 
 /** Türkçe karakter ve büyük/küçük harf duyarsız; bütün sözcükler aranır */
 export const aramaAnahtari = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/i̇/g, 'i')
 export interface AramaSonucu { kayit: ListeKaydi; /** aranan bir seçenekse hangisi */ oge?: string }
 /** Önce adı uyanlar (kısa, yani en isabetli ad başta), sonra yeri uyanlar, sonra içinde aranan seçenek geçenler */
 export function listeAra(katalog: ListeKaydi[], q: string): AramaSonucu[] {
+  const r = ara(katalog, q)
+  return [...r.filter((x) => x.kayit.tur !== 'kartListesi'), ...r.filter((x) => x.kayit.tur === 'kartListesi')]
+}
+function ara(katalog: ListeKaydi[], q: string): AramaSonucu[] {
   const s = aramaAnahtari(q.trim()).split(/\s+/).filter(Boolean)
   if (!s.length) return katalog.map((kayit) => ({ kayit }))
   // Ek alınca yumuşayan son harf: "meslek" → "mesleği", "kitap" → "kitabı", "kanat" → "kanadı"

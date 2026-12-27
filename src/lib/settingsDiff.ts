@@ -13,7 +13,7 @@ const SECTION: Record<string, string> = {
   engine: 'Genel › Motor', summaryScope: 'Genel › Sonuç özeti kapsamı', showDrafts: 'Genel › Taslakları göster', showLegacy: 'Genel › v1 kartları', showExcelRefs: 'Genel › Excel izleri',
   entityLimit: 'Genel › Varlık üst sınırı', enabledModules: 'Modüller', reportAranmadi: 'Genel › Aranmadı kartları', reportShowDrafts: 'Genel › Taslak kartlar raporda', numberingScheme: 'Numaralandırma', iletisim: 'Genel › İletişim (giriş ekranı)', adres: 'Genel › Kaza yeri adresi ve konum',
   duzeltmeler: 'Tutarsızlık düzeltmeleri', gunes: 'Katsayılar › Güneş modülü', gfh: 'Katsayılar › Görüş – Fren izi – Hız modülü', sorumluluk: 'Katsayılar › Kusur Oranları ve Mütalaa', istatistikRisk: 'Katsayılar › İstatistik ve Risk', iz: 'Katsayılar › İz Analizi', kavsak: 'Katsayılar › Kavşak Analizi', kacinmaEslesme: 'Katsayılar › Kazadan Kaçınma normatif eşlemesi', ayna: 'Katsayılar › Ayna Görüş Analizi', knownModules: 'Modüller (görülen)', contentOverrides: 'Etken', listOverrides: 'Liste', textOverrides: 'Hukuki metin', reportMetaOverrides: 'Rapor meta',
-  hasar: 'Katsayılar › Araç Hasar Şeması',
+  hasar: 'Katsayılar › Araç Hasar Şeması', elleEklenenler: 'Listeler › Elle eklenen tespit ve tedbirleri kim görür',
   evidenceOverrides: 'Delil kodu', profileOverrides: 'Kural profili', customFactors: 'Yeni etken', removedFactors: 'Kaldırılan etken', customGroups: 'Yeni bölüm', normatifOverrides: 'Normatif kurallar',
 }
 

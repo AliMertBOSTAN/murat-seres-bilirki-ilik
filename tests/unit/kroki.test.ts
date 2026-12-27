@@ -14,7 +14,7 @@ import { udfIcerigi } from '@/lib/udf'
 import { ekIdleri } from '@/lib/ekler'
 import { yolIzinli } from '@/lib/yetki'
 import { AILELER } from '@/modules/arac-hasar/veri'
-import { cizimSirasi, krokiSvg, ogeSvg, sinir } from '@/lib/kroki/cizim'
+import { cizimSirasi, krokiSvg, ogeSvg, olcuYazisi, sinir } from '@/lib/kroki/cizim'
 import { ARAC_BOYUTU, aracOgeleri, boyutla, dosyaAraclari, gosterim, krokiNotlari, krokiOku, KROKI_GORSEL_ID, LEVHALAR, OLCEKSIZ, TANIM, uclar, ucCek, yeniOge, type Oge, type OgeTuru } from '@/lib/kroki/model'
 
 const TURLER = Object.keys(TANIM) as OgeTuru[]
@@ -46,6 +46,12 @@ describe('çizim', () => {
       const s = ogeSvg(o), k = sinir(o)
       expect(s, o.tur).not.toMatch(/NaN|undefined|Infinity|width="-|height="-| r="-/); expect(s.length).toBeGreaterThan(80); expect(k.w).toBeGreaterThan(0); expect(k.h).toBeGreaterThan(0)
     }
+  })
+  it('ölçü yazısı: sayıya m eklenir, metin aynen kalır, boşken uzunluk; sığmayan yazı çizginin yanına geçer', () => {
+    const y = (yazi?: string) => olcuYazisi(yeniOge('olcu', 60, [], { boy: 12.5, yazi }))
+    expect([y('12'), y('7,5'), y('Fren izi 12 m'), y(' '), y()]).toEqual(['12 m', '7,5 m', 'Fren izi 12 m', '12,5 m', '12,5 m'])
+    const yer = (boy: number, aci: number) => /<text x="([-\d.]+)" y="([-\d.]+)"/.exec(ogeSvg(yeniOge('olcu', 60, [], { boy, aci, yazi: '12' })))!.slice(1).map(Number)
+    expect(yer(20, 90)).toEqual([0, 0]); expect(yer(2, 90)[1]).toBeLessThan(-1); expect(yer(2, 270)[1]).toBeLessThan(-1); expect(yer(1, 0)[0]).toBeGreaterThan(1); expect(yer(1, 180)[0]).toBeGreaterThan(1)
   })
   it('sonradan eklenen yol aracı örtmez', () => { expect(cizimSirasi(CIZIM.ogeler).map((o) => o.tur)).toEqual(['kavsak-4', 'arac']) })
 })

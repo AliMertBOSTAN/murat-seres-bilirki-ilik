@@ -108,6 +108,8 @@ export interface FactorDef {
   /** Yeni Excel'de yerini ST-02 kartlarına bırakan v1 kartı (Ayarlar › "v1 şablonu kartlarını göster"). */
   legacy?: boolean
   st02?: St02Content
+  /** ST-02 olmayan kartlarda yöneticinin düzenlediği listeler (ST-02 kartında st02 içindedir; lib/kartListeleri) */
+  kartListeleri?: Partial<Record<'tespit' | 'inceleme' | 'tedbir', St02Kodlu[]>>
   /** Birleşik bölüm: eski şablon kartlarının tamamlayıcı metinleri (yalnız ST-02 kartlarında). */
   tamamlayicilar?: Tamamlayici[]
   /** Eski şablon kartı: birleşik bölümdeki ST-02 karşılığı. */

@@ -60,6 +60,8 @@ export interface Settings {
   kacinmaEslesme: Record<string, number[]>
   /** Araç Hasar Şeması: yöneticinin değiştirdiği parça payları ve hasar ağırlıkları (yalnız farklar) */
   hasar: HasarAyar
+  /** Kartlarda elle eklenen tespit ve tedbirler: 'ortak' herkes görür; 'ozel' yalnız ekleyen. Sunucu yayımlı değeri uygular (_ortakListeCore.ts). */
+  elleEklenenler: 'ortak' | 'ozel'
   /** İz Analizi modülü katsayıları, eşikleri, metinleri (μ tablosu ve g: gfh'den ortak) */
   iz: IzAyar
   /** İstatistik ve Risk modülü (referans oranlar, KGM kritik değer sabitleri, eşikler, zaman tabloları, rapor metinleri) */
@@ -102,6 +104,7 @@ export const DEFAULT_SETTINGS: Settings = {
   summaryScope: 'all', showDrafts: false, showLegacy: false, showExcelRefs: false, entityLimit: 6, enabledModules: [...VARSAYILAN_MODULLER], knownModules: [...VARSAYILAN_MODULLER], gfh: GFH_VARSAYILAN, sorumluluk: SORUMLULUK_VARSAYILAN, istatistikRisk: IR_VARSAYILAN, iz: IZ_VARSAYILAN, kavsak: KAVSAK_VARSAYILAN, kacinmaEslesme: {}, ayna: AYNA_VARSAYILAN, iletisim: ILETISIM_VARSAYILAN, adres: ADRES_AYAR_VARSAYILAN,
   reportAranmadi: 'tam', reportShowDrafts: false, numberingScheme: 'v1',
   hasar: {},
+  elleEklenenler: 'ortak',
   duzeltmeler: { siklikEslemesi: false, kacinmaCarpan: false, kurumAnlam: false, rkEtiket: false, ekDosyaIncelemeDurumu: false },
   gunes: { thetaBands: [{ max: 5, sinif: 'Tam körlük', K: 0.1 }, { max: 10, sinif: 'Çok yüksek', K: 0.4 }, { max: 20, sinif: 'Yüksek', K: 0.6 }, { max: 45, sinif: 'Orta', K: 0.8 }, { max: 180, sinif: 'Düşük/önemsiz', K: 1 }],
     varsayilanReaksiyon: 1.5, varsayilanPitch: 0, varsayilanUtcOfset: 3, oneriEslemesi: { 'Tam körlük': 'Yetersiz', 'Çok yüksek': 'Yetersiz', 'Yüksek': 'Belirsiz', 'Orta': 'Yeterli', 'Düşük/önemsiz': 'Yeterli' } },
@@ -128,6 +131,7 @@ export function mergeSettings(partial: Partial<Settings> | null | undefined): Se
     ayna: aynaAyarBirlestir(p.ayna),
     iz: izAyarBirlestir(p.iz),
     hasar: p.hasar ?? {},
+    elleEklenenler: p.elleEklenenler === 'ozel' ? 'ozel' : 'ortak',
     istatistikRisk: mergeIrAyar(p.istatistikRisk),
     gfh: { ...DEFAULT_SETTINGS.gfh, ...(p.gfh ?? {}), muTablosu: p.gfh?.muTablosu ?? DEFAULT_SETTINGS.gfh.muTablosu },
     kavsak: mergeKavsakAyar(p.kavsak),

@@ -3,7 +3,7 @@
  * Sürüklerken yalnız bileşenin kendi hâli değişir; bırakınca dosyaya yazılır (her hareket ayrı kayıt ve geri alma adımı olmasın).
  */
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as RPointer } from 'react'
-import { Redo2, Undo2 } from 'lucide-react'
+import { Redo2, Ruler, Type, Undo2 } from 'lucide-react'
 import type { CaseData } from '@/model/case'
 import type { AileId } from '@/modules/arac-hasar/veri'
 import { AILELER } from '@/modules/arac-hasar/veri'
@@ -12,7 +12,7 @@ import { Field, Select, TextInput, Toggle } from '@/ui/primitives'
 import { cizimSirasi, gorusKutusu, ogeSvg, sinir, zemin } from '@/lib/kroki/cizim'
 import { aciDuzelt, aciOturt, ALANLAR, aracOgeleri, ARAC_BOYUTU, ARAC_RENKLERI, boyutla, CIZGILER, dosyaAraclari, LEVHALAR, OGE_SINIRI, ogeId, ORAN, TANIM, uclar, ucCek, yeniOge, yon, type Cizgi, type Levha, type Oge, type OgeAlani, type OgeTuru } from '@/lib/kroki/model'
 
-type Surukleme = { tip: 'tasi' | 'don' | 'boyut' | 'uc0' | 'uc1'; id: number; bas: [number, number]; oge: Oge; degisti: boolean }
+type Surukleme = { tip: 'tasi' | 'don' | 'boyut' | 'uc0' | 'uc1'; id: number; bas: [number, number]; oge: Oge; degisti: boolean; /** Ölç aracıyla çizilen, henüz listede olmayan öğe */ yeni?: boolean }
 const GRUPLAR = ['Yol', 'Kaza', 'İşaret', 'Çevre'] as const
 const ALAN_ADI: Record<OgeAlani, string> = { boy: 'Uzunluk (m)', en: 'Genişlik (m)', serit: 'Şerit sayısı (toplam)', seritEn: 'Şerit genişliği (m)', refuj: 'Bölünmüş yol (refüj)', kaldirim: 'Kaldırım', gecit: 'Yaya geçidi', cizgi: 'Orta çizgi', donus: 'Dönüş (derece)', egri: 'Eğrilik (m; eksi: öteki yana)', levha: 'Levha', renk: 'Renk', yazi: 'Yazı', soluk: 'Soluk göster (başka andaki konum)' }
 const alanAdi = (o: Oge, a: OgeAlani) => (a === 'boy' ? TANIM[o.tur].boyAdi : a === 'en' && o.tur === 'donel' ? 'Orta ada çapı (m)' : a === 'yazi' && (o.tur === 'arac' || o.tur === 'yaya') ? 'Üzerindeki numara / yazı' : undefined) ?? ALAN_ADI[a]
@@ -38,6 +38,11 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
   const [zum, setZum] = useState(1)
   const [en, setEn] = useState(700)
   const [mesaj, setMesaj] = useState('')
+  /** Çizim aracı: ölçü iki nokta arasında çekilir, yazı tıklanan yere konur */
+  const [arac, setArac] = useState<'olcu' | 'yazi' | null>(null)
+  /** Artınca seçili öğenin yazı kutusuna geçilir */
+  const [odak, setOdak] = useState(0), yaziKutusu = useRef<HTMLInputElement>(null)
+  useEffect(() => { if (odak) { yaziKutusu.current?.focus(); yaziKutusu.current?.select() } }, [odak])
   const svg = useRef<SVGSVGElement>(null), surukle = useRef<Surukleme | null>(null)
   const gecmis = useRef<{ geri: Oge[][]; ileri: Oge[][] }>({ geri: [], ileri: [] }), sonAyar = useRef('')
   const [, tazele] = useState(0)
@@ -50,7 +55,7 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
     e.addEventListener('touchstart', tut, { passive: false }); e.addEventListener('touchmove', tut, { passive: false })
     return () => { g.disconnect(); e.removeEventListener('touchstart', tut); e.removeEventListener('touchmove', tut) }
   }, [])
-  const dizi = canli ? ogeler.map((o) => (o.id === canli.id ? canli : o)) : ogeler
+  const dizi = !canli ? ogeler : ogeler.some((o) => o.id === canli.id) ? ogeler.map((o) => (o.id === canli.id ? canli : o)) : [...ogeler, canli]
   const o = dizi.find((x) => x.id === secili), mpp = alan / en
 
   /** `ayar`: aynı ayarın art arda değişmesi (yazı yazmak) tek geri alma adımıdır */
@@ -64,8 +69,10 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
     g[nereden] = g[nereden].slice(0, -1); const karsi = nereden === 'geri' ? 'ileri' : 'geri'; g[karsi] = [...g[karsi], ogeler]
     sonAyar.current = ''; yaz(x); tazele((v) => v + 1)
   }
+  const dolu = (n: number) => { const d = ogeler.length + n > OGE_SINIRI; if (d) setMesaj(`Bir krokide en çok ${OGE_SINIRI} öğe olabilir.`); return d }
   const ekle = (yeni: Oge[]) => {
-    if (ogeler.length + yeni.length > OGE_SINIRI) { setMesaj(`Bir krokide en çok ${OGE_SINIRI} öğe olabilir.`); return }
+    if (dolu(yeni.length)) return
+    setArac(null)
     uygula([...ogeler, ...yeni]); setSecili(yeni[0].id)
   }
   const degistir = (p: Partial<Oge>, ayar: string) => { if (o) uygula(ogeler.map((x) => (x.id === o.id ? { ...x, ...p } : x)), `${o.id}:${ayar}`) }
@@ -81,6 +88,16 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
     svg.current?.focus({ preventScroll: true })
     if (x.kilit) return
     surukle.current = { tip, id: e.pointerId, bas: nokta(e), oge: x, degisti: false }
+    svg.current?.setPointerCapture(e.pointerId)
+  }
+  /** Araç açıkken basılan yer: öğelerin üstünde de çalışır, onları oynatmaz */
+  const aracBasla = (e: RPointer) => {
+    if (!arac || e.button || surukle.current) return
+    e.stopPropagation(); e.preventDefault()
+    if (dolu(1)) return
+    const [x, y] = nokta(e).map(yuvarla)
+    if (arac === 'yazi') { ekle([yeniOge('yazi', alan, [], { x, y })]); setOdak((v) => v + 1); return }
+    surukle.current = { tip: 'uc0', id: e.pointerId, bas: [x, y], oge: yeniOge('olcu', alan, [], { x, y: y - 0.25, aci: 0, boy: 0.5 }), degisti: false, yeni: true }
     svg.current?.setPointerCapture(e.pointerId)
   }
   const surdur = (e: RPointer) => {
@@ -101,12 +118,15 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
     const s = surukle.current
     if (!s || s.id !== e.pointerId) return
     surukle.current = null
-    if (canli && s.degisti && !iptal) uygula(ogeler.map((x) => (x.id === canli.id ? canli : x)))
+    if (canli && s.degisti && !iptal) {
+      if (s.yeni) { ekle([canli]); setOdak((v) => v + 1) } else uygula(ogeler.map((x) => (x.id === canli.id ? canli : x)))
+    }
     setCanli(null)
   }
   const tus = (e: KeyboardEvent) => {
     const komut = e.ctrlKey || e.metaKey, t = e.key.toLowerCase()
     if (komut && t === 'z') { e.preventDefault(); gez(e.shiftKey ? 'ileri' : 'geri'); return }
+    if (e.key === 'Escape' && arac) { setArac(null); return }
     if (komut && t === 'y') { e.preventDefault(); gez('ileri'); return }
     if (!o) return
     if (komut && t === 'd') { e.preventDefault(); kopyala(); return }
@@ -149,7 +169,7 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
       case 'cizgi': return o.refuj || (o.serit ?? 2) < 2 ? null : <Field key={a} label={ad}><Select options={Object.entries(CIZGILER).map(([value, label]) => ({ value, label }))} value={o.cizgi} onChange={(v) => v && degistir({ cizgi: v as Cizgi }, a)} /></Field>
       case 'levha': return <Field key={a} label={ad}><Select options={Object.entries(LEVHALAR).map(([value, label]) => ({ value, label }))} value={o.levha} onChange={(v) => v && degistir({ levha: v as Levha }, a)} /></Field>
       case 'serit': return <Field key={a} label={ad}><Select options={[1, 2, 3, 4, 5, 6, 7, 8]} value={o.serit} onChange={(v) => Number(v) && degistir({ serit: Number(v) }, a)} /></Field>
-      case 'yazi': return o.tur === 'levha' && o.levha !== 'hiz' ? null : <Field key={a} label={ad} hint={o.tur === 'olcu' ? 'Boşken çizilen uzunluk yazılır' : undefined}><TextInput value={o.yazi ?? ''} maxLength={o.tur === 'levha' ? 3 : 80} onChange={(v) => degistir({ yazi: v }, a)} /></Field>
+      case 'yazi': return o.tur === 'olcu' || o.tur === 'yazi' || o.tur === 'levha' && o.levha !== 'hiz' ? null : <Field key={a} label={ad}><TextInput value={o.yazi ?? ''} maxLength={o.tur === 'levha' ? 3 : 80} onChange={(v) => degistir({ yazi: v }, a)} /></Field>
       case 'renk': return <div key={a}><span className="mb-1 block text-xs font-semibold text-lacivert">{ad}</span><div className="flex flex-wrap gap-1.5">{ARAC_RENKLERI.map((r, i) => <button key={r} type="button" aria-label={`Renk ${i + 1}`} aria-pressed={o.renk === r} onClick={() => degistir({ renk: r }, '')} className={cn('h-8 w-8 rounded-full border-2', o.renk === r ? 'border-camgobegi ring-2 ring-camgobegi/40' : 'border-krem-200')} style={{ background: r }} />)}</div></div>
       default: { const [az, cok] = a === 'boy' ? [t.enAz, t.enCok] : a === 'en' ? [0.3, 150] : a === 'seritEn' ? [2, 6] : a === 'donus' ? [10, 180] : [-60, 60]; return <SayiGirdisi key={`${o.id}-${a}`} ad={ad} deger={(o[a] as number | undefined) ?? 0} enAz={az} enCok={cok} onChange={(v) => degistir({ [a]: v }, a)} /> }
     }
@@ -179,6 +199,7 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
       {/* Çizim alanı */}
       <section aria-label="Çizim alanı" className="min-w-0 max-xl:order-first">
         <div className="mb-2 flex flex-wrap items-center gap-1.5">
+          {([['olcu', 'Ölç', Ruler], ['yazi', 'Yazı', Type]] as const).map(([id, ad, Ikon]) => <button key={id} type="button" aria-pressed={arac === id} data-arac={id} className={cn('!px-2.5 !py-1 text-xs', arac === id ? 'btn-primary' : 'btn-outline')} onClick={() => { setArac((a) => (a === id ? null : id)); setSecili(null); svg.current?.focus({ preventScroll: true }) }}><Ikon className="h-3.5 w-3.5" aria-hidden /> {ad}</button>)}
           <button type="button" className="btn-outline !px-2.5 !py-1 text-xs" onClick={() => gez('geri')} disabled={!gecmis.current.geri.length}><Undo2 className="h-3.5 w-3.5" aria-hidden /> Geri al</button>
           <button type="button" className="btn-outline !px-2.5 !py-1 text-xs" onClick={() => gez('ileri')} disabled={!gecmis.current.ileri.length}><Redo2 className="h-3.5 w-3.5" aria-hidden /> Yinele</button>
           <button type="button" className="btn-ghost !px-2.5 !py-1 text-xs" onClick={() => { uygula([]); setSecili(null) }} disabled={!ogeler.length} title="Geri al ile dönebilirsiniz">Temizle</button>
@@ -186,12 +207,14 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
           <span className="flex items-center" role="group" aria-label="Yakınlaştırma"><button type="button" className="btn-outline !px-2.5 !py-1 text-xs" aria-label="Uzaklaştır" disabled={zum <= 1} onClick={() => setZum((z) => z - 0.5)}>−</button><span className="w-11 text-center text-xs text-gri">%{zum * 100}</span><button type="button" className="btn-outline !px-2.5 !py-1 text-xs" aria-label="Yakınlaştır" disabled={zum >= 3} onClick={() => setZum((z) => z + 0.5)}>+</button></span>
         </div>
         <div className="overflow-auto rounded-lg border border-krem-200 bg-krem/40" style={{ maxHeight: '80vh' }}>
-          <svg ref={svg} viewBox={gorusKutusu(alan)} data-testid="kroki-alan" role="application" aria-label="Kroki çizim alanı. Öğeler ok tuşlarıyla taşınır, Delete ile silinir." tabIndex={0} className="block select-none outline-none focus-visible:ring-2 focus-visible:ring-camgobegi" style={{ width: `${zum * 100}%`, aspectRatio: `1 / ${ORAN}` }}
+          <svg ref={svg} viewBox={gorusKutusu(alan)} data-testid="kroki-alan" role="application" aria-label="Kroki çizim alanı. Öğeler ok tuşlarıyla taşınır, Delete ile silinir." tabIndex={0} className="block select-none outline-none focus-visible:ring-2 focus-visible:ring-camgobegi" style={{ width: `${zum * 100}%`, aspectRatio: `1 / ${ORAN}`, ...(arac ? { cursor: 'crosshair', touchAction: 'none' } : {}) }}
+            onPointerDownCapture={aracBasla}
+            onDoubleClick={() => { if (o?.tur === 'olcu' || o?.tur === 'yazi') setOdak((v) => v + 1) }}
             onPointerDown={() => { if (!surukle.current) setSecili(null) }} onPointerMove={surdur} onPointerUp={(e) => birak(e)} onPointerCancel={(e) => birak(e, true)} onKeyDown={tus}>
             <g dangerouslySetInnerHTML={{ __html: zemin(alan) }} />
             {cizimSirasi(dizi).map((x) => {
               const s = sinir(x), yol = TANIM[x.tur].katman === 0, p = yol ? 0 : Math.max(0, 9 * mpp - Math.min(s.w, s.h) / 2)
-              return <g key={x.id} data-oge={x.tur} data-secili={x.id === secili || undefined} style={{ cursor: x.kilit ? 'pointer' : 'move', touchAction: x.kilit || yol ? 'auto' : 'none' }} onPointerDown={(e) => basla(e, x, 'tasi')}>
+              return <g key={x.id} data-oge={x.tur} data-secili={x.id === secili || undefined} style={{ cursor: arac ? 'crosshair' : x.kilit ? 'pointer' : 'move', touchAction: x.kilit || yol ? 'auto' : 'none' }} onPointerDown={(e) => basla(e, x, 'tasi')}>
                 <g dangerouslySetInnerHTML={{ __html: ogeSvg(x, alan) }} />
                 {!yol && <rect x={s.x - p} y={s.y - p} width={s.w + 2 * p} height={s.h + 2 * p} transform={`translate(${x.x} ${x.y}) rotate(${x.aci})`} fill="transparent" />}
               </g>
@@ -199,7 +222,11 @@ export function KrokiCizici({ c, ogeler, alan, yaz, alanYaz }: { c: CaseData; og
             {secimCercevesi()}
           </svg>
         </div>
-        <p className="mt-1 text-[11px] text-gri">{ogeler.length ? 'Sürükleyerek taşıyın; seçili öğeyi mavi tutamaçtan döndürün, beyaz tutamaçtan büyütün ya da uzatın. Klavye: ok tuşları, Delete, Ctrl/⌘ + Z.' : 'Başlamak için bir yol, ardından araçları ekleyin.'}</p>
+        {o && !canli && (o.tur === 'olcu' || o.tur === 'yazi') && <label className="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-krem p-2 text-xs font-semibold text-lacivert" data-testid="kroki-yazi">{o.tur === 'olcu' ? 'Ölçünün yazısı' : 'Yazı'}
+          <input ref={yaziKutusu} className="input min-w-0 flex-1 basis-40 font-normal" value={o.yazi ?? ''} maxLength={80} placeholder={o.tur === 'olcu' ? 'Örnek: 12 m ya da Fren izi 12 m' : 'Krokiye yazılacak metin'} onChange={(e) => degistir({ yazi: e.target.value }, 'yazi')}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); svg.current?.focus({ preventScroll: true }) } }} onBlur={() => { if (o.tur === 'yazi' && !o.yazi?.trim()) uygula(ogeler.filter((x) => x.id !== o.id)) }} />
+          {o.tur === 'olcu' && <span className="basis-full text-[11px] font-normal text-gri">Yalnız sayı yazarsanız «m» eklenir. Boş bırakırsanız çizimdeki uzunluk yazılır; kroki ölçeksiz olduğundan gerçek ölçüyü siz yazın.</span>}</label>}
+        <p className="mt-1 text-[11px] text-gri">{arac === 'olcu' ? 'Ölçünün başladığı yere basın, bittiği yere kadar çekip bırakın. Vazgeçmek için Esc ya da yeniden Ölç.' : arac === 'yazi' ? 'Yazının geleceği yere tıklayın.' : ogeler.length ? 'Sürükleyerek taşıyın; seçili öğeyi mavi tutamaçtan döndürün, beyaz tutamaçtan büyütün ya da uzatın. Klavye: ok tuşları, Delete, Ctrl/⌘ + Z.' : 'Başlamak için bir yol, ardından araçları ekleyin.'}</p>
         {mesaj && <p role="alert" className="text-xs text-red-700">{mesaj}</p>}
       </section>
 

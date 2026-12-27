@@ -1,11 +1,14 @@
 /**
  * Ortak tespit / tedbir listesinin biçimi ve kuralları (istemci ve sunucu birlikte kullanır; bkz. _ortakListeCore.ts).
- * Liste karta özeldir: `kart` etken kimliğidir. Metinler bütün bilirkişilerce görülür; bu yüzden kişisel bilgi alınmaz.
+ * Liste karta özeldir: `kart` etken kimliğidir. Metinleri başkaları görebilir; bu yüzden kişisel bilgi alınmaz.
+ * Kimin gördüğü yönetici ayarıdır (settings.elleEklenenler): 'ortak' → herkes; 'ozel' → yalnız ekleyen (ve Ayarlar'da yönetici).
  */
 export const TURLER = ['tespit', 'tedbir'] as const
 export type OrtakTur = (typeof TURLER)[number]
-/** m: metin · n: kaç kez seçildi · s: son kullanım (ISO) · benim: isteyen kullanıcının eklediği kayıt (silebilir) */
-export interface OrtakOge { m: string; n: number; s: string; benim?: boolean }
+/** m: metin · n: kaç kez seçildi · s: son kullanım (ISO) · benim: isteyen kullanıcının eklediği kayıt (silebilir) · ozel: kaydı yalnız ekleyeni görür */
+export interface OrtakOge { m: string; n: number; s: string; benim?: boolean; ozel?: boolean }
+/** Yöneticinin gördüğü döküm: aynı metin tek satır; ekleyenlerin adı değil sayısı verilir */
+export interface OrtakKayit { kart: string; tur: OrtakTur; m: string; n: number; s: string; kisi: number; ozel: boolean }
 export type OrtakListeler = Record<string, Partial<Record<OrtakTur, OrtakOge[]>>>
 
 export const METIN_SINIRI = 300

@@ -11,6 +11,7 @@ import { delilAra, delilAyni, kartDelilleri, sistemDelilleri, type DelilOge } fr
 import { useCaseStore } from '@/store/caseStore'
 import { useSettingsStore } from '@/store/settingsStore'
 import { cn } from '@/ui/cn'
+import { ListeBaglantisi } from './ListeBaglantisi'
 
 const EN_COK = 60
 
@@ -43,7 +44,7 @@ export function DelilSecici({ def, label, value, onChange }: { def: FactorDef; l
   return (
     <div className="mb-2 last:mb-0" data-testid="delil-kodu">
       <div className="flex items-center justify-between gap-2">
-        <span className="etiket">{label}</span>
+        <span className="flex items-center"><span className="etiket">{label}</span><ListeBaglantisi kart={{ id: def.id, bolum: 'delil' }} /></span>
         <button type="button" aria-expanded={acik} className="btn-outline shrink-0 !px-2.5 !py-1 text-xs" onClick={() => (acik ? kapat() : setAcik(true))}>{acik ? 'Kapat' : '+ Delil kodu ekle'}</button>
       </div>
       {ilgili.length > 0 ? (

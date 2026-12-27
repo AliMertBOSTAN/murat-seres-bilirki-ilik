@@ -121,7 +121,7 @@ const KEY_LABEL: Record<string, string> = {
   title: 'Başlık', subTitle: 'Alt başlık', displayCode: 'Görünen numara', aranan: 'Aranan', options: 'Seçenekler', fields: 'Metinler', group: 'Bölüm', order: 'Sıra',
   'st02.tanim': '1. Tanım', 'st02.tanimEk': '1. Tanım (ek)', 'st02.nedensellikAdedi': '2. Kaç nedenselliği var', 'st02.nedensellikTanimi': '3. Nedensellik tanımı',
   'st02.dereceler': '4. Nedensellik derecesi', 'st02.siniflar': '5. Durum sınıflandırması', 'st02.somutTespitler': '6. Somut tespitler', 'st02.incelemeDurumlari': '7. İnceleme durumu',
-  'st02.tedbirler': '8. Tedbirler', 'st02.delilKodlama': '8. Delil kodlaması', 'st02.sonuc': 'Sonuç', 'st02.sorumlular': 'Sorumlular', 'st02.tespitYontemi': 'Tespit yöntemi',
+  'st02.tedbirler': '8. Tedbirler', 'st02.delilKodlama': '9. Delil kodlaması', kartListeleri: '6-8. Tespit, inceleme ve tedbir listeleri', 'st02.sonuc': 'Sonuç', 'st02.sorumlular': 'Sorumlular', 'st02.tespitYontemi': 'Tespit yöntemi',
 }
 
 /** Paket güncellendiği için yeniden bakılması gereken düzenlemeler ve sahipsiz düzenlemeler. */

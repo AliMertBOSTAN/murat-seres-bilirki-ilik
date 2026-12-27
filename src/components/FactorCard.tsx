@@ -4,7 +4,7 @@ import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { FactorDef, FactorEntry, FactorResult } from '@/engine/types'
-import { INCELEME_DURUMLARI } from '@/engine/types'
+import { kartSecenekleri } from '@/lib/kartListeleri'
 import { effectiveProfiles, listItems, listIdForCell, loadLibraryRows } from '@/content'
 import { findEntry, useCaseStore } from '@/store/caseStore'
 import type { EkMeta } from '@/model/ek'
@@ -71,6 +71,8 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
   // Yönetici kartı İnceleme Durumu profilinde bıraktıysa o belirler; kişi kartında derece yine kayda girer.
   const derece = result.durumGirdisi === 'derece'
   const numarali = derece || kisiTuruMu(def.perEntity)
+  // Listeden sonradan çıkarılmış ama bu dosyada seçili madde görünür kalır
+  const incelemeler = [...new Set([...kartSecenekleri(def, 'inceleme').map((x) => x.metin), String(entry?.incelemeDurumu ?? '')])].filter(Boolean)
   const profilAdi = useMemo(() => gecerliProfil(def, effectiveProfiles(settings), settings.engine)?.id ?? def.statusProfile, [def, settings])
   const dereceler = dereceSecenekleri(listItems('st02-derece', settings.listOverrides))
   const st: St02Entry = entry?.st02 ?? {}
@@ -146,21 +148,21 @@ function V1Card({ def, entityIndex, entry, result, compact = false }: { def: Fac
           <ModuleSuggestionStrip def={def} entityIndex={entityIndex} result={result} entry={entry} />
           {numarali && (
             <div className="rounded-lg border border-krem-200 bg-white p-3" data-rehber="v1-somut-tedbir">
-              <OrtakListeSecimi kart={def.id} kartAdi={def.title} tur="tespit" label="6. Somut tespitler" value={somutListesi(st)} onChange={(l) => patchSt({ somutTespitler: l, somutTespit: l.join('; ') })} />
+              <OrtakListeSecimi kart={def.id} kartAdi={def.title} tur="tespit" label="6. Somut tespitler" items={kartSecenekleri(def, 'tespit')} value={somutListesi(st)} onChange={(l) => patchSt({ somutTespitler: l, somutTespit: l.join('; ') })} />
               {derece && (
                 <div className="mb-2" data-rehber="v1-inceleme">
-                  <span className="etiket mb-1 block">7. İnceleme Durumu</span>
-                  <Segmented options={INCELEME_DURUMLARI} value={(entry?.incelemeDurumu as typeof INCELEME_DURUMLARI[number]) ?? ''} onChange={(v) => patch({ incelemeDurumu: v })} size="xs" />
+                  <span className="mb-1 flex items-center"><span className="etiket">7. İnceleme Durumu</span><ListeBaglantisi kart={{ id: def.id, bolum: 'inceleme' }} /></span>
+                  <Segmented options={incelemeler} value={String(entry?.incelemeDurumu ?? '')} onChange={(v) => patch({ incelemeDurumu: v as FactorEntry['incelemeDurumu'] })} size="xs" />
                 </div>
               )}
-              <OrtakListeSecimi kart={def.id} kartAdi={def.title} tur="tedbir" label="8. Tedbir alma durumu" value={tedbirListesi(st)} onChange={(l) => patchSt({ tedbirler: l, tedbir: l.join('; ') })} />
+              <OrtakListeSecimi kart={def.id} kartAdi={def.title} tur="tedbir" label="8. Tedbir alma durumu" items={kartSecenekleri(def, 'tedbir')} value={tedbirListesi(st)} onChange={(l) => patchSt({ tedbirler: l, tedbir: l.join('; ') })} />
             </div>
           )}
           <div className="rounded-lg border border-krem-200 bg-white p-3" data-rehber="v1-tespit">
             <span className="etiket mb-2 block">Tespit Yöntemi<ListeBaglantisi liste="tespit-yontemi" /></span>
             <YontemSecimi secenekler={yontemList} value={yontemleriOku(tespit.yontemler)} onChange={(y) => patch({ tespit: { ...tespit, yontemler: y } })} />
             <div className="mt-3">
-              <DelilSecici def={def} label={numarali ? 'Delil kodlaması' : 'Delil kodu'} value={delilKodlariOku(tespit.delilKodu)} onChange={(list) => patch({ tespit: { ...tespit, delilKodu: delilKodlariYaz(list) } })} />
+              <DelilSecici def={def} label={numarali ? '9. Delil kodlaması' : 'Delil kodu'} value={delilKodlariOku(tespit.delilKodu)} onChange={(list) => patch({ tespit: { ...tespit, delilKodu: delilKodlariYaz(list) } })} />
             </div>
             <div className="mt-2">
               <span className="etiket">Puan</span>

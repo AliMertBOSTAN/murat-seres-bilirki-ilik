@@ -5,8 +5,8 @@ import { cn } from '@/ui/cn'
 
 export interface KodluOge { kod: string; metin: string; ek?: string }
 
-export function CokluSecim({ label, items, value, onChange, source, placeholder = 'Elle ekle…', emptyText = 'Bu blokta liste yok; elle ekleyin.', cols = 2, manualTag = 'elle', unitLabel = 'seçili', ekleAlani }:
-  { label?: string; items: KodluOge[]; value: string[]; onChange: (v: string[]) => void; source?: string; placeholder?: string; emptyText?: string; cols?: 1 | 2; manualTag?: string; unitLabel?: string; /** Elle ekleme kutusunun yerine */ ekleAlani?: ReactNode }) {
+export function CokluSecim({ label, items, value, onChange, source, placeholder = 'Elle ekle…', emptyText = 'Bu blokta liste yok; elle ekleyin.', cols = 2, manualTag = 'elle', unitLabel = 'seçili', ekleAlani, kalem }:
+  { label?: string; items: KodluOge[]; value: string[]; onChange: (v: string[]) => void; source?: string; placeholder?: string; emptyText?: string; cols?: 1 | 2; manualTag?: string; unitLabel?: string; /** Elle ekleme kutusunun yerine */ ekleAlani?: ReactNode; /** Etiketin yanındaki düzenleme bağlantısı (yönetici) */ kalem?: ReactNode }) {
   const [yeni, setYeni] = useState('')
   const listed = items.filter((i) => i.metin)
   const isListed = (v: string) => listed.some((i) => i.metin === v || (!!i.kod && i.kod === v))
@@ -18,7 +18,7 @@ export function CokluSecim({ label, items, value, onChange, source, placeholder 
   const add = () => { const t = yeni.replace(/\s+/g, ' ').trim(); if (!t) return; if (!value.includes(t)) onChange([...value, t]); setYeni('') }
   return (
     <div className="mb-2 last:mb-0">
-      {(label || source) && <div className="flex items-center justify-between">{label && <span className="etiket">{label}</span>}{source && <span className="font-mono text-[10px] text-gri">{source}</span>}</div>}
+      {(label || source) && <div className="flex items-center justify-between">{label && <span className="flex items-center"><span className="etiket">{label}</span>{kalem}</span>}{source && <span className="font-mono text-[10px] text-gri">{source}</span>}</div>}
       {listed.length > 0 ? (
         // Uzun listeler (ör. sınıfa göre tedbirler) kartı uzatmasın: kendi içinde kayar
         <div className={cn('mt-1 grid gap-0.5', cols === 2 && 'sm:grid-cols-2', listed.length > 12 && 'scroll-thin max-h-72 overflow-y-auto')}>

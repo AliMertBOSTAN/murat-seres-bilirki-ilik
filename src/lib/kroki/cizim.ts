@@ -107,7 +107,8 @@ function levha(o: Oge): string {
     default: return `<path d="${sekizgen(R)}" fill="#DC2626" stroke="#fff" stroke-width="${n(R * 0.09)}"/>${metin('DUR', 0, 0, R * 0.68, '#fff')}`
   }
 }
-export const olcuYazisi = (o: Oge) => o.yazi?.trim() || `${o.boy.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} m`
+/** Yazılan sayı metre sayılır ("12" → "12 m"); boşken çizilen uzunluk yazılır */
+export const olcuYazisi = (o: Oge) => { const s = o.yazi?.trim(); return s ? (/^\d+([.,]\d+)?$/.test(s) ? `${s} m` : s) : `${o.boy.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} m` }
 
 /** Öğenin kendi eksenindeki çizimi (açı ve konum uygulanmamış) */
 function govde(o: Oge): string {
@@ -141,8 +142,17 @@ function etiket(o: Oge, kat: number): string {
   if (!s || !['arac', 'yaya', 'bina', 'olcu', 'carpisma'].includes(o.tur)) return ''
   if (o.tur === 'bina') return metin(s, 0, 0, Math.min(2 * kat, o.boy * 0.3, ((o.en ?? 12) * 1.5) / s.length))
   const b = (o.tur === 'olcu' ? 1.5 : 1.15) * kat, w = Math.max(b * 1.45, s.length * b * 0.6 + b * 0.5)
-  const y = o.tur === 'yaya' ? -(o.boy / 2 + b) : o.tur === 'carpisma' ? o.boy / 2 + b : 0
-  return dik(-w / 2, y - b * 0.72, w, b * 1.44, b * 0.7, '#fff', o.tur === 'olcu' ? '' : ` stroke="${KOYU}" stroke-width="${n(b * 0.08)}"`) + metin(s, 0, y, b)
+  let x = 0
+  let y = o.tur === 'yaya' ? -(o.boy / 2 + b) : o.tur === 'carpisma' ? o.boy / 2 + b : 0
+  // Ölçünün yazısı çizgiye sığmıyorsa yanına (üstüne ya da sağına) yazılır; çizgi ve uçları görünür kalır
+  if (o.tur === 'olcu') {
+    const a = (o.aci * Math.PI) / 180, nx = Math.cos(a), ny = Math.sin(a)
+    if (w * Math.abs(ny) + b * 1.44 * Math.abs(nx) > o.boy * 0.7) {
+      const yonu = Math.abs(ny) > 0.3 ? -Math.sign(ny) : Math.sign(nx), d = (Math.abs(nx) * w) / 2 + Math.abs(ny) * b * 0.72 + 0.9
+      x = nx * d * yonu; y = ny * d * yonu
+    }
+  }
+  return dik(x - w / 2, y - b * 0.72, w, b * 1.44, b * 0.7, '#fff', o.tur === 'olcu' ? '' : ` stroke="${KOYU}" stroke-width="${n(b * 0.08)}"`) + metin(s, x, y, b)
 }
 /** Öğenin yerleştirilmiş çizimi; `alan` yalnız etiketlerin okunur kalması içindir */
 export const ogeSvg = (o: Oge, alan = 60): string => `<g${o.soluk ? ' opacity="0.45"' : ''}><g transform="translate(${n(o.x)} ${n(o.y)})"><g transform="rotate(${n(o.aci)})">${govde(o)}</g>${etiket(o, Math.max(1, alan / 60))}</g></g>`

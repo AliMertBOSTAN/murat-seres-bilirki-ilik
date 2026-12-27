@@ -7,7 +7,8 @@ import { CokluSecim, type KodluOge } from '@/ui/CokluSecim'
 import { Modal } from '@/ui/primitives'
 import { useAuthStore } from '@/store/authStore'
 import { useCaseStore } from '@/store/caseStore'
-import { kisiselBilgiVar, metinAnahtari, metinDuzelt, ortakListedenSil, ortakListeyeIsle, ortakOgeler, useOrtakListe, type OrtakTur } from '@/lib/ortakListe'
+import { ListeBaglantisi } from './ListeBaglantisi'
+import { kisiselBilgiVar, metinAnahtari, metinDuzelt, ortakListedenSil, ortakListeyeIsle, ortakOgeler, ozelMi, useOrtakListe, type OrtakOge, type OrtakTur } from '@/lib/ortakListe'
 
 const ONDEKI = 3
 const ADLAR: Record<OrtakTur, { ad: string; Ad: string; i: string }> = { tespit: { ad: 'tespit', Ad: 'Tespit', i: 'tespiti' }, tedbir: { ad: 'tedbir', Ad: 'Tedbir', i: 'tedbiri' } }
@@ -29,7 +30,7 @@ export function OrtakListeSecimi({ kart, kartAdi, tur, label, items = [], value,
   }
   return (
     <>
-      <CokluSecim label={label} items={[...items, ...ondeki.map((o) => ({ kod: '', metin: o.m }))]} value={value} onChange={degistir} source={source}
+      <CokluSecim label={label} kalem={<ListeBaglantisi kart={{ id: kart, bolum: tur }} />} items={[...items, ...ondeki.map((o) => ({ kod: '', metin: o.m }))]} value={value} onChange={degistir} source={source}
         emptyText={`Henüz kayıtlı ${a.ad} yok; “+ ${a.Ad} ekle” ile yazın.`} unitLabel={`${a.ad} seçili`}
         ekleAlani={
           <button type="button" className="btn-outline mt-1.5 !px-2.5 !py-1 text-xs max-sm:min-h-11" data-testid={`ortak-${tur}-ac`} onClick={() => setAcik(true)}>
@@ -46,12 +47,13 @@ function OrtakListePenceresi({ kart, kartAdi, tur, items, value, onSec, onEkle, 
   const c = useCaseStore((s) => s.caseData)
   const yonetici = useAuthStore((s) => s.user?.role === 'admin')
   const ortak = ortakOgeler(useOrtakListe((s) => s.listeler), kart, tur)
+  const ozel = useOrtakListe(ozelMi)
   const [metin, setMetin] = useState('')
   const [paylas, setPaylas] = useState(true)
   const [hata, setHata] = useState<string | null>(null)
   const yazilan = metinDuzelt(metin), aranan = metinAnahtari(metin)
-  const kendi = items.filter((i) => i.metin).map((i) => i.metin), kendiAnahtar = new Set(kendi.map(metinAnahtari))
-  const satirlar = [...ortak.filter((o) => !kendiAnahtar.has(metinAnahtari(o.m))), ...kendi.map((m) => ({ m, n: 0, s: '', benim: false }))]
+  const kendi = items.filter((i) => i.metin.trim()).map((i) => i.metin), kendiAnahtar = new Set(kendi.map(metinAnahtari))
+  const satirlar: OrtakOge[] = [...ortak.filter((o) => !kendiAnahtar.has(metinAnahtari(o.m))), ...kendi.map((m) => ({ m, n: 0, s: '', benim: false }))]
   const gorunen = satirlar.filter((o) => !aranan || o.m.toLocaleLowerCase('tr-TR').includes(aranan))
   const kisisel = !!yazilan && kisiselBilgiVar(yazilan, c)
   const isaretle = (m: string, on: boolean) => onSec(on ? [...value.filter((v) => v !== m), m] : value.filter((v) => v !== m))
@@ -65,7 +67,7 @@ function OrtakListePenceresi({ kart, kartAdi, tur, items, value, onSec, onEkle, 
     onKapat()
   }
   const sil = async (m: string) => {
-    if (!window.confirm(`“${m}” ortak listeden silinsin mi? Dosyalarda seçilmiş olanlar değişmez.`)) return
+    if (!window.confirm(`“${m}” listeden silinsin mi? Dosyalarda seçilmiş olanlar değişmez.`)) return
     setHata(await ortakListedenSil(kart, tur, m))
   }
   return (
@@ -78,14 +80,14 @@ function OrtakListePenceresi({ kart, kartAdi, tur, items, value, onSec, onEkle, 
         </div>
         {yazilan && (kisisel
           ? <p data-testid="ortak-kisisel" className="mt-1.5 text-xs text-amber-800">Metinde kişi adı, plaka, telefon ya da kimlik numarası var gibi görünüyor. Yalnız bu dosyaya eklenir, ortak listeye kaydedilmez.</p>
-          : <label className="mt-1.5 flex items-center gap-2 text-xs max-sm:min-h-11"><input type="checkbox" className="accent-lacivert" checked={paylas} onChange={(e) => setPaylas(e.target.checked)} />Listeye de kaydet (bütün bilirkişiler görür; kişi adı ya da dosyaya özel bilgi yazmayın)</label>)}
+          : <label className="mt-1.5 flex items-center gap-2 text-xs max-sm:min-h-11"><input type="checkbox" className="accent-lacivert" checked={paylas} onChange={(e) => setPaylas(e.target.checked)} />{ozel ? 'Sonraki dosyalarımda da çıksın (başka bilirkişiler görmez; yönetici görür ve sisteme ekleyebilir)' : 'Listeye de kaydet (bütün bilirkişiler görür; kişi adı ya da dosyaya özel bilgi yazmayın)'}</label>)}
         {hata && <p role="alert" className="mt-1.5 text-xs text-red-700">⚠ {hata}</p>}
         <ul className="scroll-thin mt-3 max-h-[50vh] space-y-0.5 overflow-y-auto">
           {gorunen.map((o) => (
             <li key={o.m} className="flex items-start gap-1">
               <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-2 rounded-md px-1.5 py-1.5 text-sm leading-snug hover:bg-krem/70 max-sm:min-h-11">
                 <input type="checkbox" className="mt-1 shrink-0 accent-lacivert" checked={value.includes(o.m)} onChange={(e) => isaretle(o.m, e.target.checked)} />
-                <span className="min-w-0 break-words">{o.m}{o.n > 0 && <span className="ml-1.5 whitespace-nowrap text-[11px] text-gri">{o.n} kez</span>}</span>
+                <span className="min-w-0 break-words">{o.m}{o.n > 0 && <span className="ml-1.5 whitespace-nowrap text-[11px] text-gri">{o.n} kez{o.ozel && ' · yalnız siz görürsünüz'}</span>}</span>
               </label>
               {o.n > 0 && (o.benim || yonetici) && <button type="button" className="shrink-0 px-2 py-1 text-xs text-gri hover:text-red-600 max-sm:min-h-11" aria-label={`“${o.m}” kaydını listeden sil`} onClick={() => void sil(o.m)}>sil</button>}
             </li>

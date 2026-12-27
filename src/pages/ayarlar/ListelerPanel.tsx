@@ -2,10 +2,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FACTOR_BY_ID } from '@/content'
-import { aramaAnahtari, duzenliKart, etkenAdresi, etkisizDegisiklikler, listeAra, listeKatalogu, siniflariYaz, type ListeKaydi } from '@/lib/listeKatalogu'
+import { aramaAnahtari, duzenliKart, etkisizDegisiklikler, listeAra, kartListeKimligi, listeKatalogu, siniflariYaz, type ListeKaydi } from '@/lib/listeKatalogu'
 import { baslikAnahtari, baslikYaz, blokBasligi } from '@/lib/istatistikMetinleri'
 import type { Settings } from '@/store/settingsStore'
 import { cn } from '@/ui/cn'
+import { ElleEklenenlerPaneli, KartListeleri } from './KartListeleri'
 import { Badge, TextArea } from '@/ui/primitives'
 
 type Guncelle = (p: Partial<Settings> | ((s: Settings) => Partial<Settings>)) => void
@@ -45,6 +46,7 @@ export function ListelerPanel({ settings, update }: { settings: Settings; update
           ))}
         </div>
       )}
+      <ElleEklenenlerPaneli settings={settings} update={update} />
       <div className="grid items-start gap-4 lg:grid-cols-[340px_1fr]">
         <aside className="kart scroll-thin max-h-[70vh] overflow-y-auto p-2 text-sm max-lg:max-h-[45vh]" data-testid="liste-katalogu">
           {bolumler.map((b) => {
@@ -61,10 +63,10 @@ export function ListelerPanel({ settings, update }: { settings: Settings; update
               </details>
             )
           })}
-          {!sonuc.length && <p className="p-2 text-sm text-gri">«{q}» hiçbir alanda ya da seçenekte geçmiyor. Daha kısa yazmayı deneyin. Kart metinleri, tespit ve tedbir listeleri Bilgi Bankası sekmesindedir.</p>}
+          {!sonuc.length && <p className="p-2 text-sm text-gri">«{q}» hiçbir alanda ya da seçenekte geçmiyor. Daha kısa yazmayı deneyin. Kart metinleri Bilgi Bankası sekmesindedir.</p>}
         </aside>
         <section ref={sag} className="kart p-4" data-testid="liste-duzenle">
-          {secili ? <ListeDuzenle key={secili.id} k={secili} settings={settings} update={update} /> : <p className="py-10 text-center text-sm text-gri">Yukarıya yazarak arayın ya da soldan bir alan seçin.</p>}
+          {secili?.kart ? <KartListeleri key={secili.id} k={secili} settings={settings} update={update} /> : secili ? <ListeDuzenle key={secili.id} k={secili} settings={settings} update={update} /> : <p className="py-10 text-center text-sm text-gri">Yukarıya yazarak arayın ya da soldan bir alan seçin.</p>}
         </section>
       </div>
     </div>
@@ -129,7 +131,7 @@ function ListeDuzenle({ k, settings, update }: { k: ListeKaydi; settings: Settin
           {!gorunen.length && <li className="p-3 text-center text-sm text-gri">{satirlar.length ? 'Eşleşen seçenek yok.' : 'Liste boş.'}</li>}
         </ol>
       </>}
-      {!k.to && <p className="mt-2 text-[11px] text-gri">Değişiklik bu tarayıcıda hemen görünür; bütün kullanıcılara gitmesi için yukarıdan <b>Yayınla</b>. Silinen ya da adı değişen bir seçenek, daha önce seçildiği dosyalarda olduğu gibi kalır.{st && <> Bu kartın tespit, tedbir ve delil listeleri: <Link className="text-camgobegi hover:underline" to={etkenAdresi(k.id)}>Bilgi Bankası'nda aç</Link>.</>}</p>}
+      {!k.to && <p className="mt-2 text-[11px] text-gri">Değişiklik bu tarayıcıda hemen görünür; bütün kullanıcılara gitmesi için yukarıdan <b>Yayınla</b>. Silinen ya da adı değişen bir seçenek, daha önce seçildiği dosyalarda olduğu gibi kalır.{st && <> Bu kartın <Link className="text-camgobegi hover:underline" to={`/ayarlar/listeler?liste=${encodeURIComponent(kartListeKimligi(k.id))}`}>tespit, inceleme, tedbir ve delil listeleri</Link>.</>}</p>}
     </div>
   )
 }
