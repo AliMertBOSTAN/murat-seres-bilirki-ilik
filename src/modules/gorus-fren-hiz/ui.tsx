@@ -11,7 +11,7 @@ import { getPath } from '@/engine/path'
 import { tutanakMi } from '@/lib/raporTuru'
 import { Badge, Field, Select, TextArea, TextInput } from '@/ui/primitives'
 import { AranmaKutusu } from '@/components/AranmaDurumu'
-import { CIKTI_SUTUNLARI, GFH, GIRDI_SUTUNLARI, cozumleHepsi, kontrolSatiri, sayi, type Hucre, type SurucuAnalizi } from './compute'
+import { CIKTI_SUTUNLARI, GFH, GIRDI_SUTUNLARI, cozumleHepsi, kontrolSatirlari, sayi, type Hucre, type SurucuAnalizi } from './compute'
 import { GFH_GIRDI_ALANLARI, GFH_INCELEME_ALANLARI, GFH_MODUL_ID } from './alanlar'
 import { GFH_RAPOR_BASLIK, GFH_RAPOR_BOS, gfhAracHizSatirlari, gfhBosMetni, gfhTabloNotu, gfhCiktiMetni, gfhDipnot, gfhGirdiMetni, gfhIncelemeSatirlari, gfhSurucuBasligi, incelemeVar, surucuAdi } from './rapor'
 
@@ -129,15 +129,18 @@ export function GfhTablo({ analiz, c, yazdir = false }: { analiz: SurucuAnalizi[
   )
 }
 
-/** Hız Kontrol Tablosu: varsayılan parametrelerle (Excel) ya da seçilen sürücünün parametreleriyle. */
+/** Hız Kontrol Tablosu: varsayılan parametrelerle (Excel) ya da seçilen sürücünün parametreleriyle; yolun azami hızına ve görüşe göre marj. */
 function KontrolTablosu({ analiz }: { analiz: SurucuAnalizi[] }) {
   const ayar = useSettingsStore((s) => s.settings.gfh)
+  const azamiHiz = useCaseStore((s) => (s.caseData.kazaYeri as Record<string, unknown>).azamiHiz)
   const [kaynak, setKaynak] = useState('')
   const sec = kaynak ? analiz[Number(kaynak)] : undefined
   const p = sec
     ? { mu: sec.girdi.mu ?? ayar.mu, tepkiSuresi: sec.girdi.tepkiSuresi ?? ayar.tepkiSuresi, egim: sec.girdi.egim ?? 0, gorusMesafesi: sec.girdi.gorusMesafesi ?? ayar.kontrolGorus, g: ayar.g }
     : { mu: ayar.mu, tepkiSuresi: ayar.tepkiSuresi, gorusMesafesi: ayar.kontrolGorus, g: ayar.g }
   const b = GFH.kontrolTablosu.basliklar
+  const { azami, satirlar } = kontrolSatirlari(ayar.kontrolHizlar, p, azamiHiz)
+  const th = 'border border-krem-200 bg-krem px-1.5 py-1 text-left', td = 'border border-krem-200 px-1.5 py-0.5 text-right'
   return (
     <details className="rounded-lg border border-krem-200 p-3">
       <summary className="cursor-pointer text-sm font-semibold text-lacivert">{GFH.kontrolTablosu.baslik}</summary>
@@ -147,10 +150,13 @@ function KontrolTablosu({ analiz }: { analiz: SurucuAnalizi[] }) {
           options={analiz.filter((a) => a.veriVar).map((a) => ({ value: String(a.index), label: `${a.index + 1}. Sürücü (μ ${a.girdi.mu}, ${a.girdi.tepkiSuresi} sn, eğim %${a.girdi.egim ?? 0}, görüş ${a.girdi.gorusMesafesi ?? ayar.kontrolGorus} m)` }))} />
         <span>{kaynak ? 'Sürücü parametreleri (eğim dahil)' : GFH.kontrolTablosu.not}</span>
       </div>
-      <div className="tablo-kap"><table className="mt-2 w-full border-collapse text-[11px]">
-        <thead><tr>{b.map((h, i) => <th key={i} className="border border-krem-200 bg-krem px-1.5 py-1 text-left">{i === 7 ? `${p.gorusMesafesi} m görüşte marj (m)` : h}</th>)}</tr></thead>
-        <tbody>{ayar.kontrolHizlar.map((h) => { const r = kontrolSatiri(h, p); return (
-          <tr key={h}>{[r.hiz, r.hizMs, r.tepkiSuresi, r.tepkiMesafesi, r.etkinYavaslama, r.frenMesafesi, r.durmaMesafesi].map((v, i) => <td key={i} className="border border-krem-200 px-1.5 py-0.5 text-right">{i === 0 ? v : sayi(v)}</td>)}<td className={`border border-krem-200 px-1.5 py-0.5 text-right ${marjTon(r.marj)}`}>{sayi(r.marj)}</td></tr>) })}</tbody>
+      {azami
+        ? <p data-testid="gfh-azami" className="mt-2 rounded bg-krem px-2 py-1 text-xs text-lacivert">Yolun azami hızı <b>{sayi(azami.hiz, 0)} km/sa</b> (Veri Girişi): durma mesafesi <b>{sayi(azami.durmaMesafesi)} m</b> (tepki {sayi(azami.tepkiMesafesi)} m + fren {sayi(azami.frenMesafesi)} m). Azami hız marjı, bu mesafe ile satırdaki hızın durma mesafesi arasındaki farktır; eksi değer, sınırın üstündeki hızda duruşun o kadar uzadığını gösterir.</p>
+        : <p data-testid="gfh-azami" className="mt-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-900">Yolun azami hızı girilmediği için tablo yalnız görüş mesafesine göre gösteriliyor. <Link className="underline" to="/dosya/veri#kazaYeri.azamiHiz">Azami hızı girin →</Link></p>}
+      <div className="tablo-kap"><table data-testid="gfh-kontrol" className="mt-2 w-full border-collapse text-[11px]">
+        <thead><tr>{b.slice(0, 7).map((h, i) => <th key={i} className={th}>{h}</th>)}{azami && <th className={th}>Azami hıza ({sayi(azami.hiz, 0)} km/sa) göre marj (m)</th>}<th className={th}>{p.gorusMesafesi} m görüşte marj (m)</th></tr></thead>
+        <tbody>{satirlar.map((r) => (
+          <tr key={r.hiz} className={r.azamiMi ? 'bg-[#FFF2CC] font-semibold' : ''}>{[r.hiz, r.hizMs, r.tepkiSuresi, r.tepkiMesafesi, r.etkinYavaslama, r.frenMesafesi, r.durmaMesafesi].map((v, i) => <td key={i} className={td}>{i === 0 ? <>{v}{r.azamiMi && <span className="block text-[10px] font-normal">azami hız</span>}</> : sayi(v)}</td>)}{r.azamiMarj !== undefined && <td className={`${td} ${marjTon(r.azamiMarj)}`}>{sayi(r.azamiMarj)}</td>}<td className={`${td} ${marjTon(r.marj)}`}>{sayi(r.marj)}</td></tr>))}</tbody>
       </table></div>
     </details>
   )

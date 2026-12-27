@@ -73,6 +73,16 @@ export function kontrolSatiri(hiz: number, p: { mu: number; tepkiSuresi: number;
   return { hiz, hizMs, tepkiSuresi: p.tepkiSuresi, tepkiMesafesi, etkinYavaslama, frenMesafesi, durmaMesafesi, marj: p.gorusMesafesi - durmaMesafesi }
 }
 
+/**
+ * Hız Kontrol Tablosu'nun satırları, yolun azami hızına göre: `azamiMarj` = azami hızdaki durma mesafesi − bu hızdaki durma mesafesi
+ * (+ sınırın altında, − sınırın üstünde). Azami hız listede yoksa kendi satırı eklenir. Görüş marjı (Excel H sütunu) aynen kalır.
+ */
+export function kontrolSatirlari(hizlar: number[], p: Parameters<typeof kontrolSatiri>[1], azamiHiz?: unknown) {
+  const v = parseNumberTR(azamiHiz), azami = v !== undefined && v > 0 ? kontrolSatiri(v, p) : undefined
+  const liste = azami && !hizlar.includes(azami.hiz) ? [...hizlar, azami.hiz].sort((a, b) => a - b) : hizlar
+  return { azami, satirlar: liste.map((h) => { const r = kontrolSatiri(h, p); return { ...r, azamiMi: h === azami?.hiz, azamiMarj: azami ? azami.durmaMesafesi - r.durmaMesafesi : undefined } }) }
+}
+
 /** `mu`: tablo değeri belirlenemezse kullanılan yedek; asıl μ `muTablosu`ndan (araç grubu × yüzey koşulu). */
 export interface GfhAyar { mu: number; tepkiSuresi: number; egim: number; g: number; kontrolGorus: number; kontrolHizlar: number[]; muTablosu: MuTablosu }
 export const GFH_VARSAYILAN: GfhAyar = {
