@@ -23,6 +23,7 @@ import { hesaplaListe, normalizeVeri, seciliListeler, type NormatifKapsam } from
 import { computeKurumKacinma, kurumCarpanlari, computeSurucuKacinma, kacinmaOlcusu } from '@/modules/kacinma-mutalaa/compute'
 import type { KacinmaData } from '@/modules/kacinma-mutalaa'
 import { kacinmaTespitleri, tespitKusurlari, type TespitKusuru } from '@/modules/kurum-tespit/kusur'
+import { anaAd, eskiKural, kimlik, type KurumBaglari } from '@/modules/kurum-tespit/kimlik'
 import { TARAF_AYARI } from '@/modules/kurum-tespit/veri'
 
 export const SR = content as unknown as SorumlulukIcerik
@@ -48,7 +49,7 @@ export interface TarafGirdi {
 }
 export interface EkTaraf { id: string; ad: string; tur: 'kurum' | 'yaya' | 'yolcu' | 'diger' }
 /** cikarilanlar: değerlendirmeden kaldırılan otomatik tarafların anahtarları (sürücü / kurum / yaya dosyadan silinmez). */
-export interface SorumlulukVeri { taraflar?: Record<string, TarafGirdi>; ekTaraflar?: EkTaraf[]; cikarilanlar?: string[]; ulkeSiddet?: number | null; olusumSiddet?: number | null; genelMuteala?: string; raporaEkle?: boolean }
+export interface SorumlulukVeri extends KurumBaglari { taraflar?: Record<string, TarafGirdi>; ekTaraflar?: EkTaraf[]; cikarilanlar?: string[]; ulkeSiddet?: number | null; olusumSiddet?: number | null; genelMuteala?: string; raporaEkle?: boolean }
 
 const num = (v: unknown): number | null => { if (v === null || v === undefined || v === '') return null; const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null }
 const topla = (a: (number | null | undefined)[]) => a.reduce<number>((t, x) => t + (num(x) ?? 0), 0)
@@ -130,6 +131,8 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
   const veri = (c.modules.sorumluluk ?? {}) as SorumlulukVeri
   const kac = (c.modules['kacinma-mutalaa'] ?? {}) as KacinmaData
   const g = (key: string): TarafGirdi => veri.taraflar?.[key] ?? {}
+  /** Aynı kurumun kayıtlarına ayrı ayrı girilenler: önce ilk anahtarınki geçerli */
+  const birlesikGirdi = (keys: string[]): TarafGirdi => keys.reduceRight<TarafGirdi>((a, k) => ({ ...a, ...g(k) }), {})
   const ham: Omit<Taraf, 'AA' | 'X' | 'hesaplananOran' | 'etiket' | 'sonOran' | 'sonEtiket' | 'carpan' | 'sinif' | 'sn' | 'kh' | 'W' | 'siddet'>[] = []
 
   // Sürücüler: S = kaçınma puanı (temel puan boşsa sürücünün normatif toplamı)
@@ -148,26 +151,42 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
       kd, kdKaynak: num(girdi.kd) !== null ? 'elle' : no.kd !== null ? 'normatif listeden (1.SRC81 KD)' : '—', dahil: girdi.dahil ?? true, uyarilar: uy, girdi })
   })
   // Kurum / zilyet: S = taban × bilgi süresi çarpanı (SKKİ!AR90)
-  const tespitler = tespitKusurlari(c, settings), eslesen = kacinmaTespitleri(kac.kurumlar ?? [], tespitler)
-  const tespitMetni = (t: TespitKusuru) => `${TARAF_AYARI[t.taraf].menu} sayfasındaki tespit (${t.kalem} kalem)`
+  const tespitler = tespitKusurlari(c, settings), eslesen = kacinmaTespitleri(kac.kurumlar ?? [], tespitler, c)
+  const tespitMetni = (t: TespitKusuru) => `${[...new Set(t.kayitlar.map((k) => TARAF_AYARI[k.taraf].menu))].join(' ve ')} sayfasındaki tespit (${t.kalem} kalem)`
   const puansizUyarisi = (t: TespitKusuru) => (t.puansiz ? [`${t.puansiz} uygunsuz kalemde olasılık ve şiddet girilmemiş; puana katılmadı (${TARAF_AYARI[t.taraf].menu}).`] : [])
   ;(kac.kurumlar ?? []).forEach((k, i) => {
     const key = `kurum-${i}`, tespit = eslesen[i], elle = num(k.temelKusur), temel = elle ?? (tespit?.puan || null), uy: string[] = tespit && elle === null ? puansizUyarisi(tespit) : []
     // Tespit tarafına girilenler, aynı ad sonradan kaçınma sayfasına da eklenince kaybolmaz
-    const girdi: TarafGirdi = tespit ? { ...g(tespit.key), ...g(key) } : g(key)
+    const girdi: TarafGirdi = birlesikGirdi(tespit ? [key, ...tespit.ids.map((id) => `tespit-${id}`)] : [key])
     const r = computeKurumKacinma({ temelKusur: temel, bilgiSuresi: k.bilgiSuresi, senaryoPuani: k.senaryoPuani ?? null, carpanlar: kurumCarpanlari(settings) }, { duzeltilmisAnlam: settings.duzeltmeler.kurumAnlam })
     if (temel === null) uy.push('Kurumun temel kusur puanı yok: Kurumlar / Kuruluşlar sayfasında aynı adla tespit yapın ya da Kazadan Kaçınma › Sorumlu kurum bölümünde elle yazın.')
     if (elle !== null && tespit?.puan) uy.push(`Kazadan Kaçınma'da elle yazılan temel kusur (${elle.toLocaleString('tr-TR')}) geçerli; tespitten gelen ${tespit.puan.toLocaleString('tr-TR')} puan için oradaki kutuyu boşaltın.`)
-    ham.push({ key, tur: 'kurum', cins: k.tur === 'kurulus' ? 'kurulus' : 'kurum', ad: String(k.kurum ?? '').trim() || `${i + 1}. ${k.tur === 'kurulus' ? 'Kuruluş' : 'Kurum'}`, altBilgi: [k.sube, k.zilyetlik].filter(Boolean).join(' · ') || (k.tur === 'kurulus' ? 'Sorumlu kuruluş' : 'Sorumlu kurum / zilyet'),
+    ham.push({ key, tur: 'kurum', cins: k.tur === 'kurulus' ? 'kurulus' : 'kurum', ad: (eskiKural(c) ? String(k.kurum ?? '').trim() : anaAd(c, String(k.kurum ?? '').trim())) || `${i + 1}. ${k.tur === 'kurulus' ? 'Kuruluş' : 'Kurum'}`, altBilgi: [k.sube, k.zilyetlik].filter(Boolean).join(' · ') || (k.tur === 'kurulus' ? 'Sorumlu kuruluş' : 'Sorumlu kurum / zilyet'),
       N: temel, S: r.AR, Skaynak: `Taban ${temel?.toLocaleString('tr-TR') ?? '—'}${tespit?.puan && elle === null ? ` (${tespitMetni(tespit)})` : ''} × bilgi süresi (${k.bilgiSuresi || 'Belirsiz'})`,
       kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : 'yok (Excel: kurumlarda KD yok)', dahil: girdi.dahil ?? true, uyarilar: uy, girdi, ...(tespit ? { tespit } : {}) })
   })
   // Kaçınma sayfasında olmayan kurum / kuruluş: tespit puanı doğrudan S olur; Suçun Nevi'de doldurulana kadar tabloya girmez
   tespitler.filter((t) => !eslesen.includes(t)).forEach((t) => {
-    const girdi = g(t.key), dolu = doluMu(girdi.sucunNevi ?? []) || doluMu(Object.values(girdi.kazaHareketi ?? {}))
+    const girdi = birlesikGirdi(t.ids.map((id) => `tespit-${id}`)), dolu = doluMu(girdi.sucunNevi ?? []) || doluMu(Object.values(girdi.kazaHareketi ?? {}))
     ham.push({ key: t.key, tur: 'kurum', cins: t.taraf, ad: t.ad, altBilgi: t.birim || (t.taraf === 'kurulus' ? 'Sorumlu kuruluş' : 'Sorumlu kurum'), N: t.puan, S: t.puan, Skaynak: tespitMetni(t),
       kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : 'yok (Excel: kurumlarda KD yok)', dahil: girdi.dahil ?? true, uyarilar: t.puan ? puansizUyarisi(t) : [`Tespitte puan yok: ${TARAF_AYARI[t.taraf].menu} sayfasında uygunsuz kalemlere olasılık ve şiddet girin.`], girdi, tespit: t, bekliyor: !dolu })
   })
+  // Kaçınma sayfasına birden çok yazılmış aynı kurum: tek taraf, en yüksek puan (toplanmaz)
+  if (!eskiKural(c)) {
+    const ilk = new Map<string, number>(), kaldirilan = new Set(veri.cikarilanlar ?? []), sil = new Set<string>()
+    ;(kac.kurumlar ?? []).forEach((k, i) => {
+      const id = kimlik(c, k.tur ?? 'kurum', k.kurum), key = `kurum-${i}`
+      if (!id || kaldirilan.has(key)) return
+      const ana = ilk.get(id)
+      if (ana === undefined) { ilk.set(id, i); return }
+      const a = ham.find((t) => t.key === `kurum-${ana}`)!, b = ham.find((t) => t.key === key)!, girdi = { ...b.girdi, ...a.girdi }
+      const y = b.S > a.S ? b : a, d = y === b ? a : b
+      Object.assign(a, { N: y.N, Skaynak: y.Skaynak, uyarilar: [...y.uyarilar, ...(d.S > 0 && d.S !== y.S ? [`Bu kurum Kazadan Kaçınma'da birden çok yazılmış; en yüksek puan (${y.S.toLocaleString('tr-TR')}) alındı, ${d.S.toLocaleString('tr-TR')} ayrıca eklenmedi.`] : [])],
+        S: y.S, girdi, dahil: girdi.dahil ?? true, kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : a.kdKaynak, tespit: a.tespit ?? b.tespit })
+      sil.add(key)
+    })
+    for (let i = ham.length - 1; i >= 0; i--) if (sil.has(ham[i].key)) ham.splice(i, 1)
+  }
   // Yayalar: Excel KNAT'ta yaya satırı yok — kaçınma senaryoları puanlandıysa kaçınma puanı, yoksa normatif (YYNK) toplamı S olur
   c.yayalar.forEach((y, i) => {
     const key = `yaya-${i}`, girdi = g(key)
@@ -184,7 +203,7 @@ export function sorumlulukHesapla(c: CaseData, settings: Settings): SorumlulukSo
     const key = `ek-${e.id}`, girdi = g(key)
     ham.push({ key, tur: 'ek', cins: e.tur === 'diger' ? 'surucu' : e.tur, ad: e.ad || 'Ek taraf', altBilgi: { kurum: 'Kurum / kuruluş', yaya: 'Yaya', yolcu: 'Yolcu', diger: 'Diğer' }[e.tur],
       N: null, S: num(girdi.S) ?? 0, Skaynak: 'elle', kd: num(girdi.kd), kdKaynak: num(girdi.kd) !== null ? 'elle' : '—', dahil: girdi.dahil ?? true,
-      uyarilar: num(girdi.S) === null ? ['Puan (S) girilmemiş.'] : [], girdi })
+      uyarilar: [...(num(girdi.S) === null ? ['Puan (S) girilmemiş.'] : []), ...(e.tur === 'kurum' && !eskiKural(c) && ham.some((t) => t.tur === 'kurum' && kimlik(c, 'kurum', t.ad) === kimlik(c, 'kurum', e.ad)) ? ['Aynı kurum tabloda zaten var; iki kez sayılmaması için elle eklenen bu tarafı kaldırın.'] : [])], girdi })
   })
 
   // Değerlendirmeden kaldırılan otomatik taraflar (geri eklenebilir)

@@ -29,8 +29,8 @@ describe('tespit → kusur oranı', () => {
   it('kaçınma sayfasındaki aynı kurumla birleşir: temel boşsa tespit × bilgi süresi, elle yazılmışsa o; iki kez sayılmaz', () => {
     const bos = kur([B], [{ kurum: ' örnek  belediyesi', bilgiSuresi: '12 Ay' }]); expect(taraf(bos, 'kurum-0')!.S).toBeCloseTo(54.4); expect(taraf(bos, 'tespit-a')).toBeUndefined()
     const elle = kur([B], [{ kurum: 'Örnek Belediyesi', temelKusur: 426, bilgiSuresi: 'Belirsiz' }]); expect(taraf(elle, 'kurum-0')).toMatchObject({ S: 426 }); expect(taraf(elle, 'kurum-0')!.uyarilar.join()).toContain('32')
-    // Adı aynı ama kuruluş olan kayıt kurumla birleşmez
-    expect(taraf(kur([B], [{ tur: 'kurulus', kurum: 'Örnek Belediyesi', temelKusur: 5 }]), 'tespit-a')).toBeDefined()
+    // Kaçınmada kuruluş diye yazılmış olsa da aynı kurumdur
+    const oteki = kur([B], [{ tur: 'kurulus', kurum: 'Örnek Belediyesi', temelKusur: 5 }]); expect(taraf(oteki, 'tespit-a')).toBeUndefined(); expect(taraf(oteki, 'kurum-0')!.S).toBe(5)
   })
   it('aynı adlı iki tespit tek taraf; tarafa girilen oran ad kaçınmaya eklenince kaybolmaz', () => {
     expect(taraf(kur([B, { ...B, id: 'b', ad: 'ÖRNEK BELEDİYESİ' }]), 'tespit-a')!.S).toBe(64)

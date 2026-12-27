@@ -11,12 +11,16 @@ import { PageHeader } from '@/ui/primitives'
 import { EkListesi } from '@/components/EkListesi'
 import { gorselMi, rapordaMi } from '@/lib/ekler'
 import { kartEkBasligi } from '@/lib/rapor'
+import { ListeBaglantisi } from '@/components/ListeBaglantisi'
+import { kusurKimligi, kusurMetni } from '@/lib/kusurMetinleri'
+import { useSettingsStore } from '@/store/settingsStore'
 import { useAuthStore } from '@/store/authStore'
 import { veriGirisiMi } from '@/lib/yetki'
 
 export function EklerPage() {
   const ekler = useCaseStore((s) => s.caseData.ekler) ?? []
   const entries = useCaseStore((s) => s.caseData.factorEntries)
+  const [cekimOzeti, ...cekim] = kusurMetni(useSettingsStore((s) => s.settings.listOverrides), 'foto-cekim')
   const setField = useCaseStore((s) => s.setField)
   const all = useAllResults()
   const veriGirisi = veriGirisiMi(useAuthStore((s) => s.user))
@@ -29,6 +33,10 @@ export function EklerPage() {
       <PageHeader title="Fotoğraflar ve Ekler" subtitle="Olay yeri fotoğrafları, kroki, tutanak ve diğer belgeler. Görseller yüklenirken küçültülür (uzun kenar 1600 px, JPEG). 'Rapora ekle' işaretli görseller raporun EKLER — FOTOĞRAFLAR bölümünde açıklamalarıyla yer alır; diğer dosyalar adıyla listelenir." />
       <p className="mb-3 text-sm text-gri">Kaza krokisini çizmek ya da kendi bölümünde sayfa genişliğinde bastırmak için <Link to="/dosya/kroki" className="text-camgobegi hover:underline">Kaza Krokisi</Link> sayfasını kullanın.</p>
       <div className="kart p-5" data-rehber="genel-ekler">
+        {cekimOzeti && <div className="mb-3 rounded-lg bg-krem/60 px-3 py-2 text-xs" data-testid="foto-cekim">
+          <p><b className="text-lacivert">Fotoğraf çekerken:</b> {cekimOzeti}<ListeBaglantisi liste={kusurKimligi('foto-cekim')} /></p>
+          {cekim.length > 0 && <details className="mt-1"><summary className="cursor-pointer font-semibold text-lacivert max-sm:py-2">Neyi, hangi yönden çekmeli?</summary><ul className="mt-1 list-disc space-y-1 pl-4">{cekim.map((x) => <li key={x}>{x}</li>)}</ul></details>}
+        </div>}
         <EkListesi ekler={ekler} guncelle={guncelle} baslik="Genel ekler (olay yeri, kroki, tutanak)" genis bosMetin="Henüz ek yok. '+ Dosya' ile seçin ya da dosyaları bu alana sürükleyin." />
       </div>
       {/* Kart ekleri analiz sayfalarındadır; veri girişi rolünde gizli */}

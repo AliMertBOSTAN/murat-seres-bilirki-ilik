@@ -129,7 +129,7 @@ export const RAPOR: RehberBolumu[] = [
   {
     id: 'sucun-nevi', grup: 'Rapor', baslik: 'Suçun Nevi ve Kaza Hareketleri', ozet: 'Her taraf için suçun nevi sorularını ve kaza hareketlerini puanlama.', yol: '/modul/sucun-nevi', modul: 'sorumluluk',
     adimlar: [
-      { hedef: '[data-rehber="nevi-taraflar"]', baslik: 'Tarafı seçin', metin: 'Sorular her taraf için ayrı cevaplanır. Önce buradan tarafı seçin. Kurumlar ve Kuruluşlar sayfasında ekledikleriniz tespit bilgileriyle burada görünür; cevap girilince kusur oranları tablosuna geçer.', ipucu: 'Taraf görünmüyorsa Veri Girişi\'nde sürücü ekleyin ya da Kurumlar / Kuruluşlar sayfasında kurum ekleyin.' },
+      { hedef: '[data-rehber="nevi-taraflar"]', baslik: 'Tarafı seçin', metin: 'Sorular her taraf için ayrı cevaplanır. Önce buradan tarafı seçin. Aynı kurum farklı yazılmışsa üstteki kutudan birleştirin. Kurumlar ve Kuruluşlar sayfasında ekledikleriniz tespit bilgileriyle burada görünür; cevap girilince kusur oranları tablosuna geçer.', ipucu: 'Taraf görünmüyorsa Veri Girişi\'nde sürücü ekleyin ya da Kurumlar / Kuruluşlar sayfasında kurum ekleyin.' },
       { hedef: '[data-taraf-detay] details', baslik: 'Suçun nevi soruları', metin: 'Her soru için ölçekten bir değer seçin. Toplam puan ve karşılık geldiği sınıf başlıkta görünür.' },
       { hedef: '[data-taraf-detay] details + details', baslik: 'Kaza hareketleri', metin: 'Tarafın kaza öncesi ve kaza anındaki hareketlerini madde madde puanlayın, altından dayandığınız delil türünü işaretleyin. İki puanın ortalaması **{menu:/modul/sorumluluk}** sayfasındaki çarpanı belirler.' },
     ],

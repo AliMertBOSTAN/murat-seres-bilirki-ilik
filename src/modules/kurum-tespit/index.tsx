@@ -14,6 +14,7 @@ import { Badge, ComboInput, Empty, Field, PageHeader, Select, TextArea, TextInpu
 import { RaporBloklari } from '../kavsak/ui'
 import { bantlar, durumAdlari, esikler, gereklilikAdlari, hesapCumlesi, kademeler, kayitlari, mutalaaMetni, puanHesabi, tespitHesapla, turler, yerlesimDisiMi, type KalemKaydi, type TespitKaydi } from './compute'
 import { durumOnerileri, turOnerileri } from './oneri'
+import { AyniKurum } from './AyniKurum'
 import { kurumAdaylari, type KurumAdayi } from './kaynak'
 import { PuanHesabi } from './puan'
 import { raporaGirenler, tespitRaporModeli } from './rapor'
@@ -153,6 +154,7 @@ function tarafModulu(taraf: TespitTarafi, name: string, description: string): Mo
           yaz(son.map((k) => (k.id === r.id ? { ...k, ...p } : k)))
         }} onSil={() => { if (window.confirm(`${r.ad?.trim() || `${i + 1}. ${a.kisi}`} kaydı silinsin mi?`)) yaz(liste.filter((k) => k.id !== r.id)) }} />)}
         <div className="my-4 flex flex-wrap gap-2"><button type="button" className="btn-outline" onClick={() => ekle({})}>+ {a.kisi} ekle</button></div>
+        <AyniKurum />
         <section className="kart mb-4 p-4 text-sm" data-testid="kurum-getir">
           <h2 className="mb-2 font-semibold text-lacivert">Hazır {taraf === 'kurum' ? 'kurumlar' : 'kuruluşlar'} <ListeBaglantisi liste={kusurKimligi('tespit-yetkili', taraf)} metin="yer → yetkili listesi" /></h2>
           {dosyadan.length > 0 && <div className="mb-3"><p className="mb-1 text-xs text-gri">Dosyada adı geçenler</p><div className="flex flex-wrap gap-2">{dosyadan.map((k) => <button key={k.ad} type="button" className="btn-outline !py-1 text-xs" onClick={() => ekle(k)}>+ {k.ad} <span className="text-gri">({k.kaynak})</span></button>)}

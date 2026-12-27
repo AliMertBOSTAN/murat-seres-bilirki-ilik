@@ -1,6 +1,7 @@
 /** Kusur Oranları ve Mütalaa modülü (eski adı: Sorumluluk Puanlaması) — bilirkişi incelemesi ve oran (Trafik Kazası Bilirkişiliği 001.xlsb: TKSR / SKKİ / KŞDZ / KNAT). */
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { AyniKurum } from '../kurum-tespit/AyniKurum'
 import { PuanHesabi } from '../kurum-tespit/puan'
 import { TARAF_AYARI } from '../kurum-tespit/veri'
 import type { ModuleDefinition, ModuleManifest } from '../types'
@@ -79,7 +80,7 @@ function TarafDetay({ t }: { t: Taraf }) {
         </Field>
         <div className="self-end"><Toggle checked={g.dahil ?? true} onChange={(v) => set({ dahil: v })} label={<span className="text-xs">Bu taraf değerlendirmeye dahil</span>} /></div>
       </div>
-      {t.tespit?.ids.map((id) => <PuanHesabi key={id} taraf={t.tespit!.taraf} id={id} metneEkle={(cumle) => set({ muteala: [String(g.muteala ?? '').trim(), cumle].filter(Boolean).join(' ') })} />)}
+      {t.tespit?.kayitlar.map(({ taraf, id }) => <PuanHesabi key={id} taraf={taraf} id={id} metneEkle={(cumle) => set({ muteala: [String(g.muteala ?? '').trim(), cumle].filter(Boolean).join(' ') })} />)}
       <Field label="Taraf mütalaası (rapora girer)" liste={kusurKimligi('mutalaa-ornek')}><TextArea rows={3} value={g.muteala ?? ''} onChange={(v) => set({ muteala: v })} placeholder={kusurSozleri(ov, 'mutalaa-ornek')[t.cins]} /></Field>
     </div>
   )
@@ -156,6 +157,7 @@ function SucunNeviPage() {
     <div className="mx-auto max-w-7xl">
       <PageHeader sheet="TKSR" title="Suçun Nevi ve Kaza Hareketleri" next={sonraki} subtitle={<>{kusurSozleri(settings.listOverrides, 'nevi-sayfa').aciklama}<ListeBaglantisi liste={kusurKimligi('nevi-sayfa')} /></>} />
       {!t ? <p className="kart p-4 text-sm text-gri">Taraf yok: Veri Girişi'nde sürücü ekleyin ya da Kurumlar / Kuruluşlar sayfasında kurum ekleyin.</p> : <>
+        <AyniKurum />
         <div className="seg mb-4 !flex-wrap" role="group" aria-label="Taraf" data-rehber="nevi-taraflar">
           {taraflar.map((x) => <button key={x.key} type="button" aria-pressed={x.key === t.key} onClick={() => setAcik(x.key)}>{x.ad} <span className="text-[10px] opacity-70">{x.altBilgi}</span></button>)}
         </div>
@@ -238,6 +240,7 @@ function SorumlulukPage() {
       </div>
 
       <Tespitler />
+      <AyniKurum />
 
       <section className="kart mb-4 overflow-x-auto p-4" data-rehber="kusur-tablosu">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">

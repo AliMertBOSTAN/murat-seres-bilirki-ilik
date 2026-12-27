@@ -11,6 +11,7 @@ import { NORMATIF, normalizeVeri } from '@/engine/normatif'
 import { kusurMetni } from '@/lib/kusurMetinleri'
 import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
+import { kimlik } from './kimlik'
 import { doldur, kayitlari } from './compute'
 import type { TespitTarafi } from './veri'
 
@@ -34,8 +35,8 @@ export function yetkiliSatiri(satir: string, il: string): { ad: string; not?: st
 }
 
 export function kurumAdaylari(c: CaseData, s: Pick<Settings, 'listOverrides'>, taraf: TespitTarafi): KurumAdayi[] {
-  const out: KurumAdayi[] = [], var_ = new Set(kayitlari(c, taraf).map((r) => anahtar(r.ad)))
-  const ekle = (a: KurumAdayi) => { const k = anahtar(a.ad); if (k && !var_.has(k)) { var_.add(k); out.push(a) } }
+  const out: KurumAdayi[] = [], var_ = new Set(kayitlari(c, taraf).map((r) => kimlik(c, taraf, r.ad)))
+  const ekle = (a: KurumAdayi) => { const k = kimlik(c, taraf, a.ad); if (k && !var_.has(k)) { var_.add(k); out.push(a) } }
   const kac = (c.modules['kacinma-mutalaa'] as { kurumlar?: { tur?: string; kurum?: string; sube?: string }[] } | undefined)?.kurumlar ?? []
   for (const k of kac) if ((k.tur ?? 'kurum') === taraf) ekle({ ad: String(k.kurum ?? '').trim(), birim: String(k.sube ?? '').trim() || undefined, kaynak: 'Kazadan Kaçınma', yer: false })
   const kayit = normalizeVeri('dosya', (c as unknown as { normatif?: unknown }).normatif).kayit ?? {}

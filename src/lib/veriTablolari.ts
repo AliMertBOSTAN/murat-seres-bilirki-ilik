@@ -78,5 +78,6 @@ export const suretIcin = (c: CaseData): CaseData => {
   // Bölüm numaraları rapordaki sıraya göre verilmeden önce alınmış kopya o günkü numaralarla kalır
   if (!s.rapor?.numaralama) s = { ...s, rapor: { ...(s.rapor ?? { bolumler: {}, haricKartlar: [] }), numaralama: 'eski' } }
   if (s.rapor?.tespitKusuru === undefined) s = { ...s, rapor: { ...s.rapor!, tespitKusuru: false } }
+  if (s.rapor?.ayniKurum === undefined) s = { ...s, rapor: { ...s.rapor!, ayniKurum: false } }
   return s.rapor?.durumKurali ? s : { ...s, rapor: { ...(s.rapor ?? { bolumler: {}, haricKartlar: [] }), durumKurali: 'inceleme' } }
 }

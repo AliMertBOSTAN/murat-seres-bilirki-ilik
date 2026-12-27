@@ -67,9 +67,9 @@ const NORMATIF_ACIKLAMA: Record<TarafCinsi, string> = {
 
 /* ── Tanımlar ── */
 // Bölüm adları numarasızdır: numara menüdeki sıradan gelir (layout/raporMenusu), kapatılan bölümle değişir
-const NORMATIF = 'Normatif Kurallar', KACINMA = 'Kazadan Kaçınma', NEVI = 'Suçun Nevi ve Kaza Hareketleri', KANAAT = 'Tespit, Kanaat ve Kusur Oranları', TESPIT = 'Kurumlar ve Kuruluşlar'
-export const KUSUR_BOLUMLERI = [TESPIT, NORMATIF, KACINMA, NEVI, KANAAT]
-const YOL: Record<string, string> = { [TESPIT]: TARAF_AYARI.kurum.yol, [NORMATIF]: '/analiz/normatif', [KACINMA]: '/modul/kacinma', [NEVI]: '/modul/sucun-nevi', [KANAAT]: '/modul/sorumluluk' }
+const NORMATIF = 'Normatif Kurallar', KACINMA = 'Kazadan Kaçınma', NEVI = 'Suçun Nevi ve Kaza Hareketleri', KANAAT = 'Tespit, Kanaat ve Kusur Oranları', TESPIT = 'Kurumlar ve Kuruluşlar', EKLER = 'Fotoğraflar ve Ekler'
+export const KUSUR_BOLUMLERI = [EKLER, TESPIT, NORMATIF, KACINMA, NEVI, KANAAT]
+const YOL: Record<string, string> = { [EKLER]: '/dosya/ekler', [TESPIT]: TARAF_AYARI.kurum.yol, [NORMATIF]: '/analiz/normatif', [KACINMA]: '/modul/kacinma', [NEVI]: '/modul/sucun-nevi', [KANAAT]: '/modul/sorumluluk' }
 const RAPORDA = 'Bu metinler rapora da girer; değişiklik, bölüm rapora ekliyse eski dosyaların yeni çıktısında da görünür.'
 const SABIT = 'Satırlar puana ve dosyadaki kayda bağlıdır: yalnız yazısı değişir. Anlamı değişen bir satır, eski dosyalarda verilmiş puanın da yeni yazıyla görünmesine yol açar.'
 
@@ -82,6 +82,15 @@ const sozler = (s: Sozler, uyari?: string) => ({ satirlar: Object.entries(s).map
 const sirali = (varsayilan: string[], etiket: (i: number) => string, uyari = SABIT) => ({ varsayilan, satirlar: varsayilan.map((_, i) => ({ anahtar: String(i), etiket: etiket(i) })), uyari })
 
 export const KUSUR_LISTELERI: KusurListesi[] = [
+  tanim('foto-cekim', EKLER, 'Fotoğraf çekim önerileri', { varsayilan: [
+    'Kazanın, hasarın ve yolun bütün ayrıntıları görünsün: önce uzaktan genel görünümü, sonra yaklaşarak ayrıntıları çekmeye çalışın.',
+    'Yol: her aracın geliş yönünden, sürücünün gördüğü doğrultuda; karşı yönden de çekin. Şeritler, çizgiler, levhalar ve ışıklar kareye girsin.',
+    'Araçlar: son durdukları yerde, yolun kenarı ya da sabit bir nesneyle birlikte; ardından önden, arkadan ve iki yandan.',
+    'Hasar: önce aracın o tarafının tamamı, sonra hasarlı yerin yakını. Plaka en az bir karede okunsun.',
+    'İzler: fren izi, sıvı, cam ve parça dağılımını hem yakından hem yolla birlikte; mümkünse yanına metre koyarak çekin.',
+    'Görüşü kapatan engelleri, yol bozukluğunu, eksik ya da silik işaretleri ve aydınlatmayı ayrıca çekin.',
+    'Kamerayı düz tutun, net ve aydınlık çekin. Önce kendi güvenliğinizi alın; trafik akarken yola çıkmayın.',
+  ], uyari: 'İlk satır her zaman görünür, ötekiler altında açılır. Rapora girmez.' }),
   // Kurumlar ve Kuruluşlar (modules/kurum-tespit): kalemler ve gereklilik matrisi Ayarlar › Katsayılar'da
   ...(['kurum', 'kurulus'] as const).flatMap((t) => [
     tanim('tespit-sayfa', TESPIT, 'Sayfa metinleri', sozler({

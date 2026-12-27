@@ -56,3 +56,11 @@ test('hazır kurum eklenir, puan mütalaanın altından hesaplanır, katsayı ay
   await expect(h).toContainText('kusur puanı 60'); await expect(h.getByTestId('hesaplanan-oran')).toContainText('%'); await h.getByRole('button', { name: 'Hesabı mütalaaya ekle' }).click()
   await expect(page.getByLabel(/^Taraf mütalaası/)).toHaveValue(/kusur puanı 60/); await ekran(page, 'kt-oran')
 })
+test('aynı kurum farklı yazılınca tek taraf olur; benzer ad sorulup birleştirilir, ayrılır', async ({ page }) => {
+  await hazirla(page); await doldur(page); await page.getByLabel('1. Kurum adı').fill('Kayseri Büyükşehir Belediyesi'); await page.waitForTimeout(700)
+  await page.goto('/modul/sorumluluk'); const satir = page.getByLabel('Sorumluluk tablosu').getByRole('row').filter({ hasText: /KAYSERİ|Kayseri/ }); await expect(satir).toHaveCount(1); await expect(page.getByTestId('kusur-bekleyen')).toHaveCount(0)
+  await page.goto('/modul/kurumlar'); await page.getByLabel('1. Kurum adı').fill('Müteahhit firma'); const kutu = page.getByTestId('ayni-kurum'); await expect(kutu).toContainText('aynı kurum mu?'); await ekran(page, 'kt-ayni')
+  await kutu.getByRole('button', { name: 'Aynı, birleştir' }).click(); await expect(kutu).toContainText('tek taraf sayılıyor'); await page.waitForTimeout(700)
+  await page.goto('/modul/sorumluluk'); await expect(page.getByTestId('kusur-bekleyen')).toHaveCount(0); await expect(page.getByLabel('Sorumluluk tablosu').getByRole('row').filter({ hasText: 'Müteahhit firma' })).toHaveCount(1); await ekran(page, 'kt-birlesik')
+  await kutu.getByRole('button', { name: /: ayır$/ }).click(); await expect(page.getByTestId('kusur-bekleyen')).toBeVisible()
+})
