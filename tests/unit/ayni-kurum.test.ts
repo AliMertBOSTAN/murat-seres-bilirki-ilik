@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { SAMPLE_CASE } from '@/content'
-import { DEFAULT_SETTINGS as S } from '@/store/settingsStore'
+import { DEFAULT_SETTINGS } from '@/store/settingsStore'
 import { normalizeCase, type CaseData } from '@/model/case'
 import { suretIcin } from '@/lib/veriTablolari'
 import { bagla, benzerler, benzerMi, kurumAdlari, kurumAnahtari as k } from '@/modules/kurum-tespit/kimlik'
 import { sorumlulukHesapla } from '@/modules/sorumluluk/compute'
+
+// Kuralların kendisi: katsayı 1, KD yok (varsayılanlar: kurum-olcek.test)
+const S = { ...DEFAULT_SETTINGS, sorumluluk: { ...DEFAULT_SETTINGS.sorumluluk, tespitKatsayisi: 1, kurumKd: 0 } }
 
 const T = { tur: 't-kavsak', kalemler: { 'tt-2': { durum: 'eksik', o: 4, s: 5 } } }, P = { tur: 'pano-elektrik', kalemler: { 'kr-01': { durum: 'hatali', o: 5, s: 3 } } }
 const kur = (kac: object[], kurumlar: object[] = [], kuruluslar: object[] = [], sorumluluk: object = {}): CaseData => { const c = normalizeCase(structuredClone(SAMPLE_CASE) as never); c.modules = { 'kacinma-mutalaa': { kurumlar: kac }, kurumlar: { kayitlar: kurumlar }, kuruluslar: { kayitlar: kuruluslar }, sorumluluk } as never; return c }

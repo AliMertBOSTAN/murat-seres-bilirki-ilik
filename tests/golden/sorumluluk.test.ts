@@ -1,9 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import { SR, carpanHesapla, etiketle, kanaatPuani, sinifBul, sorumlulukHesapla, yuzdeYuvarla } from '@/modules/sorumluluk/compute'
 import { computeSurucuKacinma, computeKurumKacinma } from '@/modules/kacinma-mutalaa/compute'
-import { DEFAULT_SETTINGS } from '@/store/settingsStore'
+import { DEFAULT_SETTINGS as PAKET } from '@/store/settingsStore'
 import { newCase } from '@/model/case'
 import { NORMATIF, hesaplaListe } from '@/engine/normatif'
+
+// Excel'de kurumlarda KD yoktur
+const DEFAULT_SETTINGS = { ...PAKET, sorumluluk: { ...PAKET.sorumluluk, kurumKd: 0 } }
 
 /**
  * Trafik Kazası Bilirkişiliği 001.xlsb — Sorumluluk zinciri (SRNK → SKKİ → TKSR → KŞDZ → KNAT).

@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { SAMPLE_CASE } from '@/content'
-import { DEFAULT_SETTINGS as S, mergeSettings } from '@/store/settingsStore'
+import { DEFAULT_SETTINGS, mergeSettings } from '@/store/settingsStore'
 import { normalizeCase, type CaseData } from '@/model/case'
 import { sorumlulukHesapla, type SorumlulukVeri } from '@/modules/sorumluluk/compute'
 import { suretIcin } from '@/lib/veriTablolari'
 import { raporIstegi } from '@/lib/raporKayitlari'
+
+// Kuralların kendisi: katsayı 1, KD yok (varsayılanlar: kurum-olcek.test)
+const S = { ...DEFAULT_SETTINGS, sorumluluk: { ...DEFAULT_SETTINGS.sorumluluk, tespitKatsayisi: 1, kurumKd: 0 } }
 
 /** Kurum / kuruluş tespitinin kusur puanı → Tespit, Kanaat ve Kusur Oranları */
 const EKSIK = { 'tt-2': { durum: 'eksik', o: 4, s: 5 }, 'yat-10': { durum: 'silik', o: 3, s: 4 }, 'b-38': { durum: 'mevcut', o: 5, s: 5 } }
@@ -36,11 +39,11 @@ describe('tespit → kusur oranı', () => {
     expect(taraf(kur([B, { ...B, id: 'b', ad: 'ÖRNEK BELEDİYESİ' }]), 'tespit-a')!.S).toBe(64)
     const c = kur([B], [{ kurum: 'Örnek Belediyesi' }]); (c.modules.sorumluluk as SorumlulukVeri).taraflar = { 'tespit-a': { oran: 20 } }; expect(taraf(c, 'kurum-0')!.sonOran).toBe(20)
   })
-  it('katsayı çarpar, 0 etkisizleştirir; modül kapalıysa katılmaz; eski ayarda katsayı 1', () => {
+  it('katsayı çarpar, 0 etkisizleştirir; modül kapalıysa katılmaz; eski ayarda varsayılan katsayı', () => {
     const k = (n: number) => ({ ...S, sorumluluk: { ...S.sorumluluk, tespitKatsayisi: n } })
     expect(taraf(kur([B]), 'tespit-a', k(2))!.S).toBe(64); expect(taraf(kur([B]), 'tespit-a', k(0))!.S).toBe(0)
     expect(taraf(kur([B]), 'tespit-a', { ...S, enabledModules: S.enabledModules.filter((m) => m !== 'kurumlar') })).toBeUndefined()
-    expect(mergeSettings({ sorumluluk: { carpanKullan: false } } as never).sorumluluk).toMatchObject({ carpanKullan: false, tespitKatsayisi: 1 })
+    expect(mergeSettings({ sorumluluk: { carpanKullan: false } } as never).sorumluluk).toMatchObject({ carpanKullan: false, tespitKatsayisi: 5.6 })
   })
   it('Suçun Nevi doldurulmadan tabloya girmez, bekleyenlerde adı ve bilgisiyle durur; doldurulunca geçer', () => {
     const c = kur([B, { id: 'bos' }]); c.modules.sorumluluk = {}

@@ -2,6 +2,7 @@
  * Veri Girişi'ndeki eski şablon alanlarının (plaka, hız, oluş şekli…) grupları — Veri Girişi ekranı ve rapor aynı tanımı kullanır —
  * ve bunların rapor tabloları: "Kazanın Oluşu" ve araç başına "Araç Bilgileri". Tabloya yalnız doldurulmuş, "Aranmadı" yapılmamış alan girer.
  */
+import { ESKI_KURUM_HESABI } from '@/modules/sorumluluk/ayar'
 import { INPUT_FIELDS } from '@/content'
 import { alanEtiketi } from '@/content/alanEtiketleri'
 import { formatDateTR } from '@/engine/excel-compat'
@@ -79,5 +80,6 @@ export const suretIcin = (c: CaseData): CaseData => {
   if (!s.rapor?.numaralama) s = { ...s, rapor: { ...(s.rapor ?? { bolumler: {}, haricKartlar: [] }), numaralama: 'eski' } }
   if (s.rapor?.tespitKusuru === undefined) s = { ...s, rapor: { ...s.rapor!, tespitKusuru: false } }
   if (s.rapor?.ayniKurum === undefined) s = { ...s, rapor: { ...s.rapor!, ayniKurum: false } }
+  if (!s.rapor?.kurumHesabi) s = { ...s, rapor: { ...s.rapor!, kurumHesabi: ESKI_KURUM_HESABI } }
   return s.rapor?.durumKurali ? s : { ...s, rapor: { ...(s.rapor ?? { bolumler: {}, haricKartlar: [] }), durumKurali: 'inceleme' } }
 }

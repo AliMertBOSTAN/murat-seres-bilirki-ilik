@@ -13,6 +13,7 @@
  */
 import { taslaklariYaz } from '@/lib/mutalaaYaz'
 import { useSettingsStore } from '@/store/settingsStore'
+import { kurumHesabi } from '@/modules/sorumluluk/ayar'
 import { mahkemeTamAdi } from '@/lib/mahkeme'
 import { tutanakMi } from '@/lib/raporTuru'
 import type { CaseData } from '@/model/case'
@@ -50,7 +51,7 @@ export function raporIstegi(c: CaseData): RaporIstegi {
     // Tutanakta boş alan "—" gider: sunucu boş kimliği kopyadaki mahkeme / dosya no ile doldurur
     kimlik: { dosyaAdi: metin(c.title) ?? null, ...(tutanakMi(c) ? { dosyaNo: metin(d.tutanakNo) ?? '—', mahkeme: metin(d.trafikBuro) ?? '—' } : { dosyaNo: metin(d.dosyaNo) ?? null, mahkeme: metin(mahkemeTamAdi(d)) ?? null }) },
     // Hazır mütalaalar düz metin olarak dondurulur: suret, kurallar sonradan değişse de aynı kalır
-    snapshot: { ...taslaklariYaz(c, useSettingsStore.getState().settings), rapor: { ...(c.rapor ?? { bolumler: {}, haricKartlar: [] }), veriTablolari: 2, durumKurali: 'derece', numaralama: 'sirali', tespitKusuru: true, ayniKurum: true, tutanak: tutanakMi(c) } },
+    snapshot: { ...taslaklariYaz(c, useSettingsStore.getState().settings), rapor: { ...(c.rapor ?? { bolumler: {}, haricKartlar: [] }), veriTablolari: 2, durumKurali: 'derece', numaralama: 'sirali', tespitKusuru: true, ayniKurum: true, kurumHesabi: kurumHesabi(useSettingsStore.getState().settings.sorumluluk), tutanak: tutanakMi(c) } },
   }
 }
 

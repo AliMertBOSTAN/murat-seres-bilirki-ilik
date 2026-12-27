@@ -1,4 +1,5 @@
 import { TAKDIR, TAKDIR_TURLERI, takdirAnahtari } from '@/lib/mutalaaTaslagi'
+import { KURUM_KD, TESPIT_OLCEGI } from '@/modules/sorumluluk/ayar'
 import { KURUM_CARPANLARI } from '@/modules/kacinma-mutalaa/compute'
 import { hazirAnahtar, hazirHam, METIN_TURLERI, VERI_ALANLARI, type MetinTuru } from '@/lib/aciklamaMetinleri'
 import { useEffect, useMemo, useState } from 'react'
@@ -737,6 +738,12 @@ function Katsayilar({ settings, update }: P) {
           <Toggle checked={settings.sorumluluk.siddetAgirlikli} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, siddetAgirlikli: v } })} label={<span className="text-xs">Şiddet ağırlıklı oran (AO7)</span>} />
           <Field label="Kurum tespit katsayısı" hint="Tespit puanlarının toplamı bununla çarpılır; 0 yazılırsa orana etki etmez."><TextInput type="number" step="0.1" min={0} value={settings.sorumluluk.tespitKatsayisi} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, tespitKatsayisi: Math.max(0, Number(v) || 0) } })} /></Field>
           <Field label="Kuruluş tespit katsayısı" hint="Boşsa kurum katsayısı kullanılır."><TextInput type="number" step="0.1" min={0} placeholder={String(settings.sorumluluk.tespitKatsayisi)} value={settings.sorumluluk.kurulusKatsayisi ?? ''} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, kurulusKatsayisi: v === '' ? undefined : Math.max(0, Number(v) || 0) } })} /></Field>
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-4 sm:items-end">
+          <Field label="Kurum kusur değeri (KD)" hint="Tarafta KD girilmemişse kullanılır; 0 yazılırsa Suçun Nevi kurumun puanını değiştirmez."><TextInput type="number" step="0.05" min={0} value={settings.sorumluluk.kurumKd} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, kurumKd: Math.max(0, Number(v) || 0) } })} /></Field>
+          <Field label="Kuruluş kusur değeri (KD)" hint="Boşsa kurumunki kullanılır."><TextInput type="number" step="0.05" min={0} placeholder={String(settings.sorumluluk.kurumKd)} value={settings.sorumluluk.kurulusKd ?? ''} onChange={(v) => update({ sorumluluk: { ...settings.sorumluluk, kurulusKd: v === '' ? undefined : Math.max(0, Number(v) || 0) } })} /></Field>
+          <div className="sm:col-span-2"><button type="button" className="btn-outline text-xs" onClick={() => update({ sorumluluk: { ...settings.sorumluluk, tespitKatsayisi: TESPIT_OLCEGI, kurulusKatsayisi: undefined, kurumKd: KURUM_KD, kurulusKd: undefined } })}>Sürücü ölçeğine eşitle (katsayı {TESPIT_OLCEGI.toLocaleString('tr-TR')}, KD {KURUM_KD})</button>
+            <p className="mt-1 text-xs text-gri">Sürücü kurallarında en ağır madde 140, tespitte en ağır kalem 25 puandır; 140 ÷ 25 = 5,6.</p></div>
         </div>
         <h4 className="mb-1 mt-4 text-sm font-semibold text-lacivert">Kurumun bilgi süresi çarpanları</h4>
         <p className="mb-2 text-xs text-gri">Kazadan Kaçınma'da seçilen bilgi süresine göre kurumun temel puanı bununla çarpılır; kutu boşaltılırsa paketteki değere döner.</p>

@@ -10,12 +10,14 @@ import type { CaseData } from '@/model/case'
 import type { Settings } from '@/store/settingsStore'
 import { durumAdlari, kayitlari, puanHesabi, tespitHesapla, turler } from './compute'
 import { anaAd, eskiKural, kimlik } from './kimlik'
+import { suretAyari } from '@/modules/sorumluluk/ayar'
 import { TARAF_AYARI, type TespitTarafi } from './veri'
 
 export interface TespitKusuru { key: string; /** birleşen kayıtların kimlikleri */ ids: string[]; /** aynı kayıtlar, sayfalarıyla */ kayitlar: { taraf: TespitTarafi; id: string }[]; taraf: TespitTarafi; ad: string; birim: string; puan: number; kalem: number; puansiz: number; /** kesim / tesis türleri */ turler: string[]; /** eksik ya da uygunsuz kalemler */ kalemler: string[] }
 type Ayar = Pick<Settings, 'kurumTespit' | 'enabledModules' | 'sorumluluk' | 'listOverrides'>
 
-export function tespitKusurlari(c: CaseData, s: Ayar): TespitKusuru[] {
+export function tespitKusurlari(c: CaseData, ayar: Ayar): TespitKusuru[] {
+  const s = suretAyari(c, ayar)
   // Bu bağlantıdan önce alınmış rapor sureti o günkü oranlarla kalır
   if (c.rapor?.tespitKusuru === false) return []
   const out = new Map<string, TespitKusuru>()

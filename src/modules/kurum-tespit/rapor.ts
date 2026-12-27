@@ -4,13 +4,15 @@ import type { Settings } from '@/store/settingsStore'
 import type { RaporBlok } from '../types'
 import { kusurSozleri } from '@/lib/kusurMetinleri'
 import { bantlar, durumAdlari, gereklilikAdlari, kademeler, kayitlari, mutalaaMetni, tespitHesapla, tespitVar, turler, yerlesimDisiMi } from './compute'
+import { suretAyari } from '@/modules/sorumluluk/ayar'
 import { TARAF_AYARI, type TespitTarafi } from './veri'
 
 export const raporaGirenler = (c: CaseData, s: Settings, taraf: TespitTarafi) =>
   kayitlari(c, taraf).map((r) => ({ r, x: tespitHesapla(r, s, taraf, yerlesimDisiMi(c)) })).filter(({ r, x }) => tespitVar(r, x))
 
 /** Kayıt başına bloklar; tablo satırları sayfalara bölünebilsin diye ayrı ayrı verilir */
-export function tespitRaporModeli(c: CaseData, s: Settings, taraf: TespitTarafi): RaporBlok[] {
+export function tespitRaporModeli(c: CaseData, ayar: Settings, taraf: TespitTarafi): RaporBlok[] {
+  const s = suretAyari(c, ayar)
   const liste = raporaGirenler(c, s, taraf)
   if (!liste.length) return []
   const durum = durumAdlari(s), ger = gereklilikAdlari(s), b = bantlar(s), kd = kademeler(s), t = turler(s, taraf), out: RaporBlok[] = []

@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import ilIlce from '@data/reference/il-ilce.json'
 import { SAMPLE_CASE } from '@/content'
-import { DEFAULT_SETTINGS as S } from '@/store/settingsStore'
+import { DEFAULT_SETTINGS } from '@/store/settingsStore'
 import { normalizeCase, type CaseData } from '@/model/case'
 import { kusurKimligi, kusurMetni } from '@/lib/kusurMetinleri'
 import { kurumAdaylari, yetkiliSatiri } from '@/modules/kurum-tespit/kaynak'
 import { mutalaaMetni, tespitHesapla } from '@/modules/kurum-tespit/compute'
 import { tespitKusurlari } from '@/modules/kurum-tespit/kusur'
 import { sorumlulukHesapla } from '@/modules/sorumluluk/compute'
+
+// Kuralların kendisi: katsayı 1, KD yok (varsayılanlar: kurum-olcek.test)
+const S = { ...DEFAULT_SETTINGS, sorumluluk: { ...DEFAULT_SETTINGS.sorumluluk, tespitKatsayisi: 1, kurumKd: 0 } }
 
 const dosya = (il?: string, ilce?: string, modules = {}): CaseData => { const c = normalizeCase(structuredClone(SAMPLE_CASE) as never); c.dosya = { ...c.dosya, il, ilce }; c.modules = modules; (c as unknown as { normatif: unknown }).normatif = {}; return c }
 const ad = (c: CaseData, t: 'kurum' | 'kurulus', s = S) => kurumAdaylari(c, s, t).map((x) => x.ad)
