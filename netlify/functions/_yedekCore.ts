@@ -10,6 +10,7 @@
  *   ayarlar      'settings'  current, history/…            (_settingsCore.ts), ortak-liste (_ortakListeCore.ts)
  *   kullanicilar 'users'     doc                            (_usersCore.ts — PBKDF2 parola özetleri dahil)
  *   dosyalar     'cases'     u/<k>/index, u/<k>/c/<id>, u/<k>/atamalar, u/<k>/gelenler, meta/sayac, meta/atamalar
+ *                            sorgu/…                        (_sorguCore.ts), mahkeme/…, ist/…
  *   raporlar     'raporlar'  u/<k>/index, u/<k>/r/<id>      (_raporlarCore.ts)
  *   ekler        'cases'     u/<k>/f/<dosya>/<ek> (ikili)   (_caseFilesCore.ts)
  *

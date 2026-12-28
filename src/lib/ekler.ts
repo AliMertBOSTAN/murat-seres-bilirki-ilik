@@ -3,6 +3,7 @@
  * görsel başlığından piksel boyutu okuma). Dexie ve React'tan bağımsızdır; testler buradaki saf işlevleri kullanır.
  */
 import type { EkMeta } from '@/model/ek'
+import { gorselMi, rapordaMi } from './ekTuru'
 
 /** Küçültülmüş görselin uzun kenarı (piksel) */
 export const MAKS_KENAR = 1600
@@ -14,14 +15,7 @@ export const HAM_GORSEL_SINIRI = 40 * 1024 * 1024
 /** Sunucu yedeği sınırı (Netlify Functions istek gövdesi ~6 MB) — _caseFilesCore.EK_DOSYA_SINIRI ile aynı */
 export const SUNUCU_EK_SINIRI = 5 * 1024 * 1024
 
-const GORSEL_UZANTI = /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i
-/** Görsel mi (tür ya da uzantıdan; HEIC'te tarayıcı türü boş verebilir) */
-export function gorselMi(type: string | undefined, name?: string): boolean {
-  if (/^image\//i.test(type ?? '')) return !/svg/i.test(type ?? '')
-  return (!type || /^application\/octet-stream$/i.test(type)) && GORSEL_UZANTI.test(name ?? '')
-}
-/** Rapora eklensin mi (tanımsızsa görsellerde varsayılan evet) */
-export const rapordaMi = (e: Pick<EkMeta, 'raporaEkle' | 'type' | 'name'>) => e.raporaEkle ?? gorselMi(e.type, e.name)
+export { gorselMi, rapordaMi }
 
 /** Uzun kenarı `maks`ı aşan görselin hedef boyutu (en-boy oranı korunur, tam sayı, en az 1 px). Küçükse aynen. */
 export function olcekBoyutu(w: number, h: number, maks = MAKS_KENAR): { w: number; h: number; olcek: number } {

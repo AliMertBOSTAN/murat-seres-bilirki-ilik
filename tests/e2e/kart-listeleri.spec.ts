@@ -26,6 +26,7 @@ test('araç kartı: 7, 8 ve 9 numaralı; ✎ listeyi açar, tek tek ve toplu dü
   await duz(page).getByLabel('Toplu düzenleme').fill('TDB-1\tBakım yapılmalı\nLastik değişmeli'); await duz(page).getByRole('button', { name: /Tek tek/ }).click()
   await expect(duz(page).getByTestId('kart-liste-satirlari').getByRole('listitem')).toHaveCount(2)
   await duz(page).getByRole('tab', { name: /9\. Delil/ }).click()
+  await expect(duz(page).getByRole('tab', { selected: true })).toContainText('9. Delil') // sekme değişmeden yazılan, eski formla birlikte silinir
   await duz(page).getByLabel('Yeni maddenin kodu').fill('D-900'); await duz(page).getByLabel('Yeni madde', { exact: true }).fill('Servis kaydı'); await duz(page).getByRole('button', { name: '+ Ekle' }).click()
   await duz(page).getByLabel('Yeni maddenin kodu').fill('d-900'); await duz(page).getByLabel('Yeni madde', { exact: true }).fill('Başka'); await expect(duz(page).getByRole('button', { name: '+ Ekle' })).toBeDisabled()
   await ekran(page, 'kl-delil')

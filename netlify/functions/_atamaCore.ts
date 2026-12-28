@@ -36,6 +36,8 @@ import { aktifOturum, hesapEngeli, type KullaniciRolu, type Secrets, type TestUs
 import { adAlani, casesAnahtar as k, gecerliId, handleCases, indexOku, kaldir, sayacGuncelle, yeniZaman, type CaseKayit, type CasesKV } from './_casesCore.ts'
 import { handleCaseFiles, type FilesKV } from './_caseFilesCore.ts'
 import { istatistigeYazSessiz } from './_istatistikCore.ts'
+import { sunusuIsle } from './_mahkemeCore.ts'
+import { sorguTemizle } from './_sorguCore.ts'
 import { dosyaAsamasi, surecBirlestir, type Asama } from '../../src/lib/dosyaDurumu.ts'
 
 export type AtamaDurumu = 'atandi' | 'inceleniyor'
@@ -199,8 +201,7 @@ export async function handleAtama(req: Request, kv: CasesKV, files: FilesKV, s: 
 }
 
 /** Kaydedilecek dosyanın aşama geçmişini sunucudaki kayıtla birleştirir; değişiklik gerekmiyorsa isteği olduğu gibi bırakır */
-async function surecDenetle(req: Request, kv: CasesKV, o: Oturum, usersKv: KV | undefined, govde: { case: Record<string, unknown> }): Promise<Request> {
-  const kayit = (await kv.get(k.dosya(adAlani(o.username), govde.case.id as string))) as CaseKayit | null
+async function surecDenetle(req: Request, o: Oturum, usersKv: KV | undefined, govde: { case: Record<string, unknown> }, kayit: CaseKayit | null): Promise<Request> {
   if (!kayit?.case.surec && !govde.case.surec) return req
   const rol = await guncelRol(o, usersKv)
   const surec = surecBirlestir(kayit?.case.surec, govde.case.surec, { username: o.username, ...(rol === 'admin' ? { role: 'admin' as const } : { role: 'kullanici' as const, rol }) })
@@ -228,7 +229,7 @@ async function asamayiBildir(kv: CasesKV, username: string, dosya: Record<string
 export async function handleCasesAtamali(req: Request, kv: CasesKV, s: Secrets, usersKv?: KV): Promise<Response> {
   const q = new URL(req.url).searchParams
   type Govde = { case?: { id?: unknown } } | null
-  let govde = null as Govde, yazan: string | null = null
+  let govde = null as Govde, yazan: string | null = null, onceki: CaseKayit | null = null, gelenSurec: string | undefined
   if (req.method === 'PUT') {
     const o = await aktifOturum(req, s, usersKv)
     if (o) {
@@ -238,7 +239,9 @@ export async function handleCasesAtamali(req: Request, kv: CasesKV, s: Secrets, 
         const g = await atandiMi(kv, o.username, id)
         if (g) return atandiYaniti(g)
         yazan = o.username
-        req = await surecDenetle(req, kv, o, usersKv, govde as { case: Record<string, unknown> })
+        onceki = (await kv.get(k.dosya(adAlani(yazan), id))) as CaseKayit | null
+        gelenSurec = JSON.stringify((govde!.case as { surec?: unknown }).surec)
+        req = await surecDenetle(req, o, usersKv, govde as { case: Record<string, unknown> }, onceki)
       }
     }
   }
@@ -247,12 +250,19 @@ export async function handleCasesAtamali(req: Request, kv: CasesKV, s: Secrets, 
     const id = q.get('id')
     if (o && gecerliId(id)) { const g = await atandiMi(kv, o.username, id); if (g) return atandiYaniti(g) }
   }
-  const r = await handleCases(req, kv, s, usersKv)
+  let r = await handleCases(req, kv, s, usersKv)
+  if (req.method === 'DELETE' && q.get('kalici') === '1' && r.status === 200) { const o = await aktifOturum(req, s, usersKv); if (o) await sorguTemizle(kv, adAlani(o.username), q.get('id')!) }
   // Kaydedilen her dosya sistem istatistiğine de (anonim) işlenir
   const kaydedilen = govde?.case
   if (req.method === 'PUT' && r.status === 200 && kaydedilen && gecerliId(kaydedilen.id)) {
     await istatistigeYazSessiz(kv, kaydedilen.id, kaydedilen)
-    if (yazan) await asamayiBildir(kv, yazan, kaydedilen as Record<string, unknown>)
+    if (yazan) {
+      await asamayiBildir(kv, yazan, kaydedilen as Record<string, unknown>)
+      await sunusuIsle(kv, yazan, onceki?.case ?? null, kaydedilen as Record<string, unknown>)
+      // Sunucu aşama geçmişini değiştirdiyse (ek rapor isteği, reddedilen aşama) istemci de aynısını tutsun
+      const surec = (kaydedilen as { surec?: unknown }).surec
+      if (JSON.stringify(surec) !== gelenSurec) r = json({ ...((await r.json()) as object), surec: surec ?? null })
+    }
   }
   if (req.method !== 'GET' || q.get('id') !== null || q.get('ozet') === '1' || r.status !== 200) return r
   const o = await aktifOturum(req, s, usersKv)

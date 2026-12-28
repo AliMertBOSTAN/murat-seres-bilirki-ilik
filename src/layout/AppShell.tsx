@@ -12,9 +12,8 @@ import { MODULES } from '@/modules/registry'
 import { cn } from '@/ui/cn'
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { listCases, loadCaseById } from '@/store/db'
-import { syncFromCentral } from '@/lib/centralSync'
 import { ortakListeyiEsitle } from '@/lib/ortakListe'
-import { oturumBilgisi } from '@/lib/central'
+import { useOturumDenetimi } from './useOturumDenetimi'
 import { esitlemeyiBaslat } from '@/lib/caseSync'
 import { ekEsitlemesiniBaslat } from '@/lib/ekDepo'
 import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
@@ -48,24 +47,7 @@ export function AppShell() {
   const [warn, setWarn] = useState<string | null>(null)
   const sync = useSettingsStore((s) => s.sync)
 
-  // Merkezi (yayımlı) ayarlar: açılışta, sekmeye dönüşte ve 5 dakikada bir okunur; yönetici yayınlayınca tüm tarayıcılar güncellenir.
-  useEffect(() => {
-    // Oturum denetimi: silinen / pasif / süresi dolmuş test kullanıcısı çıkarılır; güncel rol ve PDF hakkı oturuma işlenir.
-    const denetle = () => {
-      const u = useAuthStore.getState().user
-      if (u) void oturumBilgisi(u.token).then((r) => {
-        // Son rapor hakkıyla kapanan hesap: bulunulan sayfa açık kalır, çıkış sayfa değişince (aşağıda)
-        if (!r.gecerli) { if (!useAuthStore.getState().bekleyenCikis) useAuthStore.getState().logout(r.hata ?? 'Oturum sona erdi.') }
-        else if (r.bilgi) useAuthStore.getState().sinirlariGuncelle(r.bilgi)
-      })
-    }
-    void syncFromCentral(); void ortakListeyiEsitle(); denetle()
-    const onFocus = () => { if (document.visibilityState === 'visible') { void syncFromCentral(); void ortakListeyiEsitle(); denetle() } }
-    document.addEventListener('visibilitychange', onFocus)
-    window.addEventListener('focus', onFocus)
-    const t = setInterval(() => void syncFromCentral(), 5 * 60 * 1000)
-    return () => { document.removeEventListener('visibilitychange', onFocus); window.removeEventListener('focus', onFocus); clearInterval(t) }
-  }, [])
+  useOturumDenetimi(ortakListeyiEsitle)
 
   // Yazdırma koruması: test kullanıcısı / personel oturumunda Ctrl+P raporu basmaz (yalnız uyarı); bkz. lib/baskiKorumasi
   const korumali = ciktiKorumali(user)

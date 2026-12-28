@@ -11,6 +11,7 @@ import { PageHeader } from '@/ui/primitives'
 import { EkListesi } from '@/components/EkListesi'
 import { gorselMi, rapordaMi } from '@/lib/ekler'
 import { kartEkBasligi } from '@/lib/rapor'
+import { TarafSorgu } from '@/components/TarafSorgu'
 import { ListeBaglantisi } from '@/components/ListeBaglantisi'
 import { kusurKimligi, kusurMetni } from '@/lib/kusurMetinleri'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -39,6 +40,7 @@ export function EklerPage() {
         </div>}
         <EkListesi ekler={ekler} guncelle={guncelle} baslik="Genel ekler (olay yeri, kroki, tutanak)" genis bosMetin="Henüz ek yok. '+ Dosya' ile seçin ya da dosyaları bu alana sürükleyin." />
       </div>
+      {!veriGirisi && <TarafSorgu />}
       {/* Kart ekleri analiz sayfalarındadır; veri girişi rolünde gizli */}
       {!veriGirisi && <div className="kart mt-4 p-5" data-rehber="kart-ekleri">
         <div className="etiket mb-2">Kartlardaki ekler</div>

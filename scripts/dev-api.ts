@@ -8,6 +8,8 @@
  *   GET|POST|PUT /api/yedek (yönetici yedeği: tüm kalıcı veri → tek JSON; geri yükleme; bkz. _yedekCore.ts)
  *   GET|POST /api/raporlar (üretilen raporlar kütüğü + dondurulmuş kopyalar + SURET; yönetici ?user=; .local-data/raporlar/)
  *   GET|POST|DELETE /api/ortak-liste (bilirkişilerin eklediği tespit / tedbir listesi; .local-data/settings/ortak-liste.json)
+ *   GET|POST /api/mahkeme (hakim / hakime: kendi mahkemesine sunulan raporlar, suret, ek rapor isteği)
+ *   GET|POST /api/sorgu (vatandaş sorgusu: kodla durum, oran, bilgi / belge gönderme; bilirkişiye kod yönetimi)
  *   GET|POST /api/istatistik (bütün rapor ve tutanakların anonim istatistiği; .local-data/cases/ist/)
  * Merkezi ayarlar `.local-data/settings/` altındaki JSON dosyalarında tutulur; böylece yerelde de
  * yönetici "Yayınla" dediğinde aynı makinedeki tüm tarayıcılar güncel ayarı alır.
@@ -25,6 +27,8 @@ import { handleAtama, handleCaseFilesAtamali, handleCasesAtamali } from '../netl
 import { handleRaporlar } from '../netlify/functions/_raporlarCore.ts'
 import { handleOrtakListe } from '../netlify/functions/_ortakListeCore.ts'
 import { handleIstatistik, handleUsageIstatistikli } from '../netlify/functions/_istatistikCore.ts'
+import { handleMahkeme } from '../netlify/functions/_mahkemeCore.ts'
+import { handleSorgu } from '../netlify/functions/_sorguCore.ts'
 import { handleYedek } from '../netlify/functions/_yedekCore.ts'
 import { dirCasesKV } from './devCasesKV.ts'
 import { dirFilesKV } from './devCaseFilesKV.ts'
@@ -85,6 +89,8 @@ export function devApi(): Plugin {
           if (route === 'cases') return send(res, await handleCasesAtamali(request, casesKv, sirlar, usersKv))
           if (route === 'case-files') return send(res, await handleCaseFilesAtamali(request, filesKv, casesKv, sirlar, usersKv))
           if (route === 'yedek') return send(res, await handleYedek(request, { ayarlar: kv, kullanicilar: usersKv, dosyalar: casesKv, raporlar: raporKv, ekler: filesKv }, sirlar))
+          if (route === 'mahkeme') return send(res, await handleMahkeme(request, casesKv, filesKv, raporKv, sirlar, usersKv))
+          if (route === 'sorgu') return send(res, await handleSorgu(request, casesKv, filesKv, kv, sirlar, usersKv, { ip: req.socket.remoteAddress ?? null }))
           if (route === 'atama') return send(res, await handleAtama(request, casesKv, filesKv, sirlar, usersKv))
           if (route === 'auth-admin') {
             const body = (await request.json().catch(() => ({}))) as { passcode?: string }

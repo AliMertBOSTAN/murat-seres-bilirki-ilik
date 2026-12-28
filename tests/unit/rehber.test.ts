@@ -40,6 +40,11 @@ describe('rehber içeriği', () => {
     expect(gorunenBolumler(REHBER, { role: 'admin' }, hepsiAcik).some((b) => b.yol.startsWith('/ayarlar'))).toBe(true)
     expect(gorunenBolumler(REHBER, { role: 'admin' }, []).some((b) => b.modul)).toBe(false)
   })
+  it('taraf sorgusu adımları yalnız hizmet açıkken, kod verebilen role gösterilir', () => {
+    const say = (rol: 'bilirkisi' | 'veri-girisi' | 'personel', tutanak: boolean, sorgu: boolean) => gorunenBolumler(REHBER, { role: 'kullanici', rol }, hepsiAcik, tutanak, sorgu).flatMap((b) => b.adimlar).filter((a) => a.sorguAcikken).length
+    expect(say('bilirkisi', false, true)).toBe(3)
+    expect([say('bilirkisi', false, false), say('bilirkisi', true, true), say('veri-girisi', false, true), say('personel', false, true)]).toEqual([0, 0, 0, 0])
+  })
   it('alt sayfanın adı üst bölümle birlikte', () => {
     expect(menuAdi('/modul/kacinma/yaya', c, S)).toBe('10. Kazadan Kaçınma Senaryoları › Yaya')
   })

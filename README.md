@@ -119,6 +119,23 @@ Test kullanıcısının rolü (Ayarlar › Kullanıcılar): **Bilirkişi** (tam 
 - **Yönetici**: Kullanıcılar sekmesinde "Dosya atamaları" kütüğü (kim, kime, ne zaman, durum; dosya adı / not gösterilmez).
 - Uç nokta `/api/atama`: `GET` (atadıklarım / gelenler) · `GET ?islem=bilirkisiler` (yalnız veri girişi / yönetici; yalnız `username`, `ad`) · `GET ?islem=tumu` (yönetici) · `POST {caseId, hedef, not?, baseUpdatedAt?}` · `POST ?islem=goruldu {caseId}`. Atanabilir: yerleşik `bilirkisi`, `admin` ve rolü bilirkişi olan aktif, süresi dolmamış test kullanıcıları. Yetki kararları depodaki güncel role göredir. Çekirdek `netlify/functions/_atamaCore.ts` (cases / case-files uçlarını da sarmalar), test `tests/unit/atama.test.ts`, `tests/e2e/veri-girisi.spec.ts`.
 
+### Hakim / hakime rolü
+
+`rol: 'hakim'` hesabı bir mahkemeye bağlıdır (`mahkeme {il, no?, ad}`) ve yalnız **Mahkeme Dosyaları** ile Hesabım'ı görür (`src/layout/HakimKabuk.tsx`). Bilirkişi dosyayı "Mahkemede" aşamasına alınca, sunuştan önceki son rapor çıktısının dondurulmuş kopyası o mahkemenin hesabına açılır; hakim okur, SURET olarak indirir, gerekçe yazıp ek rapor ister. Kurallar: `docs/aktorler-ve-dosya-asamalari.md`.
+
+- Öteki uçlar bu role kendiliğinden kapalıdır: `aktifOturum` hakim oturumunu yalnız `{ hakim: true }` diyen çekirdekte kabul eder.
+- Uç nokta `/api/mahkeme`: `GET` (liste) · `GET ?sahip=&caseId=` (kopya) · `&ek=` (ek) · `POST ?islem=suret` · `POST ?islem=ek-rapor {sahip, caseId, gerekce}` · `GET ?islem=durum&caseId=` (dosyanın sahibi: hakim raporu görüyor mu). Dizin `cases` deposunda `mahkeme/<mahkeme>/<kullanıcı>/<dosya>`.
+- Ek rapor isteği dosyanın aşama geçmişine sunucuda eklenir; bilirkişinin o sırada süren düzenlemesi çakışma sayılmaz. Test `tests/unit/mahkeme-ekrani.test.ts`, `tests/e2e/mahkeme.spec.ts`.
+
+### Vatandaş sorgu sayfası (`/sorgu`)
+
+Oturumsuz sayfadır; varsayılan **kapalıdır**. Ayarlar › Genel › Vatandaş sorgu sayfası'nda aydınlatma metni yazılıp açılır ve yayınlanır (`settings.vatandasSorgu`; sunucu yayımlı değeri uygular). Kurallar: `docs/aktorler-ve-dosya-asamalari.md`.
+
+- Uç nokta `/api/sorgu` (`_sorguCore.ts`). Kod `x-sorgu-kodu` başlığında gider, adreste yer almaz; depoda SHA-256 özeti durur. Yanıt izin listesiyle kurulur: öteki tarafların adı sunucudan çıkmaz.
+- Yayımlanan oranlar dosyada `sorguOranlari` alanındadır (`src/lib/sorguIstemci.ts` › `sonOranlar`); hizmet kapalıyken yazılmaz.
+- Gönderiler `cases` deposunda `sorgu/g/…`, dosyaların içeriği bilirkişinin ek alanındadır; kabul edilince `ekler` listesine girer.
+- Test: `tests/unit/sorgu.test.ts`, `tests/e2e/sorgu.spec.ts`.
+
 ## Kaza dosyaları sunucuda (kullanıcıya özel eşitleme ve yedek)
 
 Dosyalar önce tarayıcıda (IndexedDB) kaydedilir; oturum gerçek bir sunucu hesabıyla açıksa (~3 sn sonra) kullanıcının kendi sunucu alanına da yüklenir (Netlify Blobs `cases`, güçlü tutarlılık; yerelde `.local-data/cases/`). Böylece tarayıcı temizlense ya da bilgisayar değişse de dosyalar kaybolmaz.

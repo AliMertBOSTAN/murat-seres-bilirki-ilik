@@ -46,6 +46,7 @@
  */
 import { json } from './_auth.ts'
 import type { KV } from './_settingsCore.ts'
+import { mahkemeTamAdi } from '../../src/lib/mahkemeAdi.ts'
 import { adAlani, type CasesKV } from './_casesCore.ts'
 import { aktifOturum, CIKTI_ALAMAZ, tutanakKopyasiMi, yonetici, type Secrets } from './_usersCore.ts'
 
@@ -62,7 +63,8 @@ export interface RaporKopyasi { kayit: RaporKaydi; case: unknown }
 
 const ID = /^R\d{6}-[0-9a-f]{6}$/
 const CASE_ID = /^[A-Za-z0-9][\w.-]{0,79}$/
-const k = { index: (u: string) => `u/${u}/index`, kopya: (u: string, id: string) => `u/${u}/r/${id}` }
+export const raporAnahtar = { index: (u: string) => `u/${u}/index`, kopya: (u: string, id: string) => `u/${u}/r/${id}` }
+const k = raporAnahtar
 const enc = new TextEncoder()
 const bayt = (s: string) => enc.encode(s).length
 
@@ -104,12 +106,12 @@ export async function raporHazirla(b: Record<string, unknown>): Promise<{ ok: tr
   const kimlik: RaporKimlik = {
     dosyaAdi: metinTemizle(ki.dosyaAdi) ?? metinTemizle(s.title),
     dosyaNo: metinTemizle(ki.dosyaNo) ?? metinTemizle(s.dosya?.dosyaNo),
-    mahkeme: metinTemizle(ki.mahkeme) ?? metinTemizle([typeof s.dosya?.mahkemeIli === 'string' ? s.dosya.mahkemeIli.toLocaleUpperCase('tr-TR') : '', s.dosya?.mahkemeNo, s.dosya?.mahkemeAdi].filter((x) => typeof x === 'string' && x).join(' ')),
+    mahkeme: metinTemizle(ki.mahkeme) ?? metinTemizle(mahkemeTamAdi(s.dosya)),
   }
   return { ok: true, h: { caseId: cid, kimlik, kopya, hash, boyut } }
 }
 
-async function indexOku(kv: KV, u: string): Promise<RaporIndex> {
+export async function raporIndexOku(kv: KV, u: string): Promise<RaporIndex> {
   const d = (await kv.get(k.index(u))) as Partial<RaporIndex> | null
   return { sira: typeof d?.sira === 'number' ? d.sira : 0, raporlar: Array.isArray(d?.raporlar) ? d.raporlar : [] }
 }
@@ -117,7 +119,7 @@ async function indexOku(kv: KV, u: string): Promise<RaporIndex> {
 /** Başarılı çıktıyı kullanıcının kütüğüne yazar (dizin + dondurulmuş kopya). */
 export async function raporKaydet(kv: CasesKV, username: string, olay: RaporOlayi, h: RaporHazirligi, simdi = new Date()): Promise<RaporKaydi> {
   const u = adAlani(username)
-  const idx = await indexOku(kv, u)
+  const idx = await raporIndexOku(kv, u)
   const no = idx.sira + 1
   const ek = [...crypto.getRandomValues(new Uint8Array(3))].map((x) => x.toString(16).padStart(2, '0')).join('')
   const kayit: RaporKaydi = { id: `R${String(no).padStart(6, '0')}-${ek}`, no, tarih: simdi.toISOString(), olay, caseId: h.caseId, ...h.kimlik, hash: h.hash, boyut: h.boyut, kopya: h.kopya !== null }
@@ -129,13 +131,13 @@ export async function raporKaydet(kv: CasesKV, username: string, olay: RaporOlay
 const KULLANICI = /^[a-z0-9][a-z0-9._-]{0,63}$/
 
 /** SURET: dondurulmuş kopyanın yeniden baskı izni — hak düşmez, sayısı kayda (kopya + dizin) işlenir. */
-async function suretVer(kv: CasesKV, u: string, id: string, simdi = new Date()): Promise<Response> {
+export async function suretVer(kv: CasesKV, u: string, id: string, simdi = new Date()): Promise<Response> {
   const r = (await kv.get(k.kopya(u, id))) as RaporKopyasi | null
   if (!r) return json({ error: 'Rapor kaydı bulunamadı (suret yalnız dondurulmuş kopyası olan rapordan alınır).' }, 404)
   const tarih = simdi.toISOString()
   const kayit: RaporKaydi = { ...r.kayit, suretSayisi: (r.kayit.suretSayisi ?? 0) + 1, sonSuret: tarih }
   await kv.set(k.kopya(u, id), { kayit, case: r.case } satisfies RaporKopyasi)
-  const idx = await indexOku(kv, u)
+  const idx = await raporIndexOku(kv, u)
   const i = idx.raporlar.findIndex((x) => x.id === id)
   if (i >= 0) { idx.raporlar[i] = { ...idx.raporlar[i], suretSayisi: kayit.suretSayisi, sonSuret: tarih }; await kv.set(k.index(u), idx) }
   return json({ ok: true, kayit, suret: { sira: kayit.suretSayisi, tarih } })
@@ -170,7 +172,7 @@ export async function handleRaporlar(req: Request, kv: CasesKV, s: Secrets, user
   }
   if (req.method !== 'GET') return json({ error: 'GET ya da POST bekleniyor' }, 405)
   if (id === null) {
-    const idx = await indexOku(kv, u)
+    const idx = await raporIndexOku(kv, u)
     return json({ raporlar: idx.raporlar, toplam: idx.raporlar.length })
   }
   const r = (await kv.get(k.kopya(u, id))) as RaporKopyasi | null

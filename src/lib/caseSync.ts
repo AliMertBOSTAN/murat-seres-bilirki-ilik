@@ -19,10 +19,13 @@ import { getCaseRow, listCases, saveCase } from '@/store/db'
 import { download } from '@/lib/io'
 import { ozetHash, esitlenebilir, type DosyaEsitleme, type SunucuSatir } from './caseSyncMerge'
 import { sunucuEkleriniSil } from './ekDepo'
+import { acikEkRapor } from './dosyaDurumu'
 
 const API = '/api/cases'
 /** Yerel dosya listesi toplu değişti (yedekten yükleme) — liste bileşeni yeniden okur. */
 export const DOSYALAR_DEGISTI = 'seres-dosyalar-degisti'
+/** Sunucu, kaydedilen dosyanın aşama geçmişini değiştirdi (ek rapor isteği eklendi, yetkisiz aşama atıldı); açık dosya da güncellensin */
+export const SUREC_DEGISTI = 'seres-surec-degisti'
 const ERTELEME_MS = 3000
 const GERI_CEKILME = [5_000, 15_000, 30_000, 60_000, 120_000, 300_000]
 
@@ -138,9 +141,19 @@ export async function kuyruguIsle(): Promise<void> {
         // Yükleme sürerken yeni bir değişiklik kaydedildiyse dosya kuyrukta kalır (yeni base ile)
         const simdi = await getCaseRow(id)
         const ayni = !simdi || ozetHash(JSON.stringify(simdi.data)) === h
-        durumGuncelle(id, (d) => ({ base: updatedAt, hash: h, dirty: !ayni, dirtySince: ayni ? undefined : d.dirtySince }))
+        let hash = h, sonHal = simdi?.data ?? row.data
+        if (simdi && r.j.surec !== undefined) {
+          const surec = r.j.surec ?? undefined
+          sonHal = { ...simdi.data, surec }
+          await saveCase(sonHal, o.username)
+          if (ayni) hash = ozetHash(JSON.stringify((await getCaseRow(id))?.data ?? simdi.data))
+          try { window.dispatchEvent(new CustomEvent(SUREC_DEGISTI, { detail: { id, surec } })) } catch { /* tarayıcı dışı */ }
+        }
+        durumGuncelle(id, (d) => ({ base: updatedAt, hash, dirty: !ayni, dirtySince: ayni ? undefined : d.dirtySince }))
         if (!ayni) planla()
-        sunucuSatiri({ id, title: row.title, updatedAt, size: Number(r.j.size ?? 0) }, id)
+        // Rozetler liste yeniden okunana kadar kaybolmasın
+        const atama = useCaseSyncStore.getState().sunucu?.find((x) => x.id === id)?.atama, ekRapor = acikEkRapor(sonHal)?.tarih
+        sunucuSatiri({ id, title: row.title, updatedAt, size: Number(r.j.size ?? 0), ...(atama ? { atama } : {}), ...(ekRapor ? { ekRapor } : {}) }, id)
         useCaseSyncStore.setState({ sonBasari: new Date().toISOString() })
         kaydiYaz()
       } else if (r.status === 409) {

@@ -9,7 +9,7 @@ export { DEMO_USERS } from '@/lib/central'
  * `rol`: test kullanıcısının görevi ('personel' rapor yazdıramaz); yoksa 'bilirkisi'.
  * `kalanPdf`: kalan rapor çıktısı hakkı (null / yok = sınırsız). Sunucudaki `auth-me` ile tazelenir.
  */
-export interface AuthUser { username: string; role: UserRole; token: string; loginAt: string; rol?: KullaniciRolu; kalanPdf?: number | null; pdfSiniri?: number | null; bitis?: string | null; kalanGun?: number | null; pdfCount?: number | null; test?: boolean }
+export interface AuthUser { username: string; role: UserRole; token: string; loginAt: string; rol?: KullaniciRolu; kalanPdf?: number | null; pdfSiniri?: number | null; bitis?: string | null; kalanGun?: number | null; pdfCount?: number | null; test?: boolean; /** Hakim / hakime hesabının mahkemesi */ mahkeme?: string }
 
 interface AuthStore {
   user: AuthUser | null
@@ -37,7 +37,7 @@ export const useAuthStore = create<AuthStore>()(
       login: async (username, password) => {
         const r = await loginRequest(username, password)
         if (!r) return false
-        set({ cikisNedeni: null, bekleyenCikis: null, user: { username: r.username, role: r.role, token: r.token, loginAt: new Date().toISOString(), rol: r.rol ?? 'bilirkisi', kalanPdf: r.kalanPdf ?? null, pdfSiniri: r.pdfSiniri ?? null, test: r.test === true } })
+        set({ cikisNedeni: null, bekleyenCikis: null, user: { username: r.username, role: r.role, token: r.token, loginAt: new Date().toISOString(), rol: r.rol ?? 'bilirkisi', kalanPdf: r.kalanPdf ?? null, pdfSiniri: r.pdfSiniri ?? null, test: r.test === true, mahkeme: r.mahkeme } })
         return true
       },
       logout: (neden = null) => {

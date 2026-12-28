@@ -9,19 +9,25 @@ import { Link } from 'react-router-dom'
 import { cihazKimligi, kullaniciDuzenle, kullaniciEkleSinirli, kullanicilariGetir, kullaniciSil, type GirisKaydi, type KullaniciRolu, type KullaniciSatiri, type KullaniciSinirlari, type SilinenKullanici } from '@/lib/central'
 import { kullaniciRaporlari, raporNoMetni, type RaporKaydi } from '@/lib/raporKayitlari'
 import { Badge, Field, Select, TextInput } from '@/ui/primitives'
+import { useSettingsStore } from '@/store/settingsStore'
+import { listItems } from '@/content'
+import { ILLER } from '@/data/reference'
+import { AramaliSecim } from '@/ui/AramaliSecim'
+import { bagAdi } from '@/lib/mahkemeAdi'
 import { atamaDurumu, tumAtamalar, type Kutuk } from '@/lib/atama'
 
 const tarih = (s: string | null) => (s ? new Date(s).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }) : '—')
 const gunTarih = (s: string) => new Date(`${s}T12:00:00`).toLocaleDateString('tr-TR')
-const ROL_SECENEK = [{ value: 'bilirkisi', label: 'Bilirkişi (tam kullanıcı)' }, { value: 'veri-girisi', label: 'Trafik Memuru (kaza tutanağını girer ve yazdırır, dosyayı bilirkişiye atar)' }]
+const ROL_SECENEK = [{ value: 'bilirkisi', label: 'Bilirkişi (tam kullanıcı)' }, { value: 'veri-girisi', label: 'Trafik Memuru (kaza tutanağını girer ve yazdırır, dosyayı bilirkişiye atar)' }, { value: 'hakim', label: 'Hakim / Hakime (kendi mahkemesine sunulan raporları okur, ek rapor ister)' }]
 /** Eski rol: yalnız bu rolü taşıyan hesabın düzenleme formunda görünür (docs/aktorler-ve-dosya-asamalari.md) */
 const PERSONEL_SECENEK = { value: 'personel', label: 'Personel (eski rol: analiz eder, yalnız kaza tutanağı çıktısı alır)' }
-const ROL_ROZET: Record<KullaniciRolu, { metin: string; ton: 'altin' | 'cam' | 'yesil' }> = { bilirkisi: { metin: 'bilirkişi', ton: 'cam' }, personel: { metin: 'personel', ton: 'altin' }, 'veri-girisi': { metin: 'trafik memuru', ton: 'yesil' } }
+const ROL_ROZET: Record<KullaniciRolu, { metin: string; ton: 'altin' | 'cam' | 'yesil' | 'lacivert' }> = { bilirkisi: { metin: 'bilirkişi', ton: 'cam' }, personel: { metin: 'personel', ton: 'altin' }, 'veri-girisi': { metin: 'trafik memuru', ton: 'yesil' }, hakim: { metin: 'hakim / hakime', ton: 'lacivert' } }
 /** Form: boş metin = sınırsız / süresiz */
-interface SinirFormu { bitis: string; pdfSiniri: string; rol: KullaniciRolu; pasif: boolean; note: string }
-const bosSinir: SinirFormu = { bitis: '', pdfSiniri: '', rol: 'bilirkisi', pasif: false, note: '' }
-const formdan = (f: SinirFormu): KullaniciSinirlari => ({ bitis: f.bitis || null, pdfSiniri: f.pdfSiniri.trim() === '' ? null : Number(f.pdfSiniri), rol: f.rol, pasif: f.pasif, note: f.note })
-const satirdan = (u: KullaniciSatiri): SinirFormu => ({ bitis: u.bitis ?? '', pdfSiniri: u.pdfSiniri == null ? '' : String(u.pdfSiniri), rol: u.yetki === 'personel' || u.yetki === 'veri-girisi' ? u.yetki : 'bilirkisi', pasif: !!u.pasif, note: u.note ?? '' })
+interface SinirFormu { bitis: string; pdfSiniri: string; rol: KullaniciRolu; pasif: boolean; note: string; mahkemeIl: string; mahkemeNo: string; mahkemeAd: string }
+const bosSinir: SinirFormu = { bitis: '', pdfSiniri: '', rol: 'bilirkisi', pasif: false, note: '', mahkemeIl: '', mahkemeNo: '', mahkemeAd: '' }
+const formdan = (f: SinirFormu): KullaniciSinirlari => ({ bitis: f.bitis || null, pdfSiniri: f.pdfSiniri.trim() === '' ? null : Number(f.pdfSiniri), rol: f.rol, pasif: f.pasif, note: f.note, ...(f.rol === 'hakim' ? { mahkeme: { il: f.mahkemeIl, ad: f.mahkemeAd, ...(f.mahkemeNo.trim() ? { no: Number(f.mahkemeNo) } : {}) } } : {}) })
+const mahkemeEksik = (f: SinirFormu) => f.rol === 'hakim' && (!f.mahkemeIl || !f.mahkemeAd)
+const satirdan = (u: KullaniciSatiri): SinirFormu => ({ bitis: u.bitis ?? '', pdfSiniri: u.pdfSiniri == null ? '' : String(u.pdfSiniri), rol: u.yetki === 'personel' || u.yetki === 'veri-girisi' || u.yetki === 'hakim' ? u.yetki : 'bilirkisi', pasif: !!u.pasif, note: u.note ?? '', mahkemeIl: u.mahkeme?.il ?? '', mahkemeNo: u.mahkeme?.no ? String(u.mahkeme.no) : '', mahkemeAd: u.mahkeme?.ad ?? '' })
 
 export function KullanicilarPanel({ token }: { token: string }) {
   const [users, setUsers] = useState<KullaniciSatiri[] | null>(null)
@@ -77,8 +83,9 @@ export function KullanicilarPanel({ token }: { token: string }) {
           </div>
           <div className="grid gap-3 sm:grid-cols-[1fr_1fr_1.4fr_auto] sm:items-end">
             <SinirAlanlari f={form} set={(p) => setForm({ ...form, ...p })} onek="Yeni" />
-            <button type="submit" className="btn-primary" disabled={mesgul || !form.username.trim() || form.password.length < 6}>{mesgul ? 'Ekleniyor…' : 'Ekle'}</button>
+            <button type="submit" className="btn-primary sm:justify-self-start" disabled={mesgul || !form.username.trim() || form.password.length < 6 || mahkemeEksik(form)}>{mesgul ? 'Ekleniyor…' : 'Ekle'}</button>
           </div>
+          <MahkemeAlanlari f={form} set={(p) => setForm({ ...form, ...p })} onek="Yeni" />
         </form>
         <p className="mt-1 text-[11px] text-gri">Kullanıcı adı: küçük harf, rakam, nokta, tire, alt çizgi (3–32 karakter, Türkçe karakter yok).</p>
         {bilgi && <div className="mt-2 rounded bg-camgobegi-100 px-3 py-2 text-sm text-lacivert">{bilgi}</div>}
@@ -97,7 +104,7 @@ export function KullanicilarPanel({ token }: { token: string }) {
               {users.map((u) => (
                 <Fragment key={u.username}>
                 <tr className={`border-t border-krem-200 align-top ${u.pasif ? 'opacity-70' : ''}`} data-kullanici={u.username}>
-                  <td className="py-1.5"><b>{u.username}</b>{u.note && <div className="text-[11px] text-gri">{u.note}</div>}</td>
+                  <td className="py-1.5"><b>{u.username}</b>{u.mahkeme && <div className="text-[11px]">{bagAdi(u.mahkeme)}</div>}{u.note && <div className="text-[11px] text-gri">{u.note}</div>}</td>
                   <td data-rol>{u.yerlesik ? <Badge tone="lacivert">{u.rol === 'admin' ? 'yönetici' : 'bilirkişi'} · yerleşik</Badge> : <span className="flex flex-wrap gap-1">{(() => { const r = ROL_ROZET[(u.yetki === 'yonetici' ? undefined : u.yetki) ?? 'bilirkisi'] ?? ROL_ROZET.bilirkisi; return <Badge tone={r.ton}>{r.metin}</Badge> })()}<Badge tone="gri">test</Badge></span>}</td>
                   <td data-durum>{u.yerlesik ? <span className="text-xs text-gri">—</span> : u.pasif ? <PasifDurumu u={u} /> : u.kalanGun === 0 ? <Badge tone="kirmizi">süresi doldu</Badge> : <Badge tone="yesil">aktif</Badge>}</td>
                   <td className="text-xs" data-sure>{u.yerlesik || !u.bitis ? <span className="text-gri">süresiz</span> : u.kalanGun === 0 ? <span className="font-semibold text-red-700" title={`Son gün: ${gunTarih(u.bitis)}`}>doldu</span> : <span className={u.kalanGun != null && u.kalanGun <= 7 ? 'font-semibold text-amber-700' : ''} title={`Son gün: ${gunTarih(u.bitis)}`}>{u.kalanGun} gün kaldı<div className="text-[11px] text-gri">son gün {gunTarih(u.bitis)}</div></span>}</td>
@@ -176,9 +183,25 @@ function SinirAlanlari({ f, set, onek, eskiPersonel }: { f: SinirFormu; set: (p:
           {f.bitis && <button type="button" className="btn-ghost !px-2 !py-0.5 text-[11px]" onClick={() => set({ bitis: '' })}>süresiz</button>}
         </div>
       </Field>
-      <Field label="PDF sınırı (boş = sınırsız)"><TextInput type="number" min={0} step={1} value={f.pdfSiniri} onChange={(v) => set({ pdfSiniri: v })} placeholder="sınırsız" aria-label={`${onek} PDF sınırı`} /></Field>
+      {f.rol !== 'hakim' && <Field label="PDF sınırı (boş = sınırsız)"><TextInput type="number" min={0} step={1} value={f.pdfSiniri} onChange={(v) => set({ pdfSiniri: v })} placeholder="sınırsız" aria-label={`${onek} PDF sınırı`} /></Field>}
       <Field label="Rol"><Select options={eskiPersonel ? [...ROL_SECENEK, PERSONEL_SECENEK] : ROL_SECENEK} value={f.rol} onChange={(v) => set({ rol: (v || 'bilirkisi') as KullaniciRolu })} placeholder="— rol —" aria-label={`${onek} rol`} /></Field>
     </>
+  )
+}
+
+/** Hakim / hakime hesabının mahkemesi: yalnız bu mahkeme adıyla sunulan raporlar görünür */
+function MahkemeAlanlari({ f, set, onek }: { f: SinirFormu; set: (p: Partial<SinirFormu>) => void; onek: string }) {
+  const listeler = useSettingsStore((s) => s.settings.listOverrides)
+  if (f.rol !== 'hakim') return null
+  return (
+    <div data-testid="mahkeme-alanlari">
+      <div className="grid gap-3 sm:grid-cols-[1fr_7rem_2fr] sm:items-end">
+        <Field label="Mahkemenin ili"><AramaliSecim options={ILLER} value={f.mahkemeIl} onChange={(v) => set({ mahkemeIl: v })} placeholder="İl yazın / seçin" aria-label={`${onek} mahkemenin ili`} /></Field>
+        <Field label="Mahkeme no"><TextInput type="number" min={1} step={1} value={f.mahkemeNo} onChange={(v) => set({ mahkemeNo: v })} aria-label={`${onek} mahkeme no`} /></Field>
+        <Field label="Mahkeme"><Select options={listItems('mahkeme', listeler)} value={f.mahkemeAd} onChange={(v) => set({ mahkemeAd: v })} aria-label={`${onek} mahkeme`} /></Field>
+      </div>
+      <p className="mt-1 text-[11px] text-gri">Hesap yalnız bu mahkemeye sunulan raporları görür. İl, no ve ad, dosyanın Giriş ve Kapak sayfasındakiyle aynı olmalıdır; mahkemenin numarası yoksa boş bırakın.</p>
+    </div>
   )
 }
 
@@ -197,6 +220,7 @@ function DuzenFormu({ u, onKaydet, onSifirla, onVazgec }: { u: KullaniciSatiri; 
       <div className="grid gap-3 sm:grid-cols-3 sm:items-end">
         <SinirAlanlari f={f} set={(p) => setF({ ...f, ...p })} onek={u.username} eskiPersonel={u.yetki === 'personel'} />
       </div>
+      <MahkemeAlanlari f={f} set={(p) => setF({ ...f, ...p })} onek={u.username} />
       <div className="grid gap-3 sm:grid-cols-[1.4fr_1fr_auto] sm:items-end">
         <Field label="Not"><TextInput value={f.note} onChange={(v) => setF({ ...f, note: v })} aria-label={`${u.username} not`} /></Field>
         <Field label="Yeni parola (boş = değişmez)"><TextInput type="text" value={parola} onChange={setParola} autoComplete="new-password" aria-label={`${u.username} yeni parola`} /></Field>
@@ -204,7 +228,7 @@ function DuzenFormu({ u, onKaydet, onSifirla, onVazgec }: { u: KullaniciSatiri; 
       </div>
       {u.pasif && u.pasifNedeni === 'pdf-siniri' && <p className="text-xs text-bronz" data-otomatik-pasif>Bu hesap son rapor hakkını kullandığı için kendiliğinden pasif oldu. PDF sınırını kullanımın ({u.pdfCount + (u.docxCount ?? 0)}) üstüne çıkarırsanız, sınırı kaldırırsanız ya da sayacı sıfırlarsanız hesap kendiliğinden aktifleşir. Elle verilen pasif böyle kalkmaz.</p>}
       <div className="flex flex-wrap items-center gap-2">
-        <button type="submit" className="btn-primary !py-1 text-xs" disabled={mesgul || (parola !== '' && parola.length < 6)}>{mesgul ? 'Kaydediliyor…' : 'Kaydet'}</button>
+        <button type="submit" className="btn-primary !py-1 text-xs" disabled={mesgul || (parola !== '' && parola.length < 6) || mahkemeEksik(f)}>{mesgul ? 'Kaydediliyor…' : 'Kaydet'}</button>
         <button type="button" className="btn-outline !py-1 text-xs" onClick={onSifirla} data-sifirla>PDF sayacını sıfırla ({u.pdfCount + (u.docxCount ?? 0)})</button>
         <button type="button" className="btn-ghost !py-1 text-xs" onClick={onVazgec}>Vazgeç</button>
         {parola !== '' && parola.length < 6 && <span className="text-xs text-amber-700">Parola en az 6 karakter.</span>}

@@ -13,6 +13,7 @@ import { KAVSAK_VARSAYILAN, mergeKavsakAyar, type KavsakAyar } from '@/modules/k
 import { IZ_VARSAYILAN, izAyarBirlestir, type IzAyar } from '@/modules/iz-analizi/ayar'
 import { IR_VARSAYILAN, mergeIrAyar, type IstatistikRiskAyar } from '@/modules/istatistik-risk/ayar'
 import { ILETISIM_VARSAYILAN, iletisimBirlestir, type IletisimAyar } from '@/lib/iletisim'
+import { SORGU_VARSAYILAN, sorguAyarBirlestir, type SorguAyar } from '@/lib/sorguOrtak'
 import { ADRES_AYAR_VARSAYILAN, adresAyarBirlestir, type AdresAyar } from '@/engine/adres'
 
 /** Bir yayın kaydı. `changes`: o yayında değişen alanlar ve yöneticinin her biri için yazdığı not. */
@@ -71,6 +72,8 @@ export interface Settings {
   istatistikRisk: IstatistikRiskAyar
   /** Giriş ekranındaki WhatsApp iletişimi (telefon + hazır mesajlar); yayınlanınca oturumsuz giriş ekranına da yansır. */
   iletisim: IletisimAyar
+  /** Vatandaş sorgu sayfası; yayımlanana kadar kapalı, sunucu yayımlı değeri uygular (_sorguCore.ts) */
+  vatandasSorgu: SorguAyar
   /** Kaza yeri adresi ve konum: çevrimiçi adres arama (Nominatim) izni. Varsayılan kapalı (engine/adres.ts › AdresAyar). */
   adres: AdresAyar
   /** Kayıtlı ayarların gördüğü modüller: sonradan eklenen hazır modül, eski ayarlarda kendiliğinden açılır (yönetici kapatmışsa kapalı kalır). */
@@ -107,7 +110,7 @@ export const DEFAULT_SETTINGS: Settings = {
   summaryScope: 'all', showDrafts: false, showLegacy: false, showExcelRefs: false, entityLimit: 6, enabledModules: [...VARSAYILAN_MODULLER], knownModules: [...VARSAYILAN_MODULLER], gfh: GFH_VARSAYILAN, sorumluluk: SORUMLULUK_VARSAYILAN, istatistikRisk: IR_VARSAYILAN, iz: IZ_VARSAYILAN, kavsak: KAVSAK_VARSAYILAN, kacinmaEslesme: {}, ayna: AYNA_VARSAYILAN, iletisim: ILETISIM_VARSAYILAN, adres: ADRES_AYAR_VARSAYILAN,
   reportAranmadi: 'tam', reportShowDrafts: false, numberingScheme: 'v1',
   hasar: {}, kurumTespit: {},
-  elleEklenenler: 'ortak',
+  elleEklenenler: 'ortak', vatandasSorgu: SORGU_VARSAYILAN,
   duzeltmeler: { siklikEslemesi: false, kacinmaCarpan: false, kurumAnlam: false, rkEtiket: false, ekDosyaIncelemeDurumu: false },
   gunes: { thetaBands: [{ max: 5, sinif: 'Tam körlük', K: 0.1 }, { max: 10, sinif: 'Çok yüksek', K: 0.4 }, { max: 20, sinif: 'Yüksek', K: 0.6 }, { max: 45, sinif: 'Orta', K: 0.8 }, { max: 180, sinif: 'Düşük/önemsiz', K: 1 }],
     varsayilanReaksiyon: 1.5, varsayilanPitch: 0, varsayilanUtcOfset: 3, oneriEslemesi: { 'Tam körlük': 'Yetersiz', 'Çok yüksek': 'Yetersiz', 'Yüksek': 'Belirsiz', 'Orta': 'Yeterli', 'Düşük/önemsiz': 'Yeterli' } },
@@ -141,6 +144,7 @@ export function mergeSettings(partial: Partial<Settings> | null | undefined): Se
     kacinmaEslesme: p.kacinmaEslesme ?? {},
     iletisim: iletisimBirlestir(p.iletisim),
     adres: adresAyarBirlestir(p.adres),
+    vatandasSorgu: sorguAyarBirlestir(p.vatandasSorgu),
     // Yeni eklenen modüller: kayıtlı ayar onları hiç görmediyse aç
     enabledModules: [...(p.enabledModules ?? DEFAULT_SETTINGS.enabledModules), ...VARSAYILAN_MODULLER.filter((m) => p.enabledModules && !(p.knownModules ?? ESKI_MODULLER).includes(m) && !p.enabledModules.includes(m))],
     knownModules: [...VARSAYILAN_MODULLER],

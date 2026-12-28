@@ -1,10 +1,11 @@
-import { useState, type FormEvent } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
 import * as merkez from '@/lib/central'
 import { Field, TextInput } from '@/ui/primitives'
 import { WhatsappIletisim, useIletisim } from '@/ui/WhatsappIletisim'
 import { hesapEngeliMi } from '@/lib/iletisim'
+import { sorguHizmeti, SORGU_YOLU } from '@/lib/sorguIstemci'
 
 /** Tam ekran giriş kapısı: krem zemin, ortada kart, SB logosu üstte, TÜBİR altta. */
 export function LoginPage() {
@@ -18,6 +19,8 @@ export function LoginPage() {
   const cikisNedeni = useAuthStore((s) => s.cikisNedeni)
   const [err, setErr] = useState<string | null>(null)
   const iletisim = useIletisim()
+  const [sorgu, setSorgu] = useState(false)
+  useEffect(() => { void sorguHizmeti().then((r) => setSorgu(r.ok && r.veri.acik)) }, [])
   // Pasif / süresi dolmuş / PDF hakkı bitmiş hesap: hatanın yanında "yeniden etkinleştir" iletişimi
   const engelli = hesapEngeliMi(err ?? cikisNedeni)
   const from = (loc.state as { from?: string } | null)?.from
@@ -57,6 +60,7 @@ export function LoginPage() {
             {engelli && <WhatsappIletisim ayar={iletisim} tur="yeniden" className="rounded-md border border-altin/50 bg-altin-100/60 px-3 py-3" />}
             <button type="submit" className="btn-primary w-full justify-center" disabled={busy}>{busy ? 'Doğrulanıyor…' : 'Giriş'}</button>
           </form>
+          {sorgu && <p className="border-t border-krem-200 px-5 py-4 text-center text-sm"><Link to={SORGU_YOLU} className="font-semibold text-lacivert underline underline-offset-2">Sorgu kodunuz varsa kazanızın durumunu görün</Link></p>}
           {!engelli && <WhatsappIletisim ayar={iletisim} className="border-t border-krem-200 bg-kagit px-5 py-5 sm:px-8" />}
           <div className="flex items-center justify-center gap-2 border-t border-krem-200 bg-krem/60 px-8 py-3">
             <img src="/brand/tubir.png" alt="TÜBİR" className="h-9 w-auto object-contain" />

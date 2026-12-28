@@ -16,6 +16,8 @@ export function AramaliSecim({ options, value, onChange, serbest = false, placeh
   const [acik, setAcik] = useState(false)
   const [vurgu, setVurgu] = useState(0)
   const odak = useRef(false)
+  /** Kullanıcı listede ok tuşuyla ya da fareyle gezindi mi; gezinmediyse Enter tam yazılan seçeneği alır (yazı değere eşitlenince liste yeniden tümüyle açılır) */
+  const gezindi = useRef(false)
   const liste = useRef<HTMLUListElement>(null)
   useEffect(() => { if (!odak.current) setMetin(value ?? '') }, [value])
   const sorgu = metin === (value ?? '') ? '' : metin
@@ -24,7 +26,7 @@ export function AramaliSecim({ options, value, onChange, serbest = false, placeh
 
   const sec = (v: string) => { setMetin(v); onChange(v); setAcik(false) }
   const yaz = (t: string) => {
-    setMetin(t); setAcik(true); setVurgu(0)
+    setMetin(t); setAcik(true); setVurgu(0); gezindi.current = false
     if (serbest) { onChange(t); return }
     if (t.trim() === '') { onChange(''); return }
     const m = secenekEslestir(options, t)
@@ -46,9 +48,9 @@ export function AramaliSecim({ options, value, onChange, serbest = false, placeh
         }}
         onChange={(e) => yaz(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === 'ArrowDown') { e.preventDefault(); setAcik(true); setVurgu((v) => Math.min(v + 1, suzulmus.length - 1)) }
-          else if (e.key === 'ArrowUp') { e.preventDefault(); setVurgu((v) => Math.max(v - 1, 0)) }
-          else if (e.key === 'Enter' && acik && suzulmus[vurgu]) { e.preventDefault(); sec(suzulmus[vurgu]) }
+          if (e.key === 'ArrowDown') { e.preventDefault(); gezindi.current = true; setAcik(true); setVurgu((v) => Math.min(v + 1, suzulmus.length - 1)) }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); gezindi.current = true; setVurgu((v) => Math.max(v - 1, 0)) }
+          else if (e.key === 'Enter' && acik && suzulmus[vurgu]) { e.preventDefault(); sec((!gezindi.current && metin.trim() && secenekEslestir(options, metin)) || suzulmus[vurgu]) }
           else if (e.key === 'Escape') setAcik(false)
         }}
       />

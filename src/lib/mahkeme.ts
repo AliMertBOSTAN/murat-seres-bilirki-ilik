@@ -1,8 +1,7 @@
 import type { CaseData, DosyaTuru } from '@/model/case'
+import { mahkemeTamAdi } from './mahkemeAdi'
 
-/** Görevlendiren mahkemenin tam adı: "ANKARA 3 AĞIR CEZA MAHKEMESİ". İl seçilmemişse yazılmaz (kaza ilinden alınmaz). */
-export const mahkemeTamAdi = (d: CaseData['dosya'] | undefined): string =>
-  [String(d?.mahkemeIli ?? '').trim().toLocaleUpperCase('tr-TR'), d?.mahkemeNo, d?.mahkemeAdi].filter(Boolean).join(' ')
+export { mahkemeTamAdi }
 
 /** Kapak / rapor başlığı: mahkeme + rapor türü. "… İSTEMİ ÜZERİNE …" türleri çizgiyle ayrılır (yoksa "MAHKEMESİ MAHKEME İSTEMİ" okunur). */
 export const raporBasligi = (d: CaseData['dosya'] | undefined): string =>

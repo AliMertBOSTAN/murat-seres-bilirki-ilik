@@ -1,6 +1,7 @@
 /** Merkezi Ayarlar (Netlify Functions + Blobs) istemcisi. Çevrimdışı/yerel geliştirmede nazikçe düşer. */
 import type { Settings } from '@/store/settingsStore'
 import type { RaporIstegi, RaporIzniSonucu } from '@/lib/raporKayitlari'
+import type { MahkemeBagi } from '@/lib/mahkemeAdi'
 
 const base = '/api'
 
@@ -57,7 +58,7 @@ export async function pushCentralSettings(s: Settings, token: string): Promise<b
 
 /* ---------------- Kullanıcı girişi (iki rollü demo kapısı) ---------------- */
 export type UserRole = 'admin' | 'kullanici'
-export interface LoginResult { token: string; role: UserRole; username: string; rol?: KullaniciRolu; kalanPdf?: number | null; pdfSiniri?: number | null; test?: boolean }
+export interface LoginResult { token: string; role: UserRole; username: string; rol?: KullaniciRolu; kalanPdf?: number | null; pdfSiniri?: number | null; test?: boolean; /** Hakim / hakime hesabının mahkemesi */ mahkeme?: string }
 
 /** Çevrimdışı demo hesapları (Netlify Function erişilemezse). README › "Giriş ve roller". */
 export const DEMO_USERS: readonly { username: string; password: string; role: UserRole }[] = [
@@ -75,7 +76,7 @@ export async function loginRequest(username: string, password: string): Promise<
     if (r.status === 401 && isJson) { sonGirisHatasi = ((await r.json().catch(() => ({}))) as { error?: string }).error ?? null; return null }
     if (r.ok && isJson) {
       const j = (await r.json()) as Partial<LoginResult>
-      if (j.token && j.role && j.username) return { token: j.token, role: j.role, username: j.username, rol: j.rol, kalanPdf: j.kalanPdf, pdfSiniri: j.pdfSiniri, test: j.test }
+      if (j.token && j.role && j.username) return { token: j.token, role: j.role, username: j.username, rol: j.rol, kalanPdf: j.kalanPdf, pdfSiniri: j.pdfSiniri, test: j.test, mahkeme: j.mahkeme }
     }
   } catch { /* function yok (yerel statik önizleme) */ }
   const demo = DEMO_USERS.find((u) => u.username === uname && u.password === password)
@@ -94,7 +95,7 @@ export function cihazKimligi(): string | undefined {
 export interface GirisKaydi { at: string; ip: string | null; konum: string | null; cihaz: string; tarayici: string; cihazId: string | null }
 export interface KullaniciSatiri { username: string; rol: UserRole; yerlesik: boolean; createdAt: string | null; createdBy: string | null; note: string | null; lastLoginAt: string | null; pdfCount: number; lastPdfAt: string | null; girisler?: GirisKaydi[]; cihazSayisi?: number
   /** Sınırlar (eski sunucuda yok): yetki, son geçerli gün, kalan gün, PDF sınırı / kalan, pasif, DOCX sayısı */
-  yetki?: 'yonetici' | KullaniciRolu; bitis?: string | null; kalanGun?: number | null; pdfSiniri?: number | null; kalanPdf?: number | null; pasif?: boolean; docxCount?: number
+  yetki?: 'yonetici' | KullaniciRolu; mahkeme?: MahkemeBagi; bitis?: string | null; kalanGun?: number | null; pdfSiniri?: number | null; kalanPdf?: number | null; pasif?: boolean; docxCount?: number
   /** Pasifin nedeni: 'pdf-siniri' (son rapor hakkı kullanılınca otomatik) · 'yonetici' (elle); pasif değilse null */
   pasifNedeni?: 'pdf-siniri' | 'yonetici' | null; pasifTarihi?: string | null }
 /** Silinmiş test kullanıcısı: adı yeniden kullanılamaz, rapor kayıtları denetim için saklanır. */
@@ -133,16 +134,17 @@ export async function oturumGecerli(token: string): Promise<boolean> {
 /* ---------------- Test kullanıcısı sınırları: süre, PDF sınırı, pasif, rol ---------------- */
 /** 'bilirkisi': tam kullanıcı · 'personel': veri girer + analiz eder, raporu yazdıramaz / dışa aktaramaz ·
  *  'veri-girisi': yalnız veri girişi ve ekler; dosyayı bir bilirkişiye atar (analiz / rapor sayfaları kapalı; bkz. lib/yetki, lib/atama). */
-export type KullaniciRolu = 'bilirkisi' | 'personel' | 'veri-girisi'
+/** 'hakim': yalnız bağlı olduğu mahkemeye sunulan raporları okur (lib/mahkemeEkrani) */
+export type KullaniciRolu = 'bilirkisi' | 'personel' | 'veri-girisi' | 'hakim'
 /** Yönetici düzenlemesi: `bitis` / `pdfSiniri` için null sınırı kaldırır. */
-export interface KullaniciSinirlari { bitis?: string | null; pdfSiniri?: number | null; pasif?: boolean; rol?: KullaniciRolu; note?: string }
+export interface KullaniciSinirlari { bitis?: string | null; pdfSiniri?: number | null; pasif?: boolean; rol?: KullaniciRolu; mahkeme?: MahkemeBagi; note?: string }
 /** Son reddedilen girişin sunucu gerekçesi (ör. "Hesap pasif", "Hesabın süresi doldu"). */
 export let sonGirisHatasi: string | null = null
 export const kullaniciEkleSinirli = (token: string, username: string, password: string, s: KullaniciSinirlari) => kullaniciIstegi('POST', token, { username, password, ...s })
 export const kullaniciDuzenle = (token: string, username: string, d: KullaniciSinirlari & { yeniParola?: string; pdfSifirla?: boolean }) => kullaniciIstegi('PATCH', token, { username, ...d })
 
 /** `pdfCount`: kullanılan rapor çıktısı (PDF + DOCX); `test`: yönetici panelinden tanımlanan test kullanıcısı mı */
-export interface OturumBilgisi { rol: KullaniciRolu; kalanPdf: number | null; pdfSiniri: number | null; bitis: string | null; kalanGun: number | null; pdfCount?: number | null; test?: boolean }
+export interface OturumBilgisi { rol: KullaniciRolu; kalanPdf: number | null; pdfSiniri: number | null; bitis: string | null; kalanGun: number | null; pdfCount?: number | null; test?: boolean; mahkeme?: string }
 /** `auth-me`: `{gecerli:false, hata}` yalnız sunucu açıkça reddederse; sunucu yoksa `{gecerli:true}` (bilgi yok). */
 export async function oturumBilgisi(token: string): Promise<{ gecerli: boolean; hata?: string; bilgi?: OturumBilgisi }> {
   if (token.startsWith('local.')) return { gecerli: true }
@@ -152,7 +154,7 @@ export async function oturumBilgisi(token: string): Promise<{ gecerli: boolean; 
     const j = (await r.json()) as Partial<OturumBilgisi> & { error?: string }
     if (r.status === 401) return { gecerli: false, hata: j.error }
     if (!r.ok) return { gecerli: true }
-    return { gecerli: true, bilgi: { rol: j.rol ?? 'bilirkisi', kalanPdf: j.kalanPdf ?? null, pdfSiniri: j.pdfSiniri ?? null, bitis: j.bitis ?? null, kalanGun: j.kalanGun ?? null, pdfCount: j.pdfCount ?? null, test: j.test } }
+    return { gecerli: true, bilgi: { rol: j.rol ?? 'bilirkisi', kalanPdf: j.kalanPdf ?? null, pdfSiniri: j.pdfSiniri ?? null, bitis: j.bitis ?? null, kalanGun: j.kalanGun ?? null, pdfCount: j.pdfCount ?? null, test: j.test, mahkeme: j.mahkeme } }
   } catch { return { gecerli: true } }
 }
 

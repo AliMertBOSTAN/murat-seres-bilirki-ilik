@@ -11,6 +11,8 @@ export interface RehberAdimi {
   yol?: string
   /** Veri girişi rolünde ekranda olmayan yer: adım o role gösterilmez */
   veriGirisindeYok?: boolean
+  /** Vatandaş sorgu hizmeti kapalıyken ekranda olmayan yer: adım yalnız hizmet açıkken gösterilir */
+  sorguAcikken?: boolean
 }
 export interface RehberBolumu {
   id: string

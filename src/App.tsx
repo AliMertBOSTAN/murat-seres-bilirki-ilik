@@ -1,8 +1,12 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import { createBrowserRouter, Navigate, useParams } from 'react-router-dom'
 import { AppShell } from '@/layout/AppShell'
+import { HakimKabuk } from '@/layout/HakimKabuk'
+import { hakimMi } from '@/lib/yetki'
+import { useAuthStore } from '@/store/authStore'
 import { RequireAuth, RequireAdmin } from '@/layout/RequireAuth'
 import { LoginPage } from '@/pages/LoginPage'
+import { SORGU_YOLU } from '@/lib/sorguIstemci'
 import { GirisPage } from '@/pages/GirisPage'
 import { VeriPage } from '@/pages/VeriPage'
 import { AciklamalarPage } from '@/pages/AciklamalarPage'
@@ -29,13 +33,20 @@ const SistemIstatistikPage = L(() => import('@/pages/SistemIstatistikPage'), 'Si
 const HesabimPage = L(() => import('@/pages/HesabimPage'), 'HesabimPage')
 const RaporKaydiPage = L(() => import('@/pages/RaporKaydiPage'), 'RaporKaydiPage')
 
+const SorguPage = L(() => import('@/pages/SorguPage'), 'SorguPage')
+const MahkemePage = L(() => import('@/pages/MahkemePage'), 'MahkemePage')
+const MahkemeRaporPage = L(() => import('@/pages/MahkemeRaporPage'), 'MahkemeRaporPage')
+
+/** Hakim / hakime kendi çerçevesini görür; ötekilerin çerçevesi değişmez */
+function Kabuk() { const hakim = hakimMi(useAuthStore((s) => s.user)); return hakim ? <HakimKabuk /> : <AppShell /> }
 function GroupRoute({ group }: { group: string }) { return <FactorGroupPage group={group} /> }
 function ModuleRoute() { const { id } = useParams(); const m = MODULE_BY_ID.get(id ?? ''); return <ModulePage module={m} /> }
 
 export const router = createBrowserRouter([
   { path: '/giris', element: <LoginPage />, errorElement: <HataSayfasi /> },
+  { path: SORGU_YOLU, element: <Suspense fallback={null}><SorguPage /></Suspense>, errorElement: <HataSayfasi /> },
   {
-    path: '/', element: <RequireAuth><AppShell /></RequireAuth>, errorElement: <HataSayfasi />,
+    path: '/', element: <RequireAuth><Kabuk /></RequireAuth>, errorElement: <HataSayfasi />,
     children: [
       { index: true, element: <Navigate to="/dosya/giris" replace /> },
       { path: 'dosya/giris', element: <GirisPage /> },
@@ -69,6 +80,8 @@ export const router = createBrowserRouter([
       { path: 'modul/:id', element: <ModuleRoute /> },
       { path: 'bag-haritasi', element: <BagHaritasiPage /> },
       { path: 'rapor/onizleme', element: <RaporOnizlemePage /> },
+      { path: 'mahkeme', element: <MahkemePage /> },
+      { path: 'mahkeme/rapor/:sahip/:caseId', element: <MahkemeRaporPage /> },
       // Hesabım: bilgiler, rapor hakkı, üretilen raporlar; geçmiş raporun salt okunur kopyası
       { path: 'hesabim', element: <HesabimPage /> },
       { path: 'hesabim/rapor/:id', element: <RaporKaydiPage /> },

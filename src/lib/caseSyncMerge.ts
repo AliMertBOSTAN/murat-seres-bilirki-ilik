@@ -8,7 +8,7 @@ export const ESKI_BEKLEYEN_MS = 24 * 60 * 60 * 1000
 
 export interface YerelSatir { id: string; title: string; updatedAt: string; owner?: string }
 /** `atama`: veri girişi kullanıcısının bu kullanıcıya (bilirkişi) atadığı dosya (sunucu: _atamaCore.ts) */
-export interface SunucuSatir { id: string; title: string; updatedAt: string; size: number; deletedAt?: string; atama?: { atayan: string; atanmaTarihi: string; durum: 'atandi' | 'inceleniyor'; not?: string } }
+export interface SunucuSatir { id: string; title: string; updatedAt: string; size: number; deletedAt?: string; /** Mahkeme ek rapor istedi (tarih) */ ekRapor?: string; atama?: { atayan: string; atanmaTarihi: string; durum: 'atandi' | 'inceleniyor'; not?: string } }
 /** Dosya başına eşitleme kaydı (localStorage, kullanıcıya göre). `base`: en son eşitlenen sunucu sürümü (sunucunun updatedAt'i). */
 export interface DosyaEsitleme { base: string | null; hash?: string; dirty?: boolean; dirtySince?: string; conflict?: { serverUpdatedAt: string }; error?: string }
 

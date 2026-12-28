@@ -7,6 +7,7 @@ import { birlestir, copKutusu, sonYedek, uyarilar, type BirlesikSatir, type Sunu
 import { useAuthStore } from '@/store/authStore'
 import { veriGirisiMi } from '@/lib/yetki'
 import { atamaGoruldu } from '@/lib/atama'
+import { bekleyenGonderiler } from '@/lib/sorguIstemci'
 import { DOSYALAR_DEGISTI, cakismaCoz, geriYukle, indir, kaliciSil, listeyiYenile, sunucudanSil, tumunuJsonIndir, useCaseSyncStore, yenidenDene, yereldenSilindi, yukle, type CakismaSecimi } from '@/lib/caseSync'
 
 const ROZET: Record<SyncDurum, { metin: string; ton: 'gri' | 'altin' | 'cam' | 'kirmizi' | 'yesil'; title: string } | null> = {
@@ -31,6 +32,8 @@ export function KayitliDosyalar() {
   const [cop, setCop] = useState(false)
   const [mesaj, setMesaj] = useState<string | null>(null)
   const veriGirisi = veriGirisiMi(useAuthStore((s) => s.user))
+  const token = useAuthStore((s) => s.user?.token), [gelen, setGelen] = useState<Record<string, number>>({})
+  useEffect(() => { if (token && !veriGirisi) void bekleyenGonderiler(token).then((r) => setGelen(r.ok ? r.veri : {})) }, [token, veriGirisi])
   const yenile = () => void listCases().then(setYerel)
   useEffect(yenile, [c.updatedAt, durum])
   useEffect(() => { window.addEventListener(DOSYALAR_DEGISTI, yenile); return () => window.removeEventListener(DOSYALAR_DEGISTI, yenile) }, [])
@@ -96,6 +99,8 @@ export function KayitliDosyalar() {
           const rozet = sunucuVar || r.durum === 'bekliyor' || r.durum === 'cakisma' ? ROZET[r.durum] : null
           return (
             <li key={r.id} className={`rounded px-2 py-1 ${r.id === c.id ? 'bg-camgobegi-100' : 'hover:bg-krem'}`}>
+              {gelen[r.id] > 0 && <div className="mb-0.5"><Badge tone="cam" title="Dosyayı açın, Fotoğraflar ve Ekler sayfasındaki Taraf sorgusu bölümüne bakın."><span data-testid="taraftan-gelen">Taraftan gelen: {gelen[r.id]}</span></Badge></div>}
+              {r.sunucu?.ekRapor && <div className="mb-0.5"><Badge tone="altin" title={`Mahkeme ${zaman(r.sunucu.ekRapor)} tarihinde ek rapor istedi. Gerekçe: dosyayı açın, sağ üstteki dosya durumuna basın.`}><span data-testid="ek-rapor-rozeti">Ek rapor istendi</span></Badge></div>}
               <div className="flex items-center justify-between gap-2">
                 <button className="min-w-0 truncate text-left" onClick={() => void ac(r)} title={r.durum === 'sunucu' ? 'Sunucudan indirip aç' : undefined}>{r.title}<span className="block text-[10px] text-gri">{zaman(r.updatedAt)}</span></button>
                 <div className="flex shrink-0 items-center gap-1.5">

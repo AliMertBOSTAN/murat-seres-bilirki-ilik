@@ -24,11 +24,13 @@ import { bearer, issueToken, json, tokenPayload, verifyToken } from './_auth.ts'
 import type { KV } from './_settingsCore.ts'
 import { adAlani, type CasesKV } from './_casesCore.ts'
 import { tutanakMi } from '../../src/lib/raporTuru.ts'
+import { bagAdi, bagOku, type MahkemeBagi } from '../../src/lib/mahkemeAdi.ts'
 import { KOPYA_SINIRI, raporHazirla, raporKaydet, type RaporKaydi } from './_raporlarCore.ts'
 
 /** 'bilirkisi' tam kullanıcı · 'personel' veri girer + analiz eder, rapor çıktısı alamaz · 'veri-girisi' yalnız veri girer, ekleri yükler
- *  ve dosyayı bir bilirkişiye atar (analiz / rapor sayfaları kapalı, çıktı alamaz; bkz. _atamaCore.ts). */
-export type KullaniciRolu = 'bilirkisi' | 'personel' | 'veri-girisi'
+ *  ve dosyayı bir bilirkişiye atar (analiz / rapor sayfaları kapalı, çıktı alamaz; bkz. _atamaCore.ts) ·
+ *  'hakim' yalnız bağlı olduğu mahkemeye sunulan raporları okur ve ek rapor ister (_mahkemeCore.ts; öteki uçlar kapalı). */
+export type KullaniciRolu = 'bilirkisi' | 'personel' | 'veri-girisi' | 'hakim'
 /** Rapor çıktısı (PDF / DOCX) alamayan roller; yalnız kaza tutanağının çıktısını alabilirler (tutanakKopyasiMi) */
 export const CIKTI_ALAMAZ: readonly KullaniciRolu[] = ['personel', 'veri-girisi']
 /**
@@ -53,6 +55,8 @@ export interface TestUser {
   pasifTarihi?: string
   /** Yoksa 'bilirkisi'. */
   rol?: KullaniciRolu
+  /** Yalnız 'hakim' rolünde: bağlı olduğu mahkeme (zorunlu) */
+  mahkeme?: MahkemeBagi
 }
 export interface Stat { pdfCount: number; lastPdfAt?: string; docxCount?: number }
 /** Bir giriş kaydı. MAC adresi tarayıcıdan alınamaz; cihaz, tarayıcıda saklanan rastgele cihaz kimliğiyle ayırt edilir. */
@@ -87,7 +91,7 @@ const ITER = 100_000
 const enc = new TextEncoder()
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('')
 
-const ROLLER: readonly KullaniciRolu[] = ['bilirkisi', 'personel', 'veri-girisi']
+const ROLLER: readonly KullaniciRolu[] = ['bilirkisi', 'personel', 'veri-girisi', 'hakim']
 const TARIH = /^\d{4}-\d{2}-\d{2}$/
 const GUN = 86_400_000
 /** `bitis` gününün sonu (Türkiye saati, UTC+3). */
@@ -136,8 +140,13 @@ function sinirlariUygula(u: TestUser, b: Record<string, unknown>): string | null
     else { delete u.pasif; delete u.pasifNedeni; delete u.pasifTarihi }
   }
   if (b.rol !== undefined) {
-    if (!ROLLER.includes(b.rol as KullaniciRolu)) return 'Rol "bilirkisi", "personel" ya da "veri-girisi" olmalı.'
+    if (!ROLLER.includes(b.rol as KullaniciRolu)) return 'Rol "bilirkisi", "personel", "veri-girisi" ya da "hakim" olmalı.'
     u.rol = b.rol as KullaniciRolu
+  }
+  if (u.rol !== 'hakim') delete u.mahkeme
+  else {
+    if (b.mahkeme !== undefined) { const m = bagOku(b.mahkeme); if (m) u.mahkeme = m; else return 'Hakim / hakime hesabı için mahkemenin ilini ve adını seçin (no yalnız pozitif tam sayı olabilir).' }
+    if (!u.mahkeme) return 'Hakim / hakime hesabı bir mahkemeye bağlanmalı.'
   }
   if (b.note !== undefined) { const n = String(b.note ?? '').trim().slice(0, 200); if (n) u.note = n; else delete u.note }
   return null
@@ -205,7 +214,7 @@ export async function handleLogin(req: Request, kv: KV, s: Secrets, ist: Istemci
   await kv.set('doc', doc)
   const rol = u.rol ?? 'bilirkisi'
   const token = await issueToken(s.user, 12 * 60 * 60 * 1000, { sub: 'kullanici', role: 'kullanici', username: uname, test: true, rol })
-  return json({ token, role: 'kullanici', username: uname, test: true, rol, kalanPdf: kalanPdf(u, doc.stats[uname]), pdfSiniri: u.pdfSiniri ?? null, bitis: u.bitis ?? null, expiresIn: 43200 })
+  return json({ token, role: 'kullanici', username: uname, test: true, rol, ...(rol === 'hakim' ? { mahkeme: bagAdi(u.mahkeme) } : {}), kalanPdf: kalanPdf(u, doc.stats[uname]), pdfSiniri: u.pdfSiniri ?? null, bitis: u.bitis ?? null, expiresIn: 43200 })
 }
 
 /**
@@ -222,7 +231,7 @@ export async function handleMe(req: Request, kv: KV, s: Secrets): Promise<Respon
   const st = doc.stats[o.username]
   const engel = hesapEngeli(u, Date.now(), st)
   if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
-  return json({ ok: true, username: o.username, role: o.role, test: true, rol: u.rol ?? 'bilirkisi', kalanPdf: kalanPdf(u, st), pdfSiniri: u.pdfSiniri ?? null, pdfCount: kullanilan(st), bitis: u.bitis ?? null, kalanGun: kalanGun(u), createdAt: u.createdAt })
+  return json({ ok: true, username: o.username, role: o.role, test: true, rol: u.rol ?? 'bilirkisi', ...(u.rol === 'hakim' ? { mahkeme: bagAdi(u.mahkeme) } : {}), kalanPdf: kalanPdf(u, st), pdfSiniri: u.pdfSiniri ?? null, pdfCount: kullanilan(st), bitis: u.bitis ?? null, kalanGun: kalanGun(u), createdAt: u.createdAt })
 }
 
 /**
@@ -239,7 +248,7 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets, depolar: { r
   const satir = (username: string, rol: string, yerlesik: boolean, u?: TestUser) => ({
     username, rol, yerlesik, createdAt: u?.createdAt ?? null, createdBy: u?.createdBy ?? null, note: u?.note ?? null, lastLoginAt: u?.lastLoginAt ?? null,
     pdfCount: doc.stats[username]?.pdfCount ?? 0, lastPdfAt: doc.stats[username]?.lastPdfAt ?? null, docxCount: doc.stats[username]?.docxCount ?? 0,
-    yetki: rol === 'admin' ? 'yonetici' : (u?.rol ?? 'bilirkisi'), bitis: u?.bitis ?? null, kalanGun: u ? kalanGun(u) : null,
+    yetki: rol === 'admin' ? 'yonetici' : (u?.rol ?? 'bilirkisi'), ...(u?.mahkeme ? { mahkeme: u.mahkeme } : {}), bitis: u?.bitis ?? null, kalanGun: u ? kalanGun(u) : null,
     pdfSiniri: u?.pdfSiniri ?? null, kalanPdf: u ? kalanPdf(u, doc.stats[username]) : null, pasif: !!u?.pasif,
     pasifNedeni: u?.pasif ? (u.pasifNedeni ?? 'yonetici') : null, pasifTarihi: u?.pasif ? (u.pasifTarihi ?? null) : null,
     girisler: doc.girisler[username] ?? [],
@@ -256,7 +265,7 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets, depolar: { r
     if (!b.password || b.password.length < 6) return json({ error: 'Parola en az 6 karakter olmalı.' }, 400)
     const salt = hex(crypto.getRandomValues(new Uint8Array(16)).buffer)
     const yeni: TestUser = { username: uname, salt, hash: await ozet(b.password, salt), createdAt: new Date().toISOString(), createdBy: by }
-    const hata = sinirlariUygula(yeni, { bitis: b.bitis, pdfSiniri: b.pdfSiniri, pasif: b.pasif, rol: b.rol, note: b.note ?? '' })
+    const hata = sinirlariUygula(yeni, { bitis: b.bitis, pdfSiniri: b.pdfSiniri, pasif: b.pasif, rol: b.rol, mahkeme: b.mahkeme, note: b.note ?? '' })
     if (hata) return json({ error: hata }, 400)
     doc.users.push(yeni)
     await kv.set('doc', doc)
@@ -269,7 +278,7 @@ export async function handleUsers(req: Request, kv: KV, s: Secrets, depolar: { r
     const u = doc.users.find((x) => x.username === uname)
     if (!u) return json({ error: 'Kullanıcı yok.' }, 404)
     const kopya: TestUser = { ...u }
-    const hata = sinirlariUygula(kopya, { bitis: b.bitis, pdfSiniri: b.pdfSiniri, pasif: b.pasif, rol: b.rol, note: b.note })
+    const hata = sinirlariUygula(kopya, { bitis: b.bitis, pdfSiniri: b.pdfSiniri, pasif: b.pasif, rol: b.rol, mahkeme: b.mahkeme, note: b.note })
     if (hata) return json({ error: hata }, 400)
     if (b.yeniParola !== undefined && b.yeniParola !== null && b.yeniParola !== '') {
       if (typeof b.yeniParola !== 'string' || b.yeniParola.length < 6) return json({ error: 'Parola en az 6 karakter olmalı.' }, 400)
@@ -321,6 +330,7 @@ export async function handleUsage(req: Request, kv: KV, s: Secrets, raporKv?: Ca
     const engel = hesapEngeli(u, Date.now(), doc.stats[o.username])
     if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
     const rol = u.rol ?? 'bilirkisi'
+    if (rol === 'hakim') return json({ error: 'Hakim / hakime hesabı rapor üretmez; sunulan raporun suretini alır.', kod: 'hakim' }, 403)
     if (CIKTI_ALAMAZ.includes(rol) && !(raporKv && tutanakKopyasiMi(b.snapshot))) return json({ error: rol === 'veri-girisi' ? 'Trafik memuru yalnız kaza tutanağının çıktısını alabilir; rapor için dosyayı bir bilirkişiye atayın.' : 'Personel rolü yalnız kaza tutanağının çıktısını alabilir; raporu yazdıramaz / dışa aktaramaz.', kod: rol, kalanPdf: 0 }, 403)
     if (kalanPdf(u, doc.stats[o.username]) === 0) return json({ error: `PDF sınırına ulaşıldı (${u.pdfSiniri} rapor). Yöneticiyle görüşün.`, kod: 'sinir', kalanPdf: 0 }, 403)
   }
@@ -362,14 +372,16 @@ async function kayitlariVar(uname: string, d: { raporKv?: CasesKV; casesKv?: Cas
 }
 
 /** Geçerli oturum + silinmiş test kullanıcısı denetimi (kullanıcı deposu verilirse). Diğer çekirdekler için (_casesCore).
- *  Test kullanıcısında `rol` da döner ('bilirkisi' | 'personel'). */
-export async function aktifOturum(req: Request, s: Secrets, usersKv?: KV): Promise<{ username: string; role: string; test?: boolean; rol?: KullaniciRolu } | null> {
+ *  Test kullanıcısında `rol` da döner. Hakim / hakime hesabı yalnız `hakim: true` diyen uçta geçerlidir: dosya, ek, atama, rapor kütüğü ve
+ *  istatistik uçları ona kendiliğinden kapalıdır. */
+export async function aktifOturum(req: Request, s: Secrets, usersKv?: KV, izin: { hakim?: boolean } = {}): Promise<{ username: string; role: string; test?: boolean; rol?: KullaniciRolu; mahkeme?: string } | null> {
   // Bozuk biçimli token (base64 değil) verifyToken'da istisna atar → yetkisiz say
   const o = await oturum(req, s).catch(() => null)
   if (!o) return null
   if (o.test && usersKv) {
     const u = (await oku(usersKv)).users.find((x) => x.username === o.username)
     if (!u || hesapEngeli(u)) return null // silinmiş, pasif ya da süresi dolmuş test kullanıcısı
+    if (u.rol === 'hakim') return izin.hakim ? { ...o, rol: 'hakim', mahkeme: bagAdi(u.mahkeme) } : null
     return { ...o, rol: u.rol ?? 'bilirkisi' }
   }
   return o

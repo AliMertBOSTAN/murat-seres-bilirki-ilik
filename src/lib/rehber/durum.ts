@@ -40,10 +40,10 @@ type Ayarlar = ReturnType<typeof useSettingsStore.getState>['settings']
 type Kim = { role?: UserRole; rol?: KullaniciRolu } | null | undefined
 
 /** Kullanıcının rolüne ve açık modüllere göre gösterilecek bölümler */
-export function gorunenBolumler(hepsi: RehberBolumu[], user: Kim, acikModuller: string[], tutanak = false): RehberBolumu[] {
+export function gorunenBolumler(hepsi: RehberBolumu[], user: Kim, acikModuller: string[], tutanak = false, sorgu = false): RehberBolumu[] {
   return hepsi.filter((b) => (!tutanak || tutanakYoluAcik(b.yol.split('#')[0])) && yolIzinli(user, b.yol.split('#')[0], tutanak) && (!b.modul || acikModuller.includes(b.modul))
     && (b.yalniz === 'yonetici' ? user?.role === 'admin' : b.yalniz === 'veri-girisi' ? veriGirisiMi(user) : true))
-    .map((b) => (veriGirisiMi(user) ? { ...b, adimlar: b.adimlar.filter((a) => !a.veriGirisindeYok) } : b))
+    .map((b) => ({ ...b, adimlar: b.adimlar.filter((a) => !(a.veriGirisindeYok && veriGirisiMi(user)) && (!a.sorguAcikken || (sorgu && !tutanak && user?.rol !== 'personel'))) }))
 }
 
 const SABIT: Record<string, string> = {

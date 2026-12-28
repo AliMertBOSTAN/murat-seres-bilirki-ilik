@@ -8,7 +8,7 @@
 import { tutanakMi } from './raporTuru.ts'
 
 export type Asama = 'veri' | 'tutanak' | 'inceleme' | 'hazir' | 'mahkemede' | 'ek-rapor'
-export interface SurecKaydi { asama: Asama; tarih: string; kim?: string }
+export interface SurecKaydi { asama: Asama; tarih: string; kim?: string; /** Hakimin ek rapor gerekçesi; yalnız sunucu yazar (_mahkemeCore.ts) */ not?: string }
 /** Eskiden yeniye; son kayıt geçerli aşamadır */
 export interface Surec { gecmis: SurecKaydi[] }
 
@@ -38,14 +38,44 @@ export function dosyaAsamasi(c: Dosya): { asama: Asama; tarih?: string; otomatik
 }
 /** Aşamaya en son ne zaman geçildi */
 export const asamaTarihi = (c: Dosya, id: Asama): string | undefined => gecmisi(c).findLast((k) => k.asama === id)?.tarih ?? (id === 'inceleme' ? (c as Ekler).atama?.atanmaTarihi : undefined)
-export const asamayaAl = (c: Dosya, asama: Asama, kim?: string, tarih = new Date().toISOString()): Surec => ({ gecmis: [...gecmisi(c), { asama, tarih, ...(kim ? { kim } : {}) }] })
+/** Cihaz saati geri kalmışsa yeni kayıt son kaydın önüne düşmesin (geçmiş tarihe göre sıralanır) */
+export const asamayaAl = (c: Dosya, asama: Asama, kim?: string, tarih = new Date().toISOString()): Surec => {
+  const g = gecmisi(c), son = g.length ? Date.parse(g.at(-1)!.tarih) : NaN
+  return { gecmis: [...g, { asama, tarih: Date.parse(tarih) <= son ? new Date(son + 1).toISOString() : tarih, ...(kim ? { kim } : {}) }] }
+}
 
 /** Raporu tamamlama ve sonrası bilirkişinin ve yöneticinindir; trafik memuru yalnız kendi aşamalarını seçer */
 export function asamaSecebilir(u: Kim, asama: Asama): boolean {
-  if (!u) return false
+  if (!u || u.rol === 'hakim') return false
   if (asama === 'veri' || asama === 'tutanak') return true
   if (u.role === 'admin') return true
   return u.rol !== 'veri-girisi' && (u.rol !== 'personel' || asama === 'inceleme')
+}
+
+/**
+ * Dosya mahkemeye sunulmuş mu: hakimin göreceği son sunuş ve ondan sonraki aşama. "Mahkemede"den ek rapor istenmeden geri alınan sunuş
+ * (yanlış seçim) sayılmaz; ek rapor hazırlanırken önceki sunuş geçerliliğini korur.
+ */
+export function sonSunus(c: Dosya): { tarih: string; asama: Asama; ekRapor?: SurecKaydi } | null {
+  if (tutanakMi(c)) return null
+  const g = gecmisi(c)
+  for (let i = g.length - 1; i >= 0; i--) {
+    if (g[i].asama !== 'mahkemede' || (g[i + 1] && g[i + 1].asama !== 'ek-rapor' && g[i + 1].asama !== 'mahkemede')) continue
+    const ekRapor = g.slice(i + 1).findLast((k) => k.asama === 'ek-rapor')
+    return { tarih: g[i].tarih, asama: g.at(-1)!.asama, ...(ekRapor ? { ekRapor } : {}) }
+  }
+  return null
+}
+/** Mahkemenin son ek rapor isteği (gerekçesiyle); dosya yeniden sunulunca kapanır */
+export function acikEkRapor(c: Dosya): SurecKaydi | null {
+  const g = gecmisi(c), i = g.findLastIndex((k) => k.asama === 'ek-rapor')
+  return i >= 0 && !g.slice(i + 1).some((k) => k.asama === 'mahkemede') ? g[i] : null
+}
+
+/** Sunucudaki ek rapor isteklerinden bu cihazdaki geçmişte olmayanları ekler; eklenecek yoksa null */
+export function istekleriEkle(c: Dosya, sunucu: unknown): Surec | null {
+  const g = gecmisi(c), yeni = gecerli(sunucu).filter((k) => k.asama === 'ek-rapor' && !g.some((x) => x.asama === k.asama && x.tarih === k.tarih))
+  return yeni.length ? { gecmis: [...g, ...yeni].sort((a, b) => Date.parse(a.tarih) - Date.parse(b.tarih)) } : null
 }
 
 const GUN = 86_400_000, GECMIS_SINIRI = 200

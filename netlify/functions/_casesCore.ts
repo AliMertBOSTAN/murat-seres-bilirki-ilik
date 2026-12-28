@@ -26,6 +26,7 @@
 import { json } from './_auth.ts'
 import type { KV } from './_settingsCore.ts'
 import { aktifOturum, type Secrets } from './_usersCore.ts'
+import { acikEkRapor } from '../../src/lib/dosyaDurumu.ts'
 
 export interface CasesKV extends KV { delete?: (key: string) => Promise<void> }
 
@@ -33,9 +34,9 @@ export const DOSYA_SINIRI = 5 * 1024 * 1024 // 5 MB (JSON, UTF-8). Netlify Funct
 export const COP_SURESI_GUN = 30
 const COP_MS = COP_SURESI_GUN * 24 * 60 * 60 * 1000
 
-export interface Ozet { id: string; title: string; updatedAt: string; size: number; deletedAt?: string }
+export interface Ozet { id: string; title: string; updatedAt: string; size: number; deletedAt?: string; /** Mahkeme ek rapor istedi (tarih); dosya yeniden sunulunca kalkar */ ekRapor?: string }
 interface Index { cases: Record<string, Ozet> }
-interface Kayit { case: Record<string, unknown>; updatedAt: string; size: number; deletedAt?: string }
+interface Kayit { case: Record<string, unknown>; updatedAt: string; size: number; deletedAt?: string; /** Son değişiklik yalnız sunucunun eklediği aşamaysa (hakimin ek rapor isteği) önceki sürüm: ona dayanan kayıt çakışma sayılmaz, aşama birleştirilir */ asamaOncesi?: string }
 
 const ID = /^[A-Za-z0-9][\w.-]{0,79}$/
 /** Kullanıcı adı anahtar güvenli biçime (zaten [a-z0-9._-] ama yerleşik / eski adlar için de güvenli). */
@@ -50,6 +51,10 @@ const bayt = (s: string) => new TextEncoder().encode(s).length
 async function indexOku(kv: CasesKV, u: string): Promise<Index> {
   const d = (await kv.get(k.index(u))) as Partial<Index> | null
   return { cases: d?.cases && typeof d.cases === 'object' ? d.cases : {} }
+}
+function ozetYap(c: Record<string, unknown>, updatedAt: string, size: number): Ozet {
+  const ek = acikEkRapor(c as unknown as Parameters<typeof acikEkRapor>[0])
+  return { id: c.id as string, title: String(c.title ?? '').slice(0, 200), updatedAt, size, ...(ek ? { ekRapor: ek.tarih } : {}) }
 }
 async function kaldir(kv: CasesKV, key: string) { if (kv.delete) await kv.delete(key); else await kv.set(key, null) }
 
@@ -118,7 +123,7 @@ export async function handleCases(req: Request, kv: CasesKV, s: Secrets, usersKv
     const cid = c.id as string
     const mevcut = (await kv.get(k.dosya(u, cid))) as Kayit | null
     const base = body?.baseUpdatedAt ?? null
-    if (mevcut && !body?.force && mevcut.updatedAt !== base) {
+    if (mevcut && !body?.force && mevcut.updatedAt !== base && !(base && mevcut.asamaOncesi === base)) {
       // İstemcinin dayandığı sürümden sonra sunucu kopyası değişmiş (ya da istemci hiç eşitlememiş): kullanıcı seçsin
       return json({ error: 'Sunucuda bu dosyanın başka bir sürümü var', conflict: true, server: { case: mevcut.case, updatedAt: mevcut.updatedAt, size: mevcut.size, deletedAt: mevcut.deletedAt ?? null } }, 409)
     }
@@ -126,7 +131,7 @@ export async function handleCases(req: Request, kv: CasesKV, s: Secrets, usersKv
     // Çöpteki dosyaya (doğru belirteçle) yazmak onu geri getirir: başka cihazda süren düzenleme kaybolmaz
     await kv.set(k.dosya(u, cid), { case: c, updatedAt, size } satisfies Kayit)
     const idx = await indexOku(kv, u)
-    idx.cases[cid] = { id: cid, title: String(c.title ?? '').slice(0, 200), updatedAt, size }
+    idx.cases[cid] = ozetYap(c, updatedAt, size)
     await kv.set(k.index(u), idx)
     await sayacGuncelle(kv, u, idx)
     return json({ ok: true, id: cid, updatedAt, size })
@@ -157,7 +162,7 @@ export async function handleCases(req: Request, kv: CasesKV, s: Secrets, usersKv
     const updatedAt = yeniZaman(r.updatedAt)
     await kv.set(k.dosya(u, id), { case: r.case, updatedAt, size: r.size } satisfies Kayit)
     const idx = await indexOku(kv, u)
-    idx.cases[id] = { id, title: String(r.case.title ?? '').slice(0, 200), updatedAt, size: r.size }
+    idx.cases[id] = ozetYap(r.case, updatedAt, r.size)
     await kv.set(k.index(u), idx)
     await sayacGuncelle(kv, u, idx)
     return json({ ok: true, updatedAt })
@@ -167,5 +172,5 @@ export async function handleCases(req: Request, kv: CasesKV, s: Secrets, usersKv
 }
 
 /* Dosya atama (_atamaCore.ts) için ortak yardımcılar: anahtar düzeni ve dizin / sayaç mantığı tek yerde kalsın. */
-export { indexOku, sayacGuncelle, yeniZaman, kaldir, k as casesAnahtar }
+export { indexOku, sayacGuncelle, yeniZaman, kaldir, ozetYap, k as casesAnahtar }
 export type { Index as CasesIndex, Kayit as CaseKayit }

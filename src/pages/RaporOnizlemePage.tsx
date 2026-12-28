@@ -44,6 +44,7 @@ import { bolumYeri, gorunen, kartYeri, satirlariDuzelt, satirYeri, yaziHaritasi,
 import { useEkUrl } from '@/components/EkListesi'
 import { boyutMetni } from '@/lib/ekler'
 import { tutanakMi } from '@/lib/raporTuru'
+import { MAHKEME_YOLU, mahkemeSureti, type DosyaKimligi } from '@/lib/mahkemeEkrani'
 import { RaporaCevir } from '@/components/RaporaCevir'
 import { TUTANAK_BOLUMLERI, tutanakEksikleri, tutanakModulleri, tutanakSayfaBasi } from '@/lib/tutanak'
 import { raporGorselleri } from '@/lib/ekDepo'
@@ -69,7 +70,7 @@ export function RaporOnizlemePage() {
  * Salt okunur görünüm: geçmiş raporun dondurulmuş kopyası (Hesabım › Raporlarım ya da yönetici denetimi).
  * `user` verilirse yönetici başka kullanıcının kaydını görüntüler (`token` yönetici token'ı).
  */
-export interface SaltOkunur { kayit: RaporKaydi; user?: string | null; token?: string }
+export interface SaltOkunur { kayit: RaporKaydi; user?: string | null; token?: string; /** Hakim / hakime: mahkemeye sunulan rapor (suret izni /api/mahkeme'den) */ mahkeme?: DosyaKimligi; /** Belgenin üstünde gösterilecek içerik */ ust?: React.ReactNode }
 const hicbirSey = () => {}
 type RaporKaydiOzu = Pick<RaporKaydi, 'id' | 'no' | 'hash' | 'kopya'>
 /** Korumalı oturumda tarayıcı yazdırması (Ctrl+P) denenince ekrandaki açıklama */
@@ -161,7 +162,7 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
     if (suretEngeli) { setUyari(suretEngeli); return }
     const token = salt.token ?? useAuthStore.getState().user?.token
     if (!token) return
-    const r = await suretIzni(token, salt.kayit.id, salt.user)
+    const r = await (salt.mahkeme ? mahkemeSureti(token, salt.mahkeme) : suretIzni(token, salt.kayit.id, salt.user))
     if (!r.ok) { setUyari(r.message); return }
     if (r.veri.kayit.hash !== salt.kayit.hash) { setUyari('Kayıt özeti sunucudakiyle uyuşmuyor; sayfayı yenileyip yeniden deneyin.'); return }
     setUyari(null)
@@ -450,7 +451,12 @@ export function RaporOnizleme({ c, salt }: { c: CaseData; salt?: SaltOkunur }) {
 
   return (
     <div>
-      {salt ? <>
+      {salt?.mahkeme ? <>
+        <PageHeader title={c.dosya.dosyaNo ? `Dosya no ${c.dosya.dosyaNo}` : 'Bilirkişi raporu'} subtitle={`Rapor ${raporNoMetni(salt.kayit.no)} · ${new Date(salt.kayit.tarih).toLocaleDateString('tr-TR')} · ${pages.length} sayfa`}
+          actions={<><button type="button" className="btn-primary" title="Her sayfasında SURET yazan kopya; yazdırma penceresinden PDF olarak da kaydedilir." onClick={() => void suretYazdir()}>Yazdır / PDF indir</button><Link to={MAHKEME_YOLU} className="btn-outline">← Dosyalar</Link></>} />
+        {uyari && <div role="alert" data-testid="rapor-engel" className="no-print -mt-2 mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">{uyari}</div>}
+        {salt.ust}
+      </> : salt ? <>
         <PageHeader title={`Geçmiş Rapor ${raporNoMetni(salt.kayit.no)}`} subtitle={`${salt.user ? `${salt.user} · ` : ''}${new Date(salt.kayit.tarih).toLocaleString('tr-TR')} tarihinde ${salt.kayit.olay.toUpperCase()} olarak üretilen raporun dondurulmuş kopyası · ${pages.length} sayfa`}
           actions={<><Badge tone="gri">Salt okunur</Badge><Toggle checked={showProv} onChange={setShowProv} label={<span className="text-xs">Kaynak notları</span>} />
             <button className="btn-primary" disabled={!!suretEngeli} title={suretEngeli ?? 'Aynı raporun SURET işaretli yeniden baskısı; rapor hakkınızdan düşmez.'} onClick={() => void suretYazdir()}>Suret yazdır</button>

@@ -62,6 +62,11 @@ export function sunucuEkleriniSil(caseId: string) {
   planla(500)
 }
 
+/** Bu dosyanın ekleri kullanıcının deposundan değil başka yerden okunur (hakim: sunulan raporun ekleri); içerik bu bilgisayarda saklanmaz */
+interface EkKaynagi { caseId: string; getir: (id: string) => Promise<Blob | null> }
+let kaynak: (EkKaynagi & { bellek: Map<string, Promise<Blob | null>> }) | null = null
+export function ekKaynagiAyarla(k: EkKaynagi | null) { kaynak = k && { ...k, bellek: new Map() } }
+
 const indirmeler = new Map<string, Promise<Blob | null>>()
 /** Sunucudaki eki indirip yerelde saklar (aynı ek için tek istek). */
 function ekIndir(caseId: string, id: string): Promise<Blob | null> {
@@ -86,6 +91,11 @@ function ekIndir(caseId: string, id: string): Promise<Blob | null> {
 
 /** Ekin içeriği: yerelde yoksa (başka cihazdan gelen dosya) sunucudan indirilir. Bulunamazsa null. */
 export async function ekBlobu(caseId: string, meta: Pick<EkMeta, 'id' | 'name' | 'type'>): Promise<Blob | null> {
+  if (kaynak?.caseId === caseId) {
+    const { bellek, getir } = kaynak
+    if (!bellek.has(meta.id)) bellek.set(meta.id, getir(meta.id))
+    return bellek.get(meta.id)!
+  }
   let row
   try { row = await db.blobs.get(meta.id) } catch { /* IndexedDB yok */ }
   if (row) return row.blob

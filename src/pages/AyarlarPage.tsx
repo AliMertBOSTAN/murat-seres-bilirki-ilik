@@ -44,6 +44,7 @@ import { YedeklemePanel } from './ayarlar/YedeklemePanel'
 import { sonYedekOku, yedekHatirlat } from '@/lib/yedek'
 import { WhatsappIletisim } from '@/ui/WhatsappIletisim'
 import { ILETISIM_VARSAYILAN, iletisimBirlestir, whatsappBaglanti } from '@/lib/iletisim'
+import { sorguAcik } from '@/lib/sorguOrtak'
 import inputFields from '@content/core/input-fields.json'
 
 const INPUT_LABELS: Record<string, string> = Object.fromEntries((inputFields.grs1 as { path: string; label: string }[]).map((f) => [f.path, f.label]))
@@ -144,6 +145,20 @@ function IletisimKarti({ settings, update }: P) {
   )
 }
 
+/** Vatandaş sorgu sayfası: yayımlanana kadar kapalı; aydınlatma metni olmadan açılmaz (sunucu da denetler) */
+function SorguKarti({ settings, update }: P) {
+  const a = settings.vatandasSorgu, set = (p: Partial<typeof a>) => update({ vatandasSorgu: { ...a, ...p } })
+  return (
+    <div className="kart space-y-3 p-4 lg:col-span-2" data-testid="sorgu-ayari">
+      <h3 className="font-semibold text-lacivert">Vatandaş sorgu sayfası</h3>
+      <p className="text-xs text-gri">Açılınca bilirkişi, Fotoğraflar ve Ekler sayfasından taraflara sorgu kodu verebilir. Kapatılınca verilmiş kodlar da çalışmaz. Açmadan önce aydınlatma metnini KVKK yönünden bir hukukçuya gösterin.</p>
+      <Field label="Aydınlatma metni (KVKK)" hint="Sorgu sayfasında herkese gösterilir. Boşsa sayfa açılmaz."><TextArea value={a.aydinlatma} onChange={(v) => set({ aydinlatma: v })} rows={6} /></Field>
+      <Toggle checked={a.acik} onChange={(v) => set({ acik: v })} label="Sorgu sayfası açık" />
+      {a.acik && <p className={`text-xs ${sorguAcik(a) ? 'text-gri' : 'text-red-700'}`}>{sorguAcik(a) ? <>Değişiklik <b>Yayın</b> sekmesinden yayınlayınca geçerli olur.</> : 'Aydınlatma metni boş olduğu için sayfa kapalı kalır.'}</p>}
+    </div>
+  )
+}
+
 /* ───────────── Genel: motor, kapsam, rapor ve görünüm anahtarları ───────────── */
 
 function Genel({ settings, update }: P) {
@@ -176,6 +191,7 @@ function Genel({ settings, update }: P) {
         <p className="text-[11px] text-gri">Numaralandırma şeması ayrı sekmede; düzeltme anahtarları Katsayılar ve Tutarsızlık Raporu sekmelerinde.</p>
       </div>
       <IletisimKarti settings={settings} update={update} />
+      <SorguKarti settings={settings} update={update} />
       <AdresAyarEditor settings={settings} update={update} />
     </div>
   )

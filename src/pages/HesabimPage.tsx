@@ -10,6 +10,7 @@ import { oturumBilgisi } from '@/lib/central'
 import { raporlariGetir, raporNoMetni, type RaporKaydi } from '@/lib/raporKayitlari'
 import { Badge, PageHeader } from '@/ui/primitives'
 import { cn } from '@/ui/cn'
+import { hakimMi } from '@/lib/yetki'
 
 const tarihSaat = (s: string) => new Date(s).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })
 const gunTarih = (s: string) => new Date(`${s}T12:00:00`).toLocaleDateString('tr-TR')
@@ -21,7 +22,7 @@ export function HesabimPage() {
   const [raporlar, setRaporlar] = useState<RaporKaydi[] | null>(null)
   const [hata, setHata] = useState<string | null>(null)
   const [yukleniyor, setYukleniyor] = useState(true)
-  const token = user?.token
+  const token = user?.token, hakim = hakimMi(user)
 
   useEffect(() => {
     if (!token) return
@@ -31,18 +32,18 @@ export function HesabimPage() {
       if (!r.gecerli) { if (!st.bekleyenCikis) st.logout(r.hata ?? 'Oturum sona erdi.') }
       else if (r.bilgi) st.sinirlariGuncelle(r.bilgi)
     })
-    void raporlariGetir(token).then((r) => {
+    if (!hakim) void raporlariGetir(token).then((r) => {
       if (iptal) return
       setYukleniyor(false)
       if (r.ok) { setRaporlar(r.veri.raporlar); setHata(null) } else { setRaporlar(null); setHata(r.message) }
     })
     return () => { iptal = true }
-  }, [token])
+  }, [token, hakim])
 
   if (!user) return null
   const isAdmin = user.role === 'admin'
   const veriGirisi = user.rol === 'veri-girisi' && !isAdmin
-  const rolAdi = isAdmin ? 'Yönetici' : user.rol === 'personel' ? 'Personel (yalnız kaza tutanağı çıktısı alır)' : veriGirisi ? 'Trafik Memuru (kaza tutanağını hazırlar, dosyayı bilirkişiye atar)' : 'Bilirkişi'
+  const rolAdi = isAdmin ? 'Yönetici' : user.rol === 'personel' ? 'Personel (yalnız kaza tutanağı çıktısı alır)' : veriGirisi ? 'Trafik Memuru (kaza tutanağını hazırlar, dosyayı bilirkişiye atar)' : hakim ? 'Hakim / Hakime' : 'Bilirkişi'
   const sinir = typeof user.pdfSiniri === 'number' ? user.pdfSiniri : null
   const kalan = typeof user.kalanPdf === 'number' ? user.kalanPdf : null
   const kullanilan = typeof user.pdfCount === 'number' ? user.pdfCount : sinir !== null && kalan !== null ? sinir - kalan : null
@@ -50,7 +51,7 @@ export function HesabimPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Hesabım" subtitle="Hesap bilgileriniz, rapor çıktısı hakkınız ve ürettiğiniz raporlar." />
+      <PageHeader title="Hesabım" subtitle={hakim ? 'Hesap bilgileriniz.' : 'Hesap bilgileriniz, rapor çıktısı hakkınız ve ürettiğiniz raporlar.'} />
 
       <div className="grid gap-4 md:grid-cols-2">
         <section className="kart p-4" aria-labelledby="hesap-baslik" data-testid="hesap-bilgileri">
@@ -58,6 +59,7 @@ export function HesabimPage() {
           <dl className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
             <dt className="text-gri">Kullanıcı adı</dt><dd className="break-all font-medium" data-testid="hesap-kullanici">{user.username}</dd>
             <dt className="text-gri">Rol</dt><dd>{rolAdi}{user.test && <Badge tone="gri" className="ml-1">test</Badge>}</dd>
+            {hakim && <><dt className="text-gri">Mahkeme</dt><dd data-testid="hesap-mahkeme">{user.mahkeme || '—'}</dd></>}
             <dt className="text-gri">Hesap bitişi</dt>
             <dd data-testid="hesap-bitis">{user.bitis
               ? <>{gunTarih(user.bitis)} <span className={cn('text-xs', typeof user.kalanGun === 'number' && user.kalanGun <= 7 ? 'font-semibold text-amber-700' : 'text-gri')}>({user.kalanGun === 0 ? 'süresi doldu' : `${user.kalanGun} gün kaldı`})</span></>
@@ -66,7 +68,7 @@ export function HesabimPage() {
           </dl>
         </section>
 
-        <section className="kart p-4" aria-labelledby="hak-baslik" data-testid="rapor-hakki">
+        {!hakim && <section className="kart p-4" aria-labelledby="hak-baslik" data-testid="rapor-hakki">
           <h2 id="hak-baslik" className="mb-3 font-semibold text-lacivert">Rapor çıktısı hakkı <span className="text-xs font-normal text-gri">(PDF + DOCX)</span></h2>
           {veriGirisi ? (
             <p className="text-sm text-gri" data-testid="veri-girisi-hak">Trafik memuru yalnız kaza tutanağının çıktısını alır{kalan !== null && <> (kalan hak: <b>{kalan}</b>)</>}; rapor çıktısı almaz. Tamamladığınız dosyaları <Link to="/atama" className="text-camgobegi hover:underline">Bilirkişiye Ata</Link> sayfasından atayın; raporu bilirkişi kendi hakkından üretir.</p>
@@ -89,10 +91,10 @@ export function HesabimPage() {
             </>
           )}
           {user.rol === 'personel' && <p className="mt-2 text-xs text-gri">Personel rolü yalnız kaza tutanağının çıktısını alır; rapor yazdıramaz / dışa aktaramaz.</p>}
-        </section>
+        </section>}
       </div>
 
-      {(!veriGirisi || !!raporlar?.length) && <section className="kart p-4" aria-labelledby="raporlar-baslik" data-testid="raporlarim">
+      {!hakim && (!veriGirisi || !!raporlar?.length) && <section className="kart p-4" aria-labelledby="raporlar-baslik" data-testid="raporlarim">
         <h2 id="raporlar-baslik" className="mb-1 font-semibold text-lacivert">Ürettiğim raporlar {raporlar && <Badge tone="gri">{raporlar.length}</Badge>}</h2>
         <p className="mb-3 text-xs text-gri">Her PDF / DOCX çıktısı, raporun üretildiği andaki dosya verisiyle birlikte kaydedilir. "Görüntüle" bu kopyayı salt okunur açar; açık dosyanız değişmez. Aynı raporun yeniden baskısı oradan <b>Suret yazdır</b> ile alınır: her sayfasında «SURET — rapor no» yazar, rapor hakkınızdan düşmez. Dosyayı değiştirip yeniden çıktı almak ise yeni bir rapordur (yeni numara, 1 hak).</p>
         {yukleniyor ? <p className="text-sm text-gri">Yükleniyor…</p>
