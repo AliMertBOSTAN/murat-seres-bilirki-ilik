@@ -1,0 +1,735 @@
+{
+ "version": "2025",
+ "kaynak": "İllere göre kaza tehlikesi.xlsx › giriş (İllere göre trafik kaza, ölü ve yaralı sayısı, 2025)",
+ "data": [
+  {
+   "il": "Adana",
+   "kaza": 34114,
+   "arac": 957614,
+   "olumluYaralanmali": 6766,
+   "olu": 198,
+   "yarali": 9246,
+   "nufus": 2283609
+  },
+  {
+   "il": "Adıyaman",
+   "kaza": 5488,
+   "arac": 162221,
+   "olumluYaralanmali": 2235,
+   "olu": 71,
+   "yarali": 3353,
+   "nufus": 617821
+  },
+  {
+   "il": "Afyonkarahisar",
+   "kaza": 9925,
+   "arac": 324363,
+   "olumluYaralanmali": 2869,
+   "olu": 125,
+   "yarali": 4759,
+   "nufus": 751808
+  },
+  {
+   "il": "Ağrı",
+   "kaza": 2527,
+   "arac": 36984,
+   "olumluYaralanmali": 947,
+   "olu": 25,
+   "yarali": 1721,
+   "nufus": 491489
+  },
+  {
+   "il": "Amasya",
+   "kaza": 5281,
+   "arac": 163905,
+   "olumluYaralanmali": 1699,
+   "olu": 40,
+   "yarali": 2702,
+   "nufus": 342242
+  },
+  {
+   "il": "Ankara",
+   "kaza": 178896,
+   "arac": 3013521,
+   "olumluYaralanmali": 17548,
+   "olu": 290,
+   "yarali": 23609,
+   "nufus": 5910320
+  },
+  {
+   "il": "Antalya",
+   "kaza": 63061,
+   "arac": 1682992,
+   "olumluYaralanmali": 14243,
+   "olu": 258,
+   "yarali": 18884,
+   "nufus": 2777677
+  },
+  {
+   "il": "Artvin",
+   "kaza": 1538,
+   "arac": 50292,
+   "olumluYaralanmali": 340,
+   "olu": 9,
+   "yarali": 516,
+   "nufus": 167531
+  },
+  {
+   "il": "Aydın",
+   "kaza": 18284,
+   "arac": 668889,
+   "olumluYaralanmali": 6035,
+   "olu": 135,
+   "yarali": 8135,
+   "nufus": 1172107
+  },
+  {
+   "il": "Balıkesir",
+   "kaza": 21074,
+   "arac": 691863,
+   "olumluYaralanmali": 5713,
+   "olu": 145,
+   "yarali": 8059,
+   "nufus": 1284517
+  },
+  {
+   "il": "Bilecik",
+   "kaza": 3510,
+   "arac": 95819,
+   "olumluYaralanmali": 1026,
+   "olu": 24,
+   "yarali": 1583,
+   "nufus": 228995
+  },
+  {
+   "il": "Bingöl",
+   "kaza": 2124,
+   "arac": 25576,
+   "olumluYaralanmali": 821,
+   "olu": 17,
+   "yarali": 1519,
+   "nufus": 282299
+  },
+  {
+   "il": "Bitlis",
+   "kaza": 2328,
+   "arac": 30035,
+   "olumluYaralanmali": 782,
+   "olu": 27,
+   "yarali": 1440,
+   "nufus": 360423
+  },
+  {
+   "il": "Bolu",
+   "kaza": 5517,
+   "arac": 156600,
+   "olumluYaralanmali": 1117,
+   "olu": 39,
+   "yarali": 1773,
+   "nufus": 327173
+  },
+  {
+   "il": "Burdur",
+   "kaza": 3618,
+   "arac": 185933,
+   "olumluYaralanmali": 1467,
+   "olu": 45,
+   "yarali": 2260,
+   "nufus": 277226
+  },
+  {
+   "il": "Bursa",
+   "kaza": 73613,
+   "arac": 1334294,
+   "olumluYaralanmali": 10294,
+   "olu": 149,
+   "yarali": 13636,
+   "nufus": 3263011
+  },
+  {
+   "il": "Çanakkale",
+   "kaza": 7976,
+   "arac": 339418,
+   "olumluYaralanmali": 2498,
+   "olu": 80,
+   "yarali": 3414,
+   "nufus": 573976
+  },
+  {
+   "il": "Çankırı",
+   "kaza": 2660,
+   "arac": 74830,
+   "olumluYaralanmali": 853,
+   "olu": 25,
+   "yarali": 1445,
+   "nufus": 200549
+  },
+  {
+   "il": "Çorum",
+   "kaza": 9274,
+   "arac": 225570,
+   "olumluYaralanmali": 2444,
+   "olu": 54,
+   "yarali": 3846,
+   "nufus": 519590
+  },
+  {
+   "il": "Denizli",
+   "kaza": 21813,
+   "arac": 583680,
+   "olumluYaralanmali": 4623,
+   "olu": 133,
+   "yarali": 6289,
+   "nufus": 1060975
+  },
+  {
+   "il": "Diyarbakır",
+   "kaza": 16865,
+   "arac": 189497,
+   "olumluYaralanmali": 3696,
+   "olu": 109,
+   "yarali": 6053,
+   "nufus": 1852356
+  },
+  {
+   "il": "Edirne",
+   "kaza": 5786,
+   "arac": 208834,
+   "olumluYaralanmali": 1279,
+   "olu": 40,
+   "yarali": 1726,
+   "nufus": 422438
+  },
+  {
+   "il": "Elazığ",
+   "kaza": 7582,
+   "arac": 178153,
+   "olumluYaralanmali": 1476,
+   "olu": 53,
+   "yarali": 2411,
+   "nufus": 605678
+  },
+  {
+   "il": "Erzincan",
+   "kaza": 3707,
+   "arac": 83609,
+   "olumluYaralanmali": 1099,
+   "olu": 25,
+   "yarali": 1636,
+   "nufus": 239625
+  },
+  {
+   "il": "Erzurum",
+   "kaza": 9358,
+   "arac": 152682,
+   "olumluYaralanmali": 1671,
+   "olu": 57,
+   "yarali": 2888,
+   "nufus": 736877
+  },
+  {
+   "il": "Eskişehir",
+   "kaza": 17063,
+   "arac": 394051,
+   "olumluYaralanmali": 3178,
+   "olu": 36,
+   "yarali": 4344,
+   "nufus": 927956
+  },
+  {
+   "il": "Gaziantep",
+   "kaza": 28326,
+   "arac": 766873,
+   "olumluYaralanmali": 6532,
+   "olu": 157,
+   "yarali": 9698,
+   "nufus": 2222415
+  },
+  {
+   "il": "Giresun",
+   "kaza": 5259,
+   "arac": 124750,
+   "olumluYaralanmali": 1280,
+   "olu": 34,
+   "yarali": 1952,
+   "nufus": 455074
+  },
+  {
+   "il": "Gümüşhane",
+   "kaza": 1275,
+   "arac": 32876,
+   "olumluYaralanmali": 423,
+   "olu": 15,
+   "yarali": 735,
+   "nufus": 138807
+  },
+  {
+   "il": "Hakkari",
+   "kaza": 658,
+   "arac": 11859,
+   "olumluYaralanmali": 318,
+   "olu": 9,
+   "yarali": 671,
+   "nufus": 279681
+  },
+  {
+   "il": "Hatay",
+   "kaza": 23617,
+   "arac": 707237,
+   "olumluYaralanmali": 7987,
+   "olu": 179,
+   "yarali": 11159,
+   "nufus": 1577531
+  },
+  {
+   "il": "Isparta",
+   "kaza": 6298,
+   "arac": 245625,
+   "olumluYaralanmali": 2167,
+   "olu": 56,
+   "yarali": 3213,
+   "nufus": 445303
+  },
+  {
+   "il": "Mersin",
+   "kaza": 30387,
+   "arac": 893485,
+   "olumluYaralanmali": 8646,
+   "olu": 174,
+   "yarali": 11697,
+   "nufus": 1956428
+  },
+  {
+   "il": "İstanbul",
+   "kaza": 369281,
+   "arac": 6246012,
+   "olumluYaralanmali": 39266,
+   "olu": 289,
+   "yarali": 47717,
+   "nufus": 15754053
+  },
+  {
+   "il": "İzmir",
+   "kaza": 110423,
+   "arac": 2098244,
+   "olumluYaralanmali": 15516,
+   "olu": 208,
+   "yarali": 19563,
+   "nufus": 4504185
+  },
+  {
+   "il": "Kars",
+   "kaza": 1632,
+   "arac": 54850,
+   "olumluYaralanmali": 572,
+   "olu": 29,
+   "yarali": 929,
+   "nufus": 268991
+  },
+  {
+   "il": "Kastamonu",
+   "kaza": 4476,
+   "arac": 172884,
+   "olumluYaralanmali": 1213,
+   "olu": 51,
+   "yarali": 1991,
+   "nufus": 379934
+  },
+  {
+   "il": "Kayseri",
+   "kaza": 27945,
+   "arac": 519403,
+   "olumluYaralanmali": 5246,
+   "olu": 124,
+   "yarali": 7821,
+   "nufus": 1458991
+  },
+  {
+   "il": "Kırklareli",
+   "kaza": 4433,
+   "arac": 178621,
+   "olumluYaralanmali": 1166,
+   "olu": 38,
+   "yarali": 1779,
+   "nufus": 379595
+  },
+  {
+   "il": "Kırşehir",
+   "kaza": 3119,
+   "arac": 89538,
+   "olumluYaralanmali": 898,
+   "olu": 22,
+   "yarali": 1406,
+   "nufus": 242777
+  },
+  {
+   "il": "Kocaeli",
+   "kaza": 51009,
+   "arac": 637618,
+   "olumluYaralanmali": 7825,
+   "olu": 129,
+   "yarali": 10219,
+   "nufus": 2161171
+  },
+  {
+   "il": "Konya",
+   "kaza": 43560,
+   "arac": 992879,
+   "olumluYaralanmali": 9298,
+   "olu": 275,
+   "yarali": 13679,
+   "nufus": 2343409
+  },
+  {
+   "il": "Kütahya",
+   "kaza": 7322,
+   "arac": 283350,
+   "olumluYaralanmali": 2131,
+   "olu": 60,
+   "yarali": 3210,
+   "nufus": 570478
+  },
+  {
+   "il": "Malatya",
+   "kaza": 12186,
+   "arac": 251434,
+   "olumluYaralanmali": 2610,
+   "olu": 82,
+   "yarali": 3978,
+   "nufus": 755854
+  },
+  {
+   "il": "Manisa",
+   "kaza": 21520,
+   "arac": 845207,
+   "olumluYaralanmali": 6528,
+   "olu": 172,
+   "yarali": 9173,
+   "nufus": 1477756
+  },
+  {
+   "il": "Kahramanmaraş",
+   "kaza": 16845,
+   "arac": 353894,
+   "olumluYaralanmali": 4487,
+   "olu": 151,
+   "yarali": 6983,
+   "nufus": 1146278
+  },
+  {
+   "il": "Mardin",
+   "kaza": 4943,
+   "arac": 112046,
+   "olumluYaralanmali": 1736,
+   "olu": 43,
+   "yarali": 2853,
+   "nufus": 903576
+  },
+  {
+   "il": "Muğla",
+   "kaza": 23148,
+   "arac": 768233,
+   "olumluYaralanmali": 7193,
+   "olu": 154,
+   "yarali": 9752,
+   "nufus": 1099547
+  },
+  {
+   "il": "Muş",
+   "kaza": 1592,
+   "arac": 42795,
+   "olumluYaralanmali": 545,
+   "olu": 7,
+   "yarali": 970,
+   "nufus": 389127
+  },
+  {
+   "il": "Nevşehir",
+   "kaza": 5635,
+   "arac": 173705,
+   "olumluYaralanmali": 1676,
+   "olu": 49,
+   "yarali": 2583,
+   "nufus": 320150
+  },
+  {
+   "il": "Niğde",
+   "kaza": 4860,
+   "arac": 151840,
+   "olumluYaralanmali": 1584,
+   "olu": 51,
+   "yarali": 2406,
+   "nufus": 374492
+  },
+  {
+   "il": "Ordu",
+   "kaza": 12814,
+   "arac": 206471,
+   "olumluYaralanmali": 2919,
+   "olu": 33,
+   "yarali": 4127,
+   "nufus": 768087
+  },
+  {
+   "il": "Rize",
+   "kaza": 4668,
+   "arac": 107390,
+   "olumluYaralanmali": 1151,
+   "olu": 28,
+   "yarali": 1635,
+   "nufus": 346947
+  },
+  {
+   "il": "Sakarya",
+   "kaza": 21269,
+   "arac": 433437,
+   "olumluYaralanmali": 4373,
+   "olu": 102,
+   "yarali": 6038,
+   "nufus": 1123693
+  },
+  {
+   "il": "Samsun",
+   "kaza": 27364,
+   "arac": 536631,
+   "olumluYaralanmali": 5621,
+   "olu": 86,
+   "yarali": 7712,
+   "nufus": 1392403
+  },
+  {
+   "il": "Siirt",
+   "kaza": 1891,
+   "arac": 30523,
+   "olumluYaralanmali": 831,
+   "olu": 18,
+   "yarali": 1147,
+   "nufus": 332369
+  },
+  {
+   "il": "Sinop",
+   "kaza": 2536,
+   "arac": 84684,
+   "olumluYaralanmali": 919,
+   "olu": 21,
+   "yarali": 1444,
+   "nufus": 225848
+  },
+  {
+   "il": "Sivas",
+   "kaza": 8541,
+   "arac": 217026,
+   "olumluYaralanmali": 2127,
+   "olu": 80,
+   "yarali": 3757,
+   "nufus": 631401
+  },
+  {
+   "il": "Tekirdağ",
+   "kaza": 18923,
+   "arac": 384344,
+   "olumluYaralanmali": 3972,
+   "olu": 47,
+   "yarali": 5275,
+   "nufus": 1208441
+  },
+  {
+   "il": "Tokat",
+   "kaza": 7154,
+   "arac": 253430,
+   "olumluYaralanmali": 2629,
+   "olu": 61,
+   "yarali": 4086,
+   "nufus": 614141
+  },
+  {
+   "il": "Trabzon",
+   "kaza": 11873,
+   "arac": 292063,
+   "olumluYaralanmali": 2540,
+   "olu": 49,
+   "yarali": 3579,
+   "nufus": 823323
+  },
+  {
+   "il": "Tunceli",
+   "kaza": 746,
+   "arac": 14029,
+   "olumluYaralanmali": 253,
+   "olu": 9,
+   "yarali": 435,
+   "nufus": 85083
+  },
+  {
+   "il": "Şanlıurfa",
+   "kaza": 12295,
+   "arac": 342163,
+   "olumluYaralanmali": 4396,
+   "olu": 152,
+   "yarali": 6987,
+   "nufus": 2265800
+  },
+  {
+   "il": "Uşak",
+   "kaza": 5958,
+   "arac": 189789,
+   "olumluYaralanmali": 1562,
+   "olu": 47,
+   "yarali": 2323,
+   "nufus": 374405
+  },
+  {
+   "il": "Van",
+   "kaza": 6458,
+   "arac": 95456,
+   "olumluYaralanmali": 2039,
+   "olu": 59,
+   "yarali": 3384,
+   "nufus": 1112013
+  },
+  {
+   "il": "Yozgat",
+   "kaza": 4124,
+   "arac": 137824,
+   "olumluYaralanmali": 1390,
+   "olu": 48,
+   "yarali": 2348,
+   "nufus": 413208
+  },
+  {
+   "il": "Zonguldak",
+   "kaza": 7576,
+   "arac": 208264,
+   "olumluYaralanmali": 1887,
+   "olu": 28,
+   "yarali": 2704,
+   "nufus": 585203
+  },
+  {
+   "il": "Aksaray",
+   "kaza": 6400,
+   "arac": 183032,
+   "olumluYaralanmali": 1593,
+   "olu": 54,
+   "yarali": 2522,
+   "nufus": 441136
+  },
+  {
+   "il": "Bayburt",
+   "kaza": 793,
+   "arac": 20763,
+   "olumluYaralanmali": 233,
+   "olu": 12,
+   "yarali": 358,
+   "nufus": 82836
+  },
+  {
+   "il": "Karaman",
+   "kaza": 4181,
+   "arac": 119202,
+   "olumluYaralanmali": 1186,
+   "olu": 27,
+   "yarali": 1646,
+   "nufus": 262355
+  },
+  {
+   "il": "Kırıkkale",
+   "kaza": 4383,
+   "arac": 87532,
+   "olumluYaralanmali": 1242,
+   "olu": 30,
+   "yarali": 1894,
+   "nufus": 282830
+  },
+  {
+   "il": "Batman",
+   "kaza": 5278,
+   "arac": 69059,
+   "olumluYaralanmali": 1573,
+   "olu": 38,
+   "yarali": 2361,
+   "nufus": 662626
+  },
+  {
+   "il": "Şırnak",
+   "kaza": 2194,
+   "arac": 40628,
+   "olumluYaralanmali": 990,
+   "olu": 34,
+   "yarali": 1557,
+   "nufus": 573666
+  },
+  {
+   "il": "Bartın",
+   "kaza": 2309,
+   "arac": 69291,
+   "olumluYaralanmali": 657,
+   "olu": 13,
+   "yarali": 1014,
+   "nufus": 206663
+  },
+  {
+   "il": "Ardahan",
+   "kaza": 642,
+   "arac": 22289,
+   "olumluYaralanmali": 169,
+   "olu": 5,
+   "yarali": 294,
+   "nufus": 90392
+  },
+  {
+   "il": "Iğdır",
+   "kaza": 1424,
+   "arac": 38754,
+   "olumluYaralanmali": 520,
+   "olu": 24,
+   "yarali": 708,
+   "nufus": 205071
+  },
+  {
+   "il": "Yalova",
+   "kaza": 5573,
+   "arac": 99840,
+   "olumluYaralanmali": 1485,
+   "olu": 18,
+   "yarali": 1947,
+   "nufus": 311635
+  },
+  {
+   "il": "Karabük",
+   "kaza": 3916,
+   "arac": 85632,
+   "olumluYaralanmali": 992,
+   "olu": 24,
+   "yarali": 1427,
+   "nufus": 249614
+  },
+  {
+   "il": "Kilis",
+   "kaza": 1258,
+   "arac": 70269,
+   "olumluYaralanmali": 706,
+   "olu": 21,
+   "yarali": 1046,
+   "nufus": 157363
+  },
+  {
+   "il": "Osmaniye",
+   "kaza": 7206,
+   "arac": 244610,
+   "olumluYaralanmali": 3255,
+   "olu": 58,
+   "yarali": 4574,
+   "nufus": 564123
+  },
+  {
+   "il": "Düzce",
+   "kaza": 7096,
+   "arac": 161742,
+   "olumluYaralanmali": 1549,
+   "olu": 42,
+   "yarali": 2224,
+   "nufus": 415622
+  }
+ ]
+}

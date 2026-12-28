@@ -13,6 +13,7 @@ import { degerAnahtari, etiketleyici, istatistikKaydi, karsilastir, KISI_ESIGI, 
 import { Badge, Field } from '@/ui/primitives'
 import { loadIlTabani } from '@/data/reference'
 import { KarsilastirmaSayfasi, payMetni } from './KarsilastirmaSayfasi'
+import { IlCarpani } from './IlCarpani'
 import { TABAN_NOTU, TabanTablosu } from './TabanTablosu'
 
 /** Bir konum düzeyinin seçenekleri: ad + kaza sayısı */
@@ -109,6 +110,10 @@ export function SistemIstatistigi({ className, yenile = 0 }: { className?: strin
           </div>
         </div>
         {taban.length > 0 && <div className="mt-3"><div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Başlangıç verisi ve güncel toplam"><TabanTablosu satirlar={taban} /></div><p className="mt-1 text-[11px] text-gri">{TABAN_NOTU}</p></div>}
+      </>}
+      {/* Sunucudan gelmez: istatistik okunamasa da görünür */}
+      <IlCarpani il={konum.il ?? kayit?.il} />
+      {veri && <>
         <p className="mt-3 text-sm" role="status" data-testid="istatistik-kapsam">
           Bu kaza dışında sistemde <b>{veri.genel.kaza}</b> kaza var ({veri.genel.rapor} rapor, {veri.genel.tutanak} tutanak){veri.secili && <>; <b>{yer}</b> için <b>{veri.secili.kaza}</b> kaza</>}.
           {veri.kalan > 0 && ` Önceden kaydedilmiş ${veri.kalan} dosya henüz işlenmedi; Yenile'ye basın.`}
