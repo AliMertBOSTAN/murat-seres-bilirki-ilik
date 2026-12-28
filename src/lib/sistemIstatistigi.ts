@@ -208,26 +208,26 @@ export function konumSayilari(kayitlar: Konum[]): KonumSayisi[] {
 }
 
 /* ---------------- başlangıç verisi ---------------- */
-/** Başlangıç verisinin yılı (TÜİK, Kitap1.xlsx): o yılın kazaları başlangıç sayısının içindedir, yeniden eklenmez */
-export const TABAN_YILI = 2023
+/** Başlangıç verisinin yılı ('İllere göre kaza tehlikesi.xlsx' › giriş, data/reference/il-tehlike-2025): o yılın kazaları başlangıç sayısının içindedir, yeniden eklenmez */
+export const TABAN_YILI = 2025
 export interface Eklenen { toplam: number; iller: Record<string, number> }
 export function eklenenSay(kayitlar: IstKaydi[]): Eklenen {
   const l = kayitlar.filter((k) => k.yil !== TABAN_YILI), iller: Record<string, number> = {}
   for (const k of l) if (k.il) iller[k.il] = (iller[k.il] ?? 0) + 1
   return { toplam: l.length, iller }
 }
-export interface IlTabani { il: string; by?: { nufus: number; aracSayisi: number; kaza2023: number } }
+export interface IlTabani { il: string; nufus: number; arac: number; kaza: number }
 export interface TabanSatiri { yer: string; taban: number; eklenen: number; toplam: number; nufusOrani: number; aracOrani: number }
 /** Seçilen il ve Türkiye: başlangıç + sisteme girilen = güncel. Oranlar Rn / Rt ile aynı hesaptır. */
 export function tabanSatirlari(taban: IlTabani[], eklenen: Eklenen, il?: string): TabanSatiri[] {
   const satir = (yer: string, r: IlTabani | undefined, ek: number): TabanSatiri[] => {
-    if (!r?.by) return []
-    const toplam = r.by.kaza2023 + ek
-    return [{ yer, taban: r.by.kaza2023, eklenen: ek, toplam, nufusOrani: toplam / r.by.nufus * 100, aracOrani: toplam / r.by.aracSayisi * 100 }]
+    if (!r) return []
+    const toplam = r.kaza + ek
+    return [{ yer, taban: r.kaza, eklenen: ek, toplam, nufusOrani: toplam / r.nufus * 100, aracOrani: toplam / r.arac * 100 }]
   }
   const bul = il ? taban.find((x) => degerAnahtari(x.il) === degerAnahtari(il)) : undefined
   const ek = Object.entries(eklenen.iller).find(([x]) => degerAnahtari(x) === degerAnahtari(il))?.[1] ?? 0
-  return [...(bul ? satir(bul.il, bul, ek) : []), ...satir('Türkiye', taban.find((x) => x.il === 'Toplam-Total'), eklenen.toplam)]
+  return [...(bul ? satir(bul.il, bul, ek) : []), ...satir('Türkiye', taban.length ? taban.reduce((t, x) => ({ il: t.il, nufus: t.nufus + x.nufus, arac: t.arac + x.arac, kaza: t.kaza + x.kaza }), { il: 'Türkiye', nufus: 0, arac: 0, kaza: 0 }) : undefined, eklenen.toplam)]
 }
 
 export interface IstatistikYaniti { /** başlangıç verisine eklenecek kazalar (açık dosya dahil) */ eklenen: Eklenen; /** sistemdeki bütün kayıtlar (açık dosya dahil) */ toplam: number; konumlar: KonumSayisi[]; /** açık dosya hariç */ genel: Ozet; secili: Ozet | null; /** henüz işlenmemiş eski dosya sayısı */ kalan: number }

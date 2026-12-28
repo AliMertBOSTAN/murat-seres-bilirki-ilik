@@ -44,10 +44,7 @@ export function getMahalleler(il: string | undefined | null, ilce: string | unde
   })
 }
 
-/** İl nüfus / araç / kaza toplamları (TÜİK 2023) — sistem istatistiğinin başlangıç verisi */
-export const loadIlTabani = () => import('@data/reference/il-istatistik-2023.json').then((m) => m.default.data)
-
-/** İl çarpanının girdileri (2025, scripts/extract/build_il_tehlike.py) */
+/** İl kaza / ölü / yaralı / araç / nüfus sayıları (2025): sistem istatistiğinin başlangıç verisi ve il çarpanı. Rapor 2023 tablosunu kullanır (loadIstatistikRef). (Üretimi: scripts/extract/build_il_tehlike.py) */
 export const loadIlTehlikesi = () => import('@data/reference/il-tehlike-2025.json').then((m) => m.default.data)
 
 export async function loadIstatistikRef() {

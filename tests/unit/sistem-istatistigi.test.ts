@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { INPUT_FIELDS, LISTS } from '@/content'
-import ilTabani from '@data/reference/il-istatistik-2023.json'
+import ilTabani from '@data/reference/il-tehlike-2025.json'
 import { SOZLUK } from '@/lib/istatistikSozlugu'
 import { eklenenSay, etiketleyici, istatistikKaydi, karsilastir, LISTE_DISI, ozetle, tabanSatirlari, type IstatistikYaniti } from '@/lib/sistemIstatistigi'
 import { ILLER } from '@/data/reference'
@@ -27,11 +27,12 @@ describe('istatistik kaydı', () => {
     expect(k.d).toMatchObject({ ay: ['Eylül'], gun: ['Pazartesi'], saatDilimi: ['15.00–17.59'], havaDurumu: ['Yağmur', 'Sis / Pus'], yolYuzeyi: ['Kuru'], olusSekli: ['Arkadan Çarpma'], azamiHiz: ['50 km/sa'], aracSayisi: ['2 araç'], aracCinsi: ['Otomobil', 'Kamyon'], aracHizi: ['51–70 km/sa'], yas: ['45–54'], alkol: ['Alkolsüz'], sonuc: ['Yaralanmalı'] })
     expect(JSON.stringify(k)).not.toMatch(/GİZLİ|Gizli|GZL|12345678901|2026\/99|2025-|\b0?1\.0?9|1975|a1/)
   })
-  it('başlangıç verisi (Kitap1: Iğdır 982 kaza, 209738 nüfus, 31682 araç) sistem kayıtlarıyla büyür; 2023 kazası iki kez sayılmaz', () => {
+  it('başlangıç verisi (2025: Iğdır 1424 kaza, 205071 nüfus, 38754 araç) sistem kayıtlarıyla büyür; 2025 kazası iki kez sayılmaz', () => {
     const k = (tarih: string | undefined, il: string) => istatistikKaydi(kaza('a', { kazaYeri: { tarih } }, { il }))!
-    const [igdir, tr] = tabanSatirlari(ilTabani.data, eklenenSay([k('2025-01-05', 'IĞDIR'), k(undefined, 'Iğdır'), k('2023-05-05', 'Iğdır'), k('2024-05-05', 'Ankara')]), 'Iğdır')
-    expect(igdir).toEqual({ yer: 'Iğdır', taban: 982, eklenen: 2, toplam: 984, nufusOrani: 984 / 209738 * 100, aracOrani: 984 / 31682 * 100 })
-    expect(tr).toMatchObject({ yer: 'Türkiye', taban: 1314136, eklenen: 3, toplam: 1314139 })
+    const [igdir, tr] = tabanSatirlari(ilTabani.data, eklenenSay([k('2026-01-05', 'IĞDIR'), k(undefined, 'Iğdır'), k('2025-05-05', 'Iğdır'), k('2024-05-05', 'Ankara')]), 'Iğdır')
+    expect(igdir).toEqual({ yer: 'Iğdır', taban: 1424, eklenen: 2, toplam: 1426, nufusOrani: 1426 / 205071 * 100, aracOrani: 1426 / 38754 * 100 })
+    expect(tr).toMatchObject({ yer: 'Türkiye', taban: 1549574, eklenen: 3, toplam: 1549577 })
+    expect(tr.nufusOrani).toBeCloseTo(1549577 / 86092168 * 100, 9); expect(tabanSatirlari([], eklenenSay([]))).toEqual([])
     expect(tabanSatirlari(ilTabani.data, eklenenSay([]), 'Yok').map((x) => x.yer)).toEqual(['Türkiye'])
     // Her il listedeki adıyla başlangıç verisinde bulunur
     for (const il of ILLER) expect(tabanSatirlari(ilTabani.data, eklenenSay([]), istatistikKaydi(kaza('a', {}, { il }))!.il), il).toHaveLength(2)
@@ -104,7 +105,7 @@ describe('/api/istatistik', () => {
     expect((await handleAtama(req('POST', 'atama', { caseId: 'b', hedef: 'ayse' }, o.veri1), o.cases, dosyasiz, S, o.users)).status).toBe(200)
     await o.kaydet(kaza('b', {}, { raporTuru: TUTANAK }), o.ayse)
     const y = await o.oku()
-    expect(y).toMatchObject({ toplam: 2, eklenen: { toplam: 2, iller: { Ankara: 2 } }, genel: { kaza: 2, rapor: 1, tutanak: 1 }, kalan: 0 })
+    expect(y).toMatchObject({ toplam: 2, /* 2025 kazaları başlangıç sayısının içindedir */ eklenen: { toplam: 0, iller: {} }, genel: { kaza: 2, rapor: 1, tutanak: 1 }, kalan: 0 })
     expect(y.genel.alanlar.olusSekli.degerler).toEqual([['Arkadan Çarpma', 1], ['Yandan Çarpma', 1]])
   })
   it('açık dosya karşılaştırmadan çıkar; konum süzgeci büyük / küçük harfe bakmaz', async () => {

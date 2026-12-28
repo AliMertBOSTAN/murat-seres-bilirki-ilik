@@ -4,7 +4,7 @@ import { eklenenSay, etiketleyici, istatistikKaydi, konumda, konumSayilari, ozet
 /** Sistem istatistiği: konum süzgeci, karşılaştırma ve ayrı PDF sayfası. /api taklittir; toplamlar gerçek çekirdekle hesaplanır. */
 const json = (r: Route, body: unknown, status = 200) => r.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(body) })
 const dosya = (il: string, ilce: string, hava: string, raporTuru = 'BİLİRKİŞİ RAPORUDUR') => ({
-  id: 'x', title: 'Dolu kaza', factorEntries: [], dosya: { il, ilce, mahalle: 'Merkez', raporTuru }, kazaYeri: { tarih: '2025-09-01', saat: '17:45', yerlesim: 'Meskûn mahal içi', azamiHiz: 50 },
+  id: 'x', title: 'Dolu kaza', factorEntries: [], dosya: { il, ilce, mahalle: 'Merkez', raporTuru }, kazaYeri: { tarih: '2026-09-01', saat: '17:45', yerlesim: 'Meskûn mahal içi', azamiHiz: 50 },
   yolCevre: { havaDurumu: hava, gunDurumu: 'Gece – yapay aydınlatma yetersiz / düzensiz', yolSinifi: 'Belediye yolu (şehir içi)', yolTipi: 'Şehirlerarası / kırsal yol kesimi', yerinKonumu: 'Şerit birleşme / daralma alanı', yolYuzeyi: 'Yağ / akaryakıt / kaygan madde mevcut; Kuru; Islak', aydinlatma: 'Düzensiz / homojen olmayan aydınlatma' }, kaza: { olusSekli: '2. Arkadan Çarpma' },
   araclar: [{ cinsi: 'Elektrikli kişisel ulaşım aracı', kullanimAmaci: 'Tehlikeli madde taşımacılığı', hiz: 70, hasar: { isaretler: { 'e-scooter': { 'on-teker': { t: ['kirik', 'egilme'] }, 'ayak-platformu': { t: ['ezik'] } } } } }, { cinsi: 'Kamyon', hasar: { isaretler: { kamyon: { 'on-tampon': { t: ['cizik'] }, 'elektrik-hava-fren': { t: ['yanma'] }, 'sag-kasa-yan': { t: ['ezik'] } } } } }, { cinsi: 'Otobüs', hasar: { isaretler: { otobus: { 'yolcu-koltuk-ic-elektrik': { t: ['yanma'] }, 'ana-sasi': { t: ['kopma'] }, 'aks-suspansiyon': { t: ['kopma'] }, 'motor-sanziman': { t: ['kopma'] } } } } }], suruculer: [{ dogumTarihi: '1990-01-01', cinsiyet: 'ERKEK', alkol: '0.00', belgeDurumu: 'Belgesi var', kazaSonucu: 'YARALI' }],
 })
@@ -49,7 +49,7 @@ test('konum süzgeci tabloyu değiştirir', async ({ page }) => {
   await carpan.getByText('81 ilin çarpanları').click()
   await expect(carpan.locator('tbody tr')).toHaveCount(81)
   if (process.env.EKRAN) await carpan.screenshot({ path: `${process.env.EKRAN}/il-carpani.png` })
-  await expect(page.locator('tr[data-yer="Türkiye"]')).toContainText('1.314.140')
+  await expect(page.locator('tr[data-yer="Türkiye"]')).toContainText('1.549.578')
   await page.getByLabel('İstatistik İlçe').selectOption('Ayaş')
   await expect(page.getByTestId('istatistik-kapsam')).toContainText('Ankara / Ayaş için 3 kaza')
   await page.getByRole('button', { name: 'Konumu temizle' }).click()
@@ -89,7 +89,7 @@ test('ek sayfa: korumalı oturumda yalnız karşılaştırma basılır, tek sayf
 test('kayıt yokken bilgi verir; 1. bölümün istatistik sayfasında da görünür, rapora girmez', async ({ page }) => {
   await ac(page, 'bilirkisi', [])
   await expect(page.getByTestId('sistem-istatistigi')).toContainText('henüz başka kaza kaydı yok')
-  await expect(page.locator('tr[data-yer="Türkiye"]')).toContainText('1.314.136')
+  await expect(page.locator('tr[data-yer="Türkiye"]')).toContainText('1.549.574')
   await expect(page.getByTestId('istatistik-pdf')).toHaveCount(0)
   await expect(page.getByTestId('istatistik-kayitlari')).toHaveCount(0)
   await page.goto('/analiz/yer-istatistik')

@@ -11,7 +11,7 @@ import { ekSayfaYazdir } from '@/lib/baskiKorumasi'
 import { istatistikGetir } from '@/lib/sistemIstatistikApi'
 import { degerAnahtari, etiketleyici, istatistikKaydi, karsilastir, KISI_ESIGI, ORNEK_DOSYA_ID, type IstatistikYaniti, tabanSatirlari, type IlTabani, type Konum, type KonumSayisi } from '@/lib/sistemIstatistigi'
 import { Badge, Field } from '@/ui/primitives'
-import { loadIlTabani } from '@/data/reference'
+import { loadIlTehlikesi } from '@/data/reference'
 import { KarsilastirmaSayfasi, payMetni } from './KarsilastirmaSayfasi'
 import { IlCarpani } from './IlCarpani'
 import { TABAN_NOTU, TabanTablosu } from './TabanTablosu'
@@ -38,7 +38,7 @@ export function SistemIstatistigi({ className, yenile = 0 }: { className?: strin
   const [baski, setBaski] = useState(false)
   const [tekrar, setTekrar] = useState(0)
   const [ilTabani, setIlTabani] = useState<IlTabani[]>([])
-  useEffect(() => { void loadIlTabani().then(setIlTabani) }, [])
+  useEffect(() => { void loadIlTehlikesi().then(setIlTabani) }, [])
 
   useEffect(() => {
     let gecerli = true
@@ -95,7 +95,7 @@ export function SistemIstatistigi({ className, yenile = 0 }: { className?: strin
         <h3 className="text-base font-semibold text-lacivert">Sistem istatistiği {veri && <Badge tone="gri">{veri.toplam} kaza</Badge>}</h3>
         <button type="button" className="btn-ghost text-xs" disabled={okunuyor} onClick={() => setTekrar((t) => t + 1)}>{okunuyor ? 'Okunuyor…' : 'Yenile'}</button>
       </div>
-      <p className="mb-3 text-xs text-gri">TÜİK 2023 kaza verisiyle başlar; sisteme girilen her rapor ve tutanak üzerine kendiliğinden eklenir. Ad, kimlik no, plaka, adres ve dosya no istatistiğe alınmaz. Buradaki hiçbir şey rapora ya da tutanağa eklenmez.</p>
+      <p className="mb-3 text-xs text-gri">2025 il kaza verisiyle başlar; sisteme girilen her rapor ve tutanak üzerine kendiliğinden eklenir. Ad, kimlik no, plaka, adres ve dosya no istatistiğe alınmaz. Buradaki hiçbir şey rapora ya da tutanağa eklenmez.</p>
       {hata && <div role="alert" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="istatistik-hata">{hata}</div>}
       {veri && <>
         <div>
