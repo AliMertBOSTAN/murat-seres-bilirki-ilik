@@ -183,3 +183,27 @@ describe('Bilirkişiye atama', () => {
     expect((await atama('POST', '', { caseId: 'd4', hedef: 'ayse' }, veri1)).status).toBe(404)
   })
 })
+
+describe('dosya aşaması sunucuda denetlenir', () => {
+  const k = (asama: string, gun: number, kim: string) => ({ asama, tarih: `2026-11-0${gun}T10:00:00.000Z`, kim })
+  it('trafik memuru "Rapor hazır" yazamaz, dosyanın geri kalanı kaydedilir', async () => {
+    const { cases_, veri1 } = await kur()
+    const r = await cases_('PUT', '', { case: { ...dosya('s1', 'Yeni ad'), surec: { gecmis: [k('tutanak', 1, 'veri1'), k('hazir', 2, 'veri1')] } }, baseUpdatedAt: null }, veri1)
+    expect(r.status).toBe(200)
+    expect((await cases_('GET', '?id=s1', undefined, veri1)).j.case).toMatchObject({ title: 'Yeni ad', surec: { gecmis: [k('tutanak', 1, 'veri1')] } })
+  })
+  it('bilirkişinin aşaması memurun izine ve yönetici kütüğüne yansır; geçmişi boş kopya onu silemez', async () => {
+    const { cases_, atama, veri1, ayse, admin } = await kur()
+    await cases_('PUT', '', { case: dosya('s2'), baseUpdatedAt: null }, veri1)
+    expect((await atama('POST', '', { caseId: 's2', hedef: 'ayse' }, veri1)).status).toBe(200)
+    const izler = async () => [((await atama('GET', '', undefined, veri1)).j.atadiklarim as { asama?: string }[])[0].asama, ((await atama('GET', '', undefined, ayse)).j.gelenler as { asama?: string }[])[0].asama, ((await atama('GET', '?islem=tumu', undefined, admin)).j.kayitlar as { asama?: string }[])[0].asama]
+    const kaydet = async (degis: (c: Record<string, unknown>) => Record<string, unknown>) => { const g = (await cases_('GET', '?id=s2', undefined, ayse)).j; return cases_('PUT', '', { case: degis(g.case as Record<string, unknown>), baseUpdatedAt: g.updatedAt }, ayse) }
+    await kaydet((c) => c); expect(await izler()).toEqual([undefined, undefined, undefined])
+    const tarih = new Date().toISOString()
+    expect((await kaydet((c) => ({ ...c, surec: { gecmis: [{ asama: 'hazir', tarih, kim: 'ayse' }] } }))).status).toBe(200); expect(await izler()).toEqual(['hazir', 'hazir', 'hazir'])
+    await kaydet(({ surec: _, ...c }) => c); expect(await izler()).toEqual(['hazir', 'hazir', 'hazir'])
+    expect(((await cases_('GET', '?id=s2', undefined, ayse)).j.case as { surec: { gecmis: unknown[] } }).surec.gecmis).toHaveLength(1)
+    // memur içeriği göremez
+    expect((await cases_('GET', '?id=s2', undefined, veri1)).status).toBe(404)
+  })
+})

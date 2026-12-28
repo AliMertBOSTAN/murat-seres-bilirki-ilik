@@ -1,5 +1,5 @@
 /**
- * Bilirkişiye Ata (veri girişi rolü): açık veri girişi kaydını seçilen bilirkişiye atar; "Atadığım dosyalar" salt okunur listesi.
+ * Bilirkişiye Ata (trafik memuru): açık kaydı seçilen bilirkişiye atar; "Atadığım dosyalar" salt okunur listesi.
  * Bilirkişi / yönetici bu sayfada kendisine atanan dosyaları görür. Sunucu: /api/atama (netlify/functions/_atamaCore.ts).
  */
 import { useCallback, useEffect, useState } from 'react'
@@ -7,7 +7,8 @@ import { Link } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
 import { useCaseStore } from '@/store/caseStore'
 import { veriGirisiMi } from '@/lib/yetki'
-import { atamaEngeli, atamalariGetir, bilirkisileriGetir, dosyayiAta, DURUM_ETIKETI, type BilirkisiSecenegi, type Gelen, type Giden } from '@/lib/atama'
+import { tutanakMi } from '@/lib/raporTuru'
+import { atamaEngeli, atamalariGetir, bilirkisileriGetir, dosyayiAta, atamaDurumu, type BilirkisiSecenegi, type Gelen, type Giden } from '@/lib/atama'
 import { Badge, Field, PageHeader, Select, TextArea } from '@/ui/primitives'
 
 const tarihSaat = (s: string) => new Date(s).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })
@@ -51,17 +52,17 @@ export function AtamaPage() {
     <div className="mx-auto max-w-5xl space-y-4">
       <PageHeader title={veriGirisi ? 'Bilirkişiye Ata' : 'Bana Atanan Dosyalar'} subtitle={veriGirisi
         ? 'Veri girişi, fotoğraf ve belgeler tamamlanınca dosyayı inceleyecek bilirkişiyi seçin. Atanan dosya ve ekleri bilirkişinin hesabına geçer; bilirkişi ayrıntıları ve analizi tamamlayıp raporu üretir.'
-        : 'Veri girişi personelinin size atadığı dosyalar. Dosyalar Giriş sayfasındaki "Kayıtlı dosyalar" listesinde "Yeni atanan" rozetiyle görünür.'} />
+        : 'Trafik memurunun size atadığı dosyalar. Dosyalar Giriş sayfasındaki "Kayıtlı dosyalar" listesinde "Yeni atanan" rozetiyle görünür.'} />
 
       {bilgi && <div role="status" className="rounded-lg bg-camgobegi-100 px-3 py-2 text-sm text-lacivert" data-testid="atama-bilgi">{bilgi}</div>}
       {hata && <div role="alert" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="atama-hata">{hata}</div>}
 
       {veriGirisi && (
         <section className="kart p-4" aria-labelledby="ata-baslik" data-testid="atama-formu">
-          <h2 id="ata-baslik" className="mb-3 font-semibold text-lacivert">Açık veri girişi kaydı</h2>
+          <h2 id="ata-baslik" className="mb-3 font-semibold text-lacivert">Açık kayıt</h2>
           <dl className="mb-4 grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
             <dt className="text-gri">Dosya</dt><dd className="break-words font-medium" data-testid="atama-dosya">{c.title || '—'}</dd>
-            <dt className="text-gri">Dosya no</dt><dd className="break-words">{String(c.dosya.dosyaNo ?? '') || '—'}</dd>
+            <dt className="text-gri">{tutanakMi(c) ? 'Tutanak no' : 'Dosya no'}</dt><dd className="break-words">{String((tutanakMi(c) ? c.dosya.tutanakNo : c.dosya.dosyaNo) ?? '') || '—'}</dd>
             <dt className="text-gri">Yer</dt><dd className="break-words">{[c.dosya.il, c.dosya.ilce].filter(Boolean).join(' / ') || '—'}</dd>
             <dt className="text-gri">Taraflar</dt><dd>{c.araclar.length} araç · {c.suruculer.length} sürücü · {c.yayalar.length} yaya · {c.yolcular.length} yolcu</dd>
             <dt className="text-gri">Ekler</dt><dd>{c.ekler?.length ?? 0} <Link to="/dosya/ekler" className="ml-1 text-xs text-camgobegi hover:underline">fotoğraf / belge ekle</Link></dd>
@@ -93,11 +94,11 @@ export function AtamaPage() {
                   <td className="min-w-[8rem] py-1.5 max-sm:font-medium">{a.title || '(başlıksız)'}{a.not && <div className="text-[11px] text-gri">{a.not}</div>}</td>
                   <td data-etiket="Bilirkişi">{a.atanan}</td>
                   <td className="whitespace-nowrap text-xs" data-etiket="Tarih">{tarihSaat(a.atanmaTarihi)}</td>
-                  <td><Badge tone={a.durum === 'atandi' ? 'altin' : 'cam'}>{DURUM_ETIKETI[a.durum]}</Badge></td>
+                  <td><Badge tone={a.durum === 'atandi' ? 'altin' : 'cam'}>{atamaDurumu(a)}{a.asamaTarihi && a.asama !== 'inceleme' ? ` · ${new Date(a.asamaTarihi).toLocaleDateString('tr-TR')}` : ''}</Badge></td>
                 </tr>))}</tbody>
             </table></div>
           )}
-          <p className="mt-2 text-[11px] text-gri">Atanan dosyalar salt okunurdur; değişiklik gerekiyorsa bilirkişiyle görüşün.</p>
+          <p className="mt-2 text-[11px] text-gri">Atanan dosya bilirkişidedir; burada yalnız aşaması görünür, kusur oranı ve rapor görünmez. Değişiklik gerekiyorsa bilirkişiyle görüşün.</p>
         </section>
       ) : (
         <section className="kart p-4" aria-labelledby="gelenler-baslik">
@@ -110,7 +111,7 @@ export function AtamaPage() {
                   <td className="min-w-[8rem] py-1.5 max-sm:font-medium">{a.title || '(başlıksız)'}{a.not && <div className="text-[11px] text-gri">{a.not}</div>}</td>
                   <td data-etiket="Atayan">{a.atayan}</td>
                   <td className="whitespace-nowrap text-xs" data-etiket="Tarih">{tarihSaat(a.atanmaTarihi)}</td>
-                  <td><Badge tone={a.durum === 'atandi' ? 'altin' : 'cam'}>{a.durum === 'atandi' ? 'Yeni' : 'İnceleniyor'}</Badge></td>
+                  <td><Badge tone={a.durum === 'atandi' ? 'altin' : 'cam'}>{a.asama && a.asama !== 'inceleme' ? atamaDurumu(a) : a.durum === 'atandi' ? 'Yeni' : 'İnceleniyor'}</Badge></td>
                 </tr>))}</tbody>
             </table></div>
           )}

@@ -27,10 +27,10 @@ export const BASLANGIC: RehberBolumu[] = [
     ],
   },
   {
-    id: 'veri-girisi-sirasi', grup: 'Başlangıç', baslik: 'Veri girişi rolünde işin sırası', ozet: 'Veri girişi personeli hangi sayfaları doldurur, dosyayı bilirkişiye nasıl devreder.', yol: '/dosya/giris', yalniz: 'veri-girisi',
+    id: 'veri-girisi-sirasi', grup: 'Başlangıç', baslik: 'Trafik memuru için işin sırası', ozet: 'Trafik memuru hangi sayfaları doldurur, dosyayı bilirkişiye nasıl devreder.', yol: '/dosya/giris', yalniz: 'veri-girisi',
     adimlar: [
-      { hedef: '[data-testid="veri-girisi-bilgi"]', baslik: 'Sizin göreviniz', metin: 'Veri girişi rolünde dosya kimliğini, Veri Girişi sekmelerini ve fotoğraf / belgeleri doldurursunuz. Analiz kartları, rapor ve çıktı bilirkişiye aittir; o sayfalar size kapalıdır.' },
-      { hedef: '#ana-menu a[href="/dosya/giris"]', baslik: '1. Kayıt açın', metin: 'Bu sayfada **Yeni veri girişi**\'ne basın, Kaza Profili sorularını cevaplayın ve dosya kimliğini doldurun.' },
+      { hedef: 'main header', baslik: 'Sizin göreviniz', metin: 'Kaza tutanağını, fotoğrafları ve krokiyi girer, tutanağı yazdırır ve dosyayı bilirkişiye gönderirsiniz. Kusur oranı ve bilirkişi raporu bilirkişiye aittir; o sayfalar size kapalıdır.' },
+      { hedef: '#ana-menu a[href="/dosya/giris"]', baslik: '1. Kayıt açın', metin: 'Bu sayfada **Yeni kaza tutanağı**\'na basın, Kaza Profili sorularını cevaplayın ve dosya kimliğini doldurun.' },
       { yol: '/dosya/veri', hedef: '#ana-menu a[href="/dosya/veri"]', baslik: '2. Bilgileri girin', metin: '**{menu:/dosya/veri}** sayfasındaki sekmeleri sırayla doldurun.' },
       { yol: '/dosya/ekler', hedef: '#ana-menu a[href="/dosya/ekler"]', baslik: '3. Fotoğraf ve belgeleri yükleyin', metin: 'Olay yeri fotoğrafları, kroki ve tutanakları **{menu:/dosya/ekler}** sayfasına ekleyin.' },
       { yol: '/atama', hedef: '#ana-menu a[href="/atama"]', baslik: '4. Bilirkişiye atayın', metin: 'İş bitince dosyayı **{menu:/atama}** sayfasından bir bilirkişiye atayın.', ipucu: 'Atadıktan sonra o kaydı artık düzenleyemezsiniz; atamadan önce son kez kontrol edin.' },
@@ -92,7 +92,7 @@ export const DOSYA: RehberBolumu[] = [
     adimlar: [
       { hedef: '[data-testid="atama-formu"]', baslik: 'Atanacak kayıt', metin: 'O an açık olan veri girişi kaydının özeti burada görünür: dosya, yer, kaç araç ve kişi, kaç ek. Atamadan önce doğru dosyanın açık olduğunu kontrol edin.' },
       { hedef: '[data-testid="atama-formu"]', baslik: 'Bilirkişiyi seçin ve atayın', metin: '**Bilirkişi** listesinden kişiyi seçin, isterseniz kısa bir not yazın ve **Bilirkişiye ata**\'ya basın. Dosya ve ekleri bilirkişinin hesabına geçer.', ipucu: 'Atanan kaydı artık düzenleyemezsiniz; değişiklik gerekirse bilirkişiyle görüşün.' },
-      { hedef: '#atadiklarim-baslik', baslik: 'Atadığım dosyalar', metin: 'Atadığınız dosyaların listesi ve durumu burada durur: bilirkişi dosyayı açtığında durum değişir.' },
+      { hedef: '#atadiklarim-baslik', baslik: 'Atadığım dosyalar', metin: 'Atadığınız dosyaların listesi ve durumu burada durur: bilirkişi dosyayı açtığında, raporu tamamladığında ve mahkemeye sunduğunda durum değişir.' },
     ],
   },
 ]

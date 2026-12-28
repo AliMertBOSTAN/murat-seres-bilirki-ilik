@@ -50,11 +50,11 @@ test('veri girişi: menüde yalnız veri girişi sayfaları + Bilirkişiye Ata; 
   const menu = page.locator('aside nav')
   // (Excel sayfa notu ayarı açıksa bağlantı metninde "Sayfa: …" de bulunur)
   await expect(menu.getByRole('link')).toHaveText([/^Giriş ve Kapak/, /^Veri Girişi/, /^Fotoğraflar ve Ekler/, /^Kaza Krokisi/, /^Sistem İstatistiği/, /^Bilirkişiye Ata ve Atadıklarım/])
-  await expect(page.getByTestId('oturum')).toContainText('Veri Girişi')
+  await expect(page.getByTestId('oturum')).toContainText('Trafik Memuru')
   await expect(page.locator('header').getByText('ETKEN')).toHaveCount(0)
   await expect(page.getByTestId('veri-girisi-bilgi')).toBeVisible()
   await expect(page.getByRole('button', { name: "Excel'e aktar" })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Yeni veri girişi' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Yeni kaza tutanağı' })).toBeVisible()
   // Veri Girişi sayfasının sonraki adımı analiz değil atama
   await menu.getByRole('link', { name: 'Veri Girişi' }).click()
   await expect(page.getByRole('link', { name: 'Bilirkişiye Ata →' })).toBeVisible()
@@ -70,7 +70,7 @@ test('veri girişi: kapalı sayfalara doğrudan adresle gidilince Giriş sayfas�
   for (const yol of ['/sonuc', '/rapor/onizleme', '/rapor/aciklamalar', '/analiz/yol-elemanlari', '/analiz/arac/1', '/modul/gunes', '/bag-haritasi', '/ayarlar', '/analiz/yer-istatistik']) {
     await page.goto(yol)
     await page.waitForURL(/\/dosya\/giris$/)
-    await expect(page.getByRole('status').filter({ hasText: 'veri girişi rolüne kapalıdır' })).toBeVisible()
+    await expect(page.getByRole('status').filter({ hasText: 'trafik memuru rolüne kapalıdır' })).toBeVisible()
   }
   await page.goto('/hesabim')
   await expect(page.getByTestId('veri-girisi-hak')).toBeVisible()
@@ -94,7 +94,7 @@ test('veri girişi: kaza tutanağında modüller ve çıktı açılır; rapora �
   await page.getByTestId('rapora-cevir').click()
   await page.waitForURL(/\/dosya\/veri/)
   await expect(page.locator('[id="alan-gorevlendirme.konu"]')).toBeVisible()
-  await expect(page.getByText('veri girişi rolüne kapalıdır')).toHaveCount(0)
+  await expect(page.getByText('trafik memuru rolüne kapalıdır')).toHaveCount(0)
   await expect(menu.getByRole('link', { name: /Önizleme|Kavşak/ })).toHaveCount(0)
 })
 
@@ -117,9 +117,28 @@ test('veri girişi: dosya sunucuya yüklenir, bilirkişi seçilip atanır; dosya
   await expect(tablo).toContainText('Ankara kazası 2026/12')
   await expect(tablo).toContainText('ayse')
   await expect(tablo).toContainText('Atandı — açılmadı')
+  // bilirkişi raporu tamamlayınca memur yalnız aşamayı görür
+  d.atadiklarim = d.atadiklarim.map((a) => ({ ...(a as object), durum: 'inceleniyor', asama: 'hazir', asamaTarihi: SUNUCU_ZAMANI }))
+  await page.locator('aside nav').getByRole('link', { name: 'Giriş ve Kapak' }).click()
+  await page.locator('aside nav').getByRole('link', { name: /Bilirkişiye Ata/ }).click()
+  await expect(tablo).toContainText('Rapor hazır · 30.11.2026')
+  if (process.env.EKRAN) await page.screenshot({ path: `${process.env.EKRAN}/memur-atama.png` })
   // atanan dosya bu cihazın kayıtlı dosyalarında yok
   await page.locator('aside nav').getByRole('link', { name: 'Giriş ve Kapak' }).click()
   await expect(page.locator('section', { hasText: 'Kayıtlı dosyalar' })).not.toContainText('Ankara kazası 2026/12')
+})
+
+test('trafik memuru: yeni dosya kaza tutanağı olarak açılır; aşama menüsünde yalnız kendi aşamaları', async ({ page }) => {
+  await veriGirisi(page)
+  await page.getByRole('button', { name: 'Yeni kaza tutanağı' }).click()
+  await expect(page.getByLabel('Rapor türü', { exact: true })).toHaveValue(/TUTANAĞI/)
+  await page.keyboard.press('Escape')
+  const d = page.getByTestId('dosya-durumu')
+  await d.getByRole('button', { name: /^Dosya durumu/ }).click()
+  await expect(d.getByRole('button', { name: /aşamasına al$/ })).toHaveCount(1)
+  await d.getByRole('button', { name: 'Tutanak hazırlandı aşamasına al' }).click()
+  await expect(d.getByRole('button', { name: /^Dosya durumu/ })).toContainText('Tutanak hazırlandı')
+  if (process.env.EKRAN) await page.screenshot({ path: `${process.env.EKRAN}/memur.png` })
 })
 
 test('bilirkişi: atanan dosya "Yeni atanan — <atayan>" rozetiyle listelenir', async ({ page }) => {

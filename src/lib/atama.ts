@@ -13,17 +13,25 @@ import { kaydedildi, kuyruguIsle, useCaseSyncStore, yereldenSilindi, esitlemeSah
 import { ekKuyrugunuIsle, ekYedekDurumu } from './ekDepo'
 import { ekIdleri } from './ekler'
 import { ORNEK_ID } from './caseSyncMerge'
+import { ASAMALAR, type Asama } from './dosyaDurumu'
+import { tutanakMi } from './raporTuru'
+import { veriGirisiMi } from './yetki'
+import { listItems } from '@/content'
+import { useSettingsStore } from '@/store/settingsStore'
 
 const API = '/api/atama'
 export type AtamaDurumu = 'atandi' | 'inceleniyor'
 /** Dosyanın içindeki atama bilgisi (case.atama) */
 export interface AtamaBilgisi { atayan: string; atanan: string; atanmaTarihi: string; durum: AtamaDurumu; not?: string }
-export interface Giden { caseId: string; title: string; atanan: string; atanmaTarihi: string; durum: AtamaDurumu; not?: string; acilmaTarihi?: string }
-export interface Gelen { caseId: string; title: string; atayan: string; atanmaTarihi: string; durum: AtamaDurumu; not?: string; acilmaTarihi?: string }
-export interface Kutuk { caseId: string; atayan: string; atanan: string; atanmaTarihi: string; durum: AtamaDurumu; acilmaTarihi?: string }
+/** Bilirkişinin seçtiği dosya aşaması; yoksa inceleme sürüyordur */
+interface AsamaIzi { asama?: Asama; asamaTarihi?: string }
+export interface Giden extends AsamaIzi { caseId: string; title: string; atanan: string; atanmaTarihi: string; durum: AtamaDurumu; not?: string; acilmaTarihi?: string }
+export interface Gelen extends AsamaIzi { caseId: string; title: string; atayan: string; atanmaTarihi: string; durum: AtamaDurumu; not?: string; acilmaTarihi?: string }
+export interface Kutuk extends AsamaIzi { caseId: string; atayan: string; atanan: string; atanmaTarihi: string; durum: AtamaDurumu; acilmaTarihi?: string }
 export interface BilirkisiSecenegi { username: string; ad: string }
 
 export const DURUM_ETIKETI: Record<AtamaDurumu, string> = { atandi: 'Atandı — açılmadı', inceleniyor: 'Bilirkişi inceliyor' }
+export const atamaDurumu = (a: { durum: AtamaDurumu } & AsamaIzi) => (a.asama && a.asama !== 'inceleme' ? ASAMALAR.find((x) => x.id === a.asama)?.ad : undefined) ?? DURUM_ETIKETI[a.durum]
 export const CEVRIMDISI = 'Atama için sunucu bağlantısı gerekir (çevrimdışı demo oturumunda / statik önizlemede kullanılamaz).'
 
 const bekle = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -52,9 +60,16 @@ export const tumAtamalar = () => istek<{ kayitlar: Kutuk[] }>('GET', '?islem=tum
 /** Bilirkişi atanan dosyayı açtı (rozet "Yeni atanan" → "inceleniyor"). Hata sessizce yok sayılır. */
 export const atamaGoruldu = (caseId: string) => istek<{ ok: boolean }>('POST', '?islem=goruldu', { caseId })
 
+/** Boş dosya açar; trafik memurunun dosyası kaza tutanağıdır (türü Giriş ve Kapak'tan değiştirilebilir) */
+export function yeniDosyaAc() {
+  const st = useCaseStore.getState(); st.newCase()
+  const tur = veriGirisiMi(useAuthStore.getState().user) && listItems('rapor-turu', useSettingsStore.getState().settings.listOverrides).find((raporTuru) => tutanakMi({ dosya: { raporTuru } }))
+  if (tur) st.setField('dosya.raporTuru', tur)
+}
+
 /** Atamadan önce dosyanın hazır olup olmadığı: boş başlık, örnek dosya vb. Sorun yoksa null. */
 export function atamaEngeli(c: CaseData): string | null {
-  if (c.id === ORNEK_ID) return 'Örnek dosya atanamaz. "Yeni veri girişi" ile bir kayıt açın.'
+  if (c.id === ORNEK_ID) return 'Örnek dosya atanamaz. "Yeni kaza tutanağı" ile bir kayıt açın.'
   if (!String(c.title ?? '').trim()) return 'Önce Giriş sayfasında dosya başlığını yazın.'
   return null
 }
@@ -94,8 +109,8 @@ export async function dosyayiAta(hedef: string, not: string, uyar: (m: string) =
   const r = await istek<{ ok: boolean; atama: AtamaBilgisi; ekSayisi: number }>('POST', '', { caseId: c.id, hedef, not, baseUpdatedAt: st.base })
   if (!r.ok) return { ok: false, mesaj: r.message }
   // 4) bu cihazdan kaldır, yeni boş kayıt aç
-  useCaseStore.getState().newCase()
+  yeniDosyaAc()
   await deleteCase(c.id)
   yereldenSilindi(c.id)
-  return { ok: true, mesaj: `"${c.title}" ${hedef} bilirkişisine atandı${r.veri.ekSayisi ? ` (${r.veri.ekSayisi} ek ile)` : ''}. Dosya artık bilirkişide; yeni bir veri girişi kaydı açıldı.` }
+  return { ok: true, mesaj: `"${c.title}" ${hedef} bilirkişisine atandı${r.veri.ekSayisi ? ` (${r.veri.ekSayisi} ek ile)` : ''}. Dosya artık bilirkişide; yeni bir kaza tutanağı açıldı.` }
 }

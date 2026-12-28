@@ -321,7 +321,7 @@ export async function handleUsage(req: Request, kv: KV, s: Secrets, raporKv?: Ca
     const engel = hesapEngeli(u, Date.now(), doc.stats[o.username])
     if (engel) return json({ error: engel, kod: engelKodu(u) }, 401)
     const rol = u.rol ?? 'bilirkisi'
-    if (CIKTI_ALAMAZ.includes(rol) && !(raporKv && tutanakKopyasiMi(b.snapshot))) return json({ error: rol === 'veri-girisi' ? 'Veri girişi rolü yalnız kaza tutanağının çıktısını alabilir; rapor için dosyayı bir bilirkişiye atayın.' : 'Personel rolü yalnız kaza tutanağının çıktısını alabilir; raporu yazdıramaz / dışa aktaramaz.', kod: rol, kalanPdf: 0 }, 403)
+    if (CIKTI_ALAMAZ.includes(rol) && !(raporKv && tutanakKopyasiMi(b.snapshot))) return json({ error: rol === 'veri-girisi' ? 'Trafik memuru yalnız kaza tutanağının çıktısını alabilir; rapor için dosyayı bir bilirkişiye atayın.' : 'Personel rolü yalnız kaza tutanağının çıktısını alabilir; raporu yazdıramaz / dışa aktaramaz.', kod: rol, kalanPdf: 0 }, 403)
     if (kalanPdf(u, doc.stats[o.username]) === 0) return json({ error: `PDF sınırına ulaşıldı (${u.pdfSiniri} rapor). Yöneticiyle görüşün.`, kod: 'sinir', kalanPdf: 0 }, 403)
   }
   // Kopya hak düşülmeden önce doğrulanır (çok büyükse reddedilir, sayaç artmaz)

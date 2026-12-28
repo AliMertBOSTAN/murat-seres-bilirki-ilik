@@ -1,7 +1,7 @@
 /**
  * Rol tabanlı sayfa yetkisi (istemci). Sunucu ayrıca denetler: rapor çıktısı (/api/usage) ve dosya atama (/api/atama).
  *
- * Veri girişi rolü ('veri-girisi') yalnız veri girişi sayfalarını görür: Giriş · Kapak, Veri Girişi, Fotoğraflar · Ekler, Kaza Krokisi,
+ * Trafik memuru (kayıtlı rol adı 'veri-girisi'; 28.12.2026'ya kadar ekranda "Veri Girişi") yalnız veri girişi sayfalarını görür: Giriş · Kapak, Veri Girişi, Fotoğraflar · Ekler, Kaza Krokisi,
  * Bilirkişiye Ata, Sistem İstatistiği (anonim toplamlar) ve Hesabım. Etken grupları, modüller, sonuç, bağ haritası, açıklamalar, rapor önizleme ve ayarlar kapalıdır;
  * bu yollara doğrudan gidilirse Giriş sayfasına yönlendirilir. Açık dosya kaza tutanağıysa tutanağın önizlemesi, çıktısı ve hesap
  * modülleri de açıktır; rapora çevrilince yeniden kapanır.
@@ -26,7 +26,7 @@ export function yolIzinli(u: Kim, yol: string, tutanak = false): boolean {
 export function rolEtiketi(u: Kim): string {
   if (!u) return ''
   if (u.role === 'admin') return 'Yönetici'
-  return u.rol === 'personel' ? 'Personel' : u.rol === 'veri-girisi' ? 'Veri Girişi' : 'Bilirkişi'
+  return u.rol === 'personel' ? 'Personel' : u.rol === 'veri-girisi' ? 'Trafik Memuru' : 'Bilirkişi'
 }
 
-export const YETKISIZ_SAYFA = 'Bu sayfa veri girişi rolüne kapalıdır. Veri girişini tamamlayınca dosyayı "Bilirkişiye Ata" sayfasından bir bilirkişiye atayın.'
+export const YETKISIZ_SAYFA = 'Bu sayfa trafik memuru rolüne kapalıdır. Veri girişini tamamlayınca dosyayı "Bilirkişiye Ata" sayfasından bir bilirkişiye atayın.'

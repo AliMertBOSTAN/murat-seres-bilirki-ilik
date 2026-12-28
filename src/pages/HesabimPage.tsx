@@ -42,7 +42,7 @@ export function HesabimPage() {
   if (!user) return null
   const isAdmin = user.role === 'admin'
   const veriGirisi = user.rol === 'veri-girisi' && !isAdmin
-  const rolAdi = isAdmin ? 'Yönetici' : user.rol === 'personel' ? 'Personel (yalnız kaza tutanağı çıktısı alır)' : veriGirisi ? 'Veri Girişi (veri girer, kaza tutanağı hazırlar, bilirkişiye atar)' : 'Bilirkişi'
+  const rolAdi = isAdmin ? 'Yönetici' : user.rol === 'personel' ? 'Personel (yalnız kaza tutanağı çıktısı alır)' : veriGirisi ? 'Trafik Memuru (kaza tutanağını hazırlar, dosyayı bilirkişiye atar)' : 'Bilirkişi'
   const sinir = typeof user.pdfSiniri === 'number' ? user.pdfSiniri : null
   const kalan = typeof user.kalanPdf === 'number' ? user.kalanPdf : null
   const kullanilan = typeof user.pdfCount === 'number' ? user.pdfCount : sinir !== null && kalan !== null ? sinir - kalan : null
@@ -69,7 +69,7 @@ export function HesabimPage() {
         <section className="kart p-4" aria-labelledby="hak-baslik" data-testid="rapor-hakki">
           <h2 id="hak-baslik" className="mb-3 font-semibold text-lacivert">Rapor çıktısı hakkı <span className="text-xs font-normal text-gri">(PDF + DOCX)</span></h2>
           {veriGirisi ? (
-            <p className="text-sm text-gri" data-testid="veri-girisi-hak">Veri girişi rolü yalnız kaza tutanağının çıktısını alır{kalan !== null && <> (kalan hak: <b>{kalan}</b>)</>}; rapor çıktısı almaz. Tamamladığınız dosyaları <Link to="/atama" className="text-camgobegi hover:underline">Bilirkişiye Ata</Link> sayfasından atayın; raporu bilirkişi kendi hakkından üretir.</p>
+            <p className="text-sm text-gri" data-testid="veri-girisi-hak">Trafik memuru yalnız kaza tutanağının çıktısını alır{kalan !== null && <> (kalan hak: <b>{kalan}</b>)</>}; rapor çıktısı almaz. Tamamladığınız dosyaları <Link to="/atama" className="text-camgobegi hover:underline">Bilirkişiye Ata</Link> sayfasından atayın; raporu bilirkişi kendi hakkından üretir.</p>
           ) : sinir === null ? (
             <p className="text-sm"><b>Sınırsız</b>{kullanilan !== null && <span className="text-gri"> · şimdiye kadar {kullanilan} çıktı</span>}</p>
           ) : (

@@ -23,6 +23,9 @@
  * Ayrıca /api/cases ve /api/case-files bu çekirdeğin sarmalayıcılarıyla çalışır (handleCasesAtamali / handleCaseFilesAtamali):
  * atanmış dosyaya eski sahibinin yazması (PUT) 423 ile reddedilir; bilirkişinin dosya listesinde atama bilgisi döner.
  *
+ * Dosya aşaması (case.surec) her kayıtta denetlenir: geçmiş silinemez, trafik memuru "Rapor hazır" ve sonrasını yazamaz; atanan
+ * dosyanın aşaması atayanın "Atadığım dosyalar" izine ve yönetici kütüğüne işlenir.
+ *
  * Yetki kararları kullanıcı deposundaki GÜNCEL role göre verilir (token'daki rol giriş anındadır).
  * Atama "atomik-benzeri"dir: önce ekler ve dosya hedefe yazılır, izler kaydedilir, en son kaynak silinir. Yarıda kesilirse
  * dosya iki yerde kalabilir ama kaybolmaz; yeniden denemek hedefte aynı kimlik bulunduğu için 409 döner (yönetici bakar).
@@ -33,13 +36,16 @@ import { aktifOturum, hesapEngeli, type KullaniciRolu, type Secrets, type TestUs
 import { adAlani, casesAnahtar as k, gecerliId, handleCases, indexOku, kaldir, sayacGuncelle, yeniZaman, type CaseKayit, type CasesKV } from './_casesCore.ts'
 import { handleCaseFiles, type FilesKV } from './_caseFilesCore.ts'
 import { istatistigeYazSessiz } from './_istatistikCore.ts'
+import { dosyaAsamasi, surecBirlestir, type Asama } from '../../src/lib/dosyaDurumu.ts'
 
 export type AtamaDurumu = 'atandi' | 'inceleniyor'
 /** Dosyanın içine de yazılan atama bilgisi (case.atama) */
 export interface AtamaBilgisi { atayan: string; atanan: string; atanmaTarihi: string; durum: AtamaDurumu; not?: string; acilmaTarihi?: string }
-export interface Giden { caseId: string; title: string; atanan: string; atanmaTarihi: string; durum: AtamaDurumu; not?: string; acilmaTarihi?: string }
-export interface Gelen { caseId: string; title: string; atayan: string; atanmaTarihi: string; durum: AtamaDurumu; not?: string; acilmaTarihi?: string }
-export interface Kutuk { caseId: string; atayan: string; atanan: string; atanmaTarihi: string; durum: AtamaDurumu; acilmaTarihi?: string }
+/** Bilirkişinin seçtiği dosya aşaması (lib/dosyaDurumu); atayan, dosyanın içeriğini görmeden izler */
+interface AsamaIzi { asama?: Asama; asamaTarihi?: string }
+export interface Giden extends AsamaIzi { caseId: string; title: string; atanan: string; atanmaTarihi: string; durum: AtamaDurumu; not?: string; acilmaTarihi?: string }
+export interface Gelen extends AsamaIzi { caseId: string; title: string; atayan: string; atanmaTarihi: string; durum: AtamaDurumu; not?: string; acilmaTarihi?: string }
+export interface Kutuk extends AsamaIzi { caseId: string; atayan: string; atanan: string; atanmaTarihi: string; durum: AtamaDurumu; acilmaTarihi?: string }
 
 export const NOT_SINIRI = 1000
 const KUTUK_SINIRI = 500
@@ -105,7 +111,7 @@ export async function handleAtama(req: Request, kv: CasesKV, files: FilesKV, s: 
   const islem = q.get('islem')
 
   if (req.method === 'GET' && islem === 'bilirkisiler') {
-    if (rol !== 'veri-girisi' && rol !== 'admin') return json({ error: 'Bilirkişi listesi yalnız veri girişi rolüne açıktır.' }, 403)
+    if (rol !== 'veri-girisi' && rol !== 'admin') return json({ error: 'Bilirkişi listesi yalnız trafik memuru rolüne açıktır.' }, 403)
     return json({ bilirkisiler: (await uygunBilirkisiler(s, usersKv)).filter((b) => b.username !== o.username) })
   }
   if (req.method === 'GET' && islem === 'tumu') {
@@ -139,7 +145,7 @@ export async function handleAtama(req: Request, kv: CasesKV, files: FilesKV, s: 
   if (req.method !== 'POST' || islem) return json({ error: 'Desteklenmeyen yöntem' }, 405)
 
   // ---- atama ----
-  if (rol !== 'veri-girisi') return json({ error: 'Dosya atama yalnız veri girişi rolüne açıktır.' }, 403)
+  if (rol !== 'veri-girisi') return json({ error: 'Dosya atama yalnız trafik memuru rolüne açıktır.' }, 403)
   const hedef = typeof b.hedef === 'string' ? b.hedef.trim().toLowerCase() : ''
   if (!hedef || hedef === o.username) return json({ error: 'Bir bilirkişi seçin.' }, 400)
   if (!(await uygunBilirkisiler(s, usersKv)).some((x) => x.username === hedef)) return json({ error: 'Seçilen kullanıcı atanabilir bir bilirkişi değil (yok, pasif, süresi dolmuş ya da rolü bilirkişi değil).' }, 400)
@@ -192,17 +198,48 @@ export async function handleAtama(req: Request, kv: CasesKV, files: FilesKV, s: 
   return json({ ok: true, atama, ekSayisi: ekler.length })
 }
 
+/** Kaydedilecek dosyanın aşama geçmişini sunucudaki kayıtla birleştirir; değişiklik gerekmiyorsa isteği olduğu gibi bırakır */
+async function surecDenetle(req: Request, kv: CasesKV, o: Oturum, usersKv: KV | undefined, govde: { case: Record<string, unknown> }): Promise<Request> {
+  const kayit = (await kv.get(k.dosya(adAlani(o.username), govde.case.id as string))) as CaseKayit | null
+  if (!kayit?.case.surec && !govde.case.surec) return req
+  const rol = await guncelRol(o, usersKv)
+  const surec = surecBirlestir(kayit?.case.surec, govde.case.surec, { username: o.username, ...(rol === 'admin' ? { role: 'admin' as const } : { role: 'kullanici' as const, rol }) })
+  if (JSON.stringify(surec) === JSON.stringify(govde.case.surec)) return req
+  if (surec) govde.case.surec = surec; else delete govde.case.surec
+  const headers = new Headers(req.headers); headers.delete('content-length')
+  return new Request(req.url, { method: req.method, headers, body: JSON.stringify(govde) })
+}
+/** Atanan dosyanın aşaması değiştiyse atayanın izine ve kütüğe yazılır; bilirkişinin kendi izi en son yazılır ki yarıda kalan işlem sonraki kayıtta tamamlansın */
+async function asamayiBildir(kv: CasesKV, username: string, dosya: Record<string, unknown>): Promise<void> {
+  try {
+    const u = adAlani(username), id = dosya.id as string, gelenler = await oku<Gelen>(kv, ka.gelenler(u)), g = gelenler[id]
+    if (!g) return
+    const { asama, tarih } = dosyaAsamasi(dosya as unknown as Parameters<typeof dosyaAsamasi>[0])
+    if ((g.asama ?? 'inceleme') === asama && (!g.asama || g.asamaTarihi === tarih)) return
+    const iz = { asama, asamaTarihi: tarih }, kaynak = adAlani(g.atayan), atamalar = await oku<Giden>(kv, ka.atamalar(kaynak))
+    if (atamalar[id]?.atanan === username) { atamalar[id] = { ...atamalar[id], ...iz }; await kv.set(ka.atamalar(kaynak), atamalar) }
+    await kutugeYaz(kv, (l) => l.map((x) => (x.caseId === id && x.atanan === username ? { ...x, ...iz } : x)))
+    gelenler[id] = { ...g, ...iz }
+    await kv.set(ka.gelenler(u), gelenler)
+  } catch { /* dosya kaydedildi; iz sonraki kayıtta yeniden denenir */ }
+}
+
 /** /api/cases: kaydedilen dosya istatistiğe işlenir; atanmış dosyaya eski sahibin yazması 423; dosya listesinde atama bilgisi (bilirkişi: "Yeni atanan — <atayan>"). */
 export async function handleCasesAtamali(req: Request, kv: CasesKV, s: Secrets, usersKv?: KV): Promise<Response> {
   const q = new URL(req.url).searchParams
   type Govde = { case?: { id?: unknown } } | null
-  let govde = null as Govde
+  let govde = null as Govde, yazan: string | null = null
   if (req.method === 'PUT') {
     const o = await aktifOturum(req, s, usersKv)
     if (o) {
       govde = (await req.clone().json().catch(() => null)) as Govde
       const id = govde?.case?.id
-      if (gecerliId(id)) { const g = await atandiMi(kv, o.username, id); if (g) return atandiYaniti(g) }
+      if (gecerliId(id)) {
+        const g = await atandiMi(kv, o.username, id)
+        if (g) return atandiYaniti(g)
+        yazan = o.username
+        req = await surecDenetle(req, kv, o, usersKv, govde as { case: Record<string, unknown> })
+      }
     }
   }
   if (req.method === 'POST' && q.get('islem') === 'geriYukle') {
@@ -213,7 +250,10 @@ export async function handleCasesAtamali(req: Request, kv: CasesKV, s: Secrets, 
   const r = await handleCases(req, kv, s, usersKv)
   // Kaydedilen her dosya sistem istatistiğine de (anonim) işlenir
   const kaydedilen = govde?.case
-  if (req.method === 'PUT' && r.status === 200 && kaydedilen && gecerliId(kaydedilen.id)) await istatistigeYazSessiz(kv, kaydedilen.id, kaydedilen)
+  if (req.method === 'PUT' && r.status === 200 && kaydedilen && gecerliId(kaydedilen.id)) {
+    await istatistigeYazSessiz(kv, kaydedilen.id, kaydedilen)
+    if (yazan) await asamayiBildir(kv, yazan, kaydedilen as Record<string, unknown>)
+  }
   if (req.method !== 'GET' || q.get('id') !== null || q.get('ozet') === '1' || r.status !== 200) return r
   const o = await aktifOturum(req, s, usersKv)
   if (!o) return r
