@@ -19,6 +19,7 @@ import { esitlemeyiBaslat } from '@/lib/caseSync'
 import { ekEsitlemesiniBaslat } from '@/lib/ekDepo'
 import { KazaProfiliSihirbazi } from '@/components/KazaProfiliSihirbazi'
 import { mahkemeTamAdi } from '@/lib/mahkeme'
+import { DosyaDurumu } from '@/components/DosyaDurumu'
 import { Rehber, SayfaRehberi } from '@/components/Rehber'
 import { raporMenusu, type NavItem } from '@/layout/raporMenusu'
 import { ISTATISTIK_YOLU, TUTANAK_KAPALI_SAYFA, tutanakMi, tutanakModuluMu, tutanakYoluAcik } from '@/lib/raporTuru'
@@ -208,6 +209,7 @@ export function AppShell() {
             {summary.tanimsiz > 0 && <span className="text-[10px] text-amber-700" title="Kural tanımsız kart">⚠ {summary.tanimsiz}</span>}
           </div>}
           <SayfaRehberi />
+          <DosyaDurumu />
           {user && (
             <div className="ml-auto flex shrink-0 items-center gap-2" data-testid="oturum" title={`${user.username} · giriş: ${formatDateTR(user.loginAt.slice(0, 10))}`}>
               <NavLink to="/hesabim" aria-label="Hesabım" title="Hesabım — bilgilerim, rapor hakkı, ürettiğim raporlar" className={({ isActive }) => cn('flex min-h-11 items-center gap-2 rounded-md px-1 py-0.5 hover:bg-krem sm:min-h-0', isActive && 'bg-krem')} data-testid="hesabim-baglanti">
