@@ -128,7 +128,7 @@ export function Drawer({ open, onClose, title, children, width = 'md' }: { open:
 }
 
 /** Ortada açılan pencere: Esc, ✕ ya da dışına tıklama kapatır; kapanınca odak açan düğmeye döner. */
-export function Modal({ onClose, title, children }: { onClose: () => void; title: string; children: ReactNode }) {
+export function Modal({ onClose, title, children, genis = false }: { onClose: () => void; title: string; children: ReactNode; genis?: boolean }) {
   const panel = useRef<HTMLDivElement>(null)
   const kapat = useRef(onClose)
   kapat.current = onClose
@@ -144,7 +144,7 @@ export function Modal({ onClose, title, children }: { onClose: () => void; title
     // Pencerenin dışına bırakılan dosyayı tarayıcı açmasın
     <div className="no-print fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" onDragOver={(e) => e.preventDefault()} onDrop={(e) => e.preventDefault()}>
       <div className="absolute inset-0 bg-lacivert/40" onClick={onClose} />
-      <div ref={panel} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} className="relative flex max-h-full w-full max-w-xl flex-col rounded-xl bg-kagit shadow-2xl outline-none">
+      <div ref={panel} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} className={cn('relative flex max-h-full w-full flex-col rounded-xl bg-kagit shadow-2xl outline-none', genis ? 'max-w-5xl' : 'max-w-xl')}>
         <header className="flex items-center justify-between gap-3 border-b border-krem-200 px-5 py-3">
           <h3 className="min-w-0 text-lg font-semibold text-lacivert">{title}</h3>
           <button type="button" className="btn-ghost" onClick={onClose} aria-label="Kapat">✕</button>

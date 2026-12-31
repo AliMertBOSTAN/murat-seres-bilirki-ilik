@@ -313,6 +313,18 @@ Veri Girişi'ndeki her maddenin altında **"Etkili olabilir"** kutusu vardır (t
 
 İşaret durum sonucunu (ETKEN vb.) değiştirmez. Dosyada `caseData.etkili` (somut alan yolları) olarak saklanır; veri şablonunda "Etkili Maddeler" sayfası. Kod: `src/engine/etkili.ts`, `src/components/EtkiliUyari.tsx`.
 
+## Tutanaktan doldur (PDF / tarama / fotoğraf okuma)
+
+**Giriş · Kapak › Tutanaktan doldur**, resmî "Ölümlü/Yaralanmalı Trafik Kazası Tespit Tutanağı"nı tarayıcıda okur, bulduklarını listeler, yalnız işaretlenenleri açık dosyaya yazar. Belge sunucuya gitmez. Kod `src/lib/tutanakOku/` altındadır ve yalnız pencere açılınca yüklenir:
+
+- `sablon.ts` formun basılı sözcükleri (çapa) ve doldurulan kutuların yerleri; form değişirse yalnız bu dosya değişir. `kodlar.ts` seçenek numaralarının karşılığı.
+- `hizala.ts` okunan sayfayı şablona oturtur (kayma, ölçek, eğim, perspektif). Metinli PDF (`pdfjs-dist`) ve görüntü (`tesseract.js`, Türkçe) aynı kutuları kullanır. Belgede metinli form sayfası varsa kalan görüntü sayfaları fotoğraf sayılır; hiç yoksa bütün sayfalar görüntüden okunur.
+- `goruntu.ts` / `gorselOku.ts` eğimi ve gölgeyi giderir, kutuları tek tek kesip okur. Emin olunamayan bilgi işaretsiz gelir; her satırda kutunun resmi gösterilir.
+- `coz.ts` öneri listesini, `aktar.ts` yazma planını kurar: dolu alan kendiliğinden değişmez, aynı plaka / kimlik no / ad kendi kaydına eşlenir. Tutanaktaki kusur kanaati ve yalnız yılı yazan doğum tarihi aktarılmaz, bilgi olarak gösterilir.
+- Tesseract dosyaları sitenin `/ocr/<sürüm>/` klasöründen gelir (`scripts/ocr-dosyalari.ts`); paket güncellenirse `ocrYolu.ts` de değişmelidir.
+
+Sınama verisi uydurmadır (`tests/fixtures/tutanakOrnegi.ts`); gerçek tutanak depoya konmaz.
+
 ## SERES veri şablonu (Excel ile dosya taşıma)
 
 Bir Dosyanın tamamı (Giriş ve Veri Girişi alanları, araç / sürücü / yaya / yolcu, tüm etken kartları, normatif kurallar) tek bir `.xlsx` ile taşınır (`src/lib/veriSablonu.ts`).
